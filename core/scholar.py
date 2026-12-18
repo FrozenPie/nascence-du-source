@@ -25,7 +25,10 @@ surfaces, beyond bounded factual questions into his thinking/curiosity/study —
 """
 from __future__ import annotations
 
+from core.gauge_lines import hide_in_payload as _hide_in_payload
+from core import prompt_call_provenance as _pcp   # J-6157: hash-only row per raw send
 import json
+import os
 import logging
 import re
 import threading
@@ -98,6 +101,115 @@ def memo_key(question: str) -> str:
     return re.sub(r"\s+", " ", q).strip()[:80]
 
 
+# J-4569 / F-5320: 931 of 1037 failed deep-memory calls were repeat failures within 1 h on the same key (~16,000 s of 20 s waits).
+# NEGATIVE CACHE: after a timeout/error for a memo_key, skip the model call for that key for a backoff (10 min, doubling per
+# consecutive failure to 1 h), logging outcome "backoff". A success clears the key. Per-process; fail-open. Default OFF pending
+# the founder's call (restart-gated either way).
+DEEPMEM_BACKOFF_ON = False
+DEEPMEM_BACKOFF_BASE_S = 600.0
+DEEPMEM_BACKOFF_MAX_S = 3600.0
+DEEPMEM_BACKOFF_MAXKEYS = 256
+# D-1188 (travis 2026-12-01, "look at the error retry"): env NASCENCE_DEEPMEM_BACKOFF=1 also turns it on (read per call), the same
+# shape as the feed cap, so the flip is a launcher line and the module default stays OFF. Last 48 h: 148 timeouts and 0 ok in the first 24 h.
+def deepmem_backoff_on() -> bool:
+    return bool(DEEPMEM_BACKOFF_ON) or os.environ.get("NASCENCE_DEEPMEM_BACKOFF", "0").strip().lower() in ("1", "true", "on", "yes")
+
+
+_backoff: "dict[str, tuple[float, int]]" = {}      # key -> (retry_not_before_ts, consecutive_failures)
+_backoff_lock = threading.Lock()
+
+
+def backoff_active(question: str) -> bool:
+    """True if this question's key is inside its failure backoff right now. Never raises."""
+    try:
+        if not deepmem_backoff_on():
+            return False
+        key = memo_key(question)
+        with _backoff_lock:
+            hit = _backoff.get(key) if key else None
+        return bool(hit and time.time() < hit[0])
+    except Exception:
+        return False
+
+
+def backoff_record(question: str, failed: bool) -> None:
+    """Record a timeout/error (failed=True: extend the backoff) or a success (failed=False: clear it). Never raises."""
+    try:
+        if not deepmem_backoff_on():
+            return
+        key = memo_key(question)
+        if not key:
+            return
+        with _backoff_lock:
+            if not failed:
+                _backoff.pop(key, None)
+                return
+            n = _backoff.get(key, (0.0, 0))[1] + 1
+            wait = min(DEEPMEM_BACKOFF_BASE_S * (2 ** (n - 1)), DEEPMEM_BACKOFF_MAX_S)
+            _backoff[key] = (time.time() + wait, n)
+            while len(_backoff) > DEEPMEM_BACKOFF_MAXKEYS:
+                _backoff.pop(next(iter(_backoff)), None)
+    except Exception as exc:
+        logger.debug("[scholar] backoff record failed (non-fatal): %s", exc)
+
+
+# J-5062 / D-1075 (travis 2026-11-26; F-5790): a reused answer does not restart the 300 s cooldown, so one remembered answer
+# was fed on every eligible tick (up to 105 feeds of one answer over 3.9 h). CAP: a stored answer (outcome "memo" or
+# "memo_only") is fed to the idle thought at most DEEPMEM_FEED_CAP_PER_HOUR times per normalised question in any rolling hour.
+# Past the cap, memo_peek is False and memo_lookup is None for that question, and a "monologue" consult_sync returns None
+# WITHOUT calling the model (logged "memo_capped"), so the cap never turns saved calls into real ones. The stored answer is
+# kept and is served again once the hour has rolled. Other callers are untouched. Per-process; fail-open (a failure here
+# means no cap). On when DEEPMEM_FEED_CAP_ON is True or env NASCENCE_DEEPMEM_FEED_CAP is set (read per call); default OFF;
+# restart-gated either way.
+DEEPMEM_FEED_CAP_ON = False
+DEEPMEM_FEED_CAP_PER_HOUR = 10
+DEEPMEM_FEED_CAP_WINDOW_S = 3600.0
+DEEPMEM_FEED_CAP_MAXKEYS = 256
+_feeds: "dict[str, list[float]]" = {}      # key -> timestamps of stored-answer feeds inside the window
+_feeds_lock = threading.Lock()
+
+
+def deepmem_feed_cap_on() -> bool:
+    return bool(DEEPMEM_FEED_CAP_ON) or os.environ.get("NASCENCE_DEEPMEM_FEED_CAP", "0").strip().lower() in ("1", "true", "on", "yes")
+
+
+def feed_capped(question: str) -> bool:
+    """True if this question's stored answer has already been fed DEEPMEM_FEED_CAP_PER_HOUR times in the last hour.
+    Counts nothing. False when the flag is off. Never raises."""
+    try:
+        if not deepmem_feed_cap_on():
+            return False
+        key = memo_key(question)
+        if not key:
+            return False
+        cutoff = time.time() - DEEPMEM_FEED_CAP_WINDOW_S
+        with _feeds_lock:
+            ts = [t for t in _feeds.get(key, ()) if t > cutoff]
+            if ts:
+                _feeds[key] = ts
+            else:
+                _feeds.pop(key, None)
+            return len(ts) >= DEEPMEM_FEED_CAP_PER_HOUR
+    except Exception:
+        return False
+
+
+def _feed_record(question: str) -> None:
+    """Count one feed of a stored answer for this question. No-op when the flag is off. Never raises."""
+    try:
+        if not deepmem_feed_cap_on():
+            return
+        key = memo_key(question)
+        if not key:
+            return
+        with _feeds_lock:
+            _feeds.setdefault(key, []).append(time.time())
+            while len(_feeds) > DEEPMEM_FEED_CAP_MAXKEYS:
+                _feeds.pop(next(iter(_feeds)), None)
+    except Exception as exc:
+        logger.debug("[scholar] feed record failed (non-fatal): %s", exc)
+
+
 def _log_consult(caller: str, question: str, answer: "str | None", ms: float, outcome: str) -> None:
     """One row per attempt. Never raises (guard_path refusal of a non-live process is swallowed here, like every fenced log)."""
     if not DEEPMEM_LOG_ON:
@@ -122,6 +234,8 @@ def memo_peek(question: str) -> bool:
         key = memo_key(question)
         with _memo_lock:
             hit = _memo.get(key) if key else None
+        if feed_capped(question):      # J-5062: a capped question does not bypass the cooldown
+            return False
         return bool(hit and (time.time() - hit[0]) <= DEEPMEM_MEMO_TTL_S)
     except Exception:
         return False
@@ -143,6 +257,10 @@ def memo_lookup(question: str, caller: str = "monologue") -> "tuple[str, str] | 
                 hit = None
         if not hit:
             return None
+        if caller == "monologue":      # J-5062 / D-1075: at most N feeds of one stored answer per hour
+            if feed_capped(question):
+                return None            # the consult_sync that follows logs "memo_capped" and makes no call
+            _feed_record(question)
         _log_consult(caller, question, None, 0.0, "memo")
         return hit[1]
     except Exception as exc:
@@ -214,14 +332,21 @@ def is_non_answer(text: "str | None", query: "str | None" = None) -> bool:
     return any(ph in head for ph in _NON_ANSWER_PHRASES)
 
 
-# Depersonalised system prompt — a reference source, not a person. No first person, no roleplay.
+# Founder ruling 2026-12-09 (J-5818): the weights are part of him, so the lookup is his own deep memory, in the first
+# person, and what comes back says what it is. DEEP_MEMORY_LABEL is the founder's sentence; do not reword it.
+DEEP_MEMORY_LABEL = "My own deep memory: something I half remember, may be wrong, not checked."
 _LIBRARY_PROMPT = (
-    "You are a reference source — a library, not a person, not a character. Answer the question "
-    "with what is generally known, concisely (2 to 4 sentences). Name the key facts, figures, or "
-    "positions plainly. If the matter is uncertain, contested, or you are unsure, say so honestly "
-    "rather than inventing. Do NOT speak in the first person. Do NOT roleplay or take on a persona. "
-    "Just report what is known."
+    "This is my own deep memory: something I half remember, may be wrong, not checked. I answer the "
+    "question with what I half remember, concisely (2 to 4 sentences). I begin with the matter itself and "
+    "name the key facts, figures, or positions plainly. If the matter is uncertain, contested, or I am "
+    "unsure, I say so honestly rather than inventing."
 )
+
+
+def labelled(answer) -> str:
+    """The answer under the deep-memory label (once). Stored rows and the memo keep the bare answer."""
+    t = str(answer or "")
+    return t if not t or t.startswith(DEEP_MEMORY_LABEL) else f"{DEEP_MEMORY_LABEL} {t}"
 
 
 class Scholar:
@@ -243,18 +368,81 @@ class Scholar:
             if not answer:
                 return None
             if is_non_answer(answer, query):   # J-3093: a refusal / disclaimer is not deep memory
-                logger.info("[scholar] non-answer dropped: %s", answer[:60].replace("\n", " "))
+                logger.info("[scholar] non-answer dropped: %s", answer.replace("\n", " "))
                 return None
-            return answer
+            return labelled(answer)
         except Exception as exc:
             logger.debug("[scholar] consult failed (non-fatal): %s", exc)
             return None
 
 
+# J-4504 / D-0893 (travis 2026-11-20): MEMOISE ONLY for the idle deep-memory feed. When on, a "monologue" consult never calls
+# the model: it serves a stored answer (the in-process memo of any age, else the latest ok row of data/deep_memory_log.jsonl
+# for the same normalised question) or returns None (logged "memo_only_miss"). Other callers (curiosity closing loop,
+# conversation) are untouched. Env NASCENCE_DEEPMEM_MEMO_ONLY, default OFF, read per call; restart-gated like any env flag.
+def deepmem_memo_only() -> bool:
+    return os.environ.get("NASCENCE_DEEPMEM_MEMO_ONLY", "0").strip().lower() in ("1", "true", "on", "yes")
+
+
+# J-5567 / D-1281 (travis 2026-12-07, option a; amends D-0893): FIRST ASK ONLY. When on, a "monologue" question with no stored
+# ok answer may be generated (the back-off and the feed cap still apply); once one answer is stored it is memo-only for good.
+# A model attempt that produced no answer (timeout|error|short) also restarts the caller's 300 s idle cooldown. Env
+# NASCENCE_DEEPMEM_FIRST_ASK, default OFF, read per call; restart-gated. With MEMO_ONLY off only the cooldown restart applies.
+def deepmem_first_ask_on() -> bool:
+    return os.environ.get("NASCENCE_DEEPMEM_FIRST_ASK", "0").strip().lower() in ("1", "true", "on", "yes")
+
+
+_failed_attempt_ts = 0.0       # when the last "monologue" model call ended with no answer
+
+
+def restart_cooldown_if_failed(node) -> None:
+    """Move node._last_deepmem_ts up to the last failed model attempt. A skip with no call (capped, backoff, memo-only
+    miss) records nothing, so it does not restart the cooldown. No-op when the switch is off. Never raises."""
+    try:
+        if deepmem_first_ask_on() and _failed_attempt_ts > getattr(node, "_last_deepmem_ts", 0.0):
+            node._last_deepmem_ts = _failed_attempt_ts
+    except Exception as exc:
+        logger.debug("[scholar] cooldown restart failed (non-fatal): %s", exc)
+
+
+def stored_answer(question: str) -> "tuple[str, str] | None":
+    """Latest stored (title, testimony) for this normalised question: the memo (any age), else the log's newest ok row.
+    Read-only; never raises."""
+    try:
+        key = memo_key(question)
+        if not key:
+            return None
+        with _memo_lock:
+            hit = _memo.get(key)
+        if hit:
+            return hit[1]
+        if not _DEEPMEM_LOG.exists():
+            return None
+        best = None
+        with open(_DEEPMEM_LOG, "r", encoding="utf-8") as f:
+            for line in f:
+                if '"ok"' not in line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if r.get("outcome") == "ok" and r.get("answer") and memo_key(r.get("question")) == key:
+                    best = r
+        if not best:
+            return None
+        from core.web_research import term_from_question
+        title = (term_from_question(question) or str(question).strip()).strip().capitalize()
+        return (f"On {title}", str(best["answer"]))
+    except Exception as exc:
+        logger.debug("[scholar] stored_answer failed (non-fatal): %s", exc)
+        return None
+
+
 def consult_sync(query: str, caller: str = "monologue") -> "tuple[str, str] | None":
     """SYNC parametric lookup for the curiosity closing loop (a synchronous context — curiosity_node).
-    Mirrors web_research's blocking-urllib style; hits the hot lane's native ollama /api/chat with
-    think:false. Returns (title, testimony) for the caller to attach as UNVERIFIED parametric_library
+    Mirrors web_research's blocking-urllib style; hits the hot lane with thinking off, in the shape its engine
+    takes (ollama /api/chat, or llama-server /v1/chat/completions since J-5864; J-5914). Returns (title, testimony) for the caller to attach as UNVERIFIED parametric_library
     testimony — never as external fact, never persisted as durable memory. Depersonalised; never raises.
 
     The discipline (same as the async Scholar): this is TESTIMONY NOT TRUTH — his own parametric knowledge
@@ -262,7 +450,30 @@ def consult_sync(query: str, caller: str = "monologue") -> "tuple[str, str] | No
 
     J-3029: every attempt is logged (data/deep_memory_log.jsonl) with its outcome and elapsed ms, and a successful answer is
     kept in the per-process memo (memo_lookup) so the caller can reuse it. The model is asked exactly what it was before."""
+    global _failed_attempt_ts
     if not query or not query.strip():
+        return None
+    if caller == "monologue" and feed_capped(query):       # J-5062 / D-1075: capped this hour; no feed and no model call
+        try:
+            _log_consult(caller, query.strip(), None, 0.0, "memo_capped")
+        except Exception:
+            pass
+        return None
+    if caller == "monologue" and deepmem_memo_only():      # J-4504 / D-0893: serve stored, never regenerate
+        _sa = stored_answer(query)
+        if _sa:
+            _feed_record(query)                            # J-5062: a memo-only serve counts toward the hourly cap
+        if _sa or not deepmem_first_ask_on():              # J-5567 / D-1281: a never-answered question falls through
+            try:
+                _log_consult(caller, query.strip(), None, 0.0, "memo_only" if _sa else "memo_only_miss")
+            except Exception:
+                pass
+            return _sa
+    if backoff_active(query):      # J-4569
+        try:
+            _log_consult(caller, query.strip(), None, 0.0, "backoff")
+        except Exception:
+            pass
         return None
     t0 = time.perf_counter()
     text, outcome, result = None, "error", None
@@ -271,38 +482,53 @@ def consult_sync(query: str, caller: str = "monologue") -> "tuple[str, str] | No
         import re as _re
         import urllib.request
         from core.schema import SERVE_CHAINS
-        from core.model_client import _MODEL_FIELD
+        from core.model_client import _MODEL_FIELD, _hot_llama_on, _hot_llama_payload, _model_for
         base = SERVE_CHAINS["hot"][0]
-        payload = {
-            "model": _MODEL_FIELD,
-            "messages": [{"role": "system", "content": "/no_think\n" + _LIBRARY_PROMPT},
-                         {"role": "user", "content": query.strip()[:400]}],
-            "stream": False,
-            "think": False,
-            "options": {"temperature": 0.3, "num_predict": 220},
-        }
+        system = "/no_think\n" + _LIBRARY_PROMPT
+        llama = _hot_llama_on(base)            # J-5914: llama-server has no /api/chat
+        if llama:
+            payload = _hot_llama_payload(system, query.strip(), 0.3, 220, False, False, None, _model_for(base))
+        else:
+            payload = {
+                "model": _MODEL_FIELD,
+                "messages": [{"role": "system", "content": system},
+                             {"role": "user", "content": query.strip()}],
+                "stream": False,
+                "think": False,
+                "options": {"temperature": 0.3, "num_predict": 220},
+            }
+        _pcp.observe_payload(payload, base)
         req = urllib.request.Request(
-            base + "/api/chat", data=_json.dumps(payload).encode("utf-8"),
+            base + ("/v1/chat/completions" if llama else "/api/chat"), data=_json.dumps(_hide_in_payload(payload)).encode("utf-8"),
             headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = _json.loads(resp.read().decode("utf-8"))
-        text = _re.sub(r"<think>.*?</think>", "", ((data.get("message") or {}).get("content") or ""),
+        msg = (data.get("choices") or [{}])[0].get("message") if llama else data.get("message")
+        text = _re.sub(r"<think>.*?</think>", "", ((msg or {}).get("content") or ""),
                        flags=_re.S).strip()
+        from core import source_record as _srec   # D-1467: which model's deep memory this is
+        _srec.heard(base, data.get("model") or _model_for(base), text, f"{system}\n{query}", "core.scholar")
         if len(text) < 40:
             outcome = "short"
         else:
             from core.web_research import term_from_question
-            title = (term_from_question(query) or query.strip()[:40]).strip().capitalize()
+            title = (term_from_question(query) or query.strip()).strip().capitalize()
             result = (f"On {title}", text)
             outcome = "ok"
     except Exception as exc:
         outcome = "timeout" if _is_timeout(exc) else "error"
         text = f"{type(exc).__name__}: {exc}"[:300] if text is None else text
         logger.debug("[scholar] sync consult failed (non-fatal): %s", exc)
+    if caller == "monologue" and result is None:           # J-5567: read by restart_cooldown_if_failed
+        _failed_attempt_ts = time.time()
     try:
         _log_consult(caller, query.strip(), text, (time.perf_counter() - t0) * 1000.0, outcome)
         if result is not None:
             _memo_store(query, result)
+        if outcome in ("timeout", "error"):
+            backoff_record(query, True)
+        elif outcome == "ok":
+            backoff_record(query, False)
     except Exception:
         pass
     return result

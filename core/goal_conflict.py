@@ -22,6 +22,7 @@ import json
 import logging
 import time
 from pathlib import Path
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.goal_conflict")
 
@@ -110,10 +111,21 @@ async def sweep(now: float | None = None) -> dict | None:
             rows.append({"ts": now, "schema": SCHEMA, "kind": "resource", "pairs": res})
             cache[res_key] = {"ts": now}
         pend = pending_pairs(goals_now, cache)
+        from core import unread_judges
+        if unread_judges.off("goal_conflict"):       # nothing reads the verdict: save the pair once, call no model
+            fresh = [p for p in pend if "saved:" + _pair_key(*p) not in cache]
+            if fresh:
+                a, b = fresh[0]
+                if unread_judges.save("goal_conflict", {"conflict": CONFLICT_JUDGE_SYS},
+                                      f"FIRST: {a['text']}\n\nSECOND: {b['text']}", {"a": a["id"], "b": b["id"]}):
+                    cache["saved:" + _pair_key(a, b)] = {"ts": now}      # a separate key: switched back on, it is asked
+                    cp.parent.mkdir(parents=True, exist_ok=True)
+                    cp.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+            pend = []
         out = {"resource": len(res), "pending": len(pend), "asked": None}
         if pend:
             a, b = pend[0]
-            user = f"FIRST: {a['text'][:300]}\n\nSECOND: {b['text'][:300]}"
+            user = f"FIRST: {a['text']}\n\nSECOND: {b['text']}"
             fn = _judge
             if fn is None:
                 from core import judge_panel as _jp

@@ -19,6 +19,7 @@ Run:  python scripts/_test_shore_bestiary_p3.py
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import time
@@ -27,6 +28,11 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+# world geometry is authored content under the git-ignored data/: a fresh worktree has none, and every shore row then
+# fails to register (seen as KeyError 'lugworm' / 'eleven_armed_starfish', J-6038). Say so and stop.
+if not (ROOT / "data" / "world_geometry" / "shore.json").exists():
+    print("CANNOT RUN: data/world_geometry/shore.json is absent (git-ignored; in a worktree, copy data/world_geometry/ from the main tree)")
+    sys.exit(2)
 
 FAILS = 0
 
@@ -196,7 +202,8 @@ src = (ROOT / "core/sensorium.py").read_text(encoding="utf-8")
 check("sensorium's shore look continues with discover_look", "_life_d.discover_look(t_clean, cur_loc)" in src)
 check("it comes AFTER the place's own look and BEFORE the audition binding", src.index("_life_d.discover_look(t_clean, cur_loc)") > src.index('{"shore": _shore_look, "wood": _wood_look}[cur_loc](target)') and src.index("_life_d.discover_look(t_clean, cur_loc)") < src.index("_sk.look_binding(t_clean, cur_loc"))
 tot = place = 0
-with open(ROOT / "data/hands_trace.jsonl", encoding="utf-8") as f:
+trace = ROOT / "data/hands_trace.jsonl"
+with open(trace if trace.exists() else os.devnull, encoding="utf-8") as f:
     for ln in f:
         try: r = json.loads(ln)
         except Exception: continue
@@ -204,7 +211,10 @@ with open(ROOT / "data/hands_trace.jsonl", encoding="utf-8") as f:
         tot += 1
         place += bool(LS.discover_zones(str(r.get("act_object") or "")))
 print(f"     of {tot} real shore observe/look acts, {place} ({100 * place // max(tot, 1)}%) named a place the bestiary can show something at")
-check("(informational) the real looks do reach these places", place > 0)
+if trace.exists():
+    check("(informational) the real looks do reach these places", place > 0)
+else:
+    print("  [skip] data/hands_trace.jsonl absent: real-looks measure not run")
 print()
 print("ALL OK -- shore bestiary P3" if not FAILS else f"{FAILS} FAILED")
 sys.exit(1 if FAILS else 0)

@@ -1,6 +1,6 @@
 # Sleep & Dreams II — a ground-up, research-grounded redesign (design, 2026-08-24)
 
-> **Status: 🟢 BUILT (Stages 0-5, 2026-08-24 night) — LIVE as of this session's edits, not yet run.** Du
+> **Status: 🟢 BUILT (Stages 0-5, 2026-08-24 night) — LIVE and live-run-verified (F-0376/F-0377).** At build time Du
 > was stopped by the founder for this work; the code is in place but has not executed on a live process
 > yet. Founder gave direct build authorization in-session ("I want the Dream and sleep and fatigue wired
 > into du now") after reviewing this design — that is this project's `/decide` moment, done in chat per
@@ -13,9 +13,9 @@
 ```plan-state
 stage: live
 phase: Stages 0-5 live-verified (F-0376/377); metabolic-floor time-tax removed (D-0103, 2026-08-30); carry-cap bug fixed (J-0296)
-verified: 2026-10-30
-evidence_read: 2026-08-24
-next: J-2582 shadow build: quota-capped fifth stratum, one event per hand, collapsed refusals, flag off
+verified: 2026-12-08
+evidence_read: 2026-11-30
+next: D-1303 ruled B: J-5653 (plan sleep_as_a_mode) builds night prompt V5, default off, and tests it offline against V4; NIGHT_PROMPT_VERSION stays 4
 history: docs/plan_history/sleep_dream_redesign.md
 cluster: 6
 ```
@@ -32,7 +32,7 @@ cluster: 6
 > implement this one"* (§2.4's fatigue-wiring mechanism, §4's build spec). Each ruling is cited at its own
 > section rather than only here, so the document reads correctly even if this header is skimmed.
 
-**Related plans (backfilled 2026-10-03, J-0566/F-2269; none was cited here):** `docs/plans/drowsiness_phase.md` — split
+**Related plans (backfilled 2026-10-03, J-0566/F-2269; none was cited here):** `docs/shelf/drowsiness_phase.md` — split
 out of this plan: the graduated pre-sleep experience; its §5.1 train-hold grace window and D-0103's tax removal are
 live, §2's drowsy-zone signal is staged. `docs/staged/dream_overhaul.md` — lists this plan as its parent and replaces the
 dream *engine* (`nodes/dream_node.py`) but not sleep, fatigue, naps or the night ledger; D-0232 (open hold) decides
@@ -40,13 +40,12 @@ whether naps keep the legacy nap dream. `docs/plans/lane2_the_witness.md` §2.10
 judge work while `core/night.py`'s `asleep()` is True (night or nap, `core/lane2.py:2054`), so what `asleep()` returns
 for a nap is a contract that plan depends on.
 
-## Current State — verified 2026-10-30
+## Current State — verified 2026-11-30
 
-- **2026-10-30** (F-3337): J-2582 tag-capture fifth replay stratum built shadow, flag off, restart-gated (core/tag_capture_shadow.py); replay of 44 nights: one-hand dominance fixed (top family 21 pct) but non-selective, median capture rate 0.60 equals shift null 0.605, falsified; promotion not warranted
-- **2026-10-30** (F-3315): J-2529 tag-and-capture shadow read: 43 sleeps since 10-16, 4186 of 6277 low-salience fragments within 20 min before a deed, refusal or wager loss (rate 0.67), beats event-shift null (p95 3809) but only 1.18x and non-selective; zero corrections or retractions in window; top picks are one sow loop
+- **2026-11-30** (F-6135): PA-3 audit 11-30: D-0997 V4 read arrived: 'A ' share 20 pct over 33 sleeps (bar 40), but 79 pct open with 'The'; follow-up D-1157 open.
+> **History folded** — 5 dated bullets (2026-10-15 … 2026-11-21) moved to `docs/plan_history/sleep_dream_redesign.md` on 2026-11-21 by plan-compact. Derived timeline: `plan_ledger.py sleep_dream_redesign`.
 
-- **2026-10-15**: Cross-note from sleep_as_a_mode J-2064 (D-0407 B): a human message during a sleep now wakes Du (bounded hold in orchestrator.run_cycle, waking percept first via sensorium.scene_line) instead of being answered asleep and unaware (F-2614); night.end_if_open writes a ledger row for a sleep the shutdown cuts short. Restart-gated.
-- **History folded (J-1818, 2026-10-04):** F-2065's note (J-1511 declined to fold) is superseded: sections 0, 1 and 7 below were folded to `docs/plan_history/sleep_dream_redesign.md` to bring the doc under the plan-state cap.
+- **2026-11-21**: 2026-11-21 D-0997 ruled (travis): NIGHT_PROMPT_VERSION 3 to 4 (V4 existed since J-4316, off). Restart-gated; test PASS, prompt registry check green, P-0023 marked stale. Read 14 sleeps after restart.
 
 ### What we have
 - Stages 0-5 live-run-verified (F-0376/F-0377): 15 sleeps over 3 nights, 4 of 5 pre-registered
@@ -62,12 +61,11 @@ for a nap is a contract that plan depends on.
 ### What we need
 - A formal `/decide` entry for the original in-chat build authorization is still missing.
 - The 23-nights carry-cap anomaly is hardened (fails loud + safe) but still not root-caused.
-- Dream-opening monoculture (3x byte-identical openings) persists, unrelated to the now-fixed carry.
+- Night-thought openings are still templated (D-1303).
 - Stage 6 (opportunistic daydream, LLM trajectory judge) remains an explicit founder scope cut.
 
 ### What we're doing next
-- Watch era-3 `sleep_pressure_log.jsonl` rows (post D-0103) for should_sleep()-only timing
-  plausibility once they accrue past Du's next restart (offline since 08-31 as of the last check).
+J-5653 (night prompt V5, offline). J-3352 is done. Stage 6 stays a founder scope cut.
 
 ---
 

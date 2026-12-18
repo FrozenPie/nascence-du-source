@@ -58,6 +58,7 @@ logger = logging.getLogger("nascence.world_ledger_ask")
 
 WORLD_LEDGER_ASK_SHADOW = True      # kill switch: False = memory_service.ask() logs nothing here
 WORLD_LEDGER_SLEEP_REFRESH = True   # kill switch: False = the once-per-sleep graph refresh is skipped
+WORLD_LEDGER_GENERIC_FILTER = True  # J-4239 kill switch: False = generic single-token aliases are matched as before
 
 _DATA = Path(__file__).parent.parent / "data"
 _SHADOW_LOG = _DATA / "world_ledger_ask_shadow.jsonl"
@@ -79,6 +80,7 @@ _MAX_VALUES = 6             # per property: distinct observed values kept
 _MAX_HYPOTHESES = 4         # per property: his own hypotheses kept (most recent last)
 _ACTUAL_SNIPPETS = 3        # the actual recall's first N contents, truncated, for the side-by-side read
 _SNIPPET_CHARS = 140
+_GENERIC_MENTIONS = 2000    # J-4239: a single-token alias this heavily mentioned, with nothing earned, is a common word
 
 _LOCK = threading.Lock()    # guards the snapshot cache AND the shadow append (curiosity's ask() runs in a
                             # worker thread, dreams/pursuits on the loop thread -- J-1918's own pattern)
@@ -132,9 +134,29 @@ def _snapshot() -> dict | None:
         return None
 
 
-def _match(snap: dict, text: str) -> list[tuple[str, tuple]]:
+def _is_generic(snap: dict, lbl: str, alias: tuple, r: dict) -> bool:
+    """J-4239 min-specificity rule (F-4761: 5,509 of 6,246 matches were item_class on generic single-token
+    aliases -- napoleon, new, world, fear...). A match is GENERIC when its alias is one token AND either the
+    referent has no depth and no channels at all, or it is mentioned >= _GENERIC_MENTIONS times -- unless
+    the referent or one of its nested instances carries an earned property (then it is real knowledge)."""
+    if len(alias) != 1 or not isinstance(r, dict):
+        return False
+    if _earned_properties(r):
+        return False
+    refs = snap["doc"].get("referents") or {}
+    for ilbl in snap["instances_of"].get(lbl, ()):
+        ir = refs.get(ilbl)
+        if isinstance(ir, dict) and _earned_properties(ir):
+            return False
+    depth = r.get("depth") or {}
+    empty = not any(int(v or 0) for v in depth.values()) and not r.get("channels")
+    return empty or int(r.get("total_mentions") or 0) >= _GENERIC_MENTIONS
+
+
+def _match(snap: dict, text: str, stats: dict | None = None) -> list[tuple[str, tuple]]:
     """Every referent whose alias token-set is a subset of the text's normalised tokens (the mention
-    pass's own rule), most specific first: longer alias, then more total mentions."""
+    pass's own rule), most specific first: longer alias, then more total mentions. Generic single-token
+    aliases (see _is_generic) are skipped; their count goes to stats["generic_suppressed"] if given."""
     ns = _tok(text)
     if not ns:
         return []
@@ -145,6 +167,16 @@ def _match(snap: dict, text: str) -> list[tuple[str, tuple]]:
             if all(a in ns for a in alias):
                 if lbl not in best or len(alias) > len(best[lbl]):
                     best[lbl] = alias
+    if WORLD_LEDGER_GENERIC_FILTER:
+        kept = {}
+        for lbl, alias in best.items():
+            if _is_generic(snap, lbl, alias, refs.get(lbl)):
+                if stats is not None:
+                    stats["generic_suppressed"] = stats.get("generic_suppressed", 0) + 1
+                    stats.setdefault("generic_labels", []).append(lbl)
+            else:
+                kept[lbl] = alias
+        best = kept
     return sorted(best.items(),
                   key=lambda kv: (-len(kv[1]), -int((refs.get(kv[0]) or {}).get("total_mentions") or 0), kv[0]))
 
@@ -206,7 +238,43 @@ def _knowledge(lbl: str, r: dict, alias=None, relation: str | None = None) -> di
     return rec
 
 
-def what_do_i_know(text: str, snap: dict | None = None) -> list[dict]:
+_RANK = {"named_only": 0, "presence_only": 1, "per_property": 2}
+
+
+def _gate_label(best: str, n_props: int):
+    from core.world_ledger_rollup_gate import gate_rollup_label
+    return gate_rollup_label(best, n_props)
+
+
+def _rollup(snap: dict, lbl: str, rec: dict, refs: dict) -> None:
+    """J-4239: a class referent has no properties of its own, so its label was always presence_only while
+    nested instances carried earned ones. Roll the label up to the best instance's class (over ALL
+    instances, not just the _MAX_INSTANCES shown); the class's own label is kept as knowledge_own."""
+    best = rec["knowledge"]
+    n_props = 0
+    for ilbl in snap["instances_of"].get(lbl, ()):
+        ir = refs.get(ilbl)
+        if not isinstance(ir, dict):
+            continue
+        if _earned_properties(ir):
+            k = "per_property"
+            n_props += 1
+        elif any(int((ir.get("depth") or {}).get(x) or 0) for x in ("seen", "looked_at", "investigated", "kept"))                 or ir.get("channels"):
+            k = "presence_only"
+        else:
+            k = "named_only"
+        if _RANK[k] > _RANK[best]:
+            best = k
+    best, blocked = _gate_label(best, n_props)   # J-5321: shadow-only roll-up gate
+    if blocked:
+        rec["rollup_blocked"] = blocked
+    if best != rec["knowledge"]:
+        rec["knowledge_own"] = rec["knowledge"]
+        rec["knowledge"] = best
+        rec["knowledge_via"] = "nested_instance"
+
+
+def what_do_i_know(text: str, snap: dict | None = None, stats: dict | None = None) -> list[dict]:
     """The query: every referent the World Ledger knows that `text` names, each as its earned-knowledge
     record, plus (for an item class) up to _MAX_INSTANCES instance records marked
     possibly_same_referent_as. [] when nothing matches or there is no graph. Never raises.
@@ -217,16 +285,18 @@ def what_do_i_know(text: str, snap: dict | None = None) -> list[dict]:
             return []
         refs = snap["doc"].get("referents") or {}
         out = []
-        for lbl, alias in _match(snap, text)[:_MAX_REFERENTS]:
+        for lbl, alias in _match(snap, text, stats)[:_MAX_REFERENTS]:
             r = refs.get(lbl)
             if not isinstance(r, dict):
                 continue
             rec = _knowledge(lbl, r, alias=alias)
             inst = []
-            for ilbl in sorted(snap["instances_of"].get(lbl, ()))[:_MAX_INSTANCES]:
+            from core.world_ledger_rollup_gate import order_instances
+            for ilbl in order_instances(snap["instances_of"].get(lbl, ()), refs, _earned_properties)[:_MAX_INSTANCES]:
                 ir = refs.get(ilbl)
                 if isinstance(ir, dict):
                     inst.append(_knowledge(ilbl, ir, relation="possibly_same_referent_as"))
+            _rollup(snap, lbl, rec, refs)
             if inst:
                 rec["instances"] = inst
                 rec["n_instances_total"] = len(snap["instances_of"].get(lbl, ()))
@@ -271,7 +341,8 @@ def shadow_from_ask(loop: str, *, cue=None, what=None, who=None, where=None, whe
         if not snap:
             return
         t0 = time.perf_counter()
-        would = what_do_i_know(text, snap)
+        stats: dict = {}
+        would = what_do_i_know(text, snap, stats)
         if not would:
             return
         ms = round((time.perf_counter() - t0) * 1000.0, 2)
@@ -285,7 +356,8 @@ def shadow_from_ask(loop: str, *, cue=None, what=None, who=None, where=None, whe
                 1 for e in actual if toks <= _tok(str(e.get("content") or "")))
         rec = {
             "ts": round(time.time(), 1), "kind": "world_ledger_would_return", "loop": loop,
-            "cue": text[:300], "graph_built_ts": snap.get("built_ts"), "match_ms": ms,
+            "cue": text[:300], "generic_suppressed": int(stats.get("generic_suppressed", 0)),
+            "graph_built_ts": snap.get("built_ts"), "match_ms": ms,
             "would_return": would,
             "actual": {
                 "n_returned": len(actual),
@@ -295,6 +367,8 @@ def shadow_from_ask(loop: str, *, cue=None, what=None, who=None, where=None, whe
                 "referent_mentioned_in_n": mentions_in_actual,
             },
         }
+        from core.world_ledger_rollup_gate import mark_cue_form
+        mark_cue_form(rec, what if what is not None else cue)   # J-5463: log only
         from core import profile
         path = profile.guard_path(_SHADOW_LOG)   # D-0179 fence: a non-live, non-isolate()d process is refused
         path.parent.mkdir(parents=True, exist_ok=True)

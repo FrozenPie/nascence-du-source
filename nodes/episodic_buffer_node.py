@@ -55,6 +55,13 @@ EXCHANGE_ENTITY_CHARS = 150
 # prior behaviour). Internal wording only; no hint content. Restart-gated.
 EPISODIC_CLOSING_CONDITIONAL = True
 
+# F-5641 (founder, 2026-11-25): True = the scene prompt does NOT receive Recall's tensions. They are memory-against-
+# memory conflicts the buffer was told not to redo (Recall's job), and handing them over as a stream made the scene
+# paraphrase them (tension~scene word overlap 0.20 vs 0.00 against an unrelated record) and made `dissonance` echo
+# them (0.45 median), so one idea was stored three times. Reflection and Executive still get the tensions directly,
+# once. False = the old stream (exact prior behaviour). Restart-gated.
+EPISODIC_TENSIONS_STREAM = False
+
 
 def _word_cut(text, limit: int) -> str:
     """text cut to at most `limit` chars on a word boundary, with an ellipsis when something was dropped.
@@ -118,7 +125,6 @@ class EpisodicBufferNode(NodeBase):
 
     def _build_prompt(self, state: CognitiveState) -> str:
         lines = [
-            f"Entity: {state.spirit_name}",
             f"Bind the moment described by these streams into one coherent scene, "
             f"and flag where they do not fit.",
             "",
@@ -154,7 +160,7 @@ class EpisodicBufferNode(NodeBase):
         # --- The remembered: Recall's reconstruction ---
         if state.recall:
             lines.append(f"REMEMBERED (the argument so far): {state.recall.reconstruction}")
-            if state.recall.tensions:
+            if state.recall.tensions and EPISODIC_TENSIONS_STREAM:
                 lines.append("  Prior positions in tension:")
                 for t in state.recall.tensions:
                     lines.append(f"    - {t}")

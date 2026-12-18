@@ -21,6 +21,9 @@ import json
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence
+from core.count_limits import first as _cl_first   # J-5816 (switch count_limits_off)
+
 _LOG = Path(__file__).parent.parent / "data" / "curator_log.jsonl"
 
 # ══════════════════════════════════════════════════════════════════════════════════════════════════
@@ -68,8 +71,8 @@ async def render_character_voice(call_json, base_urls, selected_content: str, *,
     if meta.get("tension_magnitude") is not None and float(meta["tension_magnitude"]) >= 0.5:
         notes.append("a real tension is being held — let the words hold it openly, do not smooth it away")
     user = (
-        f"Content he has already decided (render this, do not change its claims):\n{selected_content[:2000]}\n\n"
-        + (f"Commitments that MUST survive intact:\n- " + "\n- ".join(c[:120] for c in commitments[:6]) + "\n\n"
+        f"Content he has already decided (render this, do not change its claims):\n{selected_content}\n\n"
+        + (f"Commitments that MUST survive intact:\n- " + "\n- ".join(str(c) for c in _cl_first(commitments, 6, "curator.commitments")) + "\n\n"
            if commitments else "")
         + (f"Delivery notes (how to say it, NOT what to say):\n- " + "\n- ".join(notes) + "\n\n" if notes else "")
         + "Render it in his voice — same meaning, same commitments."

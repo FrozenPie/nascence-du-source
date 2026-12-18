@@ -1,6 +1,6 @@
 ---
 name: project-nascence-geometry-tuple-index
-description: 🟡 BUILT — P1 (2026-09-02, D-0107, F-0600 — standalone offline run-transition index sidecar, not wired into any live code path); otherwise a staged design doc (docs/staged/geometry_tuple_index.md) for multi-dimensional indexing (world-state, episodic memory, epistemic confidence, time) informed by ABF/Pinnacle archaeology, a real cross-plan consumer survey (F-0251), and three rounds of SOTA literature grounding (F-0252-F-0254) -- explicitly NOT part of Du's active architecture, no cognitive_geometry.md parent; ROADMAP.md badge corrected 2026-09-27 from an earlier LIVE badge (which overstated "live" for a deliberately-never-live offline artifact) to BUILT.
+description: 🟡 BUILT — P1 (2026-09-02, D-0107, F-0600 — standalone offline run-transition index sidecar, not wired into any live code path); otherwise a staged design doc (docs/shelf/geometry_tuple_index.md) for multi-dimensional indexing (world-state, episodic memory, epistemic confidence, time) informed by ABF/Pinnacle archaeology, a real cross-plan consumer survey (F-0251), and three rounds of SOTA literature grounding (F-0252-F-0254) -- explicitly NOT part of Du's active architecture, no cognitive_geometry.md parent; ROADMAP.md badge corrected 2026-09-27 from an earlier LIVE badge (which overstated "live" for a deliberately-never-live offline artifact) to BUILT.
 metadata:
   type: project
   originSessionId: c01d1276-8ff7-4f17-ab4a-607cfa3f1b07
@@ -28,7 +28,7 @@ adaptive-octree index intertwined into its compression.
 this must stay outside Du's active architecture entirely ("an outside tool at the moment that we may
 give to Du at a later date... totally a thought experiment"), since several other real active plans
 already touch this territory. Resolved via clarifying question: written to
-`C:\Nascence\docs\staged\geometry_tuple_index.md`, unlinked from ROADMAP.md, no
+`C:\Nascence\docs\shelf\geometry_tuple_index.md`, unlinked from ROADMAP.md, no
 `cognitive_geometry.md` parent relationship, no plan-schema-audit registration.
 
 The staged doc keeps the project's own pre-registered-metrics/gate/kill-criterion discipline (good
@@ -62,7 +62,7 @@ neighbours). Fixing recall to 88.4% needs a much wider config, at which point qu
 ~7x SLOWER than a plain same-language Rust linear scan (2.145ms, exact). Insertion-order/temporal-
 autocorrelation was tested directly as a hypothesis and ruled out (shuffling barely moved the number);
 it's a search-breadth config problem in this implementation, not (yet) proof of the theoretical Pestov
-wall biting at only 8 real dimensions. Full write-up: `docs/staged/geometry_tuple_index.md` §3.1.
+wall biting at only 8 real dimensions. Full write-up: `docs/shelf/geometry_tuple_index.md` §3.1.
 Real, added artifact: `engine/oxibonsai/crates/oxibonsai-runtime/examples/geometry_bench.rs` (new file,
 additive, not wired into the crate's default build/test).
 

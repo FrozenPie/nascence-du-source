@@ -13,7 +13,7 @@ _SCHEMA_ENTITY_TOKENS = frozenset({
 })
 # Deterministic event_type for the entity's own thoughts (default OFF: the Emotion prompt's
 # "Event type:" line would change for internal cycles, so it ships behind a flag).
-PERCEPTION_INTERNAL_EVENT_TYPE_ON = False
+PERCEPTION_INTERNAL_EVENT_TYPE_ON = True    # D-1266, J-5614: ON (label only; Emotion already drops the line for internal). Rollback: False
 
 
 def _clean_entities(raw) -> list:

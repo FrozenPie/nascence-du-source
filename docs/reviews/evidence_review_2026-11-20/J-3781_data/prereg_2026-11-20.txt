@@ -1,0 +1,394 @@
+# dossier_followthrough_prereg.py run 2026-11-20T13:18:26 (bar: docs/audits/dossier_followthrough_prereg_2026-11-07.md section 1)
+transcript files: 4283  newest mtime: 2026-11-20T13:18:24  repo-relative events: reads 6661, edits 2804  dossier calls in transcripts: 539  log rows: 543
+log-vs-transcript offset: -13 h (votes {-13: 183, -12: 112})
+calls matched to logged lists: 539  by group: {'main': 59, 'reviewer': 367, 'fixer': 113}  distinct sessions: 56
+served slots: 9706  distinct entities: 660
+hubs by slot count: core/orchestrator.py 5.1%, nodes/inner_monologue_node.py 5.0%, core/sensorium.py 4.5%, core/schema.py 4.4%, docs/roadmap.md 3.6%, core/memory/store.py 3.4%, core/profile.py 2.3%, scripts/run_nascence.py 2.0%, core/judge_panel.py 1.8%, core/soundscape.py 1.6%, core/cat.py 1.6%, core/study_life.py 1.4%
+top-6 share 26.0%  top-12 share 36.8%
+uniform universe: 867 repo files read, 603 edited
+
+## PRIMARY: W30 window (same transcript, 30 min), own target file excluded
+[main    ] V0 reads n= 21 s=11 L=18.4 | prec  8.82% roll  6.07% z= +2.8 p=0.007 unif  0.43% z= +22.7 | hit  66.7% roll  61.8% z= +0.8   (as served)
+[main    ] V0 edits n= 49 s=23 L=18.7 | prec  4.69% roll  3.27% z= +2.7 p=0.005 unif  0.64% z= +14.7 | hit  44.9% roll  36.5% z= +2.3   (as served)
+[main    ] V1 reads n= 21 s=11 L= 5.0 | prec  9.52% roll  9.08% z= +0.2 p=0.492 unif  0.44% z= +14.6 | hit  28.6% roll  31.7% z= -0.4   (first 5 as served)
+[main    ] V1 edits n= 49 s=23 L= 5.0 | prec  6.53% roll  4.79% z= +1.4 p=0.106 unif  0.65% z= +11.5 | hit  28.6% roll  19.2% z= +2.2   (first 5 as served)
+[main    ] V2 reads n= 21 s=11 L= 5.0 | prec  9.52% roll  6.96% z= +1.0 p=0.194 unif  0.46% z= +13.9 | hit  28.6% roll  26.1% z= +0.3   (top 5 by pmi_bits)
+[main    ] V2 edits n= 49 s=23 L= 5.0 | prec  6.12% roll  3.88% z= +1.9 p=0.050 unif  0.60% z= +11.1 | hit  26.5% roll  16.2% z= +2.4   (top 5 by pmi_bits)
+[main    ] V3 reads n= 21 s=11 L=13.7 | prec  5.72% roll  3.22% z= +2.1 p=0.037 unif  0.48% z=  +9.9 | hit  33.3% roll  28.8% z= +0.6   (6 hubs removed)
+[main    ] V3 edits n= 49 s=23 L=13.8 | prec  2.90% roll  1.51% z= +2.5 p=0.015 unif  0.66% z=  +6.2 | hit  22.4% roll  13.7% z= +2.2   (6 hubs removed)
+[main    ] V4 reads n= 21 s=11 L=11.7 | prec  5.09% roll  2.42% z= +2.4 p=0.017 unif  0.50% z=  +8.1 | hit  33.3% roll  19.2% z= +1.9   (12 hubs removed)
+[main    ] V4 edits n= 49 s=23 L=11.6 | prec  2.68% roll  1.20% z= +2.6 p=0.009 unif  0.67% z=  +5.3 | hit  20.4% roll   8.6% z= +3.4   (12 hubs removed)
+[main    ] V5 reads n= 21 s=11 L= 4.8 | prec  6.90% roll  3.68% z= +1.6 p=0.056 unif  0.42% z=  +9.7 | hit  23.8% roll  13.3% z= +1.6   (6 hubs removed, top 5 by pmi)
+[main    ] V5 edits n= 49 s=23 L= 4.8 | prec  3.37% roll  2.03% z= +1.3 p=0.113 unif  0.62% z=  +5.6 | hit  14.3% roll   7.7% z= +1.8   (6 hubs removed, top 5 by pmi)
+[main    ] V6 reads n= 21 s=11 L= 4.8 | prec  5.95% roll  2.60% z= +2.1 p=0.024 unif  0.43% z=  +8.4 | hit  23.8% roll  10.7% z= +2.2   (12 hubs removed, top 5 by pmi)
+[main    ] V6 edits n= 49 s=23 L= 4.7 | prec  2.55% roll  1.48% z= +1.1 p=0.130 unif  0.63% z=  +3.8 | hit  12.2% roll   5.4% z= +2.3   (12 hubs removed, top 5 by pmi)
+
+[reviewer] V0 reads n= 49 s=10 L=17.0 | prec  6.50% roll  2.27% z= +8.5 p=0.000 unif  0.30% z= +30.1 | hit  51.0% roll  25.4% z= +6.3   (as served)
+[reviewer] V0 edits n= 36 s= 9 L=17.0 | prec  4.70% roll  2.04% z= +5.5 p=0.000 unif  0.36% z= +16.6 | hit  36.1% roll  21.7% z= +3.8   (as served)
+[reviewer] V1 reads n= 49 s=10 L= 5.0 | prec  8.57% roll  3.47% z= +5.0 p=0.000 unif  0.27% z= +25.1 | hit  28.6% roll  14.1% z= +3.7   (first 5 as served)
+[reviewer] V1 edits n= 36 s= 9 L= 5.0 | prec  8.33% roll  3.20% z= +4.8 p=0.000 unif  0.37% z= +18.1 | hit  30.6% roll  14.0% z= +4.0   (first 5 as served)
+[reviewer] V2 reads n= 49 s=10 L= 5.0 | prec  7.76% roll  2.88% z= +4.9 p=0.000 unif  0.34% z= +21.1 | hit  24.5% roll  11.8% z= +3.4   (top 5 by pmi_bits)
+[reviewer] V2 edits n= 36 s= 9 L= 5.0 | prec  7.22% roll  2.61% z= +4.4 p=0.000 unif  0.34% z= +15.9 | hit  25.0% roll  10.9% z= +3.4   (top 5 by pmi_bits)
+[reviewer] V3 reads n= 49 s=10 L=12.1 | prec  6.31% roll  1.52% z= +7.0 p=0.000 unif  0.31% z= +20.5 | hit  44.9% roll  13.3% z= +7.3   (6 hubs removed)
+[reviewer] V3 edits n= 36 s= 9 L=12.2 | prec  3.57% roll  0.95% z= +4.1 p=0.002 unif  0.35% z=  +9.3 | hit  30.6% roll   7.8% z= +5.9   (6 hubs removed)
+[reviewer] V4 reads n= 49 s=10 L=10.7 | prec  5.69% roll  1.35% z= +6.0 p=0.000 unif  0.29% z= +23.6 | hit  42.9% roll  10.9% z= +7.8   (12 hubs removed)
+[reviewer] V4 edits n= 36 s= 9 L=11.1 | prec  2.83% roll  0.69% z= +3.9 p=0.006 unif  0.35% z=  +6.1 | hit  22.2% roll   5.4% z= +5.0   (12 hubs removed)
+[reviewer] V5 reads n= 49 s=10 L= 4.6 | prec  5.71% roll  1.90% z= +4.2 p=0.000 unif  0.27% z= +15.1 | hit  22.4% roll   7.8% z= +4.2   (6 hubs removed, top 5 by pmi)
+[reviewer] V5 edits n= 36 s= 9 L= 4.7 | prec  4.44% roll  1.11% z= +4.1 p=0.001 unif  0.36% z=  +8.7 | hit  19.4% roll   4.6% z= +4.8   (6 hubs removed, top 5 by pmi)
+[reviewer] V6 reads n= 49 s=10 L= 4.6 | prec  4.08% roll  1.47% z= +3.0 p=0.010 unif  0.30% z=  +9.6 | hit  18.4% roll   6.1% z= +3.8   (12 hubs removed, top 5 by pmi)
+[reviewer] V6 edits n= 36 s= 9 L= 4.7 | prec  2.22% roll  0.67% z= +2.6 p=0.018 unif  0.35% z=  +3.9 | hit  11.1% roll   3.1% z= +3.1   (12 hubs removed, top 5 by pmi)
+
+[fixer   ] V0 reads n= 48 s= 6 L=17.9 | prec  4.95% roll  2.87% z= +5.1 p=0.000 unif  0.28% z= +21.3 | hit  54.2% roll  38.0% z= +4.0   (as served)
+[fixer   ] V0 edits n= 38 s= 5 L=18.1 | prec  1.51% roll  1.37% z= +0.4 p=0.336 unif  0.38% z=  +4.4 | hit  21.1% roll  21.9% z= -0.2   (as served)
+[fixer   ] V1 reads n= 48 s= 6 L= 5.0 | prec 10.83% roll  3.50% z= +7.5 p=0.000 unif  0.27% z= +33.7 | hit  47.9% roll  16.3% z= +7.3   (first 5 as served)
+[fixer   ] V1 edits n= 38 s= 5 L= 5.0 | prec  3.68% roll  1.64% z= +2.8 p=0.011 unif  0.40% z=  +8.0 | hit  18.4% roll   8.0% z= +2.8   (first 5 as served)
+[fixer   ] V2 reads n= 48 s= 6 L= 5.0 | prec 10.83% roll  3.21% z= +7.8 p=0.000 unif  0.29% z= +32.4 | hit  47.9% roll  15.0% z= +7.6   (top 5 by pmi_bits)
+[fixer   ] V2 edits n= 38 s= 5 L= 5.0 | prec  3.68% roll  1.50% z= +2.9 p=0.006 unif  0.36% z=  +8.1 | hit  18.4% roll   7.7% z= +2.9   (top 5 by pmi_bits)
+[fixer   ] V3 reads n= 48 s= 6 L=13.5 | prec  4.16% roll  1.00% z= +5.9 p=0.000 unif  0.27% z= +16.2 | hit  22.9% roll   9.0% z= +3.8   (6 hubs removed)
+[fixer   ] V3 edits n= 38 s= 5 L=13.7 | prec  0.31% roll  0.44% z= -0.4 p=0.638 unif  0.37% z=  -0.2 | hit   2.6% roll   5.6% z= -1.0   (6 hubs removed)
+[fixer   ] V4 reads n= 48 s= 6 L=12.1 | prec  3.98% roll  0.91% z= +5.6 p=0.000 unif  0.27% z= +13.7 | hit  20.8% roll   7.3% z= +4.2   (12 hubs removed)
+[fixer   ] V4 edits n= 38 s= 5 L=12.6 | prec  0.35% roll  0.41% z= -0.2 p=0.568 unif  0.39% z=  -0.1 | hit   2.6% roll   4.7% z= -0.7   (12 hubs removed)
+[fixer   ] V5 reads n= 48 s= 6 L= 4.7 | prec  5.94% roll  1.14% z= +7.0 p=0.000 unif  0.25% z= +17.0 | hit  20.8% roll   4.7% z= +5.8   (6 hubs removed, top 5 by pmi)
+[fixer   ] V5 edits n= 38 s= 5 L= 4.8 | prec  0.53% roll  0.54% z= -0.0 p=0.684 unif  0.37% z=  +0.4 | hit   2.6% roll   2.7% z= -0.0   (6 hubs removed, top 5 by pmi)
+[fixer   ] V6 reads n= 48 s= 6 L= 4.7 | prec  5.21% roll  1.10% z= +5.9 p=0.000 unif  0.26% z= +14.2 | hit  18.8% roll   4.6% z= +5.0   (12 hubs removed, top 5 by pmi)
+[fixer   ] V6 edits n= 38 s= 5 L= 4.7 | prec  1.05% roll  0.62% z= +0.8 p=0.334 unif  0.37% z=  +1.5 | hit   2.6% roll   2.9% z= -0.1   (12 hubs removed, top 5 by pmi)
+
+[all     ] V0 reads n=118 s=23 L=17.6 | prec  6.28% roll  3.06% z=+10.3 p=0.000 unif  0.33% z= +43.8 | hit  55.1% roll  36.1% z= +7.4   (as served)
+[all     ] V0 edits n=123 s=33 L=18.0 | prec  3.71% roll  2.23% z= +5.7 p=0.000 unif  0.47% z= +21.3 | hit  35.0% roll  26.6% z= +3.8   (as served)
+[all     ] V1 reads n=118 s=23 L= 5.0 | prec  9.66% roll  4.31% z= +7.0 p=0.000 unif  0.32% z= +38.1 | hit  36.4% roll  17.9% z= +6.6   (first 5 as served)
+[all     ] V1 edits n=123 s=33 L= 5.0 | prec  6.18% roll  3.15% z= +4.9 p=0.000 unif  0.47% z= +22.2 | hit  26.0% roll  13.7% z= +5.2   (first 5 as served)
+[all     ] V2 reads n=118 s=23 L= 5.0 | prec  9.32% roll  3.60% z= +8.2 p=0.000 unif  0.33% z= +41.6 | hit  34.7% roll  15.5% z= +7.1   (top 5 by pmi_bits)
+[all     ] V2 edits n=123 s=33 L= 5.0 | prec  5.69% roll  2.61% z= +5.2 p=0.000 unif  0.48% z= +18.1 | hit  23.6% roll  11.5% z= +5.1   (top 5 by pmi_bits)
+[all     ] V3 reads n=118 s=23 L=13.0 | prec  5.33% roll  1.31% z=+10.2 p=0.000 unif  0.32% z= +28.9 | hit  33.9% roll  12.2% z= +8.2   (6 hubs removed)
+[all     ] V3 edits n=123 s=33 L=13.3 | prec  2.30% roll  0.83% z= +5.1 p=0.000 unif  0.47% z=  +8.9 | hit  18.7% roll   8.4% z= +4.8   (6 hubs removed)
+[all     ] V4 reads n=118 s=23 L=11.4 | prec  4.89% roll  1.09% z= +9.8 p=0.000 unif  0.33% z= +23.2 | hit  32.2% roll   8.9% z= +9.8   (12 hubs removed)
+[all     ] V4 edits n=123 s=33 L=11.7 | prec  2.00% roll  0.64% z= +5.1 p=0.000 unif  0.48% z=  +6.8 | hit  15.4% roll   5.5% z= +5.5   (12 hubs removed)
+[all     ] V5 reads n=118 s=23 L= 4.7 | prec  6.02% roll  1.63% z= +7.7 p=0.000 unif  0.33% z= +22.3 | hit  22.0% roll   6.4% z= +7.7   (6 hubs removed, top 5 by pmi)
+[all     ] V5 edits n=123 s=33 L= 4.8 | prec  2.80% roll  1.11% z= +3.8 p=0.000 unif  0.47% z=  +8.1 | hit  12.2% roll   4.6% z= +4.2   (6 hubs removed, top 5 by pmi)
+[all     ] V6 reads n=118 s=23 L= 4.6 | prec  4.87% roll  1.28% z= +7.2 p=0.000 unif  0.32% z= +18.4 | hit  19.5% roll   5.3% z= +7.5   (12 hubs removed, top 5 by pmi)
+[all     ] V6 edits n=123 s=33 L= 4.7 | prec  1.99% roll  0.85% z= +2.8 p=0.009 unif  0.48% z=  +5.0 | hit   8.9% roll   3.5% z= +3.6   (12 hubs removed, top 5 by pmi)
+
+
+## SECONDARY: W30 window, own target file kept in (first-pass definition)
+[main    ] V0 reads n= 22 s=12 L=18.6 | prec  8.42% roll  7.66% z= +0.7 p=0.223 unif  0.51% z= +19.5 | hit  63.6% roll  75.6% z= -2.1   (as served)
+[main    ] V0 edits n= 52 s=26 L=18.9 | prec  4.42% roll  4.52% z= -0.2 p=0.557 unif  0.66% z= +13.5 | hit  42.3% roll  48.0% z= -1.5   (as served)
+[main    ] V1 reads n= 22 s=12 L= 5.0 | prec  9.09% roll 11.55% z= -0.9 p=0.839 unif  0.51% z= +13.0 | hit  27.3% roll  40.4% z= -1.6   (first 5 as served)
+[main    ] V1 edits n= 52 s=26 L= 5.0 | prec  6.15% roll  6.93% z= -0.6 p=0.767 unif  0.70% z= +10.9 | hit  26.9% roll  27.3% z= -0.1   (first 5 as served)
+[main    ] V2 reads n= 22 s=12 L= 5.0 | prec  9.09% roll  9.17% z= -0.0 p=0.563 unif  0.51% z= +12.1 | hit  27.3% roll  32.9% z= -0.7   (top 5 by pmi_bits)
+[main    ] V2 edits n= 52 s=26 L= 5.0 | prec  5.77% roll  5.35% z= +0.3 p=0.416 unif  0.69% z=  +9.8 | hit  25.0% roll  21.9% z= +0.7   (top 5 by pmi_bits)
+[main    ] V3 reads n= 22 s=12 L=13.9 | prec  5.46% roll  3.45% z= +1.7 p=0.059 unif  0.52% z=  +9.3 | hit  31.8% roll  27.8% z= +0.5   (6 hubs removed)
+[main    ] V3 edits n= 52 s=26 L=14.0 | prec  2.73% roll  1.78% z= +1.7 p=0.057 unif  0.72% z=  +5.9 | hit  21.2% roll  16.4% z= +1.1   (6 hubs removed)
+[main    ] V4 reads n= 22 s=12 L=11.9 | prec  4.86% roll  2.72% z= +1.8 p=0.044 unif  0.47% z=  +8.5 | hit  31.8% roll  20.0% z= +1.7   (12 hubs removed)
+[main    ] V4 edits n= 52 s=26 L=11.8 | prec  2.52% roll  1.48% z= +1.7 p=0.061 unif  0.70% z=  +4.3 | hit  19.2% roll  10.6% z= +2.3   (12 hubs removed)
+[main    ] V5 reads n= 22 s=12 L= 4.8 | prec  6.59% roll  3.63% z= +1.5 p=0.069 unif  0.55% z=  +8.2 | hit  22.7% roll  13.4% z= +1.5   (6 hubs removed, top 5 by pmi)
+[main    ] V5 edits n= 52 s=26 L= 4.8 | prec  3.17% roll  2.34% z= +0.8 p=0.196 unif  0.75% z=  +4.3 | hit  13.5% roll   9.2% z= +1.2   (6 hubs removed, top 5 by pmi)
+[main    ] V6 reads n= 22 s=12 L= 4.8 | prec  5.68% roll  2.76% z= +1.8 p=0.040 unif  0.47% z=  +7.3 | hit  22.7% roll  10.8% z= +2.0   (12 hubs removed, top 5 by pmi)
+[main    ] V6 edits n= 52 s=26 L= 4.7 | prec  2.40% roll  1.93% z= +0.5 p=0.278 unif  0.67% z=  +3.6 | hit  11.5% roll   6.7% z= +1.5   (12 hubs removed, top 5 by pmi)
+
+[reviewer] V0 reads n= 53 s=11 L=17.3 | prec  6.01% roll  2.85% z= +6.2 p=0.000 unif  0.33% z= +28.2 | hit  47.2% roll  33.2% z= +3.3   (as served)
+[reviewer] V0 edits n= 41 s= 9 L=17.7 | prec  4.13% roll  2.74% z= +2.8 p=0.008 unif  0.40% z= +14.4 | hit  31.7% roll  31.8% z= -0.0   (as served)
+[reviewer] V1 reads n= 53 s=11 L= 5.0 | prec  7.92% roll  4.47% z= +3.1 p=0.004 unif  0.34% z= +22.1 | hit  26.4% roll  18.7% z= +1.8   (first 5 as served)
+[reviewer] V1 edits n= 41 s= 9 L= 5.0 | prec  7.32% roll  4.41% z= +2.6 p=0.011 unif  0.39% z= +16.6 | hit  26.8% roll  19.2% z= +1.6   (first 5 as served)
+[reviewer] V2 reads n= 53 s=11 L= 5.0 | prec  7.17% roll  3.78% z= +3.2 p=0.004 unif  0.28% z= +20.3 | hit  22.6% roll  16.2% z= +1.5   (top 5 by pmi_bits)
+[reviewer] V2 edits n= 41 s= 9 L= 5.0 | prec  6.34% roll  3.64% z= +2.3 p=0.021 unif  0.39% z= +13.7 | hit  22.0% roll  15.8% z= +1.3   (top 5 by pmi_bits)
+[reviewer] V3 reads n= 53 s=11 L=12.4 | prec  5.83% roll  1.59% z= +6.3 p=0.000 unif  0.31% z= +24.0 | hit  41.5% roll  13.4% z= +7.0   (6 hubs removed)
+[reviewer] V3 edits n= 41 s= 9 L=12.9 | prec  3.14% roll  1.19% z= +3.1 p=0.006 unif  0.41% z=  +7.4 | hit  26.8% roll  10.2% z= +4.1   (6 hubs removed)
+[reviewer] V4 reads n= 53 s=11 L=11.1 | prec  5.26% roll  1.41% z= +5.6 p=0.001 unif  0.32% z= +18.1 | hit  39.6% roll  11.3% z= +7.5   (12 hubs removed)
+[reviewer] V4 edits n= 41 s= 9 L=11.8 | prec  2.48% roll  0.81% z= +3.0 p=0.009 unif  0.38% z=  +6.4 | hit  19.5% roll   6.6% z= +3.8   (12 hubs removed)
+[reviewer] V5 reads n= 53 s=11 L= 4.6 | prec  5.28% roll  1.96% z= +3.7 p=0.001 unif  0.33% z= +13.1 | hit  20.8% roll   8.1% z= +3.7   (6 hubs removed, top 5 by pmi)
+[reviewer] V5 edits n= 41 s= 9 L= 4.8 | prec  3.90% roll  1.38% z= +3.1 p=0.003 unif  0.44% z=  +7.0 | hit  17.1% roll   5.9% z= +3.5   (6 hubs removed, top 5 by pmi)
+[reviewer] V6 reads n= 53 s=11 L= 4.6 | prec  3.77% roll  1.50% z= +2.8 p=0.016 unif  0.32% z=  +9.2 | hit  17.0% roll   6.5% z= +3.3   (12 hubs removed, top 5 by pmi)
+[reviewer] V6 edits n= 41 s= 9 L= 4.7 | prec  1.95% roll  0.77% z= +1.8 p=0.067 unif  0.38% z=  +3.2 | hit   9.8% roll   3.5% z= +2.3   (12 hubs removed, top 5 by pmi)
+
+[fixer   ] V0 reads n= 59 s= 7 L=18.3 | prec  4.03% roll  3.03% z= +2.6 p=0.005 unif  0.28% z= +21.5 | hit  44.1% roll  39.8% z= +1.1   (as served)
+[fixer   ] V0 edits n= 45 s= 5 L=18.5 | prec  1.28% roll  2.15% z= -2.3 p=0.996 unif  0.43% z=  +3.4 | hit  17.8% roll  33.8% z= -3.6   (as served)
+[fixer   ] V1 reads n= 59 s= 7 L= 5.0 | prec  8.81% roll  4.08% z= +5.1 p=0.000 unif  0.29% z= +28.0 | hit  39.0% roll  18.3% z= +5.2   (first 5 as served)
+[fixer   ] V1 edits n= 45 s= 5 L= 5.0 | prec  3.11% roll  2.99% z= +0.1 p=0.495 unif  0.41% z=  +6.2 | hit  15.6% roll  14.6% z= +0.2   (first 5 as served)
+[fixer   ] V2 reads n= 59 s= 7 L= 5.0 | prec  8.81% roll  3.85% z= +5.4 p=0.000 unif  0.33% z= +23.9 | hit  39.0% roll  17.3% z= +5.5   (top 5 by pmi_bits)
+[fixer   ] V2 edits n= 45 s= 5 L= 5.0 | prec  3.11% roll  2.79% z= +0.4 p=0.409 unif  0.43% z=  +6.4 | hit  15.6% roll  13.8% z= +0.4   (top 5 by pmi_bits)
+[fixer   ] V3 reads n= 59 s= 7 L=13.9 | prec  3.38% roll  1.05% z= +5.0 p=0.000 unif  0.31% z= +12.8 | hit  18.6% roll  10.7% z= +2.2   (6 hubs removed)
+[fixer   ] V3 edits n= 45 s= 5 L=14.1 | prec  0.26% roll  0.80% z= -1.5 p=0.955 unif  0.42% z=  -0.5 | hit   2.2% roll   9.8% z= -2.0   (6 hubs removed)
+[fixer   ] V4 reads n= 59 s= 7 L=12.3 | prec  3.24% roll  0.90% z= +5.0 p=0.000 unif  0.29% z= +12.3 | hit  16.9% roll   8.4% z= +2.6   (12 hubs removed)
+[fixer   ] V4 edits n= 45 s= 5 L=12.8 | prec  0.30% roll  0.60% z= -1.0 p=0.865 unif  0.45% z=  -0.5 | hit   2.2% roll   7.4% z= -1.6   (12 hubs removed)
+[fixer   ] V5 reads n= 59 s= 7 L= 4.8 | prec  4.83% roll  1.23% z= +5.5 p=0.000 unif  0.28% z= +14.1 | hit  16.9% roll   5.3% z= +4.3   (6 hubs removed, top 5 by pmi)
+[fixer   ] V5 edits n= 45 s= 5 L= 4.8 | prec  0.44% roll  0.96% z= -0.8 p=0.910 unif  0.42% z=  +0.1 | hit   2.2% roll   4.4% z= -0.8   (6 hubs removed, top 5 by pmi)
+[fixer   ] V6 reads n= 59 s= 7 L= 4.7 | prec  4.24% roll  1.10% z= +5.0 p=0.000 unif  0.28% z= +12.2 | hit  15.3% roll   4.8% z= +4.1   (12 hubs removed, top 5 by pmi)
+[fixer   ] V6 edits n= 45 s= 5 L= 4.7 | prec  0.89% roll  0.84% z= +0.1 p=0.568 unif  0.46% z=  +1.0 | hit   2.2% roll   3.8% z= -0.6   (12 hubs removed, top 5 by pmi)
+
+[all     ] V0 reads n=134 s=26 L=18.0 | prec  5.53% roll  3.60% z= +6.5 p=0.000 unif  0.34% z= +42.8 | hit  48.5% roll  42.5% z= +2.3   (as served)
+[all     ] V0 edits n=138 s=36 L=18.4 | prec  3.31% roll  3.14% z= +0.6 p=0.265 unif  0.52% z= +18.2 | hit  31.2% roll  38.6% z= -3.1   (as served)
+[all     ] V1 reads n=134 s=26 L= 5.0 | prec  8.51% roll  5.26% z= +4.5 p=0.000 unif  0.35% z= +35.5 | hit  32.1% roll  21.9% z= +3.6   (first 5 as served)
+[all     ] V1 edits n=138 s=36 L= 5.0 | prec  5.51% roll  4.72% z= +1.1 p=0.136 unif  0.52% z= +18.0 | hit  23.2% roll  20.3% z= +1.1   (first 5 as served)
+[all     ] V2 reads n=134 s=26 L= 5.0 | prec  8.21% roll  4.50% z= +5.1 p=0.000 unif  0.35% z= +34.1 | hit  30.6% roll  19.2% z= +4.0   (top 5 by pmi_bits)
+[all     ] V2 edits n=138 s=36 L= 5.0 | prec  5.07% roll  3.85% z= +1.9 p=0.048 unif  0.51% z= +16.6 | hit  21.0% roll  17.1% z= +1.5   (top 5 by pmi_bits)
+[all     ] V3 reads n=134 s=26 L=13.3 | prec  4.69% roll  1.35% z= +9.0 p=0.000 unif  0.33% z= +25.6 | hit  29.9% roll  13.0% z= +6.8   (6 hubs removed)
+[all     ] V3 edits n=138 s=36 L=13.7 | prec  2.05% roll  1.13% z= +3.0 p=0.005 unif  0.51% z=  +8.0 | hit  16.7% roll  11.8% z= +2.1   (6 hubs removed)
+[all     ] V4 reads n=134 s=26 L=11.7 | prec  4.31% roll  1.12% z= +8.6 p=0.000 unif  0.34% z= +23.9 | hit  28.4% roll   9.7% z= +7.8   (12 hubs removed)
+[all     ] V4 edits n=138 s=36 L=12.1 | prec  1.79% roll  0.86% z= +3.2 p=0.004 unif  0.52% z=  +6.1 | hit  13.8% roll   7.7% z= +2.9   (12 hubs removed)
+[all     ] V5 reads n=134 s=26 L= 4.7 | prec  5.30% roll  1.75% z= +6.3 p=0.000 unif  0.33% z= +23.3 | hit  19.4% roll   6.9% z= +6.3   (6 hubs removed, top 5 by pmi)
+[all     ] V5 edits n=138 s=36 L= 4.8 | prec  2.50% roll  1.47% z= +2.1 p=0.023 unif  0.52% z=  +7.2 | hit  10.9% roll   6.1% z= +2.6   (6 hubs removed, top 5 by pmi)
+[all     ] V6 reads n=134 s=26 L= 4.7 | prec  4.29% roll  1.40% z= +5.9 p=0.000 unif  0.34% z= +17.8 | hit  17.2% roll   5.8% z= +6.1   (12 hubs removed, top 5 by pmi)
+[all     ] V6 edits n=138 s=36 L= 4.7 | prec  1.78% roll  1.09% z= +1.6 p=0.066 unif  0.53% z=  +4.7 | hit   8.0% roll   4.5% z= +2.2   (12 hubs removed, top 5 by pmi)
+
+
+## SECONDARY: same transcript, no time limit, own file excluded
+[main    ] V0 reads n= 26 s=16 L=18.9 | prec 10.81% roll  8.64% z= +2.5 p=0.009 unif  1.09% z= +17.4 | hit  80.8% roll  67.2% z= +2.6   (as served)
+[main    ] V0 edits n= 58 s=31 L=18.8 | prec  6.69% roll  4.92% z= +3.1 p=0.002 unif  1.27% z= +14.3 | hit  48.3% roll  39.6% z= +3.0   (as served)
+[main    ] V1 reads n= 26 s=16 L= 5.0 | prec 13.08% roll 13.79% z= -0.3 p=0.663 unif  1.13% z= +13.1 | hit  34.6% roll  43.3% z= -1.3   (first 5 as served)
+[main    ] V1 edits n= 58 s=31 L= 5.0 | prec 11.03% roll  7.64% z= +2.5 p=0.010 unif  1.35% z= +14.6 | hit  31.0% roll  25.5% z= +1.5   (first 5 as served)
+[main    ] V2 reads n= 26 s=16 L= 5.0 | prec 12.31% roll 10.19% z= +0.9 p=0.215 unif  1.13% z= +12.2 | hit  30.8% roll  36.0% z= -0.7   (top 5 by pmi_bits)
+[main    ] V2 edits n= 58 s=31 L= 5.0 | prec  9.66% roll  6.17% z= +2.7 p=0.005 unif  1.22% z= +12.8 | hit  27.6% roll  22.2% z= +1.4   (top 5 by pmi_bits)
+[main    ] V3 reads n= 26 s=16 L=14.1 | prec  5.93% roll  4.12% z= +1.6 p=0.057 unif  1.22% z=  +6.6 | hit  46.2% roll  35.2% z= +1.5   (6 hubs removed)
+[main    ] V3 edits n= 58 s=31 L=13.9 | prec  4.25% roll  2.12% z= +3.2 p=0.004 unif  1.30% z=  +6.3 | hit  25.9% roll  16.0% z= +2.6   (6 hubs removed)
+[main    ] V4 reads n= 26 s=16 L=11.8 | prec  5.45% roll  3.30% z= +2.0 p=0.030 unif  1.12% z=  +5.9 | hit  42.3% roll  27.1% z= +2.2   (12 hubs removed)
+[main    ] V4 edits n= 58 s=31 L=11.7 | prec  4.13% roll  1.97% z= +3.0 p=0.006 unif  1.24% z=  +5.8 | hit  25.9% roll  12.4% z= +3.8   (12 hubs removed)
+[main    ] V5 reads n= 26 s=16 L= 4.8 | prec  7.12% roll  5.11% z= +1.1 p=0.128 unif  1.18% z=  +6.0 | hit  26.9% roll  20.3% z= +1.0   (6 hubs removed, top 5 by pmi)
+[main    ] V5 edits n= 58 s=31 L= 4.8 | prec  4.91% roll  2.87% z= +1.9 p=0.036 unif  1.26% z=  +5.7 | hit  15.5% roll  10.6% z= +1.4   (6 hubs removed, top 5 by pmi)
+[main    ] V6 reads n= 26 s=16 L= 4.8 | prec  5.58% roll  3.79% z= +1.2 p=0.121 unif  1.17% z=  +4.7 | hit  23.1% roll  16.4% z= +1.1   (12 hubs removed, top 5 by pmi)
+[main    ] V6 edits n= 58 s=31 L= 4.7 | prec  3.88% roll  2.49% z= +1.4 p=0.089 unif  1.34% z=  +3.7 | hit  15.5% roll   8.9% z= +2.1   (12 hubs removed, top 5 by pmi)
+
+[reviewer] V0 reads n= 50 s=10 L=17.1 | prec  6.37% roll  2.22% z= +8.9 p=0.000 unif  0.29% z= +30.8 | hit  50.0% roll  25.2% z= +5.9   (as served)
+[reviewer] V0 edits n= 37 s= 9 L=17.1 | prec  4.58% roll  2.00% z= +5.5 p=0.000 unif  0.32% z= +18.1 | hit  35.1% roll  21.3% z= +3.8   (as served)
+[reviewer] V1 reads n= 50 s=10 L= 5.0 | prec  8.40% roll  3.46% z= +4.8 p=0.000 unif  0.31% z= +23.9 | hit  28.0% roll  13.9% z= +3.7   (first 5 as served)
+[reviewer] V1 edits n= 37 s= 9 L= 5.0 | prec  8.11% roll  3.13% z= +4.7 p=0.000 unif  0.33% z= +18.0 | hit  29.7% roll  13.6% z= +4.0   (first 5 as served)
+[reviewer] V2 reads n= 50 s=10 L= 5.0 | prec  7.60% roll  2.84% z= +4.9 p=0.000 unif  0.30% z= +20.3 | hit  24.0% roll  11.8% z= +3.2   (top 5 by pmi_bits)
+[reviewer] V2 edits n= 37 s= 9 L= 5.0 | prec  7.03% roll  2.58% z= +4.3 p=0.000 unif  0.32% z= +16.5 | hit  24.3% roll  10.9% z= +3.3   (top 5 by pmi_bits)
+[reviewer] V3 reads n= 50 s=10 L=12.2 | prec  6.18% roll  1.53% z= +6.9 p=0.000 unif  0.31% z= +22.0 | hit  44.0% roll  13.0% z= +7.7   (6 hubs removed)
+[reviewer] V3 edits n= 37 s= 9 L=12.4 | prec  3.48% roll  0.95% z= +4.2 p=0.001 unif  0.37% z=  +9.6 | hit  29.7% roll   8.0% z= +6.0   (6 hubs removed)
+[reviewer] V4 reads n= 50 s=10 L=10.8 | prec  5.58% roll  1.35% z= +6.0 p=0.000 unif  0.31% z= +18.7 | hit  42.0% roll  11.0% z= +7.8   (12 hubs removed)
+[reviewer] V4 edits n= 37 s= 9 L=11.3 | prec  2.75% roll  0.71% z= +3.6 p=0.005 unif  0.37% z=  +5.9 | hit  21.6% roll   5.6% z= +4.9   (12 hubs removed)
+[reviewer] V5 reads n= 50 s=10 L= 4.6 | prec  5.60% roll  1.87% z= +4.1 p=0.000 unif  0.31% z= +14.7 | hit  22.0% roll   7.8% z= +4.2   (6 hubs removed, top 5 by pmi)
+[reviewer] V5 edits n= 37 s= 9 L= 4.7 | prec  4.32% roll  1.14% z= +4.0 p=0.000 unif  0.33% z=  +9.5 | hit  18.9% roll   4.9% z= +4.4   (6 hubs removed, top 5 by pmi)
+[reviewer] V6 reads n= 50 s=10 L= 4.6 | prec  4.00% roll  1.41% z= +3.0 p=0.013 unif  0.27% z= +10.4 | hit  18.0% roll   6.0% z= +3.9   (12 hubs removed, top 5 by pmi)
+[reviewer] V6 edits n= 37 s= 9 L= 4.7 | prec  2.16% roll  0.69% z= +2.4 p=0.024 unif  0.38% z=  +3.2 | hit  10.8% roll   3.0% z= +3.0   (12 hubs removed, top 5 by pmi)
+
+[fixer   ] V0 reads n= 52 s= 6 L=18.2 | prec  4.57% roll  2.60% z= +5.3 p=0.000 unif  0.26% z= +23.5 | hit  50.0% roll  35.4% z= +3.8   (as served)
+[fixer   ] V0 edits n= 38 s= 5 L=18.1 | prec  1.51% roll  1.37% z= +0.4 p=0.319 unif  0.39% z=  +4.3 | hit  21.1% roll  21.9% z= -0.2   (as served)
+[fixer   ] V1 reads n= 52 s= 6 L= 5.0 | prec 10.00% roll  3.34% z= +7.0 p=0.000 unif  0.28% z= +29.3 | hit  44.2% roll  15.3% z= +7.1   (first 5 as served)
+[fixer   ] V1 edits n= 38 s= 5 L= 5.0 | prec  3.68% roll  1.65% z= +2.7 p=0.012 unif  0.39% z=  +7.4 | hit  18.4% roll   8.2% z= +2.7   (first 5 as served)
+[fixer   ] V2 reads n= 52 s= 6 L= 5.0 | prec 10.00% roll  2.99% z= +7.8 p=0.000 unif  0.30% z= +28.9 | hit  44.2% roll  13.8% z= +7.7   (top 5 by pmi_bits)
+[fixer   ] V2 edits n= 38 s= 5 L= 5.0 | prec  3.68% roll  1.51% z= +2.9 p=0.012 unif  0.41% z=  +7.2 | hit  18.4% roll   7.6% z= +2.9   (top 5 by pmi_bits)
+[fixer   ] V3 reads n= 52 s= 6 L=13.8 | prec  3.84% roll  0.93% z= +5.8 p=0.000 unif  0.27% z= +14.7 | hit  21.2% roll   8.5% z= +3.9   (6 hubs removed)
+[fixer   ] V3 edits n= 38 s= 5 L=13.7 | prec  0.31% roll  0.45% z= -0.5 p=0.650 unif  0.34% z=  -0.1 | hit   2.6% roll   5.4% z= -0.9   (6 hubs removed)
+[fixer   ] V4 reads n= 52 s= 6 L=12.0 | prec  3.68% roll  0.81% z= +5.8 p=0.000 unif  0.25% z= +15.4 | hit  19.2% roll   6.7% z= +4.2   (12 hubs removed)
+[fixer   ] V4 edits n= 38 s= 5 L=12.6 | prec  0.35% roll  0.41% z= -0.2 p=0.559 unif  0.42% z=  -0.2 | hit   2.6% roll   4.6% z= -0.7   (12 hubs removed)
+[fixer   ] V5 reads n= 52 s= 6 L= 4.8 | prec  5.48% roll  1.07% z= +6.7 p=0.000 unif  0.25% z= +16.9 | hit  19.2% roll   4.4% z= +5.7   (6 hubs removed, top 5 by pmi)
+[fixer   ] V5 edits n= 38 s= 5 L= 4.8 | prec  0.53% roll  0.54% z= -0.0 p=0.680 unif  0.31% z=  +0.5 | hit   2.6% roll   2.7% z= -0.0   (6 hubs removed, top 5 by pmi)
+[fixer   ] V6 reads n= 52 s= 6 L= 4.7 | prec  4.81% roll  1.01% z= +5.9 p=0.000 unif  0.24% z= +14.8 | hit  17.3% roll   4.2% z= +5.1   (12 hubs removed, top 5 by pmi)
+[fixer   ] V6 edits n= 38 s= 5 L= 4.7 | prec  1.05% roll  0.61% z= +0.8 p=0.319 unif  0.41% z=  +1.3 | hit   2.6% roll   2.8% z= -0.1   (12 hubs removed, top 5 by pmi)
+
+[all     ] V0 reads n=128 s=25 L=17.9 | prec  6.54% roll  3.62% z= +9.4 p=0.000 unif  0.45% z= +36.2 | hit  56.2% roll  37.6% z= +7.7   (as served)
+[all     ] V0 edits n=133 s=38 L=18.1 | prec  4.62% roll  2.97% z= +5.6 p=0.000 unif  0.77% z= +19.3 | hit  36.8% roll  29.0% z= +4.0   (as served)
+[all     ] V1 reads n=128 s=25 L= 5.0 | prec 10.00% roll  5.37% z= +6.0 p=0.000 unif  0.46% z= +36.9 | hit  35.9% roll  20.2% z= +5.8   (first 5 as served)
+[all     ] V1 edits n=133 s=38 L= 5.0 | prec  8.12% roll  4.31% z= +5.5 p=0.000 unif  0.75% z= +24.3 | hit  27.1% roll  16.3% z= +4.6   (first 5 as served)
+[all     ] V2 reads n=128 s=25 L= 5.0 | prec  9.53% roll  4.35% z= +7.2 p=0.000 unif  0.44% z= +33.3 | hit  33.6% roll  17.5% z= +6.0   (top 5 by pmi_bits)
+[all     ] V2 edits n=133 s=38 L= 5.0 | prec  7.22% roll  3.56% z= +5.5 p=0.000 unif  0.74% z= +18.4 | hit  24.1% roll  14.1% z= +4.4   (top 5 by pmi_bits)
+[all     ] V3 reads n=128 s=25 L=13.2 | prec  5.18% roll  1.59% z= +9.3 p=0.000 unif  0.45% z= +25.4 | hit  35.2% roll  14.1% z= +8.1   (6 hubs removed)
+[all     ] V3 edits n=133 s=38 L=13.4 | prec  2.91% roll  1.13% z= +5.2 p=0.000 unif  0.76% z=  +8.6 | hit  20.3% roll   9.6% z= +4.9   (6 hubs removed)
+[all     ] V4 reads n=128 s=25 L=11.5 | prec  4.78% roll  1.33% z= +9.0 p=0.000 unif  0.45% z= +20.3 | hit  32.8% roll  10.8% z= +9.5   (12 hubs removed)
+[all     ] V4 edits n=133 s=38 L=11.8 | prec  2.66% roll  0.97% z= +5.1 p=0.000 unif  0.76% z=  +8.1 | hit  18.0% roll   7.1% z= +5.7   (12 hubs removed)
+[all     ] V5 reads n=128 s=25 L= 4.7 | prec  5.86% roll  2.02% z= +6.7 p=0.000 unif  0.46% z= +20.2 | hit  21.9% roll   8.0% z= +6.8   (6 hubs removed, top 5 by pmi)
+[all     ] V5 edits n=133 s=38 L= 4.8 | prec  3.50% roll  1.49% z= +3.9 p=0.001 unif  0.74% z=  +7.7 | hit  12.8% roll   5.9% z= +3.8   (6 hubs removed, top 5 by pmi)
+[all     ] V6 reads n=128 s=25 L= 4.7 | prec  4.65% roll  1.64% z= +5.7 p=0.000 unif  0.44% z= +15.4 | hit  18.8% roll   6.8% z= +6.1   (12 hubs removed, top 5 by pmi)
+[all     ] V6 edits n=133 s=38 L= 4.7 | prec  2.59% roll  1.29% z= +2.7 p=0.009 unif  0.74% z=  +5.1 | hit  10.5% roll   4.9% z= +3.3   (12 hubs removed, top 5 by pmi)
+
+
+## SECONDARY: whole top-level session, no time limit, own file excluded
+[main    ] V0 reads n= 44 s=22 L=18.9 | prec 14.26% roll 12.04% z= +2.2 p=0.014 unif  3.42% z= +14.9 | hit  65.9% roll  58.2% z= +1.8   (as served)
+[main    ] V0 edits n= 58 s=31 L=18.8 | prec  9.48% roll  7.52% z= +2.8 p=0.004 unif  2.52% z= +14.1 | hit  50.0% roll  45.9% z= +1.6   (as served)
+[main    ] V1 reads n= 44 s=22 L= 5.0 | prec 20.91% roll 16.80% z= +2.1 p=0.019 unif  3.34% z= +15.7 | hit  45.5% roll  40.4% z= +1.1   (first 5 as served)
+[main    ] V1 edits n= 58 s=31 L= 5.0 | prec 16.21% roll 11.69% z= +2.9 p=0.002 unif  2.52% z= +15.0 | hit  36.2% roll  31.4% z= +1.4   (first 5 as served)
+[main    ] V2 reads n= 44 s=22 L= 5.0 | prec 18.18% roll 13.76% z= +2.3 p=0.013 unif  3.36% z= +13.1 | hit  34.1% roll  35.4% z= -0.3   (top 5 by pmi_bits)
+[main    ] V2 edits n= 58 s=31 L= 5.0 | prec 12.76% roll  9.17% z= +2.4 p=0.017 unif  2.51% z= +11.6 | hit  31.0% roll  28.1% z= +0.8   (top 5 by pmi_bits)
+[main    ] V3 reads n= 44 s=22 L=14.0 | prec 10.98% roll  8.56% z= +1.8 p=0.049 unif  3.34% z=  +9.7 | hit  52.3% roll  39.5% z= +2.2   (6 hubs removed)
+[main    ] V3 edits n= 58 s=31 L=13.9 | prec  6.37% roll  4.02% z= +2.5 p=0.010 unif  2.51% z=  +6.6 | hit  29.3% roll  20.8% z= +2.2   (6 hubs removed)
+[main    ] V4 reads n= 44 s=22 L=12.0 | prec 10.17% roll  8.10% z= +1.5 p=0.072 unif  3.45% z=  +7.6 | hit  47.7% roll  35.5% z= +2.2   (12 hubs removed)
+[main    ] V4 edits n= 58 s=31 L=11.7 | prec  5.82% roll  3.54% z= +2.4 p=0.013 unif  2.51% z=  +5.0 | hit  29.3% roll  16.9% z= +3.5   (12 hubs removed)
+[main    ] V5 reads n= 44 s=22 L= 4.8 | prec 14.05% roll 10.07% z= +2.1 p=0.023 unif  3.52% z=  +9.2 | hit  36.4% roll  26.3% z= +2.1   (6 hubs removed, top 5 by pmi)
+[main    ] V5 edits n= 58 s=31 L= 4.8 | prec  6.98% roll  5.17% z= +1.3 p=0.097 unif  2.53% z=  +5.1 | hit  20.7% roll  16.0% z= +1.3   (6 hubs removed, top 5 by pmi)
+[main    ] V6 reads n= 44 s=22 L= 4.8 | prec 10.87% roll  9.24% z= +0.9 p=0.187 unif  3.37% z=  +6.5 | hit  31.8% roll  25.1% z= +1.4   (12 hubs removed, top 5 by pmi)
+[main    ] V6 edits n= 58 s=31 L= 4.7 | prec  5.60% roll  4.33% z= +1.0 p=0.168 unif  2.49% z=  +3.2 | hit  19.0% roll  13.0% z= +1.8   (12 hubs removed, top 5 by pmi)
+
+[reviewer] V0 reads n=288 s=20 L=17.9 | prec 23.04% roll 20.61% z= +5.0 p=0.000 unif  4.36% z= +63.4 | hit  77.8% roll  74.8% z= +2.2   (as served)
+[reviewer] V0 edits n=316 s=21 L=18.2 | prec  5.56% roll  4.42% z= +4.6 p=0.000 unif  1.50% z= +26.9 | hit  43.0% roll  38.0% z= +3.4   (as served)
+[reviewer] V1 reads n=288 s=20 L= 5.0 | prec 30.56% roll 28.92% z= +2.1 p=0.018 unif  4.36% z= +50.1 | hit  63.2% roll  62.1% z= +0.6   (first 5 as served)
+[reviewer] V1 edits n=316 s=21 L= 5.0 | prec  5.63% roll  4.64% z= +2.5 p=0.010 unif  1.48% z= +14.3 | hit  17.1% roll  14.4% z= +2.1   (first 5 as served)
+[reviewer] V2 reads n=288 s=20 L= 5.0 | prec 26.39% roll 24.71% z= +2.1 p=0.023 unif  4.35% z= +44.5 | hit  62.2% roll  58.0% z= +2.3   (top 5 by pmi_bits)
+[reviewer] V2 edits n=316 s=21 L= 5.0 | prec  5.19% roll  4.09% z= +2.8 p=0.008 unif  1.47% z= +13.1 | hit  16.5% roll  13.3% z= +2.4   (top 5 by pmi_bits)
+[reviewer] V3 reads n=288 s=20 L=13.1 | prec 12.81% roll 10.90% z= +3.3 p=0.001 unif  4.33% z= +20.8 | hit  52.4% roll  49.0% z= +1.7   (6 hubs removed)
+[reviewer] V3 edits n=316 s=21 L=13.5 | prec  2.87% roll  2.08% z= +2.3 p=0.015 unif  1.51% z=  +6.0 | hit  16.5% roll  14.1% z= +1.7   (6 hubs removed)
+[reviewer] V4 reads n=288 s=20 L=11.2 | prec 11.12% roll  9.10% z= +3.3 p=0.001 unif  4.34% z= +16.4 | hit  41.3% roll  38.4% z= +1.5   (12 hubs removed)
+[reviewer] V4 edits n=316 s=21 L=11.6 | prec  2.63% roll  1.84% z= +2.1 p=0.023 unif  1.50% z=  +4.3 | hit  13.9% roll  10.5% z= +2.5   (12 hubs removed)
+[reviewer] V5 reads n=288 s=20 L= 4.7 | prec 15.62% roll 13.54% z= +2.7 p=0.003 unif  4.33% z= +21.5 | hit  43.8% roll  38.8% z= +2.5   (6 hubs removed, top 5 by pmi)
+[reviewer] V5 edits n=316 s=21 L= 4.8 | prec  3.70% roll  2.57% z= +2.7 p=0.005 unif  1.48% z=  +6.8 | hit  11.7% roll   8.7% z= +2.5   (6 hubs removed, top 5 by pmi)
+[reviewer] V6 reads n=288 s=20 L= 4.7 | prec 12.33% roll 10.58% z= +2.3 p=0.009 unif  4.37% z= +14.3 | hit  31.6% roll  30.0% z= +0.9   (12 hubs removed, top 5 by pmi)
+[reviewer] V6 edits n=316 s=21 L= 4.8 | prec  2.88% roll  2.26% z= +1.4 p=0.083 unif  1.47% z=  +4.5 | hit   9.2% roll   7.4% z= +1.5   (12 hubs removed, top 5 by pmi)
+
+[fixer   ] V0 reads n=109 s= 7 L=17.4 | prec 40.87% roll 36.24% z= +5.6 p=0.000 unif 10.44% z= +41.5 | hit  93.6% roll  94.4% z= -0.9   (as served)
+[fixer   ] V0 edits n=112 s= 8 L=17.6 | prec 15.17% roll 15.04% z= +0.2 p=0.412 unif  5.48% z= +17.2 | hit  79.5% roll  74.9% z= +2.4   (as served)
+[fixer   ] V1 reads n=109 s= 7 L= 5.0 | prec 47.52% roll 42.51% z= +3.7 p=0.000 unif 10.54% z= +30.5 | hit  89.9% roll  82.3% z= +3.3   (first 5 as served)
+[fixer   ] V1 edits n=112 s= 8 L= 5.0 | prec 13.57% roll 16.70% z= -2.9 p=0.999 unif  5.40% z=  +9.3 | hit  42.9% roll  42.4% z= +0.2   (first 5 as served)
+[fixer   ] V2 reads n=109 s= 7 L= 5.0 | prec 43.85% roll 38.58% z= +3.9 p=0.000 unif 10.48% z= +27.6 | hit  87.2% roll  79.3% z= +3.2   (top 5 by pmi_bits)
+[fixer   ] V2 edits n=112 s= 8 L= 5.0 | prec 13.93% roll 15.57% z= -1.4 p=0.930 unif  5.53% z=  +9.4 | hit  46.4% roll  43.4% z= +1.0   (top 5 by pmi_bits)
+[fixer   ] V3 reads n=109 s= 7 L=12.9 | prec 23.36% roll 20.12% z= +2.8 p=0.003 unif 10.35% z= +12.7 | hit  75.2% roll  70.0% z= +1.9   (6 hubs removed)
+[fixer   ] V3 edits n=112 s= 8 L=13.1 | prec  5.86% roll  7.45% z= -2.1 p=0.990 unif  5.48% z=  +0.5 | hit  40.2% roll  41.3% z= -0.4   (6 hubs removed)
+[fixer   ] V4 reads n=109 s= 7 L=11.3 | prec 19.88% roll 17.94% z= +1.6 p=0.051 unif 10.38% z=  +8.8 | hit  66.1% roll  62.3% z= +1.3   (12 hubs removed)
+[fixer   ] V4 edits n=112 s= 8 L=11.4 | prec  4.81% roll  6.85% z= -2.6 p=0.997 unif  5.51% z=  -0.9 | hit  33.0% roll  36.0% z= -1.0   (12 hubs removed)
+[fixer   ] V5 reads n=109 s= 7 L= 4.7 | prec 27.63% roll 23.00% z= +3.0 p=0.004 unif 10.37% z= +12.5 | hit  66.1% roll  57.7% z= +2.7   (6 hubs removed, top 5 by pmi)
+[fixer   ] V5 edits n=112 s= 8 L= 4.7 | prec  8.26% roll  9.25% z= -0.9 p=0.825 unif  5.47% z=  +2.9 | hit  31.2% roll  29.3% z= +0.6   (6 hubs removed, top 5 by pmi)
+[fixer   ] V6 reads n=109 s= 7 L= 4.6 | prec 24.80% roll 21.66% z= +2.1 p=0.018 unif 10.44% z= +10.9 | hit  64.2% roll  54.5% z= +3.2   (12 hubs removed, top 5 by pmi)
+[fixer   ] V6 edits n=112 s= 8 L= 4.6 | prec  7.01% roll  8.72% z= -1.8 p=0.971 unif  5.44% z=  +1.5 | hit  26.8% roll  28.5% z= -0.6   (12 hubs removed, top 5 by pmi)
+
+[all     ] V0 reads n=441 s=40 L=17.9 | prec 26.57% roll 23.68% z= +7.1 p=0.000 unif  5.75% z= +73.1 | hit  80.5% roll  77.7% z= +2.5   (as served)
+[all     ] V0 edits n=486 s=51 L=18.1 | prec  8.25% roll  7.21% z= +4.3 p=0.000 unif  2.54% z= +30.8 | hit  52.3% roll  46.8% z= +4.8   (as served)
+[all     ] V1 reads n=441 s=40 L= 5.0 | prec 33.79% roll 31.56% z= +3.2 p=0.001 unif  5.74% z= +60.4 | hit  68.0% roll  65.2% z= +2.2   (first 5 as served)
+[all     ] V1 edits n=486 s=51 L= 5.0 | prec  8.72% roll  8.64% z= +0.2 p=0.441 unif  2.55% z= +19.5 | hit  25.3% roll  23.6% z= +1.4   (first 5 as served)
+[all     ] V2 reads n=441 s=40 L= 5.0 | prec 29.89% roll 27.33% z= +3.7 p=0.000 unif  5.78% z= +51.1 | hit  65.5% roll  61.2% z= +3.0   (top 5 by pmi_bits)
+[all     ] V2 edits n=486 s=51 L= 5.0 | prec  8.11% roll  7.49% z= +1.4 p=0.084 unif  2.51% z= +18.7 | hit  25.1% roll  22.4% z= +2.2   (top 5 by pmi_bits)
+[all     ] V3 reads n=441 s=40 L=13.2 | prec 15.24% roll 13.06% z= +4.2 p=0.000 unif  5.75% z= +27.3 | hit  58.0% roll  53.1% z= +3.1   (6 hubs removed)
+[all     ] V3 edits n=486 s=51 L=13.5 | prec  3.98% roll  3.49% z= +1.5 p=0.066 unif  2.52% z=  +6.6 | hit  23.5% roll  21.5% z= +1.4   (6 hubs removed)
+[all     ] V4 reads n=441 s=40 L=11.3 | prec 13.19% roll 11.21% z= +3.7 p=0.001 unif  5.79% z= +18.0 | hit  48.1% roll  44.1% z= +2.5   (12 hubs removed)
+[all     ] V4 edits n=486 s=51 L=11.5 | prec  3.51% roll  3.14% z= +1.1 p=0.132 unif  2.51% z=  +4.0 | hit  20.2% roll  17.7% z= +2.0   (12 hubs removed)
+[all     ] V5 reads n=441 s=40 L= 4.7 | prec 18.43% roll 15.69% z= +4.0 p=0.000 unif  5.74% z= +26.3 | hit  48.5% roll  42.6% z= +3.5   (6 hubs removed, top 5 by pmi)
+[all     ] V5 edits n=486 s=51 L= 4.8 | prec  5.14% roll  4.45% z= +1.7 p=0.051 unif  2.55% z=  +8.0 | hit  17.3% roll  14.2% z= +2.6   (6 hubs removed, top 5 by pmi)
+[all     ] V6 reads n=441 s=40 L= 4.7 | prec 15.27% roll 13.11% z= +3.1 p=0.001 unif  5.76% z= +19.3 | hit  39.7% roll  35.7% z= +2.4   (12 hubs removed, top 5 by pmi)
+[all     ] V6 edits n=486 s=51 L= 4.7 | prec  4.16% roll  3.93% z= +0.5 p=0.288 unif  2.52% z=  +5.2 | hit  14.4% roll  12.8% z= +1.4   (12 hubs removed, top 5 by pmi)
+
+
+## SECONDARY: whole session, own file kept in (first-pass definition)
+[main    ] V0 reads n= 44 s=22 L=18.9 | prec 14.26% roll 13.43% z= +0.8 p=0.204 unif  3.45% z= +16.1 | hit  65.9% roll  63.8% z= +0.5   (as served)
+[main    ] V0 edits n= 59 s=32 L=18.9 | prec  9.32% roll  8.88% z= +0.6 p=0.280 unif  2.63% z= +12.7 | hit  49.2% roll  53.1% z= -1.4   (as served)
+[main    ] V1 reads n= 44 s=22 L= 5.0 | prec 20.91% roll 19.01% z= +0.9 p=0.167 unif  3.62% z= +16.1 | hit  45.5% roll  45.1% z= +0.1   (first 5 as served)
+[main    ] V1 edits n= 59 s=32 L= 5.0 | prec 15.93% roll 14.12% z= +1.1 p=0.165 unif  2.65% z= +15.1 | hit  35.6% roll  37.1% z= -0.4   (first 5 as served)
+[main    ] V2 reads n= 44 s=22 L= 5.0 | prec 18.18% roll 15.40% z= +1.4 p=0.103 unif  3.52% z= +12.8 | hit  34.1% roll  39.0% z= -1.0   (top 5 by pmi_bits)
+[main    ] V2 edits n= 59 s=32 L= 5.0 | prec 12.54% roll 10.95% z= +1.0 p=0.187 unif  2.54% z= +11.2 | hit  30.5% roll  32.6% z= -0.5   (top 5 by pmi_bits)
+[main    ] V3 reads n= 44 s=22 L=14.0 | prec 10.98% roll  8.89% z= +1.5 p=0.068 unif  3.50% z=  +8.7 | hit  52.3% roll  40.6% z= +2.1   (6 hubs removed)
+[main    ] V3 edits n= 59 s=32 L=14.0 | prec  6.26% roll  4.30% z= +2.1 p=0.025 unif  2.57% z=  +5.6 | hit  28.8% roll  22.6% z= +1.6   (6 hubs removed)
+[main    ] V4 reads n= 44 s=22 L=12.0 | prec 10.17% roll  8.50% z= +1.2 p=0.126 unif  3.46% z=  +8.0 | hit  47.7% roll  37.0% z= +1.9   (12 hubs removed)
+[main    ] V4 edits n= 59 s=32 L=11.8 | prec  5.72% roll  3.85% z= +1.9 p=0.039 unif  2.56% z=  +4.7 | hit  28.8% roll  18.0% z= +3.0   (12 hubs removed)
+[main    ] V5 reads n= 44 s=22 L= 4.8 | prec 14.05% roll 10.38% z= +1.9 p=0.031 unif  3.49% z=  +9.3 | hit  36.4% roll  27.6% z= +1.7   (6 hubs removed, top 5 by pmi)
+[main    ] V5 edits n= 59 s=32 L= 4.8 | prec  6.86% roll  5.53% z= +1.0 p=0.172 unif  2.64% z=  +4.3 | hit  20.3% roll  16.3% z= +1.1   (6 hubs removed, top 5 by pmi)
+[main    ] V6 reads n= 44 s=22 L= 4.8 | prec 10.87% roll  9.68% z= +0.6 p=0.272 unif  3.58% z=  +5.8 | hit  31.8% roll  26.3% z= +1.1   (12 hubs removed, top 5 by pmi)
+[main    ] V6 edits n= 59 s=32 L= 4.7 | prec  5.51% roll  4.69% z= +0.6 p=0.256 unif  2.60% z=  +3.0 | hit  18.6% roll  13.7% z= +1.4   (12 hubs removed, top 5 by pmi)
+
+[reviewer] V0 reads n=289 s=20 L=17.9 | prec 22.96% roll 21.23% z= +3.7 p=0.000 unif  4.37% z= +60.3 | hit  77.5% roll  75.9% z= +1.1   (as served)
+[reviewer] V0 edits n=316 s=21 L=18.2 | prec  5.56% roll  4.59% z= +3.8 p=0.000 unif  1.52% z= +25.6 | hit  43.0% roll  38.2% z= +3.3   (as served)
+[reviewer] V1 reads n=289 s=20 L= 5.0 | prec 30.45% roll 30.12% z= +0.4 p=0.336 unif  4.43% z= +48.7 | hit  63.0% roll  63.3% z= -0.2   (first 5 as served)
+[reviewer] V1 edits n=316 s=21 L= 5.0 | prec  5.63% roll  4.97% z= +1.6 p=0.064 unif  1.49% z= +13.9 | hit  17.1% roll  15.0% z= +1.6   (first 5 as served)
+[reviewer] V2 reads n=289 s=20 L= 5.0 | prec 26.30% roll 25.79% z= +0.6 p=0.259 unif  4.38% z= +42.4 | hit  61.9% roll  59.2% z= +1.6   (top 5 by pmi_bits)
+[reviewer] V2 edits n=316 s=21 L= 5.0 | prec  5.19% roll  4.35% z= +2.0 p=0.027 unif  1.49% z= +12.3 | hit  16.5% roll  13.8% z= +2.0   (top 5 by pmi_bits)
+[reviewer] V3 reads n=289 s=20 L=13.1 | prec 12.77% roll 11.08% z= +2.8 p=0.004 unif  4.36% z= +21.2 | hit  52.2% roll  49.4% z= +1.4   (6 hubs removed)
+[reviewer] V3 edits n=316 s=21 L=13.5 | prec  2.87% roll  2.13% z= +2.1 p=0.024 unif  1.50% z=  +6.2 | hit  16.5% roll  14.5% z= +1.4   (6 hubs removed)
+[reviewer] V4 reads n=289 s=20 L=11.2 | prec 11.09% roll  9.25% z= +3.0 p=0.001 unif  4.39% z= +15.4 | hit  41.2% roll  38.8% z= +1.2   (12 hubs removed)
+[reviewer] V4 edits n=316 s=21 L=11.6 | prec  2.63% roll  1.86% z= +2.1 p=0.026 unif  1.50% z=  +4.7 | hit  13.9% roll  10.7% z= +2.4   (12 hubs removed)
+[reviewer] V5 reads n=289 s=20 L= 4.7 | prec 15.57% roll 13.79% z= +2.2 p=0.014 unif  4.40% z= +20.1 | hit  43.6% roll  39.5% z= +2.0   (6 hubs removed, top 5 by pmi)
+[reviewer] V5 edits n=316 s=21 L= 4.8 | prec  3.70% roll  2.63% z= +2.4 p=0.011 unif  1.49% z=  +7.2 | hit  11.7% roll   8.9% z= +2.2   (6 hubs removed, top 5 by pmi)
+[reviewer] V6 reads n=289 s=20 L= 4.7 | prec 12.29% roll 10.80% z= +1.9 p=0.027 unif  4.40% z= +13.3 | hit  31.5% roll  30.5% z= +0.5   (12 hubs removed, top 5 by pmi)
+[reviewer] V6 edits n=316 s=21 L= 4.8 | prec  2.88% roll  2.32% z= +1.3 p=0.090 unif  1.53% z=  +4.1 | hit   9.2% roll   7.6% z= +1.4   (12 hubs removed, top 5 by pmi)
+
+[fixer   ] V0 reads n=109 s= 7 L=17.4 | prec 40.87% roll 37.29% z= +4.3 p=0.000 unif 10.53% z= +40.4 | hit  93.6% roll  94.6% z= -1.2   (as served)
+[fixer   ] V0 edits n=112 s= 8 L=17.6 | prec 15.17% roll 15.64% z= -0.8 p=0.775 unif  5.53% z= +18.1 | hit  79.5% roll  76.0% z= +1.8   (as served)
+[fixer   ] V1 reads n=109 s= 7 L= 5.0 | prec 47.52% roll 44.00% z= +2.7 p=0.003 unif 10.49% z= +29.1 | hit  89.9% roll  83.5% z= +2.9   (first 5 as served)
+[fixer   ] V1 edits n=112 s= 8 L= 5.0 | prec 13.57% roll 17.50% z= -3.5 p=1.000 unif  5.51% z=  +8.8 | hit  42.9% roll  43.5% z= -0.2   (first 5 as served)
+[fixer   ] V2 reads n=109 s= 7 L= 5.0 | prec 43.85% roll 39.97% z= +3.0 p=0.002 unif 10.47% z= +27.6 | hit  87.2% roll  80.6% z= +2.7   (top 5 by pmi_bits)
+[fixer   ] V2 edits n=112 s= 8 L= 5.0 | prec 13.93% roll 16.29% z= -2.1 p=0.985 unif  5.50% z=  +8.7 | hit  46.4% roll  44.5% z= +0.6   (top 5 by pmi_bits)
+[fixer   ] V3 reads n=109 s= 7 L=12.9 | prec 23.36% roll 20.54% z= +2.4 p=0.006 unif 10.43% z= +13.7 | hit  75.2% roll  70.3% z= +1.9   (6 hubs removed)
+[fixer   ] V3 edits n=112 s= 8 L=13.1 | prec  5.86% roll  7.71% z= -2.4 p=0.995 unif  5.61% z=  +0.3 | hit  40.2% roll  42.0% z= -0.6   (6 hubs removed)
+[fixer   ] V4 reads n=109 s= 7 L=11.3 | prec 19.88% roll 18.18% z= +1.4 p=0.083 unif 10.49% z=  +8.5 | hit  66.1% roll  62.8% z= +1.1   (12 hubs removed)
+[fixer   ] V4 edits n=112 s= 8 L=11.4 | prec  4.81% roll  7.06% z= -2.8 p=0.998 unif  5.58% z=  -0.9 | hit  33.0% roll  36.5% z= -1.2   (12 hubs removed)
+[fixer   ] V5 reads n=109 s= 7 L= 4.7 | prec 27.63% roll 23.50% z= +2.6 p=0.006 unif 10.59% z= +12.4 | hit  66.1% roll  58.1% z= +2.6   (6 hubs removed, top 5 by pmi)
+[fixer   ] V5 edits n=112 s= 8 L= 4.7 | prec  8.26% roll  9.50% z= -1.2 p=0.885 unif  5.55% z=  +2.6 | hit  31.2% roll  29.7% z= +0.5   (6 hubs removed, top 5 by pmi)
+[fixer   ] V6 reads n=109 s= 7 L= 4.6 | prec 24.80% roll 22.08% z= +1.8 p=0.037 unif 10.37% z=  +9.7 | hit  64.2% roll  55.1% z= +3.0   (12 hubs removed, top 5 by pmi)
+[fixer   ] V6 edits n=112 s= 8 L= 4.6 | prec  7.01% roll  8.97% z= -1.9 p=0.974 unif  5.54% z=  +1.4 | hit  26.8% roll  28.9% z= -0.8   (12 hubs removed, top 5 by pmi)
+
+[all     ] V0 reads n=442 s=40 L=17.9 | prec 26.51% roll 24.46% z= +5.2 p=0.000 unif  5.78% z= +69.6 | hit  80.3% roll  79.1% z= +1.2   (as served)
+[all     ] V0 edits n=487 s=52 L=18.2 | prec  8.23% roll  7.61% z= +2.5 p=0.007 unif  2.56% z= +30.7 | hit  52.2% roll  48.1% z= +3.6   (as served)
+[all     ] V1 reads n=442 s=40 L= 5.0 | prec 33.71% roll 32.97% z= +1.1 p=0.140 unif  5.83% z= +53.7 | hit  67.9% roll  66.7% z= +0.8   (first 5 as served)
+[all     ] V1 edits n=487 s=52 L= 5.0 | prec  8.71% roll  9.34% z= -1.4 p=0.925 unif  2.58% z= +20.7 | hit  25.3% roll  24.9% z= +0.3   (first 5 as served)
+[all     ] V2 reads n=442 s=40 L= 5.0 | prec 29.82% roll 28.52% z= +1.9 p=0.027 unif  5.79% z= +51.0 | hit  65.4% roll  62.6% z= +1.9   (top 5 by pmi_bits)
+[all     ] V2 edits n=487 s=52 L= 5.0 | prec  8.09% roll  8.07% z= +0.0 p=0.498 unif  2.55% z= +17.3 | hit  25.1% roll  23.6% z= +1.2   (top 5 by pmi_bits)
+[all     ] V3 reads n=442 s=40 L=13.2 | prec 15.20% roll 13.29% z= +3.6 p=0.001 unif  5.80% z= +24.5 | hit  57.9% roll  53.6% z= +2.8   (6 hubs removed)
+[all     ] V3 edits n=487 s=52 L=13.5 | prec  3.97% roll  3.62% z= +1.1 p=0.134 unif  2.58% z=  +6.2 | hit  23.4% roll  22.1% z= +1.0   (6 hubs removed)
+[all     ] V4 reads n=442 s=40 L=11.3 | prec 13.16% roll 11.41% z= +3.2 p=0.001 unif  5.79% z= +19.5 | hit  48.0% roll  44.7% z= +2.0   (12 hubs removed)
+[all     ] V4 edits n=487 s=52 L=11.5 | prec  3.50% roll  3.25% z= +0.7 p=0.225 unif  2.56% z=  +3.6 | hit  20.1% roll  18.1% z= +1.6   (12 hubs removed)
+[all     ] V5 reads n=442 s=40 L= 4.7 | prec 18.39% roll 16.00% z= +3.4 p=0.001 unif  5.80% z= +24.6 | hit  48.4% roll  43.1% z= +3.2   (6 hubs removed, top 5 by pmi)
+[all     ] V5 edits n=487 s=52 L= 4.8 | prec  5.13% roll  4.61% z= +1.2 p=0.111 unif  2.54% z=  +8.6 | hit  17.2% roll  14.5% z= +2.3   (6 hubs removed, top 5 by pmi)
+[all     ] V6 reads n=442 s=40 L= 4.7 | prec 15.23% roll 13.42% z= +2.6 p=0.003 unif  5.79% z= +18.5 | hit  39.6% roll  36.3% z= +2.1   (12 hubs removed, top 5 by pmi)
+[all     ] V6 edits n=487 s=52 L= 4.7 | prec  4.15% roll  4.06% z= +0.2 p=0.407 unif  2.57% z=  +5.1 | hit  14.4% roll  13.2% z= +1.1   (12 hubs removed, top 5 by pmi)
+
+
+## DIAGNOSTIC: own-target file in the call's own served list: 0.0% of calls; in a different call's list: 24.8% on average
+
+## ROBUSTNESS (POST-HOC, not part of the pre-registered criterion): W30, own excluded, V0..V6
+excess = mean over calls of (own-list precision - that call's mean precision under every other eligible list); CI = bootstrap over SESSIONS (2000);
+ws-roll = lists permuted only among calls of the same session (sessions with >=2 eligible calls).
+[main    ] V0 reads n= 21 s=11 excess +2.85pp CI[-0.39,+6.20] P(>0)=0.951 | ws-roll n=15 s=5 prec 10.18% vs  8.53% z= +1.5
+[main    ] V0 edits n= 49 s=23 excess +1.44pp CI[-0.22,+3.33] P(>0)=0.956 | ws-roll n=38 s=12 prec  5.68% vs  4.58% z= +1.9
+[main    ] V1 reads n= 21 s=11 excess +0.52pp CI[-5.43,+6.65] P(>0)=0.545 | ws-roll n=15 s=5 prec 13.33% vs 11.62% z= +1.0
+[main    ] V1 edits n= 49 s=23 excess +1.82pp CI[-0.66,+4.28] P(>0)=0.930 | ws-roll n=38 s=12 prec  8.42% vs  6.89% z= +1.6
+[main    ] V2 reads n= 21 s=11 excess +2.76pp CI[-5.13,+11.22] P(>0)=0.677 | ws-roll n=15 s=5 prec 13.33% vs 11.57% z= +1.0
+[main    ] V2 edits n= 49 s=23 excess +2.29pp CI[-1.06,+5.93] P(>0)=0.909 | ws-roll n=38 s=12 prec  7.89% vs  6.47% z= +1.4
+[main    ] V3 reads n= 21 s=11 excess +2.60pp CI[-0.77,+6.33] P(>0)=0.910 | ws-roll n=15 s=5 prec  6.40% vs  5.39% z= +0.9
+[main    ] V3 edits n= 49 s=23 excess +1.43pp CI[-0.10,+3.54] P(>0)=0.962 | ws-roll n=38 s=12 prec  3.57% vs  2.75% z= +1.5
+[main    ] V4 reads n= 21 s=11 excess +2.80pp CI[-0.57,+6.27] P(>0)=0.921 | ws-roll n=15 s=5 prec  5.83% vs  4.71% z= +0.9
+[main    ] V4 edits n= 49 s=23 excess +1.50pp CI[+0.02,+3.40] P(>0)=0.977 | ws-roll n=38 s=12 prec  3.25% vs  2.47% z= +1.4
+[main    ] V5 reads n= 21 s=11 excess +3.34pp CI[-1.05,+8.35] P(>0)=0.897 | ws-roll n=15 s=5 prec  8.33% vs  7.49% z= +0.5
+[main    ] V5 edits n= 49 s=23 excess +1.37pp CI[-0.55,+3.52] P(>0)=0.896 | ws-roll n=38 s=12 prec  4.34% vs  3.35% z= +1.2
+[main    ] V6 reads n= 21 s=11 excess +3.54pp CI[-0.87,+7.90] P(>0)=0.929 | ws-roll n=15 s=5 prec  7.00% vs  6.15% z= +0.5
+[main    ] V6 edits n= 49 s=23 excess +1.05pp CI[-0.54,+2.98] P(>0)=0.881 | ws-roll n=38 s=12 prec  3.29% vs  2.57% z= +0.9
+
+[reviewer] V0 reads n= 49 s=10 excess +4.33pp CI[+2.26,+6.31] P(>0)=1.000 | ws-roll n=45 s=6 prec  6.61% vs  3.22% z= +5.6
+[reviewer] V0 edits n= 36 s= 9 excess +2.73pp CI[+0.42,+4.04] P(>0)=0.996 | ws-roll n=33 s=6 prec  4.60% vs  2.28% z= +3.9
+[reviewer] V1 reads n= 49 s=10 excess +5.21pp CI[+0.50,+8.54] P(>0)=0.991 | ws-roll n=45 s=6 prec  8.89% vs  4.60% z= +3.7
+[reviewer] V1 edits n= 36 s= 9 excess +5.29pp CI[+0.93,+9.27] P(>0)=0.978 | ws-roll n=33 s=6 prec  7.88% vs  4.08% z= +3.5
+[reviewer] V2 reads n= 49 s=10 excess +4.97pp CI[+1.15,+8.17] P(>0)=0.996 | ws-roll n=45 s=6 prec  8.00% vs  3.84% z= +3.8
+[reviewer] V2 edits n= 36 s= 9 excess +4.75pp CI[+0.00,+7.74] P(>0)=0.970 | ws-roll n=33 s=6 prec  6.67% vs  3.40% z= +2.8
+[reviewer] V3 reads n= 49 s=10 excess +4.86pp CI[+1.81,+8.32] P(>0)=1.000 | ws-roll n=45 s=6 prec  6.18% vs  2.83% z= +5.0
+[reviewer] V3 edits n= 36 s= 9 excess +2.70pp CI[+0.41,+5.14] P(>0)=0.998 | ws-roll n=33 s=6 prec  3.64% vs  1.66% z= +3.2
+[reviewer] V4 reads n= 49 s=10 excess +4.41pp CI[+1.97,+7.13] P(>0)=1.000 | ws-roll n=45 s=6 prec  5.49% vs  2.46% z= +5.0
+[reviewer] V4 edits n= 36 s= 9 excess +2.19pp CI[+0.43,+3.80] P(>0)=0.995 | ws-roll n=33 s=6 prec  2.81% vs  1.13% z= +2.8
+[reviewer] V5 reads n= 49 s=10 excess +3.91pp CI[+0.31,+7.88] P(>0)=0.989 | ws-roll n=45 s=6 prec  5.78% vs  3.11% z= +2.7
+[reviewer] V5 edits n= 36 s= 9 excess +3.41pp CI[+0.34,+6.79] P(>0)=0.980 | ws-roll n=33 s=6 prec  4.24% vs  2.09% z= +2.4
+[reviewer] V6 reads n= 49 s=10 excess +2.69pp CI[+0.47,+4.89] P(>0)=0.990 | ws-roll n=45 s=6 prec  4.00% vs  2.38% z= +2.0
+[reviewer] V6 edits n= 36 s= 9 excess +1.58pp CI[+0.00,+3.37] P(>0)=0.974 | ws-roll n=33 s=6 prec  1.82% vs  0.88% z= +1.5
+
+[fixer   ] V0 reads n= 48 s= 6 excess +2.13pp CI[+0.28,+6.14] P(>0)=0.980 | ws-roll n=47 s=5 prec  5.06% vs  3.49% z= +4.4
+[fixer   ] V0 edits n= 38 s= 5 excess +0.15pp CI[-0.19,+0.80] P(>0)=0.882 | ws-roll n=37 s=4 prec  1.55% vs  1.34% z= +0.9
+[fixer   ] V1 reads n= 48 s= 6 excess +7.47pp CI[+5.31,+13.15] P(>0)=1.000 | ws-roll n=47 s=5 prec 11.06% vs  5.71% z= +6.4
+[fixer   ] V1 edits n= 38 s= 5 excess +2.11pp CI[-1.44,+5.77] P(>0)=0.922 | ws-roll n=37 s=4 prec  3.78% vs  2.42% z= +2.4
+[fixer   ] V2 reads n= 48 s= 6 excess +7.77pp CI[+5.67,+14.95] P(>0)=1.000 | ws-roll n=47 s=5 prec 11.06% vs  5.85% z= +6.3
+[fixer   ] V2 edits n= 38 s= 5 excess +2.22pp CI[-1.20,+6.49] P(>0)=0.923 | ws-roll n=37 s=4 prec  3.78% vs  2.41% z= +2.5
+[fixer   ] V3 reads n= 48 s= 6 excess +3.23pp CI[+0.19,+13.76] P(>0)=1.000 | ws-roll n=47 s=5 prec  4.25% vs  2.80% z= +2.4
+[fixer   ] V3 edits n= 38 s= 5 excess -0.14pp CI[-0.38,+1.11] P(>0)=0.273 | ws-roll n=37 s=4 prec  0.32% vs  0.50% z= -0.7
+[fixer   ] V4 reads n= 48 s= 6 excess +3.15pp CI[+0.11,+13.78] P(>0)=0.992 | ws-roll n=47 s=5 prec  4.07% vs  2.49% z= +2.4
+[fixer   ] V4 edits n= 38 s= 5 excess -0.05pp CI[-0.29,+1.32] P(>0)=0.339 | ws-roll n=37 s=4 prec  0.36% vs  0.46% z= -0.5
+[fixer   ] V5 reads n= 48 s= 6 excess +4.90pp CI[+1.21,+17.83] P(>0)=1.000 | ws-roll n=47 s=5 prec  6.06% vs  3.84% z= +2.8
+[fixer   ] V5 edits n= 38 s= 5 excess -0.02pp CI[-0.46,+2.97] P(>0)=0.361 | ws-roll n=37 s=4 prec  0.54% vs  0.98% z= -1.0
+[fixer   ] V6 reads n= 48 s= 6 excess +4.19pp CI[+0.66,+16.79] P(>0)=1.000 | ws-roll n=47 s=5 prec  5.32% vs  3.35% z= +2.5
+[fixer   ] V6 edits n= 38 s= 5 excess +0.45pp CI[-0.41,+6.31] P(>0)=0.659 | ws-roll n=37 s=4 prec  1.08% vs  1.18% z= -0.2
+
+[all     ] V0 reads n=118 s=23 excess +3.26pp CI[+1.80,+5.07] P(>0)=1.000 | ws-roll n=108 s=13 prec  6.37% vs  3.82% z= +7.9
+[all     ] V0 edits n=123 s=33 excess +1.50pp CI[+0.50,+2.51] P(>0)=0.997 | ws-roll n=111 s=21 prec  3.99% vs  2.73% z= +5.0
+[all     ] V1 reads n=118 s=23 excess +5.40pp CI[+2.84,+7.85] P(>0)=0.999 | ws-roll n=108 s=13 prec 10.37% vs  5.72% z= +7.1
+[all     ] V1 edits n=123 s=33 excess +3.05pp CI[+1.10,+5.17] P(>0)=0.999 | ws-roll n=111 s=21 prec  6.85% vs  4.51% z= +4.5
+[all     ] V2 reads n=118 s=23 excess +5.79pp CI[+3.38,+8.57] P(>0)=1.000 | ws-roll n=108 s=13 prec 10.00% vs  5.36% z= +7.3
+[all     ] V2 edits n=123 s=33 excess +3.10pp CI[+0.98,+5.24] P(>0)=0.997 | ws-roll n=111 s=21 prec  6.31% vs  4.05% z= +4.3
+[all     ] V3 reads n=118 s=23 excess +4.05pp CI[+1.59,+7.33] P(>0)=1.000 | ws-roll n=108 s=13 prec  5.31% vs  2.74% z= +6.3
+[all     ] V3 edits n=123 s=33 excess +1.49pp CI[+0.30,+2.99] P(>0)=0.998 | ws-roll n=111 s=21 prec  2.49% vs  1.60% z= +3.4
+[all     ] V4 reads n=118 s=23 excess +3.85pp CI[+1.51,+6.89] P(>0)=1.000 | ws-roll n=108 s=13 prec  4.87% vs  2.38% z= +6.1
+[all     ] V4 edits n=123 s=33 excess +1.37pp CI[+0.36,+2.67] P(>0)=0.999 | ws-roll n=111 s=21 prec  2.15% vs  1.33% z= +3.4
+[all     ] V5 reads n=118 s=23 excess +4.42pp CI[+1.72,+7.78] P(>0)=1.000 | ws-roll n=108 s=13 prec  6.20% vs  3.60% z= +4.4
+[all     ] V5 edits n=123 s=33 excess +1.71pp CI[+0.15,+3.80] P(>0)=0.991 | ws-roll n=111 s=21 prec  3.11% vs  2.16% z= +2.4
+[all     ] V6 reads n=118 s=23 excess +3.62pp CI[+1.54,+6.32] P(>0)=1.000 | ws-roll n=108 s=13 prec  4.95% vs  2.86% z= +3.8
+[all     ] V6 edits n=123 s=33 excess +1.16pp CI[+0.10,+2.49] P(>0)=0.987 | ws-roll n=111 s=21 prec  2.21% vs  1.60% z= +1.8
+
+
+## VERDICT (rule from section 1.7)
+main group scorable at W30 (n>=30 reads and edits for V0): False  -> verdict-bearing group: all
+all V0 (as served): clears=True  z(prec) reads/edits = [10.282637140137505, 5.719974163983508]
+all V1 (first 5 as served): clears=True  z(prec) reads/edits = [6.997957657567624, 4.9253803836327]
+all V2 (top 5 by pmi_bits): clears=True  z(prec) reads/edits = [8.22728686664589, 5.243379052462091]
+all V3 (6 hubs removed): clears=True  z(prec) reads/edits = [10.20556357369811, 5.059089973727076]
+all V4 (12 hubs removed): clears=True  z(prec) reads/edits = [9.752672868614345, 5.122215815546528]
+all V5 (6 hubs removed, top 5 by pmi): clears=True  z(prec) reads/edits = [7.739484607493377, 3.777760092964874]
+all V6 (12 hubs removed, top 5 by pmi): clears=False  z(prec) reads/edits = [7.159331922040923, 2.8086255766867927]

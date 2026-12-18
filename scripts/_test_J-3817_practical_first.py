@@ -17,7 +17,7 @@ def check(n, c):
 tmp = Path(tempfile.mkdtemp())
 with mock.patch.object(pl, "_STATE", tmp / "s.json"), mock.patch.object(pl, "_LOG", tmp / "l.jsonl"), \
      mock.patch.object(pl, "_pick", lambda rung: pl._BY_ID["bowline_loop"]), mock.patch.object(pl, "_object_rooms", lambda o: {}):
-    check("flag defaults False", pl.PRACTICAL_FIRST is False)
+    check("flag is True (J-4332 flip, restart-gated)", pl.PRACTICAL_FIRST is True)
     check("default: slot 1 before any firing", pl.slot_today() == 1)
     with mock.patch.object(pl, "PRACTICAL_FIRST", True):
         check("firing 1 is practical", pl.practical_first_phase() == "practical")

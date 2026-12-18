@@ -1,0 +1,47 @@
+diff --git a/core/scholar.py b/core/scholar.py
+index 057abe91..bdaade3c 100644
+--- a/core/scholar.py
++++ b/core/scholar.py
+@@ -151,9 +151,9 @@ def backoff_record(question: str, failed: bool) -> None:
+ # Past the cap, memo_peek is False and memo_lookup is None for that question, and a "monologue" consult_sync returns None
+ # WITHOUT calling the model (logged "memo_capped"), so the cap never turns saved calls into real ones. The stored answer is
+ # kept and is served again once the hour has rolled. Other callers are untouched. Per-process; fail-open (a failure here
+-# means no cap). On when DEEPMEM_FEED_CAP_ON is True or env NASCENCE_DEEPMEM_FEED_CAP is set (read per call); default OFF;
+-# restart-gated either way.
+-DEEPMEM_FEED_CAP_ON = False
++# means no cap). On when DEEPMEM_FEED_CAP_ON is True or env NASCENCE_DEEPMEM_FEED_CAP is set (read per call);
++# restart-gated either way. J-5150 (2026-11-29): turned ON per D-1075; set False here to turn the cap off again.
++DEEPMEM_FEED_CAP_ON = True
+ DEEPMEM_FEED_CAP_PER_HOUR = 10
+ DEEPMEM_FEED_CAP_WINDOW_S = 3600.0
+ DEEPMEM_FEED_CAP_MAXKEYS = 256
+diff --git a/scripts/_test_j5062_deepmem_feed_cap.py b/scripts/_test_j5062_deepmem_feed_cap.py
+index a51a41cd..04ee662e 100644
+--- a/scripts/_test_j5062_deepmem_feed_cap.py
++++ b/scripts/_test_j5062_deepmem_feed_cap.py
+@@ -1,4 +1,4 @@
+-"""J-5062 (D-1075): with NASCENCE_DEEPMEM_FEED_CAP on, one stored deep-memory answer is fed to the idle thought at most
++"""J-5062 (D-1075): with the feed cap on (module flag DEEPMEM_FEED_CAP_ON, shipped True since J-5150, or env NASCENCE_DEEPMEM_FEED_CAP), one stored deep-memory answer is fed to the idle thought at most
+ DEEPMEM_FEED_CAP_PER_HOUR times per normalised question per rolling hour, and a capped question makes no model call; off
+ (default) nothing changes. Temp log path; urlopen is replaced by a tripwire; the clock is a fake."""
+ import json, os, sys, tempfile
+@@ -34,7 +34,10 @@ with tempfile.TemporaryDirectory() as d:
+     ans = ("On Adelie penguin", "Adelie penguins are black on the back and head and white on the belly, with a white ring round the eye. " * 6)
+     check("default cap is 10 per hour", N == 10 and sc.DEEPMEM_FEED_CAP_WINDOW_S == 3600.0)
+ 
+-    # flag OFF (default): unlimited, unchanged
++    # J-5150: the module flag ships ON (D-1075). Checked here, then set off so the off-path checks below still mean "off".
++    check("module flag ships ON (J-5150, D-1075)", sc.DEEPMEM_FEED_CAP_ON is True and sc.deepmem_feed_cap_on())
++    sc.DEEPMEM_FEED_CAP_ON = False
++    # flag OFF: unlimited, unchanged
+     os.environ.pop("NASCENCE_DEEPMEM_FEED_CAP", None)
+     os.environ.pop("NASCENCE_DEEPMEM_MEMO_ONLY", None)
+     sc._memo_store(q, ans)
+@@ -90,7 +93,6 @@ with tempfile.TemporaryDirectory() as d:
+     os.environ.pop("NASCENCE_DEEPMEM_MEMO_ONLY", None)
+     os.environ.pop("NASCENCE_DEEPMEM_FEED_CAP", None)
+     check("flag off again: not capped", not sc.feed_capped(q3))
+-    check("module flag ships OFF", sc.DEEPMEM_FEED_CAP_ON is False)
+     sc.DEEPMEM_FEED_CAP_ON = True
+     check("module flag alone turns the cap on", sc.deepmem_feed_cap_on() and sc.feed_capped(q3))
+     sc.DEEPMEM_FEED_CAP_ON = False

@@ -9,6 +9,7 @@ from core import deliberation as D  # noqa: E402
 assert Path(D.__file__).resolve().parent.parent == ROOT, "imported the wrong tree"
 
 assert D.DELIBERATE_PROB == 0.25, D.DELIBERATE_PROB
+D.ENABLED = True   # D-1217 step c (2026-12-10) ships ENABLED False; this test checks the pulse logic as if it were on
 
 tmp = Path(tempfile.mkdtemp(prefix="j3149_"))
 D._DATA_DIR = tmp

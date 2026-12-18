@@ -134,6 +134,7 @@ with tempfile.TemporaryDirectory() as td:
     check("status clear when scores vary and picks differ", st3["defeater"] == "clear", st3)
     check("status empty file", cp.status(Path(td) / "nope.jsonl") == {"rows": 0})
 
+cp.JUDGE_AT_NIGHT = False    # section 9 is the judge-at-once path; the night path is _test_J-6089
 # 9. shadow_spawn: returns at once, drops on <2 candidates, single-flight, no loop -> False
 check("spawn: no running loop -> False, no raise", cp.shadow_spawn(cands, cands[0], PROMPT) is False)
 check("spawn: inflight cleared after loop error", cp._inflight is False)

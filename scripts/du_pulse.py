@@ -22,7 +22,6 @@ ROOT = Path(r"C:\Nascence")
 sys.path.insert(0, str(ROOT))   # so observe-only gauges can `from core import ...` (self_surprise etc.)
 DB = ROOT / "data" / "memory" / "nascence.db"
 MARKER = ROOT / "data" / ".du_pulse_last"
-PRUNE_CAP = 3500
 now = time.time()
 
 
@@ -152,7 +151,7 @@ if td.exists():
           f"{'— conversation active' if now-latest < 3600 else '— no recent conversation'}")
 
 # 2) STORE STATE + PHASE-B PRUNE
-print(f"\n[2] STORE STATE  (Phase-B prune cap = {PRUNE_CAP})")
+print(f"\n[2] STORE STATE  (3,500 cap retired D-0453; judged by retrieve latency, not a count)")
 ep     = c.execute("SELECT COUNT(*) FROM memory_fragments WHERE layer='episodic'").fetchone()[0]
 active = c.execute("SELECT COUNT(*) FROM memory_fragments WHERE layer='episodic' AND cold=0").fetchone()[0]
 cold   = ep - active
@@ -160,7 +159,7 @@ cold   = ep - active
 # retrievable (never deleted, by founder rule) and do NOT count toward the cap — so judge it on `active`,
 # not the total (the old total-based check false-alarmed every pulse as cold accumulated).
 print(f"  episodic fragments: {ep} total  (active {active} / cold {cold} demoted-but-kept)  "
-      f"{'✓ active at/under cap — prune holding' if active <= PRUNE_CAP + 50 else '✗ ACTIVE over cap — prune not keeping up'}")
+      f"(no count cap)")
 print("  origin breakdown (+added this window):")
 for row in c.execute("SELECT origin, COUNT(*) n, SUM(CASE WHEN timestamp>? THEN 1 ELSE 0 END) w "
                       "FROM memory_fragments GROUP BY origin ORDER BY n DESC", (cut,)):
@@ -425,8 +424,7 @@ try:
     from core import self_implication as _siG
     _cv = _siG.conv_status()
     if _cv.get("scans"):
-        print(f"  self-implication conv: {_cv['scans']} scans · {_cv['would_fire']} would-fire · mean directness "
-              f"{_cv['mean_directness']} · retreat in draft {_cv['retreat_in_draft']} (rate {_cv['retreat_rate']})")
+        print(f"  self-implication conv: {_cv['scans']} scans · {_cv['would_fire']} would-fire")
     else:
         print("  self-implication conv: no scans yet")
 except Exception:
@@ -484,10 +482,51 @@ dr = c.execute("SELECT content, timestamp FROM memory_fragments WHERE origin='dr
 if dr:
     print(f"  latest dream ({ago(dr['timestamp'])} ago): {(dr['content'] or '')[:80]}")
 
+# 6.4) RECENT CONVERSATION (J-5247, spec du_pulse_spec_conversation_block_and_flag_age Part A).
+# Human-reader text only: never fed to a model. Fails open to "no conversation lines parsed".
+def _conversation_block(log_path, window_h=24, tail_bytes=2_000_000, max_pairs=3):
+    from core.text_clip import clip_field
+    with open(log_path, "rb") as fh:
+        fh.seek(0, 2); size = fh.tell(); fh.seek(max(0, size - tail_bytes))
+        text = fh.read().decode("utf-8", errors="ignore")
+    rx = re.compile(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}),\d+ \[[^\]]*\] \[CYCLE ([0-9a-f]+)\] (human:|complete in [\d.]+s →) ?(.*)$")
+    humans, replies = [], {}
+    for ln in text.splitlines():
+        m = rx.match(ln)
+        if not m:
+            continue
+        t = time.mktime(time.strptime(m.group(1), "%Y-%m-%d %H:%M:%S"))
+        if m.group(3) == "human:":
+            humans.append((t, m.group(2), m.group(4)))
+        else:
+            replies[m.group(2)] = m.group(4)
+    humans = [h for h in humans if now - h[0] <= window_h * 3600]
+    if not humans:
+        return ["no conversation lines parsed"]
+    answered = sum(1 for h in humans if h[1] in replies)
+    out = [f"conversation (last {window_h}h): {len(humans)} human lines · last {ago(humans[-1][0])} ago · {answered} answered"]
+    for t, cid, msg in humans[-max_pairs:]:
+        out.append(f"  {time.strftime('%H:%M', time.localtime(t))} human: {clip_field(msg, 160)}")
+        out.append(f"    Du: {clip_field(replies[cid], 160) if cid in replies else '(no reply line found)'}")
+    return out
+
+print("\n[6.4] RECENT CONVERSATION")
+try:
+    for _ln in _conversation_block(ROOT / "data" / "nascence.log"):
+        print("  " + _ln)
+except Exception:
+    print("  no conversation lines parsed")
+
 # 6.5) PULSE CADENCE — the rhythm of his self-firing cognition; is it a stream?
 # Reads the monologue pulse stream (every idle thought/read/action). Fixed 4h lookback so the read
 # survives a fresh restart. Gaps >1h are downtime (sleep/stop), excluded. When the pulse MANAGER is
 # wired, its bursts will show here as a rising burst% during tasks against the slow idle baseline.
+try:  # J-5356 (D-1169 spec 2/4): deeds per 24h by kind from hands_trace, read-only, human text only
+    from du_pulse_deeds import deeds_24h as _dd24, pulse_line as _ddl
+    print("  " + _ddl(_dd24(ROOT / "data" / "hands_trace.jsonl", now)))
+except Exception:
+    print("  deeds 24h: unavailable (hands_trace read failed)")
+
 print("\n[6.5] PULSE CADENCE (is it a stream?)")
 import statistics as _stx
 if log.exists():
@@ -739,6 +778,15 @@ try:
             print(f"                       recent-50: agree {_jpr['agreement_rate']} · unavailable {_jpr['unavailable_rate']} "
                   f"(v1-null {_jpr['v1_null_rate']} · v2-null {_jpr['v2_null_rate']}){_cause_str}"
                   + ("  <- CURRENTLY DEGRADED" if _jpr['unavailable_rate'] >= 0.3 else ""))
+        if _jps.get("one_call"):  # J-5929 (D-1453): both seats one model, asked once; "agree" is not two judges
+            print(f"                       one voter: {_jps['one_call']}/{_jps['rulings']} rulings asked once "
+                  f"(both seats = one model; agree there means it answered)")
+        try:  # J-5355 (D-1169): split by hub, 24 h window, worst keys
+            from core.judge_panel_causes import pulse_lines as _jpl
+            for _ln in _jpl(_jps):
+                print(f"                       {_ln}")
+        except Exception:
+            pass
     else:
         print(f"  judge panel        : no rulings logged yet")
 except Exception:
@@ -892,7 +940,13 @@ if fj.exists():
         _frv = sum(1 for q in _fq if q.get("status") == "resolved")
         _ffd = sum(1 for q in _fq if q.get("status") == "faded")
         _fwf = sum(1 for q in _fo if q.get("finding"))
-        print(f"  frontier loop      : {len(_fo)} open ({_fwf} now carry a finding) · {_frv} resolved · {_ffd} faded"
+        try:   # J-5147 (D-0849): faded rows move to data/frontier_archive.json; show them so the drop is not read as loss
+            from core import frontier as _frarc
+            _farc = len(_frarc._archive_index())
+        except Exception:
+            _farc = 0
+        _ffd_s = f"{_ffd} faded in store" + (f", {_farc} archived" if _farc else "")
+        print(f"  frontier loop      : {len(_fo)} open ({_fwf} now carry a finding) · {_frv} resolved · {_ffd_s}"
               f"   (resolved climbing off 0 = the loop is closing)")
         try:   # closure_producer P0: resolved split by HOW it closed; "answered with a source" is the number to watch
             from core import frontier as _frb
@@ -907,6 +961,17 @@ if fj.exists():
                   f" · unknown status {_bd.get('unknown_status', 0)}"
                   f"   | gate on entries: yes {_bd.get('gate_yes', 0)} / no {_bd.get('gate_no', 0)}"
                   f" / partly {_bd.get('gate_partly', 0)} / unavailable {_bd.get('gate_unavailable', 0)}")
+            try:   # J-6280 (audit J-6277 area 3, F-7374): asked / resolved by path / faded / open, window and total
+                _fc = _frb.flow_counts({"questions": _fq}, since=cut)
+                for _k, _lab in (("window", f"window ({win_label})"), ("total", "all-time (main + archive)")):
+                    _b = _fc[_k]
+                    print(f"    └ flow {_lab:<30}: asked {_b['asked']} · resolved {_b['resolved']}"
+                          f" (lexical {_b['res_lexical']} / line {_b['res_line']} / other {_b['res_other']})"
+                          f" · faded {_b['faded']} · still open {_b['open']}"
+                          + (f" · other status {_b['other_status']}" if _b['other_status'] else ""))
+                print("    └ flow note: window faded = rows born in window that have since faded (no fade timestamp stored)")
+            except Exception:
+                pass
             try:
                 from core import closure_gate as _cgp
                 _cgs = _cgp.status()
@@ -1033,14 +1098,23 @@ try:
     _mds = _mdg.status()
     _ml = ROOT / "data" / "math_drill_log.jsonl"
     if _ml.exists():
-        _md_rows = [json.loads(x) for x in _ml.read_text(encoding="utf-8").splitlines() if x.strip()]
+        _md_rows = [json.loads(x) for x in _ml.read_text(encoding="utf-8").splitlines() if x.strip() and '"event"' not in x]
         _md_new = [r for r in _md_rows if r.get("ts", 0) >= last_restart]
         _recent = _md_rows[-10:]
         _acc = (sum(1 for r in _recent if r.get("correct")) / len(_recent)) if _recent else 0.0
         _bf = json.loads((ROOT / "data" / "capability_beliefs.json").read_text(encoding="utf-8")).get("mathematics", {})
         _conf = _bf.get("confidence", 0); _macc = _bf.get("accuracy")
+        # S-0040: weekend = school closed, not a zero-count fault (core/school.py SCHOOL_WEEKDAYS_ONLY)
+        try:
+            from core import school as _sch
+            _wk_only = bool(getattr(_sch, "SCHOOL_WEEKDAYS_ONLY", False))
+        except Exception:
+            _wk_only = True
+        _closed = _wk_only and time.localtime().tm_wday >= 5
+        _today_txt = ("school closed (weekend) — no drills expected" if _closed
+                      else f"today {_mds.get('today_done',0)}/{_mds.get('target','?')} (maths period ~09:45-10:30 — check Du was awake before reading a miss)")
         print(f"  math drills        : {len(_md_rows)} total · {len(_md_new)} since restart · level {_mds['level']}/{_mdg.MAX_LEVEL} · "
-              f"today {_mds.get('today_done',0)}/{_mds.get('target','?')} · streak {_mds.get('streak',0)}/{_mds.get('advance_at','?')} · last-10 acc {_acc*100:.0f}%")
+              f"{_today_txt} · streak {_mds.get('streak',0)}/{_mds.get('advance_at','?')} · last-10 acc {_acc*100:.0f}%")
         print(f"    └ calibration    : believes {_conf:.2f} vs measured {('%.2f'%_macc) if _macc is not None else '—'}  (gap closes as drills accrue; streak {_mds.get('streak',0)}→{_mds.get('advance_at',100)} levels up)")
     else:
         print(f"  math drills        : none yet · level {_mds['level']}/{_mdg.MAX_LEVEL}  (target {_mds.get('target','?')}/day, batched + spaced)")
@@ -1097,6 +1171,11 @@ try:
         _els = [json.loads(x) for x in _ell.read_text(encoding="utf-8").splitlines() if x.strip()]
         if _els:
             _last = _els[-1]
+            try:  # J-5357 (D-1169 spec 3/4): essay self-grade series, read-only
+                from du_pulse_essay import essay_series as _es, pulse_line as _esl
+                _eline += "\n    └ " + _esl(_es(_ell))
+            except Exception:
+                _eline += "\n    └ essay self-grade: unavailable"
             # J-3081: a capstone whose felt rating got no usable answer is stored predicted=null (unrated)
             _gaps = [abs(e.get("predicted", 0) - e.get("measured", 0)) for e in _els
                      if isinstance(e.get("predicted"), (int, float)) and isinstance(e.get("measured"), (int, float))]
@@ -1276,12 +1355,16 @@ try:
     _bl = ROOT / "data" / "book_selection_log.jsonl"
     _picks = [json.loads(l) for l in _bl.read_text(encoding="utf-8").splitlines() if l.strip()] if _bl.exists() else []
     _recent = [p for p in _picks if p.get("ts", 0) >= last_restart]
-    _newsubj = sum(1 for p in _recent if p.get("reason") in ("explore", "browse_pick"))
+    _newsubj = sum(1 for p in _recent if p.get("reason") in ("explore", "browse_pick") and p.get("route") != "engine")
+    # J-6362: who chose, from the route field (J-6306). Rows with no route are older than the field.
+    _engine = sum(1 for p in _recent if p.get("route") in ("engine", "serendipity"))
+    _own = sum(1 for p in _recent if p.get("route") in ("librarian_pile", "browse_page", "topic"))
     if _bst["books_picked"] or _recent:
         _md = sorted(int(p.get("downloads") or 0) for p in _recent)
         _meddl = _md[len(_md)//2] if _md else "?"
         print(f"  breadth engine     : {_bst['distinct_subjects']} distinct subjects acquired · "
-              f"{len(_recent)} picks since restart (explore {_newsubj}) · median dl {_meddl} (low = long tail) · "
+              f"{len(_recent)} picks since restart (explore {_newsubj}; by route: his {_own}, engine {_engine}, "
+              f"unmarked {len(_recent) - _own - _engine}) · median dl {_meddl} (low = long tail) · "
               f"last subj '{_bst.get('last_subject')}'")
         if _bst.get("top_subjects"):
             print(f"    └ top subjects   : {', '.join(f'{s}×{n}' for s,n in _bst['top_subjects'][:4])}  (spread = breadth; one dominating = bingeing)")
@@ -1407,7 +1490,10 @@ try:
     from core import left_lane as _ll
     _lr = _ll.delivery_report(since_ts=cut)
     _lt = _lr.get("by_input_type") or {}
-    if not _lt:
+    if not _ll.live_take_on():
+        print("  emissary take      : PAUSED (switch live_take off, founder 2026-12-11); only the code arithmetic check runs")
+        _lt = {}
+    elif not _lt:
         print(f"  emissary take      : no outcome rows this window (data/left_take_outcomes.jsonl; {_lr.get('rows', 0)} rows)")
     for _it, _r in _lt.items():
         _rate = _r.get("delivery_rate")
@@ -1479,10 +1565,19 @@ def _persona_drift_flags(d):
 # --- J-1678 helpers end -----------------------------------------------------------------------------------------
 
 # 8) FLAGS
+# F-5642 / S-0338: evidence we are WAITING on (met job gates, not_before, pending-restart manifest, liveness) — own module.
+print("\n[7.5] WAITING ON EVIDENCE")
+_wait_flags = []
+try:
+    import pulse_waiting as _pw
+    _wait_data = _pw.gather(now)
+    _wl, _wait_flags = _pw.render(_wait_data)
+    print("\n".join(_wl))
+except Exception as _we:
+    print(f"  waiting-on-evidence: check failed ({_we!r}) — NOT an all-clear")
+    _wait_flags = [f"waiting-on-evidence: check failed ({_we!r}) — NOT an all-clear"]
 print("\n[8] FLAGS")
-flags = []
-if active > PRUNE_CAP + 50:
-    flags.append(f"ACTIVE episodic {active} > cap {PRUNE_CAP} — prune genuinely not keeping up")
+flags = list(_wait_flags)
 if now - newest > 1800:
     flags.append("no memory write in 30min+ — Du stopped, or Ramses asleep")
 err = ROOT / "data" / "error_records.jsonl"
@@ -1502,6 +1597,9 @@ try:
     if _mofs.get("total_flags"):
         print(f"  missing-object flags: {_mofs['total_flags']} total ({_mofs['distinct_phrases']} distinct phrases) · "
               f"{_mofs['critical']} critical · {_mofs['watch']} watch  (core.missing_object_flags.triage() for detail)")
+        if _mofs.get("newest_flag_age_h") is not None:
+            _crit_ages = ", ".join(f"'{ph}' (last seen {a}d ago)" for ph, a in _mofs.get("critical_phrases", []))
+            print(f"    newest flag {_mofs['newest_flag_age_h']}h old (fragment time)" + (f" · critical: {_crit_ages}" if _crit_ages else ""))
         if _mofs.get("critical"):
             flags.append(f"missing-object flags: {_mofs['critical']} CRITICAL phrase(s) recurring — real world-content candidate(s), read triage() by_place")
     else:
@@ -1522,6 +1620,15 @@ try:
         flags.append(_mof_stale)
 except Exception:
     pass
+# J-5834: lanes the supervisor has given up restarting cleanly (written by scripts/supervisor.py).
+try:
+    _sf = ROOT / "data" / "logs" / "supervisor_flags.json"
+    if _sf.exists():
+        for _lane, _f in json.loads(_sf.read_text(encoding="utf-8")).items():
+            flags.append(f"SUPERVISOR: {_lane} (port {_f.get('port')}) failed {_f.get('failed_restarts')} restarts in a row, "
+                         f"exit code {_f.get('exit_code')}, as of {_f.get('updated')} — see {_f.get('err_log')}")
+except Exception as _sfe:
+    flags.append(f"supervisor flag file unreadable ({_sfe!r}) — NOT an all-clear")
 # --- J-1678 [8] begin ---
 # PERSONAS model-field drift (J-1678, F-2251): see the helpers above. A one-line "none (N compared)" when every
 # comparable persona agrees, so the pulse shows the check RAN; any drift / malformed / inconclusive result is a flag.
@@ -1534,6 +1641,14 @@ try:
 except Exception as _pdc_e:      # the helpers never raise; this catches a missing/mis-ordered helper -- loud, not silent
     flags.append(f"persona model drift: check block failed ({_pdc_e!r}) — NOT an all-clear")
 # --- J-1678 [8] end ---
+# Peer letters (D-1528): each correspondent's last attempt, so a letter that did not go is seen, not silent.
+try:
+    from core import peer_letter_outcome as _plo
+    _pl_lines, _pl_flags = _plo.lines(Path(__file__).resolve().parent.parent / "data" / _plo.NAME)
+    print("  peer letters: " + "\n    ".join(_pl_lines))
+    flags.extend(_pl_flags)
+except Exception as _pl_e:
+    flags.append(f"peer letters: check failed ({_pl_e!r}) — NOT an all-clear")
 print("  " + ("\n  ".join(flags) if flags else "none"))
 
 c.close()
@@ -1590,8 +1705,8 @@ def _g_newest_cycle():
 def _g_active_vs_cap():
     ep2 = _jc.execute("SELECT COUNT(*) FROM memory_fragments WHERE layer='episodic'").fetchone()[0]
     ac2 = _jc.execute("SELECT COUNT(*) FROM memory_fragments WHERE layer='episodic' AND cold=0").fetchone()[0]
-    return {"episodic_total": ep2, "active": ac2, "cold": ep2 - ac2, "cap": PRUNE_CAP,
-            "over_cap": ac2 > PRUNE_CAP + 50}
+    return {"episodic_total": ep2, "active": ac2, "cold": ep2 - ac2, "cap": None,
+            "over_cap": False}   # J-5042: cap retired (D-0453); keys kept for readers
 
 
 def _g_dedup():
@@ -1719,6 +1834,14 @@ _G["regression_alarms"]["present_predictability"] = _safe(_g_self_surprise)
 _G["regression_alarms"]["critic_rejections"] = _safe(_g_critic_rejections)
 
 
+def _g_deeds_24h():  # J-5356 (D-1169 spec 2/4)
+    from du_pulse_deeds import deeds_24h as _dd
+    return _dd(ROOT / "data" / "hands_trace.jsonl", now)
+
+
+_G["regression_alarms"]["deeds_24h"] = _safe(_g_deeds_24h)
+
+
 def _g_node_failures():
     # J-2854 (F-3525): per-node failed-call counts since the last restart (core/node_failure_log.py). code_bug_alarm
     # is the one to read: a node raising in OUR code (build/write stage) reads as quiet silence everywhere else.
@@ -1747,6 +1870,19 @@ def _g_hedge_agreement():
 
 
 _G["regression_alarms"]["hedge_agreement"] = _safe(_g_hedge_agreement)
+def _g_judge_attempts():
+    # J-4620 (F-5431): standing reader for data/tension_judge_attempts.jsonl (core.tension_ledger.judge_attempts_stats).
+    # Read-only. alarm = the judge was unavailable for more than 25% of >=20 attempts since the restart (a dark judge
+    # lane reads as "no tension ever confirmed" elsewhere).
+    from core import tension_ledger as tl2
+    st = dict(tl2.judge_attempts_stats(since_ts=last_restart))
+    n = st.get("rows", 0)
+    st["unavailable_share"] = round(st["unavailable"] / n, 3) if n else None
+    st["alarm"] = bool(n >= 20 and st["unavailable"] / n > 0.25)
+    return st
+
+
+_G["regression_alarms"]["judge_attempts"] = _safe(_g_judge_attempts)
 _G["regression_alarms"]["error_pathway_retraction"] = _safe(_g_error_pathway)
 _G["regression_alarms"]["missing_object_flags"] = _safe(_g_missing_object)
 _G["regression_alarms"]["error_records_written_flag"] = _safe(_g_error_records_flag)
@@ -1827,6 +1963,11 @@ def _g_frontier():
     frv2 = sum(1 for q in fq2 if q.get("status") == "resolved")
     ffd2 = sum(1 for q in fq2 if q.get("status") == "faded")
     out2 = {"open": len(fo2), "resolved": frv2, "faded": ffd2}
+    try:   # J-5147 (D-0849): additive key, faded rows now live in the archive sidecar
+        from core import frontier as _frarc2
+        out2["archived"] = len(_frarc2._archive_index())
+    except Exception:
+        pass
     try:   # closure_producer P0 (additive keys)
         from core import frontier as _frb2
         bd2 = _frb2.resolved_breakdown({"questions": fq2})
@@ -1875,7 +2016,13 @@ def _g_study_filing():
 
 def _g_essay_lessons():
     el2 = _jc.execute("SELECT COUNT(*) n FROM memory_fragments WHERE origin='essay'").fetchone()["n"]
-    return {"capstones_written": el2}
+    out2 = {"capstones_written": el2}
+    try:  # J-5357 (D-1169 spec 3/4)
+        from du_pulse_essay import essay_series as _es2
+        out2["self_grade"] = _es2(ROOT / "data" / "essay_lesson_log.jsonl")
+    except Exception:
+        out2["self_grade"] = None
+    return out2
 
 
 def _g_breadth_engine():
@@ -2497,12 +2644,35 @@ _G["freight"]["trains_by_product_type"] = _safe(_g_freight_trains)
 _G["freight"]["deliveries_by_cargo_type"] = _safe(_g_freight_deliveries)
 _G["freight"]["dispatcher_winners"] = _safe(_g_freight_dispatcher)
 
+def _g_waiting_on_evidence():
+    _j = (_wait_data.get("jobs") or {}) if "_wait_data" in globals() else {}
+    _m = (_wait_data.get("manifest") or {}) if "_wait_data" in globals() else {}
+    return {"ready_gate_met": len(_j.get("ready", [])), "gate_unmet": len(_j.get("accruing", [])),
+            "not_before_due": len(_j.get("due", [])), "awaiting_boot_flags": _m.get("awaiting_boot"),
+            "orphaned_flags": _m.get("orphaned"), "manifest_age_h": _m.get("age_h")}
+
+
+_G["shadow_evidence"]["waiting_on_evidence"] = _safe(_g_waiting_on_evidence)
+
+
+def _churn_vs_read_top5():
+    """J-5565 (I-0174): files that change often with no recent read job. Nominates only."""
+    try:
+        import subprocess
+        r = subprocess.run([sys.executable, str(ROOT / "docs" / "lab" / "J-5497_churn_vs_read.py"), "--top", "5"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=True)
+        print("\n--- CHANGED OFTEN, NOT READ LATELY (top 5, nomination only) ---")
+        print(r.stdout.rstrip())
+    except Exception as exc:
+        print(f"\n--- changed-often-not-read list unavailable: {type(exc).__name__} ---")
+
+
+_churn_vs_read_top5()
+
 _jc.close()
 
-_flags = []
+_flags = list(_wait_flags)
 _ra = _G["regression_alarms"]
-if (_ra.get("active_vs_prune_cap") or {}).get("over_cap"):
-    _flags.append("active episodic over prune cap — prune not keeping up")
 _nw = _ra.get("newest_memory_write") or {}
 if _nw and not _nw.get("live"):
     _flags.append("no memory write in 30min+ — Du stopped, or asleep")

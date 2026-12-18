@@ -29,7 +29,9 @@ def check(name, cond, info=""):
 
 V3 = fl._CONS_SYS_V3
 print("[1] V3 text")
-check("V3 is the live alias", fl.CONS_PROMPT_V3 is True and fl._CONS_SYS is V3)
+# J-4119: HARDEN_V2B appends _CONS_HARDEN to the live text, so the live alias is V3 plus that hardening (V3 stays the base)
+LIVE = V3 + (fl._CONS_HARDEN if fl.HARDEN_V2B else "")
+check("V3 is the live alias (plus the J-4119 hardening when HARDEN_V2B)", fl.CONS_PROMPT_V3 is True and fl._CONS_SYS == LIVE)
 check("V2 kept byte-for-byte for the revert", fl._CONS_SYS_V2.startswith("You are helping") and "<who or what" in fl._CONS_SYS_V2)
 check("V3 uses separate keys question_word / check_in", '"question_word"' in V3 and '"check_in"' in V3 and '"slot"' not in V3)
 check("V3 says a question word is never a topic and never memory/world/self",
@@ -72,7 +74,7 @@ def run(items):
 
 c = run([{"text": T, "question_word": "how", "check_in": "self"}])
 check("V3 keys read", c == [{"text": T, "slot": "how", "checkable": "self"}], str(c))
-check("stop sends V3", seen["system"] is V3)
+check("stop sends V3 (as the live text)", seen["system"] is fl._CONS_SYS and seen["system"].startswith(V3))
 c = run([{"text": T, "slot": "Why.", "checkable": "world"}])
 check("V2 keys still read (fallback)", c == [{"text": T, "slot": "why", "checkable": "world"}], str(c))
 c = run([{"text": T, "slot": "world", "checkable": "world"}])

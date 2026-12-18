@@ -27,6 +27,16 @@ RARE_P = 0.08                 # the rare-life tail, same odds spirit as the sens
 SCENE_P = 0.25                # ambient discovery lines stay occasional — richness by variety, not bloat
 
 
+def _gate(lines: list) -> list:
+    """J-4901 (F-5581): drop lines whose wording claims a world state that is not so (lamp light, lamp unlit). Flag NASCENCE_WORLD_STATE_GATE,
+    default off = the list back untouched. Subtractive only; fail-open."""
+    try:
+        from core import world_state_gate as _g
+        return _g.gate_lines(lines)
+    except Exception:
+        return lines
+
+
 def _load() -> None:
     global _LOADED
     if _LOADED:
@@ -169,7 +179,7 @@ def detail(location: str, target_text: str, phase: str, weather: str, season: st
         line = random.choice(spec["rare"])
         _record_look("detail", spec, "rare", phase, conds, line, len(spec["rare"]))
         return line
-    pool = [l for c, lines in spec["pools"].items() if c in conds for l in lines]
+    pool = _gate([l for c, lines in spec["pools"].items() if c in conds for l in lines])
     if not pool:
         return ""
     line = random.choice(pool)
@@ -185,7 +195,7 @@ def extra_pool(target_text: str, phase: str, weather: str, season: str, tide: st
     if not spec:
         return []
     conds = _conds(phase, weather, season, tide, wind)
-    return [l for c, lines in spec["pools"].items() if c in conds for l in lines]
+    return _gate([l for c, lines in spec["pools"].items() if c in conds for l in lines])
 
 
 def note_extra_pick(target_text: str, line: str, extras, phase: str, weather: str, season: str, tide: str = "",
@@ -221,7 +231,7 @@ def scene_extra(location: str, phase: str, weather: str, season: str, tide: str 
         return ""
     sc = _SCENE.get(location) or {}
     conds = _conds(phase, weather, season, tide, wind)
-    pool = [l for c, lines in sc.items() if _cond_ok(c, conds) for l in lines]
+    pool = _gate([l for c, lines in sc.items() if _cond_ok(c, conds) for l in lines])
     if not pool:
         return ""
     line = random.choice(pool)
@@ -239,7 +249,7 @@ def event_extra(location: str, phase: str, weather: str, season: str, tide: str 
     _load()
     evs = _EVENTS.get(location) or []
     conds = _conds(phase, weather, season, tide, wind)
-    pool = [l for c, l in evs if _cond_ok(c, conds)]
+    pool = _gate([l for c, l in evs if _cond_ok(c, conds)])
     return random.choice(pool) if pool else ""
 
 

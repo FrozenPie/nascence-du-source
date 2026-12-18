@@ -80,6 +80,10 @@ class Action:
     # clause silently stopped firing too, freeing the family it claims from to (mis)fire on the bare
     # word instead: the exact bug class `claims` exists to close, reopened for the narrowed phrasings.
     claims_triggers: tuple = ()
+    # VERB-BOUND OBJECTS (J-5623 / F-6537): ((object, (verb, ...)), ...) -- an object (also listed in `objects`) that
+    # makes a reading ONLY in a clause holding one of these verbs. "whittle the wood" is a whittling will; "gather
+    # wood" must not become a fieldcraft candidate and "carve wood" has non-literal corpus hits.
+    verb_bound: tuple = ()
     # BARE OBJECTS (2026-10-04, J-1755 / D-0271, ruled by Travis 10-03: "Restore guarded noun"): nouns this family reads
     # ONLY as the DIRECT object of one of its own verbs -- the verb, an optional determiner/quantifier and up to two
     # modifier words, then the noun ("fetch the candles", "bring a spare candle", "pick the candles up") -- and never as a
@@ -206,7 +210,8 @@ ACTIONS: tuple[Action, ...] = (
             "peg", "spoon", "stick", "trail", "tracks", "prints", "coat", "rope", "fire", "hitch", "stake",
             "sheepshank", "timber", "log", "bearing", "coals", "pan", "griddle", "blaze", "bark", "distance",
             "paces", "seconds", "lag", "ends", "tripod", "spindle", "drill", "coal", "fireboard", "bow-drill",
-            "triangle", "barometer", "weather glass", "tide board"),
+            "triangle", "barometer", "weather glass", "tide board", "wood", "block"),
+           verb_bound=(("wood", ("whittle",)), ("block", ("whittle",))),
            anchor=_ALL, exec_where=ANYWHERE, binds="mod:fieldcraft:act_from_thought"),
     # "cut" + "length"/"lengths"/"branch" added 2026-09-07 (J-0737, F-1059's follow-up): wood_life.py's own
     # saw() hand already tested a bare "cut" verb, paired with its own hand-kept object copy this table could
@@ -379,7 +384,9 @@ ACTIONS: tuple[Action, ...] = (
     Action("sow", ("sow", "plant"),
            ("seeds", "seed", "bed", "garden", "row", "soil", "roots", "packet",
             "radish", "lettuce", "peas", "beans", "silverbeet", "potatoes", "garlic",
-            "calendula", "nasturtium", "poppies", "sunflowers", "tomatoes"),
+            "calendula", "nasturtium", "poppies", "sunflowers", "tomatoes",
+            # D-1510 (b): the everyday singular and plain names, so "sow a poppy" reaches the hand
+            "bean", "pea", "potato", "nasturtiums", "poppy", "sunflower", "tomato", "silver beet", "radishes"),
            anchor=_G, exec_where=_G, place_hint="out at the bed", binds=_GARDEN_ACT),
     # ── D-0100 Tier 1 (2026-08-30): the cat had NO family at all — she ran only on the old Layer-2
     # monologue latch, so the judge could not even SEE a cat deed and dispatch could never answer one
@@ -662,9 +669,74 @@ if _os.environ.get("NASCENCE_GENERIC_OBJECT_TESTS", "1").strip().lower() in ("1"
 # which existing hand wins a thought. Kill switch: NASCENCE_WEB_HAND=0 at import leaves the table as it was.
 if _os.environ.get("NASCENCE_WEB_HAND", "1").strip().lower() in ("1", "true", "on", "yes"):
     ACTIONS = ACTIONS + (
-        Action("lookup", ("look up", "look", "ask", "consult", "search", "check", "query", "read", "find"),
+        # "open" / "take down" added 2026-12-15 (J-6213, D-1527): what one does to the volume on the study shelf.
+        Action("lookup", ("look up", "look", "ask", "consult", "search", "check", "query", "read", "find", "open",
+                          "take down"),
                ("wikipedia", "encyclopedia", "encyclopaedia", "the web", "internet"),
                anchor=_ALL, exec_where=ANYWHERE, world=True, gated=True, binds="mod:web_hand:consult"),
+    )
+
+
+# J-4896 (docs/staged/wrist_device.md Phase A; D-1003, D-1006..D-1011): the WRIST hand. He turns to the band on his wrist
+# (check / read / glance / raise ... the wrist, the device, the band, the watch); core/wrist_device.consult answers with what
+# its face shows, and a removal verb gets the plain percept that it does not come off. J-4897 (Phase B) adds the verbs tell /
+# answer / say / reply / respond so he can answer the device's setup questions; core/wrist_interview.py reads them.
+# Declined (None) until the founder has
+# flagged the device and he wears it. No text names it. OWN flag, default OFF: NASCENCE_WRIST_DEVICE=shadow|1 at import adds
+# the row, otherwise the table is as it was. Placed BEFORE the drawing row so `draw` stays the last family.
+if _os.environ.get("NASCENCE_WRIST_DEVICE", "").strip().lower() in ("shadow", "1", "true", "on", "yes", "live"):
+    ACTIONS = ACTIONS + (
+        Action("wrist", ("check", "read", "glance", "consult", "raise", "tap", "press", "touch", "turn",
+                         "remove", "unstrap", "unclasp", "unbuckle", "take", "pull", "slip", "strip", "tear", "peel",
+                         # J-4897 (Phase B, D-1009): the interview's own grammar -- he SAYS something TO the device
+                         "tell", "answer", "say", "reply", "respond"),
+               # J-5650 (F-6574): bare "watch" is the ordinary verb; the timepiece only after a determiner, the same test
+               # core/wrist_device._CLAUSE_TARGET_RE already applies at the hand.
+               ("wrist device", "wristband", "wristwatch", "wrist", "device") + tuple(
+                   d + " watch" for d in ("my", "the", "this", "that", "a", "an", "your", "his", "her", "our")),
+               anchor=_ALL, exec_where=ANYWHERE, world=False, gated=False, binds="mod:wrist_device:consult"),
+    )
+
+
+# J-4898 (docs/staged/code_hand.md Phase 1; D-1001, D-1002, D-1004, D-1011): the CODE HAND, write-only workshop. A willed
+# program in his own words ("I write a small program that counts the tides"); core/code_hand.consult parses the subject from
+# his clause and, in shadow, logs the would-be request and prompt to data/code_hand_log.jsonl (no file, no model call). Nothing
+# executes. No text names it. OWN flag, default OFF: NASCENCE_CODE_HAND=shadow|1 at import adds the row, otherwise the table
+# is as it was. Placed BEFORE the drawing row so `draw` stays the last family.
+if _os.environ.get("NASCENCE_CODE_HAND", "").strip().lower() in ("shadow", "1", "true", "on", "yes", "live"):
+    ACTIONS = ACTIONS + (
+        Action("code", ("write", "code", "program", "script", "compose", "implement", "build", "make", "create"),
+               ("program", "script", "code", "function", "algorithm", "simulation", "calculator", "module", "routine",
+                "snippet", "subroutine", "interpreter"),
+               anchor=_ALL, exec_where=ANYWHERE, world=True, gated=True, binds="mod:code_hand:consult"),
+    )
+
+
+# J-5680 (docs/staged/drawing_hand.md; D-0958 ruled by travis 2026-11-20): DISCARD a drawing of his own. A destroying verb
+# plus a picture noun; core/drawing_hand.discard_consult picks ONE of his own pictures from his clause (declines when it
+# cannot tell which) and core/image_engine.discard archives it: gone from the study, kept for the founder, never unlinked.
+# Study only (the pictures lie on the desk). No affordance text names it. OWN switch, default OFF:
+# NASCENCE_DRAWING_DISCARD=1 at import adds the row, otherwise the table is as it was. Before the drawing row.
+if _os.environ.get("NASCENCE_DRAWING_DISCARD", "0").strip().lower() in ("1", "true", "on", "yes"):
+    ACTIONS = ACTIONS + (
+        Action("discard_drawing", ("discard", "delete", "destroy", "throw away", "tear up", "crumple", "burn", "get rid of"),
+               ("picture", "painting", "drawing", "sketch", "watercolour", "watercolor", "portrait", "illustration",
+                "etching", "woodcut"),
+               anchor=_ALL, exec_where=("study",), world=True, gated=True, binds="mod:drawing_hand:discard_consult"),
+    )
+
+
+# J-4729 (docs/staged/drawing_hand.md, drawing hand 1a; D-0955..D-0959, D-0994): the DRAWING HAND, SHADOW only.
+# A drawing verb plus a medium noun ("I will paint a watercolour of the tide"); core/drawing_hand.consult parses the
+# subject from his own clause, logs the would-be prompt to data/drawing_log.jsonl and renders nothing. Appended LAST so
+# it never changes which existing hand wins a thought (the older `sketch` family keeps "sketch the cat"). No affordance
+# text names it. OWN kill switch, default OFF: NASCENCE_DRAWING_HAND=1 at import adds the row, otherwise the table is as it was.
+if _os.environ.get("NASCENCE_DRAWING_HAND", "0").strip().lower() in ("1", "true", "on", "yes"):
+    ACTIONS = ACTIONS + (
+        Action("draw", ("draw", "sketch", "paint", "illustrate", "depict"),
+               ("picture", "painting", "watercolour", "watercolor", "portrait", "illustration", "charcoal",
+                "pastel", "gouache", "etching", "woodcut", "canvas"),
+               anchor=_ALL, exec_where=ANYWHERE, world=True, gated=True, binds="mod:drawing_hand:consult"),
     )
 
 
@@ -693,7 +765,8 @@ def families() -> dict[str, dict]:
     """The shape literal_will._FAMILIES has always had — grammar + the ANCHOR location set.
     Insertion order is preserved from ACTIONS, and order is load-bearing (see above)."""
     return {a.family: {"gated": a.gated, "verbs": a.verbs, "objects": a.objects, "where": a.anchor,
-                       "grammar_only": a.grammar_only, "bare_objects": a.bare_objects}
+                       "grammar_only": a.grammar_only, "bare_objects": a.bare_objects,
+                       "verb_bound": a.verb_bound}
             for a in ACTIONS}
 
 

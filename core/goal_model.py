@@ -76,7 +76,7 @@ class GoalManager:
         """
         if content_mode:
             # Push a fresh goal from the current input
-            goal = raw_input[:120].strip()
+            goal = raw_input.strip()
             criteria = "answer the question or complete the task directly"
             self.state.push(goal, criteria, relevance=1.0)
             self._cycles_on_task += 1

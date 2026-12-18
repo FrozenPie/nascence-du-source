@@ -208,7 +208,7 @@ Worktrees: five agent worktrees removed and their branches deleted after merging
 stay locked by the harness with merged branches and can be removed with `git worktree remove -f -f` whenever.
 `.claude/worktrees/` is now in UDMS's .gitignore.
 
-Uncommitted on master at close-out (the orchestrator's own edits, awaiting Travis): the round-7 and correction
+Committed 2026-11-19 as UDMS `4dbfbe6` (10 files; uncommitted at close-out; the orchestrator's own edits): the round-7 and correction
 edits to four audit docs, the direction doc, scripts/usage_and_coverage_by_week.py and its output,
 scripts/argon_audit_2026-11-05/{eta_probe,price_lineage}.py, and .gitignore. Argon's docs/commercial/product_lines/
 and the Monetisation note remain untracked by design.

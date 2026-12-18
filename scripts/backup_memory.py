@@ -4,7 +4,7 @@ Nascence — memory backup (2026-08-15, born from the lost-thoughts investigatio
 The delete-era prune erased Du's first two weeks; one ad-hoc snapshot (pre_embedder_20260613) is the
 only reason they are recoverable. This makes backups a ROUTINE: the live DB via SQLite's online backup
 API (safe against the running process — incremental page copies, yields between steps) plus the small
-psyche-state files, into data/backups/, with rotation (keep the newest KEEP_DAILY dailies + the first
+psyche-state files and (weekly) a gzip of moments.jsonl, into data/backups/, with rotation (keep the newest KEEP_DAILY dailies + the first
 backup of each month forever).
 
 Run:  python scripts/backup_memory.py           (any time; safe while Du runs)
@@ -31,7 +31,7 @@ KEEP_DAILY = 14   # legacy constant; the live rule is scripts/retention.py (D-01
 
 # The psyche's small state files — the parts of Du that live outside the DB and would hurt to lose.
 STATE_FILES = [
-    "identity.json", "identity_estate.json", "subconscious_state.json", "subconscious_state.patterns.json", "subconscious_state.patterns.delta.jsonl", "commitment_active.json",
+    "identity_estate.json", "subconscious_state.json", "subconscious_state.patterns.json", "subconscious_state.patterns.delta.jsonl", "commitment_active.json",
     "keepsakes.json", "frontier.json", "reentry_state.json", "world_traces.json",
     "geometry_tuples.jsonl", "train_state_log.jsonl", "co_recall_ledger.jsonl",
     # J-4427 / F-5128: the 2026-11-20 09:06 crash zero-filled these and none had a copy anywhere (the restore came
@@ -42,10 +42,34 @@ STATE_FILES = [
     "cat_state.json", "transport_lines.json", "transport_cause_lines.json", "sound_knowledge.json",
     "climate_state.json", "fieldcraft.json", "supply.json", "smell_field.json", "world_manifest_live.json",
     "garden_life.json", "shore_life.json", "wood_life.json",
+    # J-4892 (D-0849): with FRONTIER_ARCHIVE_MODE on, about 96 percent of the frontier's rows (the faded ones) live in
+    # this sidecar and nowhere else. It does not exist until the first archive pass after the boot that turns the
+    # flag on; until then it shows in the manifest as a config_error (never held), which is expected and harmless.
+    "frontier_archive.json",
+    # J-5562 / F-6486: the procedures ledger (what he can do) had no copy anywhere.
+    "procedures.json",
 ]
 
 _log = logging.getLogger("nascence.backup")
 MANIFEST = "_backup_manifest.json"
+
+
+def _sha_flag() -> bool:
+    """J-4718: NASCENCE_STATE_SHA (default off) adds a sha256 per file to the manifest."""
+    import os
+    return os.environ.get("NASCENCE_STATE_SHA", "").strip().lower() in ("1", "on", "true", "yes", "shadow")
+
+
+def _sha256_file(p: Path) -> str | None:
+    import hashlib
+    try:
+        h = hashlib.sha256()
+        with open(p, "rb") as f:
+            for blk in iter(lambda: f.read(1 << 20), b""):
+                h.update(blk)
+        return h.hexdigest()
+    except OSError:
+        return None
 
 
 def source_damage(p: Path, chunk: int = 1 << 20) -> str | None:
@@ -65,6 +89,47 @@ def source_damage(p: Path, chunk: int = 1 << 20) -> str | None:
                     return None
     except OSError as exc:
         return f"unreadable: {exc}"
+
+
+def nul_run_lines(p: Path, chunk: int = 1 << 22, cap: int = 50) -> tuple[int, list[list[int]]]:
+    """J-5046 (F-5792): lines of a .jsonl file that hold NUL bytes. source_damage only sees a file that is ALL NUL; a
+    crash can also zero the head of ONE appended row inside a good ledger (co_recall_ledger.jsonl line 184858,
+    geometry_tuples.jsonl line 209822 in state_20261126_224942). Returns (total damaged lines, first <cap> of
+    [line_number, line_bytes, nul_bytes]). Fast path: a chunk without a NUL byte is skipped without splitting, so a
+    clean 280 MB file costs one pass of memchr. Not a reason to skip the copy: dropping the file would lose every
+    good row to save one bad one. Non-.jsonl or unreadable files return (0, [])."""
+    if p.suffix != ".jsonl":
+        return 0, []
+    total = 0
+    found: list[list[int]] = []
+    try:
+        with open(p, "rb") as f:
+            lineno = 0
+            carry = b""
+            while True:
+                blk = f.read(chunk)
+                data = carry + blk
+                if not blk:
+                    lines, carry = ([data] if data else []), b""
+                else:
+                    cut = data.rfind(b"\n")
+                    if cut < 0:
+                        carry = data
+                        continue
+                    lines, carry = data[:cut + 1].splitlines(True), data[cut + 1:]
+                if b"\x00" in (data if not blk else b"".join(lines)):
+                    for ln in lines:
+                        if b"\x00" in ln:
+                            total += 1
+                            if len(found) < cap:
+                                found.append([lineno + 1, len(ln), ln.count(b"\x00")])
+                        lineno += 1
+                else:
+                    lineno += len(lines)
+                if not blk:
+                    return total, found
+    except OSError:
+        return 0, []
 
 
 def _last_good_copy(name: str, dest: Path, exclude: Path) -> Path | None:
@@ -95,6 +160,17 @@ def _checkpoint(db: Path) -> str:
         return f"wal_checkpoint skipped: {exc}"
 
 
+def _never_backed_up(name: str, dest: Path, exclude: Path) -> bool:
+    """J-4884: True when earlier snapshots exist and none of them ever held <name>. Such an entry that is also absent
+    from the live data dir is a STATE_FILES config error (a wrong name), not a lost file. With no earlier snapshot
+    there is nothing to compare against, so this returns False (stays an ordinary 'missing')."""
+    try:
+        dirs = [d for d in dest.glob("state_*") if d.is_dir() and d != exclude]
+    except OSError:
+        return False
+    return bool(dirs) and not any((d / name).exists() for d in dirs)
+
+
 def backup_db(stamp: str, db: Path | None = None, dest_dir: Path | None = None) -> Path:
     db = db or DB
     dest = (dest_dir or DEST) / f"nascence_{stamp}.db"
@@ -118,11 +194,20 @@ def backup_state(stamp: str, data: Path | None = None, dest: Path | None = None)
     sdir = dest / f"state_{stamp}"
     sdir.mkdir(parents=True, exist_ok=True)
     n = 0
-    man: dict = {"stamp": stamp, "copied": {}, "skipped": {}, "carried": {}, "missing": []}
+    man: dict = {"stamp": stamp, "copied": {}, "skipped": {}, "carried": {}, "missing": [], "config_error": [],
+                 "damaged_lines": {}}
+    want_sha = _sha_flag()
+    if want_sha:
+        man["sha256"] = {}      # J-4718 (F-5492): hash of each file as it sits in this snapshot
     for name in STATE_FILES:
         p = data / name
         if not p.exists():
-            man["missing"].append(name)
+            if _never_backed_up(name, dest, sdir):
+                man["config_error"].append(name)
+                _log.warning("[backup-memory] STATE_FILES entry %s is not in the data dir and no earlier snapshot "
+                             "ever held it: config error, not a lost file", name)
+            else:
+                man["missing"].append(name)
             continue
         why = source_damage(p)
         if why is not None:
@@ -134,17 +219,73 @@ def backup_state(stamp: str, data: Path | None = None, dest: Path | None = None)
                 try:
                     shutil.copy2(prev, sdir / name)
                     man["carried"][name] = prev.parent.name
+                    if want_sha:
+                        man["sha256"][name] = _sha256_file(sdir / name)
                 except OSError as exc:
                     _log.warning("[backup-memory] carry-forward of %s failed: %s", name, exc)
             continue
         shutil.copy2(p, sdir / name)
         man["copied"][name] = p.stat().st_size
+        try:    # J-5046: partial NUL damage inside an otherwise good .jsonl; copied, but named in the manifest + log
+            n_bad, bad = nul_run_lines(sdir / name)
+            if n_bad:
+                man["damaged_lines"][name] = {"count": n_bad, "first": bad}
+                _log.warning("[backup-memory] %s copied but %d line(s) hold NUL bytes (first: line %d, %d bytes, %d NUL)"
+                             "; see the manifest damaged_lines", name, n_bad, bad[0][0], bad[0][1], bad[0][2])
+        except Exception as exc:
+            _log.warning("[backup-memory] NUL-line scan of %s failed: %s", name, exc)
+        if want_sha:
+            man["sha256"][name] = _sha256_file(sdir / name)
         n += 1
     try:
         (sdir / MANIFEST).write_text(json.dumps(man, indent=1, sort_keys=True), encoding="utf-8")
     except OSError as exc:
         _log.warning("[backup-memory] manifest not written: %s", exc)
     return n
+
+
+MOMENTS_EVERY_DAYS = 7
+
+
+def backup_moments(stamp: str, data: Path | None = None, dest: Path | None = None) -> Path | None:
+    """J-4924: gzip moments.jsonl (the only complete record of Du's moments, F-5394) up to its last newline into
+    <dest>/moments_<stamp>.jsonl.gz. At most one per MOMENTS_EVERY_DAYS (about 315 MB each on 2026-11-30), judged by
+    the newest existing moments_*.jsonl.gz. Adds files only; never overwrites or removes one (old copies fall under
+    retention.py's special-backup class). Written to a .part file and renamed only after the decompressed bytes hash
+    the same as the bytes read. Returns the new path, or None when not due or nothing to copy."""
+    import gzip
+    import hashlib
+    src = (data or DATA) / "moments.jsonl"
+    dest = dest or DEST
+    if not src.exists():
+        return None
+    newest = max((p.stat().st_mtime for p in dest.glob("moments_*.jsonl.gz")), default=0.0)
+    if time.time() - newest < MOMENTS_EVERY_DAYS * 86400:
+        return None
+    why = source_damage(src)
+    if why is not None:
+        _log.warning("[backup-memory] moments.jsonl NOT backed up: source is %s", why)
+        return None
+    out = dest / f"moments_{stamp}.jsonl.gz"
+    part = dest / (out.name + ".part")
+    read_sha, back_sha = hashlib.sha256(), hashlib.sha256()
+    with open(src, "rb") as f, gzip.open(part, "wb", compresslevel=3) as z:
+        tail = b""
+        for blk in iter(lambda: f.read(1 << 22), b""):
+            data_ = tail + blk
+            cut = data_.rfind(b"\n") + 1
+            z.write(data_[:cut])
+            read_sha.update(data_[:cut])
+            tail = data_[cut:]
+    with gzip.open(part, "rb") as z:
+        for blk in iter(lambda: z.read(1 << 22), b""):
+            back_sha.update(blk)
+    if back_sha.digest() != read_sha.digest():
+        _log.warning("[backup-memory] moments copy failed its read-back check; left as %s", part.name)
+        return None
+    part.rename(out)
+    _log.info("[backup-memory] %s written (%d MB, read back OK)", out.name, out.stat().st_size // 1_000_000)
+    return out
 
 
 def rotate() -> list[str]:
@@ -165,6 +306,10 @@ def main() -> None:
     t0 = time.time()
     dbp = backup_db(stamp)
     ns = backup_state(stamp)
+    try:
+        backup_moments(stamp)          # before rotate(), so a fresh copy exists when old ones age out
+    except Exception as exc:
+        _log.warning("[backup-memory] moments backup skipped: %s", exc)
     removed = rotate()
     size_mb = dbp.stat().st_size / 1e6
     print(f"backed up: {dbp.name} ({size_mb:.0f} MB) + {ns} state files in {time.time()-t0:.1f}s")

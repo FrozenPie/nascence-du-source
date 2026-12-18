@@ -41,6 +41,29 @@ ORIGINS = ["study", "reading", "gist", "understanding", "journal", "journal_week
 LETTERS = "ABCD"
 BRIDGE_MAX_TOKENS = 320
 
+_SENTENCE_END = re.compile(r"[.!?][\"')\]]?(?=\s|$)")
+
+
+def _clip_boundary(text: str, n: int) -> str:
+    """Frozen local copy of the retired core.follow_line._clip_boundary (J-5028), so this finished harness still replays."""
+    s = (text or "").strip()
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    last = None
+    for m in _SENTENCE_END.finditer(cut):
+        last = m
+    if last is not None and last.end() >= n * 0.75:
+        return cut[:last.end()].rstrip()
+    room = max(1, n - 3)
+    cut = s[:room]
+    if not s[room].isspace():
+        sp = cut.rfind(" ")
+        if sp > 0:
+            cut = cut[:sp]
+    return cut.rstrip(" ,;:-\u2014") + "..."
+
+
 # ── write audit + canary ──────────────────────────────────────────────────────────────────────────────────────
 WRITES: list = []
 def _audit(event, args):
@@ -134,7 +157,7 @@ def prep() -> None:
             raw = (r[0] or "") if r else ""
             if org[i] == "lived" and fl._is_conversation_record(raw):
                 continue
-            text = fl._clip_boundary(raw.strip(), 200)
+            text = _clip_boundary(raw.strip(), 200)
             tg = trigrams(text)
             if any(jacc(tg, t2) >= 0.50 for t2 in taken_tg):
                 continue
@@ -206,7 +229,7 @@ async def run_stops(inp: dict, v1: bool, rec: dict) -> dict:
         return res
     if have:
         d = await gen_json(sys_for(fl._WHY_SYS_V2, v1), user_why(inp, v1), fl.GEN_MAX_TOKENS, rec)
-        out["why"] = fl._clip_boundary(str(d.get("why", "") or "").strip(), 400)
+        out["why"] = _clip_boundary(str(d.get("why", "") or "").strip(), 400)
         out["why_cites"] = cites(d)
     d = await gen_json(sys_for(fl._CONS_SYS_V2, v1), user_cons(inp, out["why"], v1), fl.GEN_MAX_TOKENS, rec)
     for c in (d.get("consequences") or [])[:3]:
@@ -216,7 +239,7 @@ async def run_stops(inp: dict, v1: bool, rec: dict) -> dict:
                 out["cons"].append(t)
     if have:
         d = await gen_json(sys_for(fl._AGAINST_SYS_V2, v1), user_why(inp, v1), fl.GEN_MAX_TOKENS, rec)
-        t = fl._clip_boundary(str(d.get("objection", "") or "").strip(), 400)
+        t = _clip_boundary(str(d.get("objection", "") or "").strip(), 400)
         if t.rstrip(". ").lower() in ("none", "no objection", "no real objection", "n/a", "nothing"):
             t = ""
         out["against"] = t

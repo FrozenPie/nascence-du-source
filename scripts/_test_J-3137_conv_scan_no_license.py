@@ -27,7 +27,7 @@ import core.orchestrator as orch                        # noqa: E402
 from core import sitting                                # noqa: E402
 
 calls = []
-sitting.note_difficulty = lambda text, kind="": calls.append((text, kind))   # stub: never touch the live store
+sitting.note_difficulty = lambda text, kind="", said="": calls.append((text, kind))   # stub: never touch the live store
 
 
 class _H(logging.Handler):

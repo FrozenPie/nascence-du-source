@@ -4,16 +4,31 @@
 
 ```plan-state
 stage: partial
-phase: Phase 0+1+judge fused, live; reawaken-path signals measured then REJECTED by a decoupled judge (J-1155/F-1727: 35.7pct < 40pct floor) - no code built; Phase 2 resolution trigger still unbuilt
-verified: 2026-11-14
+phase: Phase 0+1+advance judge live; close judge retired in code (D-1273, J-5536, loads at next restart); reawaken signals rejected (F-1727); Phase 2 authored-work resolution trigger unbuilt
+verified: 2026-12-16
 evidence_read: 2026-09-05
-next: None queued - J-1155's pre-registered read was itself the stop condition; watch for the first pursuit to reach resolution depth (Phase 2's own trigger)
+next: J-3377 reads D-0618 from 12-10; J-5101 panel replay when hubs are free; J-5708 tests with Du down; J-4023 moot
 cluster: 6
 ```
 
 
-## Current State — verified 2026-11-14
-- **2026-11-14** (F-4697): J-4012: pursuit close judge prompt v3 built in core/pursuit_close_shadow.py (trajectory of last 6 thoughts, three binary panel asks answered/partly/settled, verdict3/settled/partly row fields, fire_rate()['v3']), gated by V3_PROMPT=False. Not live until founder flips flag and restarts. Test: scripts/_test_J-4012_pursuit_close_v3.py. Gated read spawned.
+## Current State — verified 2026-12-16
+- **2026-12-16**: J-5101 2026-12-16: panel replay finished under gemma-26B+falcon+Ramses granite (F-7305): V1 halves V0 false-advances on restatements; ~48% of rulings split with no verdict (D-1530 gate, same as live). Data docs/lab/J-5101_data/.
+
+- **2026-12-15** (F-7281): J-6217: D-1531 (B) built on branch jobrun/J-6217 (d61dfe2b, not merged by this job): _JUDGE_BATCH 24 to 48, no flag, loads at the first restart after merge. Cost and backlog figures: F-7281 (projected about 20 minutes longer sleep at recent judging speed). pursuit_judge_live_first stays off (J-6130). Defeater read: J-6233.
+- **2026-12-13** (F-7119): J-6109 / J-6110 built on branch jobrun/w10-pursuits (041b160d, not merged), switches pursuit_decay_once and pursuit_judge_live_first, both off; flip job spawned from F-7081. Active-count bound: F-7119. Dormant backlog drain: D-1531.
+
+- **2026-12-12** (F-7081): J-6053: returns stopped from compounding heat decay plus an oldest-first advance judge backlog (F-7081); fix jobs J-6109, J-6110.
+- **2026-12-11** (F-6883): J-3377 read of D-0618 defeater (11-07..12-11): not fired. 3 eligible pursuits (threshold under 3, on the line), 80 returns (0.4% of idle assemblies, bound <=4.3% of wandering), open fill working (312 rows). Watch: returns stopped after 11-25; 1170/1273 pursuits dormant.
+
+- **2026-12-09** (F-6746): Adjacent possible reads ENDOGENOUS (honest rate about 0.75/day vs 0.14 line), with caveats on boot length and family D dominance.
+- **2026-12-08** (F-6635): J-5536: close judge retired in code (D-1273, merge 177613b0), from the next restart; log kept; the faded arm is now fed directly for saturated pursuits with a done_when (F-6635, still log-only). Lab_env tests owed: J-5708.
+
+- **2026-12-08**: Plan truth check AUD-06: D-1273 retires the close judge (0 of 63 fired); J-5536 is the open build. J-3718 and J-3664, listed before as open reads, are done.
+- **2026-11-28** (F-5896): J-3956: pursuits judge replay N=24: J-2999 caps moot (no-cut rule); current panel is one voter (both seats falcon :11440); re-ruling agrees with logged 15/24.
+
+- **2026-11-28** (F-5891): J-3718 pass 3: panel V0 replay 59/81, false-keep 83 pct, kappa 0.05 vs gold (local hubs); remainder spawned.
+- **2026-11-14** (F-4697): J-4012: pursuit close judge prompt v3 built in core/pursuit_close_shadow.py (trajectory of last 6 thoughts, three binary panel asks answered/partly/settled, verdict3/settled/partly row fields, fire_rate()['v3']), gated by V3_PROMPT=False. Not live until founder flips flag and restarts. Test: scripts/_test_J-4012_pursuit_close_v3.py. Gated read spawned. [Update 2026-11-21: V3_PROMPT = True since 2026-11-16, D-0786 -- now live.]
 
 - **2026-11-14** (F-4697): J-3966/D-0743: close-judge change proposed in F-4697 (v3 prompt: trajectory of last 6 thoughts plus answered/partly/not_yet verdict, shadow, flag off); build job spawned.
 - **2026-11-06** (F-4281): J-3372: D-0626 defeater read not takeable, 0 askable asks exist (live log is 89 pre-D-0626 unflagged asks, 0 resolved). Read tool built, scripts/pursuit_close_defeater_read.py; data-gated follow-up J-3664.
@@ -48,7 +63,7 @@ reaching resolution depth — the Phase-2 authored-work trigger is still unbuilt
 produced a chapter.
 
 ### What we're doing next
-Nothing queued on the reawaken question (J-1155 was itself the stop condition). Watch for the first
+Queued jobs are in the plan-state `next` line. Nothing queued on the reawaken question (J-1155 was itself the stop condition). Watch for the first
 pursuit to reach resolution depth, and continue the doc's own "Watch post-restart" checklist (RETURN
 log lines, judge sweep ratios, non-self `established` accumulation).
 

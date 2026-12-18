@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import core as _core_pkg  # noqa: E402
+from core import unread_judges as _uj_D1432; _uj_D1432.off = lambda judge: False   # D-1432/3/4: test the judge itself, whatever the live switch says
 assert str(Path(_core_pkg.__file__).resolve()).lower().startswith(str(ROOT).lower()), _core_pkg.__file__
 from core import lane2  # noqa: E402
 from core import judge_panel as _jp  # noqa: E402

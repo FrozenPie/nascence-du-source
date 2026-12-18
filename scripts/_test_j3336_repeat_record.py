@@ -23,6 +23,7 @@ or written, no model call, no network):
 """
 from __future__ import annotations
 
+# J-6087: revived (it was skipped after J-4961); section [3] now pins the whole quote (v3) and the old clip (v2 rows).
 import json
 import re
 import sqlite3
@@ -185,8 +186,18 @@ with lab_env.isolate(db="empty") as lab_dir:
         by_id = {c["id"]: c["text"] for c in row["clauses"]}
         if "fa" in by_id:
             ok(by_id["fa"].startswith('At 06:12 you wrote: "'), f"[3] today form: {by_id['fa'][:40]}")
-            ok(by_id["fa"].endswith('..."') and len(by_id["fa"]) <= len('At 06:12 you wrote: "') + 120 + 4, "[3] long quote cut at 120 chars + '...'")
-            ok(by_id["fa"][len('At 06:12 you wrote: "'):-4] == " ".join(A.split())[:120], "[3] the quote is the verbatim prefix")
+            whole = " ".join(A.split())
+            ok(len(whole) > 120 and by_id["fa"] == 'At 06:12 you wrote: "' + whole + '"', "[3] a quote over 120 chars is whole")
+            ok(spc.verify_row(row) == [], f"[3] v3 row with a long quote verifies: {spc.verify_row(row)}")
+            old = json.loads(json.dumps(row))            # a row as the old writer logged it: v2, 120-char quotes
+            old["v"] = 2
+            for c in old["clauses"]:
+                head, _, q = c["text"].partition(' you wrote: "')
+                if len(q) - 1 > 120:
+                    c["text"] = head + ' you wrote: "' + q[:120] + '..."'
+            old["line"] = " ".join(c["text"] for c in old["clauses"])
+            ok(old["line"] != row["line"] and spc.verify_row(old) == [], f"[3] old clipped v2 row still verifies: {spc.verify_row(old)}")
+            ok("clauses_not_recomputable" in spc.verify_row(dict(old, v=3)), "[3] a clipped quote in a v3 row is flagged")
         if "fb" in by_id:
             ok(by_id["fb"].startswith('Yesterday at 21:40 you wrote: "'), f"[3] yesterday form: {by_id['fb'][:40]}")
         ok(spc.when_text(at(2026, 11, 2, 8, 5), NOW) == "On 2 Nov at 08:05", "[3] older-day form")
@@ -356,7 +367,7 @@ i = src.index("_spc.observe_repeat_record")
 window = "\n".join(src.splitlines()[max(0, src[:i].count("\n") - 16): src[:i].count("\n") + 10])
 ok("seed_parts" not in window and "system_prompt" not in window and "gap" not in window.replace("grounding", ""),
    "[11] the hook block touches no seed list, system prompt or gap")
-ok('_se_h.fires("habituation"' in src and "Habituation voice (Always-On, 2026-06-11)" in src, "[11] the dead habituation block is still there, untouched")
+ok('_se_h.fires("habituation"' not in src and "J-4686" in src, "[11] the dead habituation block is archived (J-4686), not live")
 ok('"store_t0"' in src and '"streak_end"' in src and "_bs_tick_start" in src, "[11] the node ctx carries store_t0 / streak_end / streak_start")
 m = re.search(r"^RUMINATION_SIM\s*=\s*([0-9.]+)", src, re.M)
 ok(m and float(m.group(1)) == SIM == spc.REPEAT_SIM, f"[11] REPEAT_SIM == the node's RUMINATION_SIM ({m.group(1) if m else None})")

@@ -97,13 +97,39 @@ def _diversity(vecs, thresh: float = _CLUSTER_SIM):
         return None, 0
 
 
+# J-4927 (docs/staged/code_hand.md design rule 5): is workshop language starting to dominate his thoughts? The
+# attractor risk is a guess, not measured; these markers are a starting guess too. Observe-only.
+_WORKSHOP_MARKERS = ("workshop", "my script", "my program", "my code", "the code", "python", "function", "compile",
+                     "debug", "source file")
+
+
+def workshop_share(n: int = _N):
+    """Fraction of the recent genuine thoughts (same origins and boilerplate filter as _recent_vecs) that use
+    workshop language. None if the store cannot be read or there are fewer than 6 thoughts."""
+    try:
+        from core.memory.store import _connect
+        ph = ",".join("?" * len(_ORIGINS))
+        with _connect() as conn:
+            rows = conn.execute(
+                f"SELECT content FROM memory_fragments WHERE origin IN ({ph}) "
+                f"AND content NOT LIKE 'I opened%' AND content NOT LIKE '%read on%' "
+                f"ORDER BY timestamp DESC LIMIT ?", (*_ORIGINS, n)).fetchall()
+        texts = [str(r["content"] or "").lower() for r in rows]
+        if len(texts) < 6:
+            return None
+        hit = sum(1 for t in texts if any(m in t for m in _WORKSHOP_MARKERS))
+        return round(hit / len(texts), 3)
+    except Exception:
+        return None
+
+
 def compute() -> dict:
     """Fresh read-only reading of both metrics over the recent genuine thought stream."""
     vecs = _recent_vecs()
     if len(vecs) < 6:
-        return {"n": len(vecs), "echo": None, "diversity": None, "clusters": 0}
+        return {"n": len(vecs), "echo": None, "diversity": None, "clusters": 0, "workshop_share": workshop_share()}
     div, nc = _diversity(vecs[-_DIV_K:])
-    return {"n": len(vecs), "echo": _echo(vecs), "diversity": div, "clusters": nc}
+    return {"n": len(vecs), "echo": _echo(vecs), "diversity": div, "clusters": nc, "workshop_share": workshop_share()}
 
 
 def snapshot() -> dict:

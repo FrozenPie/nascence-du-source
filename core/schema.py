@@ -269,8 +269,23 @@ class MemoryFragment:
     origin:      str = "lived"  # provenance — determines the human-readable label shown to nodes
     abstraction_level: int = 0  # 0=raw / 1=gist / 2=chapter — lets recall spot a gist to deep-recall behind
     input_type: str | None = None  # J-3173 / D-0561: cycle kind that wrote an origin='lived' row ('human'|'internal'|'timer'); None = unknown/old
+    # Factory flow M9 (lane 2C, 2026-12-02): carried on the dataclass only, no table change. None = not read (every
+    # constructor that does not pass them, and every recall while the `recall_kind` switch is off).
+    derived_n: int | None = None   # how many memories this one was compressed from (derived_from / distilled_from links)
+    grounding: str | None = None   # memory_fragments.grounding: 'grounded' | 'derived'
+    kind: str | None = None        # memory_fragments.kind (episodic | semantic | self | social | ...)
 
     def readable_label(self) -> str:
+        """The label a node prompt shows for this memory. Factory flow M9: with the `recall_kind` and `own_origins`
+        switches off (the default) this returns `_base_label()` unchanged; see `_flow_label` below for what each
+        switch changes. Fail-open: any error in the switched path returns the base label."""
+        base = self._base_label()
+        try:
+            return _flow_label(self, base)
+        except Exception:
+            return base
+
+    def _base_label(self) -> str:
         """
         Human-readable label for this fragment type — used in node prompts so Carl
         understands the provenance of each memory rather than just its storage tier.
@@ -311,7 +326,7 @@ class MemoryFragment:
             "dream":                 "Dream",
             "session_summary":       "Session record",
             "inner_thought":         "My inner thought",
-            "parametric_library":    "Consulted reference (the library — unverified, weigh it)",
+            "parametric_library":    "My own deep memory (half remembered, may be wrong, not checked)",
             "reading":               "A book I am reading (ANOTHER author's words — not my own writing)",
             "study":                 "My own study note (my work, about the world)",
             "research":              "Something I looked up (external fact - Wikipedia)",
@@ -330,7 +345,98 @@ class MemoryFragment:
             "thermal":               "A felt moment of warmth or cold in my place (a sensation, not a thought)",
             # J-3284: origin='peer' (core/peers.py remember_inbound / record_reply) used to print as the raw word.
             "peer":                  "A letter from a friend (another voice, not my own thought)",
+            # Factory flow M9 `own_origins` (C-093, C-165): two origins that only a switched-on writer produces, so no
+            # row carries them while the switch has never been on. Listed here so such a row never prints a raw id.
+            "my_letter":             FLOW_LABELS["my_letter"],
+            "work":                  FLOW_LABELS["work"],
         }.get(self.origin, self.origin)
+
+
+# ── Factory flow M9 (lane 2C, 2026-12-02): recall labels under the `recall_kind` and `own_origins` switches ──────────
+# The wording is a founder ruling; it lives in this one table. Nothing here is read while both switches are off.
+FLOW_LABELS: dict = {
+    "my_letter":       "A letter I wrote to a friend (my own words)",
+    "work":            "A work I wrote myself (my own thinking, not a study of the world)",
+    "peer_reflection": "My own impression of a friend, from our letters (an impression, may be wrong)",
+    "peer_named":      "A letter from {name} (their words and view, not checked; may be wrong)",
+    "peer_unnamed":    "A letter from a friend (their words and view, not checked; may be wrong)",
+    "gist_n":          "My own memory, compressed from {n} of my memories",
+    "derived_n":       "{label}; compressed from {n} of my memories",
+}
+# Origins whose derived_from / distilled_from members were really compressed into the row: gist (core/memory_levels.py
+# _commit_gist), understanding (core/grounded_learning.py), standing_insight (core/refinery.py), chapter
+# (core/chapters.py), consolidation (nodes/consolidation_node.py), journal_week / journal_moon / journal_solstice (core/journal_rollup.py).
+COMPRESSION_ORIGINS = frozenset(("gist", "understanding", "standing_insight", "chapter", "consolidation",
+                                 "journal_week", "journal_moon",
+                                 "journal_solstice"))
+MY_LETTER_PREFIX = "(my letter to"             # nodes/inner_monologue_node.py stores his own letters with this prefix
+WORK_NOTE_PREFIX = "[My study note: '"          # core/study.py write_tablet; a WORK is told from a note by its title
+UNSENT_LETTER_PREFIX = "[A letter I wrote to Travis, unsent]"   # core/letters.py write_letter (C-090)
+SENT_NEUTRAL_LETTER_PREFIX = "[A letter I wrote to Travis]"
+_PEER_NAME_RE = re.compile(r"^\(a letter from ([^)]{1,80})\)")
+
+
+def _flow_on(name: str) -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def read_origin(origin: str, content: str) -> str:
+    """`own_origins` (C-093, C-165): the origin a stored row should be READ as. Old rows are never rewritten: his own
+    letter stored as origin='peer' is recognised by its '(my letter to' prefix, his own work stored as origin='study'
+    by its title matching a WORK_ file. Switch off, or anything else: the stored origin."""
+    if not _flow_on("own_origins"):
+        return origin
+    c = content or ""
+    if origin == "peer" and c.startswith(MY_LETTER_PREFIX):
+        return "my_letter"
+    if origin == "study" and c.startswith(WORK_NOTE_PREFIX):
+        try:
+            from core.associative_recall import is_own_work_fragment
+            if is_own_work_fragment(c):
+                return "work"
+        except Exception:
+            pass
+    return origin
+
+
+def read_content(origin: str, content: str) -> str:
+    """`own_origins` (C-090): the word 'unsent' is frozen in a letter fragment at writing time and stays there after
+    the letter was handed over. At read time the prefix is shown without it; the stored row is untouched. Switch off,
+    or any other row: the content object itself."""
+    if origin == "letter" and content and content.startswith(UNSENT_LETTER_PREFIX) and _flow_on("own_origins"):
+        return SENT_NEUTRAL_LETTER_PREFIX + content[len(UNSENT_LETTER_PREFIX):]
+    return content
+
+
+def _flow_label(frag, base: str) -> str:
+    """The switched part of MemoryFragment.readable_label. Both switches off: `base`, the same object."""
+    label = base
+    if _flow_on("own_origins"):
+        o = read_origin(frag.origin, frag.content)
+        if o in ("my_letter", "work"):
+            label = FLOW_LABELS[o]
+        elif o == "peer_reflection":
+            label = FLOW_LABELS["peer_reflection"]            # C-103: used to print the raw id
+        elif o == "peer":                                      # C-094: an inbound letter, with whose words it is
+            m = _PEER_NAME_RE.match(frag.content or "")
+            label = (FLOW_LABELS["peer_named"].format(name=m.group(1).strip()) if m
+                     else FLOW_LABELS["peer_unnamed"])
+    if _flow_on("recall_kind"):
+        try:
+            n = int(frag.derived_n or 0)
+        except Exception:
+            n = 0
+        # Only a row that IS a compression gets the count. derived_from is also used for plain lineage (a conversation
+        # fragment lists the ids served to its turn, an action row its trigger, an essay its sources), which is not
+        # "compressed from N of my memories".
+        if n >= 1 and frag.origin in COMPRESSION_ORIGINS:      # C-136 / C-152: a compression says so, with the count
+            label = (FLOW_LABELS["gist_n"].format(n=n) if frag.origin == "gist"
+                     else FLOW_LABELS["derived_n"].format(label=label, n=n))
+    return label
 
 
 @dataclass
@@ -538,12 +644,18 @@ class AffectivePrior:
     cue:        str            # short snippet of the memory that fired (for the prompt note)
 
     def note(self) -> str:
+        from core import emotion_prior_clean as _epc  # J-4126
+        if not self.primary and _epc.enabled():
+            lean0 = ("darkens" if self.valence < -0.05 else "lifts" if self.valence > 0.05 else "stirs")
+            return (f"Something here {lean0} a familiar feeling before you have thought "
+                    f"about it — it resembles: \"{self.cue}\".")
         feel = self.primary or ("unease" if self.valence < 0 else "warmth")
         lean = ("darkens" if self.valence < -0.05
                 else "lifts" if self.valence > 0.05
                 else "stirs")
+        from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
         return (f"Something here {lean} a familiar feeling ({feel}) before you have thought "
-                f"about it — it resembles: \"{self.cue[:90]}\".")
+                f"about it — it resembles: \"{self.cue}\".")
 
 
 @dataclass
@@ -850,6 +962,8 @@ class CognitiveState:
     # — None whenever guidance_note is None. Lets a consumer (symbol_tracker.observe()) tag which belief
     # was actually active this cycle without a second belief-matching pass. Reset each cycle.
     guidance_note_belief_id: str | None = None
+    # J-5605 (D-1293): a sentence I once noted, close to what was just said; set each cycle by core.noted_insights.
+    noted_insight_note: str | None = None
     # Founder memory route (D-0134, 2026-09-03, docs/plans/guidance_learning.md): Du's OWN dated
     # memories of what Travis told him in earlier conversations, retrieved pre-Executive on every
     # human cycle from the canonical '[Travis said to me] ...' fragments (which are exempt from the
@@ -863,15 +977,9 @@ class CognitiveState:
     # core.doubt_seed.DOUBT_SEED is False (shadow). Reset each cycle.
     doubt_seed:        str  | None = None
 
-    # Stage-B epistemic read-back (2026-07-01): the committed, source-framed admission for a gated
-    # (overclaiming) FACTUAL draft — injected into the Executive so the synthesis owns the baseless
-    # claim plainly while grounded claims keep full voice. Identity-scoped OUT (reflective/existential).
-    # Gated by epistemic_state.STAGE_B_ENABLED. Reset each cycle.
-    epistemic_note:    str  | None = None
-
     # Stage-A epistemic shadow (2026-06-30): the pre-Voice grade of THIS cycle's draft, set by
-    # ProvenanceLedger.preassess() right before Voice. Observe-only — NOTHING reads it yet (Stage B
-    # will gate-inject EpistemicAssessment.note() into Reflection/Executive). Holds an
+    # ProvenanceLedger.preassess() right before Voice. Observe-only (Stage B, which would have
+    # injected it, was retired, D-1393). Holds an
     # EpistemicAssessment; typed object to avoid importing epistemic_state here. Reset each cycle.
     epistemic_assessment: "object | None" = None
 
@@ -915,6 +1023,11 @@ class CognitiveState:
     def new_cycle(self, raw_input: str, input_type: str = "human", founder_canon: bool = True) -> None:
         """Reset hot-path fields for a new thought cycle. Background state preserved."""
         self.cycle_id         = str(uuid.uuid4())
+        try:   # J-5957: the process knows which cycle is open (record only, switch creation_facts)
+            from core import creation_facts as _cf
+            _cf.note_cycle(self.cycle_id)
+        except Exception:
+            pass
         self.cycle_start      = time.time()
         self.raw_input        = raw_input
         self.input_type       = input_type
@@ -1031,7 +1144,7 @@ SERVE_URLS = {
     # SERVE_URLS["tiebreak"]/SERVE_CHAINS["tiebreak"] — core/judge_panel.py hardcodes its own tiebreak
     # constant instead. If that ever changes, repoint this to 11442 (it shares cpu_dreamer's endpoint).
     "tiebreak":   "http://127.0.0.1:11441",   # unused key; real tiebreak lives at cpu_dreamer's 11442
-    "cpu_dreamer": "http://127.0.0.1:11442",  # yi:34b-v1.5, dreamer + tiebreak judge + Darwin/Keats/Lovelace voices
+    "cpu_dreamer": "http://127.0.0.1:11442",  # Gemma-4-26B-A4B since D-1462 (core/dreamer_engine.py): dreamer + peer voices
 }
 
 # Ordered failover chains per lane. A node tries each URL in order: a TRANSPORT failure
@@ -1075,7 +1188,11 @@ SERVE_CHAINS = {
     # beats phi3:mini on this judgment; auditioned this session — held the legitimate/class/why contract,
     # 24.9s, correctly refused an "everything flows" dissolution). Single-endpoint per the lane law above:
     # hub down → _judge_defeater returns None → the gate verdict stands (its existing fail-open).
-    "judge_mixtral": ["http://LAN-HOST:11438"],
+    # 2026-11-25 TEMPORARY REROUTE (founder): was ["http://LAN-HOST:11438"] (mixtral timeouts); now gemma :11439.
+    # Later same day: gemma :11439 failing (D-1039), now falcon :11440.
+    "judge_mixtral": ["http://127.0.0.1:11440"],
+    # D-1536 (J-6218): the deed-link shadow judge's own seat, Gemma-4-26B on the dreamer hub (core/stand_deed_link.py).
+    "judge_deed_link": ["http://127.0.0.1:11442"],
 }
 
 NODE_REGISTRY = {
@@ -1131,13 +1248,17 @@ CRITIC_MAX_RETRIES = 1
 # state.input_type != "human" (Du's own question to himself) CriticNode swaps in an honest system prompt (no human asked
 # for any mode; a plain factual question gets a plain answer; corrections never steer toward a mythic reading and never
 # mention a human) and the stimulus line stops saying "What the human said". Human cycles are byte-identical either way.
-CRITIC_INTERNAL_FRAMING_ON = False
+CRITIC_INTERNAL_FRAMING_ON = True
 
 # J-3668 / F-3500: same split for the observe-only decomposed critic (core/decomposed_critic.py). DEFAULT OFF so the
 # shadow rows stay comparable until J-3090 is read. ON: an evaluate() call with input_type != "human" frames the stimulus
-# as 'The entity asked itself:' instead of 'The human said:'. NOTE the orchestrator only calls shadow_alongside on
-# input_type == "human" today, so no live row is affected either way; the flag matters only if a caller passes internal.
+# as 'The entity asked itself:' instead of 'The human said:'. NOTE the only internal caller of shadow_alongside is
+# core/critic_internal_shadow.py (flag below, OFF), so no live row is affected either way while that flag is off.
 DECOMPOSED_CRITIC_INTERNAL_FRAMING_ON = False
+
+# J-3748 / F-6756 (Claude's call 2026-12-09): shadow-alongside on 1 in 5 internal cycles. DEFAULT OFF and stays off:
+# before any flip it needs a larger labelled sample with the labelling fixed in advance, plus the framing-off arm.
+CRITIC_INTERNAL_SHADOW_ALONGSIDE = False
 
 # Hedged Reflection — fire N concurrent drafts, keep the best valid one.
 # Guards against the quantized model's occasional truncated/weak draft and lifts
@@ -1208,6 +1329,11 @@ CLIMATE_SYMBOL_COOLDOWN_ON = True
 # dimensions' 6 h weight and the D-0332 re-knee label view (sized on 6 h raw) are untouched. False restores
 # the exact prior behaviour. RESTART-REQUIRED.
 SHADOW_AGE_DECAY_ON = True
+
+# D-1150 (J-5346): shadow-event age counts only Du-live time (core/live_clock.py), so a stop is not read as a
+# quiet and a restart does not open with false novelty hunger (F-6099, tested on the series). False restores
+# wall-clock age. RESTART-REQUIRED.
+DU_LIVE_CLOCK_ON = True
 SHADOW_ACTIVATION_HALFLIFE_SECS = 3 * 3600
 
 # D-0363 hint (2026-10-08, J-1969): the Executive hint 'Unintegrated material is active beneath this' (the
@@ -1256,7 +1382,9 @@ CLIMATE_LABEL_VIEW_SYMBOL_THRESHOLD = 0.58
 # the data/shadow_resolve_on_encounter.jsonl row so a 20-row hand check can read each one. resolution_events
 # are written exactly as before; refuted / judge-unavailable resolutions mark nothing. False restores the exact
 # prior behaviour. RESTART-REQUIRED.
-TENSION_JUDGE_RESOLVES_SHADOW = True
+# OFF since 2026-12-12 (D-1505, travis): these resolves are LIVE writes to his shadow events, and the judge is false
+# 31-37% of the time against D-0783's 10% line (F-6038, F-6652). resolution_events are still written.
+TENSION_JUDGE_RESOLVES_SHADOW = False
 
 # J-4158 / D-0783 (2026-11-20): TIGHTENED tension judge. F-4752 and a 20-row hand check (docs/lab/
 # J-4158_tension_judge_check20.json: 14 of the 20 latest confirmations were reframings, metaphors or guesses, not

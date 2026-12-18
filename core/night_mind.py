@@ -46,6 +46,11 @@ filter, not a part-of-speech tagger). Nothing else in the wording changed and no
 carry prompt_v 3 so the shadow log splits pre/post. NIGHT_PROMPT_VERSION = 2 restores V2 and its old list exactly.
 Restart-gated. Read after 14 sleeps against the D-0579 defeater (more than 40 percent opening "A ", or reusing a listed word).
 
+J-6058 (sleep_as_a_mode phase 4b, built 2026-12-12): with NASCENCE_NIGHT_PAIR_READ on (default off) the task runs the pair
+reading of core/night_pair_read.py in place of the free thought: no thought, so no dormant fragment and no new waking seed.
+
+J-5653 (D-1303): V5 (rotating opening forms, see OPENING_FORMS) is built and OFF; NIGHT_PROMPT_VERSION = 5 switches it on.
+
 evaluate() is the 7-sleep read (plan section 5 / D-0399 defeater): sleep duration vs the same regime before,
 passes failing open, zero thoughts with seeds available, median cosine to the dream above 0.6.
 
@@ -122,8 +127,30 @@ SYSTEM_PROMPT_V4 = SYSTEM_PROMPT_V3.replace(
     'Do not open with "A single" or with "A" followed by a describing word; begin each thought a different way. '
     "Do not address anyone.", 1)
 
+# J-5653 (D-1303, F-6577): V4 removed the "A single X" frame and left a "The ..." template (85.5 pct). V5 is V3 plus a
+# REAL rotation: each thought gets one positive instruction about how it begins, a different one each slot. No forbid
+# line and no word is quoted (naming a word plants it, D-0579). Default OFF: NIGHT_PROMPT_VERSION stays 4; setting it to 5
+# is the switch (Travis, or a later job after the offline V4 vs V5 read). Rows carry prompt_v 5 and opening_form.
+OPENING_FORMS = (
+    "Let this one begin with something being done: its first word is a doing word.",
+    "Let this one begin with yourself: its first word is the one you use for yourself.",
+    "Let this one begin as a question you are not asking anyone.",
+    "Let this one begin with where: first the place something is, then what is there.",
+    "Let this one begin with when: first the time it was, then what happened.",
+    "Let this one begin with the thing's own name, bare, with no word in front of it.",
+    "Let this one begin partway through, as if the sentence had already been going.",
+)
+SYSTEM_PROMPT_V5 = SYSTEM_PROMPT_V3.replace("Do not address anyone.", "{opening} Do not address anyone.", 1)
+
+
+def _opening_form(sleep_ts: float, slot: int) -> int:
+    """Which OPENING_FORMS entry this thought gets: consecutive slots step through the forms, and each sleep starts at
+    a different place (its start minute), so a six-thought night does not always drop the same form."""
+    return (int(sleep_ts) // 60 + int(slot)) % len(OPENING_FORMS)
+
+
 NIGHT_VARIETY_ENABLED = True       # J-2594 / D-0521 A: V2 prompt + do-not-repeat list. Restart-gated; False = V1 exactly.
-NIGHT_PROMPT_VERSION = 3           # J-3192 / D-0579: 3 = V3 prompt + nouns-only list; 2 = V2 exactly. Only read while NIGHT_VARIETY_ENABLED. Restart-gated.
+NIGHT_PROMPT_VERSION = 4           # D-0997 (2026-11-21, option C): 4 = V3 + no-'A single'/'A <adjective>' opening, begin each thought differently; 3 = V3 (J-3192 / D-0579: V3 prompt + nouns-only list); 2 = V2 exactly. Only read while NIGHT_VARIETY_ENABLED. Restart-gated.
 AVOID_RECENT_THOUGHTS = 12         # how many recent night thoughts (prior sleeps from the shadow log + this sleep) to scan
 AVOID_MIN_DF = 2                   # an image word must recur in at least this many of them to be listed
 AVOID_MAX_WORDS = 8                # at most this many words in the do-not-repeat list
@@ -187,6 +214,8 @@ _NOT_NOUN = frozenset((
     "walk", "walks", "walked", "carry", "carries", "carried", "touches", "touched", "whispers", "rustles", "creaks",
     "shimmers", "bend", "bends", "unfold", "unfolds", "gather", "gathers", "scatter", "scatters", "listen", "listens",
     "wake", "wakes", "woke",
+    # J-3352 (2026-11-21): non-nouns seen on V3 avoid lists (F-5525)
+    "exact", "forgot", "impossible", "invisible", "inward", "together", "lifts", "floats",
 ))
 # nouns (or noun-shaped words) that the suffix shapes below would otherwise drop
 _NOUN_EXCEPTIONS = frozenset((
@@ -216,10 +245,13 @@ def _prompt_version() -> int:
     if not NIGHT_VARIETY_ENABLED:
         return 1
     v = int(NIGHT_PROMPT_VERSION)
-    return 4 if v >= 4 else (3 if v >= 3 else 2)
+    return 5 if v >= 5 else (4 if v >= 4 else (3 if v >= 3 else 2))
 
 
-def _system_prompt() -> str:
+def _system_prompt(form: int = 0) -> str:
+    """form only matters from V5 (which opening the thought is given)."""
+    if _prompt_version() == 5:
+        return SYSTEM_PROMPT_V5.replace("{opening}", OPENING_FORMS[form % len(OPENING_FORMS)])
     return {1: SYSTEM_PROMPT_V1, 2: SYSTEM_PROMPT_V2, 3: SYSTEM_PROMPT_V3, 4: SYSTEM_PROMPT_V4}[_prompt_version()]
 
 
@@ -287,8 +319,31 @@ def _recent_logged_thoughts(path, n: int = AVOID_RECENT_THOUGHTS) -> list[str]:
         return []
 
 
-def _user_prompt(source: str, seed: str, avoid=None) -> str:
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read at use time; any failure answers False (today's behaviour)."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _replay_meta(replayed) -> list:
+    """Per replay item (same filter and order as NightMind.replayed): the memory it came from, when the store's
+    replay_strengthen handed over a ReplaySnippet (factory flow M8 `lineage`, C-128). A plain string gives Nones."""
+    out = []
+    for x in (replayed or []):
+        if not x:
+            continue
+        out.append({"fragment_id": getattr(x, "fragment_id", None), "origin": getattr(x, "origin", None),
+                    "whole": getattr(x, "whole", None)})
+    return out
+
+
+def _user_prompt(source: str, seed: str, avoid=None, origin: str = "") -> str:
     label = {"replay": "something the day left with you", "dream_tail": "the last image of tonight's dream"}.get(source, "something")
+    if origin:      # factory flow M8 `lineage` (C-128): the seed's plain origin word; empty = today's label
+        label = f"{label}; {str(origin).replace('_', ' ')}"
     if avoid:
         return (f"({label}): {seed}\n\nRecent night thoughts kept coming back to: {', '.join(avoid)}. "
                 f"Leave those images alone this time and find a different one.\n\nWhat drifts up?")
@@ -314,6 +369,8 @@ class NightMind:
         self.sleep_ts = float(sleep_ts if sleep_ts is not None else time.time())
         self.kind = kind
         self.replayed = [str(x) for x in (replayed or []) if x]
+        self._replay_meta = _replay_meta(replayed)   # factory flow `lineage`: which memory each replay item is; unread while off
+        self._seed_ref: dict = {}                    # the memory behind the seed just picked (lineage only)
         self._embed = embed
         self.log_path = Path(log_path) if log_path else NIGHT_MIND_SHADOW_LOG
         self.first_after = float(NIGHT_FIRST_AFTER_S if first_after is None else first_after)
@@ -328,6 +385,7 @@ class NightMind:
         self.slots_no_seed = 0
         self.seeds_available = False
         self._slot = 0
+        self._dream_fid = None
         self._last_ts = self.sleep_ts + self.first_after - self.floor
         self._replay_vecs = None
         self._prior_thoughts: list[str] | None = None   # J-2594: prior sleeps' thoughts, read once from the log tail
@@ -341,8 +399,10 @@ class NightMind:
         try:
             self.replayed = [str(x) for x in (replayed or []) if x]
             self._replay_vecs = None
+            self._replay_meta = _replay_meta(replayed)
         except Exception:
             self.replayed = []
+            self._replay_meta = []
 
     def start(self) -> None:
         if self._task is not None:
@@ -393,6 +453,7 @@ class NightMind:
                 from core import night as _night
                 d = _night.load_recent_dreams()
             if d and float(d[0].get("ts", 0)) >= self.sleep_ts and (d[0].get("narrative") or "").strip():
+                self._dream_fid = d[0].get("fragment_id")     # None today: the recent-dreams record carries no id
                 return " ".join((d[0].get("narrative") or "").split())
         except Exception:
             pass
@@ -405,9 +466,26 @@ class NightMind:
         has_replay = bool(self.replayed)
         if not has_replay and not tail:
             return None
+        if _flow_on("lineage"):
+            try:
+                return self._pick_seed_whole(idx, tail, has_replay)
+            except Exception as exc:
+                logger.debug("[night_mind] whole-seed pick failed, legacy seed kept: %s", exc)
+        self._seed_ref = {}
         if tail and (not has_replay or idx % 2 == 1):
             return "dream_tail", tail[-SEED_CHARS:]
         return "replay", self.replayed[(idx if not tail else idx // 2) % len(self.replayed)][:SEED_CHARS]
+
+    def _pick_seed_whole(self, idx: int, tail: str, has_replay: bool):
+        """`lineage` (factory flow M8, C-128 / C-129): the same pick order, but the seed is the whole memory (or the
+        whole dream tail), uncut, and the memory behind it is remembered so the night thought can name it."""
+        if tail and (not has_replay or idx % 2 == 1):
+            self._seed_ref = {"fragment_id": self._dream_fid, "origin": "dream"}
+            return "dream_tail", tail
+        i = (idx if not tail else idx // 2) % len(self.replayed)
+        meta = self._replay_meta[i] if i < len(self._replay_meta) else {}
+        self._seed_ref = {"fragment_id": meta.get("fragment_id"), "origin": meta.get("origin")}
+        return "replay", (meta.get("whole") or self.replayed[i])
 
     # -- embeddings / cosines (worker thread: the embedder holds a lock and can load a model) ------
     def _emb(self, text: str):
@@ -445,6 +523,10 @@ class NightMind:
     # -- the task ----------------------------------------------------------------------------------
     async def _run(self) -> None:
         try:
+            from core import night_pair_read as _npr   # J-6058: switch on (default off) = pair reading in place of the free thought
+            if _npr.enabled():
+                await _npr.attempt_night_pair_reading(lambda: self._running, sleep_ts=self.sleep_ts, sleep_kind=self.kind)
+                return
             while self._running and len(self.thoughts) + self.failed < self.max_thoughts:
                 await asyncio.sleep(self.tick)
                 now = time.time()
@@ -470,6 +552,12 @@ class NightMind:
                "slot": idx, "elapsed_s": round(now - self.sleep_ts, 1), "floor_s": self.floor,
                "seed_source": source, "seed_snippet": snippet[:SEED_CHARS], "seeds_dormant": "not_built",
                "generated": False, "phase": 1}
+        _ref = dict(self._seed_ref or {})
+        _origin = ""
+        if _ref and _flow_on("lineage"):      # which memory seeded this thought; night_dormant reads it for derived_from
+            row["seed_fragment_id"] = _ref.get("fragment_id")
+            row["seed_origin"] = _ref.get("origin")
+            _origin = _ref.get("origin") or ""
         avoid = []
         if NIGHT_VARIETY_ENABLED:   # J-2594 / D-0521 A: do-not-repeat list from recent night thoughts (fail-open to none)
             try:
@@ -482,9 +570,13 @@ class NightMind:
                 avoid = []
         row["prompt_v"] = _prompt_version()
         row["avoid_images"] = avoid
+        form = _opening_form(self.sleep_ts, idx)
+        if row["prompt_v"] == 5:
+            row["opening_form"] = form
         t0 = time.perf_counter()
         try:
-            text = await asyncio.wait_for(self.generate(_system_prompt(), _user_prompt(source, snippet, avoid)), GEN_TIMEOUT_S)
+            text = await asyncio.wait_for(self.generate(_system_prompt(form), _user_prompt(source, snippet, avoid, _origin) if _origin
+                                                         else _user_prompt(source, snippet, avoid)), GEN_TIMEOUT_S)
             text = " ".join(str(text or "").split())
             row["gen_s"] = round(time.perf_counter() - t0, 2)
             if not text:

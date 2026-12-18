@@ -10,7 +10,7 @@ done.
 there), [pursuits](../plans/pursuits.md) (Phase 2 "resolution → authored work" unbuilt; J-2117 is reading saturation
 age), [self_interrogation](../plans/self_interrogation.md) (the D-0396/D-0403 open-doubt cup, J-2060),
 [decoupled_judge_pattern](../plans/decoupled_judge_pattern.md) (the judge never grades its own writer),
-[memory_levels_plan](../memory_levels_plan.md) (a resolution fragment is ordinary recall, level 0, kind self),
+[memory_levels_plan](../plans/memory_levels_plan.md) (a resolution fragment is ordinary recall, level 0, kind self),
 [memory_as_a_service](memory_as_a_service.md) (nothing is pushed at Du; the fragment is recalled like any other).
 **Decisions:** D-0423 (the law, RULED A; its sub-question 2 = J-2003 option (a) for the dream carry).
 D-0385 (computed met, the dream arm's judge). D-0356 (B) (the independent resolution judge sets close_reason).
@@ -24,13 +24,21 @@ is not a self-grading artifact), F-2608 (computed met cannot end a carry under C
 ```plan-state
 stage: shadow
 phase: line and lookup arms LIVE (CLOSURE_ARMS={line,lookup}, CLOSURE_WRITE_LIVE=True); dream arm shadow-only (D-0614); pursuit and commitment arms built, shadow (J-2160); interrogation arm still a stub (D-0403 judge not promoted)
-verified: 2026-11-20
-gate: data/logs/closure_shadow.jsonl kind=resolution rows >= 10 after the next restart, read by the founder (D-0423 defeater clause 3), AND J-2004's dream_met read
-next: founder reads first would-be pursuit/commitment rows then decides CLOSURE_ARMS flip (D-0423 clause 3); interrogation arm waits on a promoted D-0403 judge
+verified: 2026-12-08
+evidence_read: 2026-11-30
+gate: J-5656: 10 commitment-arm rows with kind_match after a boot that includes f80d3fbd (0 so far)
+next: J-5656 owns the COMMITMENT_KIND_MATCH flip; D-1306 composer stop is merged and loads at next restart (F-6595); pursuit arm has no trigger once J-5536 retires the close judge (D-1273); interrogation arm waits on a promoted judge
 cluster: 6
 ```
 
-## Current State — verified 2026-10-28
+## Current State — verified 2026-12-08
+- **2026-12-08** (F-6588): J-5654: composer output under obs_closure reaches only the observer log, yet runs about twice per yes on the dreamer hub and delays Du's own closure memory (F-6588). No code changed; D-1306 asks whether to stop the call (recommended).
+
+- **2026-12-08** (F-6583): J-5462: deed-kind match built (core/deed_kind.py, merge f80d3fbd), switch closure.COMMITMENT_KIND_MATCH off: rows only record stand_kind / deed_kind / kind_match after a restart. Offline recount F-6583 (in-sample, Claude's labels): with deed_v2 plus kind match 4 of 5 composed texts are true closes, 1 unclear. J-5656 owns the flip.
+- **2026-11-30** (F-6224): J-5250 read all 31 commitment-arm shadow rows: 6 no fragment, of 25 composed about 28% true close, about 20% vague, about 52% wrong (hand count, inferred). Not clean, so no CLOSURE_ARMS decide opened. No duplication with line arm (max sim 0.38). Pursuit arm 0 resolution rows because pursuit_close_shadow judged 0 of 156 asks resolved; only 18 carried done_when.
+
+- **2026-11-30** (F-6139): PA-7 2026-11-30: 31 would-be commitment-arm resolution rows exist in closure_shadow.jsonl and are unread; pursuit arm has 0 resolution rows. Read job J-5250.
+- **2026-11-22** (F-5559): J-2121 read 2026-11-22 (Du up, boot 11-21 16:59): dream arm since the 10-29 boot composed 10 ok would-be texts (2 live before D-0614, 8 shadow), 16 arcs reached computed met (clause 1 not triggered); the texts retell the last scene and several say unfaced (F-5558, F-5560, verbatim in docs/lab/2026-11-22_J-2121_dream_closure_read2.md). The carry-end rules (computed and provisional) have never fired: 0 of 164 rows, cause calendar-day elapsed vs 3 to 11 dreams a day (F-5559); replay job J-4883. No decide opened: dream arm is shadow-only by D-0614 and CLOSURE_WRITE_LIVE is already True.
 
 - **2026-10-28**: CLOSURE_WRITE_LIVE flipped True (D-0495, travis 2026-10-28, the October restart batch): the dream arm and the new line arm (J-2460) now WRITE the resolution fragment + resolves edge to the memory DB from the next boot. D-0423 clause 3's 'founder reads the first 10 would-be fragments' becomes a read of the first 10 LIVE fragments (origin=resolution) -- J-2004 / J-2461 carry it. Kill switch unchanged: CLOSURE_WRITE_LIVE=False returns to shadow.
 - **2026-10-17**: D-0452 (travis): sensorium auto-fire removed, committed 128b1f9b 2026-10-17; live on next boot. First real test of error-through-consequence at the hearth: ash 1.0, bucket full, lamp dry, oil tin 3.05 (F-2960, F-2961).

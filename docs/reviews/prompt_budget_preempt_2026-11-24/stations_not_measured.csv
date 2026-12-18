@@ -1,0 +1,63 @@
+id,status,family,lane,calls_7d,name,keys
+P-0013,LIVE,conversation,10 of 12 nodes hot qwen3.5:9b @11433; only consolidation and curiosity use background [11441 -> 11433],999,NodeBase dispatch: shared run / hedged run_best_of for all 12 nodes,core.node_base:NodeBase.run;core.node_base:NodeBase._run_best_of_inner.one
+P-0014,LIVE,conversation,"hot qwen3.5:9b :11433 (SERVE_CHAINS hot, tier 3); registry's earlier background :11441 was wrong (F-3701)",,Guidance capture: Du self-explains what Travis just taught,core.guidance_learning:capture_shadow
+P-0016,LIVE,conversation,"background chain: command-r7b @11441 first, falls back to hot qwen3.5:9b @11433 (72 of 338 calls since 09-02)",8,Re-entry revise: re-express the voiced reply over new context,core.orchestrator:Orchestrator._reentry_shadow._revise
+P-0017,SHADOW,conversation,,,Decomposed critic: five-check integrity judge,core.decomposed_critic:evaluate
+P-0018,LIVE,conversation,background :11441 command-r7b (fails over to hot),,Guidance classify: relation of a new lesson to an existing belief,core.guidance_learning:_classify
+P-0019,LIVE,conversation,background :11441 command-r7b (fails over to hot),,Guidance self-clash: fluid vs durable pole check between two self-beliefs,core.guidance_learning:_self_clash
+P-0024,LIVE,idle,hot :11433 qwen3.5:9b,24,"Drill solve on paper (maths, music theory, ABC)",nodes.inner_monologue_node:InnerMonologueNode._solve_attempt
+P-0029,LIVE,idle,background :11441 command-r7b (fails over to hot),96,"Grand Work authoring: outline, parts, single-shot fallback",nodes.inner_monologue_node:InnerMonologueNode._author#_osys;nodes.inner_monologue_node:InnerMonologueNode._author#_csys;
+P-0030,LIVE,idle_seed,,,"Idle seed: affective and felt lines (mood, felt preamble, mineness note, boredom escape/re",
+P-0031,LIVE,idle_seed,,,"Idle seed: place, body and senses (scene line, companion presence and events, cat, sounds,",
+P-0032,LIVE,idle_seed,,,"Idle seed: memory, dream and thread feeds (last discussed, dream, lingering question, deep",
+P-0033,LIVE,idle_seed,,,"Idle seed: invitations and directions (school directive, follow-line return, Lane-2 cup, c",
+P-0040,SHADOW,idle_satellite,,144,Stability loop: re-ask a knowledge question K times,core.competence:CompetenceTracker.run_stability_loop
+P-0043,LIVE,idle_satellite,,1,Self-mirror: read his own behavioural record back to him,core.self_mirror:hold_up_mirror
+P-0059,LIVE,deep_dream_memory,background :11441 command-r7b (fails over to hot),3,Subconscious T5: compile a recurring situation into a procedural skill,nodes.subconscious_node:SubconsciousNode._t5_compile
+P-0062,LIVE,deep_dream_memory,"mixtral :11438, then yi :11442",132,Closure: write the one 'I finished this' memory,core.closure:_compose_sync
+P-0065,LIVE,deep_dream_memory,background :11441 command-r7b (fails over to hot),18,Chapters: consolidate a closed period into one chapter,core.chapters:try_form_chapter
+P-0071,LIVE,deep_dream_memory,"background :11441 command-r7b (fails over to hot); 200 tok, temp 0.45; one call per /quit",,Session epoch: mood and impression at /quit,scripts.run_nascence:_epoch_synthesise
+P-0074,LIVE,study_peers_world,background :11441 command-r7b (fails over to hot); D-0354 no-grammar first,7,Essay: map-reduce a long note set before the capstone,core.essay_lesson:_reduce_notes
+P-0077,LIVE,study_peers_world,background :11441 command-r7b (fails over to hot qwen3.5:9b; rating flips with lane),1,Essay: Du rates how grounded his own essay is,core.essay_lesson:self_predict
+P-0078,LIVE,study_peers_world,hot :11433 qwen3.5:9b (grade: left_lane :11439 gemma4:12b),2,School: the graded writing lesson,core.composition:run
+P-0079,LIVE,study_peers_world,hot :11433 qwen3.5:9b (grade: left_lane :11439 gemma4:12b),1,School: the graded observation lesson,core.nature_study:run
+P-0082,LIVE,study_peers_world,"hot :11433 qwen3.5:9b raw urllib, think off, 220 tok, temp 0.3, timeout 20s",,Scholar consult_sync: the same lookup for idle thinking and curiosity (raw HTTP),core.scholar:consult_sync
+P-0084,SHADOW,study_peers_world,,,Peer stance-compliance judge: did a challenge letter contain friction,core.peers:_stance_compliance_judge
+P-0087,LIVE-PROVISIONAL,judges_lanes,,,Emissary (left lane): the narrow take on the current conversation moment,core.left_lane:dispatch
+P-0088,LIVE,judges_lanes,mixtral :11438 (Ramses i9),,Left lane grounding: ground one self-thought in real-world mechanism,core.left_lane:_ask_ground
+P-0089,LIVE,judges_lanes,,,Left lane: grade a capstone essay for groundedness,core.left_lane:grade_essay
+P-0090,LIVE,judges_lanes,,,Left lane: grade a piece of schoolwork or self-authored work,core.left_lane:grade_work
+P-0091,LIVE-PROVISIONAL,judges_lanes,,,Left lane: judge a proposed T4 self-revision against lived evidence,core.left_lane:grade_self_revision_traced
+P-0092,LIVE,judges_lanes,,,Left lane: two-family SOLIDIFY judge for T4 probation,core.left_lane:_ask_integration_judge
+P-0093,LIVE,judges_lanes,,,Left lane: judge a consolidation gist against its sources,core.left_lane:grade_gist_faithfulness
+P-0094,SHADOW,judges_lanes,,,Left lane: does a watershed candidate ADD to or REPLACE the self,core.left_lane:classify_additive_vs_replacing
+P-0095,SHADOW,judges_lanes,,,Left lane: does a recurring image do real work in his thinking,core.left_lane:_ask_claim_test
+P-0096,LIVE,judges_lanes,,,Judge panel transport: one judge's boolean vote (called 2-3 times per ruling),core.judge_panel:_ask
+P-0098,LIVE-PROVISIONAL,judges_lanes,,,"Lane 2, the Witness: one grounded, literal read of the present percepts",core.lane2:_ask
+P-0099,LIVE,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,Panel judge: is a remembered episode real EVIDENCE for a carried question,core.evidence_recall:gather
+P-0100,LIVE,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,Panel judge: does a thought ADVANCE a pursuit,core.pursuits:judge_pending
+P-0101,SHADOW,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,Panel judge: has an inquiry been answered (pursuit close),core.pursuit_close_shadow:_panel
+P-0102,LIVE,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,"Panel judges: follow-line stop 5 (cuts, supported, follows)",core.follow_line:_judge#_JUDGE_C_SYS;core.follow_line:_judge#_JUDGE_A_SYS;core.follow_line:_judge#_JUDGE_B_SYS
+P-0103,LIVE,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,Panel judge: does a thought resolve an open tension,core.tension_ledger:_judge_resolution;core.tension_ledger:_judge_resolution_strict
+P-0106,SHADOW,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,Panel judge: does a thought demonstrate a promoted belief,core.guidance_behavior_judge:sweep
+P-0108,SHADOW,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,Panel judges: social cognition scoring of a turn,core.social_cognition_shadow:_rule;core.social_cognition_shadow:_rule_v4
+P-0109,LIVE-PROVISIONAL,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak gemma4 :11439 (lane2 override)",,"Lane 2 panel judge: did a prior expectation come true (held, contradicted)",core.lane2:_judge_prior#sysmsg;core.lane2:_judge_prior#sysmsg2
+P-0110,SHADOW,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak gemma4:12b :11439 (lane2 override); 1-in-4 sampled",,Lane 2 panel judge: does a passage use figurative language,core.lane2:_judge_metaphor
+P-0112,SHADOW,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,Lane 2 panel judge: does a notice contradict its percept lines,core.lane2:_judge_notice
+P-0113,SHADOW,study_peers_world,"background chain (command-r7b :11441, falls over to hot lane); logged only",,"Essay: closed-book re-derivation, Du finishes the opening of his own essay claims from his",core.essay_lesson:closed_book_shadow
+P-0114,SHADOW,judges_lanes,Emissary judge-1 :11439 gemma4:12b,,Left lane: judge the closed-book re-derivation of an essay (SHADOW),core.left_lane:judge_rederivation
+P-0115,SHADOW,conversation,hot,,Emotion curiosity shadow: 7-channel candidate prompt (D-0555 phase 1),nodes.emotion_node:EmotionNode.run_curiosity_shadow
+P-0117,LIVE-PROVISIONAL,conversation,"judge panel JUDGE_1 mixtral :11438 + JUDGE_2 falcon3 :11440, tiebreak granite :11437",,Guidance same-lesson check: is the new self lesson a restatement of the held belief (runs ,core.guidance_learning:_same_lesson
+P-0118,SHADOW,idle_satellite,"local hub :11440 falcon3:7b (TII), fire-and-forget background task",,Curiosity pre-fire check: is a candidate question answerable from the studied material and,core.judge_panel:_curiosity_prefire_ask
+P-0119,SHADOW,deep_dream_memory,"local CPU hub :11439 gemma4:12b (single endpoint, offline only, not in the live loop)",,Symbol window metric: cross-family judge of whether a logged symbol sentence is specific t,core.symbol_window_judge:judge_window
+P-0121,SHADOW,judges_lanes,"mixtral :11438 (Ramses i9), judge_panel JUDGE_1 via judge_panel._ask",,Refinery faithfulness judge: is a standing insight supported by the members it was written,core.refinery:_judge_faithfulness
+P-0123,SHADOW,judges_lanes,"judge panel: mixtral :11438 + falcon3 :11440, tiebreak granite :11437",,"Panel judge v2: active-imagination entry is seeded (shadow, flag off)",nodes.subconscious_node:SubconsciousNode._judge_active_imagination_seeded
+P-0124,SHADOW,judges_lanes,judge_panel JUDGE_2,,"Ground grade: single-judge Q1/Q2 grounding grader, shadow, over judge_panel._ask (JUDGE_2)",core.ground_grade:_ask
+P-0126,SHADOW,judges_lanes,"judge panel JUDGE_1 mixtral :11438 + JUDGE_2 falcon3 :11440, granite tiebreak :11437",,Consolidation shadow judge: is a minted wisdom supported by its source cycles (D-0566),nodes.consolidation_node:judge_minted_wisdom
+P-0127,LIVE-PROVISIONAL,idle,,,Drill self-rating: log-only P(correct) asked before each math/music item (J-3830),nodes.inner_monologue_node:InnerMonologueNode._rate_drill_item
+P-0128,LIVE-PROVISIONAL,judges_lanes,,,"Goal set-down judge: is his note a genuine setting-down of that goal (about it, where he g",core.goal_offer:_set_down
+P-0129,SHADOW,judges_lanes,,,Goal conflict judge: do two of his held stands or wants strictly conflict (shadow),core.goal_conflict:sweep
+P-0130,SHADOW,judges_lanes,,,Goal what-changed judge: how did a held goal move between its first wording and where it s,core.goal_change:_default_ask
+P-0131,LIVE,judges_lanes,,,"Closure gate: does this finding answer this question (decoupled, blocks a settled yes when",core.closure_gate:judge
+P-0133,SHADOW,conversation,hot :11433 (RecallNode lane chain),,"Recall arm E shadow: second Recall call with the arm E system head and arm C closing, logg",core.recall_arm_e:_shadow_call
+P-0135,SHADOW,deep_dream_memory,,,Gist claims verifier: second-family judge lists each gist claim with a verbatim tagged quo,core.gist_claims_verifier:run_judge

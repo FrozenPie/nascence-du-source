@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "runtime": "ollama",
+  "model": "olmo2:7b",
+  "ctx": 8192
+ },
+ "model": "olmo2:7b",
+ "think": "off",
+ "passed": 0,
+ "n": 15,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "py_parse_duration",
+   "pass": false,
+   "wall_s": 5.44,
+   "prompt_tokens": 115,
+   "completion_tokens": 121,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_7djrtk1m\\sol.py\", line 17, in <module>\n    assert parse_duration('1h30m')==5400 and parse_duration('45s')==45 and parse_duration('2d4h')==187200 and parse_duration('90m')==5400\n           ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_7djrtk1m\\sol.py\", line 14, in parse_duration\n  ",
+   "code": "def parse_duration(s):\n    if not s:\n        raise ValueError(\"Input cannot be empty\")\n    units = {'d': 24 * 60 * 60, 'h': 60 * 60, 'm': 60, 's': 1}\n    parts = s.split()\n    total = 0\n    for part in parts:\n        if part in units:\n            value = units[part]\n            if part not in total:\n                total += value\n        else:\n            raise ValueError(\"Unknown unit: \" + part)\n    return total\n"
+  },
+  {
+   "id": "py_lru",
+   "pass": false,
+   "wall_s": 3.94,
+   "prompt_tokens": 103,
+   "completion_tokens": 196,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_33zkjrlo\\sol.py\", line 21, in <module>\n    c=LRU(2); c.put('a',1); c.put('b',2); assert c.get('a')==1; c.put('c',3)\n                                                 ^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "class LRU:\n    def __init__(self, capacity):\n        self.cache = []\n        self.size = 0\n        self.capacity = capacity\n\n    def get(self, key):\n        if key in self.cache:\n            self.cache.remove(key)\n            self.size -= 1\n            return key\n        return None\n\n    def put(self, key, value):\n        if self.size >= self.capacity:\n            self.cache.remove(self.cache[0])\n        self.cache.append((key, value))\n        self.size += 1\n"
+  },
+  {
+   "id": "py_merge_intervals",
+   "pass": false,
+   "wall_s": 1.11,
+   "prompt_tokens": 120,
+   "completion_tokens": 50,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_goye1_9v\\sol.py\", line 7, in <module>\n    assert merge_intervals(a)==[[1,7],[8,10],[15,20]] and a==b\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def merge_intervals(iv):\n    merged = sorted(iv, key=lambda x: x[0])\n    return merged\n"
+  },
+  {
+   "id": "py_fix_bug",
+   "pass": false,
+   "wall_s": 1.42,
+   "prompt_tokens": 103,
+   "completion_tokens": 67,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_5nsi22gj\\sol.py\", line 9, in <module>\n    a=[3,1,2,4]; assert median(a)==2.5 and a==[3,1,2,4] and median([5])==5 and median([2,1,3])==2\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def median(xs):\n    if not xs:\n        raise ValueError(\"List is empty\")\n    xs.sort()\n    n = len(xs)\n    return xs[n//2]\n"
+  },
+  {
+   "id": "py_topo",
+   "pass": false,
+   "wall_s": 1.71,
+   "prompt_tokens": 103,
+   "completion_tokens": 82,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench__1c_pbvq\\sol.py\", line 16, in <module>\n    r=topo_order({'app':['lib','util'],'lib':['util'],'util':[]}); assert r==['util','lib','app']\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def topo_order(deps):\n    if len(deps) == 0:\n        return []\n    seen = set()\n    stack = []\n    for node, deps_list in deps.items():\n        if node in seen:\n            raise ValueError('cycle')\n        seen.add(node)\n        stack.append(node)\n        for dep in deps_list:\n            stack.append(dep)\n    return sorted(stack)\n"
+  },
+  {
+   "id": "py_wordfreq_script",
+   "pass": false,
+   "wall_s": 3.71,
+   "prompt_tokens": 96,
+   "completion_tokens": 186,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_9o__q99o\\sol.py\", line 5, in <module>\n    input_lines = [line.strip() for line in sys.stdin]\n                                            ^^^\nNameError: name 'sys' is not defined. Did you forget to import 'sys'?\n",
+   "code": "import re\nfrom collections import Counter\n\n# Read all lines from standard input\ninput_lines = [line.strip() for line in sys.stdin]\n\n# Combine all lines into a single string\ninput_text = ' '.join(input_lines)\n\n# Remove punctuation and convert to lowercase\ncleaned_text = re.sub(r'[^\\w\\']', ' ', input_text).lower()\n\n# Split into words and count frequencies\nword_counts = Counter(cleaned_text.split())\n\n# Get the top 3 frequencies\ntop_three = sorted(word_counts.items(), key=lambda x: (-x[1], x[0]))[:3]\n\n# Print the results\nfor word, count in top_three:\n    print(f\"{count}  {word}\")\n"
+  },
+  {
+   "id": "py_json_path",
+   "pass": false,
+   "wall_s": 1.89,
+   "prompt_tokens": 99,
+   "completion_tokens": 91,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_tnhqa38i\\sol.py\", line 12, in <module>\n    assert get_path(d,'a.b.1.c')==6 and get_path(d,'a.b.5.c','x')=='x' and get_path(d,'a.q',0)==0 and get_path(d,'k')is None\n           ~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_tnhqa38i\\sol.py\", line 6, in get_path\n    if not current.has_k",
+   "code": "def get_path(obj, path, default=None):\n    parts = path.split('.')\n    current = obj\n    for part in parts:\n        if not current.has_key(part):\n            return default\n        current = current[part]\n    return current\n"
+  },
+  {
+   "id": "py_rate_limiter",
+   "pass": false,
+   "wall_s": 2.87,
+   "prompt_tokens": 102,
+   "completion_tokens": 142,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_a1797mij\\sol.py\", line 16, in <module>\n    assert b.allow(4) and not b.allow(1); t[0]=1.0; assert b.allow(2) and not b.allow(1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "class TokenBucket:\n    def __init__(self, rate, capacity, now):\n        self.rate = rate\n        self.capacity = capacity\n        self.now = now\n        self.tokens = 0\n\n    def allow(self, n=1):\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        return False\n"
+  },
+  {
+   "id": "py_regex_email",
+   "pass": false,
+   "wall_s": 2.14,
+   "prompt_tokens": 100,
+   "completion_tokens": 104,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_7i9ik3uv\\sol.py\", line 8, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','alice+x@mail.co.uk'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def extract_emails(text):\n    import re\n    pattern = r'\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b'\n    return re.findall(pattern, text)[::-1]\n"
+  },
+  {
+   "id": "js_inventory",
+   "pass": false,
+   "wall_s": 2.46,
+   "prompt_tokens": 123,
+   "completion_tokens": 120,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_lv7dtacb\\sol.js:5\n    products.push(recipe.name) if canCraft;\n                               ^^\n\nSyntaxError: Unexpected token 'if'\n    at wrapSafe (node:internal/modules/cjs/loader:1743:18)\n    at Module._compile (node:internal/modules/cjs/loader:1786:20)\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\n    at Module.load (node:internal/mod",
+   "code": "module.exports = function craftable(inventory, recipes) {\n  return Object.keys(recipes).reduce((products, recipe) => {\n    const needs = recipe.needs;\n    const canCraft = inventory.every(item => needs.hasOwnProperty(item));\n    products.push(recipe.name) if canCraft;\n    return products;\n  }, []);\n}\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": false,
+   "wall_s": 8.63,
+   "prompt_tokens": 113,
+   "completion_tokens": 431,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "file:///C:/Users/USER/AppData/Local/Temp/codebench_ktoiz3ol/sol.js:1\nconst directions = [up, down, left, right];\n                    ^\n\nReferenceError: up is not defined\n    at file:///C:/Users/USER/AppData/Local/Temp/codebench_ktoiz3ol/sol.js:1:21\n    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:534:37)\n    at ModuleLoader.importSyncForRequire (node:internal/modules/esm/load",
+   "code": "const directions = [up, down, left, right];\n\nfunction shortestPath(grid, start, goal) {\n  const { rows, cols } = grid;\n  const startRow = start[0], startCol = start[1];\n  const goalRow = goal[0], goalCol = goal[1];\n\n  if (startRow < 0 || startRow >= rows || startCol < 0 || startCol >= cols) {\n    return -1;\n  }\n\n  if (grid[startRow][startCol] !== '.') {\n    return -1;\n  }\n\n  let queue = [];\n  queue.push({ x: startCol, y: startRow });\n\n  let visited = new Array(rows * cols).fill(false);\n  let steps = Infinity;\n\n  while (queue.length) {\n    const { x, y } = queue.shift();\n\n    for (const dir of directions) {\n      const newX = x + dir[0], newY = y + dir[1];\n\n      if (\n        0 <= newX && newX < cols &&\n        0 <= newY && newY < rows &&\n        grid[newY][newX] !== '#'\n      ) {\n        visited[newY][newX] = true;\n        queue.push({ x: newX, y: newY });\n        steps = Math.min(steps, (newX - x) + (newY - y));\n      }\n    }\n  }\n\n  if (visited[goalRow][goalCol]) {\n    return steps;\n  } else {\n    return -1;\n  }\n}\n\nexport default shortestPath;\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": false,
+   "wall_s": 4.15,
+   "prompt_tokens": 111,
+   "completion_tokens": 205,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_zda6lrc3\\test.js:3\nlet got=[]; const d=debounce((...a)=>got.push(a),50,timers);\n                    ^\n\nTypeError: debounce is not a function\n    at Object.<anonymous> (C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_zda6lrc3\\test.js:3:21)\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\n    at Object..js (node:internal/modules/cjs/loader:1",
+   "code": "const debounce = (fn, ms, timers) => {\n  let lastCall = null;\n  return (...args) => {\n    const now = new Date();\n    const elapsed = now - lastCall;\n\n    if (!lastCall || elapsed >= ms) {\n      lastCall = now;\n      fn(...args);\n    } else {\n      clearTimeout(lastCall);\n      lastCall = setTimeout(fn.bind(this, ...args), ms);\n    }\n  };\n\n  return {\n    cancel: () => {\n      if (lastCall) {\n        clearTimeout(lastCall);\n        lastCall = null;\n      }\n    },\n  };\n};\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": false,
+   "wall_s": 2.94,
+   "prompt_tokens": 142,
+   "completion_tokens": 142,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   undefined,\n+   undefined,\n+   undefined,\n+   undefined,\n+   undefined\n-   50,\n-   10,\n-   40,\n-   20,\n-   30\n  ]\n\n    at C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_6ekk6luv\\test.js:4:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true",
+   "code": "async function mapLimit(items, limit, worker) {\n  let count = 0;\n  return Promise.all(items.map((item) => {\n    if (count < limit) {\n      worker(item);\n      count++;\n    }\n    return Promise.resolve();\n  }));\n}\n\nmodule.exports = { mapLimit };\n"
+  },
+  {
+   "id": "py_dataclass_state",
+   "pass": false,
+   "wall_s": 3.58,
+   "prompt_tokens": 106,
+   "completion_tokens": 177,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_ua4qiwm8\\sol.py\", line 25, in <module>\n    i=Inventory(); i.add('wood',3); i.add('wood',2); assert i.count('wood')==5 and i.count('x')==0\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "class Inventory:\n    def __init__(self):\n        self.inventory = {}\n\n    def add(self, item, n):\n        if n <= 0:\n            raise ValueError(\"Cannot add negative quantity\")\n        self.inventory[item] = n\n\n    def remove(self, item, n):\n        if n < 0:\n            raise ValueError(\"Cannot remove more than available\")\n        if item in self.inventory:\n            self.inventory[item] -= n\n            if self.inventory[item] == 0:\n                del self.inventory[item]\n\n    def count(self, item):\n        return self.inventory.get(item, 0)\n\n    def snapshot(self):\n        return dict(self.inventory)\n"
+  },
+  {
+   "id": "py_trace_output",
+   "pass": false,
+   "wall_s": 0.92,
+   "prompt_tokens": 124,
+   "completion_tokens": 39,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_d0hnym23\\sol.py\", line 2\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "code": "```python\ndef answer():\n    return \"\\n[1]\\n[3]\\n[5]\\n\"\n\nanswer() returns the exact printed text as a string (including newlines)."
+  }
+ ]
+}

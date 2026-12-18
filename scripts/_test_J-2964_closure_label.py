@@ -1,17 +1,15 @@
-"""J-2964 / F-3657 / P-0062: the closure composer's LLM calls carry a station label in data/llm_latency.jsonl.
-Offline: aiohttp is faked, every telemetry writer is captured in memory, SHADOW_LOG is a temp file, nothing under
-the repo's data/ is touched, no hub is called.
+"""J-5815: the closure composer's model call is retired (P-0062, 2026-12-09). Rewritten from the J-2964 label test.
+Offline: every model entry point is faked to record and raise, the shadow log and observer sink are temp files,
+nothing under data/ is written, no hub is called.
 
 Covers:
-  1. dream / line / pursuit arm composer calls reach telemetry.log_llm_latency with by == closure:compose_<arm>
-     (before: the event loop's frame, asyncio.events:94(Handle)); log_llm_call and log_thought_station carry the
-     same label; the parsed text still flows through (compose_how ok).
-  2. A call made WITHOUT the label keeps the frame label (the default is unchanged) and the label does not leak
-     out of the wrapped call (reset on exit, also on a raise).
-  3. `_compose_fn` (the test seam) and a 2-argument replacement of `_compose_sync` still work (signatures kept).
-  4. The module docstring no longer claims SHADOW / CLOSURE_WRITE_LIVE is False.
+  1. dream and pursuit arms: how == "retired", no text, no fragment, no model call.
+  2. line arm: his own settling words are the fragment text (compose_how skipped-observer), one observer row.
+  3. the `_compose_fn` test seam still composes through the validator.
+  4. model_client.with_call_label still sets and resets the `by` label (the J-2964 mechanism, kept in model_client).
 """
 import asyncio
+import json
 import os
 import sys
 import tempfile
@@ -25,7 +23,7 @@ import core                                              # noqa: E402  (core BEF
 assert TREE in Path(core.__file__).resolve().parents, core.__file__
 from core import closure as cl                           # noqa: E402
 from core import model_client as mc                      # noqa: E402
-from core import telemetry as tel                        # noqa: E402
+from core import observer_sink                           # noqa: E402
 
 FAILS = []
 
@@ -36,102 +34,67 @@ def check(name, ok):
         FAILS.append(name)
 
 
-class _Resp:
-    status = 200
-
-    def raise_for_status(self):
-        pass
-
-    async def json(self):
-        return {"message": {"content": '{"resolution": "I hold that the grounds were what I had, and I say so plainly. The old records I found agreed with each other, and my first thought matched them. Nothing came back that cut against it, so I keep it as it stands, though thinly, and I would look again if something new turned up."}'}}
-
-    async def __aenter__(self):
-        return self
-
-    async def __aexit__(self, *a):
-        return False
+model_calls = []
 
 
-class _Session:
-    def __init__(self, *a, **k):
-        pass
-
-    async def __aenter__(self):
-        return self
-
-    async def __aexit__(self, *a):
-        return False
-
-    def post(self, *a, **k):
-        return _Resp()
+async def _no_model(*a, **k):
+    model_calls.append(a)
+    raise AssertionError("model call from a retired composer")
 
 
-lat, calls, stations = [], [], []
-mc.aiohttp.ClientSession = _Session
-tel.log_llm_latency = lambda model, node, caller, secs, ok, **kw: lat.append((node, caller, ok))
-tel.log_llm_call = lambda *a, **kw: calls.append(kw.get("caller"))
-tel.log_thought_station = lambda model, url, caller, **kw: stations.append(caller)   # J-4052: model_client now passes fn=
-import core.speech_timing_shadow as _sts                 # noqa: E402
-_sts.log_call = lambda *a, **k: None
+real_call_node_json = mc.call_node_json
+mc.call_node_json = mc.call_node = _no_model
 
-tmp = Path(tempfile.mkdtemp(prefix="j2964_"))
+tmp = Path(tempfile.mkdtemp(prefix="j5815_"))
 cl.SHADOW_LOG = tmp / "closure_shadow.jsonl"
-cl._write_live = lambda wb: "fid-test"
+observer_sink._SINK_F = tmp / "judge_verdicts.jsonl"
+written = []
+cl._write_live = lambda wb: written.append(wb) or "fid-test"
 assert cl._compose_fn is None
 
-print("[1] each arm's composer call is labelled")
-r = cl.compose_dream_resolution({"id": "arc1", "core": "x", "last": "y", "title": "t"})
-check("dream: compose ok through the real _compose_sync", r.get("how") == "ok" and r.get("text"))
-check("dream: latency by == closure:compose_dream", [c for _, c, _ in lat] == ["closure:compose_dream"])
-check("dream: llm_calls + thought_station carry it too", calls == ["closure:compose_dream"] and stations == ["closure:compose_dream"])
+ARC = {"id": "arc1", "core": "x", "last": "y", "title": "t"}
+print("[1] dream and pursuit arms compose nothing")
+r = cl.compose_dream_resolution(ARC)
+check("dream: retired, no text", r.get("how") == "retired" and r.get("text") is None)
+rp = cl._record_arm("pursuit", "pursuit", "p_1", "panel", "met", "d", "sys", "user")
+check("pursuit: retired, no fragment", rp["compose_how"] == "retired" and rp["would_be"] is None and not rp["written_live"])
+check("nothing written by either", written == [])
 
-lat.clear()
+print("[2] line arm keeps his own words")
 ent = {"id": "e_1", "q": "did the goldfinches change the soil?", "about_key": "k1"}
-r1 = cl.record_line_settled(ent, {"grounds": [{"origin": "a book", "text": "g1"}], "status": "held"}, "yes, settled")
-check("line: composed + written", r1["compose_how"] == "ok" and r1["written_live"])
-check("line: latency by == closure:compose_line", [c for _, c, _ in lat] == ["closure:compose_line"])
+r1 = cl.record_line_settled(ent, {"grounds": [{"origin": "a book", "text": "g1"}], "status": "held"}, "yes,  settled")
+check("line: no composer, written", r1["compose_how"] == "skipped-observer" and r1["written_live"])
+check("line: the fragment holds his own words", len(written) == 1 and "yes, settled" in json.dumps(written[0]))
+rows = (tmp / "judge_verdicts.jsonl").read_text(encoding="utf-8").splitlines()
+check("line: one P-0062 observer row", len(rows) == 1 and json.loads(rows[0])["pid"] == "P-0062")
+check("no model call anywhere", model_calls == [])
 
-lat.clear()
-cl._record_arm("pursuit", "pursuit", "p_1", "panel", "met", "d", "sys", "user")
-check("pursuit: latency by == closure:compose_pursuit", [c for _, c, _ in lat] == ["closure:compose_pursuit"])
+print("[3] the _compose_fn seam")
+GOOD_TEXT = ("I hold that the grounds were what I had, and I say so plainly. The old records I found agreed with each "
+             "other, and my first thought matched them. Nothing came back that cut against it, so I keep it as it "
+             "stands, though thinly, and I would look again if something new turned up.")
+cl._compose_fn = lambda s, u: {"resolution": GOOD_TEXT}
+r3 = cl.compose_dream_resolution(ARC)
+check("_compose_fn seam", r3["how"] == "ok" and r3["text"] == GOOD_TEXT)
+cl._compose_fn = None
 
-print("[2] default unchanged, no leak")
-lat.clear()
-asyncio.run(mc.call_node_json("http://127.0.0.1:11433", "s", "u"))
-check("unlabelled call keeps its frame label (not closure:*)", len(lat) == 1 and not lat[0][1].startswith("closure:"))
-check("label var is back to None outside the call", mc._CALL_LABEL.get() is None)
+print("[4] with_call_label")
+mc.call_node_json = real_call_node_json
+
+
+async def _lab():
+    return mc._caller_label()
 
 
 async def _boom():
     raise RuntimeError("x")
 
+check("label is cut to the 60-char `by` width", asyncio.run(mc.with_call_label("z" * 90, _lab())) == "z" * 60)
 try:
     asyncio.run(mc.with_call_label("closure:compose_test", _boom()))
 except RuntimeError:
     pass
 check("label reset after a raise", mc._CALL_LABEL.get() is None)
-async def _lab():
-    return mc._caller_label()
-
-
-check("label is cut to the 60-char `by` width", asyncio.run(mc.with_call_label("z" * 90, _lab())) == "z" * 60)
-
-GOOD_TEXT = "I hold that the grounds were what I had, and I say so plainly. The old records I found agreed with each other, and my first thought matched them. Nothing came back that cut against it, so I keep it as it stands, though thinly, and I would look again if something new turned up."   # J-2963: composer output is validated now (40-90 words, first person)
-print("[3] seams keep their signatures")
-cl._compose_fn = lambda s, u: {"resolution": GOOD_TEXT + " fn path."}
-check("_compose_fn seam", cl.compose_dream_resolution({"id": "a2", "core": "x", "last": "y", "title": "t"})["text"] == GOOD_TEXT + " fn path.")
-cl._compose_fn = None
-orig = cl._compose_sync
-cl._compose_sync = lambda system, user: {"resolution": GOOD_TEXT + " two-arg replacement."}
-check("2-arg _compose_sync replacement (the J-2910 test's shape)",
-      cl.compose_dream_resolution({"id": "a3", "core": "x", "last": "y", "title": "t"})["text"] == GOOD_TEXT + " two-arg replacement.")
-cl._compose_sync = orig
-
-print("[4] docstring")
-doc = cl.__doc__
-check("docstring no longer says SHADOW / RESTART-GATED headline or CLOSURE_WRITE_LIVE is False",
-      "SHADOW / RESTART-GATED" not in doc and "CLOSURE_WRITE_LIVE is False. Every" not in doc
-      and cl.CLOSURE_WRITE_LIVE is True and cl.CLOSURE_ARMS == {"line", "lookup"} and "CLOSURE_ARMS = {\"line\"}" in doc)
 
 print("\n" + ("ALL PASS" if not FAILS else f"{len(FAILS)} FAILED: {FAILS}"))
 sys.exit(1 if FAILS else 0)

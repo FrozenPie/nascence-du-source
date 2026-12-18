@@ -8,10 +8,10 @@
 
 ```plan-state
 stage: partial
-phase: Stage A + Stage B screening + Ternary-Bonsai-2 16/32-thread & 14-case Defeater Gold complete (1,211 total calls; confidence=inferred per F-5117). Both Ternary-Bonsai-2 PTQ1_0 and Q2_0 scored 14/14 on Defeater Gold at -t 32 on prism\llama-server.exe (17.0s-21.8s prefix-cached P-0038 wall).
-verified: 2026-11-18
+phase: Stage A, Stage B screening, Bonsai tests and deeper gold banks done (F-5895); J-5296 closed: more evidence first, seat routing not opened
+verified: 2026-12-15
 evidence_read: 2026-11-18
-next: Founder reviews docs/lab/du_prompt_model_benchmark_results_2026-11-18.md; optional deeper gold banks for hermes3:8b and falcon3:7b on Defeater/Critic before changing live judge seats.
+next: no seat change; a live-form Critic bank with founder labels before any more Critic screening
 ```
 
 Related: [[I-0166]] · `T-0148` · `F-3063` · `F-3064` · `F-3065` · `F-3071` · `docs/prompt_registry.jsonl` · `docs/guidelines/prompt_registry.md` · `docs/lab/station_matrix.md` · `docs/lab/node_benchmark.md` · `data/lab/du_benchmark_manifest_p0.json` · `data/lab/du_benchmark_fixtures_p0.json` · `scripts/du_prompt_benchmark_suite.py`.
@@ -101,7 +101,13 @@ Every call pins `num_ctx` explicitly and records `think` / `reasoning_effort` (`
 
 ---
 
-## Current State — verified 2026-11-20
+## Current State — verified 2026-12-15
+
+- **2026-12-15**: J-6177 (Claude): the benchmark suite llama_server backend now sends chat_template_kwargs enable_thinking taken from think (F-7216). Commit 33b40ab0 on jobrun/J-6177, not yet merged. Checked with a stubbed request only; no call against a Gemma llama-server, so whether content comes back non-empty is unchecked.
+- **2026-12-14** (F-7216): J-6069 (Claude): Gemma-4-26B run on the gold banks (F-7216): Defeater 43/48 (hermes3 35, falcon3 33); Critic 22/39 on the old prompt, 25/39 with the live Critic prompt (fixed answer 19). The weak Critic reading is mostly the fixtures (one-line prompt, no human message, F-7215), partly labels; do not screen more models on this Critic bank. F-5895's Defeater numbers came from a prompt carrying the answer (F-7217). No seat or prompt change.
+
+- **2026-12-09** (F-6801): J-5764 widened gold banks run (F-6801): Critic weak on both models, Defeater good only on logged reasons; no seat change.
+- **2026-11-28** (F-5895): J-4641: deeper gold banks run (8 repeats, hermes3:8b and falcon3:7b, Defeater 14 + Critic 9 strict): hermes Defeater 79.5pct per call, falcon 67pct; both over-veto on Critic (below/at always-pass baseline). No live seat change supported or made. Data docs/lab/J-4641_data/.
 
 ### What we have
 Screening pass complete (2026-11-18, confidence inferred per F-5117): report at `docs/lab/du_prompt_model_benchmark_results_2026-11-18.md`; runner `scripts/du_prompt_benchmark_suite.py` exists. Ternary-Bonsai-2 CPU result is F-5118. The sign-off path for any seat change is `docs/staged/prompt_seat_routing.md` (D-0872..D-0876).

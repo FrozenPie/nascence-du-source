@@ -105,8 +105,8 @@ store.init_db()                                           # init hook adds the c
 check(cols(db, "fragment_context").count("moment_ts") == 1 and cols(db, "world_context").count("moment_ts") == 1,
       "init_db() adds moment_ts to both tables")
 after = legacy_snapshot(db)
-check(after[2] == before[2] and after[0][0][:-2] == before[0][0] and after[0][0][-2] is None   # J-3479 adds own_moment_ts as the last column
-      and after[1][0][-2] is None, f"legacy rows unchanged and moment_ts NULL: {after[0]}")
+check(after[2] == before[2] and after[0][0][:-3] == before[0][0] and after[0][0][-3] is None   # J-3479/J-5345 add own_moment_ts, own_moment_mid as the last columns
+      and after[1][0][-3] is None, f"legacy rows unchanged and moment_ts NULL: {after[0]}")
 store._MOMENT_TS_READY.clear()
 store.init_db()
 check(cols(db, "fragment_context").count("moment_ts") == 1, "idempotent on a second init_db()")

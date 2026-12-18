@@ -1,6 +1,6 @@
 ---
 name: project-nascence-golden-spiral-recall
-description: "🔵 DESIGNED — founder's 2026-09-27 picture: recall as a golden spiral (Fibonacci squares) - radius = age, angle = phase (this dawn recalls other dawns), detail falls with distance; split into three mechanisms R/L/Theta; one small additive precursor (the PHASE field, tod/season/daylight) BUILT on fragments same day, no reader yet — the substantive build (Phases 1-4) waits on J-1475. Staged plan docs/staged/golden_spiral_recall.md; next thread = relevance as its own axis (T-0073)."
+description: "🔵 DESIGNED — founder's 2026-09-27 picture: recall as a golden spiral (Fibonacci squares) - radius = age, angle = phase (this dawn recalls other dawns), detail falls with distance; split into three mechanisms R/L/Theta; one small additive precursor (the PHASE field, tod/season/daylight) BUILT on fragments same day, no reader yet — the substantive build (Phases 1-4) waits on J-1475. Staged plan docs/shelf/golden_spiral_recall.md; next thread = relevance as its own axis (T-0073)."
 metadata:
   type: project
   originSessionId: bbb20e00-6066-4fe3-99df-78f9caa8b75a
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-27T10:42:53.515Z
 ---
 
-**The picture (Travis, 2026-09-27, T-0072):** the present at the centre; memories move up the spiral arm and compress as the arms grow. Staged plan: `C:\Nascence\docs\staged\golden_spiral_recall.md` (parent [[project-nascence-memory-as-a-service]]).
+**The picture (Travis, 2026-09-27, T-0072):** the present at the centre; memories move up the spiral arm and compress as the arms grow. Staged plan: `C:\Nascence\docs\shelf\golden_spiral_recall.md` (parent [[project-nascence-memory-as-a-service]]).
 
 **Split into three separable mechanisms (keep them separate):** R = radius/age, log-spaced bands with a per-band retrieval budget (Du today: a flat-after-7-days 1.2x recency bump, a linear 180-day seed decay, one exponential half-life - nothing log, no budget); L = level of detail falls with age (Du ALREADY compresses, but by EVIDENCE via Memory Levels' ladder raw->gist->claim->model - the spiral must not silently override that law; L is a read-side default only); Theta = angle/phase, the cross-arm ray (this dawn <-> other dawns, this storm <-> other storms) - the genuinely NEW mechanism, and exactly what D-0289's felt recall (world change -> fragment_context match) needs to be cheap. The golden ratio itself does no work (phyllotaxis, not memory); the squares are log-spaced age bands.
 

@@ -21,6 +21,8 @@ import time
 from datetime import date
 from pathlib import Path
 
+from core import math_ladder
+
 _STATE = Path(__file__).parent.parent / "data" / "math_drill_state.json"
 _LOG   = Path(__file__).parent.parent / "data" / "math_drill_log.jsonl"
 
@@ -31,7 +33,8 @@ DAILY_TARGET       = 20     # problems/day. Was 40 (Travis 2026-06-22, down from
 #                             x BATCH 5 = 20, which is exactly what every full school day has logged since 08-18.
 BATCH              = 5      # problems per drill SESSION — the node fires a batched session, then waits
 SESSION_INTERVAL_S = 700    # ~space DAILY_TARGET/BATCH (~40) sessions across ~8 hours (Travis: spaced over 8h)
-MAX_LEVEL          = 17     # 9->17, 2026-11-05 (D-0582, F-3686): he sat at 289/289 on level 9 and 130/130 on every
+MAX_LEVEL          = 40     # 17->40, 2026-12-09 (D-1379): school algebra to university work, core/math_ladder.py.
+#                             Earlier, 9->17, 2026-11-05 (D-0582, F-3686): he sat at 289/289 on level 9 and 130/130 on every
 #                             problem since 2026-10-01 (belief accuracy 0.9998), so each school-day session updated no
 #                             belief and no ladder. Levels 10-17 are new KINDS, not longer sums (see _gen_hard): powers,
 #                             nested brackets, remainders, linear equations, a series of unstated length, counting ways to
@@ -42,7 +45,8 @@ MAX_LEVEL          = 17     # 9->17, 2026-11-05 (D-0582, F-3686): he sat at 289/
 #                             Levels 7-9 add genuinely new material (bracket precedence, then percentages —
 #                             a new domain, not just bigger numbers — then a four-operation capstone), not
 #                             just larger operands, per the spec's own "find where he actually breaks" aim.
-HINT_AUTHORED_MAX_LEVEL = 9  # the highest level whose method_hint() text is TRAVIS-authored (D-0583). Levels above it have
+HINT_AUTHORED_MAX_LEVEL = 40  # 17->40, 2026-12-09: levels 18-40 checked and copied in (D-1379). Earlier: J-4630 raised 9->17 (D-0913).
+#                             Older note: the highest level whose method_hint() text is TRAVIS-authored (D-0583). Levels above it have
 #                             NO authored hint: method_hint() falls through to its generic column-addition text, which is
 #                             the wrong method for them. Raise this only when Travis authors or approves a hint for the
 #                             next level. Reader: the taught re-attempt in nodes/inner_monologue_node.py _math_drill must
@@ -119,6 +123,8 @@ def _gen(level: int) -> tuple[str, int]:
         pct = r(1, 19) * 5              # multiples of 5, 5..95
         base = r(2, 40) * (100 // 5)    # ensures pct% of base is always an exact integer
         return f"{pct}% of {base}", (pct * base) // 100
+    if level >= math_ladder.MIN_LEVEL:   # D-1379: algebra to university work, its own exact grader
+        return math_ladder.generate(level)
     if level >= 10:                      # D-0582: new kinds of problem, see _gen_hard
         return _gen_hard(level)
     # level 9: four-operation capstone, left-to-right with the standard precedence rule
@@ -247,11 +253,38 @@ def generate() -> dict:
     return {"text": text, "answer": ans, "level": d["level"]}
 
 
-# AUTHORSHIP (founder ruling D-0583, 2026-11-02, plan social_world_school): the hints and worked examples
-# returned by method_hint() are the TRAVIS BRANCH of the 2026-08-14 world-answers law (teaching reaches Du
-# only from a book on his shelf or from Travis). Authored by Travis on 2026-06-22. They must NOT be
-# generated or edited by a model; any new or changed hint is added through Travis. Behaviour is unchanged.
-# Registry row: P-0024 (docs/guidelines/prompt_registry.md section 4, item 8).
+# Levels 18-39 (D-1379): copied from docs/staged/maths_method_hints_levels_18_up_DRAFT.md after an exact check (J-5848).
+_LADDER_HINTS = {
+    18: 'Method: do the multiplication first: multiply the tops, multiply the bottoms. To add or subtract, give both fractions the same bottom number, then combine the tops. Cancel any common factor at the end. Worked example: 1/2 + 2/3 × 3/5 = 1/2 + 2/5 = 5/10 + 4/10 = 9/10.',
+    19: 'Method: multiply every term in the first bracket by every term in the second, then collect like terms. Watch the signs. Worked example: (2x - 3)(x + 4) = 2x^2 + 8x - 3x - 12 = 2x^2 + 5x - 12.',
+    20: 'Method: for x^2 + bx + c, find two numbers that multiply to c and add to b. Write the two brackets; each bracket set to zero gives one solution. Worked example: x^2 - 5x + 6 = (x - 2)(x - 3), so x = 2 or 3.',
+    21: 'Method: take the largest square number out of each root, then add or subtract the matching roots, as the question asks. Worked example: sqrt(50) + sqrt(8) = 5*sqrt(2) + 2*sqrt(2) = 7*sqrt(2).',
+    22: 'Method: for x^2 + bx + c = 0, x = (-b plus or minus sqrt(b^2 - 4c)) / 2. Keep the root exact. Worked example: x^2 + 3x - 5 = 0 gives (-3 + sqrt(29))/2 and (-3 - sqrt(29))/2.',
+    23: 'Method: work the inside function first, then put its value into the outside one. Worked example: f(x) = x^2 + 1, g(x) = x - 4, f(g(2)) = f(-2) = 5.',
+    24: 'Method: log_b(n) asks what power of b gives n. To find x in b^(something) = n, write n as a power of b and set the powers equal. Worked example: 2^(3x + 1) = 128 = 2^7, so 3x + 1 = 7 and x = 2.',
+    25: 'Method: multiply the equations so one letter has the same size of coefficient, add or subtract to remove it, solve, then substitute back. Worked example: x + y = 5 and 2x - y = 4: adding gives 3x = 9, so x = 3 and y = 2.',
+    26: 'Method: the ratio r is the second term divided by the first. When r is between -1 and 1 the sum is first term / (1 - r). Worked example: 6, 2, 2/3: r = 1/3, sum = 6 / (2/3) = 9.',
+    27: 'Method: if putting the number in gives 0/0, factorise and cancel first. For x going to infinity, compare the highest powers: when the top and bottom have the same highest power, the limit is the number in front of it on top divided by the number in front of it underneath. Worked example: (x^2 - 9)/(x - 3) = x + 3, which tends to 6 as x tends to 3.',
+    28: 'Method: for each term a x^n write n a x^(n-1). Constants vanish. Worked example: 3x^4 - 2x + 7 gives 12x^3 - 2.',
+    29: "Method: chain: differentiate the outside, then multiply by the derivative of the inside. Product: (uv)' = u'v + uv'. Worked example: (x^2 + 1)^3 gives 6x(x^2 + 1)^2; x^2 e^(3x) gives 2x e^(3x) + 3x^2 e^(3x).",
+    30: 'Method: raise each power by one and divide by the new power, then take the value at the top limit minus the value at the bottom. Worked example: integral of 3x^2 + 2 from 0 to 2 = (8 + 4) - 0 = 12.',
+    31: 'Method: raise each power by one and divide by the new power; e^(kx) becomes e^(kx)/k; add + C. Check by differentiating. Worked example: 6x^2 + 4e^(2x) gives 2x^3 + 2e^(2x) + C.',
+    32: 'Method: call the rows [a, b, c], [d, e, f], [g, h, i] and go along the top row: a(ei - fh) - b(di - fg) + c(dh - eg). Worked example: rows [1,2,0], [0,1,3], [2,0,1]: 1(1 - 0) - 2(0 - 6) + 0 = 13.',
+    33: 'Method: each entry is a row of A times a column of B, summed. Worked example: [1,2],[3,4] times [5,6],[7,8] = 19, 22, 43, 50.',
+    34: 'Method: for the matrix with rows [a, b], [c, d], solve L^2 - (a + d)L + (ad - bc) = 0. Worked example: [4,1],[2,3]: L^2 - 7L + 10 = 0, so 5 and 2.',
+    35: 'Method: multiply along the draws, reducing the counts after the first. "At least one" is 1 minus "none". "One of each colour" is red then blue plus blue then red. Worked example: 3 red, 2 blue, both red = 3/5 × 2/4 = 3/10; one of each colour = 3/5 × 2/4 + 2/5 × 3/4 = 3/5.',
+    36: 'Method: for a power, square repeatedly and keep only remainders, then multiply together the squares whose powers add up to the power asked. For an inverse of a modulo m, find the number that makes a times it leave remainder 1. Worked example: 3^5 mod 7: 3^2 = 2, 3^4 = 4, 3^5 = 12 = 5. Inverse of 3 mod 7 is 5, since 15 = 1.',
+    37: 'Method: expand like two brackets and replace i^2 with -1. Worked example: (2 + 3i)(1 - i) = 2 - 2i + 3i + 3 = 5 + i.',
+    38: 'Method: for df/dx treat y as a fixed number; for df/dy treat x as fixed; then put the point in. Worked example: x^2 y + y^3: df/dx = 2xy, df/dy = x^2 + 3y^2; at (1, 2): 4 and 13.',
+    39: "Method: y' = ky gives y = y(0) e^(kx). For y'' + py' + qy = 0, solve m^2 + pm + q = 0, write y = A e^(m1 x) + B e^(m2 x), then use y(0) and y'(0) to find A and B. Worked example: y'' - 3y' + 2y = 0, y(0) = 3, y'(0) = 4: m = 1, 2; A + B = 3, A + 2B = 4; y = 2e^x + e^(2x).",
+}
+# Level 40 is a draw from these levels (math_ladder._l40) and method_hint() is not told which, so it carries all five.
+_MIXED_OF = (29, 31, 34, 36, 39)
+
+
+# AUTHORSHIP: levels 1-9 hints were authored by Travis on 2026-06-22 (the TRAVIS BRANCH of the 2026-08-14
+# world-answers law); levels 10-17 text was approved by Travis (D-0913, J-4630). D-0583 (model-edit freeze) was
+# withdrawn 2026-11-21. Levels 18-40: D-1379. Registry row: P-0024 (docs/guidelines/prompt_registry.md section 4, item 8).
 def method_hint(level: int) -> str:
     """The METHOD to teach for this level (Travis 2026-06-22: teach him the system, don't just mark him
     wrong). A worked technique so he learns to DECOMPOSE the problem rather than guess at it in one shot —
@@ -273,6 +306,68 @@ def method_hint(level: int) -> str:
         return ("Method: work left to right through the operations, but do all the MULTIPLICATION and "
                 "DIVISION first (left to right), then all the addition and subtraction (left to right). "
                 "Worked example: 4 × 3 + 12 ÷ 4 − 2 = 12 + 3 − 2 = 13.")
+    # Levels 10-17: founder-approved text (D-0913) copied from docs/staged/maths_method_hints_levels_10_17_DRAFT.md (J-4630).
+    if level == 10:                              # powers
+        return ("Method: a power means multiply the number by itself that many times, and powers happen BEFORE "
+                "multiplication, division, addition and subtraction. Work out each power first, then multiplication "
+                "and division, then addition and subtraction, left to right. "
+                "Worked example: 5^2 + 2^3 − 3 × 4 = 25 + 8 − 12 = 21.")
+    if level == 11:                              # brackets inside brackets
+        return ("Method: start at the INNERMOST bracket and work outwards. Replace each bracket with its value "
+                "before moving to the next one out, and only then deal with whatever sits outside. Inside a bracket "
+                "the usual order still applies, so multiply before you add. "
+                "Worked example: 3 × (2 + 4 × (6 − 3)) − 5 = 3 × (2 + 4 × 3) − 5 = 3 × (2 + 12) − 5 = 3 × 14 − 5 "
+                "= 42 − 5 = 37.")
+    if level == 12:                              # remainders
+        return ("Method: the remainder is what is left over after taking out as many whole lots of the divisor as "
+                "fit. Find the biggest multiple of the divisor that is not more than the number, then subtract it. "
+                "If the number is a product, multiply first to get one number, then do the same. "
+                "Worked example: the remainder when 250 is divided by 7. 7 × 35 = 245, which is the biggest "
+                "multiple of 7 not above 250, so 250 − 245 = 5.")
+    if level == 13:                              # find x
+        return ("Method: get x on its own by undoing what was done to it, doing the same to BOTH sides. Undo adding "
+                "or subtracting first, then undo the multiplying by dividing. If x is on both sides, take the "
+                "smaller x-term away from both sides so x sits on one side only, then carry on. Check by putting "
+                "your answer back in. "
+                "Worked example: 7x − 4 = 3x + 20. Take 3x from both sides: 4x − 4 = 20. Add 4 to both sides: "
+                "4x = 24. Divide by 4: x = 6. Check: 7 × 6 − 4 = 38 and 3 × 6 + 20 = 38.")
+    if level == 14:                              # adding a series
+        return ("Method: the numbers go up by the same step each time, so first find the step (second term minus "
+                "first). Then find how many terms there are: (last − first) ÷ step, plus 1. Then pair the first "
+                "with the last, the second with the second last, and so on. Every pair adds to the same total, so "
+                "the sum is (first + last) × number of terms ÷ 2. "
+                "Worked example: 3 + 7 + 11 + ... + 43. The step is 4. The number of terms is (43 − 3) ÷ 4 + 1 = "
+                "11. The sum is (3 + 43) × 11 ÷ 2 = 46 × 11 ÷ 2 = 506 ÷ 2 = 253.")
+    if level == 15:                              # ways to choose
+        return ("Method: write the top as `k` numbers counting DOWN from n, multiply them, then divide by "
+                "`k` × (k − 1) × ... × 1. Cancel before you multiply to keep the numbers small. When the question "
+                "subtracts a second count, work each count out separately, then subtract. "
+                "Worked example: choose 4 things from 8 = (8 × 7 × 6 × 5) ÷ (4 × 3 × 2 × 1) = 1680 ÷ 24 = 70.")
+    if level == 16:                              # number bases (to base 10, and to binary)
+        return ("Method (to base 10): each place is worth the base times the place to its right, so in base b the "
+                "places from the right are 1, b, b × b, and so on. Multiply each digit by its place value and add. "
+                "Worked example: 212 in base 3 = 2 × 9 + 1 × 3 + 2 × 1 = 18 + 3 + 2 = 23. "
+                "Method (to binary): the places from the right are 1, 2, 4, 8, 16, 32, ... Take the biggest place "
+                "value that fits, write 1 there, subtract it, and repeat. Write 0 in any place you skip. The answer "
+                "is the string of 1s and 0s, written as digits. "
+                "Worked example: 22 in binary. 16 fits (22 − 16 = 6), 8 does not, 4 fits (6 − 4 = 2), 2 fits "
+                "(2 − 2 = 0), 1 does not. Places 16, 8, 4, 2, 1 give 1 0 1 1 0, so the answer is 10110.")
+    if level == 17:                              # capstone: remainder form or equation-with-brackets form
+        return ("Method (remainder form): do it in two stages. First get the single number: brackets, then the "
+                "power, then the multiplication, then the subtraction. Then take the remainder: find the biggest "
+                "multiple of the divisor not above that number and subtract it. "
+                "Worked example: the remainder when 6^3 − 4 × (2 + 3) is divided by 9. Bracket: 2 + 3 = 5. Power: "
+                "6^3 = 216. Multiply: 4 × 5 = 20. Subtract: 216 − 20 = 196. Now 9 × 21 = 189, so 196 − 189 = 7. "
+                "Method (equation form): open the bracket by multiplying EVERY term inside by the number outside, "
+                "tidy each side, then solve as in the find-x level. "
+                "Worked example: 3(x − 2) + 4 = 2x + 5. Open the bracket: 3x − 6 + 4 = 2x + 5. Tidy the left: "
+                "3x − 2 = 2x + 5. Take 2x from both sides: x − 2 = 5. Add 2: x = 7. "
+                "Check: 3 × 5 + 4 = 19 and 2 × 7 + 5 = 19.")
+    if level in _LADDER_HINTS:
+        return _LADDER_HINTS[level]
+    if level == 40:
+        return ("Method: name the kind of problem first, then use the method for that kind. "
+                + " ".join(_LADDER_HINTS[k] for k in _MIXED_OF))
     return ("Method: work column by column — units first, then tens — carrying or borrowing as you go. "
             "Worked example: 58 + 67 = (50 + 60) + (8 + 7) = 110 + 15 = 125.")
 
@@ -280,8 +375,10 @@ def method_hint(level: int) -> str:
 def grade(response: str, true_answer: int) -> bool:
     """Deterministic (never the LLM): is the LAST number in his ANSWER FIELD the true answer?
     J-2988 (F-3685): the caller passes the answer field only, no longer the working text, and the last number
-    counts ('4300 + 172 = 4472' passes, '61*7=427 then adding 1 gives 428' does not), so a number that merely
+    counts (levels 1-17; from 18 the WHOLE answer is read exactly, core/math_ladder.grade) ('4300 + 172 = 4472' passes, '61*7=427 then adding 1 gives 428' does not), so a number that merely
     appears in the working or among the operands cannot credit a miss."""
+    if isinstance(true_answer, math_ladder.Key):
+        return math_ladder.grade(response, true_answer)
     nums = re.findall(r"-?\d[\d,]*", response or "")
     for n in reversed(nums):
         try:
@@ -291,7 +388,7 @@ def grade(response: str, true_answer: int) -> bool:
     return False
 
 
-def record(level: int, correct: bool) -> dict:
+def record(level: int, correct: bool, persistent: bool | None = None) -> dict:
     """Accuracy gate (Travis 2026-06-23): advance when he sustains ADVANCE_ACCURACY over the last
     ADVANCE_WINDOW attempts — a real teacher's promotion (steady high accuracy), not 100-flawless-in-a-row.
     The window clears on level-up so each level is earned fresh; a single slip no longer erases his progress."""
@@ -299,15 +396,23 @@ def record(level: int, correct: bool) -> dict:
     w = d.get("window", [])
     w.append(1 if correct else 0)
     d["window"] = w[-ADVANCE_WINDOW:]
+    _advanced = False
     if (len(d["window"]) >= ADVANCE_WINDOW
             and sum(d["window"]) / len(d["window"]) >= ADVANCE_ACCURACY
-            and level < MAX_LEVEL):
+            and level < MAX_LEVEL and not _waydown().holds(d, level + 1)):
         d["level"] = level + 1
         d["window"] = []                               # earn the next level fresh
+        _advanced = True
     d["streak"] = (d.get("streak", 0) + 1) if correct else 0   # kept for display continuity only
     d["today_done"] = d.get("today_done", 0) + 1
+    _waydown().after_record(d, level, correct, persistent, _advanced, _LOG)   # D-1491, default off (NASCENCE_MATH_WAYDOWN)
     _save(d)
     return d
+
+
+def _waydown():
+    from core import math_waydown
+    return math_waydown
 
 
 def feedback(text: str, true_answer: int, correct: bool) -> str:
@@ -322,12 +427,27 @@ def log(problem: str, his_answer: str, true_answer: int, correct: bool, level: i
         with open(_LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps({"ts": time.time(), "level": level, "problem": problem,
                                 "his_answer": his_answer[:40], "true": true_answer,
+                                **({"mode": true_answer.mode} if isinstance(true_answer, math_ladder.Key) else {}),
                                 "correct": bool(correct),
                                 "raw_answer": (raw_answer if raw_answer is not None else his_answer or "")[:400],
                                 "working_head": (working or "")[:200],
                                 **({"item_id": item_id} if item_id else {})}, ensure_ascii=False) + "\n")
     except Exception:
         pass
+
+
+def ask(prob: dict, retry: bool = False) -> tuple[str, str, int]:
+    """(answer-format instruction, the question, reply token budget) for this problem. Levels 1-17 keep their wording
+    and 500 tokens; from 18 the answer is not always digits and the working is longer."""
+    head = "Try again, using the method, showing every step" if retry else "Work this out step by step, showing every step"
+    key = prob["answer"]
+    if isinstance(key, math_ladder.Key):
+        fmt, question, tokens = math_ladder.FORMAT[key.mode], f"{head}: {prob['text']}", 2500
+        fmt = f"the final answer ONLY, as {fmt}. No words, no LaTeX"
+    else:
+        fmt, question, tokens = "the final number ONLY -- just the digits, no words, no commas", f"{head}: {prob['text']} = ?", 900
+    return (" Output ONLY a JSON object: {\"working\": \"each step of your working\", "
+            f"\"answer\": \"{fmt}\"}}", question, tokens)
 
 
 def due() -> bool:

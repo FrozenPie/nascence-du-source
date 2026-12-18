@@ -1,6 +1,11 @@
 """
 Pursuit judge-set close -- SHADOW ONLY (J-2171, D-0426 option A, plan docs/plans/pursuits.md).  RESTART-GATED.
 
+RETIRED 2026-12-08 (D-1273, J-5536): the judge fired 0 of 63 askable asks (D-0626 defeater).  SHADOW_ENABLED is False:
+nothing is asked and nothing is added to data/logs/pursuit_close_shadow.jsonl (the log is kept).  sweep() still hands a
+saturated pursuit that has a done_when to closure.py's faded arm, once, with no judge (hand_off_faded below).
+The rest of this docstring describes the judge as it ran.
+
 Pursuits had no way to CLOSE: saturation (40 advances) merely retires them (70 retired, 0 resolved). D-0426 (travis
 2026-10-16) ruled option A: at saturation (advances >= SATURATE_ADVANCES) and again every +20 advances, ask the
 EXISTING judge panel (core/judge_panel.py, two families) ONCE whether the pursuit's standing answers its driving
@@ -39,12 +44,16 @@ import logging
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence   # J-4949: prompt text is clipped at a sentence/word end, never mid-word
+
 logger = logging.getLogger("nascence.pursuit_close_shadow")
+
+_FADED_HANDED: set = set()   # ids already given to the faded arm (or found in its log) this boot
 
 SHADOW_LOG = Path(__file__).parent.parent / "data" / "logs" / "pursuit_close_shadow.jsonl"  # test can temp-path
 CLOSE_FIRST = 40          # == pursuits.SATURATE_ADVANCES
 CLOSE_EVERY = 20          # re-ask after this many further advances
-SHADOW_ENABLED = True     # False = a complete no-op
+SHADOW_ENABLED = False    # RETIRED (D-1273, J-5536): False = no ask, no log row; sweep() only feeds the faded arm
 V3_PROMPT = True          # ON 2026-11-16 (D-0786 ruled travis; shadow only, next restart). J-4012 (D-0743, F-4697): True = prompt_v "v3" (trajectory + 3-way verdict). Founder flips it; default OFF
 TRAJECTORY_N = 6          # v3: how many of the pursuit's kept thoughts (p["thoughts"], oldest first) the judge sees
 
@@ -147,6 +156,18 @@ def _sys3(key: str) -> str:
     return _SYS3_BASE + _SYS3_ASK[key]
 
 
+def _flow_tail(items: list, n: int) -> list:
+    """Factory flow M7 (`whole_text`, lane W3): the last `n` items while the switch is off (today's `[-n:]`), the whole
+    list when on. Local import; a missing or broken switch falls back to the old tail."""
+    try:
+        from core import flow_switch as _fs
+        if _fs.on("whole_text"):
+            return items
+    except Exception:
+        pass
+    return items[-n:]
+
+
 def build_prompt(p: dict) -> "tuple[str, str, dict] | None":
     """J-3104 (P-0101): the exact (system, user) the judge is shown for this pursuit, plus the replay fields stored in the
     shadow row; None when the pursuit is not askable.  ask() and replay() build the user text the same way, so a logged
@@ -162,9 +183,10 @@ def build_prompt(p: dict) -> "tuple[str, str, dict] | None":
             dq = dq or birth
             dw = _done_when_text(p)
             op = (p.get("open") or "").strip()
-            traj = [str(t).strip()[:200] for t in (p.get("thoughts") or []) if str(t).strip()][-TRAJECTORY_N:]
-            fields = {"prompt_v": "v3", "driving_q": dq[:240], "standing": (p.get("standing", "") or "")[:320],
-                      "open": op[:160], "started_from": "", "done_when": dw[:200], "trajectory": traj,
+            traj = _flow_tail([str(t).strip() for t in (p.get("thoughts") or []) if str(t).strip()], TRAJECTORY_N)
+            fields = {"prompt_v": "v3", "driving_q": dq,
+                      "standing": p.get("standing", "") or "",
+                      "open": op, "started_from": "", "done_when": dw, "trajectory": traj,
                       "driving_is_question": dq.rstrip(" \t\"')”’").endswith("?"),
                       "done_when_seen": bool(dw), "basis": basis}
             return _sys3("answered"), _user_text(fields), fields
@@ -174,8 +196,9 @@ def build_prompt(p: dict) -> "tuple[str, str, dict] | None":
         op = (p.get("open") or "").strip()
         standing = p.get("standing", "") or ""
         started = birth if (v == "v2" and birth) else ""
-        fields = {"prompt_v": v, "driving_q": dq[:240], "standing": standing[:320], "open": op[:160],
-                  "started_from": started[:200], "done_when": dw[:200],
+        fields = {"prompt_v": v, "driving_q": dq, "standing": standing,
+                  "open": op,
+                  "started_from": started, "done_when": dw,
                   "driving_is_question": dq.rstrip(" \t\"')”’").endswith("?"),
                   "done_when_seen": bool(dw), "basis": basis}
         return _SYS, _user_text(fields), fields
@@ -190,13 +213,13 @@ def _user_text(f: dict) -> str:
     traj = ""
     if f.get("prompt_v") == "v3" and f.get("trajectory"):     # J-4012: last thoughts, oldest first, before the latest standing
         traj = ("TRAJECTORY (oldest first):\n"
-                + "\n".join(f"{i}. {t[:200]}" for i, t in enumerate(f["trajectory"], 1)) + "\n\n")
-    return (f"PURSUIT (driving question): {f['driving_q'][:240]}\n\n"
+                + "\n".join(f"{i}. {t}" for i, t in enumerate(f["trajectory"], 1)) + "\n\n")
+    return (f"PURSUIT (driving question): {f['driving_q']}\n\n"
             + traj +
-            f"ITS STANDING POSITION: {f.get('standing', '')[:320]}\n\n"
-            + (f"WHAT IT STARTED FROM: {f['started_from'][:200]}\n\n" if f.get("started_from") else "")
-            + (f"STILL-OPEN QUESTION IT RAISED: {op[:160]}\n\n" if op and op != f["driving_q"] else "")
-            + (f"WHAT IT SAID, WHEN IT OPENED, WOULD SETTLE IT: {dw[:200]}\n\n" if dw else "")
+            f"ITS STANDING POSITION: {f.get('standing', '') or ''}\n\n"
+            + (f"WHAT IT STARTED FROM: {f['started_from']}\n\n" if f.get("started_from") else "")
+            + (f"STILL-OPEN QUESTION IT RAISED: {op}\n\n" if op and op != f["driving_q"] else "")
+            + (f"WHAT IT SAID, WHEN IT OPENED, WOULD SETTLE IT: {dw}\n\n" if dw else "")
             + ("Does the standing position answer the driving question" + (", by that condition?" if dw else "?")))
 
 
@@ -278,13 +301,39 @@ async def ask(p: dict) -> "dict | None":
         return None
 
 
+def hand_off_faded(items: list[dict]) -> int:
+    """D-1273: with the judge retired, closure.py's faded arm still gets each SATURATED pursuit that has a done_when,
+    once (before, this happened only after a judge 'no').  No panel call; whether anything is written stays closure.py's
+    CLOSURE_ARMS.  Never raises, never mutates `items`.  Returns hand-offs made."""
+    n = 0
+    try:
+        cand = [p for p in items if p.get("status") == "saturated" and p.get("id") not in _FADED_HANDED
+                and _done_when_text(p)]
+        if not cand:
+            return 0
+        from core import closure as _cl
+        _FADED_HANDED.update(r.get("root_id") for r in _cl._read_jsonl(_cl.SHADOW_LOG)
+                             if r.get("arm") == "pursuit" and r.get("kind") in ("resolution", "faded"))
+        for p in cand:
+            if p.get("id") in _FADED_HANDED:
+                continue
+            _cl.run_in_thread(_cl.record_pursuit_faded, dict(p),
+                              {"judge": "none (D-1273 retired)+done_when", "verdict": None})
+            _FADED_HANDED.add(p.get("id"))
+            n += 1
+    except Exception as exc:
+        logger.debug("[pursuit_close_shadow] faded hand-off failed (non-fatal): %s", exc)
+    return n
+
+
 async def sweep(items: list[dict]) -> int:
     """Ask every due pursuit once.  Called after the pursuits judge sweep has saved; fail-open.  Returns asks made.
     D-0626: a pursuit that reached the ask point with nothing the judge could answer is not asked; it gets one
     `close_skip` row (askable false, no LLM call) so the shadow read can count it, then fades as before."""
     n = 0
     try:
-        if not SHADOW_ENABLED:
+        if not SHADOW_ENABLED:            # D-1273: retired -- no ask; the faded arm is still fed
+            hand_off_faded(items)
             return 0
         rows = _read()
         skipped = {r.get("id") for r in rows if r.get("kind") == "close_skip"}

@@ -73,9 +73,15 @@ FP_BEFORE = _fingerprint()
 
 from core import cat, cat_sounds, life, locomotion, sensorium, world_clock, world_traces, life_traces  # noqa: E402
 from core import activity_memory, thermal, study_life, night, provisions  # noqa: E402
+from core import flow_switch  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="cat_body_J2465_"))
 print("isolated store dir:", TMP)
+# J-6020: the live data/flow_switches.json (and NASCENCE_FLOW_* env) must not decide what this harness tests --
+# `deed_once` on makes react() return None for a repeat of the same sentence within 15 s.
+flow_switch._SWITCH_F = TMP / "flow_switches.json"
+for _k in [k for k in os.environ if k.startswith(flow_switch.ENV_PREFIX)]:
+    del os.environ[_k]
 cat._STATE_F = TMP / "cat_state.json"
 cat._HUNT_LEDGER_F = TMP / "cat_hunt_ledger.jsonl"
 cat._FOUND_LEDGER_F = TMP / "cat_found_ledger.jsonl"
@@ -533,12 +539,26 @@ for k in range(0, 2 * 24 * 20):
     cat.tick(now)
     seen_acts.add(cat.state["activity"]); seen_locs.add((cat.state["location"], cat.state["activity"]))
 check("missing" not in seen_acts, "the fixed draw did not start the gone_missing arc (if this fails, the arc's rate changed; re-seed, do not weaken the checks below)")
-check("demanding_food" in seen_acts, "demanding_food arises from the machine (hunger budget + the 5 h clock)")
 check(any(a.startswith("at the door") for a in seen_acts), "at the door, asking in/out arises when the door is shut")
 check(any(l == "windowsill" and a in ("watching", "watching the birds", "dozing", "sleeping") for l, a in seen_locs), "the sill is still a spot she watches/dozes from")
 check(any(a in ("sleeping", "dozing") for a in seen_acts) and ("hunting" in seen_acts or any("asking out" in a for a in seen_acts)),
       "sleeps occur, and a hunt either goes out or is stopped at the shut door (asking out)")
 SIM["door_open"] = True
+# J-6020: the doorstep demand needs a way out. Since J-5663 she cannot leave a shut house, so indoors with the door
+# shut a hungry roll reads "at the door, asking out"; the demand is therefore checked with the door open.
+st = fresh_cat(T0)
+cat.state["body"].update({"energy": 0.7, "hunger": 0.6, "last_ts": T0})
+cat.state["last_fed"] = T0 - 6 * 3600
+_rnd.seed(1)
+demanded = False
+for k in range(0, 2 * 24 * 20):
+    now = T0 + k * 180.0
+    SIM["now"] = now
+    cat.tick(now)
+    if cat.state["activity"] == "demanding_food":
+        demanded = True
+        break
+check(demanded, "demanding_food arises from the machine (hunger budget + the 5 h clock)")
 
 # ── T10 the gauge ────────────────────────────────────────────────────────────────────────────────────
 print("\nT10 cat_presence_fraction (HUD only)")
@@ -577,7 +597,20 @@ for k in range(60, 80):
     cat.tick(now)
 check(cat.presence_fraction(now=now) == 0.0, f"he in the garden, she by the fire: fraction 0.0 (got {cat.presence_fraction(now=now)}, her {cat.state['location']}/{cat.state['activity']}, buckets {cat.state['_presence_buckets']})")
 cat._choose_bout = _cb2
-hud_src = (ROOT / "hud" / "server.py").read_text(encoding="utf-8")
+# J-5731 (F-6672): the mid-leg and doorstep shares beside the fraction; old two-element buckets tolerated
+_keep = {k: cat.state.get(k) for k in ("location", "transit")}
+_h = int(now // 3600)
+cat.state["_presence_buckets"] = {str(_h - 1): [10, 4], str(_h): [2, 1]}
+for loc_s, t_s in (("doorstep", None), ("in_transit", {"from": "study", "to": "wood"}), ("by_the_fire", None), ("wood", None)):
+    cat.state.update({"location": loc_s, "transit": t_s, "_presence_gauge_ts": 0.0})
+    cat._presence_sample(now, "study", True)
+r = json.loads(gf.read_text(encoding="utf-8").splitlines()[-1])
+check(cat.state["_presence_buckets"][str(_h)] == [6, 4, 1, 1, 4], f"old bucket widened in place: {cat.state['_presence_buckets'][str(_h)]}")
+check(r["waking_24h"] == 16 and r["colocated_24h"] == 8 and r["fraction_24h"] == 0.5 and r["fraction_7d"] == 0.5, f"fraction counts old and new samples as before: {r}")
+check(all(r[f"split_waking_{t}"] == 4 and r[f"transit_{t}"] == 1 and r[f"doorstep_{t}"] == 1
+          and r[f"transit_share_{t}"] == 0.25 and r[f"doorstep_share_{t}"] == 0.25 for t in ("24h", "7d")), f"shares over split samples only: {r}")
+cat.state.update(_keep)
+hud_src =(ROOT / "hud" / "server.py").read_text(encoding="utf-8")
 check('("cat_presence", "staged"' in hud_src and '"cat_presence_gauge.jsonl"' in hud_src, "hud/server.py MONITOR_REGISTRY carries the gauge")
 
 # ── T11 D-0434: no readout ───────────────────────────────────────────────────────────────────────────

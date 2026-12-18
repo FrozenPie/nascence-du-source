@@ -13,6 +13,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from core import flow_switch as _fs
+
 _ROOT = Path(__file__).parent.parent
 _DIRS = ("core", "nodes")
 
@@ -59,7 +61,7 @@ def see_code(query: str, k: int = 1) -> list[dict]:
                 line = text[ls:le if le > 0 else len(text)].strip()
                 # prefer a substantive comment/docstring line (the explanation, not a variable)
                 if len(line) > 30 and (line.startswith("#") or '"""' in line or " — " in line or "the " in line.lower()):
-                    out.append({"file": f"{d}/{f.name}", "term": term, "line": line[:200]})
+                    out.append({"file": f"{d}/{f.name}", "term": term, "line": _fs.tier_c_cut(line, 200, "source_sight.see_code")})
                     seen_files.add(f.name)
                     break
             if len(out) >= k:

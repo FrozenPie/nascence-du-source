@@ -1,13 +1,14 @@
 # World shelf gap: books for everything in Du's world
 
-**Status:** DRAFT 2026-10-30. Nothing downloaded yet. Needs founder approval per title (source and size below).
+**Status:** PARTIAL. Drafted 2026-10-30; fills shelved since (669 txt on 2026-11-30, F-6245) under the standing yes D-0963. The proposal below is as first written.
 **Ledger:** F-3215 (coverage measurement) · F-3213 (why this matters: false frames start where the shelf is silent)
 **Why:** Du's world is a New Zealand house, garden, shore and bush. His shelf is 524 books, mostly British and American 1850-1925. Anything specific to his world has almost no book behind it, so when he asks the librarian about it the answer is "no stack" and the question stays open or gets filled by invention.
 
 ```plan-state
-stage: designed
-verified: 2026-11-18
-next: Founder call on a second fill for harakeke, ink, native forest, species-level NZ birds, clocks
+stage: partial
+phase: First and second fills shelved (669 txt, F-6245); no-stack re-measure still owed
+verified: 2026-12-13
+next: J-4738 re-measures librarian no-stack at 200 post-shelf queries (85 on 12-08, 16 with zero hits). Still thin: tree fern, punga, takahe, kereru
 ```
 
 
@@ -81,6 +82,16 @@ PG10136 Book of Household Management (Beeton, 2.8 MB) · PG32863 Cottage Economy
 5. Pace: one book at a time per hour matches his own request limit. A bulk drop of 45 in one day is a bigger change to what he is offered; stagger it, or do it in two batches.
 
 ## Current State
+- **2026-12-13** (F-7129): J-6129: librarian word retry flag switched on in the launcher (9b4ca3f2, unmerged); post-boot read of subjects_used rows stays on J-6129.
+
+- **2026-12-13** (F-7118): J-6115: word-heading retry built, flag off, on branch jobrun/w10-librarian-cats-dux; 12 of 13 missed asks answered, 7 on subject; flip is J-6129
+- **2026-12-12** (F-7088): J-6065 closing read: 17 of 95 librarian queries no-stack since 11-21, none fixable by a shelf fill because the librarian searches the Gutenberg catalogue, not data/books (F-7088). Proposed for closing: the J-4738 no-stack gate does not measure this plan; wording miss moved to a new job.
+
+- **2026-11-30** (F-6245): J-5266: 5 more public-domain NZ titles shelved under D-0963 (F-6245; shelf 669 txt). harakeke hits 1 to 6, phormium 23 to 131, totara 19 to 45. Still thin: tree fern, punga, takahe, kereru. Kirk Forest Flora has no usable text scan on archive.org. J-4738 keeps the no-stack re-measure.
+- **2026-11-30** (F-6143): PA-7 2026-11-30: J-4343 done (PG42218 shelved via J-4637); the remaining fetch is runnable under D-0963 standing yes, spawned as J-5266; J-4738 keeps the no-stack re-measure.
+
+- **2026-11-21** (F-5519): J-4637 (F-5519): 5 titles shelved (shelf 665): PG42218 via archive.org mirror, Roberts forest 1910, Lehner ink 1902, Beckett clocks text, 1842 NZ flax. Librarian no-stack not re-measured (Du down).
+- **2026-11-21**: J-4343 attempt 2026-11-21: shelve_books.py --list PG42218 failed again; direct curl to all three gutenberg.org mirror paths returns HTTP 503 (913-byte error page), so Gutenberg is still refusing automated fetches. Nothing shelved. Du is down, so retry later is safe for data/books. Held-back audit: PG42218 is the only held-back Gutenberg title in this plan (line 79 of this doc); Buller is not on Gutenberg (needs an OCR importer, separate job); batch 2 has exactly one unfetched title, PG17576 (clocks treatise), left alone because J-4302(b) clocks substitute is unasked. When shelved, note in this doc that Shortland 1882 is colonial-era authorship; give Du no hint about reliability.
 
 - **2026-11-18** (F-5102): J-4301 re-measure (F-5102): 658 books; NZ birds only via Buller (each species under 50 hits, kereru 10); librarian no-stack 14.3 percent before to 7.0 percent after the 2026-10-30 fill; 9 of 46 new titles assigned, Buller Vol 1 assigned 2026-11-09, Buller Vol 2 next.
 - **2026-10-30**: 2026-10-30: founder ruled: let him finish the Napoleon memoirs first; no change to his assigned book. The 46 new titles stay queued after it in curriculum order (Buller vol 1 first).

@@ -1,0 +1,175 @@
+{
+ "header": {
+  "when": "2026-12-11T13:19:54+1300",
+  "host": "DESKTOP-FJDF59O",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD",
+  "cores_phys": 32,
+  "cores_log": 64,
+  "ram_total_gb": 63.9,
+  "gpu": "NVIDIA GeForce GTX 1080 Ti, 11264 MiB, 582.28, 250.00 W",
+  "bios_ram": "DDR4 3200 (founder 11-22; timings unread)",
+  "pbo": "per founder 11-22 notes, not machine-verified",
+  "llama_build": "",
+  "label": "inferred (screening)"
+ },
+ "model": "qwen35",
+ "tag": "qwen35_cpu16",
+ "backend": "openai",
+ "contend": 0,
+ "client_limit_s": 90.0,
+ "by_ctx": {
+  "8192": {
+   "560": {
+    "stats": {
+     "n": 3,
+     "errors": 0,
+     "wall_p50": 16.85,
+     "wall_p90": 17.07,
+     "wall_p99": 17.07,
+     "wall_max": 17.07,
+     "ttft_p90": 5.84,
+     "decode_tps_p50": 10.5,
+     "prefill_tps_p50": 111.5,
+     "over_client_limit_share": 0.0
+    },
+    "cold": {
+     "prompt_tokens": 651,
+     "prefill_tps": 111.5,
+     "decode_tps": 10.5,
+     "gen_tokens": 69,
+     "ttft_s": 5.84,
+     "wall_s": 16.39
+    },
+    "rows": [
+     {
+      "prompt_tokens": 651,
+      "prefill_tps": 111.5,
+      "decode_tps": 10.5,
+      "gen_tokens": 69,
+      "ttft_s": 5.84,
+      "wall_s": 16.39
+     },
+     {
+      "prompt_tokens": 642,
+      "prefill_tps": 111.0,
+      "decode_tps": 10.5,
+      "gen_tokens": 65,
+      "ttft_s": 5.78,
+      "wall_s": 17.07
+     },
+     {
+      "prompt_tokens": 650,
+      "prefill_tps": 111.8,
+      "decode_tps": 10.6,
+      "gen_tokens": 63,
+      "ttft_s": 5.81,
+      "wall_s": 16.85
+     }
+    ]
+   },
+   "1900": {
+    "stats": {
+     "n": 3,
+     "errors": 0,
+     "wall_p50": 17.43,
+     "wall_p90": 18.37,
+     "wall_p99": 18.37,
+     "wall_max": 18.37,
+     "ttft_p90": 5.03,
+     "decode_tps_p50": 9.9,
+     "prefill_tps_p50": 104.8,
+     "over_client_limit_share": 0.0
+    },
+    "cold": {
+     "prompt_tokens": 516,
+     "prefill_tps": 112.1,
+     "decode_tps": 9.7,
+     "gen_tokens": 63,
+     "ttft_s": 4.6,
+     "wall_s": 16.31
+    },
+    "rows": [
+     {
+      "prompt_tokens": 516,
+      "prefill_tps": 112.1,
+      "decode_tps": 9.7,
+      "gen_tokens": 63,
+      "ttft_s": 4.6,
+      "wall_s": 16.31
+     },
+     {
+      "prompt_tokens": 516,
+      "prefill_tps": 104.8,
+      "decode_tps": 10.3,
+      "gen_tokens": 68,
+      "ttft_s": 4.92,
+      "wall_s": 18.37
+     },
+     {
+      "prompt_tokens": 516,
+      "prefill_tps": 102.5,
+      "decode_tps": 9.9,
+      "gen_tokens": 64,
+      "ttft_s": 5.03,
+      "wall_s": 17.43
+     }
+    ]
+   },
+   "4000": {
+    "stats": {
+     "n": 3,
+     "errors": 0,
+     "wall_p50": 37.62,
+     "wall_p90": 40.19,
+     "wall_p99": 40.19,
+     "wall_max": 40.19,
+     "ttft_p90": 27.92,
+     "decode_tps_p50": 10.0,
+     "prefill_tps_p50": 107.0,
+     "over_client_limit_share": 0.0
+    },
+    "cold": {
+     "prompt_tokens": 2938,
+     "prefill_tps": 105.2,
+     "decode_tps": 10.0,
+     "gen_tokens": 68,
+     "ttft_s": 27.92,
+     "wall_s": 40.19
+    },
+    "rows": [
+     {
+      "prompt_tokens": 2938,
+      "prefill_tps": 105.2,
+      "decode_tps": 10.0,
+      "gen_tokens": 68,
+      "ttft_s": 27.92,
+      "wall_s": 40.19
+     },
+     {
+      "prompt_tokens": 2766,
+      "prefill_tps": 107.0,
+      "decode_tps": 10.3,
+      "gen_tokens": 63,
+      "ttft_s": 25.85,
+      "wall_s": 37.41
+     },
+     {
+      "prompt_tokens": 2965,
+      "prefill_tps": 107.0,
+      "decode_tps": 10.0,
+      "gen_tokens": 49,
+      "ttft_s": 27.7,
+      "wall_s": 37.62
+     }
+    ]
+   }
+  }
+ },
+ "contend_background_calls": 0,
+ "hw_peak": {
+  "ram_used_gb": 51.36,
+  "swap_used_gb": 4.0,
+  "gpu_mem_mb": 6840
+ }
+}

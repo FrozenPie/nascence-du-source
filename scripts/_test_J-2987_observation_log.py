@@ -97,7 +97,7 @@ jr._OBSERVATION_LOG = good
 
 # 5. the prompt rule, stated positively, naming no colour or animal
 sysm = jr.OBSERVATION_SYS
-check("Every colour and every kind of animal you name comes from the text below" in sysm, "colour/animal rule present")
+check("Every colour and every kind of animal I name comes from the text below" in sysm, "colour/animal rule present")
 check("tabby" not in sysm.lower() and "ginger" not in sysm.lower(), "rule does not name tabby or ginger")
 
 # 6. the reader

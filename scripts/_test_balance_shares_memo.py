@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT))
 import core  # noqa: E402  (import core BEFORE anything else; assert it is THIS tree)
 assert Path(core.__file__).resolve().is_relative_to(ROOT), core.__file__
 from core import balance as NEW  # noqa: E402
+NEW._world_origins = lambda: NEW._WORLD  # J-5840: this test compares the memo with the pre-D-1399 counts
 assert Path(NEW.__file__).resolve().is_relative_to(ROOT), NEW.__file__
 
 ap = argparse.ArgumentParser()

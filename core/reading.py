@@ -166,7 +166,7 @@ def _save_state(state: dict) -> None:
     """Atomic write: a partial/interleaved write can never leave a corrupt reading_state.json."""
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(state, indent=1), encoding="utf-8")
-    os.replace(tmp, STATE)
+    from core.store_persist import fsync_replace; fsync_replace(tmp, STATE, keep_prev=True)
 
 
 # J-2859 (F-3528 / F-0063, P-0010 cosmetic): the library names a book file by the first 60 characters of its
@@ -393,12 +393,90 @@ def chapter_end_offset(book: Path | None = None) -> int:
         return 10 ** 12
 
 
+# ── Whole-sentence sittings (founder ruling 2026-11-28, F-5911): nothing he reads is SAVED cut mid-sentence. ──
+# Before this, a sitting was split into PIECES by character count, so 62% of stored reading pieces ended (and
+# 61% began) mid-sentence or mid-word, and those broken pieces are what drifted back into his idle thoughts.
+_SENT_END_RE = re.compile(r"[.!?。！？][\"'”’)\]]*(?=\s)")
+_PARA_RE = re.compile(r"\n[ \t]*\n")
+# Most shelf files carry CR CR LF line ends, which read as a blank line after EVERY line. In such a text a real
+# paragraph break is two blank lines, so a single blank line must not count as a place to divide.
+_PARA_RE_DOUBLE_SPACED = re.compile(r"\n[ \t]*\n[ \t]*\n[ \t]*\n")
+_ABBREV = {"mr", "mrs", "ms", "dr", "st", "prof", "rev", "hon", "capt", "col", "gen", "lieut", "lt", "sr", "jr",
+           "vs", "etc", "viz", "cf", "fig", "figs", "vol", "vols", "no", "nos", "pp", "ch", "sec", "e.g", "i.e"}
+
+
+def _sentence_ends(text: str) -> list[int]:
+    """Offsets just past each sentence or paragraph end in `text` (a place where it may be divided whole).
+    A full stop after a title, a known abbreviation or a single initial ("Mr.", "etc.", "J.") is not an end."""
+    out = []
+    for m in _SENT_END_RE.finditer(text):
+        if m.group(0)[0] == ".":
+            word = re.search(r"([A-Za-z][A-Za-z.]*)$", text[max(0, m.start() - 12): m.start()])
+            w = word.group(1) if word else ""
+            if w.lower() in _ABBREV or (w.isupper() and all(len(s) == 1 for s in w.split("."))):   # "J." / "S.W."
+                continue
+        out.append(m.end())
+    n_lines = text.count("\n")
+    para = _PARA_RE_DOUBLE_SPACED if n_lines and text.count("\n\n") / n_lines > 0.45 else _PARA_RE
+    out.extend(m.end() for m in para.finditer(text))
+    return sorted(set(out))
+
+
+def _portion_end(text: str, offset: int) -> int:
+    """Where this sitting stops: the last sentence end in the second half of the PORTION window (the old rule),
+    or, when that half holds none, the FIRST sentence end past the window (one more window at most), so a sitting
+    never stops mid-sentence and the next one never starts there. Only a passage with no sentence or paragraph
+    end in two whole windows (a table, an index) still stops at the window edge."""
+    if offset + PORTION >= len(text):
+        return len(text)                      # the book's tail is taken whole
+    window = text[offset: offset + PORTION]
+    late = [e for e in _sentence_ends(window) if e > PORTION // 2]
+    if late:
+        return offset + late[-1]
+    ahead = _sentence_ends(text[offset + PORTION - 1: offset + 2 * PORTION])
+    if ahead:
+        return offset + PORTION - 1 + ahead[0]
+    return min(len(text), offset + PORTION)
+
+
+def split_whole(portion: str, n: int) -> list[str]:
+    """Divide a sitting into at most `n` pieces of roughly equal length, ONLY at sentence or paragraph ends.
+    Fewer pieces come back when there are not enough such places; text is never dropped and never cut."""
+    ends = [e for e in _sentence_ends(portion) if 0 < e < len(portion)]
+    cuts: list[int] = []
+    for i in range(1, max(1, n)):
+        if not ends:
+            break
+        target = i * len(portion) / n
+        e = min(ends, key=lambda x: abs(x - target))
+        if e not in cuts:
+            cuts.append(e)
+    bounds = [0] + sorted(cuts) + [len(portion)]
+    return [p for p in (portion[a:b].strip() for a, b in zip(bounds, bounds[1:])) if p]
+
+
+def whole_sentence_at(text: str, pos: int, reach: int = 3000) -> str:
+    """The one complete sentence (or verse paragraph) that contains `pos`: from the sentence end before it to
+    the sentence end after it. Used for a glimpse of the open page, so a glimpse is a whole line of the book and
+    not a 180-character window. Returns "" when no sentence end lies within `reach` on either side."""
+    lo = max(0, pos - reach)
+    region = text[lo: pos + reach]
+    ends = _sentence_ends(region)
+    rel = pos - lo
+    before = [e for e in ends if e <= rel]
+    after = [e for e in ends if e > rel]
+    if not after or (not before and lo > 0):
+        return ""
+    return region[(before[-1] if before else 0): after[0]].strip()
+
+
 def read_next_sitting(book: Path | None = None) -> tuple[str, str] | None:
     """Read the next portion of the current book into memory. Returns (title, passage)
     or None if the book is finished / unavailable. Safe to call from any loop —
     embedding runs on CPU, no LLM, best-effort."""
     try:
         from core.memory.store import store_fragment
+        from core.ingress_boilerplate import admit_reading_piece as _ingress_admit_piece   # J-5004
         # --- CRITICAL SECTION: advance the bookmark ATOMICALLY (read→compute→advance→save under the
         # lock), so concurrent reading paths can never lose this update (the 2026-06-16 race). The slow
         # part (embedding the fragments) is done AFTER, outside the lock, to keep the hold time tiny. ---
@@ -411,10 +489,7 @@ def read_next_sitting(book: Path | None = None) -> tuple[str, str] | None:
             text = book.read_text(encoding="utf-8", errors="ignore")
             if offset >= len(text):
                 return None
-            portion = text[offset: offset + PORTION]
-            cut = max(portion.rfind(". "), portion.rfind(".\n"))
-            if cut > PORTION // 2:
-                portion = portion[: cut + 1]
+            portion = text[offset: _portion_end(text, offset)]   # whole sentences (2026-11-28)
             title = book.stem.replace("_", " ")
             # END-MATTER GUARD: if we've reached the index / reference back-matter, the book's CONTENT is
             # finished. Mark the pass complete and stop — do NOT ingest page-reference lines as reading
@@ -456,7 +531,6 @@ def read_next_sitting(book: Path | None = None) -> tuple[str, str] | None:
                                         "offset": enc_offset, "pass": rereads_now, "ts": time.time(),
                                         "chars": len(portion)})   # D-0577: lets study_note place each sitting inside a long session's text
         # --- outside the lock: embed/store the passage (CPU, no shared state) ---
-        chunk = max(1, len(portion) // PIECES)
         from core import mood as _mood   # felt-tag reading (emotion_vec item 1) — how a passage landed
         _felt = _mood.current_vec()
         _felt_val, _felt_str = _mood.current_valence(), _mood.current_felt()
@@ -465,9 +539,8 @@ def read_next_sitting(book: Path | None = None) -> tuple[str, str] | None:
             _bf.touch(title, _felt_val)
         except Exception:
             pass
-        for i in range(PIECES):
-            piece = portion[i * chunk: (i + 1) * chunk if i < PIECES - 1 else len(portion)].strip()
-            if piece:
+        for piece in split_whole(portion, PIECES):   # whole sentences, never a character-count cut (2026-11-28)
+            if piece and _ingress_admit_piece(piece):   # J-5004 (F-5713 item 3): flag-gated; read, but not stored, if boilerplate
                 store_fragment(
                     # Prefix keeps the TITLE (essay/world-consolidation match it via LIKE) but NO LONGER the
                     # sitting number — that lived only in free text and made byte-identical re-read passages
@@ -481,6 +554,7 @@ def read_next_sitting(book: Path | None = None) -> tuple[str, str] | None:
                     source_type="book", source_id=key, encounter_id=encounter_id,
                     source_offset=enc_offset, source_pass=rereads_now,
                 )
+        from core import arrival_hook as _ah; _ah.on_reading_sitting(encounter_id, key, title, enc_offset, portion)   # J-5862: record only, off-thread, never raises
         return title, portion
     except Exception:
         return None

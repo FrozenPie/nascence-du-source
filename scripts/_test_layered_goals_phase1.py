@@ -11,6 +11,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 from core import goals, goal_offer   # noqa: E402
 from core import curiosity_progress as _cpm   # noqa: E402
+goal_offer.SOFTMAX_ARM = True   # J-5313: the arm is retired by default; its mechanics stay tested
 _cpm.LINE_STATE_PROGRESS = False   # J-4084: this test pins the J-3985 pursuit-counter readers (flag off); the line-state path is in scripts/line_state_progress_test.py
 
 FAILS = []
@@ -67,12 +68,12 @@ def main():
         check("cost kept apart from importance", tab["pursuit:p1"]["cost"]["age_h"] == 10.0 and "cost" in tab["stand:s1"])
         check("place cue is not guessed: not evaluated, not eligible", tab["intention:move|sea"]["eligible"] is False and "not evaluated" in tab["intention:move|sea"]["why"])
         check("book ineligible outside school time", [g for g in r["goals"] if g["kind"] == "project"][0]["eligible"] is False)
-        check("held goals with no cue are eligible", set(r["eligible"]) == {"stand:s1", "pursuit:p1", "pursuit:p2", "question:q1"}, r["eligible"])
+        check("held goals with no cue are eligible", set(r["eligible"]) == {"pursuit:p1", "pursuit:p2", "question:q1"} and r["excluded_stands"] == ["stand:s1"], r["eligible"])
         p = r["policies"]["softmax"]["p"]
         check("softmax probabilities logged for every eligible goal and sum to 1", set(p) == set(r["eligible"]) and abs(sum(p.values()) - 1) < 1e-3, p)
         sc = r["policies"]["softmax"]["score"]
-        check("undefined components are left out, not counted as zero", sc["stand:s1"] == 0.0 and sc["question:q1"] == 0.0 and sc["pursuit:p1"] > sc["pursuit:p2"], sc)
-        check("baselines present", r["policies"]["uniform"]["p_each"] == 0.25 and r["policies"]["most_recent"]["pick"] == "question:q1", r["policies"])
+        check("undefined components are left out, not counted as zero", "stand:s1" not in sc and sc["question:q1"] == 0.0 and sc["pursuit:p1"] > sc["pursuit:p2"], sc)
+        check("baselines present", r["policies"]["uniform"]["p_each"] == 0.3333 and r["policies"]["most_recent"]["pick"] == "question:q1", r["policies"])
         check("silence arm logged with its probability", r["policies"]["silence"]["p"] == goal_offer.P_SILENCE and isinstance(r["policies"]["silence"]["drawn"], bool))
         check("seed logged", isinstance(r["seed"], int))
         check("first pass: standing is the top goal, no switch", r["challenger"]["standing_rule"] == "pursuit:p1" and r["challenger"]["switched_rule"] is False)
@@ -138,7 +139,7 @@ def main():
         s5 = r5["policies"]["softmax"]["score"]
         check("questions now differ in score", s5["question:q1"] > s5["question:q4"] > s5["question:q3"] and s5["question:q4"] == 0.0, s5)
         check("stand evidence: last second look wins, denied drops kept under cost", t5["stand:s1"]["second_look"] == "commitment" and t5["stand:s1"]["cost"]["drop_denied"] == 4, t5["stand:s1"])
-        check("stand evidence does not enter the score", s5["stand:s1"] == 0.0 and t5["stand:s1"]["importance"] is None)
+        check("stand evidence does not enter the score", "stand:s1" not in s5 and t5["stand:s1"]["importance"] is None)
         check("place cue present when he is there", t5["intention:move|sea"]["eligible"] is True and t5["intention:move|sea"]["why"] == "cue present: at shore", t5["intention:move|sea"])
         # D-0767: a stand the second look rules "insight" is a candidate, not held
         w(root, "commitment_active.json", [
@@ -157,7 +158,7 @@ def main():
         goal_offer._where = lambda: "study"
         goals.tick(t0 + 4200)
         r_ins = json.loads(goal_offer.log_path().read_text(encoding="utf-8").splitlines()[-1])
-        check("an insight-ruled stand is not in the eligible set", "stand:s7" not in r_ins["eligible"] and "stand:s8" in r_ins["eligible"], r_ins["eligible"])
+        check("an insight-ruled stand is not in the eligible set", "stand:s7" not in r_ins["excluded_stands"] and "stand:s8" in r_ins["excluded_stands"], r_ins["excluded_stands"])
         r6 = json.loads(goal_offer.log_path().read_text(encoding="utf-8").splitlines()[-1])
         i6 = [g for g in r6["goals"] if g["id"] == "intention:move|sea"][0]
         check("place cue absent when he is elsewhere", i6["eligible"] is False and i6["why"].startswith("cue absent: at study"), i6)

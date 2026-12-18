@@ -13,6 +13,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from nodes import curiosity_node as cn
+import core.curiosity_flow as _cflow; _cflow.FLOW_LIVE = False   # J-5014: this test covers the OLD prompt, which is the fallback
 from nodes.curiosity_node import CuriosityNode
 
 PASS, FAIL = "✅", "❌"

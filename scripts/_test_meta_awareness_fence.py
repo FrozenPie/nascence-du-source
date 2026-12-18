@@ -63,7 +63,9 @@ def _git(*a):
 # the pre-fix module, verbatim from git: HEAD's blob, or (once the fence is committed) the parent of the last commit touching it
 _OLD = _git("show", "HEAD:nodes/meta_awareness_node.py")
 if "guard_path" in _OLD:
-    _h = _git("log", "-1", "--format=%H", "--", "nodes/meta_awareness_node.py").strip()
+    # J-4172: the fence was introduced by the FIRST commit that added guard_path (ea085e43); later commits touch the file
+    # for unrelated reasons, so "parent of the last commit" is no longer pre-fix. Take the parent of the introducing commit.
+    _h = _git("log", "-S", "guard_path", "--format=%H", "--reverse", "--", "nodes/meta_awareness_node.py").split()[0]
     _OLD = _git("show", f"{_h}~1:nodes/meta_awareness_node.py")
 assert _OLD and "guard_path" not in _OLD, "could not obtain the pre-fix source"
 ref = types.ModuleType("ma_pre_j1802")
@@ -229,7 +231,22 @@ finally:
             del m.open
 
 print("\n[8] canary")
-check({p: _snap(p) for p in _WATCH} == _before, "live shadow_integrity / prediction_error / satisfaction / buses_log and this tree's default are byte-identical")
+def _unchanged_or_appended(p):
+    """J-4172: Du runs live and appends to these logs itself, so a strict whole-file hash flakes. A file this test did not touch
+    may only GROW: the bytes it had at start must still be the exact prefix (a truncation, rewrite or this run's own write fails)."""
+    b = _before[p]
+    if b is None:
+        return True if not p.exists() else p.stat().st_size >= 0   # appeared during the run: Du's own first write, not ours
+    if not p.exists():
+        return False
+    n, h = b
+    with open(p, "rb") as f:
+        data = f.read(n)
+    return len(data) == n and hashlib.sha256(data).hexdigest() == h
+
+
+check(all(_unchanged_or_appended(p) for p in _WATCH),
+      "live shadow_integrity / prediction_error / satisfaction / buses_log and this tree's default keep their start-of-run bytes (append-only growth by a running Du is allowed)")
 shutil.rmtree(TMP, ignore_errors=True)
 print("\n" + ("ALL OK" if not FAILS else f"{FAILS} FAILED"))
 sys.exit(1 if FAILS else 0)

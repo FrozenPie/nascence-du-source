@@ -131,6 +131,18 @@ def record(event: str, target: str = "") -> None:
         logger.debug("[satisfaction] record failed (non-fatal): %s", exc)
 
 
+def record_new_caller(event: str, target: str = "") -> None:
+    """J-6014 / F-5113: record() for the two events that had no caller (intention_formed, curiosity_fired), behind the
+    flow switch `satisfaction_callers` (default OFF, because more wanting rows move snapshot()'s gap). t4_commit and
+    tension_discharged are deliberately not wired on the live T4 path (D-0950: deferred). Never raises."""
+    try:
+        from core import flow_switch
+        if flow_switch.on("satisfaction_callers"):
+            record(event, target)
+    except Exception as exc:
+        logger.debug("[satisfaction] new caller failed (non-fatal): %s", exc)
+
+
 def snapshot() -> dict:
     """Current decayed wanting/liking by domain, plus the dissociation gap per domain.
     Observe-only read for the digest. A high wanting / low liking gap = compulsion

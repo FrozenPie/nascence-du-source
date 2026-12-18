@@ -35,15 +35,15 @@ class Cohort:
     pass
 
 
-def load_cohort(tau_days=14.0):
+def load_cohort(tau_days=14.0, include_cold=False):
     from core import euclidean_recall as er
     con = sqlite3.connect(DB_URI, uri=True)
     con.row_factory = sqlite3.Row
     q = ("SELECT f.fragment_id, f.embedding, f.emotion_embedding, f.timestamp, f.importance, f.layer, f.origin, "
          "fc.place, fc.weather, fc.warmth, fc.fire, fc.cat_at, fc.valence, fc.arousal, fc.tod, fc.season, fc.daylight "
          "FROM memory_fragments f JOIN fragment_context fc ON fc.fragment_id=f.fragment_id "
-         "WHERE fc.source LIKE 'experienced:%' AND f.embedding IS NOT NULL AND f.cold=0 AND f.origin!='system_note' "
-         "AND f.timestamp>=? ORDER BY f.timestamp ASC")
+         "WHERE fc.source LIKE 'experienced:%' AND f.embedding IS NOT NULL {COLD}AND f.origin!='system_note' "
+         "AND f.timestamp>=? ORDER BY f.timestamp ASC").replace("{COLD}", "" if include_cold else "AND f.cold=0 ")
     rows = con.execute(q, (BOUNDARY_TS,)).fetchall()
     n = len(rows)
     C = Cohort()

@@ -130,7 +130,7 @@ def _capacity(ctx: dict) -> dict:
         if getattr(r, "ok", True):
             # parse "util NN%" out of the human string, best-effort
             import re
-            m = re.search(r"util (\d+)%", getattr(r, "detail", "") or "")
+            m = re.search(r"util (\d+)%", getattr(r, "raw", "") or "")
             if m:
                 gpu_util = int(m.group(1))
     except Exception:

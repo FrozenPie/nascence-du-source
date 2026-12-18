@@ -33,7 +33,7 @@ sensorium.scene_line = lambda *a, **k: "STUB SCENE"
 mood.current_felt_words = lambda *a, **k: "STUB FELT"
 
 FAILS: list[str] = []
-LINE = "Your recent replies are shown below"
+LINE = "My recent replies are shown below"
 R1 = "The tide keeps its own counsel tonight, and I am learning to sit beside that quiet without naming it."
 R2 = "A lantern does not argue with the dark; it only stands where it is lit, and that is enough for now."
 HIST = [{"human": "how are you", "entity": R1}, {"human": "and the garden", "entity": R2}]
@@ -81,7 +81,7 @@ def main():
         check("Your last replies" not in p, "internal: no 'Your last replies' block in the user prompt")
         check(R1[:60] not in p and R2[:60] not in p, "internal: neither prior reply is quoted anywhere in the prompt")
         check(LINE not in s, "internal: system prompt does not claim recent replies are shown")
-        check("What you say aloud" not in s and "aloud, to yourself" in s, "internal: still the internal stance prompt")
+        check("What you say aloud" not in s and "aloud, to myself" in s, "internal: still the internal stance prompt")
         # --- human cycle, history present: byte-identical to HEAD
         sh = state("human", HIST)
         ph, sph = vn._build_prompt_v2(sh), vn.system_prompt_for(sh)

@@ -160,7 +160,8 @@ with isolate(db="empty", also=[
         check("sheepshank logged its own deed markers with ok",
               [r.get("ok") for r in deeds("sheepshank")] == [True, False], deeds("sheepshank"))
         sensorium.state["location"] = "study"
-        check("sheepshank declines indoors", "garden" in fieldcraft.sheepshank(""))
+        _sh = fieldcraft.sheepshank("")
+        check("sheepshank declines indoors", any(w in _sh.lower() for w in ("there is none here", "nothing here is strung")), _sh)
 
         sensorium.state["location"] = "shore"
         rope.update(carried=False, place="study")
@@ -188,7 +189,8 @@ with isolate(db="empty", also=[
         check("splice_rope takes 0.3 m of rope per splice", abs(float(st["rope_m"]) - (rm0 - 0.6)) < 1e-6, (rm0, st["rope_m"]))
         check("splice_rope rolls the new short_splice skill", "short_splice" in fieldcraft._load()["skill"])
         sensorium.state["location"] = "wood"
-        check("splice_rope declines outside the garden", "garden" in fieldcraft.splice_rope(""))
+        _sp = fieldcraft.splice_rope("")
+        check("splice_rope declines outside the garden", "rope laid out" in _sp or "lay the rope out" in _sp, _sp)
 
         sensorium.state["location"] = "garden"
         stakes.update(carried=False, place="study")
@@ -227,7 +229,7 @@ with isolate(db="empty", also=[
         # ══ 2. the fire's other side ══════════════════════════════════════════════════════════════
         sensorium.state["location"] = "garden"
         a0 = fieldcraft.cook_over_embers("")
-        check("cook_over_embers declines where there is no fire (the garden)", "grate" in a0 or "fire-ring" in a0, a0)
+        check("cook_over_embers declines where there is no fire (the garden)", "bed of coals" in a0 or "no fire here" in a0, a0)
         sensorium.state["location"] = "study"
         sensorium.state["fire"] = "out"
         a0 = fieldcraft.cook_over_embers("")
@@ -269,7 +271,7 @@ with isolate(db="empty", also=[
         # wash up
         sensorium.state["location"] = "wood"
         a0 = fieldcraft.wash_up_camp("")
-        check("wash_up_camp declines in the wood", "study" in a0 or "shore" in a0, a0)
+        check("wash_up_camp declines in the wood", "neither here" in a0 or "Nothing to wash up with" in a0, a0)
         sensorium.state["location"] = "study"
         check("the pan is greasy from the cooking", fieldcraft._load().get("pan_greasy") is True)
         kettle.update(carried=False, place="garden")
@@ -298,7 +300,7 @@ with isolate(db="empty", also=[
         # the bow-drill
         sensorium.state["location"] = "wood"
         a0 = fieldcraft.friction_fire("")
-        check("friction_fire declines without the whittled kit", "whittled" in a0 or "made" in a0, a0)
+        check("friction_fire declines without the whittled kit", "no bow-drill" in a0 or "Nothing to drill with" in a0, a0)
         with GOOD:
             w = fieldcraft.whittle("i will whittle a fire-drill: a bow, a spindle and a fire-board")
         check("whittle() makes the fire-drill kit", "fire-drill kit" in w and "spindle" in w, w)
@@ -362,7 +364,7 @@ with isolate(db="empty", also=[
         check("no bearing line carries a number", not re.search(r"\d", a + b), a + b)
 
         sensorium.state["location"] = "study"
-        check("pace_distance declines indoors", "garden" in fieldcraft.pace_distance(""))
+        check("pace_distance declines indoors", "known length" in fieldcraft.pace_distance(""))
         sensorium.state["location"] = "wood"
         provisions.consume("measuring_stick", 1); provisions.sync(st)
         fieldcraft._save({**fieldcraft._load(), "made": [m for m in fieldcraft._load().get("made", []) if m.get("thing") != "a measuring stick"]})
@@ -385,7 +387,7 @@ with isolate(db="empty", also=[
         check("sound_lag in the garden with no storm declines", "thunder" in fieldcraft.sound_lag(""))
         sensorium.state["location"] = "study"
         _sl = fieldcraft.sound_lag("")   # ONE draw: one indoor line says "shore", the other "open"; two calls redraw and could miss both (the flake the 10-29 re-run caught)
-        check("sound_lag declines indoors", "open" in _sl or "shore" in _sl, _sl)
+        check("sound_lag declines indoors", "open" in _sl or "seen and heard" in _sl, _sl)
         sensorium.state["location"] = "shore"
         with GOOD, mock.patch("core.fieldcraft.random.uniform", return_value=1.0):
             a = fieldcraft.sound_lag("")
@@ -406,13 +408,13 @@ with isolate(db="empty", also=[
         provisions.add("measuring_stick", 1, note="test stick"); provisions.sync(st)
         stakes.update(carried=False, place="study")
         fieldcraft._save({**fieldcraft._load(), "made": [m for m in fieldcraft._load().get("made", []) if m.get("thing") != "a peg"]})
-        check("triangle_check declines without a stake here or carried, or a peg made", "peg" in fieldcraft.triangle_check(""))
+        check("triangle_check declines without a stake here or carried, or a peg made", (lambda a: any(w in a for w in ("mark the spot", "a stake, or a peg")))(fieldcraft.triangle_check("")))
         stakes.update(carried=False, place="garden")
         with GOOD:
             a_g = fieldcraft.triangle_check("")
         check("triangle_check: stakes lying in the garden serve there uncarried", "centimetres" in a_g, a_g)
         sensorium.state["location"] = "wood"
-        check("...but not in the wood, where they would have to be carried", "peg" in fieldcraft.triangle_check(""))
+        check("...but not in the wood, where they would have to be carried", (lambda a: any(w in a for w in ("mark the spot", "a stake, or a peg")))(fieldcraft.triangle_check("")))
         sensorium.state["location"] = "garden"
         stakes.update(carried=True)
         with GOOD, mock.patch("core.fieldcraft.random.uniform", return_value=1.0):
@@ -430,7 +432,7 @@ with isolate(db="empty", also=[
         check("...a whittled peg serves instead of a stake", "centimetres" in (lambda: (GOOD.__enter__(), fieldcraft.triangle_check(""), GOOD.__exit__(None, None, None))[1])())
 
         sensorium.state["location"] = "wood"
-        check("read_weather_glass declines in the wood", "study" in fieldcraft.read_weather_glass(""))
+        check("read_weather_glass declines in the wood", (lambda a: any(w in a for w in ("not here", "Nothing to read here")))(fieldcraft.read_weather_glass("")))
         sensorium.state["location"] = "study"
         sensorium.state["weather"] = "clear"; sensorium.state["next_weather"] = "overcast"
         with BAD:
@@ -481,7 +483,7 @@ with isolate(db="empty", also=[
 
         # ══ 4. blazes ═════════════════════════════════════════════════════════════════════════════
         sensorium.state["location"] = "garden"
-        check("leave_blaze declines in the garden", "wood" in fieldcraft.leave_blaze(""))
+        check("leave_blaze declines in the garden", (lambda a: any(w in a for w in ("wants marking", "Nowhere here to blaze")))(fieldcraft.leave_blaze("")))
         sensorium.state["location"] = "wood"
         provisions.consume("knife", 1); provisions.sync(st)
         check("leave_blaze in the wood declines without the knife", "knife" in fieldcraft.leave_blaze(""))

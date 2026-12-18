@@ -18,6 +18,8 @@ import core
 assert Path(core.__file__).resolve().is_relative_to(HERE), core.__file__
 sys.path.insert(0, str(HERE / "scripts"))
 from core import follow_line as fl
+fl.JUDGE_AT_NIGHT = False        # D-1449: this script tests the line judged at once; the night queue is tests/test_j5919_follow_night.py
+fl.NIGHT_DIR = Path(__import__("tempfile").mkdtemp()) / "follow_line_night"   # never the live queue
 from core import frontier as fr
 from core import coupling_rides as cr
 from core import object_hypothesis as oh

@@ -32,6 +32,7 @@ import time
 import threading
 import urllib.request
 from pathlib import Path
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.library")
 
@@ -235,7 +236,17 @@ def _search(topic: str | None) -> dict | None:
         return None
 
 
-def search_by_subjects(subjects: list[str], k: int = 12, rank: str = "downloads") -> list[dict]:
+_HEADING_RX = re.compile(r"'([^']*)'|\"([^\"]*)\"")
+
+
+def _head_segments(raw: str) -> set[str]:
+    """First segment of every subject heading in a catalogue `subjects` cell, lowercased
+    ("{'Birds -- North America', 'Water'}" -> {"birds", "water"})."""
+    return {(a or b).split(" -- ")[0].strip().lower() for a, b in _HEADING_RX.findall(raw or "")}
+
+
+def search_by_subjects(subjects: list[str], k: int = 12, rank: str = "downloads",
+                       whole_head: bool = False) -> list[dict]:
     """Catalogue rows filed under ANY of the given subject headings (English, prefer-unread,
     popularity-ranked). The librarian's back-room step (thought-grounding P1): a judge-hub maps his
     QUESTION → LCSH-style headings, this turns headings → real rows for a browsed page HE picks from.
@@ -245,7 +256,10 @@ def search_by_subjects(subjects: list[str], k: int = 12, rank: str = "downloads"
     downloads. rank="distinct" (D-0644, F-3539; the librarian's mode) = number of DISTINCT headings
     the row matches first, then downloads, so a row filed under two or three of the asked headings
     outranks a row that merely carries one broad heading (Philosophy, Literature) and is popular.
-    The match rule, the prefer-unread filter and the head+sampled-tail page are the same either way."""
+    The match rule, the prefer-unread filter and the head+sampled-tail page are the same either way.
+
+    whole_head=True (J-6115) matches a subject only against the WHOLE first segment of a catalogue
+    heading, never as a substring: for single words ("water" must not reach "Waterloo")."""
     try:
         if not subjects or not META.exists():
             return []
@@ -256,7 +270,10 @@ def search_by_subjects(subjects: list[str], k: int = 12, rank: str = "downloads"
             if "'en'" not in (r["language"] or ""):
                 continue
             _subj = (r.get("subjects") or "").lower()
-            _n = sum(1 for s in subs if s in _subj)
+            if whole_head:
+                _n = len(_head_segments(r.get("subjects") or "").intersection(subs))
+            else:
+                _n = sum(1 for s in subs if s in _subj)
             if _n:
                 hits.append(r)
                 nmatch[id(r)] = _n
@@ -311,9 +328,9 @@ def browse(topic: str | None, k: int = 9) -> str | None:
             rows = _bs.select_explore(k)
         if not rows:
             return None
-        _last_browse = rows
+        _last_browse = [{**r, "route": "browse_page"} for r in rows]   # J-6306: says which page it came from
         _last_browse_ts = time.time()
-        lines = "; ".join(f"'{r['title'][:60]}' by {(r['author'] or 'unknown')[:28]}"
+        lines = "; ".join(f"'{r['title']}' by {r['author'] or 'unknown'}"
                           for r in rows)
         head = (f"You open the catalogue at '{topic}'" if topic
                 else "You open the catalogue at random")
@@ -330,7 +347,7 @@ def present_page(rows: list[dict]) -> None:
     browse state the catalogue page uses, so naming one (pick_from_browse) is picking it."""
     global _last_browse, _last_browse_ts
     if rows:
-        _last_browse = rows
+        _last_browse = [{**r, "route": "librarian_pile"} for r in rows]   # J-6306
         _last_browse_ts = time.time()
 
 
@@ -382,7 +399,7 @@ def _save_last_fetch(ts: float) -> None:
         tmp = _FETCH_STATE.with_suffix(".tmp")
         with _FETCH_STATE_LOCK:   # J-1926: two worker threads (library requests) share this one tmp name
             tmp.write_text(json.dumps({"last_fetch": ts}), encoding="utf-8")
-            os.replace(tmp, _FETCH_STATE)
+            from core.store_persist import fsync_replace; fsync_replace(tmp, _FETCH_STATE)
     except Exception:
         pass
 
@@ -394,6 +411,14 @@ def _save_last_fetch(ts: float) -> None:
 # what two strictly sequential calls would have returned. Every caller is a worker thread (asyncio.to_thread), never the
 # event loop, so waiting here cannot stall the loop; a failed first fetch writes no _last_fetch, so the second still tries.
 _REQUEST_LOCK = threading.Lock()
+
+
+def _route(topic: str | None, row: dict | None) -> str:
+    """J-6306 (F-7416): how this book came. A row he picked carries the page it was on; a row without that mark is
+    the breadth engine's own pick. Log and record only."""
+    if row is not None:
+        return row.get("route") or "engine"
+    return "topic" if topic else "serendipity"
 
 
 def request_book(topic: str | None, row: dict | None = None) -> tuple[str, str] | None:
@@ -457,12 +482,13 @@ def _request_book_locked(topic: str | None, row: dict | None = None) -> tuple[st
         # (count-based exploration) and the interleaving guard knows the last subject. 2026-06-16.
         try:
             from core import book_selection as _bs
-            _bs.record_pick(meta, reason=("topic" if topic else "explore") if row is None else "browse_pick")
+            _bs.record_pick(meta, reason=("topic" if topic else "explore") if row is None else "browse_pick",
+                            route=_route(topic, row))
         except Exception:
             pass
         title, author = meta["title"], (meta["author"] or "unknown")
-        logger.info("[library] he ASKED FOR A BOOK (%s): '%s' by %s",
-                    topic or "serendipity", title, author)
+        logger.info("[library] he ASKED FOR A BOOK (%s): '%s' by %s [route=%s]",
+                    topic or "serendipity", title, author, _route(topic, row))
         return title, author
     except Exception:
         return None

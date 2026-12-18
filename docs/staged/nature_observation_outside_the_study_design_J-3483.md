@@ -1,8 +1,15 @@
 # Observation outside the study: design options (J-3483, D-0640 follow-up)
 
-Status: 🔵 DESIGNED — DESIGN ONLY, 2026-11-06. No code changed, nothing built. Adoption is a separate founder decision.
+Status: 🔵 DESIGNED — DESIGN ONLY, 2026-11-06. Partly built: option A (J-3511) and wood scene check (J-3512) done, option D design (J-3513) open. Adoption is a separate founder decision.
 Plan: social_world_school. Source job: J-3251 (built, merged, restart-gated). Ruling: D-0640 (founder 2026-11-02).
 Finding: F-4122. Spawned: J-3511 (build A, after ruling), J-3512 (wood scene check), J-3513 (design D). Du is down. All numbers below were read from the files named beside them; each is marked verified or inferred.
+
+```plan-state
+stage: partial
+verified: 2026-12-08
+next: J-4283 window-share read, gated on 720 live hours after PRACTICAL_FIRST (118 so far); then option D (J-3513, under social_world_school, needs founder input) or a decision on B/D
+```
+
 
 ## 1. What the founder asked
 

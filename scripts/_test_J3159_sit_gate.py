@@ -24,6 +24,13 @@ import core.model_client as mc                 # noqa: E402
 import core.memory.store as store              # noqa: E402
 import core.done_when as dw                    # noqa: E402
 import core.satisfaction as satisfaction       # noqa: E402
+from core import flow_switch                   # noqa: E402
+
+# J-6387: the live switch file must not steer this test. `stand_batches` on holds the stand and judges the drop in a
+# background task (so it has not dissolved when the scan returns); `label_seed` on prefixes the sit text with its source.
+# Both are pinned off: the sit gate is what is tested here.
+_real_on = flow_switch.on
+flow_switch.on = lambda name: False if name in ("stand_batches", "label_seed") else _real_on(name)
 
 assert Path(cl.__file__).resolve().is_relative_to(ROOT), f"imported from {cl.__file__}, not {ROOT}"
 assert Path(sitting.__file__).resolve().is_relative_to(ROOT)
@@ -40,6 +47,7 @@ cl._SECOND_LOOK_LOG = DATA / "commitment_second_look_shadow.jsonl"
 cl._ATTEMPTS_LOG = DATA / "commitment_attempts_shadow.jsonl"
 cl.COMMIT_SECOND_LOOK_SHADOW = False           # no second-look task in this test
 dw.STORE = DATA / "logs" / "done_when.jsonl"
+dw.SHADOW_LOG = DATA / "logs" / "done_when_second_call_shadow.jsonl"   # J-6167: a formed stand fires the second call
 store._embed = lambda s: None
 sitting._STATE = DATA / "raw_difficulty.json"
 sitting._RELEASE_LOG = DATA / "dwell_release.jsonl"
@@ -104,12 +112,12 @@ async def main():
     ev = await form_and_dissolve("I will write the letter to Travis about the lamp two", held_since=now - 2000)
     assert ev["sit_gate"] == "life" and ev["lifespan_seconds"] >= cl.SIT_MIN_STAND_LIFE_S, ev
     st = sitting._load()
-    assert st.get("active") and st["kind"] == "loss" and st["text"].startswith("you let go of a stand you had held: "), st
+    assert st.get("active") and st["kind"] == "loss" and st["text"].startswith("I let go of a stand I had held: "), st
     steer = sitting.dwell_steer()
-    assert "Something hard has just happened: you let go of a stand you had held" in steer
+    assert "Something hard has just happened: I let go of a stand I had held" in steer
     assert SAFE not in steer and "You are safe" not in steer and "nothing is lost" not in steer, steer
-    for keep in ("STAY with it", "Say what you feel in one bare sentence", "that is not failure. The meaning can come later.",
-                 "Right now, just sit with what is hard, honestly, without turning away."):
+    for keep in ("STAY with it", "I say what I feel in one bare sentence", "that is not failure. The meaning can come later.",
+                 "Right now I just sit with it, honestly, without turning away."):
         assert keep in steer, keep
     print("ok 2: stand held 2000s -> sit opens; steer carries no 'You are safe' sentence, rest unchanged")
 

@@ -24,9 +24,12 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import time
 from pathlib import Path
+
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.librarian")
 
@@ -40,7 +43,8 @@ _LOG = Path(__file__).parent.parent / "data" / "librarian_log.jsonl"
 # contract on this platform at all (chat-echo shells; the whole first hub was a silent 12s no-op
 # before every fallback). :11440 now serves falcon3:7b, audited ON the hub: subjects contract held,
 # 4.9s, extract relevance 1.0 in the GPU matrix. gemma4:12b (:11439) remains the fallback.
-_HUBS = ("http://127.0.0.1:11440", "http://127.0.0.1:11439")
+from core import dreamer_engine as _dreamer  # noqa: E402
+_HUBS = ("http://127.0.0.1:11440", _dreamer.judge1_url())   # D-1463: fallback is the 26B on :11442 (or :11439)
 _TIMEOUT = 60
 
 # J-2865 (F-3539, P-0080). When the substring match finds nothing for ANY heading, what happens next:
@@ -262,6 +266,52 @@ def normalise_headings(subjects: list[str]) -> list[str]:
     return out
 
 
+# J-6115 (F-7088): after the J-2865 retry, 13 of 17 missed asks since 11-21 still had headings in
+# wording no catalogue row carries ("Avian behavior" while "Birds" heads 269 books). With
+# NASCENCE_LIBRARIAN_WORD_RETRY=1 a second retry looks the content WORDS of the headings up as whole
+# catalogue headings. Mechanical, no model call, no prompt wording. Default OFF.
+_WORD_RETRY_ENV = "NASCENCE_LIBRARIAN_WORD_RETRY"
+
+# Words too broad to stand alone as a shelf: each is in many mapper headings and heads books that
+# say nothing about the question.
+_BROAD_WORDS = frozenset((
+    "and the for with from history historical philosophy philosophical science literature literary "
+    "life nature change value values experience perception behavior behaviour dynamics management "
+    "theory study studies analysis concept concepts practice practices issue issues event events "
+    "human social cultural culture personal self identity impact relation relations relationship "
+    "theme themes consideration considerations attitude attitudes technique techniques system "
+    "systems pattern patterns development growth survival awareness interpretation region regions "
+    "environment environments policy national century psychology biology "
+    "character characters perspective perspectives habit habits ethic ethics ethical"   # J-6129: off-subject piles
+).split())
+
+# Adjective or part words whose catalogue heading is a different noun.
+_WORD_ALIASES = {"avian": "birds", "plumage": "birds", "nesting": "birds", "nest": "birds",
+                 "maritime": "sea", "marine": "sea", "equine": "horses", "feline": "cats",
+                 "canine": "dogs", "botanical": "plants", "celestial": "stars"}
+
+
+def word_headings(subjects: list[str]) -> list[str]:
+    """Content words of the mapper's headings as candidate whole catalogue headings, with their
+    singular and plural forms (J-6115). A heading that is a real shelf word ("Color theory") gives
+    "color"/"colors"; a broad one gives nothing. Pure, no I/O."""
+    out: dict[str, None] = {}
+    for s in subjects or []:
+        if not isinstance(s, str):
+            continue
+        for w in re.findall(r"[a-z]+", s.lower()):
+            if len(w) < 3 or w in _BROAD_WORDS:
+                continue
+            w = _WORD_ALIASES.get(w, w)
+            forms = [w, w + "s"]
+            if w.endswith("s"):
+                forms.append(w[:-1])
+            if w.endswith("y"):
+                forms.append(w[:-1] + "ies")
+            out.update(dict.fromkeys(f for f in forms if len(f) > 2))
+    return list(out)
+
+
 # J-2867 (F-3540, P-0080). (1) parse failures were logger.debug only, so nobody could count them;
 # they now append a row here. (2) 78 of 311 asks in 12 days were byte-identical at temperature 0.0,
 # each re-calling the model: the HEADINGS are memoised for a short while. Only the headings are cached;
@@ -365,6 +415,12 @@ async def ask(question: str) -> str | None:
                     rows = await asyncio.to_thread(_lib.search_by_subjects, alt, 8, "distinct")
                     if rows:
                         used, normalised = alt, True
+            if not rows and os.environ.get(_WORD_RETRY_ENV) == "1":   # J-6115, default OFF
+                alt = word_headings(subjects)
+                if alt:
+                    rows = await asyncio.to_thread(_lib.search_by_subjects, alt, 8, "distinct", True)
+                    if rows:
+                        used, normalised = alt, True
             if rows:
                 _lib.present_page(rows)
         try:
@@ -380,20 +436,20 @@ async def ask(question: str) -> str | None:
             pass
         if not rows:
             logger.info("[librarian] no stack answered '%s' (subjects: %s)",
-                        question[:50], subjects)
+                        question, subjects)
             if ZERO_HIT_FALLTHROUGH:
                 return None     # the caller's mechanical topic path runs (J-2865)
             # J-2865 (F-3539): the old line said nothing in the stacks was filed where the question
             # lives; that was a substring-match artefact, not a fact about the stacks. Say only
             # what is true: the librarian found no shelf for that wording.
-            return (f"You put your question to the library — {question[:120]} — but the "
+            return (f"You put your question to the library — {question} — but the "
                     f"librarian could not find a shelf for that wording. You may still ask for "
                     f"any subject by name.")
-        lines = "; ".join(f"'{r['title'][:60]}' by {(r['author'] or 'unknown')[:28]}"
+        lines = "; ".join(f"'{r['title']}' by {r['author'] or 'unknown'}"
                           for r in rows)
-        logger.info("[librarian] '%s' -> %s -> %d books", question[:50],
+        logger.info("[librarian] '%s' -> %s -> %d books", question,
                     "/".join(used[:3]), len(rows))
-        return (f"You put your question to the library — {question[:120]} — and the librarian "
+        return (f"You put your question to the library — {question} — and the librarian "
                 f"goes into the stacks and comes back with a short pile: {lines}. Books that "
                 f"live where your question lives. You may ask for any of them by name, or for "
                 f"none of them.")

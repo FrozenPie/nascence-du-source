@@ -1,0 +1,468 @@
+# Cut census 2026-11-23 (scripts/cut_census.py)
+
+1461 constant-bounded `x[:N]` slices in core/ and nodes/ (N 20..4000): {'OTHER': 1115, 'FSTRING': 236, 'CONCAT': 110}.
+FSTRING and CONCAT are the likely prompt cuts; OTHER is not read yet. Heuristic, read-only.
+
+## Per file (FSTRING + CONCAT)
+
+- 19  core/left_lane.py
+- 18  nodes/inner_monologue_node.py
+- 18  nodes/subconscious_node.py
+- 12  core/essay_lesson.py
+- 10  core/closure.py
+- 10  core/commitment_ledger.py
+- 10  core/guidance_learning.py
+- 9  core/orchestrator.py
+- 9  nodes/reflection_node.py
+- 8  core/memory_levels.py
+- 8  nodes/dream_node.py
+- 8  nodes/executive_node.py
+- 7  core/librarian.py
+- 7  core/procedures.py
+- 6  core/evidence_recall.py
+- 6  core/lane2.py
+- 6  core/pursuit_close_shadow.py
+- 6  core/tension_ledger.py
+- 5  core/identity_estate.py
+- 5  core/nature_study.py
+- 5  core/reentry_p2.py
+- 4  core/grounded_learning.py
+- 4  core/memory_edges.py
+- 4  core/music_drill.py
+- 4  core/peers.py
+- 4  core/self_implication.py
+- 4  core/self_interrogation.py
+- 4  core/stand_deed_link.py
+- 3  core/buses.py
+- 3  core/concerns.py
+- 3  core/exogenous.py
+- 3  core/journal.py
+- 3  core/math_drill.py
+- 3  core/needle_triage.py
+- 3  core/recall_demand.py
+- 3  core/retraction_ledger.py
+- 3  core/sitting.py
+- 3  nodes/recall_node.py
+- 2  core/couriers.py
+- 2  core/curator.py
+- 2  core/curiosity_queue.py
+- 2  core/curiosity_worth.py
+- 2  core/goal_conflict.py
+- 2  core/grounding_injection.py
+- 2  core/journal_rollup.py
+- 2  core/letters.py
+- 2  core/library_hand.py
+- 2  core/lookup_attach.py
+- 2  core/narrative_quality.py
+- 2  core/night.py
+- 2  core/pursuits.py
+- 2  core/reentry.py
+- 2  core/refinery.py
+- 2  core/sound_knowledge.py
+- 2  core/spatial.py
+- 2  core/symbolic_reading.py
+- 2  core/tag_capture_shadow.py
+- 2  core/web_research.py
+- 2  core/world_consolidation.py
+- 2  nodes/voice_node.py
+- 1  core/associative_recall.py
+- 1  core/audio_features.py
+- 1  core/axiom_layers.py
+- 1  core/boredom.py
+- 1  core/cat_referent.py
+- 1  core/commitment_trials.py
+- 1  core/composition.py
+- 1  core/content_risk.py
+- 1  core/conversational_action.py
+- 1  core/deliberation.py
+- 1  core/done_when.py
+- 1  core/drill_self_rating.py
+- 1  core/emissary.py
+- 1  core/emissary_tension.py
+- 1  core/error_pathway.py
+- 1  core/expression.py
+- 1  core/garden.py
+- 1  core/goal_offer.py
+- 1  core/identity_projection.py
+- 1  core/image_engine.py
+- 1  core/image_eye.py
+- 1  core/intentions.py
+- 1  core/judge_panel.py
+- 1  core/lane2_notice_check.py
+- 1  core/literal_will.py
+- 1  core/memory/store.py
+- 1  core/mineness.py
+- 1  core/missing_object_flags.py
+- 1  core/model_client.py
+- 1  core/object_graph.py
+- 1  core/pulse_shadow.py
+- 1  core/schema.py
+- 1  core/scholar.py
+- 1  core/self_efficacy.py
+- 1  core/self_mirror.py
+- 1  core/sensorium.py
+- 1  core/spring_ledger.py
+- 1  core/stale_patch_cue.py
+- 1  core/stick_test.py
+- 1  core/store_persist.py
+- 1  core/study.py
+- 1  core/study_life.py
+- 1  core/study_note.py
+- 1  core/symbol_window_judge.py
+- 1  core/thermal.py
+- 1  core/told.py
+- 1  core/topic_perseveration.py
+- 1  core/wandering.py
+- 1  core/world_substrate.py
+- 1  core/wrist_interview.py
+- 1  core/wrist_notices.py
+- 1  nodes/consolidation_node.py
+
+## Every FSTRING / CONCAT site (file:line, N, kind)
+
+- core/associative_recall.py:1393  [:150]  FSTRING
+- core/audio_features.py:41  [:200]  FSTRING
+- core/axiom_layers.py:222  [:200]  CONCAT
+- core/boredom.py:304  [:24]  FSTRING
+- core/buses.py:524  [:160]  CONCAT
+- core/buses.py:526  [:200]  CONCAT
+- core/buses.py:529  [:200]  CONCAT
+- core/cat_referent.py:130  [:120]  FSTRING
+- core/closure.py:258  [:300]  FSTRING
+- core/closure.py:745  [:300]  FSTRING
+- core/closure.py:746  [:200]  FSTRING
+- core/closure.py:259  [:300]  FSTRING
+- core/closure.py:613  [:400]  FSTRING
+- core/closure.py:733  [:240]  FSTRING
+- core/closure.py:734  [:320]  FSTRING
+- core/closure.py:735  [:160]  FSTRING
+- core/closure.py:612  [:300]  FSTRING
+- core/closure.py:611  [:160]  FSTRING
+- core/commitment_ledger.py:492  [:200]  FSTRING
+- core/commitment_ledger.py:492  [:300]  FSTRING
+- core/commitment_ledger.py:753  [:200]  FSTRING
+- core/commitment_ledger.py:753  [:120]  FSTRING
+- core/commitment_ledger.py:754  [:200]  FSTRING
+- core/commitment_ledger.py:440  [:90]  FSTRING
+- core/commitment_ledger.py:690  [:100]  CONCAT
+- core/commitment_ledger.py:1060  [:700]  FSTRING
+- core/commitment_ledger.py:752  [:70]  FSTRING
+- core/commitment_ledger.py:704  [:40]  FSTRING
+- core/commitment_trials.py:174  [:200]  FSTRING
+- core/composition.py:362  [:600]  FSTRING
+- core/concerns.py:224  [:120]  FSTRING
+- core/concerns.py:326  [:140]  CONCAT
+- core/concerns.py:157  [:120]  FSTRING
+- core/content_risk.py:76  [:40]  CONCAT
+- core/conversational_action.py:334  [:60]  CONCAT
+- core/couriers.py:176  [:180]  FSTRING
+- core/couriers.py:287  [:180]  FSTRING
+- core/curator.py:71  [:2000]  FSTRING
+- core/curator.py:72  [:120]  CONCAT
+- core/curiosity_queue.py:296  [:160]  CONCAT
+- core/curiosity_queue.py:296  [:200]  CONCAT
+- core/curiosity_worth.py:74  [:200]  FSTRING
+- core/curiosity_worth.py:75  [:80]  FSTRING
+- core/deliberation.py:308  [:60]  FSTRING
+- core/done_when.py:122  [:700]  FSTRING
+- core/drill_self_rating.py:60  [:120]  CONCAT
+- core/emissary.py:116  [:160]  FSTRING
+- core/emissary_tension.py:62  [:120]  CONCAT
+- core/error_pathway.py:148  [:200]  CONCAT
+- core/essay_lesson.py:544  [:60]  CONCAT
+- core/essay_lesson.py:1098  [:80]  FSTRING
+- core/essay_lesson.py:1113  [:80]  FSTRING
+- core/essay_lesson.py:1416  [:40]  FSTRING
+- core/essay_lesson.py:1438  [:50]  FSTRING
+- core/essay_lesson.py:1499  [:80]  CONCAT
+- core/essay_lesson.py:1499  [:80]  CONCAT
+- core/essay_lesson.py:1505  [:200]  CONCAT
+- core/essay_lesson.py:1505  [:400]  CONCAT
+- core/essay_lesson.py:385  [:200]  CONCAT
+- core/essay_lesson.py:1435  [:60]  FSTRING
+- core/essay_lesson.py:1524  [:160]  CONCAT
+- core/evidence_recall.py:334  [:120]  FSTRING
+- core/evidence_recall.py:338  [:120]  FSTRING
+- core/evidence_recall.py:343  [:220]  FSTRING
+- core/evidence_recall.py:287  [:200]  CONCAT
+- core/evidence_recall.py:237  [:600]  FSTRING
+- core/evidence_recall.py:238  [:40]  FSTRING
+- core/exogenous.py:65  [:40]  FSTRING
+- core/exogenous.py:75  [:40]  FSTRING
+- core/exogenous.py:117  [:40]  FSTRING
+- core/expression.py:117  [:40]  CONCAT
+- core/garden.py:799  [:120]  FSTRING
+- core/goal_conflict.py:116  [:300]  FSTRING
+- core/goal_conflict.py:116  [:300]  FSTRING
+- core/goal_offer.py:603  [:300]  FSTRING
+- core/grounded_learning.py:180  [:50]  FSTRING
+- core/grounded_learning.py:346  [:50]  FSTRING
+- core/grounded_learning.py:356  [:80]  CONCAT
+- core/grounded_learning.py:358  [:300]  CONCAT
+- core/grounding_injection.py:503  [:120]  CONCAT
+- core/grounding_injection.py:301  [:60]  FSTRING
+- core/guidance_learning.py:145  [:800]  FSTRING
+- core/guidance_learning.py:561  [:400]  FSTRING
+- core/guidance_learning.py:561  [:400]  FSTRING
+- core/guidance_learning.py:1086  [:400]  FSTRING
+- core/guidance_learning.py:1086  [:400]  FSTRING
+- core/guidance_learning.py:295  [:300]  CONCAT
+- core/guidance_learning.py:628  [:400]  FSTRING
+- core/guidance_learning.py:628  [:400]  FSTRING
+- core/guidance_learning.py:1041  [:160]  CONCAT
+- core/guidance_learning.py:1043  [:160]  CONCAT
+- core/identity_estate.py:387  [:160]  CONCAT
+- core/identity_estate.py:469  [:20]  FSTRING
+- core/identity_estate.py:365  [:24]  FSTRING
+- core/identity_estate.py:351  [:24]  FSTRING
+- core/identity_estate.py:408  [:24]  FSTRING
+- core/identity_projection.py:277  [:60]  FSTRING
+- core/image_engine.py:339  [:160]  FSTRING
+- core/image_eye.py:161  [:160]  FSTRING
+- core/intentions.py:64  [:40]  FSTRING
+- core/journal.py:437  [:160]  FSTRING
+- core/journal.py:441  [:700]  FSTRING
+- core/journal.py:455  [:600]  CONCAT
+- core/journal_rollup.py:144  [:400]  FSTRING
+- core/journal_rollup.py:357  [:700]  FSTRING
+- core/judge_panel.py:575  [:80]  CONCAT
+- core/lane2.py:2424  [:300]  FSTRING
+- core/lane2.py:1364  [:600]  FSTRING
+- core/lane2.py:1221  [:40]  FSTRING
+- core/lane2.py:1363  [:200]  FSTRING
+- core/lane2.py:1383  [:600]  FSTRING
+- core/lane2.py:1382  [:200]  FSTRING
+- core/lane2_notice_check.py:469  [:40]  CONCAT
+- core/left_lane.py:949  [:800]  FSTRING
+- core/left_lane.py:950  [:800]  FSTRING
+- core/left_lane.py:951  [:2200]  FSTRING
+- core/left_lane.py:1160  [:500]  FSTRING
+- core/left_lane.py:1161  [:500]  FSTRING
+- core/left_lane.py:1280  [:800]  FSTRING
+- core/left_lane.py:1376  [:800]  FSTRING
+- core/left_lane.py:341  [:200]  FSTRING
+- core/left_lane.py:503  [:1700]  FSTRING
+- core/left_lane.py:892  [:2000]  FSTRING
+- core/left_lane.py:1477  [:3000]  FSTRING
+- core/left_lane.py:812  [:400]  FSTRING
+- core/left_lane.py:812  [:400]  FSTRING
+- core/left_lane.py:890  [:600]  FSTRING
+- core/left_lane.py:891  [:1500]  FSTRING
+- core/left_lane.py:1278  [:800]  FSTRING
+- core/left_lane.py:645  [:160]  CONCAT
+- core/left_lane.py:1379  [:400]  FSTRING
+- core/left_lane.py:1550  [:90]  CONCAT
+- core/letters.py:86  [:1500]  FSTRING
+- core/letters.py:72  [:160]  FSTRING
+- core/librarian.py:396  [:120]  FSTRING
+- core/librarian.py:389  [:120]  FSTRING
+- core/librarian.py:392  [:60]  FSTRING
+- core/librarian.py:392  [:28]  FSTRING
+- core/librarian.py:301  [:200]  CONCAT
+- core/librarian.py:373  [:180]  CONCAT
+- core/librarian.py:376  [:60]  CONCAT
+- core/library_hand.py:316  [:60]  FSTRING
+- core/library_hand.py:316  [:28]  FSTRING
+- core/literal_will.py:542  [:24]  FSTRING
+- core/lookup_attach.py:61  [:60]  FSTRING
+- core/lookup_attach.py:60  [:70]  FSTRING
+- core/math_drill.py:380  [:40]  CONCAT
+- core/math_drill.py:382  [:400]  CONCAT
+- core/math_drill.py:383  [:200]  CONCAT
+- core/memory/store.py:978  [:80]  FSTRING
+- core/memory_edges.py:236  [:80]  FSTRING
+- core/memory_edges.py:265  [:80]  FSTRING
+- core/memory_edges.py:346  [:80]  FSTRING
+- core/memory_edges.py:412  [:70]  FSTRING
+- core/memory_levels.py:1218  [:600]  FSTRING
+- core/memory_levels.py:1223  [:600]  FSTRING
+- core/memory_levels.py:1224  [:600]  FSTRING
+- core/memory_levels.py:275  [:600]  FSTRING
+- core/memory_levels.py:851  [:4000]  FSTRING
+- core/memory_levels.py:1288  [:240]  CONCAT
+- core/memory_levels.py:1288  [:240]  CONCAT
+- core/memory_levels.py:1288  [:240]  CONCAT
+- core/mineness.py:202  [:120]  CONCAT
+- core/missing_object_flags.py:329  [:100]  FSTRING
+- core/model_client.py:684  [:300]  FSTRING
+- core/music_drill.py:254  [:160]  CONCAT
+- core/music_drill.py:255  [:60]  CONCAT
+- core/music_drill.py:257  [:400]  CONCAT
+- core/music_drill.py:258  [:200]  CONCAT
+- core/narrative_quality.py:250  [:1500]  FSTRING
+- core/narrative_quality.py:266  [:100]  FSTRING
+- core/nature_study.py:111  [:600]  FSTRING
+- core/nature_study.py:134  [:160]  CONCAT
+- core/nature_study.py:135  [:300]  CONCAT
+- core/nature_study.py:139  [:1500]  CONCAT
+- core/nature_study.py:139  [:400]  CONCAT
+- core/needle_triage.py:63  [:200]  FSTRING
+- core/needle_triage.py:64  [:280]  FSTRING
+- core/needle_triage.py:65  [:450]  FSTRING
+- core/night.py:457  [:80]  FSTRING
+- core/night.py:458  [:200]  FSTRING
+- core/object_graph.py:716  [:60]  FSTRING
+- core/orchestrator.py:272  [:120]  CONCAT
+- core/orchestrator.py:3324  [:350]  FSTRING
+- core/orchestrator.py:3335  [:200]  FSTRING
+- core/orchestrator.py:3347  [:150]  FSTRING
+- core/orchestrator.py:623  [:120]  CONCAT
+- core/orchestrator.py:1151  [:60]  CONCAT
+- core/orchestrator.py:2232  [:400]  CONCAT
+- core/orchestrator.py:1058  [:300]  CONCAT
+- core/orchestrator.py:1060  [:200]  CONCAT
+- core/peers.py:865  [:1400]  CONCAT
+- core/peers.py:154  [:300]  CONCAT
+- core/peers.py:939  [:100]  CONCAT
+- core/peers.py:1612  [:180]  CONCAT
+- core/procedures.py:416  [:40]  FSTRING
+- core/procedures.py:350  [:40]  FSTRING
+- core/procedures.py:372  [:40]  FSTRING
+- core/procedures.py:436  [:40]  FSTRING
+- core/procedures.py:102  [:100]  CONCAT
+- core/procedures.py:498  [:24]  CONCAT
+- core/procedures.py:499  [:24]  CONCAT
+- core/pulse_shadow.py:71  [:22]  FSTRING
+- core/pursuit_close_shadow.py:199  [:200]  FSTRING
+- core/pursuit_close_shadow.py:198  [:160]  FSTRING
+- core/pursuit_close_shadow.py:193  [:200]  FSTRING
+- core/pursuit_close_shadow.py:196  [:320]  FSTRING
+- core/pursuit_close_shadow.py:197  [:200]  FSTRING
+- core/pursuit_close_shadow.py:194  [:240]  FSTRING
+- core/pursuits.py:894  [:400]  FSTRING
+- core/pursuits.py:437  [:80]  FSTRING
+- core/recall_demand.py:29  [:40]  CONCAT
+- core/recall_demand.py:29  [:120]  CONCAT
+- core/recall_demand.py:30  [:160]  CONCAT
+- core/reentry.py:196  [:400]  CONCAT
+- core/reentry.py:196  [:280]  CONCAT
+- core/reentry_p2.py:215  [:400]  CONCAT
+- core/reentry_p2.py:215  [:280]  CONCAT
+- core/reentry_p2.py:221  [:400]  CONCAT
+- core/reentry_p2.py:212  [:400]  CONCAT
+- core/reentry_p2.py:212  [:280]  CONCAT
+- core/refinery.py:372  [:400]  FSTRING
+- core/refinery.py:375  [:220]  FSTRING
+- core/retraction_ledger.py:254  [:120]  FSTRING
+- core/retraction_ledger.py:135  [:300]  CONCAT
+- core/retraction_ledger.py:137  [:300]  CONCAT
+- core/schema.py:546  [:90]  FSTRING
+- core/scholar.py:74  [:300]  CONCAT
+- core/self_efficacy.py:308  [:120]  FSTRING
+- core/self_implication.py:125  [:600]  FSTRING
+- core/self_implication.py:126  [:200]  FSTRING
+- core/self_implication.py:237  [:600]  FSTRING
+- core/self_implication.py:238  [:500]  FSTRING
+- core/self_interrogation.py:170  [:400]  CONCAT
+- core/self_interrogation.py:168  [:200]  FSTRING
+- core/self_interrogation.py:185  [:400]  FSTRING
+- core/self_interrogation.py:185  [:400]  FSTRING
+- core/self_mirror.py:149  [:200]  CONCAT
+- core/sensorium.py:1772  [:300]  FSTRING
+- core/sitting.py:242  [:220]  FSTRING
+- core/sitting.py:243  [:200]  FSTRING
+- core/sitting.py:243  [:600]  FSTRING
+- core/sound_knowledge.py:687  [:40]  FSTRING
+- core/sound_knowledge.py:682  [:40]  FSTRING
+- core/spatial.py:343  [:70]  FSTRING
+- core/spatial.py:552  [:220]  CONCAT
+- core/spring_ledger.py:162  [:60]  FSTRING
+- core/stale_patch_cue.py:479  [:120]  CONCAT
+- core/stand_deed_link.py:208  [:200]  FSTRING
+- core/stand_deed_link.py:209  [:120]  FSTRING
+- core/stand_deed_link.py:211  [:300]  FSTRING
+- core/stand_deed_link.py:121  [:240]  FSTRING
+- core/stick_test.py:341  [:40]  FSTRING
+- core/store_persist.py:256  [:160]  FSTRING
+- core/study.py:42  [:700]  FSTRING
+- core/study_life.py:153  [:60]  CONCAT
+- core/study_note.py:412  [:50]  FSTRING
+- core/symbol_window_judge.py:37  [:600]  FSTRING
+- core/symbolic_reading.py:100  [:2500]  FSTRING
+- core/symbolic_reading.py:101  [:600]  FSTRING
+- core/tag_capture_shadow.py:159  [:23]  CONCAT
+- core/tag_capture_shadow.py:163  [:23]  CONCAT
+- core/tension_ledger.py:662  [:200]  FSTRING
+- core/tension_ledger.py:662  [:600]  FSTRING
+- core/tension_ledger.py:734  [:200]  FSTRING
+- core/tension_ledger.py:734  [:600]  FSTRING
+- core/tension_ledger.py:667  [:40]  FSTRING
+- core/tension_ledger.py:737  [:40]  FSTRING
+- core/thermal.py:406  [:24]  CONCAT
+- core/told.py:75  [:600]  CONCAT
+- core/topic_perseveration.py:295  [:100]  FSTRING
+- core/wandering.py:104  [:140]  CONCAT
+- core/web_research.py:92  [:900]  FSTRING
+- core/web_research.py:298  [:900]  FSTRING
+- core/world_consolidation.py:509  [:80]  FSTRING
+- core/world_consolidation.py:578  [:200]  CONCAT
+- core/world_substrate.py:1050  [:60]  FSTRING
+- core/wrist_interview.py:260  [:140]  CONCAT
+- core/wrist_notices.py:282  [:80]  FSTRING
+- nodes/consolidation_node.py:119  [:24]  FSTRING
+- nodes/dream_node.py:623  [:300]  FSTRING
+- nodes/dream_node.py:811  [:200]  FSTRING
+- nodes/dream_node.py:943  [:120]  FSTRING
+- nodes/dream_node.py:740  [:80]  FSTRING
+- nodes/dream_node.py:752  [:80]  FSTRING
+- nodes/dream_node.py:742  [:100]  FSTRING
+- nodes/dream_node.py:889  [:100]  FSTRING
+- nodes/dream_node.py:380  [:140]  FSTRING
+- nodes/executive_node.py:343  [:400]  FSTRING
+- nodes/executive_node.py:390  [:900]  FSTRING
+- nodes/executive_node.py:80  [:400]  FSTRING
+- nodes/executive_node.py:82  [:400]  FSTRING
+- nodes/executive_node.py:95  [:400]  FSTRING
+- nodes/executive_node.py:104  [:400]  FSTRING
+- nodes/executive_node.py:105  [:400]  FSTRING
+- nodes/executive_node.py:332  [:600]  FSTRING
+- nodes/inner_monologue_node.py:2642  [:50]  FSTRING
+- nodes/inner_monologue_node.py:6924  [:240]  CONCAT
+- nodes/inner_monologue_node.py:3614  [:120]  FSTRING
+- nodes/inner_monologue_node.py:2781  [:60]  FSTRING
+- nodes/inner_monologue_node.py:3933  [:240]  FSTRING
+- nodes/inner_monologue_node.py:6930  [:240]  CONCAT
+- nodes/inner_monologue_node.py:6966  [:300]  CONCAT
+- nodes/inner_monologue_node.py:7089  [:60]  CONCAT
+- nodes/inner_monologue_node.py:7158  [:150]  CONCAT
+- nodes/inner_monologue_node.py:7183  [:150]  CONCAT
+- nodes/inner_monologue_node.py:3874  [:180]  FSTRING
+- nodes/inner_monologue_node.py:4482  [:200]  FSTRING
+- nodes/inner_monologue_node.py:6963  [:300]  CONCAT
+- nodes/inner_monologue_node.py:7093  [:50]  CONCAT
+- nodes/inner_monologue_node.py:6444  [:140]  CONCAT
+- nodes/inner_monologue_node.py:6906  [:160]  CONCAT
+- nodes/inner_monologue_node.py:3729  [:400]  FSTRING
+- nodes/inner_monologue_node.py:3790  [:300]  FSTRING
+- nodes/recall_node.py:170  [:400]  FSTRING
+- nodes/recall_node.py:171  [:400]  FSTRING
+- nodes/recall_node.py:199  [:600]  FSTRING
+- nodes/reflection_node.py:242  [:400]  FSTRING
+- nodes/reflection_node.py:258  [:400]  FSTRING
+- nodes/reflection_node.py:259  [:400]  FSTRING
+- nodes/reflection_node.py:171  [:400]  FSTRING
+- nodes/reflection_node.py:173  [:400]  FSTRING
+- nodes/reflection_node.py:186  [:400]  FSTRING
+- nodes/reflection_node.py:195  [:500]  FSTRING
+- nodes/reflection_node.py:204  [:160]  FSTRING
+- nodes/reflection_node.py:430  [:500]  FSTRING
+- nodes/subconscious_node.py:3732  [:200]  FSTRING
+- nodes/subconscious_node.py:3796  [:200]  FSTRING
+- nodes/subconscious_node.py:2352  [:200]  CONCAT
+- nodes/subconscious_node.py:2354  [:160]  CONCAT
+- nodes/subconscious_node.py:2359  [:400]  CONCAT
+- nodes/subconscious_node.py:2858  [:200]  FSTRING
+- nodes/subconscious_node.py:3112  [:200]  FSTRING
+- nodes/subconscious_node.py:3434  [:200]  FSTRING
+- nodes/subconscious_node.py:784  [:240]  CONCAT
+- nodes/subconscious_node.py:1467  [:160]  FSTRING
+- nodes/subconscious_node.py:1544  [:80]  FSTRING
+- nodes/subconscious_node.py:2360  [:300]  CONCAT
+- nodes/subconscious_node.py:2385  [:200]  CONCAT
+- nodes/subconscious_node.py:2387  [:160]  CONCAT
+- nodes/subconscious_node.py:2390  [:160]  CONCAT
+- nodes/subconscious_node.py:2964  [:160]  FSTRING
+- nodes/subconscious_node.py:1461  [:40]  FSTRING
+- nodes/subconscious_node.py:1455  [:40]  FSTRING
+- nodes/voice_node.py:314  [:200]  CONCAT
+- nodes/voice_node.py:336  [:260]  FSTRING

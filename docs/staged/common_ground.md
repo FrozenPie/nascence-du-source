@@ -5,9 +5,9 @@ Idea I-0101 (from thought T-0105; F-3218 item 2). Built by J-2523.
 
 ```plan-state
 stage: shadow
-phase: SHADOW flag off, restart-gated
-verified: unknown
-next: Flip COMMON_GROUND_SHADOW (restart-gated), then read the failed_to_object share once 7 exchanges accrue
+phase: Lexical shadow ON (26 rows, not usable for failed_to_object, F-5645); llm_v1 extractor ON (COMMON_GROUND_LLM=True, J-5240) but no llm row yet; failure logging and timeout fix J-5575 merged
+verified: 2026-12-08
+next: Confirm a row in data/common_ground_llm_shadow.jsonl after a boot carrying J-5575, then J-5586 compares at 10 rows (its gate names the wrong file)
 ```
 
 

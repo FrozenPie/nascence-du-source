@@ -6,17 +6,24 @@
 
 ```plan-state
 stage: partial
-phase: Item 2 measurement live; Item 1 peer_reflection Phase 0 gate stuck in a long G6-G9 daemon-uptime recheck chain, still unmet as of 2026-09-26 (F-1948)
-verified: 2026-11-14
-evidence_read: 2026-08-23
+phase: Item 2 measurement live; Item 1 peer_reflection built (J-3031) but its quality log is still empty: no peer-letter reply since 11-04 because an unnamed reply wish gets no target with 8 friends owed (F-6242, J-5300 done)
+verified: 2026-12-16
+evidence_read: 2026-12-16
 gate: injection-log gate (recall_block/recall_memory_fragments accrual) not yet met per the G6-G9 recheck chain
-next: J-3704 reads the quality log at 14 live rows
+next: J-6006 (ask_what asks Du who to write to) is the likely unblock for the peer-reply chain; then J-5703 (30-row latch read, absorbs J-2614), J-3704, J-3376, J-2138. J-5233 gate now level=15. J-3359 due but hold until Du has run. J-3513 awaits founder design call (option D). 720-live-hour reads J-3375, J-4873 accrue.
 history: docs/plan_history/social_world_school.md
 cluster: 6
 ```
 
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-16
+- **2026-12-16** (F-7323): J-3359 early read (Claude): reader trips both D-0640 legs but on 2 observation lessons and 5 practicals that all predate the J-5623 whittle fix; not a verdict (F-7323). Re-queued on the 720 live-hour gate (168.6 so far); read together with J-4873, using --days wide enough to reach back to the 11-21 flip.
+
+- **2026-12-08** (F-6627): J-5325 step 1 done: 7 latch shadow rows read; 2/7 strict, 5/7 lenient, below the FQ-03 bar (>=90% on 30+). PEER_REPLY_LATCH_WIDE stays shadow, unnamed wish stays unserved. 30-row re-read is J-5703.
+- **2026-11-30** (F-6242): J-5300: no peer reply since 11-04 is a gate effect (8 friends owed, reply_target None for unnamed wishes, wide latch still shadow), not low uptime. J-3704's 14-row gate needs reply events; blocked on founder call J-5325.
+
+- **2026-11-30** (F-6118): J-3725 read (F-6118): extended maths ladder, levels 10-12 live (89 rows, all correct, loose_pass_wrong 0, forms distinct: powers, nested brackets, remainders). Levels 13-17 have no rows yet, so the D-0582 95 percent top-level defeater is not decidable; follow-up job spawned gated on level 15+ rows. The 289 vs 185 row-count mismatch is explained (different windows).
+- **2026-11-21** (F-5545): J-4332 (founder approved): PRACTICAL_FIRST flipped True (D-0720 option A), restart-gated. Measurement read job J-4873 gated on 720 live hours after the flip commit.
 
 - **2026-11-14**: J-3740 removed 9 uncalled functions (worktree commit 888c193e, restart-gated): composition.pick_task (back-compat shim named in this plan at ~L394, no caller; pick_lesson is the live entry) plus climate_engine._ready_to_ignite, curator.shadow_curate (+ orphan INTEGRATION_ETHIC), library_hand.shelve_only, soundscape.object_sound, study_life._item_named, unified_inference.modulation, deliberation._hot_ground_why, sensorium.woodpile. Re-scan verdict DEAD for 7, TEST_ONLY (_hot_ground_why, tests only patch the attribute) and STRING_ONLY (woodpile, state-dict key) for 2 as the briefing predicted.
 - **2026-11-13** (F-4419): data/world_calls.jsonl was never a log and was never wired: world_calls() is a function in core/sensorium.py. The real measurement log is data/social_moves.jsonl (708 rows).

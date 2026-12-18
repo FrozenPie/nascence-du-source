@@ -79,6 +79,12 @@ VISIT_P_PER_H = {"night": 0.30, "dusk": 0.08, "dawn": 0.04, "day": 0.0}   # from
 WINTER_DAY_P_PER_H = 0.05        # in winter he comes to the doorstep by day too (the warm step by the door)
 SAUCER_DRAW = 2.5                # food in the saucer draws him (×)
 WET_FACTOR = 0.3                 # rain keeps him on the ridge mostly; a storm entirely
+# J-4494: a visit that has a shape. On the wall long enough with no stand-off and no fight in hand, he comes down
+# to the step (food in the saucer: on to the saucer). Flag cat_tom_visit_shape, default OFF. Nothing here names him,
+# tames him or builds the litter event (D-0881: that waits on this); the naming deadlock (cat_overhaul D-1) is untouched.
+SHAPE_MIN_ON_WALL_S = 12 * 60
+SHAPE_STEP_P_PER_SAMPLE = 0.06   # per minute-sample once past the minimum: about one wall visit in two ends on the step
+SHAPE_STEP_S = (10 * 60, 35 * 60)
 VISIT_S = {"wall": (20 * 60, 80 * 60), "doorstep": (15 * 60, 60 * 60), "saucer": (5 * 60, 20 * 60)}
 AFTER_VISIT_GAP_S = (40 * 60, 3 * 3600)
 DRIVEN_OFF_GAP_S = (2 * 3600, 6 * 3600)
@@ -153,6 +159,11 @@ def _flags() -> dict:
         v = {}
     _flags_cache["ts"], _flags_cache["v"] = now, v
     return v
+
+
+def visit_shape_on() -> bool:
+    """J-4494 (D-0881 Q1): the visit shape (wall -> step -> saucer). Hot flag life_flags.json cat_tom_visit_shape; default OFF."""
+    return bool(_flags().get("cat_tom_visit_shape") or False)
 
 
 def live_on() -> bool:
@@ -268,6 +279,15 @@ def _his_place() -> str:
         return str(_s.state.get("location") or "study")
     except Exception:
         return "study"
+
+
+def _gap_way(loc: str = "garden") -> bool:
+    """cat_hole (J-4877): her way in through the gap with the door shut; False unless cat_hole_live (shadow row otherwise)."""
+    try:
+        from core import cat_hole as _ch
+        return _ch.crosses_shut_door(False, loc, "cat_tom_hide")
+    except Exception:
+        return False
 
 
 def _door_open() -> bool:
@@ -559,6 +579,34 @@ def _eat(now: float, cat_state: dict) -> None:
           "act": cat_state.get("activity")}})
 
 
+def after_visit_come_down(now: float, cat_state: dict) -> bool:
+    """J-4494: the visit shape. True when he came down from the wall this sample. Off unless visit_shape_on()."""
+    try:
+        if not visit_shape_on() or state.get("location") != "wall":
+            return False
+        v = state.get("visit") or {}
+        if v.get("fight") or v.get("stepped") or now - float(v.get("since") or now) < SHAPE_MIN_ON_WALL_S:
+            return False
+        if str((cat_state or {}).get("activity") or "") in TOM_ACTS:
+            return False         # a reaction of hers is in hand: leave it to run
+        food = _saucer_has_food(cat_state or {})
+        if not food and random.random() >= SHAPE_STEP_P_PER_SAMPLE:
+            return False
+        where = "saucer" if food else "doorstep"
+        lo, hi = SHAPE_STEP_S if where == "doorstep" else VISIT_S["saucer"]
+        state["location"] = where
+        state["activity"] = "eating" if where == "saucer" else "sitting"
+        v.update({"until": now + random.uniform(lo, hi), "stepped": where, "where": where,
+                  "eat_at": now + random.uniform(*EAT_AFTER_S) if where == "saucer" else 0.0, "ate": False})
+        state["visit"] = v
+        _mem["render_visit"] = None
+        _log({"ts": round(now, 1), "kind": "visit_shape", "from": "wall", "to": where, "phase": _phase()})
+        return True
+    except Exception as exc:
+        logger.debug("[cat_tom] visit shape failed (non-fatal): %s", exc)
+        return False
+
+
 def _maybe_yowl(now: float, phase: str) -> None:
     if state.get("location") != "wall" or phase != "night":
         return
@@ -615,7 +663,9 @@ def _settle_fight(cat_state: dict, now: float) -> bool:
         _log({"ts": round(now, 1), "kind": "after_fight", "she": "stays", "he": "leaves"})
         _end_visit(now, "lost_fight", LOST_FIGHT_GAP_S)
         return True
-    dest = "under_desk" if _door_open() else "doorstep"
+    her = str(cat_state.get("location") or "")
+    # J-5663: already in the house she hides there; the door and the gap are only asked from outside
+    dest = "under_desk" if (her in _INDOORS or _door_open() or _gap_way(her)) else "doorstep"
     _begin_her(cat_state, now, "tom_hides", dest, HER_HIDE, "afraid", crosses=True)
     _log({"ts": round(now, 1), "kind": "hides", "she": dest, "he": "stays"})
     v["won"] = True
@@ -732,6 +782,8 @@ def tick(cat_state: dict, now: float | None = None) -> bool:
                 changed = True
             elif now >= float(v.get("until") or 0.0) and not (v.get("fight") and not v["fight"].get("settled")):
                 _end_visit(now, "left")
+            elif after_visit_come_down(now, cat_state or {}):
+                changed = True
             else:
                 _maybe_yowl(now, phase)
         if in_garden() and cat_state:

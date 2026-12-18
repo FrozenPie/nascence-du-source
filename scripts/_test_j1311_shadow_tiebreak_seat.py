@@ -64,6 +64,7 @@ SRC = SCRIPT.read_text(encoding="utf-8")
 TREE = ast.parse(SRC)
 WANT_ASSIGN = {"_DISPROVE_SYSTEM", "_SCOPE_SYSTEM", "CANDIDATE_TIEBREAK_URL", "_SHADOW_TIEBREAK_LOG",
               "_SCOPE_TAIL_BOOL_FIRST", "_SHADOW_TIEBREAK_TAIL_POLARITY", "_SHADOW_TIEBREAK_SYSTEM"}
+WANT_ASSIGN |= {"SCOPE_TIEBREAK_SEAT"}
 WANT_FUNC = {"_disprove", "_shadow_observe_candidate_tiebreak_seat"}
 SEG: dict = {}
 for node in TREE.body:
@@ -101,6 +102,7 @@ def build(disprove_src: str | None = None, shadow_src: str | None = None) -> dic
     for name in ("_DISPROVE_SYSTEM", "_SCOPE_SYSTEM", "CANDIDATE_TIEBREAK_URL", "_SHADOW_TIEBREAK_LOG",
                 "_SCOPE_TAIL_BOOL_FIRST", "_SHADOW_TIEBREAK_TAIL_POLARITY", "_SHADOW_TIEBREAK_SYSTEM"):
         exec(SEG[name], ns)
+    ns["SCOPE_TIEBREAK_SEAT"] = "granite"   # SCENARIOS cover the J-4633 rollback setting
     exec(shadow_src or SEG["_shadow_observe_candidate_tiebreak_seat"], ns)
     exec(disprove_src or SEG["_disprove"], ns)
     return ns
@@ -272,18 +274,17 @@ def mutate(src: str, old: str, new: str) -> str:
     return src.replace(old, new)
 
 
-GATE = '    if scope_how == "tiebreak":\n        try:'
+GATE = ('    if scope_how == "tiebreak" or (scope_how == "split_no_tiebreak" and SCOPE_TIEBREAK_SEAT == "gemma4"):\n'
+        '        try:')
 CALL_SITE_GUARD = (
-    '    if scope_how == "tiebreak":\n'
     '        try:\n'
-    '            await _shadow_observe_candidate_tiebreak_seat(claim, scope_user, scope_verdict, scope_why,\n'
-    '                                                           context="lab:J-1311_shadow_tiebreak_seat")\n'
+    '            seat_row = await _shadow_observe_candidate_tiebreak_seat(claim, scope_user, scope_verdict, scope_why,\n'
+    '                                                                      context="lab:J-1311_shadow_tiebreak_seat")\n'
     '        except Exception:\n'
-    '            pass   # the shadow instrument must never affect the real disprove verdict, ever\n')
+    '            seat_row = None   # under "granite" nothing below reads it\n')
 CALL_SITE_NO_GUARD = (
-    '    if scope_how == "tiebreak":\n'
-    '        await _shadow_observe_candidate_tiebreak_seat(claim, scope_user, scope_verdict, scope_why,\n'
-    '                                                       context="lab:J-1311_shadow_tiebreak_seat")\n')
+    '        seat_row = await _shadow_observe_candidate_tiebreak_seat(claim, scope_user, scope_verdict, scope_why,\n'
+    '                                                                  context="lab:J-1311_shadow_tiebreak_seat")\n')
 HELPER_GUARD = (
     '    try:\n'
     '        async with aiohttp.ClientSession() as session:\n'
@@ -325,6 +326,47 @@ MUTANTS = [
 ]
 
 
+# J-4633 / D-0946: gemma holds the seat. name, second rule_detail() result, fake _ask() outcome, expected subset
+SEAT_SCENARIOS = [
+    ("gemma_true_overrides_granite_false", R(False, "tiebreak", "tb"), (True, "g narrow", None, 1.0),
+     dict(status="held_within_scope", objection=["g narrow"], scope_how="tiebreak")),
+    ("gemma_false_overrides_granite_true", R(True, "tiebreak", "tb"), (False, "g none", None, 1.0),
+     dict(status="objected", objection=[ORIG], scope_how="tiebreak")),
+    ("granite_down_gemma_still_decides", R(None, "split_no_tiebreak"), (True, "g narrow", None, 1.0),
+     dict(status="held_within_scope", objection=["g narrow"], scope_how="tiebreak")),
+    ("gemma_down_is_objected_not_granite", R(True, "tiebreak", "tb"), RuntimeError("down"),
+     dict(status="objected", objection=[ORIG], scope_how="split_no_tiebreak")),
+    ("gemma_unparsed_is_objected_not_granite", R(True, "tiebreak", "tb"), (None, None, "parse", 1.0),
+     dict(status="objected", objection=[ORIG], scope_how="split_no_tiebreak")),
+    ("agreed_second_call_never_asks_gemma", R(True, "agreed", "narrow"), None,
+     dict(status="held_within_scope", objection=["narrow"], scope_how="agreed")),
+]
+
+
+def seat_checks(tmp_dir: Path) -> list:
+    ns = build()
+    ns["SCOPE_TIEBREAK_SEAT"] = "gemma4"
+    fails = [] if 'SCOPE_TIEBREAK_SEAT = "gemma4"' in SEG["SCOPE_TIEBREAK_SEAT"] else ["default seat is not gemma4"]
+    real_rd, real_ask = jp.rule_detail, jp._ask
+    try:
+        for name, second, outcome, exp in SEAT_SCENARIOS:
+            async def fake_rd(system, user, key, context="", num_predict=200):
+                return dict(R(True, "agreed", ORIG) if key == "objection_found" else second)
+
+            async def fake_ask(session, url, system, user, key, timeout=90, num_predict=200):
+                if outcome is None or isinstance(outcome, Exception):
+                    raise outcome or AssertionError("unexpected gemma call")
+                return outcome
+
+            jp.rule_detail, jp._ask = fake_rd, fake_ask
+            ns["_SHADOW_TIEBREAK_LOG"] = tmp_dir / f"seat_{name}.jsonl"
+            res = asyncio.run(ns["_disprove"]("CLAIM TEXT", ["support one"]))
+            fails += [f"{name}: {k} expected {v!r}, got {res.get(k)!r}" for k, v in exp.items() if res.get(k) != v]
+    finally:
+        jp.rule_detail, jp._ask = real_rd, real_ask
+    return fails
+
+
 def main() -> int:
     print("\n[static checks] cross-referencing lab_j1240_tiebreak_seat.py's own already-characterized wording:")
     ns0 = build()
@@ -343,7 +385,11 @@ def main() -> int:
             print(("  PASS  " if not v else "  FAIL  ") + k)
             for m in v:
                 print("        -", m)
-        rc = 0 if (not bad and not st) else 1
+        seat = seat_checks(tmp_dir)
+        print(f"[gemma seat, J-4633] {'PASS' if not seat else 'FAIL'}")
+        for m in seat:
+            print("        -", m)
+        rc = 0 if (not bad and not st and not seat) else 1
 
         if ARGS.no_mutants:
             return rc

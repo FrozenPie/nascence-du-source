@@ -34,12 +34,15 @@ for gone in ("An open book waits for you", "There is a book open and waiting", "
     assert gone not in src, gone
 code_lines = [l for l in src.splitlines() if not l.lstrip().startswith("#")]
 assert not any("make your thought exactly: OPEN THE BOOK" in l for l in code_lines)   # only the comment names it
-assert any("Make your thought exactly: OPEN THE BOOK." in l for l in code_lines)       # line ~2017, a different seed: untouched
+from core import prompt_lines  # noqa: E402  (J-6191: the seed wording lives in the Table)
+assert '_plines.render("idle.seed.redirect.book"' in src
+assert "Make your thought exactly: OPEN THE BOOK." in prompt_lines.text("idle.seed.redirect.book")   # a different seed: untouched
 print("[1] ok")
 
 # [2]
 assert '_ph.vary("reread"' in src
-assert "If you would read ON, say: OPEN THE BOOK." in src
+assert '_plines.text("idle.seed.train.reading")' in src
+assert "If you would read ON, say: OPEN THE BOOK." in prompt_lines.text("idle.seed.train.reading")
 assert "OPEN THE BOOK" in (ROOT / "core" / "school.py").read_text(encoding="utf-8")
 assert "_wants_read" in src
 print("[2] ok")

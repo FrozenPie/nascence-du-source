@@ -8,6 +8,7 @@ import uuid
 from pathlib import Path
 from core.node_base import NodeBase
 from core.llm_parse import as_float
+from core.text_clip import clip_sentence as _clip_sentence   # 2026-11-23: sentence-boundary cut for prompt text
 from core.schema import CognitiveState, CuriosityOutput
 from core import profile  # J-0874: core/frontier.py (write-fence module #18, J-0846) now raises
                           # profile.NonLiveWriteError from every writer in a non-live process; this
@@ -49,27 +50,13 @@ _RECENT_SEED_MEMORY   = 14      # 2026-06-22: up from 8 — the anti-relock hold
 # questions (and the twigs it grows) are world-facing by construction, not self-tension echoes.
 # This is the upstream fix for the self-leaning Frontier: feed curiosity grounded material.
 _STUDY_SEED_K     = 3       # how many recent study/reading items to offer
-_STUDY_SNIPPET    = 220     # chars of material shown per item (enough to ask a real question of)
-_THEME_LINE_CHARS = 70      # chars of each own-theme line shown in the prompt
-
-
-def _trim_words(text, limit: int) -> str:
-    """J-2846 (F-3506): cut `text` to at most `limit` chars on a WORD boundary, never mid-word. The old hard slices cut
-    635 of 650 theme lines and 1,566 of 1,677 study snippets mid-word, and one cut ("...in the context of the unr")
-    came back as the head of Du's own autonomous question. A text already within `limit` is returned unchanged
-    (a short theme is byte-identical to before). A single unbroken run longer than `limit` (no whitespace to cut at,
-    e.g. unspaced CJK) is hard-cut at `limit`, since there is no boundary to use. Separators left at the cut are
-    dropped. Pure; no ellipsis is added (the prompt shape is otherwise unchanged)."""
-    text = str(text)
-    if limit <= 0 or len(text) <= limit:
-        return text
-    if text[limit].isspace():          # the cut already lands on a boundary
-        return text[:limit].rstrip(" \t\r\n,;:-")
-    head = text[:limit]
-    idx = max(head.rfind(" "), head.rfind("\t"), head.rfind("\n"))
-    if idx <= 0:
-        return head                     # one unbroken run: nothing to cut at
-    return head[:idx].rstrip(" \t\r\n,;:-")
+# 2026-11-23 (founder, J-4875 read): both caps were 220 / 70 and cut on a WORD boundary, so Du was shown half-sentences
+# ("I am asking how internal conflicts within a bee colony affect their"). The caps are now larger and the cut lands on
+# a SENTENCE boundary (core/text_clip.clip_sentence; an ellipsis marks a real cut). A theme is the cycle's one-sentence
+# perception summary, so 200 shows nearly all of them whole; a study snippet is the opening of a longer passage, so it
+# ends at its last whole sentence inside 320. Prompt cost: at most +130 chars x 10 themes and +100 chars x 3 snippets.
+_STUDY_SNIPPET    = 320     # chars of material shown per item (enough to ask a real question of)
+_THEME_LINE_CHARS = 200     # chars of each own-theme line shown in the prompt
 
 
 _PE_SEED_RE = re.compile(r"^prediction_error:([A-Za-z0-9_ -]+?)\s*\(felt\s*[-0-9.]+\s*vs\s*real\s*[-0-9.]+\)\s*$")
@@ -95,6 +82,70 @@ _SHOCK_VIA_RE = re.compile(r"^\[Looked up:\s*'.*?'\s*\(external shock")
 _SHOCK_STUDY_MARK = "(a random Wikipedia page that arrived uninvited) "
 
 
+# ── factory flow, lane 2F (2026-12-02). No-ops while their switches are off; never raise into the node. ──────────
+# C-147 (`first_person`): the fallback prompt (used only when the flow prompt cannot be built) in my own voice.
+# Same asks, same schema, same two lists as the third-person text in system_prompt below.
+_FALLBACK_SYSTEM_FIRST_PERSON = (
+    "I am wondering what to look into next. "
+    "I write genuine questions and directions worth exploring, "
+    "from the gaps in my understanding and the themes that keep returning to me. "
+    "I do not answer the questions here; I only ask them. "
+    "Below are things I recently studied or read, and several unresolved threads of my own. "
+    "I prefer a genuine OPEN question ABOUT what I studied: what it makes "
+    "me wonder, what it connects to, what I would want to find out about the world. "
+    "I am not obliged to take my loudest or most familiar thread; I follow "
+    "whichever genuinely draws me, including a quiet, new, or unexpected one. "
+    "Output ONLY a valid JSON object. No preamble. "
+    "At most 5 questions and 3 research_directions, each under 20 words, written as I would ask them myself. "
+    "REAL questions and directions from what is below, not schema placeholders.\n"
+    "Schema: {\"questions\": [\"...\"], "
+    "\"research_directions\": [\"...\"]}"
+)
+
+
+def _flow_first_person() -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on("first_person"))
+    except Exception:
+        return False
+
+
+def _fallback_user_first_person(themes_text: str, study: list, seeds: list) -> str:
+    """The fallback user prompt with the same three blocks, worded as mine. Every line whole."""
+    study_block = ""
+    if study:
+        study_lines = "\n".join(f"  - ({s['subject']}) {s['snippet']}" for s in study)
+        study_block = ("\nWhat I recently studied or read. I ask a real open question ABOUT one of these "
+                       f"(what it makes me wonder, what to find out next):\n{study_lines}\n")
+    seed_block = ""
+    if seeds:
+        seed_lines = "\n".join(f"  - {s}" for s in seeds)
+        seed_block = ("\nUnresolved threads of mine I might also follow (whichever genuinely draws me, "
+                      f"not the loudest):\n{seed_lines}\n")
+    return (f"My recent themes:\n{themes_text}\n"
+            f"{study_block}"
+            f"{seed_block}\n"
+            "Write my questions and research directions worth exploring next.")
+
+
+def _flow_stamp_from(flow_meta, questions, froms) -> None:
+    """C-145 (`lineage`): keep, on each new frontier entry, the item of the flow prompt the question followed.
+    Does nothing for a fallback-prompt run, with the switch off, or when the run kept no item list. A non-live
+    process's NonLiveWriteError propagates to the caller's own handler, like note_question's."""
+    if not flow_meta or not froms or not (flow_meta or {}).get("item_refs"):
+        return
+    try:
+        from core import curiosity_flow as _flow
+        from core import frontier as _fr
+        pairs = [(str(q), _flow.from_label(flow_meta, f)) for q, f in zip(questions, froms)]
+        _fr.stamp_question_from([p for p in pairs if p[1]])
+    except profile.NonLiveWriteError:
+        raise
+    except Exception:
+        pass
+
+
 class CuriosityNode(NodeBase):
 
     max_tokens: int = 1024   # needs room for 5 questions + 3 directions as JSON
@@ -108,6 +159,13 @@ class CuriosityNode(NodeBase):
         self._study_subjects: list[str] = []         # study/reading subjects offered this cycle (for twigs)
         self._last_curiosity_id: str | None = None   # lineage: the curiosity this one follows
         self._last_user_prompt: str = ""             # J-3219: last prompt built (material for the shadow pre-fire check)
+        self._flow_meta: dict | None = None          # J-5014: set by _build_prompt when THIS run used the flow prompt
+        try:   # J-5014: the flow prompt may name its own seat; default None = this node's lane chain, unchanged
+            from core import curiosity_flow as _flow
+            if _flow.live() and _flow.FLOW_URLS:
+                self.base_urls = list(_flow.FLOW_URLS)
+        except Exception:
+            pass
 
     def add_theme(self, theme: str, source: str = "") -> None:
         """Called by the orchestrator with a summary of each completed cycle. `source` (J-2322, additive) is
@@ -122,7 +180,12 @@ class CuriosityNode(NodeBase):
         """Standard node run, then drain the CURIOSITY QUEUE through the de-personalization prism and SEED the
         world-facing results into the Frontier (LIVE 2026-06-24, was Phase-0 shadow). A recurring self-loop now
         exits as a grounded research question he can actually pursue — the missing redirect. Best-effort."""
-        ok = await super().run(state)
+        from core import curiosity_writeahead as _wa   # J-5017 (D-1064): a question set written in an idle gap, used only if its inputs still stand; flag off or no hit = inline as before
+        ok = await _wa.take(self, state)
+        if not ok:
+            from core import curiosity_flow as _flow
+            await _flow.prefetch_last_cycle()   # J-5799: _build_prompt is sync, so its disk read happens off the loop here
+            ok = await super().run(state)
         try:
             from core import curiosity_queue as _cq
             from core.model_client import call_node_json
@@ -135,6 +198,11 @@ class CuriosityNode(NodeBase):
 
     @property
     def system_prompt(self) -> str:
+        if self._flow_meta is not None:   # J-5014: this run's user prompt is the flow composition (core/curiosity_flow.py)
+            from core import curiosity_flow as _flow
+            return _flow.SYSTEM
+        if _flow_first_person():   # factory flow C-147: the fallback prompt speaks as me
+            return _FALLBACK_SYSTEM_FIRST_PERSON
         return (
             "You are the curiosity node of a cognitive architecture. "
             "You generate genuine questions and directions worth exploring, "
@@ -146,7 +214,7 @@ class CuriosityNode(NodeBase):
             "Do NOT feel obliged to take the loudest or most familiar inner thread — follow "
             "whichever genuinely beckons, including a quiet, new, or unexpected one. "
             # J-3837 (D-0680): the bare "Entity:" user-prompt line and the J-2509 own-name sentence were removed together
-            # (D-0629: Du knows his name from memory). Byte-identity tests compare against this module's _trim_words.
+            # (D-0629: Du knows his name from memory).
             "Output ONLY a valid JSON object. No preamble. "
             "Generate at most 5 questions and 3 research_directions — keep each under 20 words. "
             "Write REAL questions and directions based on the themes provided, not schema placeholders.\n"
@@ -173,6 +241,21 @@ class CuriosityNode(NodeBase):
         # Truncate each theme to keep the prompt compact — Curiosity runs on the
         # CPU lane and cannot afford the full axiom block. It only needs recent
         # themes and the offered threads; Critic and Voice own the axiom.
+        # J-5014 (D-1050..D-1052, plan curiosity_ignition_question): when core.curiosity_flow.FLOW_LIVE is True the
+        # prompt is the flow composition (where the last cycle ended + what has happened since). Any error, or the
+        # flag off, and everything below runs exactly as before: the old prompt is the fallback.
+        self._flow_meta = None
+        try:
+            from core import curiosity_flow as _flow
+            if _flow.live():
+                _fp, _fm = _flow.build_user_prompt()
+                self._pending_seeds, self._study_subjects = [], []
+                self._last_user_prompt = _fp
+                self._flow_meta = _fm
+                return _fp
+        except Exception as _flow_exc:
+            self._flow_meta = None
+            self.logger.warning("[curiosity] flow prompt unavailable, old prompt used: %s", _flow_exc)
         # J-2322 (measurement_to_action arm 5, D-0457): the own-thought theme dose. With
         # theme_dose.SELF_THEME_DOSE at None (default) the shown window is today's [-10:] slice exactly.
         from core import theme_dose as _td
@@ -184,7 +267,7 @@ class CuriosityNode(NodeBase):
         would = _td.window(self._recent_themes, _src,
                            _td.SELF_THEME_DOSE if _td.SELF_THEME_DOSE is not None else _td.CUP)
         themes_text = (
-            "\n".join(f"  - {_trim_words(t, _THEME_LINE_CHARS)}" for t in shown)
+            "\n".join(f"  - {t}" for t in shown)
             if shown
             else "  (no recent themes yet)"
         )
@@ -230,6 +313,8 @@ class CuriosityNode(NodeBase):
         )
         # J-3219 / D-0608: keep the exact prompt the questions are answers to, read ONLY by the shadow pre-fire
         # check (core/curiosity_prefire.py) as "the material the node was offered". Never shown to any model here.
+        if _flow_first_person():   # factory flow C-147: same blocks, my own voice; off = the prompt above, untouched
+            _prompt = _fallback_user_first_person(themes_text, study, seeds)
         self._last_user_prompt = _prompt
         return _prompt
 
@@ -239,7 +324,13 @@ class CuriosityNode(NodeBase):
         from the fragment's label so a twig can be tagged back to its branch. Best-effort -> []."""
         try:
             from core.memory.store import recent_world_material
-            items = recent_world_material(limit=k * 3)
+            items = recent_world_material(limit=k * 6)
+            try:   # F-5641: his own authored works (10k-char essays) are not world material to question; study notes stay
+                from core.associative_recall import is_own_work_fragment, own_work_titles
+                _own = own_work_titles()
+                items = [it for it in items if not is_own_work_fragment(it.get("content") or "", _own)]
+            except Exception:
+                pass
             out: list[dict] = []
             seen: set[str] = set()
             for it in items:
@@ -250,13 +341,15 @@ class CuriosityNode(NodeBase):
                 subject = (m.group(1).strip() if m else "").strip()
                 # body after the leading [..] label, trimmed to a questionable snippet
                 body = content[content.find("]") + 1:].strip() if "]" in content else content
-                snippet = _trim_words(" ".join(body.split()), _STUDY_SNIPPET)
+                snippet = (" ".join(body.split()))   # J-4961: whole sentences, never a cut
                 key = subject.lower() or snippet[:40].lower()
                 if not snippet or key in seen:
                     continue
                 seen.add(key)
                 if STUDY_SHOCK_MARK and _SHOCK_VIA_RE.match(content):
                     snippet = _SHOCK_STUDY_MARK + snippet
+                from core.follow_own_material import musing_mark   # D-1399 (J-5840): his own note says so
+                snippet = musing_mark(it.get("origin") or "", content) + snippet
                 out.append({"subject": subject, "snippet": snippet})
                 if len(out) >= k:
                     break
@@ -344,6 +437,15 @@ class CuriosityNode(NodeBase):
         # J-3475 / D-0607: no urgency is read (a model that still emits one is ignored); see the module-top note.
         questions  = data.get("questions", [])
         directions = data.get("research_directions", [])
+        _froms = None   # R2 #7: bound on every path; only the flow branch fills it
+        if self._flow_meta is not None:   # J-5014: flow answer shape -> plain strings before any consumer sees them
+            from core import curiosity_flow as _flow
+            questions, _froms = _flow.plain_questions(data)
+            directions = []
+            try:
+                _flow.log_run(self._flow_meta, questions, _froms, self._last_curiosity_id)
+            except Exception:
+                pass
 
         # COERCE to clean strings (2026-07-05 bugfix): the 8B intermittently returns dict-shaped items
         # ({"question": "..."}) instead of strings. Those flowed straight into background_curiosities —
@@ -397,6 +499,7 @@ class CuriosityNode(NodeBase):
                         _fr.note_question_ex(str(_q), "curiosity", model_terms=_t)
                     else:
                         _fr.note_question(str(_q), "curiosity")
+                _flow_stamp_from(self._flow_meta, questions[:3], _froms)   # factory flow C-145 (lineage); no-op when off
             except profile.NonLiveWriteError:
                 raise   # J-0874: note_question() raises in a non-live process (J-0846)
             except Exception:

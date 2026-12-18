@@ -177,8 +177,10 @@ def cmd_build(a):
             #                             this era; by definition its members are the keyword-flagged ticks)
         mj = t.get("metaphor_judged") or {}
         st = t.get("_stored")
-        if mj.get("verdict") == "metaphor":
+        if mj.get("verdict") == "metaphor" and mj.get("arm") != "flag":   # J-3554: flag arm is keyword-biased
             src.append("v1_stored_panel")
+        if mj.get("arm") == "flag":
+            src.append("flag_arm_judged")   # J-3117 flag-arm tick (judged because keyword-flagged); kept out of v1
         if st is not None:
             # any single judge True is a "mark" even when the panel ruled literal (permissive union)
             if st.get("v1") is True or st.get("v2") is True or st.get("v3") is True:

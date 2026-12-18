@@ -4,10 +4,10 @@
 
 ```plan-state
 stage: live
-phase: Items A+B (felt-preamble, carried-state contrast) both live and holding their gates; Items C/D/E/G (somatic note, satisfaction drive, affect-labeling accessibility, VA-steering) undecided per the plans own sequencing
-verified: 2026-11-18
+phase: Items A+B live; Item C somatic note live since 2026-12-01 (NASCENCE_SOMATIC_NOTE=live, D-1160); D/E/G still shadow; Du-live clock built and read (F-6615)
+verified: 2026-12-14
 evidence_read: 2026-08-23
-next: Founder scope call on Item D (saturated gap needs normalisation redesign first)
+next: J-5379 reads the live somatic note (keep or off); J-5271 turns on the Item E would-store shadow (call merged, flag still False) then J-5273; J-5283 at 672 satisfaction_norm rows (640 on 12-08); J-5302 at 40 somatic rows (17); J-5322 not before 12-11
 cluster: 6
 ```
 
@@ -17,16 +17,35 @@ cluster: 6
 > read/actuation path (how the feeling reaches a prompt or sampling parameter), not logging, and an
 > observe-first evidence gate. Verified by reading the files at the cited `file:line`.
 
-**Related (backfilled 2026-10-03, J-0566/F-2269):** `docs/plans/drowsiness_phase.md` §2 proposes the same missing hand as
+**Related (backfilled 2026-10-03, J-0566/F-2269):** `docs/shelf/drowsiness_phase.md` §2 proposes the same missing hand as
 Item C — a one-shot, threshold-gated body-state line from `somatic.py` into the monologue seed (its trigger is
 `0.15 < metabolic_energy <= 0.25`; Item C's is `is_exhausted()` OR `neural_fatigue > 0.6` OR `visceral_tension > 0.6`).
 Neither is built (`somatic.note()` still reaches only the CLI status and the logs; no `is_drowsy()` exists), so build one
 mechanism and fold the other into it rather than shipping two competing injections. Also: §1.4's "wired hand"
 `is_exhausted()` → forces sleep transition has been stale since D-0103 (2026-08-30) — `core/orchestrator.py` now only
 logs a warning there and `should_sleep()` is the sole sleep-timing authority (see `docs/plans/sleep_dream_redesign.md`
-and `docs/plans/drowsiness_phase.md` §5).
+and `docs/shelf/drowsiness_phase.md` §5).
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-14
+- **2026-12-14** (F-7192): J-6144 (F-7192): the Du-live clock is now written only by the live process and overlapping stops are merged; three regression scripts made hermetic. On branch jobrun/J-6144 commit 1a37b0f6, awaiting merge; the 25/25 run from C:\Nascence is owed after it. Takes effect at Du's next boot.
+
+- **2026-12-12** (F-7030): J-6034: flow switch satisfaction_callers stays OFF (D-1518): curiosity_fired would be a near-constant +1 on world wanting (F-7030).
+- **2026-12-12** (F-7003): J-6014 built (branch jobrun/nolab-code-1212, commit 4d1f6880, merge pending): intention_formed and curiosity_fired have callers behind flow switch satisfaction_callers, default off; J-6034 holds the flip. t4_commit and tension_discharged stay unwired under D-0950.
+
+- **2026-12-12** (F-6950): J-5322 (2026-12-12): D-1085 option D investigation closed. F-6950: the post-11-27 idle best_sim drop (0.763 to 0.698) follows the idle question form changing from short "How does ..." to long first-person "If ..." (Curiosity flow prompt live 11-26, commit 30167849); exclusions stopped because questions no longer repeat (421 of 421 distinct). Pass at 0.84 since the ruling is 1 of 418 (0.2 percent) over 13 live days, so the D-1085 under-5-percent defeater is met in substance. Threshold unchanged; recalibration opened as D-1483 for the founder.
+- **2026-12-12** (F-6949): J-5379 read of the live somatic note (F-6949): live since the 12-06 boot (the 12-01 flag did not reach a restart until then), 7 lines in about 1157 cycles (0.6 percent), habituation works, no measurable effect on body language in following thoughts. Recommendation keep; keep-or-off decision opened for Travis.
+
+- **2026-12-08** (F-6615): J-5367: with the Du-live clock, novelty after long stops no longer rises (F-6615, three stops).
+- **2026-12-01** (F-6279): J-5346 / D-1150: F-6099 tested on the series, restart artefact confirmed (F-6279). Du-live clock built (core/live_clock.py, flag DU_LIVE_CLOCK_ON in schema.py, hooks in climate_engine._load and _compute_field), committed, RESTART-GATED. Offline test scripts/_test_J-5346_live_clock.py passes. After restart, read first-hour ho_novelty against the 0.19-0.21 steady level.
+
+- **2026-12-01** (F-6276): J-5351: live SOMATIC_NOTE flag built in core/somatic_note.py (env NASCENCE_SOMATIC_NOTE=live, default off, restart-gated), lines first person, cooldown tested. Not flipped; flip needs founder go plus Control Panel launch line and pending_restart_manifest entry. Read job J-5302 stays (F-6276).
+- **2026-11-30**: J-5303 (F-6237): idle best_sim shift part 1 (0.80 to ~0.73) is the J-2250 exclusion; part 2 (raw 0.763 to 0.695 after 11-27) unexplained, follow-up gated 12-11; D-1085 defeater not met.
+
+- **2026-11-30** (F-6189): PB-1 audit 2026-11-30: C/D/E/G shadow writers all running; spawned J-5301-class follow-ups J-5302 (Item C read at 40 rows) and J-5303 (D-1085 best_sim shift investigation); D/E/G reads already J-5283, J-5271/J-5273, J-5289.
+- **2026-11-27** (F-5853): J-5083: affect baseline in joy/trust/arousal is slow continuous drift, not a per-session offset (null-matched ICC); SLOW proxy shows hours-scale chronic sleep pressure (tau ~7h). See F-5853.
+
+- **2026-11-27** (F-5839): J-5063 timescale test (F-5839): FAST affect (tau at most ~7 min, sampling-limited) and MEDIUM climate (median 3.1 h) separate under the pre-registered bar; but joy, trust and arousal carry hour-to-day baselines (global-mean check), so affect is not uniformly fast. SLOW untested. Lab note docs/lab/2026-11-27_J-5063_affect_timescale_separation.md.
+- **2026-11-27** (F-5836): D-0425 re-read (J-2183, F-5836): idle pass rate at 0.84 is 2.1 percent (14/664), below the 10-20 band; human 0.65 passes 35 percent (30/86). D-0425 reopened for founder.
 
 - **2026-11-18** (F-5088): Item D prerequisite checked (F-5088): record() write-sites are live (11 of 13 events fire, ~182k rows since 06-13) but the gap is saturated, so Item D's own graduation test (a) fails as the plan stands; creative empty, t4_commit/tension_discharged never logged, two events have no callers.
 - **2026-10-17** (F-2984): J-2268 interim: J-2250 exclusion live, 0/14 idle priors, gate not met; reread after 10-19

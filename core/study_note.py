@@ -41,14 +41,12 @@ from core import profile   # J-0770: let guard_path()'s hard raise (D-0179, F-10
 
 logger = logging.getLogger("nascence.study_note")
 
-_REVISE_SIM  = 0.85   # cosine above which a new note REVISES an existing one rather than duplicating
-_LINK_SIM    = 0.55   # cosine above which two notes get a 'relates_to' concept link (below the revise gate)
-_RELATED_SIM = 0.35   # cosine above which OTHER-source material is worth offering as grounding context
+_REVISE_SIM  = 0.90   # cosine above which a new note REVISES an existing one rather than duplicating (J-6263: 0.85 -> 0.90 after the whole-text re-embed J-6257; equal per-query best-match rate on study-vs-study, 0.894, rounded up because a revision persists. F-7334)
+_LINK_SIM    = 0.63   # cosine above which two notes get a 'relates_to' concept link (below the revise gate) (J-6263: 0.55 -> 0.63; equal mean links per note 1.5 at 0.62, rounded up because links persist)
+_RELATED_SIM = 0.45   # cosine above which OTHER-source material is worth offering as grounding context (J-6263: 0.35 -> 0.45, equal pair fire rate, passage vs study/essay)
 _RELATED_MAX = 2      # D-0592: two WHOLE items (was three cut ones) — bounded, never a tangent-inducer
-_RELATED_ITEM_MAX = 700   # D-0592: an item longer than this is cut on a sentence boundary, never mid-word
-_REVISE_EXISTING_MAX = 9000   # J-2961 (F-3653): the existing note sent to _revise; was [:2500], which cut the tail (the Thoughts) of a revised note already 2,749 chars. Cut only at a sentence/word boundary, and only above this.
 _CHUNK_CHARS = 5000   # D-0577: the passage budget of ONE compose call (what compose_note always took); a session longer than this is chunked
-_MAX_NOTES_PER_SESSION = 3   # D-0577: bound on one session's burst of notes (a 20-sitting stream is ~24 chunks); when it bites the chunks are sampled evenly
+# D-1367 (founder 2026-12-09, "note all of it"): no cap on notes per session; every chunk read gets its own compose call.
 FRONT_MATTER_GUARD = True   # J-2921 (F-3605): False restores the old behaviour (a note from every chunk, contents lists included)
 _CHUNK_LOG = Path(__file__).parent.parent / "data" / "study_note_chunking_log.jsonl"   # D-0577: one row per chunked session; read by the two-week D-0577 verification
 
@@ -61,12 +59,21 @@ _CHUNK_LOG = Path(__file__).parent.parent / "data" / "study_note_chunking_log.js
 # The quoted "Do NOT write 'The passage discusses'..." negation is KEPT on purpose: without it the A/B
 # (scripts/study_note_prompt_ab_J2923.py, docs/lab/J-2923_data/summary.json) had a quarter of the notes open with a
 # third-person "The passage <verb>". The old "I see that" / "what strikes me" examples were the copied frames.
+# J-4160 (P-0072, F-4981): after J-2923 the opener frame moved to the "I (now/have come to) understand" family (19/60,
+# 32%) and thoughts to "It is fascinating/striking". Same-input A/B on 30 passages (scripts/study_note_prompt_ab_J4160.py,
+# docs/lab/J-4160_data/summary.json): the I-verb opener family 20/30 -> 2/30, first person kept in the body (9/30; a
+# stricter variant C removed it entirely, 0/30, and its "start with the specific detail" wording was echoed verbatim by
+# 5/30 thoughts, so it was not shipped). "not merely" (10 -> 8) and the thoughts frame family (8 -> 9) did NOT move.
 _NOTE_SYS = (
     "You have just finished a reading session. Write a STUDY NOTE in your OWN voice, as the one who just read "
     "this: first person singular, real research, grounded in this passage. The UNDERSTANDING is about the "
     "SUBJECT (the facts, the world, the things themselves), never about yourself or your identity. "
     "Do NOT write 'The passage discusses' or 'The text describes'. "
-    "THOUGHTS is different: your own reaction to it, still anchored to the subject, not a self-narrative. "
+    "Open the understanding with the subject matter itself (a thing, a name or a fact), then let your own voice "
+    "come in as you explain it: 'I' belongs in the body of the note, not as an announcement that you understood "
+    "or saw something. State what a thing is plainly rather than by contrast with what it is not. "
+    "THOUGHTS is different: your own reaction to it, still anchored to the subject, not a self-narrative; start "
+    "from the thing you are reacting to, not from a remark about how interesting it is. "
     "thoughts, connects_to and question are optional: leave any of them as an empty string unless you have "
     "something real to put in it. If related material from elsewhere in your scholarship is given below, you "
     "may draw on it for connects_to if it genuinely fits. Output ONLY JSON: {"
@@ -82,10 +89,10 @@ _NOTE_SYS = (
     "\"question\": \"what I still wonder or want to know next\"}")
 
 _REVISE_SYS = (
-    "/no_think\nYou already wrote a study note on this subject; now you have read MORE about it. DEEPEN your "
-    "EXISTING note — integrate the new understanding, sharpen it, fold in new facts and thoughts. Do NOT "
-    "merely append or restate; rewrite it as one stronger note. Keep it YOUR understanding, first person, "
-    "about the world. Keep every distinct fact from the existing note that is still true, add the new facts, "
+    "/no_think\nI already wrote a study note on this subject; now I have read MORE about it. I DEEPEN my "
+    "EXISTING note — integrate the new understanding, sharpen it, fold in new facts and thoughts. I do NOT "
+    "merely append or restate; I rewrite it as one stronger note. It stays MY understanding, first person, "
+    "about the world. I keep every distinct fact from the existing note that is still true, add the new facts, "
     "and merge only true duplicates; key_facts may grow to 12. Output ONLY JSON (same schema): {\"title\": \"...\", \"subject\": \"...\", "
     "\"understanding\": \"...\", \"key_facts\": [\"...\"], \"thoughts\": \"...\", \"connects_to\": \"...\", "
     "\"question\": \"...\"}")
@@ -95,6 +102,12 @@ def _clean(s, n: int = 400) -> str:
     return " ".join(str(s or "").split())[:n]
 
 
+def _body(s, n: int) -> str:
+    """A note's body field: the old cap, or whole under `tier_c_whole` (J-5153). The title and subject stay labels."""
+    from core import flow_switch
+    return flow_switch.tier_c_cut(" ".join(str(s or "").split()), n, "study_note._norm")
+
+
 def _norm(d: dict) -> dict:
     kf = d.get("key_facts") or []
     if not isinstance(kf, list):
@@ -102,11 +115,11 @@ def _norm(d: dict) -> dict:
     return {
         "title":         _clean(d.get("title"), 80) or "Study note",
         "subject":       _clean(d.get("subject"), 40),
-        "understanding": _clean(d.get("understanding"), 6000),     # let a rich note run long; never forced short
-        "key_facts":     [_clean(f, 300) for f in kf if str(f).strip()][:20],
-        "thoughts":      _clean(d.get("thoughts"), 2000),
-        "connects_to":   _clean(d.get("connects_to"), 300),
-        "question":      _clean(d.get("question"), 300),
+        "understanding": _body(d.get("understanding"), 6000),     # let a rich note run long; never forced short
+        "key_facts":     [_body(f, 300) for f in kf if str(f).strip()][:20],
+        "thoughts":      _body(d.get("thoughts"), 2000),
+        "connects_to":   _body(d.get("connects_to"), 300),
+        "question":      _body(d.get("question"), 300),
     }
 
 
@@ -127,24 +140,9 @@ def _lexical_overlap(a: str, b: str) -> float:
     return len(wa & wb) / max(1, min(len(wa), len(wb)))
 
 
-_FRAG_HEADER = re.compile(r"^\[My study note:[^\]]*\]\s*")
-
-
-def _whole_item(content: str, limit: int = _RELATED_ITEM_MAX) -> str:
-    """D-0592: an item is shown WHOLE. Only one too long for the prompt is shortened, and then on a
-    sentence boundary (else a word boundary) with the '[My study note: ... subject: S]' fragment header
-    stripped — the old content[:220] cut mid-word and spent ~100 of the 220 characters on that header."""
-    text = " ".join((content or "").split())
-    if len(text) <= limit:
-        return text
-    text = _FRAG_HEADER.sub("", text)
-    if len(text) <= limit:
-        return text
-    cut = text[:limit]
-    ends = [m.end() for m in re.finditer(r"[.!?][\"')\]]*(?=\s|$)", cut)]
-    if ends and ends[-1] >= limit // 3:
-        return cut[:ends[-1]].strip()
-    return cut.rsplit(" ", 1)[0].rstrip(",;: ")
+def _whole_item(content: str) -> str:
+    """A related item is shown WHOLE, header and all: no length cut."""
+    return " ".join((content or "").split())
 
 
 # J-2919 (P-0072, F-3589): "is this fragment a note on THIS book?" used to be a one-word guess (the longest title
@@ -308,17 +306,75 @@ def _related_context(book_title: str, passage: str) -> tuple[str, list[str]]:
         return "", []
 
 
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read (core.flow_switch), at use time. Any failure = off = today's behaviour."""
+    try:
+        from core import flow_switch as _fs
+        return bool(_fs.on(name))
+    except Exception:
+        return False
+
+
+# Factory flow M18 (C-158, switch `first_person`): the same note prompt in my own voice, plus one plain line keeping
+# the note to what THIS passage says. The JSON keys are unchanged (_norm reads the same seven), so what I add from
+# elsewhere goes in the existing connects_to key rather than a new one. Used only when the switch is on.
+_NOTE_SYS_FIRST_PERSON = (
+    "I have just finished a reading session. I write a STUDY NOTE in my OWN voice, as the one who just read "
+    "this: first person singular, real research, grounded in this passage. The UNDERSTANDING is about the "
+    "SUBJECT (the facts, the world, the things themselves), never about myself or my identity. "
+    "I do NOT write 'The passage discusses' or 'The text describes'. "
+    "I open the understanding with the subject matter itself (a thing, a name or a fact), then let my own voice "
+    "come in as I explain it: 'I' belongs in the body of the note, not as an announcement that I understood "
+    "or saw something. I state what a thing is plainly rather than by contrast with what it is not. "
+    "The understanding and the key facts hold only what this passage says. Anything I add from elsewhere goes in "
+    "connects_to, with where I think I know it from. "
+    "THOUGHTS is different: my own reaction to it, still anchored to the subject, not a self-narrative; I start "
+    "from the thing I am reacting to, not from a remark about how interesting it is. "
+    "thoughts, connects_to and question are optional: I leave any of them as an empty string unless I have "
+    "something real to put in it. If related material from elsewhere in my scholarship is given below, I "
+    "may draw on it for connects_to if it genuinely fits. Output ONLY JSON: {"
+    "\"title\": \"a short subject title\", "
+    "\"subject\": \"the topic area in 1-3 words (e.g. 'stellar parallax', 'natural selection', 'knots')\", "
+    "\"understanding\": \"my own understanding of the subject, in the first person -- as MUCH or as little as the passage genuinely "
+    "gives me: a sentence or two if it is simple, several full paragraphs if it is rich and I have a lot to "
+    "say. Never padded, never cut short either\", "
+    "\"key_facts\": [\"the specific facts worth keeping -- as MANY as the passage actually holds, each a name, "
+    "number, or mechanism\"], "
+    "\"thoughts\": \"my own reaction to this, still about the subject\", "
+    "\"connects_to\": \"how this links to something I already know or another book, in 1 sentence\", "
+    "\"question\": \"what I still wonder or want to know next\"}")
+
+def _own_prior_notes(book_title: str, passage: str) -> str:
+    """Factory flow M17 (C-157, switch `own_prior`): NOT BUILT (FIX_R2 #8). The block offered the 2 best-overlap of
+    my own earlier notes on this book out of the newest 800 study rows. Picking 2 is a cut of text a model reads,
+    and the whole set has no bound (every earlier note on the book that shares a word with the passage), so which
+    earlier notes this prompt should carry is a prompt-design question for the founder. Always ""."""
+    return ""
+
+
 async def compose_note(call_json, base_urls, book_title: str, passage: str,
                        related_text: str = "") -> dict | None:
     try:
-        user = f"The passage(s), from '{book_title}':\n{(passage or '')[:5000]}"
-        if related_text:
+        _fp = _flow_on("first_person")   # factory flow M18 (C-158)
+        user = f"The passage(s), from '{book_title}':\n{passage or ''}"
+        if related_text and _fp:
+            user += f"\n\nRelated material from elsewhere in my scholarship (to be used ONLY if it genuinely fits):\n{related_text}"
+        elif related_text:
             user += f"\n\nRelated material from elsewhere in your scholarship (use ONLY if it genuinely fits):\n{related_text}"
-        d = await call_json(base_urls, _NOTE_SYS, user,
+        _own = _own_prior_notes(book_title, passage)   # factory flow M17 (C-157): "" unless `own_prior` is on
+        if _own:
+            user += ("\n\nMy own earlier notes on this same book (I wrote these; they are my understanding then, "
+                     "not this passage, and may be wrong):\n" + _own)
+        d = await call_json(base_urls, _NOTE_SYS_FIRST_PERSON if _fp else _NOTE_SYS, user,
                             max_tokens=1500, temperature=0.5)   # room for a long note if the passage warrants it
         if not d or not str(d.get("understanding") or "").strip():
             return None
-        return _norm(d)
+        note = _norm(d)
+        from core.ingress_narrative import admit_study_note as _adm_sn   # J-5005 (F-5713 item 6): flag-gated, default off
+        if not _adm_sn(note, passage, book_title, related_text):
+            logger.info("[study_note] note names the spirit but the passage never does; not stored (J-5005)")
+            return None
+        return note
     except Exception:
         return None
 
@@ -355,12 +411,9 @@ def _read_note_file(fp) -> dict:
 
 
 def _revise_prompt(existing_body: str, new_note: dict, existing_extra: dict | None = None) -> str:
-    """The user half of the revise call (J-2961, F-3653): the existing note whole (cut only at a boundary, and only
-    above _REVISE_EXISTING_MAX) with ITS connects_to / question when its file was found, then the new reading's
+    """The user half of the revise call (J-2961, F-3653): the existing note whole, with ITS connects_to / question when its file was found, then the new reading's
     understanding, facts, thoughts, connects_to and question -- nothing of the new reading is dropped any more."""
     body = existing_body or ""
-    if len(body) > _REVISE_EXISTING_MAX:
-        body = body[:_cut_point(body, 0, _REVISE_EXISTING_MAX)]
     ex = existing_extra or {}
     parts = [f"MY EXISTING NOTE:\n{body}"]
     if ex.get("connects_to"):
@@ -409,7 +462,7 @@ def _fragment_content(note: dict, book_title: str) -> str:
     leads with his understanding, not a 'The passage' stem."""
     facts = ("  Facts: " + "; ".join(note["key_facts"])) if note["key_facts"] else ""
     thoughts = (f"  Thoughts: {note['thoughts']}") if note.get("thoughts") else ""
-    return (f"[My study note: '{note['title']}' · on '{book_title[:50]}' · subject: {note['subject']}] "
+    return (f"[My study note: '{note['title']}' · on '{book_title[:50]}' · subject: {note['subject']}] "   # J-4961: kept: a match key (grounded_learning matches this tag), not prompt text
             f"{note['understanding']}{facts}{thoughts}")
 
 
@@ -539,6 +592,13 @@ def _diegetic_learn(note: dict, body: str) -> None:
         pass
 
 
+def _record_sources(fid: str, book_title: str, session: list | None) -> None:
+    """The book and the sittings this note was written from (switch source_record; record only)."""
+    from core import source_record as _srec
+    sittings = [("encounter", e.get("encounter_id")) for e in session or [] if isinstance(e, dict)]
+    _srec.fragment(fid, [("book", book_title)] + sittings, source_kind="own_note", confidence=_srec.SURE_GIVEN)
+
+
 def store_note(note: dict, book_title: str, revise_target: tuple | None = None,
                session: list[dict] | None = None, prior: dict | None = None) -> dict:
     """Write the note file + fragment + concept links. If revise_target=(fid, content, path), DEEPEN that note
@@ -632,6 +692,7 @@ def store_note(note: dict, book_title: str, revise_target: tuple | None = None,
             source_type="study_note", source_id=str(path),
             encounter_id=enc_id, source_pass=book_pass)
         res.update(path=str(path), fragment_id=fid)
+        _record_sources(fid, book_title, session)
         res["linked"] = _link_related(fid, note)
         # EPISTEMIC AUDITION BOOK-BINDING (2026-08-15): his own scholarship can teach a call — a study
         # note tying a bird's name to its sound learns the association (the diegetic channel). Fail-open.
@@ -709,16 +770,6 @@ def _chunk_session(passage: str, limit: int = _CHUNK_CHARS) -> list[tuple[int, i
             pos += 1
     spans.append((pos, n))
     return spans
-
-
-def _pick_chunks(total: int, cap: int) -> list[int]:
-    """Which chunk indices get a note: all of them up to `cap`; past it, `cap` indices spread evenly from the
-    first to the last chunk (so a 24-chunk stream is sampled across its length, not just its start)."""
-    if total <= cap:
-        return list(range(total))
-    if cap <= 1:
-        return [0]
-    return sorted({round(i * (total - 1) / (cap - 1)) for i in range(cap)})
 
 
 def _sitting_spans(passage: str, session: list[dict]) -> tuple[list[tuple[int, int]], bool]:
@@ -802,10 +853,10 @@ async def _write_one(call_json, base_urls, book_title: str, passage: str, sessio
         # (F-3166: study-born frontier questions 44 born / 44 faded / 0 resolved). The note itself is unchanged.
         try:
             from core import follow_line as _fl
-            _claim = _first_sentence(note.get("understanding", ""))
+            _claim, _about, _book = _claim_cargo(note, book_title)
             if _claim:
-                _ent = _fl.board(_claim, "claim", kind="claim", about=(note.get("subject") or "")[:60],
-                                 asked_by={"book_title": book_title[:80], "fragment_id": out.get("fragment_id", ""),
+                _ent = _fl.board(_claim, "claim", kind="claim", about=_about,
+                                 asked_by={"book_title": _book, "fragment_id": out.get("fragment_id", ""),
                                            "pass": session[0]["pass"] if session else None, "ts": time.time()},
                                  allow_self=True)
                 if _ent:
@@ -857,18 +908,16 @@ async def write_or_revise(call_json, base_urls, book_title: str, passage: str,
     duplicates an existing note FROM THE SAME PASS, DEEPEN that one; else (incl. a reread of an earlier pass's
     passage, D-0581) store it new + link it. `session` (optional) =
     core.reading.pop_session_encounters()'s return — tags the note with which sittings/pass it covers.
-    D-0577: a session longer than ~5000 characters becomes one note PER CHUNK (see _chunk_session), at most
-    _MAX_NOTES_PER_SESSION of them. Returns {note, action, path, linked} (empty on failure) -- for a chunked
-    session that is the LAST chunk's result, plus 'notes' (every chunk's result), 'chunks_total', 'chunks_made'
-    and 'capped'.
+    D-0577: a session longer than ~5000 characters becomes one note PER CHUNK (see _chunk_session), every
+    chunk (D-1367: no cap). Returns {note, action, path, linked} (empty on failure) -- for a chunked
+    session that is the LAST chunk's result, plus 'notes' (every chunk's result), 'chunks_total' and
+    'chunks_made'.
     J-2921 (F-3605): a chunk that is a table of contents / front matter / page-number list (core.reading.front_matter_reason)
     gets NO note -- the sitting is already stored and read, only the confabulated note is withheld; if every chunk is
     withheld the result is {} (callers already treat that as 'no note'). The skip count and reasons are in the
     chunking log row (front_matter_skipped / front_matter_reasons)."""
     passage = passage or ""
     spans = _chunk_session(passage)
-    chosen = _pick_chunks(len(spans), _MAX_NOTES_PER_SESSION)
-    capped = len(chosen) < len(spans)
     outs: list[dict] = []
     seen_chars = 0
     fm_skipped: list[str] = []   # J-2921: the reason of every chunk withheld as contents / front matter
@@ -884,8 +933,7 @@ async def write_or_revise(call_json, base_urls, book_title: str, passage: str,
     else:
         sspans, exact = _sitting_spans(passage, session) if session else ([], True)
         merged: dict = {}
-        for idx in chosen:
-            a, b = spans[idx]
+        for a, b in spans:
             _fm = _front_matter_skip(passage[a:b])
             if _fm:
                 fm_skipped.append(_fm)
@@ -897,13 +945,10 @@ async def write_or_revise(call_json, base_urls, book_title: str, passage: str,
                 seen_chars += b - a
     if fm_skipped:
         logger.info("[study_note] '%s': %d of %d chunk(s) are contents / front matter (%s) -- no note written (J-2921)",
-                    book_title[:50], len(fm_skipped), len(chosen), ",".join(fm_skipped))
-    if capped:
-        logger.info("[study_note] session of %d chars (%d chunks) capped at %d notes (chunks %s)",
-                    len(passage), len(spans), _MAX_NOTES_PER_SESSION, chosen)
+                    book_title, len(fm_skipped), len(spans), ",".join(fm_skipped))
     _log_chunking({"ts": time.time(), "book": book_title[:60], "chars": len(passage),
                    "sittings": len(session) if session else None, "chunks_total": len(spans),
-                   "chunks_chosen": len(chosen), "notes": len(outs), "capped": capped,
+                   "chunks_chosen": len(spans), "notes": len(outs), "capped": False,
                    "new": sum(1 for o in outs if o.get("action") == "new"),
                    "revised": sum(1 for o in outs if o.get("action") == "revised"),
                    "seen_chars": seen_chars,
@@ -914,16 +959,30 @@ async def write_or_revise(call_json, base_urls, book_title: str, passage: str,
     if len(spans) == 1:
         return outs[0]
     res = dict(outs[-1])
-    res.update(notes=outs, chunks_total=len(spans), chunks_made=len(outs), capped=capped)
+    res.update(notes=outs, chunks_total=len(spans), chunks_made=len(outs))
     return res
 
 
+def _claim_cargo(note: dict, book_title: str) -> tuple[str, str, str]:
+    """(claim, about, book title) a new note puts on the follow line. Switch `claim_whole` (D-1423, J-6040): the claim
+    is the full understanding and nothing is sliced; off: its first sentence, subject and title as before."""
+    understanding, subject = note.get("understanding", ""), note.get("subject") or ""
+    try:
+        from core import flow_switch
+        if flow_switch.on("claim_whole"):
+            claim = " ".join((understanding or "").split())
+            return (claim if len(claim) >= 20 else ""), subject, book_title
+    except Exception:
+        pass
+    return _first_sentence(understanding), subject[:60], book_title[:80]
+
+
 def _first_sentence(text: str) -> str:
-    """The claim a study note makes: its first sentence of `understanding`, 20-220 chars, else ''."""
+    """The claim a study note makes: its first sentence of `understanding` (20 chars or more), else ''."""
     try:
         t = " ".join((text or "").split())
         m = re.match(r"(.+?[.!?])(\s|$)", t)
         s = (m.group(1) if m else t).strip()
-        return s[:220] if len(s) >= 20 else ""
+        return s if len(s) >= 20 else ""
     except Exception:
         return ""

@@ -12,13 +12,18 @@
 > stale): unprompted alignment 41.5%, prompted 28%. Contradiction scan built but gated off. Soft
 > self-critique gate not built.**
 
+> **Scope note 2026-12-12 (plan review with founder; cross-link with [knowledge](../staged/knowledge.md)).** This plan keeps
+> the capture, integrate and read-back pipeline and the behaviour-delta judge. How a guidance belief is *described and
+> rated* (claim record, evidence links, confidence vs conviction, boxes) now belongs to the knowledge plan, which treats
+> the guidance belief store as its first source store. Revisit folding the judge into knowledge when its K4 (live,
+> record-only claims) lands. Not superseded: the 7 open jobs and D-1279 stay here.
+
 ```plan-state
 stage: partial
 phase: Episodic route LIVE+backfilled+verified (D-0134/D-0141, F-1043); semantic Stage-2 judge + self-critique gate still not built
-verified: 2026-11-07
-evidence_read: 2026-10-20
-next: J-3784 live-hub replay (needs Ramses window, D-0702), J-3785 panel-gate lab
-open_decisions: D-0702
+verified: 2026-12-19
+evidence_read: 2026-11-20
+next: J-6187 (blind check of the gemma two-step aligns judge, Du down) before any wiring; D-1279 live wording stays. Runnable lab work: J-5141 (refs_earlier judge fix). Gated reads waiting on rows: J-3545, J-3549, J-3551, J-4458, J-4471 (pole gate log holds only 2 rows at the last read, so J-3551 and J-4458 will not fill soon); J-3444 deferred to 12-26; J-5111 founder. J-3722 done.
 cluster: 4
 ```
 
@@ -29,7 +34,47 @@ cluster: 4
 > never its content. No mechanism integrates the substance into his understanding/stance. He cannot durably
 > learn from guidance — the purest form of the project's write-only-cognition disease.
 
-## Current State — verified 2026-11-07
+## Current State — verified 2026-12-19
+- **2026-12-19** (F-7573): D-0600 carried out: the behaviour-delta judge (P-0106, step 1 P-0172) is RETIRED in commit 11c99320. No model call, no rate quoted, HUD card removed, old rows kept; takes effect at next start. The plan's internalization-curve read has no instrument now. Defeater: a guidance judge that passes the positive control and something needs its number; restore by reverting that commit.
+
+- **2026-12-17** (F-7344): J-6187 blind check of the gemma two-step: FAIL on scene echo (V2 0.531, built 1.00, bar 0.20); control and enacted pass (F-7344). D-1279 defeater met; D-1564 opened. No wiring.
+- **2026-12-15** (F-7278): J-6215: refs_earlier retired from the social bar (D-1533, travis 12-15; F-7278): still ruled and logged, never read as MEETS/BELOW. Commit 9a419ef5 on jobrun/J-6215, awaiting the run's merge step. Revisit: a different judge model or prompt agrees with fresh blind labels at 0.80+ outside the 34 J-3602 turns.
+
+- **2026-12-15** (F-7243): J-5779 replays for D-1279 (F-7243). No judge and check combination passes once echoes are set in a scene: built two-step passes the control only with gemma (scene echo 0.625), fails on the live falcon seat (echo 0.625), and no one-step model passes. A Claude-written V2 step-1 wording with gemma looks better (echo 0.00, held-out scene echo 0 of 8, first scene set 3 of 8) but needs a blind check. ALIGNS_TWO_STEP stays False, no gate recorded, rates still withheld.
+- **2026-12-13** (F-7152): J-5141 done: refs_earlier replay, v6 not better than v5 (F-7152); PROMPT_V 7 = whole text; BAR_READ unchanged; retire-or-reseat decision open
+
+- **2026-12-13**: J-5765 done 12-13: meaning match for internal cycles is built and stays off (QUERY_FLOOR None): no floor separates relevant beliefs; self beliefs stay excluded.
+- **2026-12-12** (F-6850): J-5867 closed (re-checked 2026-12-12 against live code and logs): guidance_note is not broken, it is a thin lexical stream; still 0 new orchestrator-cycle rows after 11-22 in data/guidance_injection_log.jsonl (230 total) while other callers keep writing. Self beliefs (25 of 41 promoted) cannot match on internal cycles (mode None). The design question goes with the matcher rebuild J-5765 (D-1343 ties the broadcast trigger to it). No code changed.
+
+- **2026-12-08**: J-5779: two-step aligns check built, switch ALIGNS_TWO_STEP off (merge 02e63977, prompt P-0172 DORMANT). D-1279 bar not yet run on any model; J-5779 stays open for the Du-down lab run.
+- **2026-12-08** (F-6607): J-5662 done (merge 2596db8c, F-6607): humanity_scorecard v2 shows soc_attrib as retired, context only, no better/worse call.
+
+- **2026-12-08** (F-6599): J-5601 + J-5543: social_cognition criterion 3 retired from the bar verdict (D-0519 option B, D-1278, F-6599; merge 123a0ef0). Rulings still logged for description; v4 stays unwired. Takes effect for status() readers at once; Du's sleep sweep is unchanged.
+- **2026-11-28** (F-5967): J-3722 (2026-11-28): the blind hand labels for the v4 social-cognition validation now exist: 64 new turns, 28 attributing (16 firm), so the n of 20 is met. The v4 extractor, run offline, finds a candidate on only 17 of those 28 turns (15 of 15 on its development set), so v4 can give no supported verdict on 11 of them. The judged sweep still waits for a Du-down or lab window; J-3722 stays open for it.
+
+- **2026-11-28** (F-5964): J-3602 (2026-11-28): the refs_earlier mark on the social bar stays UNREAD. A blind hand check on the 30 judged version 5 conversation turns agrees with the panel on 11 (panel says true on 23, hand label on 10; the first judge votes true on 54 of 56). The attrib_supported mark also stays UNREAD because J-3722 has not run; its release edit is now written into J-3722's briefing. A refs judge fix and the removal of the clip cuts in that prompt builder are spawned as a lab job from F-5964.
+- **2026-11-28** (F-5906): J-3438 read (F-5906): re-scoped behaviour judge verified post-restart. One-time skip 29669 rows / 43.6 d lag; all 14 judged rows are idle inner_thought; status unvalidated, rates withheld. Volume is about 5 judged per week, too low to quote a rate; positive control (J-4355) still never run.
+
+- **2026-11-28** (F-5881): J-3785: same-lesson stage-2 gate on falcon3 passes P3 (91% false-corroboration cut) and P1 but fails P2 (86% vs A 100%, bar within 10 points); gemma4 arm partial. Corroboration gate does not beat B3 on recall.
+- **2026-11-28** (F-5877): J-4356: same-lesson production-panel control PASS (27/27 answered, 0 false-same, 12/12 same); mixtral alone 7/27 answered (timeouts).
+
+- **2026-11-28** (F-5873): J-4355 2026-11-28: D-0600 positive control FAILED on production panel (echoed 1.00, separation 0.00, 96 rulings); gate stays closed; panel was falcon x2 + granite.
+- **2026-11-27** (F-5848): J-4138: command-r7b rerun of pole-gate volume test done; new prompt still clashes 3/6 on unrelated controls (old 6/6), so false-positive rate not fixed on the real verdict model.
+
+- **2026-11-27** (F-5843): J-3552: command-r7b verdict-model replay of pole gate (18 pairs): new prompt cuts stillness forks 6/10->1/10, negation 1->0, unrelated 6/6->3/6, True-growth still forks; off-enum 0. Residual false positives remain.
+- **2026-11-27** (F-5812): J-3096: aligns judge control fails, echo scored true 7/7 so primed/unprimed split cannot work yet; J-3438: post-restart read partial, no sweep since 15:51 boot
+
+- **2026-11-26** (F-5776): J-3549/J-3602 deferred, no post-restart evidence (F-5768, F-5776)
+- **2026-11-26**: J-4049: F-4758 low-overlap pairs are an artifact (principle-only rescore, final rows double counted, scope not logged); one classify route; 0.70 sleep fallback still unobserved
+
+- **2026-11-26** (F-5682): J-3722 v4 validation blocked: Du live, hubs serving; no agreement produced (F-5682)
+- **2026-11-20** (F-5227): J-3912: D-0545 recount verified live (g45675272 tentative/2/0.5, 0 injections since); J-3722 v4 validation waits for Du down.
+
+- **2026-11-20** (F-5225): J-3545/J-3551 reads inconclusive: classify log 69 rows (4 with cand_score), pole gate log 1 row; both deferred on row-count gates.
+- **2026-11-20** (F-5224): J-2104 read: injection template share 1/399 post-merge vs 14/771 pre (p=0.026); uuid rows 1/55; label-belief concentration persists (34/55).
+
+- **2026-11-20**: J-2222/J-2265 read 2026-11-20: D-0328 defeater (i) fired. Self final accommodate 12/24 vs classify-only 6/27; pole gate forked 6 of 10 classifier-assimilates, 6/6 forks read as misfires of loosely related pairs (inferred). Gate works as built (J-2265 pass). Only 2 rows carry D-0622 same_lesson, so rate is pre-check. Revisit after 20+ post-same_lesson self rows.
+- **2026-11-20** (F-5174): J-4155 (D-0798 c): opposite-pole candidate pass built log-only (OPPOSITE_POLE_PASS_ACT False); replay 5/58 -> 58/58 opposed pairs reach the gate; restart-gated
 
 - **2026-11-07** (F-4405): J-3409 (lab, 2026-11-07): 4-way classify prompt round 2 replayed on 269 pairs (6187 local calls, pre-registered bar frozen first). On the local command-r7b stand-in B3 (4-way + recall wording + 2 off-domain few-shot pairs) keeps same-lesson recall at 99 percent in both option orders and cuts false corroboration 54 percent; B2 cuts 84 percent but loses 8 points of recall; the J-3232 B prompt fails the order control; two-stage B4 fails. The stand-in is not the live Ramses hub, so no live edit; live-hub replay is J-3784, panel-gate alternative J-3785, decision opened. Data: docs/lab/J-3409_data/report.md.
 - **2026-11-07** (F-4344): UNFIRED (J-3469, F-4344): guidance_learning.contradiction_status (core/guidance_learning.py:1065) has no caller; it reads the contradiction scan, which stays off (CONTRADICTION_SCAN_ENABLED False, line 898). Nothing to do until that flag is ruled (D-0700 covers it).

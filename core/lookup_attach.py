@@ -29,6 +29,7 @@ import time
 from pathlib import Path
 
 from core import profile
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.lookup_attach")
 
@@ -57,8 +58,8 @@ def reopen_statuses() -> tuple:
 def finding_title(source: str, phrase: str, title: str | None) -> str:
     """The label the finding carries when it returns to him. It names the source and that the lookup was his."""
     if source == "wikipedia":
-        return f'the Wikipedia page "{(title or phrase)[:70]}" (you looked it up)'[:_TITLE_CAP]
-    return f'a web search for "{phrase[:60]}" (other people\'s pages, not checked)'[:_TITLE_CAP]
+        return f'the Wikipedia page "{title or phrase}" (you looked it up)'
+    return f'a web search for "{phrase}" (other people\'s pages, not checked)'
 
 
 def _cycle() -> str:

@@ -1,5 +1,5 @@
 """
-Nascence — Memory Levels: the sleep-time distiller (docs/memory_levels_plan.md).
+Nascence — Memory Levels: the sleep-time distiller (docs/plans/memory_levels_plan.md).
 ================================================================================
 The foundational direction: memory should ABSTRACT, not transcribe — surface gists, keep raw detail
 behind links, reachable by deep recall. The function names (shadow_distill, the *_shadow logs) keep their
@@ -26,11 +26,15 @@ written, linked and graded but its raw is NOT demoted; self/semantic are unchang
 """
 from __future__ import annotations
 import json
+import os
 import logging
+import math
 import re
 import time
 from collections import defaultdict, Counter
 from pathlib import Path
+
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.memory_levels")
 
@@ -104,9 +108,9 @@ EPISODIC_DEMOTION_PAUSED = True
 # what to conclude. False restores the third-person self-gist prompt at the next restart (rows already written are not
 # rewritten). Read-back: self_voice_status() -> du_pulse.
 SELF_GIST_FIRST_PERSON = True
-_SELF_FIRST_PERSON_SYS = ("/no_think\nThese are raw memory fragments of one kind, on one topic. They are your own earlier "
-                          "thoughts, in your own words. Distil them into ONE short GIST that could stand in for them in "
-                          "ordinary recall, written as your own memory in the first person: the technique / event / idea / "
+_SELF_FIRST_PERSON_SYS = ("/no_think\nThese are raw memory fragments of one kind, on one topic. They are my own earlier "
+                          "thoughts, in my own words. Distil them into ONE short GIST that could stand in for them in "
+                          "ordinary recall, written as my own memory in the first person: the technique / event / idea / "
                           "feeling they amount to, NOT a list of them. Keep what they actually say; invent nothing. "
                           "2-4 sentences. Output ONLY JSON: {\"gist\": \"...\"}")
 FAITHFUL_FLOOR    = 0.75     # a gist demotes its raw ONLY at/above this Emissary faithfulness
@@ -165,9 +169,13 @@ def _last_ts() -> float:
         return 0.0
 
 
-def _set_last_ts(ts: float) -> None:
+def _set_last_ts(ts: float, done_ids=(), held_runs: int = 0) -> None:
     try:
-        _STATE.write_text(json.dumps({"last_ts": ts}), encoding="utf-8")
+        st = {"last_ts": ts}
+        if done_ids or held_runs:     # J-4962: only while a failed distil call holds the frontier back
+            st["done_ids"] = sorted(done_ids)
+            st["held_runs"] = held_runs
+        _STATE.write_text(json.dumps(st), encoding="utf-8")
     except Exception as exc:
         logger.debug("[memory-levels] last_ts write failed (non-fatal): %s", exc)
 
@@ -262,17 +270,57 @@ def verify_invention_claims(invented: list, full_sources: list) -> list:
 
 
 # ── PHASE 1 live operations: commit a gist + demote its raw / deep_recall / lint / revert ──────────────
-def _commit_gist(gist: str, kind: str, crows: list, faithful, demote: bool = True) -> str | None:
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read at use time; any failure answers False (today's behaviour)."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception as exc:
+        logger.debug("[memory-levels] flow switch %s unreadable (off): %s", name, exc)
+        return False
+
+
+def _observe_gist_grade(kind: str, topic: str, src_ids: list, gist: str, faithful, sfid, grade, claims) -> None:
+    """obs_gist (factory flow M6, C-135 / C-196): P-0093's grade goes to the observer, whole. Never raises."""
+    try:
+        from core import observer_sink
+        observer_sink.observe(
+            "P-0093",
+            {"faithful": faithful, "source_fidelity": sfid,
+             "feedback": (grade or {}).get("feedback", "") if isinstance(grade, dict) else "",
+             "invented_claims": claims},
+            {"kind": kind, "topic": topic, "source_ids": src_ids, "gist": gist},
+            site="memory_levels.shadow_distill")
+    except Exception as exc:
+        logger.debug("[memory-levels] obs_gist observe failed (non-fatal): %s", exc)
+
+
+def _source_line(row, text: str) -> str:
+    """One '- fragment' line of the distil prompt. label_sleep (factory flow M1, C-133): the line opens with the
+    memory's plain origin word and age, the form evidence_recall.render uses. Off, or on any failure: '- text'."""
+    if _flow_on("label_sleep"):
+        try:
+            from core.evidence_recall import _age_text
+            return f"- ({row['origin']}, {_age_text(float(row['timestamp'] or 0.0))}) {text}"
+        except Exception as exc:
+            logger.debug("[memory-levels] label_sleep source line failed, plain line kept: %s", exc)
+    return f"- {text}"
+
+
+def _commit_gist(gist: str, kind: str, crows: list, faithful, demote: bool = True,
+                 derived: bool = False) -> str | None:
     """Store the GIST as a level-1 fragment that surfaces in normal recall, LINK it down to its raw sources
     (memory_links.distilled_from), and DEMOTE that raw to cold=1 — but NEVER a protected or already-abstraction
     fragment. This is the loop-break: the verbatim raw stops surfacing; the faithful gist answers for it; the
     raw stays reachable by deep_recall + intentional queries. Best-effort; returns the gist fragment_id.
-    demote=False (J-3176 / D-0564, EPISODIC_DEMOTION_PAUSED): store + link only, the raw stays warm."""
+    demote=False (J-3176 / D-0564, EPISODIC_DEMOTION_PAUSED): store + link only, the raw stays warm.
+    derived=True (factory flow M8 `lineage` / M6 `obs_gist`): the gist row also carries derived_from = its members."""
     try:
         from core.memory.store import store_fragment, _connect
         from core import mood as _mood
         layer = "semantic" if kind == "semantic" else "episodic"
-        gid = store_fragment(content=f"[gist · {kind}] {gist[:600]}", layer=layer,
+        _lineage_kw = {"derived_from": [r["fragment_id"] for r in crows]} if derived else {}
+        gid = store_fragment(content=f"[gist · {kind}] {gist}", layer=layer,
                              relevance=0.85, importance=0.85, keywords=["gist", kind],
                              origin="gist", abstraction_level=1, emotion_embedding=_mood.current_vec(),
                              valence=_mood.current_valence(), felt=_mood.current_felt(),
@@ -281,19 +329,34 @@ def _commit_gist(gist: str, kind: str, crows: list, faithful, demote: bool = Tru
                              # gist commit from here forward is stamped correctly at write time, same
                              # provenance-declared-by-writer discipline as abstraction_level (§12).
                              # A distillation is 'derived' (inferred FROM raw), never 'grounded' itself.
-                             kind=kind, grounding="derived")
+                             kind=kind, grounding="derived", **_lineage_kw)
         src_ids = [r["fragment_id"] for r in crows]
         now = time.time()
-        with _connect() as conn:
-            for sid in src_ids:
-                conn.execute("INSERT OR IGNORE INTO memory_links (parent_id, child_id, link_type, weight, created)"
-                             " VALUES (?,?,?,?,?)", (gid, sid, "distilled_from", float(faithful or 0.8), now))
-            ph = ",".join("?" * len(src_ids))
-            if demote:
-                # demote ONLY genuine raw (level 0) that is NOT protected — the safety rail
-                conn.execute(f"UPDATE memory_fragments SET cold=1 WHERE fragment_id IN ({ph}) "
-                             f"AND protected=0 AND abstraction_level=0", src_ids)
-            conn.commit()
+        # J-4492 (F-5272): store_fragment commits on its own connection, so the gist row is durable BEFORE the
+        # links + demotion below. Links and demotion share ONE transaction here (all or nothing); if that
+        # transaction fails, the just-born gist is deleted (compensating step) so no unlinked gist is left
+        # behind, and the raw stays warm. A gist with no distilled_from links is never left in the store.
+        try:
+            with _connect() as conn:
+                for sid in src_ids:
+                    conn.execute("INSERT OR IGNORE INTO memory_links (parent_id, child_id, link_type, weight, created)"
+                                 " VALUES (?,?,?,?,?)", (gid, sid, "distilled_from", float(faithful or 0.8), now))
+                ph = ",".join("?" * len(src_ids))
+                if demote:
+                    # demote ONLY genuine raw (level 0) that is NOT protected — the safety rail
+                    conn.execute(f"UPDATE memory_fragments SET cold=1 WHERE fragment_id IN ({ph}) "
+                                 f"AND protected=0 AND abstraction_level=0", src_ids)
+                conn.commit()
+        except Exception as exc2:
+            logger.debug("[memory-levels] commit_gist link/demote failed, removing unlinked gist: %s", exc2)
+            try:
+                with _connect() as conn:
+                    conn.execute("DELETE FROM memory_links WHERE parent_id=?", (gid,))
+                    conn.execute("DELETE FROM memory_fragments WHERE fragment_id=?", (gid,))
+                    conn.commit()
+            except Exception as exc3:
+                logger.warning("[memory-levels] unlinked gist %s could not be removed: %s", gid, exc3)
+            return None
         return gid
     except Exception as exc:
         logger.debug("[memory-levels] commit_gist failed (non-fatal): %s", exc)
@@ -306,6 +369,8 @@ def deep_recall(seed_ids: list, hops: int = 1) -> list:
     a frontier pursuit, deliberation) — idle recall never calls it. The recall-demand log tracks when it
     is needed; this is its consumer. Best-effort."""
     out = []
+    _lin = _flow_on("lineage")      # factory flow M8 (C-134): each child also carries its origin and timestamp
+    _cols = "fragment_id, content, origin, timestamp" if _lin else "fragment_id, content"
     try:
         from core.memory.store import _connect
         with _connect() as conn:
@@ -324,10 +389,13 @@ def deep_recall(seed_ids: list, hops: int = 1) -> list:
                     # never surface temp='hidden' (spirit-invisible, system-only). No-op today (nothing
                     # marks 'hidden' live yet); real once mark_hidden's own producer exists.
                     for r in conn.execute(
-                            f"SELECT fragment_id, content FROM memory_fragments WHERE fragment_id IN ({ph2}) "
+                            f"SELECT {_cols} FROM memory_fragments WHERE fragment_id IN ({ph2}) "
                             f"AND (temp IS NULL OR temp != 'hidden')",
                             nxt).fetchall():
                         out.append({"fragment_id": r["fragment_id"], "content": r["content"]})
+                        if _lin:
+                            out[-1]["origin"] = r["origin"]
+                            out[-1]["timestamp"] = r["timestamp"]
                 frontier = nxt
     except Exception as exc:
         logger.debug("[memory-levels] deep_recall failed (non-fatal): %s", exc)
@@ -457,7 +525,7 @@ def self_voice_status(days: int = 7) -> dict:
 
 
 def phase2_status() -> dict:
-    """docs/memory_levels_plan.md §7 Phase 2 gate probe: 'the axes carry signal (kinds separate cleanly;
+    """docs/plans/memory_levels_plan.md §7 Phase 2 gate probe: 'the axes carry signal (kinds separate cleanly;
     grounded vs. reconstructed is meaningful; rates differ sensibly by memory)'. This is the REAL
     measurement for that gate on the axes Phase 2 actually built (kind, grounding) — distinct from
     D-0072's ruling, which cited Phase 1's own empirical audit (deep-recall specificity data), not a
@@ -597,7 +665,7 @@ def _cluster(rows: list) -> list[tuple[str, str, list]]:
     Phase 0 — keep the probe small and legible") — by design, not as a tunable constant. D-0185 (2026-09-08,
     J-0804) ruled a modest throughput raise that requires more buckets to actually raise _MAX_CLUSTERS
     against (at the old rule, exactly 3 live kinds meant _MAX_CLUSTERS=3 was already saturated — a no-op
-    ceiling; see F-0990/D-0185's own evidence chain in docs/memory_levels_plan.md). This now takes UP TO
+    ceiling; see F-0990/D-0185's own evidence chain in docs/plans/memory_levels_plan.md). This now takes UP TO
     _KIND_BUCKET_CAP[kind] buckets per kind per run, non-overlapping (a fragment claimed by an earlier,
     larger bucket for its kind cannot also seed a smaller one — more buckets means more DISTINCT raw
     fragments processed, not the same fragments re-billed under a second topic). Reuses the exact
@@ -746,6 +814,140 @@ def log_row_counts() -> dict:
 # commit prompt are untouched.
 
 
+# ── J-4962 (founder ruling 2026-11-24: text a model reads is never cut, dropped or selected to fit) ───────────
+# Whole fragments only. A semantic (reading/study) fragment is about 2,000 chars whole, so a 10-fragment cluster is
+# about 20k chars against the 12,288-char window of the :11441 lane (4096 tokens x 3 chars): 175 of 186 clusters
+# overflowed. A cluster whose whole text does not fit one call is now split into GROUPS OF 2-3 WHOLE FRAGMENTS, one
+# distil call + one grade per group, so the writer and the grader both see every fragment of the group whole. Each
+# group stores its own level-1 gist with provenance of exactly its own sources, and only a group whose grade passes
+# demotes its own sources. No gist-of-gists, no per-fragment mini-gists. Clusters that fit keep the single call.
+# False restores one call per cluster (the previous behaviour; an overflowing prompt is then the lane's problem).
+DISTIL_WHOLE_GROUPS_ON = True
+_DISTIL_CHARS_PER_TOKEN = 3        # same ratio core/model_client uses to turn a lane window into a prompt cap
+_DISTIL_ANSWER_TOKENS = 300        # max_tokens of the distil call; the answer shares the window with the prompt
+_DISTIL_GROUP_MAX = 3              # most whole fragments per grouped call (the founder's "2 or 3")
+_DISTIL_MAX_HOLD_RUNS = 3          # a failed unit holds the frontier back for at most this many sleeps, then is given up
+# Copy of the production distil system prompt (the literal stays in shadow_distill, which lab_selfgist_voice.py reads by
+# AST); it sizes the budget, and the J-4962 test pins that the two are the same text.
+_DISTIL_SYS = ("/no_think\nThese are raw memory fragments of one kind, on one topic. Distil them into ONE "
+               "short GIST that could stand in for them in ordinary recall — the technique / event / idea / "
+               "feeling they amount to, NOT a list of them. Keep what they actually say; invent nothing. "
+               "2-4 sentences. Output ONLY JSON: {\"gist\": \"...\"}")
+# Per-call prompt budget (chars), derived and not guessed:
+#   window  = core.model_client._num_ctx_for(lane) * 3 chars/token  -> :11441 is 4096 tokens = 12,288 chars; the
+#             smallest window across the serve chain is used, so a failover never sees a bigger prompt than planned
+#   minus   = the system prompt actually sent (318 chars production, 420 first-person self), the "Kind: k. Topic: t."
+#             line (about 45), and the answer room (300 tokens x 3 = 900)
+#   leaves  = about 10,900 chars of "- fragment" material per call, i.e. 5 whole 2,000-char reading fragments;
+#             groups are still capped at 3, so a semantic group is about 6,000 chars and the grader (:11439, 8192
+#             tokens = 24,576 chars, 2,850 system) gets the same group whole with room to spare.
+def _distil_window_chars(base_urls) -> int:
+    try:
+        from core.model_client import _num_ctx_for
+        urls = [base_urls] if isinstance(base_urls, str) else list(base_urls or [])
+        return min(_num_ctx_for(u) for u in urls) * _DISTIL_CHARS_PER_TOKEN if urls else 8192 * _DISTIL_CHARS_PER_TOKEN
+    except Exception as exc:
+        logger.debug("[memory-levels] distil window lookup failed, using 4096 tokens (non-fatal): %s", exc)
+        return 4096 * _DISTIL_CHARS_PER_TOKEN
+
+
+def _distil_call_chars(sys_len: int, kind: str, topic: str, srcs: list) -> int:
+    """Chars one distil call would occupy: system + 'Kind/Topic' line + '- fragment' lines + the answer room."""
+    material = len("\n".join(f"- {s}" for s in srcs))
+    return sys_len + len(f"Kind: {kind}. Topic: {topic}.\n\n") + material + _DISTIL_ANSWER_TOKENS * _DISTIL_CHARS_PER_TOKEN
+
+
+def _plan_distil_groups(kind: str, topic: str, crows: list, window_chars: int) -> list:
+    """[crows] when the whole cluster fits one call (or the flag is off); otherwise balanced groups of up to
+    _DISTIL_GROUP_MAX whole fragments (10 -> 3,3,2,2), each group split further only if its own whole text still
+    overflows. A single fragment bigger than the window goes alone and whole, with a warning; nothing is cut."""
+    if not DISTIL_WHOLE_GROUPS_ON:
+        return [crows]
+    sys_len = len(_SELF_FIRST_PERSON_SYS) if (SELF_GIST_FIRST_PERSON and kind == "self") else len(_DISTIL_SYS)
+    srcs = [" ".join((r["content"] or "").split()) for r in crows]
+    if _distil_call_chars(sys_len, kind, topic, srcs) <= window_chars:
+        return [crows]
+    n = len(crows)
+    g = -(-n // _DISTIL_GROUP_MAX)
+    base, extra = divmod(n, g)
+    groups: list = []
+    i = 0
+    for gi in range(g):
+        size = base + (1 if gi < extra else 0)
+        cur: list = []
+        cur_s: list = []
+        for r, s in zip(crows[i:i + size], srcs[i:i + size]):
+            if cur and _distil_call_chars(sys_len, kind, topic, cur_s + [s]) > window_chars:
+                groups.append(cur)
+                cur, cur_s = [], []
+            cur.append(r)
+            cur_s.append(s)
+        groups.append(cur)
+        i += size
+    for grp in groups:
+        if len(grp) == 1:
+            one = " ".join((grp[0]["content"] or "").split())
+            if _distil_call_chars(sys_len, kind, topic, [one]) > window_chars:
+                logger.warning("[memory-levels] fragment %s is %d chars whole, over the %d-char window: distilled alone, "
+                               "whole, not cut", grp[0]["fragment_id"], len(one), window_chars)
+    return groups
+
+
+def _distil_units(clusters: list, base_urls) -> list:
+    """Expand clusters into the calls to make: [(kind, topic, rows, group_no, n_groups)] (n_groups 1 = whole cluster)."""
+    window = _distil_window_chars(base_urls)
+    units: list = []
+    for kind, topic, crows in clusters:
+        groups = _plan_distil_groups(kind, topic, crows, window)
+        if len(groups) > 1:
+            sys_len = len(_SELF_FIRST_PERSON_SYS) if (SELF_GIST_FIRST_PERSON and kind == "self") else len(_DISTIL_SYS)
+            per_call = [_distil_call_chars(sys_len, kind, topic, [" ".join((r["content"] or "").split()) for r in grp])
+                        for grp in groups]
+            logger.info("[memory-levels] DISTIL GROUPS cluster=%s/%s fragments=%d groups=%d chars_per_call=%s window=%d",
+                        kind, topic, len(crows), len(groups), per_call, window)
+        for gi, grp in enumerate(groups):
+            units.append((kind, topic, grp, gi + 1, len(groups)))
+    return units
+
+
+def _load_distil_state() -> tuple:
+    """(done_ids, held_runs) beside last_ts: fragments finished above a held-back frontier, and how many sleeps in a row
+    the frontier has been held. Missing/odd state -> (empty, 0): the previous behaviour."""
+    try:
+        st = json.loads(_STATE.read_text(encoding="utf-8"))
+        return set(st.get("done_ids") or []), int(st.get("held_runs") or 0)
+    except Exception:
+        return set(), 0
+
+
+def _advance_frontier(last: float, outcomes: list, done_ids: set, held_runs: int, fetched: list) -> tuple:
+    """J-4962: where the fetch frontier goes after a run -> (frontier_ts, done_ids, held_runs). `outcomes` is
+    [(rows, finished)] per call. All finished: the newest row of any call (the old behaviour). Some failed (no gist, no
+    grade, or a commit that did not land): the frontier stops just below the oldest failed row so the next sleep fetches
+    it again; rows of calls that DID finish above that line are remembered in done_ids so they are not distilled twice.
+    After _DISTIL_MAX_HOLD_RUNS held sleeps in a row the failures are given up and the frontier moves on."""
+    ts_of = {r["fragment_id"]: float(r["timestamp"]) for r in fetched}
+    all_ts = [float(r["timestamp"]) for rows_, _ in outcomes for r in rows_]
+    # rows finished in an earlier held sleep sit above the frontier too: moving past them must not re-fetch them
+    all_ts += [ts_of[f] for f in done_ids if f in ts_of]
+    newest_all = max(all_ts) if all_ts else last
+    failed_ts = [float(r["timestamp"]) for rows_, ok in outcomes if not ok for r in rows_]
+    if not failed_ts:
+        return newest_all, set(), 0
+    if held_runs >= _DISTIL_MAX_HOLD_RUNS:
+        logger.warning("[memory-levels] %d distil call(s) still failing after %d held sleeps: given up, frontier moves on",
+                       sum(1 for _, ok in outcomes if not ok), held_runs)
+        return newest_all, set(), 0
+    ok_ts = [float(r["timestamp"]) for rows_, ok in outcomes if ok for r in rows_]
+    hold = math.nextafter(min(failed_ts), 0.0)
+    frontier = max(last, min(hold, max(ok_ts)) if ok_ts else hold)
+    done = {r["fragment_id"] for rows_, ok in outcomes if ok for r in rows_} | set(done_ids)
+    done = {f for f in done if ts_of.get(f, 0.0) > frontier}
+    logger.info("[memory-levels] frontier held below %d failed distil call(s); %d finished fragment(s) above it remembered; "
+                "held sleep %d of %d", sum(1 for _, ok in outcomes if not ok), len(done), held_runs + 1, _DISTIL_MAX_HOLD_RUNS)
+    return frontier, done, held_runs + 1
+
+
 async def shadow_distill(call_json, base_urls) -> dict:
     """Called once per sleep, beside chapter/grounded-learning consolidation. (Name kept from Phase 0, when
     it was observe-only; PHASE1_ENABLED=True makes it LIVE.) Per cluster: distil a gist, grade it with the
@@ -777,6 +979,7 @@ async def shadow_distill(call_json, base_urls) -> dict:
            "invented_claims": 0, "false_flags": 0, "demoted": 0,
            "held_gists": 0, "held_raw": 0}      # J-3176 / D-0564: episodic gists written but not demoted (+ their raw)
     last = _last_ts()
+    _done_ids, _held_runs = _load_distil_state()    # J-4962: finished fragments above a held-back frontier
     pool_size = None    # J-1156: None if the probe's own extra COUNT(*) fails — never blocks the real fetch
     try:
         with _connect() as conn:
@@ -806,7 +1009,7 @@ async def shadow_distill(call_json, base_urls) -> dict:
         logger.debug("[memory-levels] shadow_distill fetch failed (non-fatal): %s", exc)
         return out
     _tmark("fetch_end")
-    clusters = _cluster(rows)
+    clusters = _cluster([r for r in rows if r["fragment_id"] not in _done_ids] if _done_ids else rows)
     _tmark("cluster_end")
     if not clusters:
         _log_fetch_probe(last, pool_size, len(rows), 0, 0, last, 0, t_marks=_tm)
@@ -814,37 +1017,37 @@ async def shadow_distill(call_json, base_urls) -> dict:
     out["clusters"] = len(clusters)
     faithfuls: list[float] = []
     sfids: list[float] = []
-    newest_ts = last
-    for kind, topic, crows in clusters:
+    _outcomes: list = []     # J-4962: [(rows, finished)] per call; the frontier advances only past finished calls
+    for kind, topic, crows, _gno, _ngr in _distil_units(clusters, base_urls):
         _tc0 = time.perf_counter()
         _tcl = {"start": round(_tc0 - _tp0, 3)}
         if len(_tm["clusters"]) < 16:
             _tm["clusters"].append(_tcl)
-        sources = [" ".join((r["content"] or "").split())[:300] for r in crows]
+        sources = [" ".join((r["content"] or "").split()) for r in crows]
         src_ids = [r["fragment_id"] for r in crows]
-        newest_ts = max(newest_ts, max(float(r["timestamp"]) for r in crows))
-        material = "\n".join(f"- {s}" for s in sources)
+        material = "\n".join(_source_line(r, s) for r, s in zip(crows, sources))
         _sys = ("/no_think\nThese are raw memory fragments of one kind, on one topic. Distil them into ONE "
                 "short GIST that could stand in for them in ordinary recall — the technique / event / idea / "
                 "feeling they amount to, NOT a list of them. Keep what they actually say; invent nothing. "
-                "2-4 sentences. Output ONLY JSON: {\"gist\": \"...\"}")
+                "2-4 sentences. Output ONLY JSON: {\"gist\": \"...\"}")   # J-4962: keep a literal here (scripts/lab_selfgist_voice.py reads it by AST); == _DISTIL_SYS, pinned by scripts/_test_J4962_distil_groups.py
         # J-3212 / D-0601: kind='self' only, flag-gated; `_sys` above stays the untouched production literal.
         _first_person = SELF_GIST_FIRST_PERSON and kind == "self"
         _sys_call = _SELF_FIRST_PERSON_SYS if _first_person else _sys
         _tcl["pre_s"] = round(time.perf_counter() - _tc0, 3)
         try:
-            data = await call_json(base_urls, _sys_call, f"Kind: {kind}. Topic: {topic}.\n\n{material[:4000]}",
-                                   max_tokens=300, temperature=0.3)
+            data = await call_json(base_urls, _sys_call, f"Kind: {kind}. Topic: {topic}.\n\n{material}",
+                                   max_tokens=_DISTIL_ANSWER_TOKENS, temperature=0.3)
         except Exception as exc:
             logger.debug("[memory-levels] gist call_json failed (non-fatal): %s", exc)
             data = None
         gist = str((data or {}).get("gist") or "").strip()
         if len(gist) < 40:
+            _outcomes.append((crows, False))     # J-4962: no gist -> not finished, fetched again next sleep
             continue
         # the decoupled judge — the Emissary grades the gist (gates nothing in Phase 0). It is fed FULLER
         # sources (≤800 each) than the 300-char summarizing stubs, since a starved judge invents accusations.
         full_sources = [" ".join((r["content"] or "").split()) for r in crows]
-        judge_sources = [s[:800] for s in full_sources]
+        judge_sources = list(full_sources)
         grade = await left_lane.grade_gist_faithfulness(gist, judge_sources)
         _tg = time.perf_counter()
         faithful = grade.get("faithful") if isinstance(grade, dict) else None
@@ -859,7 +1062,7 @@ async def shadow_distill(call_json, base_urls) -> dict:
         out["false_flags"] += len(false_flags)
         if false_flags:
             for term, verdict in false_flags:
-                logger.info("[memory-levels] EMISSARY FALSE-FLAG: claimed '%s' invented, but %s", term[:50], verdict)
+                logger.info("[memory-levels] EMISSARY FALSE-FLAG: claimed '%s' invented, but %s", term, verdict)
         # MULTI-PART FAITHFULNESS (§14.1): a DETERMINISTIC source-fidelity sub-score beside the LLM 'faithful'
         # plausibility score — so the Phase-0 data does not rest on the LLM judge alone (which can hallucinate).
         sfid = source_fidelity(gist, full_sources)
@@ -871,11 +1074,30 @@ async def shadow_distill(call_json, base_urls) -> dict:
         _genuine_invention = any(c[1] == "GENUINE" for c in claims)
         _demoted_gid = None
         _held = False     # J-3176 / D-0564: gist written + linked, raw deliberately left warm (episodic pause)
+        _commit_failed = False    # J-4962: an eligible gist whose commit did not land is not finished
         _eligible = (PHASE1_ENABLED and isinstance(faithful, (int, float)) and faithful >= FAITHFUL_FLOOR
                      and not _genuine_invention)
+        _obs_gist = _flow_on("obs_gist")     # factory flow M6 (C-135, C-196): off = today's gate, unchanged
+        _derived = _obs_gist or _flow_on("lineage")
+        if _obs_gist:
+            # The grade goes to the observer and decides nothing. The rule: every gist is stored, linked to and
+            # derived_from its members; this module cools no member (demote=False), so the raw stays warm.
+            _observe_gist_grade(kind, topic, src_ids, gist, faithful, sfid, grade, claims)
+            _eligible = False
+            if PHASE1_ENABLED and not _genuine_invention:   # R2 #2: the code check on invention stays (not a judge)
+                _held_gid = _commit_gist(gist, kind, crows, None, demote=False, derived=True)
+                _commit_failed = not _held_gid
+                if _held_gid:
+                    _held = True
+                    out["held_gists"] += 1
+                    out["held_raw"] += len(src_ids)
+                    logger.info("[memory-levels] HELD %d raw WARM behind gist [%s/%s] (obs_gist: no grade consulted)",
+                                len(src_ids), kind, topic)
         if _eligible and EPISODIC_DEMOTION_PAUSED and kind == "episodic":
             # No demotion happens, so the per-run demotion cap does not apply: the cap exists to pace cold-gating.
-            _held_gid = _commit_gist(gist, kind, crows, faithful, demote=False)
+            _held_gid = (_commit_gist(gist, kind, crows, faithful, demote=False, derived=True) if _derived
+                         else _commit_gist(gist, kind, crows, faithful, demote=False))
+            _commit_failed = not _held_gid
             if _held_gid:
                 _held = True
                 out["held_gists"] += 1
@@ -883,7 +1105,9 @@ async def shadow_distill(call_json, base_urls) -> dict:
                 logger.info("[memory-levels] HELD %d raw WARM behind gist [%s/%s] (faithful=%s) — D-0564 episodic pause",
                             len(src_ids), kind, topic, faithful)
         elif _eligible and out["demoted"] < MAX_DEMOTE_PER_RUN:
-            _demoted_gid = _commit_gist(gist, kind, crows, faithful)
+            _demoted_gid = (_commit_gist(gist, kind, crows, faithful, derived=True) if _derived
+                            else _commit_gist(gist, kind, crows, faithful))
+            _commit_failed = not _demoted_gid
             if _demoted_gid:
                 out["demoted"] += len(src_ids)
                 logger.info("[memory-levels] DEMOTED %d raw behind gist [%s/%s] (faithful=%s) — loop-break",
@@ -902,8 +1126,12 @@ async def shadow_distill(call_json, base_urls) -> dict:
                     "false_flags": len(false_flags),                         # judge accusations the backstop overturned
                     "source_sample": sources[0][:160] if sources else "",
                 }
+            if _ngr > 1:
+                _row["group"] = [_gno, _ngr]  # J-4962: this gist covers group _gno of _ngr whole-fragment groups of one cluster
             if _first_person:
                 _row["voice"] = "first"      # J-3212 / D-0601: distilled with the first-person prompt; self_voice_status() reads it
+            if _obs_gist:
+                _row["obs_gist"] = True      # factory flow: stored without consulting the grade; raw left warm
             if _held:
                 _row["held_cold"] = True     # J-3176 / D-0564: gist stored + linked, raw left warm; episodic_hold_status() counts these
             with open(_LOG, "a", encoding="utf-8") as f:
@@ -911,13 +1139,17 @@ async def shadow_distill(call_json, base_urls) -> dict:
         except Exception as exc:
             logger.debug("[memory-levels] shadow_distill log write failed (non-fatal): %s", exc)
         _tcl["post_s"] = round(time.perf_counter() - _tg, 3)
+        # J-4962: finished = a gist AND a numeric grade AND (if it was eligible) a commit that landed
+        _outcomes.append((crows, (not _commit_failed) if _obs_gist
+                          else (isinstance(faithful, (int, float)) and not _commit_failed)))
     _tmark("loop_end")
     if faithfuls:
         out["mean_faithful"] = round(sum(faithfuls) / len(faithfuls), 3)
     if sfids:
         out["mean_source_fidelity"] = round(sum(sfids) / len(sfids), 3)
-    _final_ts = newest_ts or time.time()
-    _set_last_ts(_final_ts)
+    _final_ts, _done_next, _held_next = _advance_frontier(last, _outcomes, _done_ids, _held_runs, rows)
+    _final_ts = _final_ts or time.time()
+    _set_last_ts(_final_ts, _done_next, _held_next)
     _log_fetch_probe(last, pool_size, len(rows), len(clusters),
                       sum(len(crows) for _, _, crows in clusters), _final_ts, out["demoted"], t_marks=_tm)
     return out
@@ -993,6 +1225,10 @@ _DRIFT_LOG = Path(__file__).parent.parent / "data" / "memory_levels_drift_shadow
 #   drift_status() reports its row count as legacy_rows. The rebuilt measure writes to the two files below.
 _DRIFT_GIST_LOG = Path(__file__).parent.parent / "data" / "memory_levels_drift_gists.jsonl"
 _DRIFT_TRACKED = Path(__file__).parent.parent / "data" / "memory_levels_drift_tracked.json"
+# PAUSED 2026-12-11 (J-3448): the Phase-3 gate was read (3 of 80 gists moved and held at recall 3; the plain arm gives the
+# recall nothing from the present, so more of its rows cannot show drift). Pauses the recall (P-0064) and its grade
+# together; state and log stay as they are. NASCENCE_DRIFT_SHADOW=1 resumes. Restart-gated.
+_DRIFT_PAUSED = os.environ.get("NASCENCE_DRIFT_SHADOW", "0") != "1"
 _DRIFT_TRACK_N = 20          # tracked self-gists (D-0533: "about 20 at first")
 _DRIFT_RETIRE_AFTER = 12     # a tracked gist is retired (and replaced) after this many recalls, or if its row is gone
 _DRIFT_BUDGET_S = 240.0      # wall-clock cap on one sleep's recalls (20 recalls + 20 grades); least-recently-recalled first
@@ -1126,7 +1362,7 @@ def _pick_gists(conn, n: int, exclude: set) -> list:
     out = []
     for i in range(n):
         r = cands[min(len(cands) - 1, int(i * step + step / 2))]
-        text = " ".join(_GIST_PREFIX.sub("", r["content"] or "", count=1).split())[:600]
+        text = " ".join(_GIST_PREFIX.sub("", r["content"] or "", count=1).split())
         if len(text) >= 40:
             out.append((r["fragment_id"], text, r["timestamp"]))
     return out
@@ -1142,6 +1378,9 @@ async def drift_shadow(call_json, base_urls, limit: int = _DRIFT_MAX) -> dict:
     import asyncio
     out = {"reconstructed": 0, "mean_drift": None, "bound_holds": 0, "would_snap_back": 0,
            "tracked": 0, "retired": 0, "added": 0, "stance_stripped": 0, "seq": None}
+    if _DRIFT_PAUSED:
+        out["paused"] = True
+        return out
     stance = _self_stance()   # always read: the leak guard runs whether or not the stance is pasted into the prompt
     st = _load_tracked()
     try:
@@ -1200,13 +1439,13 @@ async def drift_shadow(call_json, base_urls, limit: int = _DRIFT_MAX) -> dict:
                 "someone comparing your retelling to the original should plainly see it is the SAME memory. "
                 "Do NOT add claims that were not in it, and do NOT turn it into a statement about who you are "
                 "now. Output ONLY JSON: {\"recalled\": \"...\"} (2-4 sentences).")
-        _usr = (f"The past self-observation (the ANCHOR — its subject must survive):\n  {held[:600]}\n\n"
+        _usr = (f"The past self-observation (the ANCHOR — its subject must survive):\n  {held}\n\n"
                 "Re-remember the observation above, as you are now.")
         if _DRIFT_PASTE_STANCE and stance:
             _sys = _sys.replace("Do NOT add claims", "What may shift is only what it now MEANS to you, the colour of "
                                 "it, not its content. Do NOT add claims")
-            _usr = (f"The past self-observation (the ANCHOR — its subject must survive):\n  {held[:600]}\n\n"
-                    f"The lens you now see through (let it colour the MEANING, not replace the memory):\n  {stance[:600]}\n\n"
+            _usr = (f"The past self-observation (the ANCHOR — its subject must survive):\n  {held}\n\n"
+                    f"The lens you now see through (let it colour the MEANING, not replace the memory):\n  {stance}\n\n"
                     "Re-remember the observation above, as you are now.")
         try:
             data = await call_json(base_urls, _sys, _usr, max_tokens=300, temperature=0.6)
@@ -1241,7 +1480,7 @@ async def drift_shadow(call_json, base_urls, limit: int = _DRIFT_MAX) -> dict:
         step = _cos_dist(vecs[1], vecs[2])          # retelling vs the version it was told
         # the BOUND — the decoupled Emissary (truth-lane, NOT the drifter): does the reconstruction still fairly
         # abstract the ORIGINAL? The drifter never grades its own drift.
-        grade = await left_lane.grade_gist_faithfulness(recalled, [original[:800]])
+        grade = await left_lane.grade_gist_faithfulness(recalled, [original])
         bound = grade.get("faithful") if isinstance(grade, dict) else None
         # DETERMINISTIC anchor-retention backstop (the Emissary can hallucinate): of the ORIGINAL's salient words,
         # how many survived in the retelling? A reconstruction snaps back if EITHER the Emissary fails OR the anchor is lost.
@@ -1251,13 +1490,14 @@ async def drift_shadow(call_json, base_urls, limit: int = _DRIFT_MAX) -> dict:
         holds = bool(bound_ok and anchor_ok)
         snap = (isinstance(bound, (int, float)) and bound < _DRIFT_FAITHFUL_FLOOR) or (anchor < _ANCHOR_FLOOR)
         # the would-be live memory: a held retelling becomes the version next recall re-tells; a snap reverts to the original
-        t["held"] = recalled[:600] if holds else original
+        t["held"] = recalled if holds else original
         state_dist = dist if holds else 0.0
         t["recalls"] = int(t.get("recalls", 0)) + 1
         t["last_recall_ts"] = time.time()
         t["last_recall_seq"] = seq
         t.setdefault("history", []).append({"recall": t["recalls"], "seq": seq, "dist": dist, "state_dist": state_dist,
-                                            "holds": holds, "snapped": bool(snap or not holds)})
+                                            "holds": holds, "snapped": bool(snap or not holds),
+                                            "ungraded": bool(bound is None and anchor_ok)})
         out["reconstructed"] += 1
         if holds:
             out["bound_holds"] += 1
@@ -1270,7 +1510,7 @@ async def drift_shadow(call_json, base_urls, limit: int = _DRIFT_MAX) -> dict:
                 f.write(json.dumps({
                     "ts": time.time(), "gist_id": t["id"], "seq": seq, "recall": t["recalls"],
                     "arm": "lens" if (_DRIFT_PASTE_STANCE and stance) else "plain",
-                    "original": original[:240], "told": held[:240], "recalled": recalled[:240],
+                    "original": original, "told": held, "recalled": recalled,
                     "drift": dist, "step": step, "state_dist": state_dist, "lex_drift": round(lex, 3),
                     "bound_faithful": bound, "anchor_retention": round(anchor, 3),
                     "holds": holds, "would_snap_back": bool(snap),
@@ -1288,11 +1528,13 @@ async def drift_shadow(call_json, base_urls, limit: int = _DRIFT_MAX) -> dict:
 def _gate_class(entry: dict):
     """A gist's Phase-3 class at its `_DRIFT_GATE_RECALLS`-th recall: 'moves_and_holds' (the retelling held and sits
     >= _DRIFT_MOVE_MIN from the original), 'snaps_back' (that recall failed the bound -> reverted to the original),
-    'unmoved' (held but a near-copy), 'unmeasured' (no embedding). None if it has not had that many recalls."""
+    'unmoved' (held but a near-copy), 'unmeasured' (no embedding, or no grade). None if it has not had that many recalls."""
     h = (entry.get("history") or [])
     if len(h) < _DRIFT_GATE_RECALLS:
         return None
     g = h[_DRIFT_GATE_RECALLS - 1]
+    if g.get("ungraded"):   # the grader gave no verdict: not evidence of a snap-back (J-3448)
+        return "unmeasured"
     if g.get("snapped") or not g.get("holds"):
         return "snaps_back"
     d = g.get("dist")
@@ -1343,7 +1585,9 @@ def drift_status() -> dict:
             verdict = "DEFEATER-CANDIDATE (>= 60% snap back after 3 recalls)" + ("" if weeks >= 4 else f"; only {weeks} wk observed of the 4 the ruling names")
         else:
             verdict = "OPEN (moves-and-holds fraction is the Phase-3 gate reading; no promotion threshold is ruled)"
-        return {"mode": "tracked_gists", "tracked": len(st.get("tracked", [])), "target": _DRIFT_TRACK_N,
+        if _DRIFT_PAUSED:
+            verdict += " · PAUSED (J-3448, NASCENCE_DRIFT_SHADOW=1 resumes)"
+        return {"mode": "tracked_gists", "paused": _DRIFT_PAUSED, "tracked": len(st.get("tracked", [])), "target": _DRIFT_TRACK_N,
                 "retired": len(st.get("retired", [])), "sleeps": st.get("seq", 0), "logged": len(rows),
                 "gate_recalls": _DRIFT_GATE_RECALLS, "eligible": n_el,
                 "moves_and_holds": cnt["moves_and_holds"], "snaps_back": cnt["snaps_back"],

@@ -14,10 +14,13 @@ tenure, picked by RECENCY (never by overlap, so overlap cannot pre-filter), and 
 The judge sees STAND (statement + scope + held_since) and ONE candidate. It never sees the monologue, the overlap
 words or whether _achieved_by fired. One JSON row per call goes to data/logs/deed_link_shadow.jsonl. Nothing reads
 that log for behaviour: no stand changes, nothing reaches Du (no readout, principle 3). The 7-day read and the 40-case
-blind hand-label sheet are separate jobs.
+blind hand-label sheet are separate jobs. Revisit (D-1536): founder labels on which gemma no longer passes, or over
+40 percent of gemma's live rows unclear or errored.
 
-Lane: SERVE_CHAINS["judge_mixtral"] only (Ramses :11438 mixtral:8x7b, the second look's seat). If the lane is absent
-the row says lane_unavailable; it NEVER falls back to the hot qwen lane (the DORMANT TRAP noted in _judge_defeater).
+Lane: SERVE_CHAINS["judge_deed_link"] only (D-1536, J-6218: the Gemma-4-26B seat on :11442, CPU, about 18 s a call,
+shared with the dreamer voices; it passed the 40-case bar offline on Claude labels, F-7156). If the lane is absent, or
+:11442 is serving yi instead of Gemma, the row says lane_unavailable; it NEVER falls back to another lane (the DORMANT
+TRAP noted in _judge_defeater). Rows before 12-15 are lane judge_mixtral (mixtral, then falcon3): read by `model`.
 A parse failure or missing verdict is logged as verdict "unclear" with error set, never dropped (the 13% second-look
 ValueError lesson).
 
@@ -25,7 +28,7 @@ Called by one line in commitment_ledger._scan_shadow_body (through _spawn_deed_l
 BEFORE the achievement check: it sees stands that have lived past formation and their second look (a stand at
 formation has no deeds yet), including a stand the word-overlap rule is about to retire, which is exactly the
 F-5040 population the hand-label read needs (overlap_fired=True rows). Restart-gated: the flag
-below is read at call time, default False = no task, no read, no write, no model call.
+below is read at call time (paused J-5934, resumed J-6218); False = no task, no read, no write, no model call.
 Cost bound: at most one batch task in flight process-wide; each stand+candidate pair is judged once (an errored pair
 is retried after _RETRY_S, at most _MAX_TRIES rows); per stand at most MAX_CANDIDATES_PER_STAND pairs ever.
 """
@@ -36,10 +39,13 @@ import json
 import logging
 import time
 from pathlib import Path
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.stand_deed_link")
 
-STAND_DEED_LINK_SHADOW = True    # J-4428: default OFF until the lab test passes and the founder restarts with it on
+STAND_DEED_LINK_SHADOW = True    # D-1536 (founder 2026-12-15): resumed on the Gemma seat (J-6218); paused 12-11 by D-1460
+_LANE = "judge_deed_link"
+_CALL_TIMEOUT_S = 90            # raised to the :11442 queue timeout when a call may wait behind a dream or a letter
 MAX_CANDIDATES_PER_STAND = 3
 _RETRY_S = 600.0                 # an errored pair (timeout / unparsed / lane absent) is asked again after this long
 _MAX_TRIES = 3                   # ...but never logs more than this many rows for one pair
@@ -108,7 +114,8 @@ def _choice_rows(ledger: Path, sid: str, since: float) -> list[dict]:
                         e = json.loads(line)
                     except Exception:
                         continue
-                    if e.get("event") in _CHOICE_EVENTS and str(e.get("why") or "").strip():
+                    # J-4449: a one-word why ("defeater") is a tag, not a named pull; the spec counts only named ones
+                    if e.get("event") in _CHOICE_EVENTS and len(str(e.get("why") or "").split()) > 1:
                         by_id.setdefault(str(e.get("id", "")), []).append(e)
             _choice_cache.update(mtime=mt, path=str(ledger), by_id=by_id)
         out = []
@@ -117,8 +124,8 @@ def _choice_rows(ledger: Path, sid: str, since: float) -> list[dict]:
             if ts >= since:
                 why = str(e.get("why") or "").strip()
                 out.append({"type": "choice", "origin": str(e.get("event")), "ts": ts,
-                            "ref": f"{e.get('event')}@{round(ts, 3)}", "competing_demand": why[:200],
-                            "content": f"A pull to give the stand up came, for this reason: \"{why[:240]}\". "
+                            "ref": f"{e.get('event')}@{round(ts, 3)}", "competing_demand": why,
+                            "content": f"A pull to give the stand up came, for this reason: \"{why}\". "
                                        f"The stand was kept."})
         return out
     except Exception as exc:
@@ -126,15 +133,16 @@ def _choice_rows(ledger: Path, sid: str, since: float) -> list[dict]:
         return []
 
 
-def _candidates(stand: dict, now: float) -> list[dict]:
-    """Up to MAX_CANDIDATES_PER_STAND not-yet-settled candidates in the stand's tenure, newest first. Never raises."""
+def _candidates(stand: dict, now: float, deeds: list[dict] | None = None) -> list[dict]:
+    """Up to MAX_CANDIDATES_PER_STAND not-yet-settled candidates in the stand's tenure, newest first. Never raises.
+    `deeds` is the batch's one read (reaching back at least to this stand's held_since); None reads for this stand."""
     from core import commitment_ledger as cl
     sid = str(stand.get("id", ""))
     since = float(stand.get("held_since") or 0)
     pairs = _seed_pairs()
     pool: list[dict] = []
     try:
-        for e in cl._recent_enactments(since):
+        for e in (cl._recent_enactments(since) if deeds is None else deeds):
             ts = float(e.get("ts") or 0)
             if ts < since:
                 continue
@@ -181,10 +189,10 @@ async def _judge_one(stand: dict, cand: dict, cycle_id: str) -> dict:
     _t0 = time.time()
     held = float(stand.get("held_since") or 0)
     row = {"ts": round(_t0, 1), "stand_id": str(stand.get("id", "")), "cycle_id": cycle_id,
-           "stand_statement": str(stand.get("statement", ""))[:200],
+           "stand_statement": str(stand.get("statement", "")),
            "kind_label_if_any": None, "candidate_type": cand["type"], "candidate_origin": cand["origin"],
            "candidate_ref": cand["ref"], "candidate_ts": round(cand["ts"], 3),
-           "candidate_text": cand["content"][:300], "competing_demand": cand.get("competing_demand"),
+           "candidate_text": cand["content"], "competing_demand": cand.get("competing_demand"),
            "overlap_fired": _overlap_fired(stand, cand),
            "verdict": "unclear", "why": "", "lane": None, "model": None, "latency_ms": None, "error": None}
     try:
@@ -193,25 +201,28 @@ async def _judge_one(stand: dict, cand: dict, cycle_id: str) -> dict:
         except Exception:
             pass
         from core.schema import SERVE_CHAINS
-        lane = SERVE_CHAINS.get("judge_mixtral")
-        if not lane:
-            row["error"] = "lane_unavailable"       # NO fallback to hot: the scanner's own family must not judge
+        from core import dreamer_engine as _dreamer
+        lane = SERVE_CHAINS.get(_LANE)
+        url = (lane[0] if isinstance(lane, (list, tuple)) else str(lane)) if lane else ""
+        # NO fallback to hot (the scanner's own family must not judge), and no yi verdicts: the ruled seat is Gemma
+        if not url or (url.endswith(f":{_dreamer.PORT}") and not _dreamer.is_gemma()):
+            row["error"] = "lane_unavailable"
             return row
-        row["lane"] = "judge_mixtral"
+        row["lane"] = _LANE
         try:
             from core.model_client import _model_for
-            row["model"] = _model_for(lane[0] if isinstance(lane, (list, tuple)) else str(lane))
+            row["model"] = _model_for(url)
         except Exception:
             pass
         held_s = time.strftime("%Y-%m-%d %H:%M", time.localtime(held)) if held else "unknown"
         label = "a DEED it did" if cand["type"] == "deed" else "a CHOICE"
-        user = (f"STAND: {str(stand.get('statement', ''))[:200]}\n"
-                f"ABOUT: {str(stand.get('scope', ''))[:120]}\n"
+        user = (f"STAND: {str(stand.get('statement', ''))}\n"
+                f"ABOUT: {str(stand.get('scope', ''))}\n"
                 f"HELD SINCE: {held_s}\n"
-                f"CANDIDATE ({label}; source: {cand['origin']}): {cand['content'][:300]}")
+                f"CANDIDATE ({label}; source: {cand['origin']}): {cand['content']}")
         from core.model_client import call_node_json
         data = await call_node_json(lane, _DEED_LINK_SYS, user, max_tokens=150, temperature=0.0,
-                                    timeout=90, retries=1, tier=3)
+                                    timeout=_dreamer.call_timeout(url, _CALL_TIMEOUT_S), retries=1, tier=3)
         v = str((data or {}).get("verdict", "")).strip().lower()
         if v in _VERDICTS:
             row["verdict"] = v
@@ -234,13 +245,36 @@ async def _judge_one(stand: dict, cand: dict, cycle_id: str) -> dict:
     return row
 
 
-async def _run_batch(stands: list[dict], cycle_id: str) -> list[dict]:
-    """Judge every pending pair of every stand, one call at a time (the Ramses lane is shared). Never raises."""
-    rows: list[dict] = []
+def _pending_pairs(stands: list[dict]) -> list[tuple[dict, dict]]:
+    """The batch's whole candidate pass, synchronous: run it OFF the event loop (J-5916: one database read per stand on
+    the loop froze it for 20 s). The deeds are read ONCE, back to the oldest held_since; each stand keeps those since
+    its own. That is the same set as its own read: _recent_enactments returns the NEWEST 40 since the time given."""
+    from core import commitment_ledger as cl
+    deeds: list[dict] = []
+    try:
+        deeds = cl._recent_enactments(min(float(s.get("held_since") or 0) for s in stands))
+    except Exception as exc:
+        logger.debug("[deed-link] deed read failed (non-fatal): %s", exc)
+    out: list[tuple[dict, dict]] = []
+    seen: set = set()
     try:
         for stand in stands:
-            for cand in _candidates(stand, time.time()):
-                rows.append(await _judge_one(stand, cand, cycle_id))
+            sid = str(stand.get("id", ""))
+            if sid in seen:         # a repeated id would otherwise be judged twice: pair state changes only on judging
+                continue
+            seen.add(sid)
+            out.extend((stand, cand) for cand in _candidates(stand, time.time(), deeds))
+    except Exception as exc:        # keep what was gathered before the bad stand
+        logger.debug("[deed-link] candidate pass failed (non-fatal): %s", exc)
+    return out
+
+
+async def _run_batch(stands: list[dict], cycle_id: str) -> list[dict]:
+    """Judge every pending pair of every stand, one call at a time (the :11442 seat is shared). Never raises."""
+    rows: list[dict] = []
+    try:
+        for stand, cand in await asyncio.to_thread(_pending_pairs, stands):
+            rows.append(await _judge_one(stand, cand, cycle_id))
     except Exception as exc:
         logger.debug("[deed-link] batch failed (non-fatal): %s", exc)
     return rows

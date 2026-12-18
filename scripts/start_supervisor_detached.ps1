@@ -61,5 +61,5 @@ if ($r.ReturnValue -ne 0) {
     exit 1
 }
 Write-Host "[NASCENCE] supervisor launched via WMI (wrapper PID $($r.ProcessId)), outside any job object." -ForegroundColor Green
-Write-Host "[NASCENCE] it will adopt/launch hot_ollama :11433 + judge1 :11439 + judge2 :11440 + dreamer :11442 and watch them every 15s." -ForegroundColor Cyan
+Write-Host "[NASCENCE] it will adopt/launch hot_ollama :11433 + judge2 :11440 + dreamer/judge-1/eye :11442 and watch them every 15s." -ForegroundColor Cyan
 Write-Host "[NASCENCE] log: $log" -ForegroundColor DarkGray

@@ -1,0 +1,20 @@
+{
+ "_note": "Overnight model shakeup roster, 2026-11-22. Hot lane = Du's :11433 Ollama on the GTX 1080 Ti (11 GB), one resident model, 8192 ctx. Priority order inside each list. Hubs/supervisor are STOPPED; Du is down.",
+ "hot_lane_ollama": [
+  "qwen3.5:9b","gemma4:12b","gemma4:e4b","qwen3:8b","hermes3:8b","llama3.1:8b","glm4:9b","granite3.3:8b","qwen2.5:7b",
+  "exaone3.5:7.8b","aya-expanse:8b","tulu3:8b","olmo2:7b","mistral:7b-instruct","internlm2:7b","deepseek-r1:8b",
+  "nemotron-mini:latest","command-r7b:latest","falcon3:7b","MichelRosselli/bonsai-27b:latest","phi4:latest"
+ ],
+ "hot_lane_gguf_llama_server": {
+  "_dir": "C:/llama_models/moe_bench",
+  "Ministral-3-8B-Instruct-2512-Q4_K_M": {"ngl": 99, "ncmoe": 0, "note": "dense, fits"},
+  "gemma-4-E4B-it-Q4_K_M": {"ngl": 99, "ncmoe": 0, "note": "dense small, being downloaded"},
+  "Ministral-3-14B-Instruct-2512-Q4_K_M": {"ngl": 99, "ncmoe": 0, "note": "dense 7.7 GB, being downloaded"},
+  "gemma-4-26B-A4B-it-UD-Q4_K_M": {"ngl": 99, "ncmoe": 20, "note": "MoE, 9.2 GB VRAM at ncmoe 20 (F-5577-ish sweep)"},
+  "Qwen3.6-35B-A3B-Q4_K_M": {"ngl": 99, "ncmoe": 30, "note": "MoE, 8.0 GB VRAM at ncmoe 30"},
+  "gpt-oss-20b-MXFP4": {"ngl": 99, "ncmoe": null, "note": "MoE, ncmoe to be found by sweep"},
+  "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M": {"ngl": 99, "ncmoe": null, "note": "MoE coder, ncmoe to be found by sweep"}
+ },
+ "cuda_path_prefix": "C:/Users/USER/AppData/Local/Programs/Ollama/lib/ollama/cuda_v12",
+ "done_so_far": "coding bank (code_bench.py): qwen3.5:9b 7/15, gemma4:12b 13/15, phi4 11/15, bonsai-27b 9/15 (Ollama); Qwen3.6-35B 15/15, Gemma26B 14/15, Ministral-8B 9/15 (llama-server/CPU)"
+}

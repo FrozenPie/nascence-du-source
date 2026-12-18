@@ -85,13 +85,6 @@ blob = "x" * 12000
 check("an unbroken run with no space is still chunked (last resort) and loses nothing",
       sum(b - a for a, b in sn._chunk_session(blob)) == 12000 and all(b - a <= 5000 for a, b in sn._chunk_session(blob)))
 
-# ---------------------------------------------------------------- [3] pick
-print("[3] _pick_chunks")
-check("under the cap -> all", sn._pick_chunks(2, 3) == [0, 1] and sn._pick_chunks(3, 3) == [0, 1, 2])
-check("24 chunks, cap 3 -> first, middle, last", sn._pick_chunks(24, 3) == [0, 12, 23])
-check("5 chunks, cap 3 -> 0, 2, 4", sn._pick_chunks(5, 3) == [0, 2, 4])
-check("cap 1 -> first", sn._pick_chunks(9, 1) == [0])
-
 # ---------------------------------------------------------------- [4] sitting spans
 print("[4] _sitting_spans / _sub_session")
 sits = [{"encounter_id": f"e{i}", "pass": 0, "chars": c} for i, c in enumerate([100, 50, 80])]
@@ -141,11 +134,11 @@ with isolate(also=[(sn, ["_CHUNK_LOG", "STUDY_DIR"])], db="empty") as lab_dir:
     passage = "\n".join(sit_texts)
     n_chunks = len(sn._chunk_session(passage))
     out = asyncio.run(sn.write_or_revise(None, [], "The Book of Rivers", passage, session=session))
-    check(f"{n_chunks} chunks in the session, capped at {sn._MAX_NOTES_PER_SESSION} notes",
-          n_chunks > sn._MAX_NOTES_PER_SESSION and out["chunks_total"] == n_chunks and out["chunks_made"] == sn._MAX_NOTES_PER_SESSION
-          and out["capped"] and len(out["notes"]) == sn._MAX_NOTES_PER_SESSION and out["action"] == "new")
+    check(f"{n_chunks} chunks in the session, one note each (D-1367, no cap)",
+          n_chunks > 3 and out["chunks_total"] == n_chunks and out["chunks_made"] == n_chunks
+          and len(out["notes"]) == n_chunks and out["action"] == "new")
     check("every compose call was handed <=5000 characters, none cut mid-word",
-          len(seen_prompts) == sn._MAX_NOTES_PER_SESSION and all(len(x) <= 5000 for x in seen_prompts)
+          len(seen_prompts) == n_chunks and all(len(x) <= 5000 for x in seen_prompts)
           and all(x == x.strip() and x.endswith(".") for x in seen_prompts))
     fm = [frontmatter(o) for o in out["notes"]]
     for f in fm:
@@ -159,8 +152,8 @@ with isolate(also=[(sn, ["_CHUNK_LOG", "STUDY_DIR"])], db="empty") as lab_dir:
     check("the first note saw only the opening sitting(s), not the whole stretch's four", 1 <= first_sittings < 4)
     log_rows = [json.loads(l) for l in (lab_dir / "study_note_chunking_log.jsonl").read_text(encoding="utf-8").splitlines()]
     check("chunking log row: chunks_total, capped, notes, seen_share",
-          len(log_rows) == 1 and log_rows[0]["capped"] is True and log_rows[0]["notes"] == 3
-          and log_rows[0]["chunks_total"] == n_chunks and 0.0 < log_rows[0]["seen_share"] < 1.0 and log_rows[0]["sittings"] == 4)
+          len(log_rows) == 1 and log_rows[0]["capped"] is False and log_rows[0]["notes"] == n_chunks
+          and log_rows[0]["chunks_total"] == n_chunks and 0.99 < log_rows[0]["seen_share"] <= 1.0 and log_rows[0]["sittings"] == 4)
 
     print("[6] short session unchanged")
     seen_prompts.clear()

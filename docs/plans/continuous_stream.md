@@ -5,16 +5,16 @@
 > Rail A+B wired in `nodes/inner_monologue_node.py` (drive controller replaces the clock gap for
 > both in-train and idle pacing, gated by grounding via `core/stream_drive.would_gap()`) · Phase 0
 > shadow instrument (`core/stream_drive.py`) stays live and keeps logging post-flip · D-0001 (GO,
-> 2026-08-23) + D-0074 (Travis's approval, 2026-08-28) both ruled · flag itself is not yet flipped
-> `True` in production — that is a separate, deliberate operational step · plan→research→plan
+> 2026-08-23) + D-0074 (Travis's approval, 2026-08-28) both ruled · flag `CONTINUOUS_STREAM` flipped
+> `True` 2026-08-29 (PB-5 audit 2026-11-30: header line was stale) · plan→research→plan
 > complete · 2026-07-04
 
 ```plan-state
 stage: live
-phase: Phase 1 (Rail A+B, drive-based pacing) live since 2026-08-29; D-0104 (2026-08-31) further loosened pacing ceilings; both post-change defeater re-checks found no circling/repetition rise
-verified: 2026-11-18
-evidence_read: 2026-10-18
-next: J-4352: design the flag-gated llama-server lane and bring the founder the go/no-go; J-4353: close the lab leaks first
+phase: Phase 1 (Rail A+B) live since 2026-08-29; D-0104 loosened ceilings, defeater re-checks clean. Rail C built shadow-only, pools_v 5 once J-6171 merges (4 before), no live flip until the D-0473 bar (21 of 30) is met; llama-server move parked by D-1324 (D-0862(2) stands). A live Rail C flip must be checked against 'world answers, never leads' first
+verified: 2026-12-15
+evidence_read: 2026-12-14
+next: Travis fills the blind 15-row sheet (J-6170); then decide frontier-pool repair in shadow or leave Rail C. J-6171 (pick carried whole) built, merge pending.
 cluster: 7
 ```
 
@@ -27,7 +27,20 @@ cluster: 7
 
 ---
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-15
+- **2026-12-15** (F-7262): J-6171 built (F-7262): Rail C carries every pool candidate and the pick whole, and life_events answer lines are written whole. Commit 34b189ae on branch jobrun/J-6171, merge pending. New shadow rows are pools_v 5; a later draw must not filter on pools_v 4. Shadow only, nothing flipped. J-6170 (Travis's blind sheet) is unaffected.
+
+- **2026-12-14** (F-7205): J-6027 (2026-12-14, Du down): gemma-4-26B second judge over 30 pools_v 4 double_repeat picks (seed 6027), Claude's rubric. D-0473 bar 21/30 missed: 18/30 strict (thinking off); 16 pass of 26 graded, 4 ungraded, so at most 20/30 (thinking on). Frontier 6 of 15, other pools 12 of 15 (F-7205). Picks are cut at 160/300 chars on the way (F-7206, J-6171). Travis's 15 calls are open (J-6170). No live flip.
+- **2026-12-12** (F-7072): J-6027 prepared: seeded 30-pick draw and Travis's blind 15-row sheet (docs/reviews/J-6027_rail_c_sheet_for_travis.md, branch jobrun/w5-lab-negatives). 143 pools_v 4 rows, 83 distinct picks, 0 picks flagged feeds_loop. Second-family judge and Travis's calls still owed; no live flip.
+
+- **2026-12-08** (F-6585): [2026-12-08] Build and reading-pool verification are DONE (F-6585): nothing left to code. Left for later: (1) model / non-Claude re-judge of at least 15 pools_v 4 double_repeat picks (37 exist, 30 distinct texts; founder or a benchmarked second-family seat, D-0985); show him that frontier rows 1 and 10 of J-3337 still pass the check and row 4 is now rejected. (2) Restart: none is owed for 48ec1032, Du already writes pools_v 4 rows (last seen 2026-12-08); a restart is only needed if the re-judge leads to a retune.
+- **2026-11-30**: PB-5 2026-11-30: header status line fixed (CONTINUOUS_STREAM True since 2026-08-29); J-4525 released after 10 days with no output
+
+- **2026-11-30** (F-6070): J-4721 live read: pools_v 4 rows exist (197); index filter held on 37 reading candidates; frontier concreteness check is loose (abstract questions like 'Is fear only a silence?' pass). Non-Claude re-judge of 15 picks still owed (D-0985, founder or second-family seat).
+- **2026-11-27** (F-5862): J-4616 hot lane llama vs ollama on varied system prompts: no idle speed gain (paired drop median -0.04 s fwd, -0.36 s rev vs +0.5 s bar), parse 100/100, no quality loss seen; founder go/no-go opened.
+
+- **2026-11-21** (F-5420): J-4600 (F-5420): Rail C pool repair 2 built in shadow on branch jobrun/J-4600 (commit a65ba13d): cooled rows log the would-be pick, index/stock-letter passages rejected, theme check on every pool, POOLS_V 3. Restart-gated.
+- **2026-11-21** (F-5381): J-3337 (2026-11-21): Rail C double_repeat shadow read. 98 rows in 6.4 days but 83 cooldown-blocked, so 15 evaluable picks: hand-judged 5 pass / 4 borderline / 6 fail (below the 70 percent bar), pick feeds_loop 0 of 15, frontier candidates 57.5 percent loop-feeding, feeds_loop check seemingly frontier-only; repeat_record 206 of 206 recompute clean. Stage 1 NOT proposed. F-5381..F-5384, docs/reviews/J-3337_double_repeat_shadow_read.md; repair build J-4600, 30-pick re-read J-4601.
 
 - **2026-11-18** (F-5104): J-2676 hot-lane prefix-cache lab run (Du down): llama-server beat ollama :11433 by 0.84 s median per idle call interleaved (1.06 b2b), 11 s per human chain; D-0529's >=0.5 s bar met, own pre-reg P1 >=1.0 s missed by 0.16 s; most gain is decode speed 37.2 vs 29.9 tok/s. No live switch. Lab doc docs/lab/hot_lane_prefix_cache_lab_2026-11-18.md. Live-store leak from the human-cycle capture found (F-5105).
 - **2026-11-14**: J-3335: Rail C shadow double_repeat trigger built (worktree commit 7d3e9dc1, restart-gated, shadow-only); reader is J-3337.
@@ -57,12 +70,10 @@ cluster: 7
   exist and are legitimate, just weren't wired the way the fabricated section claimed).
 
 ### What we need
-Nothing open. Phase 2 (Rail C — functional gap: grounding-injection + re-seed once redundancy
-climbs) and Phase 3 (Rail D.4 temperature kick) remain un-started per the design's own §5 build order.
+A non-Claude or founder re-judge of 15 pools_v 4 double_repeat picks before Rail C can be proposed live. Phase 2 (Rail C) is built shadow-only; Phase 3 (temperature kick) is not started.
 
 ### What we're doing next
-No queued work; watching only continues via the still-live Phase 0 shadow log. No ledger activity
-since F-0718 (2026-09-03).
+J-4721 (re-judge), J-4601, J-5682 (llama-server capability).
 
 ---
 

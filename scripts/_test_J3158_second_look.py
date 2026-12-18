@@ -33,6 +33,7 @@ cl._HOLDRATE_LOG = DATA / "commitment_holdrate.jsonl"
 cl._SECOND_LOOK_LOG = DATA / "commitment_second_look_shadow.jsonl"
 cl._ATTEMPTS_LOG = DATA / "commitment_attempts_shadow.jsonl"
 dw.STORE = DATA / "logs" / "done_when.jsonl"
+dw.SHADOW_LOG = DATA / "logs" / "done_when_second_call_shadow.jsonl"   # J-6167: a formed stand fires the second call
 store._embed = lambda s: None                  # same as a real embedding failure -> the Jaccard fallback branch
 cl._stakes = lambda c, event: None             # satisfaction.record / sitting.note_difficulty write live stores
 

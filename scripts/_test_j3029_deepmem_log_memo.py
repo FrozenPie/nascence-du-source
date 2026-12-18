@@ -37,6 +37,8 @@ assert ROOT in Path(core.__file__).resolve().parents, core.__file__
 
 import urllib.request  # noqa: E402
 from core import profile, scholar  # noqa: E402
+import os
+os.environ["NASCENCE_HOT_LLAMA"] = "0"   # J-5914: this test fakes the ollama shape; do not follow the live engine file
 
 FAILS = []
 
@@ -198,7 +200,10 @@ check("peek feeds the cooldown gate", "or _dmemo_free) and len(_bq) > 12" in blk
 check("lookup before the call, caller passed", blk.index('_dmemo(_bq, "monologue")') < blk.index('_idle_off(_dsch, _bq, "monologue")'))
 check("cooldown restarted only for a real call", "if not _dm_reused:" in blk
       and blk.index("if not _dm_reused:") < blk.index("self._last_deepmem_ts = time.time()   # a reused"))
-check("seed text and feed log untouched", "WHAT YOU ALREADY KNOW ABOUT THIS (rising from your own deep memory" in blk
+part = (ROOT / "nodes" / "idle_thought" / "seed_part_deep_memory.py").read_text(encoding="utf-8")
+check("seed text and feed log untouched", "WHAT YOU ALREADY KNOW ABOUT THIS (rising from your own deep memory" in part
+      and "seed_parts.append(self._flow_deep_memory(_dm[1], _bq" in blk
+      and "import seed_part_deep_memory" in src
       and "[deep-memory] fed his thinking on" in blk)
 reset()
 scholar.consult_sync(Q)

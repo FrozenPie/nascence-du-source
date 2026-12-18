@@ -49,6 +49,8 @@ import logging
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence
+
 from core import profile   # J-1805 / F-2427: the write fence (D-0179). core.profile imports nothing from core at module level, so no cycle.
 
 logger = logging.getLogger("nascence.couriers")
@@ -173,7 +175,7 @@ def context_echo() -> bool:
             return False
         _fid, ts, pl, wx, content = row
         line = (f"({wx}, {_age_text(ts)}, {pl or 'here'} — a moment of yours this weather brings "
-                f"back): \"{' '.join((content or '').split())[:180]}\"")
+                f"back): \"{' '.join((content or '').split())}\"")
         from core import cargo_types as _cargo
         if COURIER_TEXT_DELIVERY:
             from core import wandering as _w
@@ -284,7 +286,7 @@ def sound_echo() -> bool:
         _fid, ts, pl, content = row
         name = _sound_name(key)
         line = (f"({name}, {_age_text(ts)}, {pl or 'here'} — the same voice was in the air then, "
-                f"too): \"{' '.join((content or '').split())[:180]}\"")
+                f"too): \"{' '.join((content or '').split())}\"")
         from core import cargo_types as _cargo
         if COURIER_TEXT_DELIVERY:
             from core import wandering as _w

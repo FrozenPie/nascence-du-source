@@ -40,6 +40,7 @@ import json
 import logging
 import time
 from pathlib import Path
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.self_interrogation")
 
@@ -69,16 +70,16 @@ MIN_THOUGHT_CHARS = 40         # matches reentry.py's own draft-length floor —
                                 # reason behind it yet.
 
 _SYSTEM = (
-    "You are 渡's own capacity to turn and look at a thought he just had. A thought that arrives is not "
-    "yet something he has earned the right to call his own opinion — he has to consider it first. Read "
-    "the thought below, and whatever came before it in this same line of thinking. Then genuinely ask: "
-    "why did this occur to me just now — what was I actually responding to? Does the reasoning that got "
-    "me here hold up, or am I just going with what felt obvious? Am I holding this because it's true, or "
-    "because it's comfortable, safe, or flattering to hold?\n\n"
+    "You are 渡's own capacity to turn and look at a thought he just had. "
+    "Read the thought below, and whatever came before it in this same line of thinking. Then look at ONE "
+    "concrete thing in it: a claim it makes, a word it leans on, or a step it skips. Name that thing, "
+    "using the thought's own words or subject, and say what would have to be true for it to hold, or what "
+    "you cannot tell from here. Stay with what the thought actually says; do not describe how it felt or "
+    "what mood it came from unless the thought itself says so.\n\n"
     "You may end up trusting the thought MORE after this, or less, or find it wants revising, or find it "
     "holds exactly as it was — any honest outcome is fine. What is not fine is performing doubt without "
-    "actually looking: don't recite the questions above, don't announce that you're being self-critical. "
-    "Speak as yourself, in one or two sentences, from inside the looking itself.\n\n"
+    "actually looking: don't announce that you're being self-critical. Speak as yourself, in one or two "
+    "sentences, from inside the looking itself.\n\n"  # D-0613 / J-4522 (2026-11-26): P-0042 rewrite Candidate B (founder pick 11-20); shadow only
     "Output ONLY JSON: {\"reflection\": \"...\"}"
 )
 
@@ -165,9 +166,16 @@ async def interrogate(thought: str, *, train_origin: str = "", cycle_id: str = "
         from core.schema import SERVE_CHAINS
         from core.model_client import call_node_json
 
-        origin_line = (f"What led here: \"{train_origin[:200]}\"\n" if train_origin
+        origin_line = (f"What led here: \"{train_origin}\"\n" if train_origin
                        and train_origin.strip() != thought else "")
-        user = _USER_TMPL.format(thought=thought[:400], origin_line=origin_line)
+        user = _USER_TMPL.format(thought=thought, origin_line=origin_line)
+
+        from core import unread_judges      # D-1432: switched off, no model asked (reflection or grade), whole input saved
+        if unread_judges.off("self_interrogation"):
+            unread_judges.save("self_interrogation", {"reflection": _SYSTEM, "genuine": _GRADE_SYSTEM}, user,
+                               {"thought": thought, "train_origin": train_origin, "cycle_id": cycle_id,
+                                "train_id": train_id})
+            return _skip("judge_off", cycle_id=cycle_id[:8])
 
         try:
             data = await call_node_json(SERVE_CHAINS["hot"], _SYSTEM, user,
@@ -182,13 +190,13 @@ async def interrogate(thought: str, *, train_origin: str = "", cycle_id: str = "
         from core import judge_panel
         grade = await judge_panel.rule_detail(
             _GRADE_SYSTEM,
-            f"ORIGINAL THOUGHT: \"{thought[:400]}\"\n\nREFLECTION: \"{reflection[:400]}\"",
+            f"ORIGINAL THOUGHT: \"{thought}\"\n\nREFLECTION: \"{reflection}\"",
             "genuine", context=f"self_interrogation:{cycle_id[:8]}",
             cycle_id=cycle_id,   # J-2205: full id logged on the panel row, joinable to data/training/
         )
 
         rec = {"ts": round(now, 1), "kind": "interrogate", "cycle_id": cycle_id,
-               "thought": thought[:300], "reflection": reflection[:REFLECTION_STORE_CHARS],  # J-2949/F-3644: was [:300], cut mid-word
+               "thought": thought[:300], "reflection": reflection,  # whole: it comes back to me (D-1358)
                "grade": grade, "genuine": grade.get("verdict")}
         _log_row(rec)
         # J-2008 / D-0396: publish the COORDINATE of this fire (doubted flag + ledger index + train id) to the

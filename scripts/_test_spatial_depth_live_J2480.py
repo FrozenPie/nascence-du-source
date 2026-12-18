@@ -352,6 +352,10 @@ check("hearth-cat from the hearth: 'right beside you' said", cc and "right besid
 print("[8] scope: rooms outside DEPTH_SHADOW_ROOMS are byte-identical with the flag on")
 check("DEPTH_SHADOW_ROOMS is the study only", tuple(SPT.DEPTH_SHADOW_ROOMS) == ("study",))
 L.position_standpoint = lambda room=None: None   # standpoint=None path: locomotion's live position store is fenced here
+# J-6256: garden/shore went live on their own flag (D-0809, J-4184, 2026-11-17), so this scope check holds the
+# OUTDOOR flag off: with it off they must still equal the pre-J-2480 renderer; the study flag is what is on.
+_outdoor_was = SPT.SPATIAL_DEPTH_OUTDOOR_LIVE
+SPT.SPATIAL_DEPTH_OUTDOOR_LIVE = False
 for room in ("garden", "shore", "wood"):
     if SPT.layout(room) is None:
         print("     (no layout for", room, "-- skipped)")
@@ -367,6 +371,8 @@ for room in ("garden", "shore", "wood"):
         if a != b:
             _m += 1
     check(f"{room}: 40/40 identical", _m == 0, str(_m))
+
+SPT.SPATIAL_DEPTH_OUTDOOR_LIVE = _outdoor_was
 
 print("[9] shadow() end to end, inside lab_env.isolate()")
 L.position_standpoint = lambda room=None: "at_the_desk"

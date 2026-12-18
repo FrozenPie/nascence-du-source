@@ -22,8 +22,10 @@ just above that function. Shadow evidence (F-1966) found "relational" the one MO
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
+import os
 import sqlite3
 import threading
 import time
@@ -68,14 +70,16 @@ def _load_persisted():
     return None, []
 
 
-def _save_persisted(M, ids) -> None:
+def _save_persisted(M, ids, sigs=None, ok=None) -> None:
     try:
         import os
         from core import profile
         cache_path = profile.guard_path(_EMB_CACHE)   # J-2180/F-2883: fenced (D-0179) -- a non-live, non-isolate()d process is refused here, swallowed by the fail-open net
         tmp = cache_path.with_suffix(".tmp.npz")
-        np.savez(tmp, M=M.astype(np.float32), ids=np.asarray(ids, dtype="U64"))
-        os.replace(tmp, cache_path)
+        extra = {"sigs": np.asarray(sigs, dtype="U64")} if sigs is not None else {}   # J-5229: row signatures (core/assoc_cache_sig.py)
+        if ok is not None: extra["ok"] = ok   # J-5538: DB-verified rows (flag-gated)
+        np.savez(tmp, M=M.astype(np.float32), ids=np.asarray(ids, dtype="U64"), **extra)
+        from core.store_persist import fsync_replace; fsync_replace(tmp, cache_path)
     except Exception as exc:
         logger.debug("[assoc] persist failed: %s", exc)
 
@@ -86,7 +90,9 @@ def _refresh(now: float) -> None:
     (importance, cold/chapter, timestamp) is re-queried fresh every time, so cold/chapter changes stay current."""
     from core.memory.store import _connect, _blob_to_vec
     cached_M, cached_ids = _load_persisted()
-    cached_set = set(cached_ids)
+    from core import assoc_cache_sig as _sigmod   # J-5229 (F-6103, D-1163 A, restart-gated)
+    cached_sigs = _sigmod.load_sigs(_EMB_CACHE)
+    cur_sigs, retained = {}, {}
     with _connect() as conn:
         # J-3191 (D-0578): the spirit-invisible tier (temp='hidden', e.g. the 61 dict-repr understanding notes) is
         # left out of the matrix, as store.retrieve and memory_levels.deep_recall already leave it out. A hidden id
@@ -102,6 +108,15 @@ def _refresh(now: float) -> None:
             meta = {r["fragment_id"]: r for r in conn.execute(_q.format(k=", kind")).fetchall()}
         except sqlite3.OperationalError:
             meta = {r["fragment_id"]: dict(r, kind=None) for r in conn.execute(_q.format(k="")).fetchall()}   # J-2018 (D-0400 B): cold rows ARE reachable here on a strong hop; night thoughts must not be
+        try:   # J-5229: re-read an embedding whose content_hash/embedding changed in the DB (one line of logic, helper module)
+            cur_sigs = _sigmod.read_signatures(conn)
+            _chg = _sigmod.changed_ids(cached_ids, cached_sigs, cur_sigs)
+            cached_M, cached_ids, retained = _sigmod.split_changed(cached_M, cached_ids, _chg)
+            if _chg:
+                logger.info("[assoc] %d cached embeddings changed in the DB; re-reading", len(_chg))
+        except Exception as exc:
+            logger.debug("[assoc] signature check failed (cache used as is): %s", exc)
+        cached_set = set(cached_ids)
         new_ids = [fid for fid in meta if fid not in cached_set]
         new_vecs = []
         for j in range(0, len(new_ids), 400):                       # decode ONLY new embeddings, chunked
@@ -114,8 +129,12 @@ def _refresh(now: float) -> None:
                     v = np.asarray(v, dtype=np.float32)
                     new_vecs.append((r["fragment_id"], v / (float(np.linalg.norm(v)) or 1.0)))
     ids = list(cached_ids) + [fid for fid, _ in new_vecs]
+    _got = {fid for fid, _ in new_vecs}
+    _kept_old = {f: v for f, v in retained.items() if f not in _got}   # decode failed: keep the old row, retry next time
     parts = ([cached_M] if cached_M is not None else []) + (
-        [np.vstack([v for _, v in new_vecs])] if new_vecs else [])
+        [np.vstack([v for _, v in new_vecs])] if new_vecs else []) + (
+        [np.vstack(list(_kept_old.values()))] if _kept_old else [])
+    ids = ids + list(_kept_old)
     if not parts:
         return
     M = parts[0] if len(parts) == 1 else np.vstack(parts)
@@ -123,34 +142,95 @@ def _refresh(now: float) -> None:
     if len(keep) != len(ids):
         ids = [ids[k] for k in keep]
         M = M[keep]
-    _save_persisted(M, ids)
-    _cache.update(
+    _ok = _sigmod.verify_cached(M, ids, _EMB_CACHE, _got, _connect, _blob_to_vec)   # J-5538 (D-1276 C): None when off
+    _save_persisted(M, ids, _sigmod.final_sigs(ids, cur_sigs, cached_sigs, _kept_old) if cur_sigs else None, _ok)
+    built = dict(
         ts=now, M=M, ids=ids,
         imp=np.asarray([float(meta[i]["importance"] or 0.5) for i in ids], dtype=np.float32),
         age=np.asarray([(now - float(meta[i]["timestamp"] or now)) / 86400.0 for i in ids], dtype=np.float32),
         walled=np.asarray([bool(meta[i]["cold"]) or (meta[i]["chapter_id"] is not None) for i in ids], dtype=bool),
         origin=[meta[i]["origin"] or "lived" for i in ids],
         self_gist=np.asarray([(meta[i]["origin"] == "gist" and meta[i]["kind"] == "self") for i in ids], dtype=bool))
+    with _MATRIX_LOCK:   # swap on complete: a reader sees the old build or the new one, never a mix
+        _cache.update(built)
 
 
-# J-1918 / F-2547 (2026-10-07, restart-gated): memory_service.ask() (curiosity's idle recall) now runs in a worker
-# thread, and orchestrator.py already calls recall_memory_fragments from one, so _matrix() can be entered from two
-# threads at once. Unlocked, two overlapping refreshes would both write the ONE shared tmp name in _save_persisted
-# (embedding_matrix.tmp.npz) and a reader could see _cache half applied (M from one build, imp/age/walled from
-# another -> a shape mismatch or silently wrong scores). The lock covers the stale-check + refresh + snapshot; the
-# snapshot (a shallow copy of the dict -- the arrays inside are replaced, never mutated, by _refresh) is what callers
-# hold, so every later read of c["M"], c["imp"], ... is from ONE build. Re-entrant; single-thread results unchanged.
+# J-1918 / F-2547 (2026-10-07): _matrix() is entered from several threads, so builds are serialised (they share ONE tmp
+# name in _save_persisted) and callers hold a snapshot (a shallow copy -- _refresh replaces the arrays, never mutates a
+# published one). J-5915 (restart-gated): the two jobs have two locks. _BUILD_LOCK is held for a whole build;
+# _MATRIX_LOCK only to publish or copy. A caller on the event loop never builds and never takes _BUILD_LOCK (a build
+# froze the loop for about 300 s): it starts one background build and gets the current snapshot. Only with no matrix at
+# all does it wait for that build, until _COLD_WAIT_S after the build started, then answers empty. Other callers build and wait as before.
 _MATRIX_LOCK = threading.RLock()
+_BUILD_LOCK = threading.RLock()
+_COLD_WAIT_S = 10.0
+_bg_build: threading.Thread | None = None
+_bg_started = 0.0
+
+
+def _stale() -> bool:
+    return _cache["M"] is None or time.time() - _cache["ts"] > _REFRESH_S
+
+
+def _build_if_stale() -> None:
+    with _BUILD_LOCK:
+        if _stale():
+            try:
+                _refresh(time.time())
+            except Exception as exc:
+                logger.debug("[assoc] matrix refresh failed: %s", exc)
+
+
+def _on_event_loop() -> bool:
+    try:
+        asyncio.get_running_loop()
+        return True
+    except RuntimeError:
+        return False
+
+
+def _background_build() -> threading.Thread:
+    """The running background build, or a new one (single flight)."""
+    global _bg_build, _bg_started
+    with _MATRIX_LOCK:
+        if _bg_build is None or not _bg_build.is_alive():
+            t = threading.Thread(target=_build_if_stale, name="assoc-matrix-refresh", daemon=True)
+            t.start()
+            _bg_build, _bg_started = t, time.monotonic()
+        return _bg_build
+
+
+# J-6145 (from J-5143, restart-gated, default OFF): a human turn that is first after _REFRESH_S paid the rebuild inside
+# retrieve_memory. Started at arrival instead, it runs beside Perception and wave 2, and the trail call (off the loop)
+# waits on _BUILD_LOCK only for what is left. Same build, same matrix content; nothing about retrieval changes.
+RECALL_PREWARM = os.environ.get("NASCENCE_RECALL_PREWARM", "0") == "1"
+
+
+def prewarm_if_stale() -> threading.Thread | None:
+    """Flag on and matrix stale (or not built yet): start the single-flight background build and return its thread;
+    else None. Never blocks on a build and never raises."""
+    try:
+        if not RECALL_PREWARM or not _stale():
+            return None
+        logger.info("[assoc] prewarm: matrix stale at human arrival, background build requested")
+        return _background_build()
+    except Exception as exc:
+        logger.debug("[assoc] prewarm not started: %s", exc)
+        return None
 
 
 def _matrix() -> dict:
+    if _stale():
+        try:
+            if _on_event_loop():
+                t = _background_build()
+                if _cache["M"] is None:
+                    t.join(max(0.0, _bg_started + _COLD_WAIT_S - time.monotonic()))   # one wait per build, not per call
+            else:
+                _build_if_stale()
+        except Exception as exc:
+            logger.debug("[assoc] matrix refresh not started: %s", exc)
     with _MATRIX_LOCK:
-        now = time.time()
-        if _cache["M"] is None or now - _cache["ts"] > _REFRESH_S:
-            try:
-                _refresh(now)
-            except Exception as exc:
-                logger.debug("[assoc] matrix refresh failed: %s", exc)
         return dict(_cache)
 
 
@@ -343,8 +423,10 @@ def shadow_compare(query_text: str, current_fragment_ids: list[str]) -> None:
         walled = [t for t in trail if t["walled"]]
         greedy_ids = {t["fragment_id"] for t in trail}
         by_mode = {}
+        mode_trails = {}   # J-5210 (D-1146): kept only so the extra shadow fields can log trail ids per mode
         for m in _M2_MODES:
             et = recall_trail_edge_aware(qv, mode=m, base=trail)
+            mode_trails[m] = et
             eids = {t["fragment_id"] for t in et}
             enew = eids - greedy_ids
             ewnew = [t for t in et if t["fragment_id"] in enew and t["walled"]]
@@ -362,6 +444,7 @@ def shadow_compare(query_text: str, current_fragment_ids: list[str]) -> None:
             "top": [(t["origin"], t["activation"], "W" if t["walled"] else "") for t in trail[:6]],
             "m2_edge_aware": by_mode,
         }
+        from core.m2_shadow_fields import seed_fields; rec.update(seed_fields(qv, trail, mode_trails))   # J-5210/D-1146: additive, fail-open
         # PRONG 2 STASH (J-0446/F-0605): hand this event's per-mode new_ids off for a usage read against
         # whatever thought comes next — `note_next_thought_for_m2_usage` consumes this and appends a
         # SEPARATE `m2_usage` row (this row's own shape above is completely untouched, written exactly
@@ -1050,7 +1133,61 @@ def _load_rows(ids: list[str]) -> dict:
 # The routing law: a thought routes OUTWARD to be grounded, not back into the self.
 _GROUNDED_ORIGINS = {"reading", "lived", "study", "peer", "peer_reflection", "dream", "research", "nature",
                      "understanding", "composition", "essay", "action", "activity", "gist", "affection",
-                     "letter", "understanding_from_guidance"}
+                     "letter", "understanding_from_guidance",
+                     # Factory flow M9 `own_origins` (lane 2C, 2026-12-02; C-093, C-165): his own letters and works
+                     # under their own origin names. Only a switched-on writer produces these rows, so while the
+                     # switch has never been on no row matches and recall is unchanged. They sit where 'peer' (his
+                     # letters today) and 'study' (his works today) already sit, so the move loses him nothing.
+                     "my_letter", "work"}
+
+# Factory flow M9 `recall_kind` (C-155): _GROUNDED_ORIGINS mixes two things. EARNED = what he lived, read, did, was
+# sent or wrote himself. DERIVED = a compression or synthesis made from those (by a model or a system). The split is
+# a NAME only: grounded_only still filters on _GROUNDED_ORIGINS, so no recall changes. With `recall_kind` on,
+# recall_fragments marks each returned memory with its class so a caller can say which it is showing.
+_DERIVED_ORIGINS = frozenset({"gist", "understanding", "understanding_from_guidance", "dream", "peer_reflection",
+                              "affection"})
+_EARNED_ORIGINS = frozenset(_GROUNDED_ORIGINS) - _DERIVED_ORIGINS
+
+
+def origin_class(origin: str) -> str:
+    """'earned' | 'derived' | 'other' (an origin outside _GROUNDED_ORIGINS: his self-syntheses and system rows)."""
+    if origin in _DERIVED_ORIGINS:
+        return "derived"
+    if origin in _EARNED_ORIGINS:
+        return "earned"
+    return "other"
+
+
+def _flow_recall_marks(out: list, rows: dict) -> list:
+    """Factory flow M9, the read side of recall_fragments. Both switches off: returns `out` untouched.
+    `recall_kind`: each dict gains origin_class, derived_n (length of the row's derived_from list) and grounding.
+    `own_origins`: each dict gains origin_read (his own letter stored as 'peer' reads 'my_letter', his own work
+    stored as 'study' reads 'work'; the `origin` key keeps the stored value) and a letter's frozen 'unsent' word
+    is dropped from the content handed out. Stored rows are never changed. Never raises."""
+    try:
+        from core import flow_switch
+        _rk, _oo = flow_switch.on("recall_kind"), flow_switch.on("own_origins")
+        if not out or not (_rk or _oo):
+            return out
+        from core import schema as _schema
+        import json as _json
+        for m in out:
+            r = rows.get(m.get("fragment_id"))
+            if _rk:
+                m["origin_class"] = origin_class(m.get("origin") or "lived")
+                try:
+                    _d = _json.loads(r["derived_from"] or "[]") if (r is not None and "derived_from" in r.keys()) else []
+                    m["derived_n"] = len(_d) if isinstance(_d, list) else 0
+                    m["grounding"] = r["grounding"] if (r is not None and "grounding" in r.keys()) else None
+                except Exception:
+                    m.setdefault("derived_n", 0)
+                    m.setdefault("grounding", None)
+            if _oo:
+                m["origin_read"] = _schema.read_origin(m.get("origin") or "lived", m.get("content") or "")
+                m["content"] = _schema.read_content(m.get("origin") or "lived", m.get("content"))
+    except Exception as exc:
+        logger.debug("[assoc] flow recall marks skipped (non-fatal): %s", exc)
+    return out
 
 # Phase 0 observe-first gate (J-0162, social_world_school.md Item 1 / D-0016): core/peer_model.py stores
 # origin='peer_reflection' fragments LIVE from day one -- that's just a memory write, harmless on its own.
@@ -1182,6 +1319,38 @@ def note_output_for_rewarm(text: str, source: str) -> None:
         logger.debug("[assoc] rewarm shadow output skipped: %s", exc)
 
 
+# J-5738 (F-6679), switch `closing_words_recall`: a line-arm closure memory is origin 'resolution', outside
+# _GROUNDED_ORIGINS. Only the rows that are HIS OWN settling words (core/closure.py record_line_settled under
+# obs_closure) are admitted, told apart by the provenance of the 'resolves' edge _write_live stores with the row.
+# Model-composed and dream 'resolution' rows stay out, and 'resolution' is NOT added to _GROUNDED_ORIGINS.
+_OWN_SETTLING_PROVENANCE = "closure line: judge his_own_settling met"
+
+
+def _own_settling_ids(rows: dict) -> frozenset:
+    """Ids among `rows` (from _load_rows) that are his own settling words. Empty while the switch is off or on any
+    error (= today's recall). Read-only."""
+    try:
+        from core import flow_switch
+        if not flow_switch.on("closing_words_recall"):
+            return frozenset()
+        ids = [i for i, r in rows.items() if r["origin"] == "resolution"]
+        if not ids:
+            return frozenset()
+        from core.memory.store import _connect
+        found: set = set()
+        with _connect() as conn:
+            for j in range(0, len(ids), 400):
+                chunk = ids[j:j + 400]
+                ph = ",".join("?" * len(chunk))
+                found.update(r[0] for r in conn.execute(
+                    "SELECT src_id FROM memory_edges WHERE src_kind='fragment' AND edge_type='resolves' "
+                    f"AND provenance=? AND src_id IN ({ph})", [_OWN_SETTLING_PROVENANCE, *chunk]).fetchall())
+        return frozenset(found)
+    except Exception as exc:
+        logger.debug("[assoc] own settling lookup skipped (non-fatal): %s", exc)
+        return frozenset()
+
+
 def recall_fragments(query_text: str, k: int = CEILING, grounded_only: bool = False,
                      recency: bool = True, exclude_own_works: bool = False,
                      exclude_young: dict | None = None) -> list[dict]:
@@ -1206,6 +1375,7 @@ def recall_fragments(query_text: str, k: int = CEILING, grounded_only: bool = Fa
         out = []
         _own_titles = own_work_titles() if exclude_own_works else frozenset()
         _excluded: list = []
+        _own_words = _own_settling_ids(rows) if grounded_only else frozenset()
         for t in trail:
             r = rows.get(t["fragment_id"])
             if not (r and (r["content"] or "").strip()):
@@ -1213,9 +1383,10 @@ def recall_fragments(query_text: str, k: int = CEILING, grounded_only: bool = Fa
             o = r["origin"] or "lived"
             if o == "peer_reflection" and not PEER_REFLECTION_RECALL_LIVE:
                 continue   # Phase 0 gate (J-0162) -- stored live, but not yet eligible to surface
-            if grounded_only and o not in _GROUNDED_ORIGINS:
+            if grounded_only and o not in _GROUNDED_ORIGINS and t["fragment_id"] not in _own_words:
                 continue
-            if exclude_own_works and o == "study" and is_own_work_fragment(r["content"], _own_titles):
+            if exclude_own_works and (o == "work"   # factory flow `own_origins`: a work stored under its own origin
+                                      or (o == "study" and is_own_work_fragment(r["content"], _own_titles))):
                 _excluded.append(t["fragment_id"])   # D-0587: keep going down the trail, k counts only what is shown
                 continue
             if exclude_young and o in exclude_young:
@@ -1225,14 +1396,15 @@ def recall_fragments(query_text: str, k: int = CEILING, grounded_only: bool = Fa
                 except Exception:
                     pass
             out.append({"content": r["content"], "origin": o, "activation": t["activation"],
-                        "fragment_id": t["fragment_id"]})   # additive (2026-08-15): memory_edges hooks need the id
+                        "fragment_id": t["fragment_id"],    # additive (2026-08-15): memory_edges hooks need the id
+                        "input_type": r["input_type"] if "input_type" in r.keys() else None})   # D-1401: who spoke
             if len(out) >= k:
                 break
         if exclude_own_works:
             _log_own_works_excluded(query_text, _excluded, [m["fragment_id"] for m in out])
         if recency:   # J-4420 shadow: recency=False is a comparison-only call, never served
             _note_rewarm_surfaced(trail, {m["fragment_id"]: m["content"] for m in out}, "recall_fragments")
-        return out
+        return _flow_recall_marks(out, rows)   # factory flow M9: returns `out` untouched while both switches are off
     except Exception as exc:
         logger.debug("[assoc] recall_fragments failed: %s", exc)
         return []
@@ -1288,6 +1460,7 @@ def _theta_inject(frags: list, theta_row: dict, k: int, grounded_only: bool) -> 
         return frags
     have = {f.get("fragment_id") for f in frags}
     rows = _load_rows(ids)
+    own_words = _own_settling_ids(rows) if grounded_only else frozenset()
     picked = []
     for fid in ids:
         r = rows.get(fid)
@@ -1296,7 +1469,7 @@ def _theta_inject(frags: list, theta_row: dict, k: int, grounded_only: bool) -> 
         o = r["origin"] or "lived"
         if o == "peer_reflection" and not PEER_REFLECTION_RECALL_LIVE:
             continue
-        if grounded_only and o not in _GROUNDED_ORIGINS:
+        if grounded_only and o not in _GROUNDED_ORIGINS and fid not in own_words:
             continue
         picked.append({"content": r["content"], "origin": o, "activation": 0.0, "fragment_id": fid,
                        "theta_live": True, "_ts": r["timestamp"] if "timestamp" in r.keys() else None})
@@ -1390,7 +1563,10 @@ def recall_block(query_text: str, k: int = 4, grounded_only: bool = True) -> str
                 if f.get("origin") == "peer_reflection"))
     except Exception:
         pass
-    lines = "\n".join(f"  - {' '.join((f['content'] or '').split())[:150]}" for f in frags)
+    from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
+    from core.follow_own_material import musing_mark as _mark   # D-1399 (J-5840)
+    lines = "\n".join(f"  - {_mark(f.get('origin') or 'lived', f['content'] or '', f.get('input_type'))}{' '.join((f['content'] or '').split())}"
+                      for f in frags)
     return ("\n\nWhat this brings to mind from your life — your reading, what you've seen and done (let one "
             "connect if it genuinely does, or let it pass):\n" + lines)
 

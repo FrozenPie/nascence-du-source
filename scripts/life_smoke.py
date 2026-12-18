@@ -247,6 +247,10 @@ def at(month: int, hour: int, year: int = 2026) -> float:
 
 rows = life.rows()
 hh, mp, bat = rows["hedgehog"], rows["morepork"], rows["long_tailed_bat"]
+# J-5431 (F-6369): the dusk hour is asked of the clock, not fixed at 20:00. Under the real-site sky (SKY_MODE live,
+# from SKY_CUTOVER_TS) the mid-December sun sets near 21:06, so 20:00 is still "day" and the bat (day 0.0) is absent.
+dusk_h = next((h for h in (19, 20, 21, 22) if life._phase(at(12, h)) == "dusk"), 20)
+print("    December dusk hour per world_clock:", dusk_h)
 print("\n[1] presence curves (hedgehog, garden) — activity at 23:00 by month")
 acts = {m: life.activity(hh, "garden", at(m, 23)) for m in range(1, 13)}
 print("   ", {m: round(a, 2) for m, a in acts.items()})
@@ -257,14 +261,21 @@ check(life.activity(hh, "garden", at(12, 13)) < life.PRESENT_AT, "absent at 13:0
 print("\n[2] active hours")
 check(life.activity(mp, "wood", at(12, 23)) >= life.PRESENT_AT, "morepork present in the wood at night")
 check(life.activity(mp, "wood", at(12, 13)) == 0.0, "morepork absent by day")
-check(life.activity(bat, "wood", at(12, 20)) >= life.PRESENT_AT, "bat present at dusk (Dec, 20:00)")
+check(life.activity(bat, "wood", at(12, dusk_h)) >= life.PRESENT_AT, f"bat present at dusk (Dec, {dusk_h}:00)")
 check(life.activity(bat, "wood", at(7, 20)) == 0.0, "bat absent in July")
 check(life.activity(bat, "wood", at(12, 13)) == 0.0, "bat absent at noon")
 
 print("\n[3] light_at + dark adaptation")
 S.state["location"] = "garden"
-day, dusk, night = (life.light_at("garden", now=at(12, 13))["value"], life.light_at("garden", now=at(12, 20))["value"],
+import os as _os
+_floor_was = _os.environ.get("NASCENCE_TWILIGHT_FLOOR")
+_os.environ["NASCENCE_TWILIGHT_FLOOR"] = "1"   # J-5449: real dusk is only brighter than night with the floor on
+day, dusk, night = (life.light_at("garden", now=at(12, 13))["value"], life.light_at("garden", now=at(12, dusk_h))["value"],
                     life.light_at("garden", now=at(12, 23))["value"])
+if _floor_was is None:
+    _os.environ.pop("NASCENCE_TWILIGHT_FLOOR", None)
+else:
+    _os.environ["NASCENCE_TWILIGHT_FLOOR"] = _floor_was
 print("    day", day, "dusk", dusk, "night", night)
 check(day > dusk >= night, "day > dusk >= night")
 st = SL._st()
@@ -333,7 +344,7 @@ check(led.get("hedgehog", {}).get("sightings", 0) >= 1, "sightings landed in the
 S.state["location"] = "wood"
 life._load()["dark"] = {"since": 0.0, "place": "wood", "adapt": 0.5}
 _r.seed(3)
-bl = [life.look_answer("the bat", "wood", at(12, 20)) for _ in range(40)]
+bl = [life.look_answer("the bat", "wood", at(12, dusk_h)) for _ in range(40)]
 seen = [l for l in bl if "not a bird" in l or "flicker" in l]
 print("    bat at dusk (40 looks):", len(seen), "sightings; e.g.", (seen[0][:90] if seen else "none"))
 check(seen and not any("long-tailed bat" in l for l in seen), "bat rendered feature-first, never named before learning")
@@ -571,7 +582,17 @@ check(gst["plants"]["sb_flower"]["pests"] == 0 and not gst["plants"]["sb_flower"
 check(sum(1 for e in eff if e["what"] == "ate_strawberries") <= 3, "at most one berry raid a night (J-0553)")
 traces = json.loads(WT._TRACES_F.read_text(encoding="utf-8")) if WT._TRACES_F.exists() else {}
 check(any(t.get("type") in ("possum_damage", "possum_droppings") for t in traces.values()), "a findable trace was left")
-tl = GL.look("the old tree")
+# J-5431: garden_life.look reads the damage at the wall clock (tree_damage_line fades it after 10 days), and the
+# simulated nights above are fixed at 15-17 Nov 2026, so from 27 Nov 2026 on the real clock the damage had "faded"
+# before the look. The look is taken on the simulated morning after the last night instead.
+import types as _types
+_lm_time = LM.time
+_sim_now = at(11, 22) + 2 * 86400 + 10 * 3600
+LM.time = _types.SimpleNamespace(time=lambda: _sim_now)
+try:
+    tl = GL.look("the old tree")
+finally:
+    LM.time = _lm_time
 print("    tree look:", tl[:170])
 check("stripped" in tl, "the look at the tree shows the damage, never told")
 # the trap

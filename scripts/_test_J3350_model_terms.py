@@ -68,9 +68,9 @@ else:
     check("frontier file is the temp one", (tmp / "frontier.json").exists())
 
 # ledger shadow
-es.MODEL_TERMS_LEDGER = True
+es.MODEL_TERMS_LEDGER = True   # explicit; the source default is also True since D-1349
 es._MODEL_TERMS_SHADOW = tmp / "model_terms_shadow.jsonl"
-check("flag default is False in source", "MODEL_TERMS_LEDGER = False" in (ROOT / "core" / "epistemic_state.py").read_text(encoding="utf-8"))
+check("flag is on in source (D-1349)", "MODEL_TERMS_LEDGER = True" in (ROOT / "core" / "epistemic_state.py").read_text(encoding="utf-8"))
 Frag = lambda origin, content, it=None: types.SimpleNamespace(origin=origin, content=content, input_type=it, label="")
 def run(frags, raw=Q2, conf=0.8):
     st = types.SimpleNamespace(raw_input=raw, memory_fragments=frags, cycle_id="cyc1", input_type="internal",

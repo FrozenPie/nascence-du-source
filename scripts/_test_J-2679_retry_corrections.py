@@ -87,16 +87,15 @@ assert REJECTED in tail and MARK not in tail            # suffix stripped, corre
 many = ["c%d %s" % (i, "x" * 400) for i in range(9)]
 state.critic = CriticOutput(approved=False, confidence=0.9, identity_consistent=False, corrections=many)
 t2 = node._build_prompt(state)[len(p_first):]
-assert t2.count("\n  - c") == rn.RETRY_CORRECTIONS_CAP
-assert all(len(l) <= rn.RETRY_CORRECTION_CHARS + 6 for l in t2.splitlines() if l.startswith("  - "))
+assert all(f"  - {c}" in t2 for c in many)               # J-5804: every reason, whole
 state.reflection = ReflectionOutput(draft="y" * 5000, confidence=0.5, needs_more_memory=False,
                                     emotionally_aligned=True)
 t3 = node._build_prompt(state)[len(p_first):]
-assert "y" * rn.RETRY_DRAFT_CAP in t3 and "y" * (rn.RETRY_DRAFT_CAP + 1) not in t3
+assert "y" * 5000 in t3
 state.reflection = None                                  # no stored draft at all: still names the reasons
 t4 = node._build_prompt(state)[len(p_first):]
 assert BLOCK_HEAD in t4 and "The draft that was sent back" not in t4
-print("[3] ok: block carries the rejected draft (suffix stripped) and the corrections, capped")
+print("[3] ok: block carries the rejected draft (suffix stripped) and the corrections, whole")
 
 # [4] flag off -> byte-identical
 state.reflection = ReflectionOutput(draft=REJECTED + "\n[Corrections required: " + "; ".join(CORR) + "]",

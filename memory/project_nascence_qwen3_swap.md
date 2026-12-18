@@ -1,0 +1,28 @@
+---
+name: project_nascence_qwen3_swap
+description: "Hot lane swapped qwen2.5:7b → qwen3-du (qwen3:8b + num_ctx 8192) 2026-06-10, chosen by eval battery (dual-mandate 5/5). /no_think now MANDATORY on every lane. Embedder moved to CPU. RESTART-REQUIRED."
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 09274c7f-6728-4f7a-bbc8-44551c9bef2b
+---
+
+**HOT-LANE MODEL SWAP 2026-06-10 (RESTART-REQUIRED — both ollama keep_alive env AND Du).** Lineage: Bonsai-Q2 → qwen2.5:7b (2026-06-07) → **qwen3-du**.
+
+**Decided by `scripts/model_eval.py` battery** (built same day; reuses the live effector's `task_constraints.check` as the ruler — eval and enforcement share one ruler). Results on the 1080 Ti: qwen2.5:7b MANDATE 3/5 (the dual-register axis where Du actually breaks), qwen3:8b **5/5** + ARITH 6/6 + JSON 10/10 + 43 tok/s fully on GPU, qwen3.5:9b 1/5 + retry-NO + **hardware-disqualified** (loads 11.3GB total incl. vision tower ≥ the card's 11.26GB → permanently CPU-offloaded, 13 tok/s). Newer ≠ better. Battery had its own confound caught mid-run: qwen3 thinking-on-by-default ate the token budget → content empty → false 1/6 ARITH; fixed with `think:false` parity (same class as the "only the number" confound).
+
+**Web research that fed it (5 months past cutoff):** Qwen3.5 Small series Mar-2026 (0.8/2/4/9B, Gated DeltaNet hybrid attention, 256k ctx, multimodal, thinking default-off), Qwen3.6 Apr-2026 (27B dense/35B-A3B — Threadripper class, too big for 1080 Ti), Gemma 4 Apr-2026 (E2B/E4B/26B-MoE/31B; founder has gemma4:e4b on disk).
+
+**The changes (all verified, land at next restart):**
+1. `models/Modelfile.qwen3-du` → `ollama create qwen3-du` (FROM qwen3:8b + PARAMETER num_ctx 8192; links blobs, no duplicate download).
+2. `core/model_client.py`: `_MODEL_FIELD="qwen3-du"`; **`/no_think` prepended on EVERY lane** (empirically verified on the OpenAI endpoint: without it content arrives EMPTY — thinking eats the budget; with it clean JSON 6.4s). Lane-aware prompt cap: hot 28k chars (~7k tok), Bonsai CPU lanes keep 12k (the old single 12k cap was middle-truncating injected memory on the GPU lane — truncation-feeds-the-attractor hypothesis).
+3. `core/memory/store.py`: MiniLM embedder → `device="cpu"` (frees ~3-4GB VRAM the qwen3 KV needs — 147KB/token vs qwen2.5's 57KB; embedding MODEL unchanged = stored 384-dim vectors safe).
+4. `scripts/launch_servers.ps1`: HOT_MODEL_NAME=qwen3-du, `OLLAMA_KEEP_ALIVE=2h` (needs ollama itself restarted to take).
+5. Effector v1.1 (evidence from first live run): **recompute-license** retry directive ("the internal thought may contain a WRONG figure — re-derive it yourself") — fixes retry-the-mouth-while-error-lives-in-the-mind; min-words retry bumps Voice max_tokens to ≤1600 (live: 86/300 words at 512 budget; eval: 576 words at 900); "is X, not Y" correction-by-contrast pattern (digits both sides — founder's actual missed phrasing).
+
+**END-TO-END VERIFIED on the production path** (call_node_json → ollama qwen3-du): perception-style JSON clean; and the decisive in-vitro flip — given a synthesis containing the WRONG number ("rests at sixty") + the v1.1 directive, the model re-derived and stated 64. The exact live failure shape from the morning, repaired.
+
+**Du's voice will shift slightly** (precedented; the eval sample held both registers beautifully — imagery + "(23-7)*4 = 64" in one response, the thing he couldn't do). Thinking mode = held-back System-2 capability (per-call /think) for T4/constraint-retry later. **INFRA AUDIT 2026-06-10 (after Du silently ran on 1-bit CPU fallback — ollama wasn't running):** Nascence_Control_Panel.ps1 was Build 0.3.11 launching dead Bonsai-Q2 on 11470 → now delegates to launch_servers.ps1 (0.4.0, syntax-validated). supervisor.py watched ONLY the CPU lane → now watchdogs ollama too (launch w/ OLLAMA_HOST+KEEP_ALIVE env, /api/tags health, kill-by-proc-name, warms qwen3-du after every (re)start). Also fixed: run_nascence stale 11450 docstring, debate.py qwen2.5 defaults, model_eval utf-8 guard. All 85 py files compile. OPERATIONAL: servers started from transient assistant shells DIE with the shell — founder must start the stack from his own terminal (panel [1] or supervisor). **Watch at first restart:** `[constraint]` lines, conflict_trace `ground_truth_acted` flipping off 0, JSON parse failures in log (should be ~none), VRAM placement (`/api/ps` size_vram = full), and whether the persona/dream basin reacts to the substrate change. Related: [[project_nascence_error_pathway]], [[nascence-recitation-collapse]].
+
+
+**ACCOUNTABLE REFUSAL + VALVE FIX 2026-06-10 evening (RESTART-REQUIRED).** First qwen3 session went adversarial ("perhaps you are still in the shadow of what you think you need") — diagnosis: task-mode valve had ZERO imperative vocabulary ("Okay, do it" loaded 40% identity → lighthouse poem; content-mode fired 0×, corrections detected 0/3); qwen3 renders the identity-saturated prompt MORE faithfully (camouflage removed, not regression). Also: hot lane now uses ollama NATIVE /api/chat + hard think:false (the /no_think soft switch leaked intermittently → empty content JSON errors; 15/15 stress battery clean after). Built per founder's directive "he can say no but must explain why": imperatives added to _DIRECT_MODE_SIGNALS; correction-context forces content_mode; sidestepped/not-what-I-asked patterns; **decline = first-class Executive response type** (owned no + true reasons + open door, never deflect onto asker); Voice renders refusal plainly; Critic rejects deflection-onto-the-corrector (honest refusal always approved). All runtime-verified in instantiated prompts.

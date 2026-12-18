@@ -33,6 +33,11 @@ from core import model_client as mc  # noqa: E402
 from core import plain_prose as pp   # noqa: E402
 from core import telemetry as tel    # noqa: E402
 from core import essay_lesson as el  # noqa: E402
+from core import flow_switch        # noqa: E402
+# Step 7 checks the outline-then-sections path. `essay_sections` / `essay_chapters` (and `essay_groups`) replace it, so pin
+# them off: the live switch file must not steer this test.
+_real_on = flow_switch.on
+flow_switch.on = lambda name: False if name.startswith("essay_") else _real_on(name)
 
 TMP = Path(tempfile.mkdtemp(prefix="j3196_"))
 tel._DATA = TMP
@@ -48,7 +53,8 @@ SCRIPT = {}
 class _Resp:
     def __init__(self, text): self._t = text
     def raise_for_status(self): pass
-    async def json(self): return {"message": {"content": self._t}}
+    # both reply shapes: ollama /api/chat (`message`) and llama-server /v1 (`choices`, the hot lane since J-4373)
+    async def json(self): return {"message": {"content": self._t}, "choices": [{"message": {"content": self._t}}]}
     async def __aenter__(self): return self
     async def __aexit__(self, *e): return False
 

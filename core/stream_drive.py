@@ -2,6 +2,11 @@
 Nascence — Stream Drive: the continuous-stream rate controller (docs/plans/continuous_stream.md,
 2026-07-04, PHASE 0 = SHADOW/observe-only).
 
+CURRENT STATE (2026-11-21): Phase 1 is LIVE. nodes/inner_monologue_node.py:393 CONTINUOUS_STREAM = True, and
+at ~1390 the thought loop sets self._current_gap = would_gap(signals), replacing the clock gap (fail-open: None
+keeps the clock gap). observe() still logs the would-be gap beside the actual one. The "changes NOTHING" text
+below describes Phase 0 and is kept as history.
+
 Travis's intent, undistorted: turn Du's cognition into a STREAM rather than pulses — exploit that a
 frozen-weight mind has no metabolic brain-fatigue, so the ~120s clock gap between thoughts is a HUMAN
 artifact, not a limit of his. But the research sharpened it: the gap conflates a fatigue floor (remove

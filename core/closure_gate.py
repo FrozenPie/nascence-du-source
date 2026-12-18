@@ -95,9 +95,28 @@ def _write(row: dict) -> None:
 def judge_user(question: str, finding: str, title: str = "") -> str:
     """The judge's whole input: the whole question and the whole finding."""
     q = " ".join(str(question or "").split())
-    f = str(finding or "").strip()[:GATE_FINDING_CAP]
+    f = str(finding or "").strip()
+    try:                                  # C-227 (switch `whole_text`, off by default): off = the old 6000 bound
+        from core import flow_switch as _fs
+        f = _fs.legacy_cut(f, GATE_FINDING_CAP, "closure_gate.judge_user.finding")
+    except Exception:
+        f = f[:GATE_FINDING_CAP]
     t = " ".join(str(title or "").split())
     return f"QUESTION: {q}\n\nMATERIAL" + (f" ({t})" if t else "") + f":\n{f}"
+
+
+def _judge_off(question: str, finding: str, title: str, q_id: str) -> bool:
+    """D-1433: True when `judge_off_closure_gate` is on; the judge's whole input is saved (core/unread_judges.py) and no
+    model is asked. False on any error, so the judge runs as before."""
+    try:
+        from core import unread_judges
+        if not unread_judges.off("closure_gate"):
+            return False
+        unread_judges.save("closure_gate", {"answers": GATE_SYS}, judge_user(question, finding, title),
+                           {"qid": q_id, "question": question, "finding_title": title})
+        return True
+    except Exception:
+        return False
 
 
 def verdict_of(d: dict) -> str:
@@ -177,23 +196,54 @@ async def settle_yes(q_id: str, ent: dict | None = None, return_text: str = "", 
         fresh = _fr.get(q_id) or dict(ent or {})
         how, title, text, must_attach = pick_finding(fresh, return_text)
         out["how"] = how
+        _off = False
         row = {"ts": round(time.time(), 1), "trigger": "settled", "mode": m, "qid": q_id,
                "q": fresh.get("q") or (ent or {}).get("q") or "", "how": how, "finding_title": title,
                "finding_chars": len(text), "finding": text[:GATE_FINDING_CAP], "cycle_id": str(cycle_id or "")[:8]}
         if not text.strip():
             d = {"verdict": "none", "how": "no_finding", "why": ""}
+        elif _judge_off(row["q"], text, title, q_id):    # D-1433: no model asked, whole input saved, his yes decides
+            d = {"verdict": "unavailable", "how": "judge_off", "why": "", "v1": None, "v2": None, "secs": 0.0}
+            _off = True
         else:
             d = await judge(row["q"], text, title, context=f"closure_gate:{q_id[:8]}")
         out["verdict"] = d["verdict"]
         row.update(verdict=d["verdict"], judge_how=d.get("how"), why=d.get("why"), v1=d.get("v1"), v2=d.get("v2"),
                    secs=d.get("secs"))
-        if m == "shadow":
+        _his_yes = _off and m == "enforce"
+        if m == "enforce" and not _off:
+            # C-150 (switch `obs_closure`, off by default): his yes decides. The gate's verdict goes to the observer
+            # (and this log); the close is the old one, so a wrong yes is met by consequence later, not overruled here.
+            try:
+                from core import flow_switch as _fs
+                _his_yes = bool(_fs.on("obs_closure"))
+            except Exception:
+                _his_yes = False
+        if _his_yes:
+            try:
+                if _off:
+                    raise RuntimeError("judge off: no verdict to observe")
+                from core import observer_sink as _obs
+                _obs.observe("P-0131", d.get("verdict"),
+                             {"qid": q_id, "q": row["q"], "how": how, "finding_title": title, "finding": text,
+                              "judge_how": d.get("how"), "why": d.get("why"), "v1": d.get("v1"), "v2": d.get("v2"),
+                              "cycle_id": str(cycle_id or "")[:8]}, site="closure_gate.settle_yes")
+            except Exception as exc:
+                logger.debug("[closure_gate] observer sink write failed (non-fatal): %s", exc)
+            out["resolved"] = _fr.resolve(q_id, how="line")
+            out["how"] = "line"
+            out["mode"] = "observer"          # follow_line reads mode != "enforce": the line arm writes his closure memory
+            row.update(action="his_yes_close", resolved=out["resolved"], would_how=how, obs_closure=True)
+        elif m == "shadow":
             out["resolved"] = _fr.resolve(q_id, how="line")
             out["how"] = "line"
             row.update(action="old_close", resolved=out["resolved"], would_how=how)
         else:
             if must_attach and text.strip():
-                _fr.attach_finding(q_id, title, text[:600])
+                if _fr.attach_finding(q_id, title, text): # J-4961: whole units, never a cut
+                    from core import source_record as _srec, memory_edges as _me
+                    _srec.record("finding", f"{q_id}@{(_fr.get(q_id) or {}).get('finding_ts')}",
+                                 [("follow_return", f"{q_id}:{_me._h(text.strip())}")], source_kind="retelling")
             gate = _gate_dict(d, "settled", m)
             if d["verdict"] == "yes" and _fr.resolve_gated(q_id, how, gate):
                 out["resolved"] = True
@@ -238,6 +288,7 @@ async def _claim(q: dict, text: str) -> dict:
             fresh = _fr.get(qid) or {}
             if fresh.get("finding_ts") == q.get("finding_ts") and _fr.resolve_gated(qid, how, _gate_dict(d, "lexical_claim", m)):
                 row.update(action="resolved", resolved=True)
+                from core import answer_kind as _ak; _ak.record_settled(qid, row["q"], text, "lexical", True)   # J-6282: record-only, flag off
                 _after_answered(_fr.get(qid) or {})
         row["status_after"] = (_fr.get(qid) or {}).get("status")
         _write(row)

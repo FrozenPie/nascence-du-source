@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "runtime": "ollama",
+  "model": "gemma4:e4b",
+  "ctx": 8192
+ },
+ "model": "gemma4:e4b",
+ "think": "off",
+ "passed": 11,
+ "n": 15,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "py_parse_duration",
+   "pass": true,
+   "wall_s": 50.42,
+   "prompt_tokens": 123,
+   "completion_tokens": 1020,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import re\n\ndef parse_duration(s: str) -> int:\n    \"\"\"\n    Converts a duration string (e.g., '1h30m', '2d4h') into total seconds.\n\n    Args:\n        s: The duration string.\n\n    Returns:\n        The total duration in seconds as an integer.\n\n    Raises:\n        ValueError: If the input is empty, contains unknown units, \n                    has repeated units, or has a number without a unit.\n    \"\"\"\n    if not s:\n        raise ValueError(\"Input string cannot be empty.\")\n\n    # Regex to find patterns like (number)(unit)\n    # It captures the number (group 1) and the unit (group 2)\n    matches = re.findall(r'(\\d+)([dhms])', s)\n    \n    if not matches and s.strip():\n        # Check for cases like '123' with no unit\n        if re.fullmatch(r'\\d+', s):\n            raise ValueError(\"Number found without an associated unit.\")\n        # If it's not purely digits and no matches were found, it likely has unknown characters\n        # We rely on the loop below to catch unknown units, but this handles the 'no match' case robustly.\n        pass\n\n    units_found = set()\n    total_seconds = 0\n    \n    # Check for invalid characters that aren't part of the expected pattern\n    # We reconstruct the expected pattern string from the matches and compare it to the original.\n    reconstructed_s = \"\".join([f\"{num}{unit}\" for num, unit in matches])\n    if reconstructed_s != s:\n        # This catches cases like '1h2x' or '1h30mX'\n        # A more robust check might involve iterating through the string, but for simplicity \n        # and adherence to the regex structure, we check if the original string contains \n        # characters not accounted for by the successful matches.\n        # A simple check: if the length doesn't match, or if the remaining characters are non-empty.\n        # Since re.findall only extracts valid pairs, any leftover characters imply an error.\n        # We'll rely on the unit check below for unknown units, and assume the regex structure \n        # handles most invalid characters by omission, but we must ensure *all* characters are consumed.\n        \n        # A simple heuristic: if the sum of lengths of matched parts is less than the original length, \n        # and the original string wasn't empty, there are unparsed characters.\n        matched_length = sum(len(f\"{num}{unit}\") for num, unit in matches)\n        if matched_length < len(s):\n             # Check if the remaining characters are just invalid units/characters\n             # This is complex to do perfectly without a full parser, but we'll raise for safety.\n             # If the regex didn't consume the whole string, it's an error.\n             raise ValueError(f\"Unknown characters or format in input: {s}\")\n\n\n    for num_str, unit in matches:\n        if unit in units_found:\n            raise ValueError(f\"Repeated unit found: {unit}\")\n        \n        try:\n            value = int(num_str)\n        except ValueError:\n            # Should not happen due to \\d+ in regex, but good practice.\n         "
+  },
+  {
+   "id": "py_lru",
+   "pass": true,
+   "wall_s": 11.81,
+   "prompt_tokens": 104,
+   "completion_tokens": 617,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "from collections import OrderedDict\n\nclass LRU:\n    \"\"\"\n    Least Recently Used Cache implementation with O(1) get and put operations.\n    \"\"\"\n    def __init__(self, capacity: int):\n        if capacity < 0:\n            raise ValueError(\"Capacity cannot be negative\")\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        \"\"\"\n        Retrieves the value associated with the key. Marks the key as recently used.\n        Returns None if the key is not found.\n        \"\"\"\n        if not self.cache:\n            return None\n        if key not in self.cache:\n            return None\n        \n        # Move the accessed item to the end (most recently used)\n        value = self.cache[key]\n        self.cache.move_to_end(key)\n        return value\n\n    def put(self, key, value):\n        \"\"\"\n        Inserts or updates a key-value pair. Evicts the least recently used item \n        if capacity is exceeded.\n        \"\"\"\n        if self.capacity == 0:\n            return\n\n        if key in self.cache:\n            # Update value and mark as recently used\n            self.cache[key] = value\n            self.cache.move_to_end(key)\n        else:\n            # Check for eviction\n            if len(self.cache) >= self.capacity:\n                # Pop the first item (LRU)\n                self.cache.popitem(last=False)\n            \n            # Insert new item (it automatically becomes MRU)\n            self.cache[key] = value\n            # Explicitly move to end to ensure it's marked as MRU, though standard dict insertion does this.\n            self.cache.move_to_end(key)\n\n# Example Usage (Optional, for testing):\n# lru_cache = LRU(2)\n# lru_cache.put('a', 1)\n# lru_cache.put('b', 2)\n# print(lru_cache.get('a')) # Access 'a', order: b, a\n# lru_cache.put('c', 3)     # Evicts 'b', order: a, c\n# print(lru_cache.get('b')) # Returns None\n# lru_cache.put('b', 20)   # Update 'b', order: a, c, b\n"
+  },
+  {
+   "id": "py_merge_intervals",
+   "pass": true,
+   "wall_s": 18.58,
+   "prompt_tokens": 121,
+   "completion_tokens": 979,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def merge_intervals(iv):\n    \"\"\"\n    Merges overlapping or touching intervals in a list of [start, end] pairs.\n    Touching intervals like [1,2] and [3,4] do NOT merge; [1,3] and [3,4] do.\n    \"\"\"\n    if not iv:\n        return []\n\n    # 1. Sort the intervals based on the start time\n    # We must create a copy to avoid mutating the input list 'iv'\n    sorted_intervals = sorted(list(iv), key=lambda x: x[0])\n\n    merged = []\n    current_start, current_end = sorted_intervals[0]\n\n    for i in range(1, len(sorted_intervals)):\n        next_start, next_end = sorted_intervals[i]\n\n        # Check for overlap or touching:\n        # Overlap: next_start <= current_end\n        # Touching: next_start == current_end + 1 (since ends are inclusive integers)\n        # The problem states: \"[1,3] and [3,4] do\" merge. This implies that if the next start\n        # is less than or equal to the current end + 1, they merge.\n        # If [1,3] and [3,4] merge, the new end is max(3, 4) = 4.\n        # If [1,2] and [3,4] do NOT merge, then 3 > 2 + 1 is false, but 3 == 2 + 1 is true.\n        # Let's re-read the rule: \"[1,3] and [3,4] do\" merge. This means if next_start == current_end + 1, they merge.\n        # If [1,2] and [3,4] do NOT merge, this means if next_start == current_end + 1, they *should* merge based on the example,\n        # but the explicit exclusion contradicts this.\n\n        # Interpretation based on examples:\n        # 1. Overlap: [1, 3] and [2, 4] -> Merge to [1, 4] (next_start <= current_end)\n        # 2. Touching (Merge): [1, 3] and [3, 4] -> Merge to [1, 4] (next_start == current_end)\n        # 3. Not Merging: [1, 2] and [3, 4] -> Keep separate (next_start == current_end + 1)\n\n        # The rule seems to be: Merge if next_start <= current_end (overlap) OR if next_start == current_end (touching at endpoint).\n        # If [1, 3] and [3, 4] merge, it means next_start == current_end is a merge condition.\n        # If [1, 2] and [3, 4] do NOT merge, it means next_start == current_end + 1 is NOT a merge condition.\n\n        if next_start <= current_end:\n            # Overlap or touching exactly at the endpoint (e.g., [1,3] and [3,4])\n            current_end = max(current_end, next_end)\n        elif next_start == current_end + 1:\n            # This case represents [1,2] and [3,4]. The problem states these DO NOT merge.\n            # Therefore, we treat this as a separation point.\n            # We finalize the current interval and start a new one.\n            merged.append([current_start, current_end])\n            current_start, current_end = next_start, next_end\n        else:\n            # Gap exists (next_start > current_end + 1)\n            # Finalize the current interval and start a new one.\n            merged.append([current_start, current_end])\n            current_start, current_end = next_start, next_end\n\n    # Append the last processed interval\n    merged.append([current_start, current_end])\n\n    return merged\n"
+  },
+  {
+   "id": "py_fix_bug",
+   "pass": true,
+   "wall_s": 3.22,
+   "prompt_tokens": 111,
+   "completion_tokens": 165,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def median(xs):\n    if not xs:\n        raise ValueError(\"Input list cannot be empty\")\n    sorted_xs = sorted(xs)\n    n = len(sorted_xs)\n    if n % 2 == 1:\n        return sorted_xs[n // 2]\n    else:\n        mid1 = sorted_xs[n // 2 - 1]\n        mid2 = sorted_xs[n // 2]\n        return (mid1 + mid2) / 2.0\n"
+  },
+  {
+   "id": "py_topo",
+   "pass": true,
+   "wall_s": 11.64,
+   "prompt_tokens": 102,
+   "completion_tokens": 610,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "from collections import defaultdict, deque\n\ndef topo_order(deps):\n    \"\"\"\n    Performs a topological sort on the given dependencies.\n\n    Args:\n        deps: A dict mapping a node to a list of nodes it depends on.\n\n    Returns:\n        A list of all nodes in a valid topological order.\n\n    Raises:\n        ValueError: If a cycle is detected in the dependencies.\n    \"\"\"\n    # 1. Build graph and in-degree map\n    adj = defaultdict(list)\n    in_degree = defaultdict(int)\n    all_nodes = set(deps.keys())\n\n    # Initialize all nodes mentioned anywhere\n    for node, dependencies in deps.items():\n        all_nodes.add(node)\n        for dep in dependencies:\n            all_nodes.add(dep)\n\n    # Initialize in-degree and adjacency list for all nodes\n    for node in all_nodes:\n        in_degree[node] = 0\n        adj[node] = []\n\n    # Populate graph: Edge goes from dependency -> dependent node\n    # If A depends on B, the edge is B -> A\n    for dependent, dependencies in deps.items():\n        for dependency in dependencies:\n            # Edge: dependency -> dependent\n            adj[dependency].append(dependent)\n            in_degree[dependent] += 1\n\n    # 2. Initialize queue with nodes having an in-degree of 0\n    # Use a min-heap (or sorted list) to handle alphabetical tie-breaking\n    queue = []\n    for node in sorted(list(all_nodes)):\n        if in_degree[node] == 0:\n            queue.append(node)\n\n    # 3. Kahn's Algorithm\n    result = []\n    while queue:\n        # Pop the smallest element (alphabetically first)\n        queue.sort()\n        u = queue.pop(0)\n        result.append(u)\n\n        # Process neighbors (nodes that depend on u)\n        # Sort neighbors to ensure deterministic processing order if multiple paths exist\n        for v in sorted(adj[u]):\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                queue.append(v)\n\n    # 4. Check for cycle\n    if len(result) != len(all_nodes):\n        raise ValueError('cycle')\n\n    return result\n"
+  },
+  {
+   "id": "py_wordfreq_script",
+   "pass": true,
+   "wall_s": 7.09,
+   "prompt_tokens": 95,
+   "completion_tokens": 369,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import sys\nfrom collections import Counter\nimport re\n\ndef count_word_frequencies():\n    \"\"\"\n    Reads all standard input, counts word frequencies case-insensitively,\n    and prints the top 3 as 'word count' lines.\n    \"\"\"\n    # Read all input from stdin\n    text = sys.stdin.read()\n\n    # Regex to find sequences of letters or apostrophes (word definition)\n    # re.findall will return a list of all matches\n    words = re.findall(r\"[a-zA-Z']+\", text)\n\n    # Convert all words to lowercase for case-insensitive counting\n    lowercase_words = [word.lower() for word in words]\n\n    # Count frequencies\n    word_counts = Counter(lowercase_words)\n\n    # Sorting criteria:\n    # 1. Descending by count (most frequent first) -> -count\n    # 2. Ascending by word (alphabetical for ties) -> word\n    sorted_items = sorted(\n        word_counts.items(),\n        key=lambda item: (-item[1], item[0])\n    )\n\n    # Print the top 3\n    for i, (word, count) in enumerate(sorted_items[:3]):\n        print(f\"{word} {count}\")\n\nif __name__ == \"__main__\":\n    count_word_frequencies()\n"
+  },
+  {
+   "id": "py_json_path",
+   "pass": true,
+   "wall_s": 5.05,
+   "prompt_tokens": 105,
+   "completion_tokens": 260,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def get_path(obj, path, default=None):\n    \"\"\"\n    Fetches a value from nested dicts/lists using a dotted path like 'a.b.0.c'.\n    Returns default for any missing key, bad index or wrong type; never raises.\n    \"\"\"\n    current = obj\n    keys = path.split('.')\n\n    for key in keys:\n        try:\n            if isinstance(current, dict):\n                current = current[key]\n            elif isinstance(current, list):\n                try:\n                    index = int(key)\n                    current = current[index]\n                except ValueError:\n                    return default  # Key is not a valid integer index for a list\n                except IndexError:\n                    return default  # Index out of bounds\n            else:\n                return default  # Current object is neither dict nor list\n\n        except (KeyError, TypeError):\n            return default  # Key missing in dict or wrong type encountered\n\n    return current\n"
+  },
+  {
+   "id": "py_rate_limiter",
+   "pass": false,
+   "wall_s": 16.27,
+   "prompt_tokens": 103,
+   "completion_tokens": 854,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_ketv1i2o\\sol.py\", line 95, in <module>\n    assert b.allow(4) and not b.allow(1); t[0]=1.0; assert b.allow(2) and not b.allow(1)\n                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "import time\n\nclass TokenBucket:\n    \"\"\"\n    A token bucket implementation for rate limiting.\n    \"\"\"\n    def __init__(self, rate: float, capacity: float, now=time.monotonic):\n        \"\"\"\n        Initializes the TokenBucket.\n\n        Args:\n            rate: The rate at which tokens refill (tokens per second).\n            capacity: The maximum capacity of the bucket.\n            now: An injectable clock function (e.g., time.monotonic).\n        \"\"\"\n        if rate < 0 or capacity < 0:\n            raise ValueError(\"Rate and capacity must be non-negative.\")\n        if capacity < 0:\n            raise ValueError(\"Capacity cannot be negative.\")\n\n        self.rate = rate\n        self.capacity = capacity\n        self.tokens = capacity  # Starts full\n        self.last_refill_time = now()\n\n    def _refill(self, current_time: float):\n        \"\"\"\n        Calculates and adds tokens to the bucket based on elapsed time.\n        \"\"\"\n        time_elapsed = current_time - self.last_refill_time\n        tokens_to_add = time_elapsed * self.rate\n        \n        self.tokens = min(self.capacity, self.tokens + tokens_to_add)\n        self.last_refill_time = current_time\n\n    def allow(self, n: int = 1) -> bool:\n        \"\"\"\n        Checks if enough tokens are available and consumes them if so.\n\n        Args:\n            n: The number of tokens to consume.\n\n        Returns:\n            True if tokens were consumed, False otherwise.\n        \"\"\"\n        if n <= 0:\n            return True  # Consuming zero or negative tokens is always allowed\n\n        current_time = time.monotonic() # Use the actual time for the check\n        self._refill(current_time)\n\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        else:\n            return False\n\n# Example Usage (Demonstration)\nif __name__ == '__main__':\n    # Setup: 2 tokens refill at 1 token/second, capacity of 5\n    bucket = TokenBucket(rate=1.0, capacity=5.0)\n    \n    print(f\"Initial state: Tokens={bucket.tokens:.2f}\")\n\n    # 1. Consume 3 tokens (should succeed)\n    print(\"\\nAttempt 1: Allow 3 tokens\")\n    if bucket.allow(3):\n        print(\"Success. Tokens remaining:\", bucket.tokens)\n    else:\n        print(\"Failure.\")\n\n    # 2. Consume 5 tokens (should fail, only 2 remaining)\n    print(\"\\nAttempt 2: Allow 5 tokens\")\n    if bucket.allow(5):\n        print(\"Success. Tokens remaining:\", bucket.tokens)\n    else:\n        print(\"Failure. Tokens remaining:\", bucket.tokens)\n\n    # 3. Wait for 2 seconds (should refill 2 tokens)\n    print(\"\\nWaiting 2 seconds to refill...\")\n    time.sleep(2.1) \n    \n    # Manually check refill before the next call to allow, simulating time passing\n    # Note: The next call to allow() will trigger the refill based on the time elapsed since the last call.\n    \n    # 4. Consume 3 tokens (should succeed after refill)\n    print(\"Attempt 3: Allow 3 tokens after refill\")\n    if bucket.allow(3):\n        print(\"Success. Tokens remaining:\", bucket.tokens)\n    else:\n        print(\"Fai"
+  },
+  {
+   "id": "py_regex_email",
+   "pass": true,
+   "wall_s": 15.61,
+   "prompt_tokens": 103,
+   "completion_tokens": 818,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import re\n\ndef extract_emails(text):\n    \"\"\"\n    Extracts the list of distinct email addresses from text in order of first appearance, lowercased.\n    \"\"\"\n    # Regex pattern for email:\n    # Local part: [a-zA-Z0-9._+-]+\n    # @ symbol: @\n    # Domain part: [a-zA-Z0-9.-]+\n    # TLD: \\.[a-zA-Z]{2,}\n    # The pattern is designed to capture the core email structure.\n    # We use a lookahead/lookbehind approach or careful matching to exclude trailing punctuation.\n    # A simpler, robust pattern that captures the structure and then cleans trailing punctuation is often best.\n    \n    # This pattern captures the full potential email structure.\n    pattern = r\"([a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})\"\n    \n    found_emails = []\n    seen_emails = set()\n    \n    # Find all matches in the text\n    matches = re.finditer(pattern, text)\n    \n    for match in matches:\n        email = match.group(1)\n        \n        # Clean trailing punctuation (like .,) that might be attached to the email address\n        # We check the character immediately following the match's end position in the original text.\n        end_index = match.end(1)\n        \n        # Check if the character right after the match is punctuation that shouldn't be part of the email\n        # This is a heuristic approach based on the requirement \"trailing punctuation like '.' or ',' is not part of it.\"\n        # We iterate backwards from the end of the match to strip common trailing punctuation if it's not part of the TLD structure.\n        \n        cleaned_email = email\n        while cleaned_email and cleaned_email[-1] in '.,;':\n            # If the last character is punctuation, check if removing it still leaves a valid structure\n            # For simplicity and robustness against complex edge cases, we'll strip common trailing punctuation\n            # if it's not part of the TLD structure (i.e., if it's the very last character).\n            if len(cleaned_email) > 1 and cleaned_email[:-1].endswith('.') and cleaned_email[-1] in '.,;':\n                 # If removing it breaks the TLD structure, we might keep it, but based on the prompt, we strip it.\n                 pass\n            \n            # Simple strip of trailing punctuation\n            cleaned_email = cleaned_email[:-1]\n        \n        # Re-evaluate the cleaning based on the requirement: \"trailing punctuation like '.' or ',' is not part of it.\"\n        # This usually means punctuation immediately following the TLD.\n        # Since re.finditer captures the match, we assume the match is the email, and we only strip if the *original* text\n        # had punctuation immediately following the match that was incorrectly included.\n        \n        # Let's stick to the simplest interpretation: the regex captures the email, and we lowercase it.\n        # If the regex is good, the match group should be clean. We only lowercase and check for distinctness.\n        \n        processed_email = email.lower()\n        \n        if processed_email not i"
+  },
+  {
+   "id": "js_inventory",
+   "pass": false,
+   "wall_s": 6.81,
+   "prompt_tokens": 123,
+   "completion_tokens": 352,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'pick',\n    'stick',\n+   'torch'\n  ]\n\n    at Object.<anonymous> (C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_7vyy_u6d\\test.js:3:8)\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\n    at Object..js (node:internal/modules/cjs",
+   "code": "/**\n * Checks which products can be crafted at least once given an inventory and a set of recipes.\n *\n * @param {Object<string, number>} inventory - An object mapping item names to their available counts.\n * @param {Object<string, {needs: {item: string, count: number}, yields: number}>} recipes - An object mapping product names to their crafting requirements and yield.\n * @returns {string[]} A sorted array of product names that can be crafted.\n */\nmodule.exports = {\n    craftable: function(inventory, recipes) {\n        const craftableProducts = [];\n\n        for (const productName in recipes) {\n            if (recipes.hasOwnProperty(productName)) {\n                const recipe = recipes[productName];\n                let canCraft = true;\n\n                // Check if all required ingredients are available in the inventory\n                for (const ingredient in recipe.needs) {\n                    const requiredCount = recipe.needs[ingredient].count;\n                    const availableCount = inventory[ingredient] || 0;\n\n                    if (availableCount < requiredCount) {\n                        canCraft = false;\n                        break;\n                    }\n                }\n\n                if (canCraft) {\n                    craftableProducts.push(productName);\n                }\n            }\n        }\n\n        // Return the sorted array of craftable product names\n        return craftableProducts.sort();\n    }\n};\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": true,
+   "wall_s": 11.98,
+   "prompt_tokens": 112,
+   "completion_tokens": 631,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "/**\n * Finds the shortest path in a grid from a start point to a goal point using BFS.\n *\n * @param {string[]} grid - The grid map where '#' is a wall and '.' is open.\n * @param {number[]} start - The starting coordinates [row, col].\n * @param {number[]} goal - The goal coordinates [row, col].\n * @returns {number} The minimum number of steps, or -1 if unreachable or invalid start/goal.\n */\nconst shortestPath = (grid, start, goal) => {\n    const rows = grid.length;\n    if (rows === 0) return -1;\n    const cols = grid[0].length;\n\n    // Helper to check if coordinates are within bounds and not a wall\n    const isValid = (r, c) => {\n        return r >= 0 && r < rows && c >= 0 && c < cols && grid[r][c] !== '#';\n    };\n\n    // Check if start or goal are walls or out of bounds\n    if (!isValid(start[0], start[1]) || !isValid(goal[0], goal[1])) {\n        return -1;\n    }\n\n    // BFS initialization\n    // Queue stores [row, col, distance]\n    const queue = [[start[0], start[1], 0]];\n    // Set to keep track of visited cells to prevent cycles and redundant processing\n    const visited = new Set(`${start[0]},${start[1]}`);\n\n    // Directions: Up, Down, Left, Right\n    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n\n    while (queue.length > 0) {\n        const [r, c, dist] = queue.shift();\n\n        // Check if we reached the goal\n        if (r === goal[0] && c === goal[1]) {\n            return dist;\n        }\n\n        // Explore neighbors\n        for (const [dr, dc] of directions) {\n            const nr = r + dr;\n            const nc = c + dc;\n            const key = `${nr},${nc}`;\n\n            // Check validity, if not visited, and if it's not a wall\n            if (isValid(nr, nc) && !visited.has(key)) {\n                visited.add(key);\n                queue.push([nr, nc, dist + 1]);\n            }\n        }\n    }\n\n    // If the queue becomes empty and the goal was not reached\n    return -1;\n};\n\nmodule.exports = shortestPath;\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": true,
+   "wall_s": 6.38,
+   "prompt_tokens": 110,
+   "completion_tokens": 332,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "/**\n * Creates a debounced function that delays invoking `fn` until after `ms` milliseconds\n * have elapsed since the last time the debounced function was called.\n *\n * @param {Function} fn The function to debounce.\n * @param {number} ms The number of milliseconds to delay.\n * @param {object} timers An object with setTimeout and clearTimeout methods.\n * @returns {Function & {cancel: Function}} The debounced function with a .cancel() method.\n */\nfunction debounce(fn, ms, timers) {\n  let timeoutId = null;\n  let lastArgs = null;\n  let lastThis = null;\n\n  const debounced = function(...args) {\n    lastArgs = args;\n    lastThis = this;\n\n    if (timeoutId) {\n      timers.clearTimeout(timeoutId);\n    }\n\n    timeoutId = timers.setTimeout(() => {\n      timeoutId = null;\n      fn.apply(lastThis, lastArgs);\n    }, ms);\n  };\n\n  debounced.cancel = function() {\n    if (timeoutId) {\n      timers.clearTimeout(timeoutId);\n      timeoutId = null;\n    }\n  };\n\n  return debounced;\n}\n\nmodule.exports = debounce;\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": false,
+   "wall_s": 5.58,
+   "prompt_tokens": 159,
+   "completion_tokens": 287,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   <1 empty item>,\n    50,\n    10,\n    40,\n    20,\n    30\n\n    at C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_supuv9_x\\test.js:4:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n",
+   "code": "async function mapLimit(items, limit, worker) {\n  const results = new Array(items.length);\n  const runningWorkers = new Set();\n  let currentIndex = 0;\n\n  const runNext = async () => {\n    if (currentIndex >= items.length) {\n      return Promise.resolve();\n    }\n\n    const item = items[currentIndex];\n    const promise = worker(item).then(result => {\n      results[currentIndex] = result;\n      return result;\n    });\n\n    runningWorkers.add(promise);\n    promise.finally(() => runningWorkers.delete(promise));\n\n    currentIndex++;\n\n    // Wait for one worker to finish or until we hit the limit\n    if (runningWorkers.size < limit || currentIndex === items.length) {\n      await Promise.race(Array.from(runningWorkers));\n    }\n\n    // Recursively call to process the next item\n    await runNext();\n  };\n\n  await runNext();\n  return results;\n}\nmodule.exports = { mapLimit };\n"
+  },
+  {
+   "id": "py_dataclass_state",
+   "pass": true,
+   "wall_s": 14.68,
+   "prompt_tokens": 108,
+   "completion_tokens": 774,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "class Inventory:\n    \"\"\"\n    Manages inventory levels for various items.\n    \"\"\"\n    def __init__(self):\n        self._items = {}\n\n    def add(self, item, n):\n        \"\"\"Adds n units of the given item. Raises ValueError if n <= 0.\"\"\"\n        if n <= 0:\n            raise ValueError(\"Quantity 'n' must be positive.\")\n        self._items[item] = self._items.get(item, 0) + n\n\n    def remove(self, item, n):\n        \"\"\"\n        Removes n units of the given item.\n        Raises ValueError if n <= 0 or if insufficient stock.\n        Removes the key if the count reaches 0.\n        \"\"\"\n        if n <= 0:\n            raise ValueError(\"Quantity 'n' must be positive.\")\n        \n        current_stock = self._items.get(item, 0)\n        if current_stock < n:\n            raise ValueError(f\"Insufficient stock for {item}. Attempted to remove {n}, but only {current_stock} available.\")\n        \n        new_stock = current_stock - n\n        if new_stock == 0:\n            del self._items[item]\n        else:\n            self._items[item] = new_stock\n\n    def count(self, item):\n        \"\"\"Returns the current count of the item, or 0 if absent.\"\"\"\n        return self._items.get(item, 0)\n\n    def snapshot(self):\n        \"\"\"Returns a plain dictionary copy of the current inventory.\"\"\"\n        return self._items.copy()\n\nif __name__ == '__main__':\n    # Example Usage and Testing\n    inv = Inventory()\n\n    # Test add\n    print(\"--- Testing Add ---\")\n    inv.add(\"apple\", 10)\n    inv.add(\"banana\", 5)\n    print(f\"After adding: {inv.snapshot()}\")\n\n    # Test count\n    print(f\"Count of apple: {inv.count('apple')}\")\n    print(f\"Count of orange (absent): {inv.count('orange')}\")\n\n    # Test remove (successful partial removal)\n    print(\"\\n--- Testing Remove (Partial) ---\")\n    inv.remove(\"apple\", 3)\n    print(f\"After removing 3 apples: {inv.snapshot()}\")\n\n    # Test remove (successful full removal)\n    print(\"\\n--- Testing Remove (Full) ---\")\n    inv.remove(\"banana\", 5)\n    print(f\"After removing all bananas: {inv.snapshot()}\")\n\n    # Test remove (insufficient stock)\n    print(\"\\n--- Testing Remove (Failure) ---\")\n    try:\n        inv.remove(\"apple\", 100)\n    except ValueError as e:\n        print(f\"Caught expected error: {e}\")\n    \n    # Test invalid quantity for removal\n    try:\n        inv.remove(\"apple\", 0)\n    except ValueError as e:\n        print(f\"Caught expected error: {e}\")\n\n    # Test invalid quantity for addition\n    try:\n        inv.add(\"apple\", -5)\n    except ValueError as e:\n        print(f\"Caught expected error: {e}\")\n"
+  },
+  {
+   "id": "py_trace_output",
+   "pass": false,
+   "wall_s": 1.54,
+   "prompt_tokens": 136,
+   "completion_tokens": 73,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_nf88lq0p\\sol.py\", line 5, in <module>\n    assert answer().strip()==\"[1, 3]\\n[1, 3, 5]\\n[9]\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def answer():\n    return \"[]\\n[5]\\n[9]\\n\"\n"
+  }
+ ]
+}

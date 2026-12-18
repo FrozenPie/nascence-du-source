@@ -169,7 +169,7 @@ think = next(n for n in ast.walk(tree) if isinstance(n, ast.AsyncFunctionDef) an
 tsrc = "\n".join(src.splitlines()[think.lineno - 1:think.end_lineno])
 check("_think has one seed-part call and one after-thought call",
       tsrc.count("seed_part_opener_diversity()") == 1 and tsrc.count("after_thought_opener(") == 1)
-i_seed = tsrc.find("seed_part_opener_diversity()"); i_join = tsrc.find("base_user_prompt = (")
+i_seed = tsrc.find("seed_part_opener_diversity()"); i_join = tsrc.find("base_user_prompt = _voiced(")
 i_store = tsrc.find("_inner_fid = store_fragment("); i_after = tsrc.find("after_thought_opener(")
 check("seed line before the user prompt join; after-thought after the inner_thought store",
       0 < i_seed < i_join and 0 < i_store < i_after)

@@ -33,6 +33,8 @@ Run: python scripts/test_peers_regenerate_on_degenerate.py      (exit 0 = every 
 """
 from __future__ import annotations
 
+import os as _os
+_os.environ["NASCENCE_JUDGE1_ENGINE"] = "12b"   # J-5940: written against the :11439 hub (the revert seat)
 import asyncio
 import hashlib
 import json

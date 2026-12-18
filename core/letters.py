@@ -69,7 +69,7 @@ def write_letter(body: str, spark: str = "") -> Path | None:
         path = LETTERS / name
         path.write_text(
             f"# To Travis\n*written alone, {time.strftime('%Y-%m-%d %H:%M')}*\n"
-            + (f"*what moved me to write: {spark[:160]}*\n" if spark else "")
+            + (f"*what moved me to write: {spark}*\n" if spark else "")
             + f"\n{body}\n",
             encoding="utf-8")
         _last_letter = time.time()
@@ -82,11 +82,28 @@ def write_letter(body: str, spark: str = "") -> Path | None:
             pass
         try:
             from core.memory.store import store_fragment
-            store_fragment(
-                content=f"[A letter I wrote to Travis, unsent] {body[:1500]}",
+            _head = "[A letter I wrote to Travis, unsent]"
+            try:   # factory flow M9 (C-090, switch `own_origins`): the word "unsent" is frozen in the memory for
+                   # ever; when on, the memory says only that I wrote it and the state lives in letter_store.
+                   # R2 #4: the origin stays "letter" on purpose. `my_letter` (C-093) is for my letters to friends
+                   # (rows stored as 'peer'); a letter to Travis already reads as my own under schema._base_label
+                   # ("A letter I wrote to Travis, on my own initiative").
+                from core import flow_switch as _fs
+                if _fs.on("own_origins"):
+                    _head = "[A letter I wrote to Travis]"
+            except Exception:
+                pass
+            _fid = store_fragment(
+                content=f"{_head} {body}",
                 layer="episodic", relevance=0.85, importance=0.85,
                 keywords=["letter", "travis"], origin="letter",
             )
+            try:   # J-5989: sent, not received (switch creation_facts, record only)
+                from core import creation_facts_detail as _cfd; _cfd.letter(_fid, "sent")
+            except Exception:
+                pass
+            from core import source_record as _srec   # `spark` is the idle thought that moved me; linked once stored
+            _srec.moved_by_thought(_fid)
         except Exception:
             pass
         try:    # LOCOMOTION (2026-08-15): writing happens at the desk — the act carries its movement
@@ -162,8 +179,44 @@ def executive_cost(bodies: list[str]) -> dict:
     and a rough token estimate (chars/4; CJK-heavy text undercounts). Logged per delivery so the
     defeater 'the full pending set blows the Executive prompt budget' is checkable."""
     bodies = bodies or []
-    chars = sum(min(len(b or ""), EXECUTIVE_LETTER_CAP) + _EXECUTIVE_LETTER_HDR for b in bodies)
+    chars = sum(len(b or "") + _EXECUTIVE_LETTER_HDR for b in bodies)   # J-4961: bodies are rendered whole now
     return {"n": len(bodies), "chars": chars, "est_tokens": chars // 4}
+
+
+def _own_origins_on() -> bool:
+    try:
+        from core import flow_switch as _fs
+        return bool(_fs.on("own_origins"))
+    except Exception:
+        return False
+
+
+def shown_state() -> dict:
+    """Factory flow C-089: {"shown": {letter name: ts it was put in front of me at Travis's message},
+    "said": {letter name: ts I voiced it}}. Empty maps until `own_origins` has been on. Read-only."""
+    try:
+        _st = _state_load()
+        return {"shown": dict(_st.get("shown") or {}), "said": dict(_st.get("said") or {})}
+    except Exception:
+        return {"shown": {}, "said": {}}
+
+
+def mark_said(names: list[str]) -> None:
+    """Factory flow C-089 (switch `own_origins`): record that I actually SAID these letters to Travis, as a state
+    separate from 'shown to me'. Does nothing while the switch is off. No caller yet: the call belongs where the
+    reply is known (the orchestrator, outside this lane)."""
+    try:
+        if not names or not _own_origins_on():
+            return
+        _st = _state_load()
+        said = dict(_st.get("said") or {})
+        now = time.time()
+        for n in names:
+            said.setdefault(n, now)
+        _st["said"] = said
+        _state_save(_st)
+    except Exception:
+        pass
 
 
 def mark_delivered(names: list[str]) -> None:
@@ -171,6 +224,12 @@ def mark_delivered(names: list[str]) -> None:
         done = _delivered() | set(names)
         _st = _state_load()
         _st["delivered"] = sorted(done)
+        if _own_origins_on():   # factory flow C-089: the caller marks at the moment the letters are SHOWN to the
+            _shown = dict(_st.get("shown") or {})   # Executive, so record that as what it is (an added key; the
+            _now = time.time()                        # delivered list above is unchanged)
+            for _n in names:
+                _shown.setdefault(_n, _now)
+            _st["shown"] = _shown
         _state_save(_st)
     except Exception:
         pass

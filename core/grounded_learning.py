@@ -30,6 +30,7 @@ import json
 import re
 import time
 from pathlib import Path
+from core.text_clip import clip_sentence
 
 _STATE = Path(__file__).parent.parent / "data" / "grounded_learning_state.json"
 _LOG   = Path(__file__).parent.parent / "data" / "grounded_learning_log.jsonl"
@@ -47,7 +48,7 @@ _BUDGET    = 5000  # the old material[:5000]: worst case now 3*450 + 10*300 + bu
 _SCAN      = 4000  # most new reading/study rows read per sleep (oldest first)
 _WAIT_MAX  = 3 * 86400    # a book with fewer than _MIN_READ uncovered fragments waits this long, then is fed anyway
 _EXPIRE    = 4 * 86400    # a fragment still unfed after this long is dropped from the queue AND COUNTED (logged), never silently
-_COVER_SIM = 0.85  # fallback for core.study_note._REVISE_SIM, the study-note duplicate bar
+_COVER_SIM = 0.90  # J-6263: kept equal to study_note._REVISE_SIM; fallback for core.study_note._REVISE_SIM, the study-note duplicate bar
 
 
 def _study_sim() -> float:
@@ -169,6 +170,8 @@ def _group_new(rows, state: dict, now: float) -> tuple[dict, int, int]:
             n_expired += 1
             continue
         g = groups.setdefault(key, {"book": title, "items": []})
+        if len(title) > len(g["book"]):          # J-4956: a study note carries the title cut at 50; a reading fragment carries it whole. Keep the whole one.
+            g["book"] = title
         g["items"].append(r)
     return groups, n_unlabelled, n_expired
 
@@ -187,8 +190,34 @@ def _study_vectors(conn, book: str):
     return out
 
 
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read at use time; any failure answers False (today's behaviour)."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _writer_urls(base_urls):
+    """D-1298 / J-5632: with `consolidate_hot` on, the note is written on the hot lane directly (:11441 refuses the
+    larger prompts with HTTP 500 and they reach the hot lane by failover anyway). Off, or any failure: unchanged."""
+    if not _flow_on("consolidate_hot"):
+        return base_urls
+    try:
+        from core.schema import SERVE_CHAINS
+        return SERVE_CHAINS["hot"]
+    except Exception:
+        return base_urls
+
+
 def _item_text(r) -> str:
     text = " ".join((r["content"] or "").split())
+    if _flow_on("whole_text"):
+        # factory flow M7 (BUILD_PLAN sec 6, this site): the item reaches the writer whole, header stripped only
+        if r["origin"] == "study":
+            return _STUDY_HEAD.sub("", text)
+        return _READ_TITLE.sub("", text).strip()
     if r["origin"] == "study":
         return _smart_cut(_STUDY_HEAD.sub("", text), _STUDY_CUT)
     return _smart_cut(_READ_TITLE.sub("", text).strip(), _READ_CUT)
@@ -226,23 +255,35 @@ def _walk(items, study_vecs, sim: float) -> dict:
             "study_passed": len(study_all) - len(study_fed), "full": len(read_fed) >= _READ_MAX}
 
 
+# J-3827 (D-0733, ruled 2026-11-09): each material line carries its source word again (J-3283 had it, J-3181 lost it
+# on a base without it, F-4144). Flag-gated, default OFF, read at call time; takes effect at the next restart.
+_SOURCE_WORD = {"reading": "(book) ", "study": "(my study note) "}
+
+
+def _source_word_on() -> bool:
+    import os
+    return os.environ.get("NASCENCE_GL_SOURCE_WORD", "0").strip().lower() in ("1", "true", "on", "yes")
+
+
 def _build_material(study, reading) -> tuple[str, int]:
     """'- item' lines, study notes first. Whole items only: if the budget would be exceeded the trailing items are
     dropped, never cut mid-word. Returns (material, number of items that reached the model)."""
     lines, used = [], 0
+    word_on = _source_word_on()
+    whole = _flow_on("whole_text")      # whole items: _BUDGET was sized for the cut items, so it drops nothing here
     for r in list(study) + list(reading):
-        line = "- " + _item_text(r)
-        if used + len(line) + 1 > _BUDGET:
+        line = "- " + (_SOURCE_WORD.get(r["origin"], "") if word_on else "") + _item_text(r)
+        if not whole and used + len(line) + 1 > _BUDGET:
             break
         lines.append(line)
         used += len(line) + 1
     return "\n".join(lines), len(lines)
 
 
-_SYS = ("/no_think\nYou have read a great deal. Consolidate it into UNDERSTANDING — NOT a summary of "
-        "passages, but what you now GRASP: the gist, the key facts, and how they connect. Say only what the "
+_SYS = ("/no_think\nI have read a great deal. I consolidate it into UNDERSTANDING — NOT a summary of "
+        "passages, but what I now GRASP: the gist, the key facts, and how they connect. Say only what the "
         "passages state; do not join unrelated passages. Organised understanding of the WORLD (the things "
-        "themselves, never about yourself). 4-8 sentences, plain and clear. "
+        "themselves, never about myself). 4-8 sentences, plain and clear. "
         "Output ONLY a JSON object: {\"understanding\": \"...\"}")
 
 
@@ -302,8 +343,8 @@ async def consolidate(call_json, base_urls) -> str | None:
         text, reason = None, None
         for attempt in (0, 1):                               # one immediate retry on a refused answer, never a later one
             try:
-                data = await call_json(base_urls, _SYS,
-                                       f"From your recent reading of '{_smart_cut(book)}' and your notes on it:\n{material}",
+                data = await call_json(_writer_urls(base_urls), _SYS,
+                                       f"From your recent reading of '{book}' and your notes on it:\n{material}",
                                        max_tokens=800, temperature=0.4 if attempt == 0 else 0.6)
             except Exception:
                 reason, hub_down = "call_failed", True
@@ -337,14 +378,17 @@ async def consolidate(call_json, base_urls) -> str | None:
             continue
         try:
             from core import mood as _mood
-            store_fragment(content=f"[Understanding — from '{_smart_cut(book)}'] {text}",
+            # factory flow M8 `lineage` (C-140): the note names the study and reading rows that reached the writer
+            _lineage_kw = ({"derived_from": [r["fragment_id"] for r in (list(w["study"]) + list(w["reading"]))[:n_fed]]}
+                           if _flow_on("lineage") else {})
+            store_fragment(content=f"[Understanding — from '{book}'] {text}",
                            layer="semantic", relevance=0.9, importance=0.9,
                            keywords=["understanding", "knowledge", book.lower()[:40]],
                            origin="understanding", emotion_embedding=_mood.current_vec(),
-                           valence=_mood.current_valence(), felt=_mood.current_felt())
+                           valence=_mood.current_valence(), felt=_mood.current_felt(), **_lineage_kw)
             if not light_done:
-                store_light_event(cycle_id="sleep", raw_input=f"(consolidated understanding: {book[:50]})",
-                                  integrated_content=text[:400], source="understanding")
+                store_light_event(cycle_id="sleep", raw_input=f"(consolidated understanding: {book})",
+                                  integrated_content=text, source="understanding")
                 light_done = True
         except Exception:
             _log_attempt({**row, "outcome": "store_failed"})   # not consumed: offered again next sleep

@@ -113,6 +113,12 @@ def main():
     # 3. flag ON, keywords present
     lane2.JUDGE_MADE_LINE = True
     res_on, c_on = run_prior(age_s=3866.6, horizon="hour", pred_place="garden")
+    saved_e0 = EXPECT
+    globals()["EXPECT"] = "In about an hour, the sun will be at 301.1 degrees."   # J-5097: tolerance needs a figure
+    try:
+        _rf, c_fig = run_prior(age_s=3866.6, horizon="hour", pred_place="garden")
+    finally:
+        globals()["EXPECT"] = saved_e0
     mline = "MADE: about 64 minutes ago, in the garden, stated horizon 'hour' (due after about 60 minutes)"
     check("flag on: MADE line in held user prompt", mline in c_on[0]["user"], c_on[0]["user"])
     check("flag on: MADE line in contradicted user prompt", mline in c_on[1]["user"], c_on[1]["user"])
@@ -122,13 +128,31 @@ def main():
     check("flag on: user prompt is the old one plus exactly the MADE block",
           c_on[0]["user"] == golden_usr.replace("WHAT IS OBSERVED NOW", mline + "\n\nWHAT IS OBSERVED NOW", 1))
     check("flag on: tolerance sentence in the contradicted system message only",
-          lane2._MADE_TOLERANCE_SENTENCE in c_on[1]["system"] and lane2._MADE_TOLERANCE_SENTENCE not in c_on[0]["system"])
+          lane2._MADE_TOLERANCE_SENTENCE in c_fig[1]["system"] and lane2._MADE_TOLERANCE_SENTENCE not in c_fig[0]["system"])
     check("flag on: held system message unchanged", c_on[0]["system"] == c_off[0]["system"])
     check("flag on: tolerance sentence names 1 degree of azimuth and 2 minutes of clock",
-          "1 degree of azimuth" in c_on[1]["system"] and "2 minutes of clock" in c_on[1]["system"])
+          "1 degree of azimuth" in c_fig[1]["system"] and "2 minutes of clock" in c_fig[1]["system"])
     check("flag on: contradicted system keeps the old text around the new sentence",
-          c_on[1]["system"] == golden_sys2.replace("Output ONLY JSON: ",
+          c_fig[1]["system"] == golden_sys2.replace("Output ONLY JSON: ",
                                                    lane2._MADE_TOLERANCE_SENTENCE + "Output ONLY JSON: ", 1))
+    # J-5097: the tolerance sentence is offered only where the expectation states a figure
+    saved_expect = EXPECT
+    try:
+        globals()["EXPECT"] = "In about 6 minutes, the clock will show 10:05."
+        _r, c_num = run_prior(age_s=349.8, horizon="next", pred_place="study")
+        globals()["EXPECT"] = "In about 6 minutes, I will hear something else."
+        _r, c_vague = run_prior(age_s=366.8, horizon="next", pred_place="study")
+    finally:
+        globals()["EXPECT"] = saved_expect
+    check("J-5097: numeric claim keeps the tolerance sentence", lane2._MADE_TOLERANCE_SENTENCE in c_num[1]["system"])
+    globals()["EXPECT"] = "In about 6 minutes, the sun will be at 301.1 degrees."
+    try:
+        _r, c_deg = run_prior(age_s=349.8, horizon="next", pred_place="garden")
+    finally:
+        globals()["EXPECT"] = saved_expect
+    check("J-5097: degrees claim keeps the tolerance sentence", lane2._MADE_TOLERANCE_SENTENCE in c_deg[1]["system"])
+    check("J-5097: vague claim (digit-free) gets no tolerance sentence, MADE line stays",
+          lane2._MADE_TOLERANCE_SENTENCE not in c_vague[1]["system"] and "MADE:" in c_vague[1]["user"])
     check("flag on: no Lane 1 text in the new line (only age, place, horizon)",
           "weather" not in mline and "standpoint" not in mline)
     check("flag on: verdict plumbing unchanged", res_on["verdict"] == "broke")

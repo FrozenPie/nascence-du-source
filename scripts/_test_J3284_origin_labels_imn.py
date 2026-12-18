@@ -10,6 +10,10 @@ Pure source + temp-free; touches no live data.   python scripts/_test_J3284_orig
 """
 from __future__ import annotations
 
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut). This test pins the pre-ruling cut slices in the idle seed source; it no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 import sys
 import textwrap
 import time

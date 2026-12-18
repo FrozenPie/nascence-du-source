@@ -33,6 +33,8 @@ import re
 import threading
 import time
 
+from core import prompt_lines as _plines   # idle seed wording (J-6198)
+
 logger = logging.getLogger(__name__)
 
 OPENER_DIVERSITY = True     # D-0787 D: the seed line is served. Restart-gated.
@@ -54,13 +56,7 @@ _counts: "collections.Counter" = collections.Counter()
 _display: dict = {}         # opener key -> how it was written, for the seed line
 _recent: "collections.deque" = collections.deque(maxlen=8)
 
-_FRAMES = [
-    "You have already begun thoughts today with {openers}. Let this one begin some other way.",
-    "Today's thoughts have already opened with {openers}. Start this one somewhere new.",
-    "Today your thoughts have often opened with {openers}. Find a different first word for this one.",
-    "Already used to open today's thoughts: {openers}. Let this one open differently.",
-    "Your thoughts today keep starting with {openers}. Begin this one elsewhere.",
-]
+_FRAMES = _plines.pool("opener_note")
 
 
 def opener_key(text: str, n: int = OPENER_WORDS) -> str:

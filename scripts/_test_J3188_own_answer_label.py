@@ -11,6 +11,10 @@ Executed from the real source lines; temp-free; touches no live data.   python s
 """
 from __future__ import annotations
 
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut, dropped or selected to fit). This test pinned the pre-ruling cut or the code that cut; it failed after the change (regression run, F-5634) and no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 import sys
 import textwrap
 from pathlib import Path
@@ -88,7 +92,7 @@ assert own(body, "") is False and own(None, q) is False and own("", q) is False
 print("[3] ok")
 
 # [4]
-assert 'seed_parts.append(_ctop_frame + f"{_ctop_txt[:400]}")' in src
+assert 'seed_parts.append(_ctop_frame + f"{clip_sentence(_ctop_txt, 400)}")' in src
 # J-2930 added its own repeat-skip BEFORE this label code; the J-3188 claim is about the label code only
 seg = src[src.index("# J-3188 (D-0575): his own earlier reply"):src.index("seed_parts.append(_ctop_frame")]
 assert "continue" not in seg and "skip" not in seg.lower().replace("skips", "")

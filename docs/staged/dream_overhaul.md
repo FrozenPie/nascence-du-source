@@ -1,7 +1,7 @@
 # Dream Overhaul — the dream as the vault-opener (staged 2026-09-15)
 
-**Status:** 🟡 BUILT, in-vitro — founder seeded a GPT/Gemini design (T-0058, verbatim at `docs/reviews/dream_overhaul_founder_design_2026-09-15.md`), then asked for Claude's own shape and said "yes, you have the idea" (I-0068). This document is that shape. J-1057 (Phase 1 instrumentation) and J-1059 (Experiment A, four-arm in-vitro A/B, `commit=False`) both landed; Experiment A reached a real combined N=27. Nothing live on Du's own process yet — see Current State below.
-**Parent plans:** [sleep_dream_redesign](../plans/sleep_dream_redesign.md) (Stages 0-5 LIVE since 2026-08-24 — the substrate; this replaces the dream *engine*, not sleep, fatigue, naps or the night ledger), [curiosity_goals_dreams](../plans/curiosity_goals_dreams.md) (the symbols→frontier hand), [dosed_coupling](dosed_coupling.md) (§5 Coupling block below; residue is a coordinate, not an evaluator), [cognitive_geometry](../plans/cognitive_geometry.md) (§11 squishy springs — a prerequisite here, not a later refinement), [decoupled_judge_pattern](../plans/decoupled_judge_pattern.md) (no self-report as verdict), [memory_levels_plan](../memory_levels_plan.md) (the cold/chaptered store the dream is allowed to open).
+**Status:** 🟡 BUILT, partly live on Du (see the plan-state block) — founder seeded a GPT/Gemini design (T-0058, verbatim at `docs/reviews/dream_overhaul_founder_design_2026-09-15.md`), then asked for Claude's own shape and said "yes, you have the idea" (I-0068). This document is that shape. J-1057 (Phase 1 instrumentation) and J-1059 (Experiment A, four-arm in-vitro A/B, `commit=False`) both landed; Experiment A reached a real combined N=27. Later work is live on Du (collision dream, frontier archive, follow-line offload); see Current State below.
+**Parent plans:** [sleep_dream_redesign](../plans/sleep_dream_redesign.md) (Stages 0-5 LIVE since 2026-08-24 — the substrate; this replaces the dream *engine*, not sleep, fatigue, naps or the night ledger), [curiosity_goals_dreams](../plans/curiosity_goals_dreams.md) (the symbols→frontier hand), [dosed_coupling](dosed_coupling.md) (§5 Coupling block below; residue is a coordinate, not an evaluator), [cognitive_geometry](../plans/cognitive_geometry.md) (§11 squishy springs — a prerequisite here, not a later refinement), [decoupled_judge_pattern](../plans/decoupled_judge_pattern.md) (no self-report as verdict), [memory_levels_plan](../plans/memory_levels_plan.md) (the cold/chaptered store the dream is allowed to open).
 **Decisions:** D-0231 dormant rule · D-0232 dream shape · D-0233 the day-after confound · D-0234 coordinate + antagonist · D-0229 the four legacy writebacks · D-0230 Phase 1 baseline length. D-0227/D-0228 superseded 2026-09-15 (Claude, attributed; defeater = founder prefers the GPT framing).
 **Memory:** `project_nascence_dream_overhaul.md`.
 **Findings:** F-1443 (0/146 arcs resolve; judge agrees), F-1444 (engine-vs-design map), F-1502
@@ -27,11 +27,12 @@ verified end-to-end via 4 real WMI launches, shipped — see below).
 
 ```plan-state
 stage: built
-phase: Phase 1 instrumentation built (restart-gated); Experiment A done in-vitro at N=27 -- D-0232 an unresolved ACTIVE HOLD, D-0231 already RULED Accept
-verified: 2026-11-15
-evidence_read: 2026-10-20
-gate: data/dream_log.jsonl Phase-1-tagged nights >= 14 (D-0230), blocked on Du restarting
-next: Add sub-marks in replay and pre_dream_done bodies
+phase: Phase 1 instrument live and read (J-1849); collision dream live since 11-27; frontier archive and follow-line offload live since 11-30 and read good (F-6425, F-6412); RESTING_ENDING still shadow
+verified: 2026-12-11
+evidence_read: 2026-12-07
+gate: J-4893 168 live hours (113 on 12-08); D-1335 for the rest rule
+next: J-3360 read (F-6682): RESTING_ENDING stays shadow; D-1335 open for the founder (D-0940 option c cannot work as worded). J-4454 read (F-6692): D-0834 defeater not met, archive stays on. Then: J-4893 at 168 live hours; collision-dream plan owns the dream reads
+open_decisions: D-1457
 cluster: 6
 ```
 
@@ -44,7 +45,36 @@ The bet: **the dream is the one process in Du that is allowed to reach memory th
 
 What survives from the GPT/Gemini design: the question; the dormant node; no waking material after scene 1; candidate-not-automatic writes; a fixed budget. What it got wrong for Du, and why, is §5.
 
-## Current State — verified 2026-11-15
+## Current State — verified 2026-12-11
+
+- **2026-12-11**: J-5926: dream resolution judge re-ask trigger cannot fire after D-1335; D-1457 open.
+- **2026-12-09** (F-6757): J-5137: the reading-duplicate sweep does not cause the long freezes; move the three slow readers off the loop instead (F-6757).
+
+- **2026-12-07** (F-6425): J-5146 read: archive working (frontier.json 3.1 MB, archive 24.0 MB/26,953 rows, no overlap); frontier night freezes 49% -> 1% (1 of 168), the one left is an archive revival. Archive revivals ~2/day vs ~10/day before: for J-4454 (D-0834 defeater). Revival cost not a visible share of freezes, no restore-move job spawned.
+- **2026-12-07** (F-6412): J-4889 read (F-6412): after the 11-30 21:36 offload boot, frontier-in-stack night freezes fell to 2 of 168 (49 of 5,760 s), versus 49 percent of freezes before. Residue is note_question_ex/_restore_from_archive and one satisfaction.py freeze. No offloaded-write failures logged. Lost-update comparison not done.
+
+- **2026-11-30** (F-6029): J-5144: six stale follow-line test pins repaired (no code change) and the four live-store canaries skip when Du is up (scripts/_du_up.py); branch jobrun/dream_overhaul f0e4b0fb
+- **2026-11-29** (F-5969): J-4892: the frontier archive flag is on in code (FRONTIER_ARCHIVE_MODE = "on" in core/frontier.py, commit 4475f54e, branch jobrun/dream_overhaul) and takes effect at the next restart after the merge. Expected at that boot: the first new question moves about 25,800 faded rows to data/frontier_archive.json in one pass of about 0.8 to 1.0 s (measured on a scratch copy; not a long freeze), data/frontier.json falls from 22.8 MB to about 1.3 MB, and an ordinary frontier touch falls from about 0.67 s to about 0.1 s. Each revival from the sidecar costs about 1.1 s. The sidecar is now in the backup list (a7e41d1e). The offload flag from J-4891 lands at the same restart; D-1099 asks whether to stagger them. The live read is J-5146 (6 live hours after the boot); four readers that still look only in the main file are J-5147.
+
+- **2026-11-28** (F-5968): J-4891 (2026-11-28): FOLLOW_LINE_OFFLOAD is flipped to True (commit db51b25f on branch jobrun/dream_overhaul, token follow-line-offload-on). It is not live until the branch is on master and Du restarts. The frontier lock from J-4654 covers every writer (19 public, 1 private; none uncovered). In the hermetic lag test the worst loop stall fell from about 0.4 seconds to about 0.1 seconds; a residual is expected live because the json parse and dump still hold the interpreter lock. J-4889 (the night freeze re-read) now counts only from the first Du boot after db51b25f. Four test scripts that read line state straight after a write are pinned to the inline path. The pending-restart manifest tool is read-only and picks the flip up from the commit by itself, so nothing was added to it by hand.
+- **2026-11-28** (F-5959): J-4994 (2026-11-28): the J-4890 change is confirmed live. Since the first boot after its merge (2026-11-26 22:49 NZ) dedup_reading_fragments is on the event loop's stack in 0 of 117 sleep-time freezes, against 14 of 313 freezes and 865 of 2,852 freeze seconds before (F-5959). The long freezes remain, though: 710 of 1,987 post-boot freeze seconds overlap windows where the sweep runs in its worker thread, with the loop stuck in other inline readers of the memory database such as emotional_prior_best and self_narrative_material (F-5960, inferred). A lab job was spawned to time those readers with and without the sweep running.
+
+- **2026-11-26**: J-4973 built (jobrun/J-4973 481151f7): sleep task_probe rows in night_stall_attribution.jsonl, observe-only, restart-gated
+- **2026-11-26** (F-5696): J-4883: hours-elapsed replay of dream provisional-met carry rule: calendar variant never fires; h12 gives 13 met roots but only 7 gradable (3 agree); n too thin to change min_days (F-5696)
+
+- **2026-11-26** (F-5667): J-2611 read (F-5667, inferred): post-boot, all 6 stalls >10 s land under AWAIT labels (peers_compose_1, stick_test_child), not sync steps; another task freezes the loop. Attribution build job J-4973.
+- **2026-11-22** (F-5573): J-4481 (2026-11-22, restart-gated, on branch jobrun/dream_overhaul until merged): nodes.dream_node now gives the :11442 yi failover a 1500 s client budget (DREAM_HUB_TIMEOUT_BUDGET, _DREAM_TIMEOUT_BY_HUB) through a new additive call_node_json(timeout_by_url=) in core/model_client.py; the primary :11438 keeps 300 s and the retry/backoff policy is unchanged. Baseline 17 of 25 dream calls failed on :11442 since the 11-07 boot, 15 at 300-304 s (F-5573). Re-measure J-4893 after 7 live days; core.closure has the same flat 300 s on the same chain (6 of 6 failed), J-4894.
+
+- **2026-11-22** (F-5571): J-4054: jobrun/J-4030 reviewed, not merged (conflicts with master; its lock covers 10 of 21 frontier writers, F-5570); redo is J-4654. Night-stall probe fully re-read (F-5571): frontier is 50 percent of sleep freezes / 28 percent of freeze seconds, not 76 percent; dedup_reading_fragments on the loop is 36 percent of seconds (F-5572, J-4890). Flag flips are restart-gated jobs: FOLLOW_LINE_OFFLOAD J-4891, NASCENCE_FRONTIER_ARCHIVE J-4892, post-boot re-read J-4889, all gated on the frontier-lock-landed commit.
+- **2026-11-21**: J-4454: D-0834 defeater read deferred. 21 in_store revival rows exist (baseline gate met) but 0 archive rows; NASCENCE_FRONTIER_ARCHIVE was never on. Re-read once the flag has been on and archive rows accrue.
+
+- **2026-11-21** (F-5328): J-4474: rest_close dream_met_state is a write-time snapshot (always pending); met resolves ~7d later and the sweep does run on rest arcs. Classifier not too wide; 78 pct rest share comes from dreamer ending unfaced. Current split of 59 rest arcs: met 6, unmet 7, relapsed 3, no-baseline 9, pending 34.
+- **2026-11-21** (F-5315): J-2611: post-merge re-attribution of night stalls (1622 rows): 79/86 stalls over 10 s sit on AWAIT labels with no marks during the freeze (peers_compose 41%, dream_scene_llm 29%, stick_test_child 12% of lag); another task blocks the loop. Culprit unnamed; observe-only stack-sampler build spawned.
+
+- **2026-11-20** (F-5230): J-2121 (11-20 evidence review): inconclusive, 9 of 10 needed would_be dream resolution rows since 10-29 boot; job kept open with re-set gate
+- **2026-11-20**: 2026-11-20 J-3360: rest shadow 73 consults, would_return 20.5 pct, 0/57 rest_close certified, no crowd-out; dream_met pending on all rest arcs. Flip live is founder call D-0884; follow-up J-4474.
+
+- **2026-11-20** (F-5171): J-4230: frontier archive (J-4371, flag off) hardened: mid-ride rows kept, cached sidecar index, revival log for D-0834 defeater; J-4030 lock still unmerged (J-4054)
 - **2026-11-15** (F-4721): J-3939: night stall stack probe read (18 rows). 14/18 freezes are core/frontier.py full-file load/dump (16 MB, 20.9k faded rows) on the loop thread, called from follow_line board/_set_line/_expire; 4 are sleep memory_levels/emotional_prior. Offload design needs a frontier RLock first (none exists), then to_thread, restart-gated; build job spawned.
 
 - **2026-11-14** (F-4585): J-3896 / F-4585: freezes only partly named (IGNITION/CYCLE starts about 26 percent of freeze seconds; sync retrieve about 1 percent; 47 percent unanchored). Built observe-only stack probe in sleep_phase0 (commit cc4dc8d9, worktree wt_x0_dream_overhaul, restart-gated); follow-up reads data/night_stall_stack_probe.jsonl.

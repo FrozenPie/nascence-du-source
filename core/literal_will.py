@@ -324,6 +324,17 @@ def _agent_subject_fail(cl: str, verbs_alt: str, present_objs, gated: bool) -> s
 _VERDICT_RANK = {"MUSING": 0, "HANDLE": 1, "GRAY": 2, "DEED": 3}
 
 
+def _clause_objects(spec: dict, clause: str) -> tuple:
+    """The family's objects as this clause may read them: a verb-bound object (J-5623) drops out unless one of
+    its verbs stands in the clause."""
+    bound = dict(spec.get("verb_bound") or ())
+    if not bound:
+        return spec["objects"]
+    cl = clause.lower()
+    return tuple(o for o in spec["objects"] if o not in bound or any(
+        re.search(r"(?<![\w-])" + re.escape(v) + r"(?![\w-])", cl) for v in bound[o]))
+
+
 def classify(thought: str, intention: str = "", *, location: str = "study",
              act_kind: str = "", act_object: str = "") -> list[dict]:
     """Layer 0, pure + deterministic (no I/O, no LLM) — one reading per candidate family found.
@@ -351,7 +362,7 @@ def classify(thought: str, intention: str = "", *, location: str = "study",
         # reason as the other sites below, not because this one alone gates a live misfire.
         declared = (act_kind and act_kind != "none" and
                     any(re.search(r"(?<![\w-])" + re.escape(o) + r"(?![\w-])", (act_object or "").lower())
-                        for o in spec["objects"]))
+                        for o in _clause_objects(spec, "")))
         # anchored/spoke depend only on (family, location) / (family) — never the clause — so they
         # are hoisted out of the per-clause loop below rather than recomputed per candidate.
         anchored = _world_anchor(family, location)
@@ -372,7 +383,7 @@ def classify(thought: str, intention: str = "", *, location: str = "study",
             # HYPHEN BOUNDARY (2026-09-08, J-0800/F-1149): mirrors J-0554/F-0761's own verb-side fix a
             # few lines below — a hyphen is not \w, so plain \b treated "cliff-top" as a boundary match
             # for bare "cliff" the same way core/hands.py's wants() did before J-0787 fixed it there.
-            oh = next((o for o in spec["objects"]
+            oh = next((o for o in _clause_objects(spec, s)
                        if re.search(r"(?<![\w-])" + re.escape(o) + r"(?![\w-])", s.lower())), "")
             if not oh and _bare:
                 oh = _bare_object_hit(s, spec["verbs"], _bare)
@@ -404,7 +415,7 @@ def classify(thought: str, intention: str = "", *, location: str = "study",
             # HYPHEN BOUNDARY (2026-09-08, J-0800/F-1149) on present_objs, mirroring `oh` above — this
             # list feeds deed_split and deed_grammar both, so a hyphen-permeable match here alone would
             # have re-opened the gap even if the two reach-checks below were fixed in isolation.
-            present_objs = [o for o in spec["objects"]
+            present_objs = [o for o in _clause_objects(spec, cl)
                             if re.search(r"(?<![\w-])" + re.escape(o) + r"(?![\w-])", cl)]
             _split_verbs = [v.split(None, 1) for v in spec["verbs"]
                             if " " in v and v.split(None, 1)[1] in _PARTICLES]

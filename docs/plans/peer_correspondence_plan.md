@@ -19,7 +19,7 @@
 > 2026-09-19** (F-1556: live process predates the fix) and spawned **J-1149**, which on **2026-09-22 found
 > gate 1 now MET** — twice over (F-1720: J-0880's 09-21 restart PID 25736 and a fresh 09-22 restart PID
 > 40268 both postdate the fix) — **but gate 2 still NOT met** (0 qualifying rows: no marcus letter of any
-> kind has landed since before the fix). Successor **J-1223** spawned, not to pick up before ~2026-09-27.
+> kind has landed since before the fix). Successor jobs followed; the live one is **J-5442** (2 of 3 qualifying letters, see Current State).
 > The section Status
 > lines under §B5-A / §B5-B are the per-track record and are kept as-is. This was the plan-index's ⚪ PARTIAL /
 > plan-snapshot's "stalled since 07-05" — the stage word had not changed since the 07-05 un-archive, not
@@ -30,13 +30,15 @@
 > cited the old path (historical snapshots — `docs/archive/`, `docs/reviews/day_timeline_2026-08-23.md`,
 > `docs/File_Manifest_Groupings_J0229.md` — keep the old path as a record of where it lived then).
 
+> Scope note 2026-12-12 (plan review, founder): Du often means to write from memory and does not say to whom. That gap is handled by asking him, under [ask_what](../staged/ask_what.md) (letter family), not by a correspondence-side rule. See J-6006 and J-6005 (why no letter since 11-05).
+
 ```plan-state
 stage: live
-phase: Both B5 tracks (Buddha/A, marcus-stance/B) built + evidenced live; sec5 compliance fix shipped 09-19 (J-1127); post-fix re-read stuck in a gate-1-met/gate-2-not-met polling loop, 10 retries so far
-verified: 2026-11-14
-evidence_read: 2026-10-16
+phase: Both B5 tracks live; stance gate 2 at 2 of 3 post-fix marcus challenge/mixed letters (J-5442 waits on thread row 16, now 15); peer_notes built, switch off (J-5637); Du has sent no letter since 11-05 (F-6624)
+verified: 2026-12-15
+evidence_read: 2026-12-08
 gate: data/Correspondence/marcus/thread.jsonl >= 3 rows dated after 2026-09-19T09:33 (post-fix) with stance in challenge or mixed
-next: J-2614 reads data/peer_reply_latch_shadow.jsonl after the merge boot
+next: With Du stopped: J-5635 (delete junk letter), J-5636 (4 tests); then J-5637 turns on peer_notes. Gated reads: J-5442, J-2614 (latch shadow 7 of 8 rows), J-2559, J-2138, J-3376 (starved, F-6624).
 cluster: 3
 ```
 
@@ -83,7 +85,24 @@ cluster: 3
 
 ---
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-15
+
+- **2026-12-15** (F-7274): J-6221 (Claude): D-1539 (a) built on branch jobrun/J-6221 (8a711dd9, waits for merge): before a size refusal the letter step asks the :11442 llama-server tokenizer for the real count; window and prompt unchanged (F-7274). Unchecked live; J-6228 reads Darwin's first letter after a boot. peer_notes reads on in data/flow_switches.json.
+- **2026-12-13** (F-7168): J-6141: Darwin sent no letter after the restart (2 refusals on 2026-12-13, prompt-size). F-7168 (Claude): by the Gemma tokenizer the prompt fits (6306 of 8192 with reply and margin, world-context line not counted); the 3-chars-per-token estimate in core/peer_letter_notes.py refuses it. D-1528 revisit condition met; D-1539 open for Travis.
+
+- **2026-12-13**: D-1528 ruled by Travis: keep one notes section per part; letter outcomes now recorded and warned (data/peer_letter_outcomes.jsonl, pulse [8]); read after restart is J-6141.
+- **2026-12-12** (F-7052): J-6097: peer notes now keep one section per part, joined in code (branch jobrun/w9-peer-and-retraction, ccf8d57f, not merged); old rolling-note files are re-read from the thread (darwin 7 calls, smith 4, buddha 2 in the sim). Saved smith notes (10 of 27, one part) and buddha (11 of 11, opening kept) showed no clear loss. Risk: darwin's joined notes are at the edge of the letter window; see the open decision. No prompt wording changed; the note step sees the latest section as "notes so far", as it saw the latest page before.
+
+- **2026-12-12** (F-6991): J-6005 read: no Du letter since 11-04 exceeds live time (0 in 461 live h vs 3.17 per 100 h before). Cause: J-2984 target rule with all 8 friends owed, plus reply wording thinned. J-3376/J-2138/J-3548 will not fill by waiting; D-1430 (ask who) is the ruled way out.
+- **2026-12-08** (F-6582): J-5647 done: the 600-char cut of the previous peer letter is removed (whole_text-off path only; live already sent it whole since 12-02). Live problem is the whole thread not fitting the 8192-token window; peer_notes (D-1297) answers it and its flip is J-5637. Smith copy rate unchanged 12/66, D-0654 not reopened.
+
+- **2026-12-08** (F-6570): J-3364 (D-0654 one-month read, F-6570): restart that loaded the re-seat was 2026-11-07 20:33. Smith 18.2 percent copied (12/66), Marcus 0 (0/40), so D-0654 stands, narrowly: Smith's last two letters are about a third copied, from the 600-char excerpt of his own previous letter. The fall cannot be credited to the model alone (J-2980 loaded at the same restart). Marcus's hand-read gate: the 11-13 challenge letter is a second post-09-19 challenge/mixed row.
+- **2026-12-02** (F-6378): J-2306 re-read 2026-12-02: gate 2 at 2 of 3 post-fix marcus challenge/mixed letters (10-09 honoured, 11-13 flagged not honoured by a fallback judge); marcus delivering normally (4 letters since 10-09, 3 company). Successor J-5442 waits on thread row 16.
+
+- **2026-12-01**: J-5350: SELF_OTHER_DELTA_SHADOW set True in core/self_other_delta.py (D-1159); takes effect at next restart; J-2559 read gate (30 rows since boot) can then fire. Defeater at first read: cue precision below replay pre-read or cycle latency.
+- **2026-11-30** (F-6151): 2026-11-30 audit PA-1: SELF_OTHER_DELTA_SHADOW still off so J-2559 cannot fire (D-1159); marcus gate 2 of 3 qualifying rows.
+
+- **2026-11-20** (F-5244): J-3500: yi letters on :11442 7 of 7 ok since J-2981 boot (baseline 10 of 27 failed); dream_node still 13 of 20 failed, spawned J-4481.
 - **2026-11-14** (F-4597): J-3495 (F-4597): first judged marcus letter with stance_why (2026-11-14) reads as a real challenge by hand but the fallback granite judge marked it honoured=False with a why affirming friction; D-0597 defeater not met. For J-2306: count it as a hand-read challenge row; cite stance_why only with the fallback flag.
 
 - **2026-11-07** (F-4344): UNFIRED (J-3469, F-4344): the R8 style-contagion comparison against a peer's letters was never built: peer_metrics.lexicon_from_text (core/peer_metrics.py:130) has no caller; compare() only diffs against his own baseline. Peers are live, so the metric is possible. Wire-or-retire is D-0700.

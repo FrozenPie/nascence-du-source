@@ -1,6 +1,10 @@
 """J-3178 / D-0566: the consolidation shadow judge. No live model call: judge_panel.rule_detail is stubbed, the log path is a temp file.
 Run (from the worktree): python scripts/_test_J3178_consolidation_judge_shadow.py"""
 from __future__ import annotations
+"""SUPERSEDED 2026-11-24 (J-4962 / J-4961, founder ruling: text a model reads is never cut). This test pinned the shadow judge caps (JUDGE_TOTAL_CHARS); the judge now sends every cycle whole. Kept for history."""
+import sys
+print("SKIP: superseded by J-4962")
+sys.exit(0)
 import asyncio, json, pathlib, sys, tempfile
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parent.parent

@@ -132,9 +132,7 @@ SPEC = [
 # guard_path() raises before any open) -- (module, attr, rel)
 import core.retrieval_probe as RP       # noqa: E402
 import core.r_shadow as RS              # noqa: E402
-import core.reentry as RE            # noqa: E402  -- NOT fenced; hook-visible leak found by a 2nd audit re-run (cycle 3)
-EXTRA = [(RP, "_LOG", Path("retrieval_probe_log.jsonl")), (RS, "_SHADOW_LOG", Path("r_shadow.jsonl")),
-         (RE, "_DATA", Path(".")), (RE, "_LOG", Path("reentry_shadow.jsonl")), (RE, "_STATE", Path("reentry_state.json"))]
+EXTRA = [(RP, "_LOG", Path("retrieval_probe_log.jsonl")), (RS, "_SHADOW_LOG", Path("r_shadow.jsonl"))]
 
 print("\n=== J-1867 / F-2489 -- core.associative_recall rebase isolation (offline, tempdir, audit hook) ===\n")
 print("0. Premise")

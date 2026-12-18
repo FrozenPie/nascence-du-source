@@ -181,6 +181,13 @@ RETENTION_TICK_FIRST_DELAY_S = 10 * 60          # let the hubs finish loading be
 RETENTION_TICK_INTERVAL_S = 24 * 60 * 60        # once a day thereafter
 _retention_runs: list[dict] = []                # most recent tick summaries (kept short; log-only)
 
+# J-5834 / F-6791: a hub that crashed on every launch was restarted for 9.5 h with nothing a person reads. After
+# FLAG_AFTER_FAILED_RESTARTS failed restarts in a row the lane is written to supervisor_flags.json (beside
+# EVENTS_LOG), which scripts/du_pulse.py prints under FLAGS. A healthy probe of the lane removes it.
+FLAG_AFTER_FAILED_RESTARTS = 3
+FLAGS_NAME = "supervisor_flags.json"
+_failed_restarts: dict[str, int] = {}
+
 
 def _iso_now() -> str:
     return datetime.datetime.now().astimezone().isoformat(timespec="milliseconds")
@@ -456,6 +463,20 @@ class _SweepStats:
 _stats = _SweepStats()
 
 
+_du_sampler_mod = None
+
+
+def _du_uptime_sample() -> None:
+    """J-4477: hourly Du uptime/RSS/substrate-period sample (log-only; see scripts/du_uptime_sampler.py)."""
+    global _du_sampler_mod
+    if _du_sampler_mod is None:   # load once: the module keeps its own last-sample clock
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("du_uptime_sampler", Path(__file__).with_name("du_uptime_sampler.py"))
+        _du_sampler_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_du_sampler_mod)
+    _du_sampler_mod.maybe_sample()
+
+
 def _record_probe(name: str, spec: dict, ok: bool) -> None:
     """Feed the lane's latest probe into the summary stats; a slow-but-passing one also gets its own line."""
     info = _last_probe.get(spec["port"])
@@ -487,6 +508,61 @@ def _log_config() -> None:
                         for n, s in SERVERS.items())
     _log(f"[supervisor] config: pid={os.getpid()} check_interval={CHECK_INTERVAL}s boot_grace={BOOT_GRACE}s "
          f"probe_timeouts: {budgets} events_log={EVENTS_LOG}")
+
+
+def _flags_path() -> Path:
+    return Path(EVENTS_LOG).with_name(FLAGS_NAME)
+
+
+def _write_flag(name: str, entry: dict | None) -> None:
+    """Set (entry) or remove (None) one lane in the flag file; no lanes left = no file."""
+    path = _flags_path()
+    try:
+        flags = json.loads(path.read_text(encoding="utf-8"))
+        assert isinstance(flags, dict)
+    except Exception:
+        flags = {}
+    if entry is None:
+        flags.pop(name, None)
+    else:
+        flags[name] = entry
+    if not flags:
+        path.unlink(missing_ok=True)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(flags, indent=1), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _note_restart_result(name: str, healthy: bool) -> None:
+    if healthy:
+        if _failed_restarts.pop(name, 0) >= FLAG_AFTER_FAILED_RESTARTS:
+            _log(f"[supervisor] {name} recovered: flag cleared")
+        _write_flag(name, None)
+        return
+    n = _failed_restarts[name] = _failed_restarts.get(name, 0) + 1
+    if n < FLAG_AFTER_FAILED_RESTARTS:
+        return
+    proc = _procs.get(name)
+    _log(f"[supervisor] FLAG: {name} has failed {n} restarts in a row")
+    _write_flag(name, {"port": SERVERS[name]["port"], "failed_restarts": n, "updated": _iso_now(),
+                       "exit_code": proc.poll() if proc else None, "err_log": str(_err_log_path(name))})
+
+
+def _err_log_path(name: str) -> Path:
+    spec = SERVERS[name]
+    return Path(spec.get("logdir", LOGDIR)) / spec.get("stderr_file", f"{spec.get('log', name)}.err.log")
+
+
+def _err_tail(name: str, lines: int = 8, max_bytes: int = 4096) -> str:
+    try:
+        with open(_err_log_path(name), "rb") as f:
+            f.seek(max(0, f.seek(0, os.SEEK_END) - max_bytes))
+            text = f.read().decode("utf-8", errors="replace")
+        return "\n".join([ln for ln in text.splitlines() if ln.strip()][-lines:])
+    except Exception as exc:
+        return f"(no stderr tail: {type(exc).__name__})"
 
 
 def _log_restart_outcome(name: str, healthy: bool, own_pid, killed_pids: list, t_kill: float,
@@ -543,6 +619,24 @@ SERVERS = {
     },
 }
 
+# The eye's seat (J-5924): core/image_eye.py needs a vision-capable lane and the llama hot lane has no projector. A second
+# ollama, CPU only, on :11446; it holds no model until a look and unloads straight after (KEEP_ALIVE 0). All three GPU
+# switches are needed: CUDA_VISIBLE_DEVICES alone left ollama on the 1080 Ti through Vulkan (measured 2026-12-11).
+# KEEP IN LOCKSTEP with scripts/launch_servers.ps1 section 1b.
+SERVERS["eye_ollama"] = {
+    "port": 11446,
+    "bin":  "ollama",
+    "cwd":  None,
+    "args": ["serve"],
+    "log":  "server_eye_ollama",
+    "env":  {"OLLAMA_HOST": "127.0.0.1:11446", "CUDA_VISIBLE_DEVICES": "-1", "GGML_VK_VISIBLE_DEVICES": "-1",
+             "OLLAMA_VULKAN": "0", "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_KEEP_ALIVE": "0"},
+    "env_drop": ("GGML_BACKEND_PATH",),      # set by the hot llama launcher; would point this server at the CUDA backend
+    "health_path": "/api/tags",
+    "health_timeout": CPU_HEALTH_TIMEOUT,    # a CPU server on a busy box: same tolerance as the CPU hubs (D-0194)
+    "proc_match": "ollama",
+}
+
 # ── CPU judge tier (2026-09-02, D-0127/J-0496) ─────────────────────────────────
 # KEEP IN LOCKSTEP WITH scripts/launch_servers.ps1's $tier array — this is a second, necessarily
 # duplicated copy (PowerShell vs Python) of the same 3-hub topology. That duplication is exactly
@@ -552,9 +646,13 @@ SERVERS = {
 # as of 2026-09-02. The lockstep also covers HOW a hub is launched, not just what: launch_servers.ps1
 # passes --ctx 8192 and --log data\logs\cpu_tier_<port>.log; _cpu_hub_spec() below passes the same
 # (the --log half was missing until 2026-09-03, J-0520 — see CPU_LOGDIR and _cpu_hub_spec).
+_CPU_CTX = {11442: 8192}    # J-5632: per-hub window; the dreamer's raise was put back (Travis, 2026-12-08)
 _CPU_TIER = [
     # (server key, Model, Tag, Alias, port, threads, idle_unload_seconds)
-    ("judge1_hub", "gemma4", "12b",     "gemma4:12b",     11439, 14, 300),
+    # D-0925 (c) part 2 / J-4706 / F-5359: judge1 is RESIDENT (idle_unload 0 = no --lazy, loaded at startup, ~7.4 GB
+    # RAM) - a lazy hub paid a 35-90 s reload after every 300 s idle unload (3211 loads in the log, median 31 s).
+    # Takes effect when the hub is next (re)started. Revert to 300 to restore the lazy hub.
+    ("judge1_hub", "gemma4", "12b",     "gemma4:12b",     11439, 14, 0),
     ("judge2_hub", "falcon3", "7b",     "falcon3:7b",     11440, 14, 300),
     ("dreamer_hub", "yi",    "34b-v1.5", "yi:34b-v1.5",   11442, 20, 60),
     # D-0539 / J-3147 (2026-11-06): the Emissary's per-turn take gets its OWN RESIDENT hub (idle_unload 0 = no --lazy,
@@ -576,6 +674,64 @@ def _resolve_blob(model: str, tag: str) -> str | None:
         return blob or None
     except Exception:
         return None
+
+
+# ── Hot lane engine (D-1422, J-5682, design docs/lab/hot_lane_llama_branch_design_J-4373.md) ──────────────────────
+# The hot lane :11433 is served by EITHER ollama (spec above) or llama.cpp's llama-server. The choice is read from
+# core/hot_lane_engine.py (data/hot_lane_engine.txt, first word "llama") - the SAME source core/model_client.py reads,
+# so the server and the request shape cannot disagree. Only one of the two specs exists in SERVERS at a time (both
+# cannot hold :11433 or the 1080 Ti). REVERT: delete data/hot_lane_engine.txt, restart the supervisor.
+HOT_LLAMA_CTX = 24576          # = core/model_client.py _NUM_CTX_BY_BASE for the hot lane; the founder's dial
+_OLLAMA_LIB = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Ollama" / "lib" / "ollama"
+
+
+def _hot_llama_spec() -> dict | None:
+    blob = _resolve_blob("qwen3.5", "9b")
+    if blob is None:
+        _log("[supervisor] ERROR: no blob for qwen3.5:9b - cannot build the hot llama-server spec")
+        return None
+    cuda = _OLLAMA_LIB / "cuda_v12"
+    return {
+        "port": 11433,
+        "bin": str(_OLLAMA_LIB / "llama-server.exe"),
+        "cwd": str(cuda),
+        # PATH alone leaves "no usable GPU found": the backend dll must be named (J-2676 lab recipe).
+        "args": ["-m", blob, "-ngl", "99", "-c", str(HOT_LLAMA_CTX), "-np", "1", "--jinja", "--flash-attn", "auto",
+                 "--no-webui", "--port", "11433", "--host", "127.0.0.1",
+                 "--cache-ram", "2048",   # J-5895 / F-6889: host prompt cache default 8 GiB while the box has ~1 GB free; 2 GiB
+                 *os.environ.get("HOT_LLAMA_EXTRA", "").split()],
+        "log": "server_hot_llama",
+        "env": {"GGML_BACKEND_PATH": str(cuda / "ggml-cuda.dll")},
+        "health_path": "/health",
+        "health_timeout": HEALTH_TIMEOUT,
+        "read_timeout": HOT_READ_TIMEOUT,
+        "proc_match": "llama-server",
+        "warm_model": HOT_MODEL,
+        "warm_kind": "llama",
+    }
+
+
+def _apply_hot_engine() -> None:
+    """Swap the hot spec for llama-server when the shared switch says llama. Falls back to ollama (and logs ERROR)
+    if the llama spec cannot be built, so the hot lane is never left unmanaged - but then core/model_client would
+    still send llama requests, hence the loud line."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from core import hot_lane_engine
+        if not hot_lane_engine.is_llama():
+            return
+        spec = _hot_llama_spec()
+        if spec is None:
+            _log("[supervisor] ERROR: engine=llama but spec unavailable; keeping ollama - HOT LANE MISMATCH with model_client")
+            return
+        SERVERS.pop("hot_ollama", None)
+        SERVERS_HOT = {"hot_llama": spec}
+        SERVERS_HOT.update(SERVERS)
+        SERVERS.clear()
+        SERVERS.update(SERVERS_HOT)
+        _log("[supervisor] hot lane engine = llama-server (data/hot_lane_engine.txt)")
+    except Exception as exc:
+        _log(f"[supervisor] ERROR: hot engine switch read failed ({exc}); keeping ollama")
 
 
 def _cpu_hub_spec(model: str, tag: str, alias: str, port: int, threads: int,
@@ -600,7 +756,7 @@ def _cpu_hub_spec(model: str, tag: str, alias: str, port: int, threads: int,
         # side (native llama.cpp stderr, unbuffered) had content. --log makes the hub open its log
         # itself with buffering=1 (line-buffered), same as launch_servers.ps1's hubs.
         "args": [str(CPU_HUB), "--model", blob, "--alias", alias, "--port", str(port),
-                "--threads", str(threads), "--ctx", "8192",
+                "--threads", str(threads), "--ctx", str(_CPU_CTX.get(port, 8192)),
                 *(["--lazy", "--idle-unload", str(idle_unload)] if idle_unload > 0 else []),
                 "--log", str(hub_log)],
         "log": f"cpu_tier_{port}",
@@ -624,6 +780,65 @@ for _key, _model, _tag, _alias, _port, _threads, _idle in _CPU_TIER:
     if _spec is not None:
         SERVERS[_key] = _spec
 del _key, _model, _tag, _alias, _port, _threads, _idle, _spec
+
+
+def _apply_dreamer_engine() -> None:
+    """D-1462: with core/dreamer_engine.py saying gemma (the default), :11442 is llama-server with Gemma-4-26B-A4B
+    instead of the yi hub, under the same server key. REVERT: write "yi" to data/dreamer_engine.txt, restart.
+    It sleeps after de.sleep_idle_s() idle (about 30 GB while loaded); /health answers while it sleeps."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from core import dreamer_engine as de
+        if not de.is_gemma():
+            return
+        SERVERS["dreamer_hub"] = {
+            "port": de.PORT,
+            "bin": str(de.LLAMA_BIN),
+            "cwd": None,
+            "args": de.server_args(),
+            "log": f"cpu_tier_{de.PORT}",
+            "logdir": CPU_LOGDIR,
+            "stdout_file": f"cpu_tier_{de.PORT}.log.err",
+            "stderr_file": f"cpu_tier_{de.PORT}.log.err",
+            "env": dict(de.ENV),
+            "env_drop": de.ENV_DROP,
+            "health_path": "/health",
+            "health_timeout": CPU_HEALTH_TIMEOUT,
+            "proc_match": "llama-server",
+        }
+        _log("[supervisor] dreamer hub engine = llama-server Gemma-4-26B-A4B (core/dreamer_engine.py)")
+    except Exception as exc:
+        _log(f"[supervisor] ERROR: dreamer engine switch failed ({exc}); keeping the yi hub - MISMATCH with model_client")
+
+
+def _apply_moved_seats() -> None:
+    """D-1463 and the eye (founder, 2026-12-11): while :11442 also answers the judge-1 calls / does the looking, the
+    old server is neither started nor watched. REVERT: "12b" in data/judge1_engine.txt, "qwen" in data/eye_engine.txt."""
+    try:
+        from core import dreamer_engine as de
+        for key, moved in (("judge1_hub", de.judge1_moved()), ("eye_ollama", de.eye_here())):
+            if moved and SERVERS.pop(key, None) is not None:
+                _log(f"[supervisor] {key} not started: :{de.PORT} serves it (core/dreamer_engine.py)")
+    except Exception as exc:
+        _log(f"[supervisor] ERROR: seat switch read failed ({exc}); keeping judge1_hub and eye_ollama")
+
+
+def _apply_take_pause() -> None:
+    """Founder 2026-12-11: the live take is paused, so :11445 is neither started nor watched. REVERT:
+    `python scripts/flow_switch.py on live_take`, restart the servers."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from core import flow_switch
+        if not flow_switch.take_hub_needed():
+            SERVERS.pop("take_hub", None)
+    except Exception as exc:
+        _log(f"[supervisor] ERROR: take pause switch read failed ({exc}); keeping take_hub")
+
+
+_apply_dreamer_engine()
+_apply_moved_seats()
+_apply_take_pause()
+_apply_hot_engine()
 
 _procs: dict[str, subprocess.Popen] = {}
 
@@ -692,9 +907,16 @@ def warm(name: str) -> None:
     if not model:
         return
     try:
-        body = json.dumps({"model": model, "prompt": "/no_think ok", "stream": False,
-                           "options": {"num_predict": 4}}).encode()
-        req = urllib.request.Request(f"http://127.0.0.1:{spec['port']}/api/generate",
+        if spec.get("warm_kind") == "llama":      # D-1422: llama-server has no /api/generate; a tiny /v1 chat call
+            body = json.dumps({"model": model, "max_tokens": 4, "stream": False,
+                               "messages": [{"role": "user", "content": "ok"}],
+                               "chat_template_kwargs": {"enable_thinking": False}}).encode()
+            path = "/v1/chat/completions"
+        else:
+            body = json.dumps({"model": model, "prompt": "/no_think ok", "stream": False,
+                               "options": {"num_predict": 4}}).encode()
+            path = "/api/generate"
+        req = urllib.request.Request(f"http://127.0.0.1:{spec['port']}{path}",
                                      data=body, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=240):
             pass
@@ -715,6 +937,8 @@ def launch(name: str) -> None:
     out = open(logdir / out_name, "ab")
     err = out if err_name == out_name else open(logdir / err_name, "ab")
     env = {**os.environ, **spec.get("env", {})}
+    for k in spec.get("env_drop", ()):
+        env.pop(k, None)
     proc = subprocess.Popen([spec["bin"], *spec["args"]], cwd=spec["cwd"] or None,
                             stdout=out, stderr=err, env=env)
     _procs[name] = proc
@@ -731,17 +955,46 @@ def wait_healthy(name: str, grace: int = BOOT_GRACE) -> bool:
             _log(f"[supervisor] {name} healthy on {port}")
             warm(name)
             return True
-        time.sleep(5)
+        # J-5834: a child that has exited will never answer; waiting out the grace only stalls the other lanes.
+        proc = _procs.get(name)
+        code = proc.poll() if proc else None
+        if code is not None:
+            _log(f"[supervisor] WARNING: {name} child (pid {proc.pid}) exited with code {code} after "
+                 f"{time.perf_counter() - t0:.1f}s; stderr tail: {_err_tail(name)}")
+            return False
+        pause = time.time() + 5
+        while time.time() < pause and (proc is None or proc.poll() is None):
+            time.sleep(0.25)
     _log(f"[supervisor] WARNING: {name} did not become healthy within {grace}s")
     return False
 
 
+def _still_loading(spec: dict) -> bool:
+    """True when a llama-server already holds the port and is loading its model (/health answers 503)."""
+    if spec.get("proc_match") != "llama-server":
+        return False
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{spec['port']}/health",
+                                    timeout=spec.get("health_timeout", HEALTH_TIMEOUT)):
+            return False
+    except urllib.error.HTTPError as exc:
+        return exc.code == 503
+    except Exception:
+        return False
+
+
 def ensure(name: str) -> None:
-    """Adopt if already healthy, else launch and wait."""
+    """Adopt if already healthy, wait if it is still loading, else launch and wait."""
     port = SERVERS[name]["port"]
     if lane_healthy(name):
         _log(f"[supervisor] adopted already-healthy {name} on {port}")
         warm(name)
+        return
+    # J-5937: launch_servers.ps1 starts the Gemma dreamer and does not wait for it, so it is still loading when this runs.
+    # Windows let a second llama-server listen on the same port: two ~30 GB copies.
+    if _still_loading(SERVERS[name]):
+        _log(f"[supervisor] {name} is already loading on {port} - waiting, not launching a second copy")
+        wait_healthy(name)
         return
     launch(name)
     wait_healthy(name)
@@ -804,6 +1057,7 @@ def restart(name: str) -> None:
     launch(name)
     healthy = wait_healthy(name)
     _obs(_log_restart_outcome, name, healthy, own_pid, killed_pids, t_kill, t_launch)
+    _obs(_note_restart_result, name, healthy)
 
 
 def main() -> None:
@@ -817,11 +1071,23 @@ def main() -> None:
 
     _log(f"[supervisor] starting — ensuring {len(SERVERS)} server(s) are up: {', '.join(SERVERS)}")
     _obs(_log_config)
+    _obs(lambda: _flags_path().unlink(missing_ok=True))   # J-5834: flags from an earlier run are stale
     for name in SERVERS:
         ensure(name)
+    try:                                  # D-1422: loud line if the hot lane and the engine switch disagree
+        from core import hot_lane_engine
+        _log("[supervisor] " + hot_lane_engine.lane_self_check())
+    except Exception as exc:
+        _log(f"[supervisor] hot lane self-check unavailable: {exc}")
 
     _log(f"[supervisor] watchdog active (every {CHECK_INTERVAL}s). Ctrl+C to stop watching.")
     start_retention_thread()
+    try:                                  # F-5638: validated state snapshots every 20 min, outliving a Du crash
+        import state_guardian
+        state_guardian._log = _log        # one log file
+        state_guardian.start_guardian_thread()
+    except Exception as exc:
+        _log(f"[supervisor] state guardian: could not start ({exc.__class__.__name__}: {exc})")
     if psutil is None:
         _log("[supervisor] WARNING: psutil not installed — cannot kill adopted/zombie "
              "processes on restart. `pip install psutil` for full zombie recovery.")
@@ -932,6 +1198,8 @@ def sweep(fail_count: dict[str, int]) -> list[str]:
             fail_count[name] = 0
             _starved_skips[name] = 0
             _obs(_record_probe, name, spec, True)
+            if _failed_restarts.get(name):
+                _obs(_note_restart_result, name, True)
         else:
             starved = _host_starved(spec["port"])
             if starved and _starved_skips.get(name, 0) < HOST_STARVED_MAX_SKIPS:
@@ -956,6 +1224,7 @@ def sweep(fail_count: dict[str, int]) -> list[str]:
                 _starved_skips[name] = 0
                 restarted.append(name)
     _obs(_stats.maybe_emit_summary)
+    _obs(_du_uptime_sample)   # J-4477: hourly uptime/RSS/period row -> data/logs/du_uptime_samples.jsonl
     _obs(_stats.sweep_ended)
     return restarted
 

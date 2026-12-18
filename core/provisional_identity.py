@@ -153,6 +153,19 @@ def passes_weak_filter(candidate: str, old_self: str, evidence: list[str],
 # ---------------------------------------------------------------------------
 # The PROVISIONAL vault (firewalled: this module writes; the monologue/critic READ via is_active/current).
 # ---------------------------------------------------------------------------
+def admission_refusal(grounded: bool, judge, weak_reasons) -> str:
+    """J-6307: the text of the "not admitted" log line -- names the criterion that refused. The self-filter's
+    reasons decide only when the decoupled judge gave no verdict; otherwise they are labelled as not deciding."""
+    if judge is None:
+        return f"refused by the self-filter fallback (no judge verdict): {weak_reasons}"
+    failed = []
+    if not grounded:
+        failed.append(f"grounding < {WEAK_FIT_MIN}")
+    if float(judge) < WARRANTED_ADMIT_MIN:
+        failed.append(f"warranted {judge} < {WARRANTED_ADMIT_MIN}")
+    return f"refused by {' and '.join(failed)}; self-filter reasons, not deciding: {weak_reasons}"
+
+
 def is_active(now: float | None = None) -> bool:
     """Is a provisional identity currently on probation (and not expired)?
     FIXED 2026-07-02 (triple-lens review): this tested started_ts + PROBATION_SECS and IGNORED extensions —
@@ -226,7 +239,7 @@ def _record_boundary_veto(where: str, text: str) -> None:
     try:
         import logging
         logging.getLogger("nascence.t4").warning(
-            "[T4] candidate VETOED at %s -- speaker-boundary contamination: %r", where, (text or "")[:100])
+            "[T4] candidate VETOED at %s -- speaker-boundary contamination: %r", where, (text or ""))
     except Exception:
         pass
     try:
@@ -247,9 +260,34 @@ def _atomic_write_prov(rec: dict) -> None:
     tmp.replace(prov)
 
 
+def contradiction_texts(member_event_ids) -> list[str]:
+    """J-ruling 2026-12-09: the tension's own member texts, whole, oldest first, so the SOLIDIFY judges see the actual
+    contradiction and not only its two-word label. Gauge rows are left out (core/gauge_tension.own_rows); a Critic
+    rejection also carries what was raised against it. Repeats are shown once. Fail-open: [] (judges get the label)."""
+    import logging
+    try:
+        from core import gauge_tension
+        from core.memory.store import get_event_corrections, get_shadow_event_texts
+        ids = list(member_event_ids or [])
+        rows = gauge_tension.own_rows(get_shadow_event_texts(ids, limit=len(ids)))
+        against = get_event_corrections(ids) if ids else {}
+        out = []
+        for eid, _ts, _src, text in reversed(rows):          # the store returns newest first
+            line = (text or "").strip()
+            objections = [str(c) for c in (against.get(eid, ([], 0))[0] or []) if c]
+            if line and objections:
+                line += "\n  (raised against this at the time: " + "; ".join(objections) + ")"
+            if line and line not in out:
+                out.append(line)
+        return out
+    except Exception as exc:
+        logging.getLogger("nascence.t4").warning("contradiction texts unavailable (non-fatal): %s", exc)
+        return []
+
+
 def open_probation(self_image: str, theme: str, held_pole: str, excluded_pole: str,
                    filter_result: dict, now: float | None = None, admission_judge: str | None = None,
-                   tension_id: str | None = None) -> dict:
+                   tension_id: str | None = None, excluded_texts: list[str] | None = None) -> dict:
     """Adopt a candidate PROVISIONALLY: record it + the pre-probation theme recurrence baseline. Returns the rec.
 
     What 'adopt' means in the live code (2026-11-05, F-3883): this writes provisional_axiom.json and starts the
@@ -280,10 +318,14 @@ def open_probation(self_image: str, theme: str, held_pole: str, excluded_pole: s
     # revert's fatigue can be keyed to the tension and not to the rotating label text.
     if tension_id:
         rec["tension_id"] = str(tension_id)
+    # Snapshot at open: the clusterer replaces member sets, so the texts may not be recoverable at solidify time.
+    if excluded_texts:
+        rec["excluded_texts"] = list(excluded_texts)
     _atomic_write_prov(rec)
     _log({"event": "open", **{k: rec[k] for k in ("theme", "self_image", "filter",
                                                   "baseline_theme_recurrence", "baseline_system_recurrence")},
-          **({"admission_judge": admission_judge} if admission_judge else {})})
+          **({"admission_judge": admission_judge} if admission_judge else {}),
+          "excluded_pole": excluded_pole, "excluded_texts": rec.get("excluded_texts", [])})
     if admission_judge == "unjudged":
         try:
             _log({"event": "unjudged_share", **unjudged_share_weekly(now=now)})
@@ -462,6 +504,18 @@ def evaluate(now: float | None = None, integration: dict | None = None) -> dict:
             _log({"event": "extend", "theme": rec.get("theme"), "n": n_ext + 1})
             return {"decision": "extend", "remaining_h": round(EXTEND_SECS / 3600, 1)}
         integration = None     # extensions exhausted → fall through to the ΔF fallback below
+    # NOT ENOUGH JUDGES (J-5820): one leg answering is no hearing, whichever way it voted. Pause and re-ask; never
+    # revert, never fatigue, never consume `extends`. A heard leg also ends any run of total absence.
+    if integration is not None and integration.get("agreed_verdict") == "single_leg":
+        waits = int(rec.get("single_leg_waits", 0) or 0) + 1
+        rec["single_leg_waits"] = waits
+        rec.pop("judge_wait_since", None)
+        rec["expires_ts"] = now + PAUSE_RECHECK_S
+        _atomic_write_prov(rec)
+        _log({"event": "paused_single_judge", "theme": rec.get("theme"), "waits": waits,
+              "integration": integration, "dF": df})
+        return {"decision": "extend", "why": "single_judge_paused",
+                "remaining_h": round(PAUSE_RECHECK_S / 3600, 2)}
     # PRIMARY gate: the decoupled lived-integration verdict (genuine integration of both poles, not a reword).
     if integration is not None:
         if bool(integration.get("integrated")) and float(integration.get("confidence", 0.0)) >= INTEG_CONF_MIN:

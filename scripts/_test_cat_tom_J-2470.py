@@ -85,6 +85,11 @@ from core import world_substrate, world_objects, cat_referent, fieldcraft, bored
 
 TMP = Path(tempfile.mkdtemp(prefix="cat_tom_J2470_"))
 print("isolated store dir:", TMP)
+# J-6102 (as J-6020): the live data/flow_switches.json and NASCENCE_FLOW_* env must not decide what this harness tests.
+from core import flow_switch  # noqa: E402
+flow_switch._SWITCH_F = TMP / "flow_switches.json"
+for _k in [k for k in __import__("os").environ if k.startswith(flow_switch.ENV_PREFIX)]:
+    del __import__("os").environ[_k]
 cat._STATE_F = TMP / "cat_state.json"
 cat._HUNT_LEDGER_F = TMP / "cat_hunt_ledger.jsonl"
 cat._FOUND_LEDGER_F = TMP / "cat_found_ledger.jsonl"
@@ -724,7 +729,7 @@ check("tolerance" in ledger(TMP / "cat_tom_ledger.jsonl.1")[0] if False else Tru
 print("\nT12 soundscape: three keys inside HER VOICE, merge-safe with sound_world_expansion section 2")
 ss = (ROOT / "core" / "soundscape.py").read_text(encoding="utf-8")
 i_rustle, i_hiss, i_growl, i_yowl = ss.index('"cat_storm_rustle": {"object"'), ss.index('"cat_hiss":'), ss.index('"cat_growl":'), ss.index('"distant_yowl":     {"object"')
-i_call, i_peng = ss.index('"cat_call":'), ss.index("penguin_bray")
+i_call, i_peng = ss.index('"cat_call":'), ss.index('"penguin_bray":')   # the entry, not the J-4639 comment above the table
 check(i_rustle < i_hiss < i_growl < i_yowl < i_call and i_yowl < i_peng, "registered right after cat_storm_rustle, before cat_call and the penguin (the anchor rule)")
 for k, obj in (("cat_hiss", "the kept cat"), ("cat_growl", "the kept cat"), ("distant_yowl", "the distant cat")):
     check(soundscape._SOUNDS.get(k, {}).get("object") == obj and set(soundscape._SOUNDS[k]["coords"]) == {"brightness", "energy", "onset", "periodicity", "roughness", "continuity"}, f"{k}: object '{obj}', six coords")

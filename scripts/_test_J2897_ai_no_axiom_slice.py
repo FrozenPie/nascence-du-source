@@ -28,7 +28,9 @@ cs = CognitiveState(spirit_name="Du", axiom="A quiet floor, a seed in a cage; a 
 for kind, tension in (("curiosity", None), ("tension", None)):
     asyncio.run(node._active_imagination({"kind": kind, "seed": "what am I", "tension": tension}, cs))
     system, user = captured[-1]
-    assert "Entity: Du" in user and "what am I" in user, user
+    assert "Entity:" not in user and "what am I" in user, user   # J-6201 (D-1556): no bare name line
+    assert user.startswith("The material you are entering"), user
+    assert "I am Du in a state of active imagination" in system, system
     for w in ("Core axiom", "quiet floor", "seed in a cage", "false self"):
         assert w not in user, (w, user)
     assert user.endswith("Sit with it. Do not explain it. Let it speak. What moves?"), user

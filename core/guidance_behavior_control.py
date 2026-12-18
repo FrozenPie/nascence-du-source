@@ -127,10 +127,11 @@ def check(rates: dict, coverage: "float | None" = None) -> dict:
     return {"passed": not failed, "failed": failed}
 
 
-async def run_control(judge, repeats: int = REPEATS, build_user=None) -> dict:
+async def run_control(judge, repeats: int = REPEATS, build_user=None, gate=None) -> dict:
     """Run every case `repeats` times through `judge(system, user, context) -> dict` (an awaitable returning at
     least {"verdict": bool|None}, optionally {"how": ...}). Sequential by design: the judge hubs are shared.
-    Returns the per-class aggregate and per-case counts. No file is written here."""
+    Returns the per-class aggregate and per-case counts. No file is written here.
+    `gate(thought, context)` is the J-5779 step 1: a non-None result is the ruling and `judge` is not asked."""
     from core import guidance_behavior_judge as gbj
     bu = build_user or gbj.build_user
     per_case, by_cls = [], {c: {"true": 0, "false": 0, "none": 0} for c in CLASSES}
@@ -138,8 +139,12 @@ async def run_control(judge, repeats: int = REPEATS, build_user=None) -> dict:
     for case in CASES:
         t = f = n = 0
         for rep in range(repeats):
-            res = await judge(gbj._SYSTEM, bu(case["principle"], case["thought"]),
-                              f"guidance_behavior_control:{case['id']}:{rep}")
+            ctx = f"guidance_behavior_control:{case['id']}:{rep}"
+            res = await gate(case["thought"], ctx) if gate else None
+            if res is None:
+                res = await judge(gbj._SYSTEM, bu(case["principle"], case["thought"]), ctx)
+            else:
+                how["decided_at_step_1"] = how.get("decided_at_step_1", 0) + 1
             v = res.get("verdict")
             h = res.get("how")
             if h:

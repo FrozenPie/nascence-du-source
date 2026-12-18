@@ -9,6 +9,7 @@ Two kinds of procedure, one ledger, one ladder:
   CONVERSATIONAL     — the old T5 compile (subconscious_node._t5_compile), now admitted only when its sources span
                        ≥2 days and ≥2 sources, the cluster is a SITUATION not an evaluation, and the answers LANDED
                        (competence's C-signal: no correction followed).
+                       RETIRED (D-0676, held by D-1554): off behind core/skill_musings.T5_CONVERSATIONAL_COMPILE.
 THE LADDER (the Self-Efficacy Court's law — raw counts are inadmissible):
   occurred 0.40 → persisted 0.60 (≥2 successes on ≥2 days, no dock) → held 0.80 (≥3 days and survived a failure or
   correction and recovered) → held_under_pressure 0.90 (held in ≥2 places). Reinforcement ONCE per conversation/world
@@ -25,6 +26,7 @@ import json
 import logging
 import os
 import re
+import threading
 import time
 from pathlib import Path
 
@@ -47,6 +49,225 @@ AUTOMATIC_RUNG = "held_under_pressure"     # only a WORLD procedure at this rung
 _REFUSAL = re.compile(r"\b(slips?|comes undone|will not|won't|cannot|can't|no (kindling|matches|oil|water|seed|twine|rope|wood|logs?)|"
                       r"nothing to|you have no|too wet|too dark|too far|not here|isn't here|is not here|out of reach|refuse|in vain|"
                       r"to no avail|fails?|gives? way|goes out|sags)\b", re.I)
+# J-6316 (F-7392 line of J-6286): refusals the hands word without any of the marks above (dry barrel / lamp / lantern,
+# already-wet soil, the two pail fills). The world's own sentences, not wider words; scripts/_test_j6316_world_refusals.py
+# drives the real hands, so a reworded answer fails there. A text match because hands_trace replays have only the text.
+# J-6347: the rest of the census (every return string of the hands read, 2026-12-19). Literal fragments of the hands' own
+# sentences, per module; scripts/_test_j6347_refusal_census.py fails if a sentence is reworded at its source.
+_SAID_CENSUS = {
+    "fieldcraft": (
+        # J-6385: second wordings of failed rolls that still graded as successes
+        "the tucks pull out one after another and the rope parts",
+        "the legs walk outward, the lashing opens",
+        "takes off more than you meant. A ruined piece",
+        "and lose them where the ground changes",
+        "a grey film of grease and grit both",
+        "the grease smears rather than lifts",
+        "There is nowhere here to put up a line",
+        "The line is already up between the tree and the fence",
+        "The coat is dry; no need to hang it",
+        "You would need stakes to drive in",
+        "and lays it flat. The lashing was wrong",
+        "The rope is already up along the path",
+        "You would need the rope in hand, and the twine",
+        "There is nothing in the grate to bank",
+        "There is not enough ash in the grate to bank",
+        "there is no dry tinder to be had today",
+        "There is no flint and steel in the house",
+        "and dying. Again. Again. Your hands cramp. Not this time",
+        "There is nothing left burning, or even smouldering",
+        "You would need the water pail, filled, or a scoop of sand",
+        "a thread of smoke still climbs from the coals. Not out",
+        "No sun, no shadow",
+        "Nothing here tall enough to want measuring",
+        "There is no knife in the house to whittle with",
+        "You look for a trail and find nothing you can read",
+        "A sheepshank wants a line with slack to take up",
+        "Nothing here is strung to be shortened",
+        "and the hitches walk off the bends and the slack falls out again",
+        "the first strain pulls one hitch straight through",
+        "A log to timber-hitch would be on the shore",
+        "and slides off the end. The log has not moved",
+        "Nowhere here to lay the rope out",
+        "A splice that was only a plait",
+        "There is nowhere here for a tripod to go up",
+        "Nowhere here to stand three poles",
+        "You would want three stakes for the legs",
+        "Nothing here long enough for the legs",
+        "they splay out flat on the ground. A lashing that was never frapped",
+        "Cooking over embers wants a bed of coals",
+        "There is no fire here to cook over",
+        "There is no fire to cook over here",
+        "The fire is out; there are no coals",
+        "hot on the outside and raw in the middle",
+        "inside, cold and raw. Not long enough",
+        "a black crust, and bitter all through",
+        "charred to the core, the smell of them scorched",
+        "The washing-up wants hot water or sand",
+        "Nothing is greasy; the pan is clean",
+        "The grate is cold; there is no fire to boil",
+        "Water enough, but no fire under it",
+        "you have poured too soon, or the water was not hot enough",
+        "Still greasy, and the cloth is now greasy too",
+        "the spindle jumps out of the pit and the smoke stops",
+        "Your arm is done before the wood is",
+        "the kindling box gives you nothing, and the flame dies",
+        "A bearing is taken under the open sky",
+        "Not from in here; it wants open ground",
+        "No blade to throw the shadow",
+        "No sun; after dark a bearing is the stars' business",
+        "The sun is down. The blade throws no shadow",
+        "The cloud is too heavy: the blade stood upright",
+        "There is no known length here to pace",
+        "Nothing here is laid off to a known length",
+        "You would want the measuring stick",
+        "No stick to measure the course with first",
+        "Nothing here gives you a sight and a sound apart",
+        "From in here nothing is both seen and heard",
+        "Not from here — it wants the open",
+        "There is nothing here to sight a triangle on",
+        "You would want a stake, or a peg",
+        "Nothing here wants marking",
+        "Nowhere here to blaze",
+    ),
+    "garden": (
+        "There is nothing ready to cut",
+        "too thin yet to cut; a few more weeks",
+        "The tin is empty; nothing left to sow",
+        "There is no room in the bed",
+        "but this is not their season; you fold the packet",
+        "You put it back in the tin",
+        "You would want the trowel or the fork",
+        "digging now would only make a puddled mess",
+        "The seed tin is not out here",
+        "Nothing in the bed wants staking",
+        "There is no netting over the bed to lift off",
+        "The netting is already stretched over the bed",
+        "The trap is not out here",
+        "The trap is sprung and not empty",
+        "The trap is already set; the plate is up",
+        "It is already sprung — and not on nothing",
+        "The trap is not set",
+    ),
+    "sensorium": (
+        "but they are too thin to cut just now",
+        "but the grate is cold, and there is no boiling water",
+        "but there is nothing in it; you have cut no herbs",
+        "too early; they want",
+        "but it is empty — no letter waiting",
+        "There is no hearth here",
+        "The fire is already burning; you let it be",
+        "but the woodpile is empty",
+        "You step off the path in among the deadfall — but",
+    ),
+    "shore_life": (
+        "and the water is over it; the tide has the flat",
+        "There is no sand to write in",
+        "and you step back. Not in this sea",
+        "and you do not go in. It would take you",
+        "The sea is too rough for it",
+        "The cairn is as high as you can build it",
+        "you could not keep a fire here now",
+        "it would hiss out as you lit it",
+        "is under water to the lintel",
+        "you would be cut off in there",
+        "Not today — it would have you off",
+        "Not in the dark",
+        "The shelf is under the sea",
+        "and do not risk a line out there today",
+        "You could not see a bite in the dark",
+        "Nothing takes it; you coil the line back in",
+        "Nothing bites today",
+    ),
+    "study_life": (
+        "There is no paper left to write on",
+        "The door is already open",
+        "The door is shut already",
+        "The window is open already",
+        "The lantern is already lit",
+        "The lantern is not to hand",
+        "The lantern is not lit",
+        "The oil can is not to hand",
+        "The lamp is already lit",
+        "The lamp is not lit",
+        "The candle box is empty",
+        "the ash will have to wait until it is out and cold",
+        "You would need the bucket and the hearth brush",
+        "The grate is clean already",
+        "but the grate is cold under it. It wants a fire",
+        "The kettle is on already",
+        "The kettle is not on",
+        "The kettle has not boiled yet",
+        "The pot is still full of yesterday's leaves",
+        "The pot is empty; you tip the dregs",
+        "Both cups are dirty, standing in the basin",
+        "The basin is not to hand",
+        "Nothing wants washing",
+        "Not while the fire is in",
+        "a little soot, not enough to trouble it",
+        "the broom raises nothing",
+        "The cloth is not to hand",
+        "You are not carrying",
+        "is not in your hand",
+        "There is no book in your hand",
+        "The ink is down to a dry crust",
+        "There is no paper left to draw on",
+        "The ash pan is not to hand",
+        "You would need the ash bucket",
+        "there is barely a dusting in it. It can wait",
+        "The ash bucket is empty",
+    ),
+    "supply": (
+        "but nothing on it is a thing the carrier brings",
+        "There is no box at the gate",
+        "but not one thing in it will go into the stores",
+    ),
+    "web_hand": (
+        "Wikipedia could not be reached just now",
+        "Wikipedia has no page for",
+        "The web search would not answer just now",
+        "The web search could not be reached",
+        "The web search returned nothing usable",
+    ),
+    "wood_life": (
+        "There is nothing down to chop",
+        "There is nothing here to chop",
+        "is asking for a lost foot. Not tonight",
+        "the axe glances off, biting nowhere",
+        "the stump and the root plate are all that remain",
+        "There is no limb here worth the saw",
+        "There is nothing here to saw",
+        "There is no splitting block out here",
+        "There are no dry logs to split",
+        "the axe bounces, bruising the log",
+        "There is no whetstone in the house",
+        "You have not brought the barrow down",
+        "Nothing here worth the barrow",
+        "Not today. It says so plainly",
+        "and find only old ones, sprouted or rotten",
+    ),
+    "cat": (
+        "whatever you meant for her waits",
+        "has plainly had her fill of you for now",
+        "has had enough of your hands for one stretch",
+        "and the cupboard has nothing",
+        "There is nothing in the house to put down for",
+        "but there is nothing in the house to put in it",
+        "and come up empty-handed",
+        "but she is too strung-out by the storm",
+    ),
+}
+_REFUSAL_SAID = re.compile(r"the (barrel|lamp|lantern) is dry|the soil was already wet through|"
+                           r"under the barrel's tap \W+ a trickle, then nothing|you have not brought the pail|"
+                           r"the pail is (dry|empty)|there is no way to light it|there is no more lamp oil in the house|"
+                           r"^you already have [^.]*? (with you|in hand)\.|^the [a-z ,'-]+ are already in\.|"
+                           + "|".join(re.escape(f) for v in _SAID_CENSUS.values() for f in v), re.I)
+
+
+def is_refusal(answer: str) -> bool:
+    """True when the world's answer says the deed did not happen."""
+    a = answer or ""
+    return bool(_REFUSAL.search(a) or _REFUSAL_SAID.search(a))
 _EVALUATIVE = re.compile(r"\b(impress(ed|ive)|enlighten(ed|ing)|good (answer|point|response)|well (said|put|done)|brilliant|"
                          r"excellent|i like (that|how)|nicely|very (good|nice)|thank you|thanks)\b", re.I)
 
@@ -67,10 +288,28 @@ _EVALUATIVE = re.compile(r"\b(impress(ed|ive)|enlighten(ed|ing)|good (answer|poi
 SKILL_ONLY_DOCK = os.environ.get("NASCENCE_PROCEDURES_SKILL_ONLY_DOCK", "1") != "0"
 REFUSAL_KIND_SHADOW = os.environ.get("NASCENCE_PROCEDURES_REFUSAL_KIND_SHADOW", "1") != "0"
 _REFUSAL_KIND_SHADOW_LOG = _DATA / "procedures_refusal_kind_shadow.jsonl"
+# J-6385 (D-0804): every failed skill roll (core/fieldcraft._try, a dice roll on my own practised skill) is my hands
+# failing, not the world. Literal fragments of those sentences; scripts/_test_J-6385_craft_skill_kind.py drives the
+# real hands. A blunt axe or saw is not here: that is the tool's state, no roll is made.
+_ROLL_FAILED = (
+    "lays it flat. The lashing was wrong", "it comes undone in your hand", "falling on the tinder and dying",
+    "a thread of smoke still climbs from the coals", "the hitches walk off the bends",
+    "pulls one hitch straight through", "slides off the end. The log has not moved", "the log lies where it was",
+    "the tucks pull out one after another", "A splice that was only a plait", "the legs walk outward, the lashing opens",
+    "they splay out flat on the ground", "hot on the outside and raw in the middle", "inside, cold and raw",
+    "a black crust, and bitter all through", "charred to the core", "you have poured too soon",
+    "Still greasy, and the cloth is now greasy too", "a grey film of grease and grit both",
+    "the grease smears rather than lifts", "the spindle jumps out of the pit", "Your arm is done before the wood is",
+    "takes off more than you meant. A ruined piece", "and lose them where the ground changes",
+    "which way it is going you cannot tell", "Coming or going, you cannot say",
+    "which way it has moved since morning you cannot make out", "Whether it is climbing or falling you cannot tell",
+    "the knife skids on the wet trunk", "the chip will not come away clean",
+)
 REFUSAL_KINDS = [
     ("already", re.compile(r"\balready\b", re.I)),
     ("skill", re.compile(r"\b(slips|fumble|will not draw|won't draw|fails|snaps|comes apart|miss(?:es)?|"
                          r"splits|crooked|too short|collapses|won't hold|will not hold)\b", re.I)),
+    ("skill", re.compile("|".join(re.escape(f) for f in _ROLL_FAILED), re.I)),
     ("precond", re.compile(r"\b(no \w+ to hand|is not here|isn't here|not here|nothing to|nothing for|"
                            r"wants clearing|choked|too dark|empty|none left|out of|no \w+ (?:left|here)|"
                            r"there is no|you have no|cannot reach|is gone|isn't there)\b", re.I)),
@@ -114,15 +353,34 @@ def _load() -> dict:
         return {"procedures": {}, "archive": []}
 
 
+def _load_for_write() -> dict:
+    """J-5562 (F-6486): the read every WRITER uses. A missing ledger is a new, empty one; a ledger that is there but
+    cannot be read or parsed (truncated, all NUL) raises, so the writer saves nothing over it. _load() above stays
+    fail-open for readers, which never save."""
+    try:
+        d = json.loads(_F.read_text(encoding="utf-8"))
+        if not (isinstance(d.get("procedures"), dict) and isinstance(d.get("archive"), list)):
+            raise ValueError("not a procedures ledger")
+        return d
+    except FileNotFoundError:
+        return {"procedures": {}, "archive": []}
+    except Exception as exc:
+        logger.warning("[procedures] ledger %s unreadable, not writing over it (restore from data/backups): %r", _F, exc)
+        raise
+
+
 def _save(d: dict) -> None:
     path = profile.guard_path(_F)   # J-0917: real data/ only if this process is live; raises before any
     # I/O if not (D-0179, J-0704). Resolved OUTSIDE the fail-open try below, exactly like the other 20
     # already-fenced modules, so the refusal is never swallowed as a disk error.
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
-    except Exception:
-        pass
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(json.dumps(d, ensure_ascii=False)); f.flush(); os.fsync(f.fileno())
+        os.replace(tmp, path)       # J-5562: whole file or the old file, never a part of one
+    except Exception as exc:
+        logger.warning("[procedures] ledger save failed: %r", exc)
 
 
 def _log(rec: dict) -> None:
@@ -142,7 +400,7 @@ def _day(ts: float) -> str:
 
 def _new(key: str, scope: str, statement: str, why: str) -> dict:
     now = time.time()
-    return {"key": key, "scope": scope, "statement": statement[:160], "why_I_hold_it": why[:200], "held_since": now,
+    return {"key": key, "scope": scope, "statement": statement, "why_I_hold_it": why, "held_since": now,
             "rung": "occurred", "confidence": RUNGS["occurred"], "evidence": [], "defeaters": [], "durability": 0,
             "places": [], "days_ok": [], "last_ts": now, "last_reinforced": 0.0, "docks": 0, "successes": 0, "failures": 0}
 
@@ -174,11 +432,16 @@ def observe_hand(family: str, answer: str, location: str = "") -> dict | None:
     try:
         if not family or family in ("look", "move", "intention"):
             return None
-        now = time.time(); d = _load(); key = f"world:{family}"
+        now = time.time(); d = _load_for_write(); key = f"world:{family}"
         p = d["procedures"].get(key) or _new(key, "world", f"I can {family.replace('_', ' ')}", "the world answered my hand")
-        outcome = "refused" if _REFUSAL.search(answer or "") else "ok"
+        outcome = "refused" if is_refusal(answer) else "ok"
         if now - float(p.get("last_reinforced", 0)) < SESSION_GAP_S and outcome == "ok":
-            p["last_ts"] = now; d["procedures"][key] = p; _save(d); return p      # once per stretch
+            p["last_ts"] = now
+            if p.get("dock_pending") or p.get("last_outcome") == "refused":
+                # J-5562: no second credit, but an ok after a slip lifts the dock
+                p["dock_pending"] = 0; p["last_outcome"] = "ok"; _climb(p, now)
+                _log({"event": "world", "key": key, "outcome": "ok_cleared_dock", "rung": p["rung"], "where": location})
+            d["procedures"][key] = p; _save(d); return p      # once per stretch
         p["evidence"].append({"ts": now, "outcome": outcome, "where": location, "answer": (answer or "")[:100]})
         p["evidence"] = p["evidence"][-30:]
         if outcome == "ok":
@@ -314,7 +577,7 @@ def deed_bound_grade(cluster: list[dict], deeds: list[dict], window_s: float = T
     for t in ts:
         d = next((x for x in deeds if t < x["ts"] <= t + window_s), None)
         if d:
-            refused = bool(_REFUSAL.search(d["answer"]))
+            refused = is_refusal(d["answer"])
             tails.append({"member_ts": t, "family": d["family"], "outcome": "refused" if refused else "ok",
                           "kind": refusal_kind(d["answer"]) if refused else "", "lag_s": round(d["ts"] - t, 1)})
     ok = sum(1 for x in tails if x["outcome"] == "ok")
@@ -344,17 +607,48 @@ def _t5_deedtail_shadow(key: str, trigger_summary: str, cluster: list[dict], run
 
 
 
+def display_name(p: dict) -> str:
+    """A procedure's name as shown to him, WHOLE (2026-11-28, F-5913). The ledger key of a conversational procedure
+    is cut to 40 characters, which is right for a key and wrong for text he reads ('exploring buddhist tranquility
+    through n'). Order: the stored whole name; else, for a conversational procedure, the whole trigger summary kept
+    in why_I_hold_it when the key is its cut form; else the key body (world keys are not cut)."""
+    try:
+        body = str(p.get("key", "")).split(":", 1)[-1]
+        if p.get("name"):
+            return str(p["name"]).strip()
+        why = str(p.get("why_I_hold_it") or "").strip()
+        if p.get("scope") == "conversation" and why and re.sub(r"[^a-z0-9]+", "_", why.lower()).startswith(body):
+            return why
+        return re.sub(r"\s+", " ", body.replace("_", " ")).strip()
+    except Exception:
+        return ""
+
+
 def compiled(trigger_summary: str, approach: str, cluster: list[dict]) -> dict:
     """Record a compiled conversational procedure in the ledger (the old table stays as the match mirror)."""
     try:
-        now = time.time(); d = _load(); key = f"talk:{re.sub(r'[^a-z0-9]+', '_', trigger_summary.lower())[:40]}"
+        now = time.time(); d = _load_for_write(); key = f"talk:{re.sub(r'[^a-z0-9]+', '_', trigger_summary.lower())[:40]}"
         p = d["procedures"].get(key) or _new(key, "conversation", approach, trigger_summary)
+        p["name"] = (trigger_summary or "").strip()   # the whole name; the key above is only a key
+        # J-5562: the compile window is 7 days, so clusters overlap between runs. Each member (by its ts) counts once.
+        seen = list(p.get("members") or [e["ts"] for e in p["evidence"] if "q" in e])
+        known = set(seen); new = 0; new_ok = 0
         for c in cluster:
+            if c.get("ts") is not None:
+                if float(c["ts"]) in known:
+                    continue
+                known.add(float(c["ts"])); seen.append(float(c["ts"]))
+            new += 1
             p["evidence"].append({"ts": float(c.get("ts", now)), "outcome": "ok" if c.get("landed", True) else "refused", "q": str(c.get("q", ""))[:80]})
             if c.get("landed", True):
+                new_ok += 1
                 p["successes"] += 1; p["days_ok"] = sorted(set(p["days_ok"] + [_day(float(c.get("ts", now)))]))
-        p["evidence"] = p["evidence"][-30:]; p["last_outcome"] = "ok"; p["last_ts"] = now
-        _climb(p, now); d["procedures"][key] = p; _save(d)
+        p["evidence"] = p["evidence"][-30:]; p["members"] = seen[-600:]
+        if new_ok:
+            p["last_outcome"] = "ok"
+        if new:                       # nothing new: not a use, so neither the rust clock nor the rung moves
+            p["last_ts"] = now; _climb(p, now)
+        d["procedures"][key] = p; _save(d)
         _log({"event": "compiled", "key": key, "rung": p["rung"], "sources": len(cluster)})
         _t5_deedtail_shadow(key, trigger_summary, cluster, p["rung"])
         return p
@@ -369,7 +663,7 @@ def compiled(trigger_summary: str, approach: str, cluster: list[dict]) -> dict:
 def reinforce_talk(trigger_summary: str, corrected: bool = False) -> None:
     """A recognised conversational procedure was used. Credited once per conversation; a correction docks it."""
     try:
-        now = time.time(); d = _load(); key = f"talk:{re.sub(r'[^a-z0-9]+', '_', (trigger_summary or '').lower())[:40]}"
+        now = time.time(); d = _load_for_write(); key = f"talk:{re.sub(r'[^a-z0-9]+', '_', (trigger_summary or '').lower())[:40]}"
         p = d["procedures"].get(key)
         if not p:
             return
@@ -378,6 +672,8 @@ def reinforce_talk(trigger_summary: str, corrected: bool = False) -> None:
         elif now - float(p.get("last_reinforced", 0)) >= SESSION_GAP_S:
             p["successes"] += 1; p["days_ok"] = sorted(set(p["days_ok"] + [_day(now)])); p["last_reinforced"] = now
             p["last_outcome"] = "ok"; p["dock_pending"] = 0
+        elif p.get("dock_pending") or p.get("last_outcome") == "refused":
+            p["last_outcome"] = "ok"; p["dock_pending"] = 0     # J-5562: uncorrected use after a correction, no credit
         p["last_ts"] = now; _climb(p, now); d["procedures"][key] = p; _save(d)
     except profile.NonLiveWriteError:
         # J-0931: same fence as observe_hand() above -- let the raise reach reinforce_talk()'s own
@@ -393,10 +689,12 @@ def reinforce_talk(trigger_summary: str, corrected: bool = False) -> None:
 def rust(now: float | None = None) -> int:
     now = now or time.time(); n = 0
     try:
-        d = _load()
+        d = _load_for_write()
         for key, p in list(d["procedures"].items()):
-            if now - float(p.get("last_ts", now)) > RUST_AFTER_S:
-                p["confidence"] = round(float(p["confidence"]) * RUST_FACTOR, 3); p["last_ts"] = now; n += 1
+            # J-5562: last_ts is last USE (known_text sorts on it); rusted_ts paces the rust
+            last = float(p.get("last_ts", now))
+            if now - max(last, float(p.get("rusted_ts", 0))) > RUST_AFTER_S:
+                p["confidence"] = round(float(p["confidence"]) * RUST_FACTOR, 3); p["rusted_ts"] = now; n += 1
                 if p["confidence"] < ARCHIVE_FLOOR:
                     d["archive"].append(p); d["archive"] = d["archive"][-200:]; del d["procedures"][key]
                     _log({"event": "archived", "key": key})
@@ -460,7 +758,8 @@ def known_text(location: str = "") -> str:
         if not rows:
             return ""
         rows.sort(key=lambda p: -float(p["last_ts"]))
-        names = [p["key"].split(":", 1)[1].replace("_", " ") for p in rows[:5]]
+        from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+        names = [display_name(p) for p in _cl.first(rows, 5, "procedures.known")]
         return "\n\nThings you have done before and that held (your own hands, your own record): " + ", ".join(names) + "."
     except Exception:
         return ""

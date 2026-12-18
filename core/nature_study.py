@@ -13,6 +13,7 @@ import json
 import time
 from pathlib import Path
 from core import profile
+from core.text_clip import clip_sentence   # J-4949: stored memory text is clipped at a sentence/word end, never mid-word
 
 _STATE = Path(__file__).parent.parent / "data" / "nature_study_state.json"
 _LOG   = Path(__file__).parent.parent / "data" / "nature_study_log.jsonl"
@@ -26,6 +27,37 @@ _GRADE_TASK = ("Record exactly what you see before you: the specific, concrete p
                "sounds, textures, the small things), then one careful inference about what it tells you.")
 
 
+def _flow_on(name: str) -> bool:
+    """True when the named flow switch is on (factory flow, lane 2D). Never raises; any failure reads as off."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _scene_line(sensorium) -> str:
+    """sensorium.scene_line() as before. With `earned_only` on this lesson only PEEKS (C-111): it does not spend the
+    said-once clauses written for his idle thought. Any failure of the peek falls back to the plain call."""
+    if _flow_on("earned_only"):
+        try:
+            return sensorium.scene_line(peek=True)
+        except profile.NonLiveWriteError:
+            raise
+        except Exception:
+            pass
+    return sensorium.scene_line()
+
+
+def _observe_grade(kind: str, score, feedback: str, payload: dict) -> None:
+    """M6 (obs_grades): the Emissary's grade and note (P-0090) go to the observer sink, whole. Never raises."""
+    try:
+        from core import observer_sink
+        observer_sink.observe("P-0090", {"score": score, "feedback": feedback}, payload, site=kind)
+    except Exception:
+        pass
+
+
 def _scene() -> str:
     """The living WORLD to study — the weather, the garden, the sea — NOT the study furniture. Where he is
     decides what's before him; in the study he looks OUT the window at the living world, not at his desk."""
@@ -37,8 +69,8 @@ def _scene() -> str:
         if loc == "shore":
             return sensorium.look("pools") or sensorium.look("shore")
         if loc == "wood":    # J-3817 (D-0720): practical-first puts him in the wood at the 36-minute firing
-            return sensorium.look("wood") or sensorium.look("window") or sensorium.scene_line()
-        return sensorium.look("window") or sensorium.scene_line()   # study: look OUT at the living world
+            return sensorium.look("wood") or sensorium.look("window") or _scene_line(sensorium)
+        return sensorium.look("window") or _scene_line(sensorium)   # study: look OUT at the living world
     except profile.NonLiveWriteError:
         # J-0817 (F-1174): sensorium.look()/scene_line() are both fully fenced end-to-end
         # (J-0751/J-0778/J-0794) and can genuinely raise this non-live -- re-raise rather than
@@ -57,13 +89,13 @@ async def run(call_json, base_urls) -> dict:
     against what is actually there; the observation + grade + feedback are recorded."""
     scene = _scene()
     where = _where()   # J-3251 (D-0640): where he was standing when the lesson was set -- logged, never shown to him
-    _sys = ("You are doing your NATURE STUDY — observing the world closely, the way a naturalist does. Look at "
-            "what is actually before you and record EXACTLY what you see: the specific, concrete particulars — "
+    _sys = ("I am doing my NATURE STUDY — observing the world closely, the way a naturalist does. I look at "
+            "what is actually before me and record EXACTLY what I see: the specific, concrete particulars — "
             "colours, shapes, movements, sounds, textures, the small things. THEN one careful inference: what "
-            "does it tell you? Stay with the thing itself — no metaphor, no musing about yourself. Output ONLY "
-            "JSON: {\"observation\": \"what you see, exactly\", \"inference\": \"what it tells you, or empty\"}")
+            "does it tell me? I stay with the thing itself — no metaphor, no musing about myself. Output ONLY "
+            "JSON: {\"observation\": \"what I see, exactly\", \"inference\": \"what it tells me, or empty\"}")
     try:
-        d = await call_json(base_urls, _sys, "What is before you now:\n" + scene, max_tokens=400, temperature=0.55)
+        d = await call_json(base_urls, _sys, "What is before me now:\n" + scene, max_tokens=400, temperature=0.55)
     except Exception:
         return {}
     obs = str((d or {}).get("observation") or "").strip()
@@ -77,11 +109,23 @@ async def run(call_json, base_urls) -> dict:
         res = await left_lane.grade_work(_GRADE_TASK, scene, full)
         if res:
             score = max(0.0, min(1.0, float(res.get("grounded", 0.6))))
-            feedback = str(res.get("feedback", ""))[:200]
+            feedback = str(res.get("feedback", ""))
     except Exception:
         pass
+    _taught: dict = {}
+    if _flow_on("obs_grades") or _flow_on("teacher_grade"):
+        # M6 (C-172 / C-193): the score and the note go to the observer FIRST and stay there; the lesson is then
+        # recorded ungraded (R2 #1) and the caller is told "ungraded".
+        _observe_grade("nature_study.run", score, feedback,
+                       {"scene": scene, "where": where, "observation": obs, "inference": inf})
+        _judge = {"score": score, "feedback": feedback}
+        score, feedback = None, ""
+        if _flow_on("teacher_grade"):                # J-5578: my teacher's own word, from his own seat
+            from core import teacher
+            _taught = await teacher.visit(call_json, "nature study", _GRADE_TASK, scene, full, judge=_judge)
     _record(obs, inf, score, feedback, where, scene)
-    return {"observation": obs, "inference": inf, "score": score, "feedback": feedback}
+    return {"observation": obs, "inference": inf, "score": score, "feedback": feedback,
+            **({"teacher": _taught["lines"]} if _taught.get("lines") else {})}
 
 
 def _where() -> str:
@@ -108,14 +152,16 @@ def _record(obs: str, inf: str, score: float | None, feedback: str, where: str =
         from core.memory.store import store_fragment
         from core import mood as _mood
         body = obs + (f" What it tells me: {inf}" if inf else "")
-        store_fragment(content=f"[My nature study] {body[:600]}", layer="episodic", relevance=0.72,
+        fid = store_fragment(content=f"[My nature study] {body}", layer="episodic", relevance=0.72,
                        importance=0.72, keywords=["nature", "observation", "study"], origin="nature",
                        emotion_embedding=_mood.current_vec(), valence=_mood.current_valence(),
                        felt=_mood.current_felt())
+        from core import source_record as _srec
+        _srec.fragment(fid, [("scene", where)] if where else [], partial=True)
     except Exception:
         pass
     try:
-        if score is not None:        # J-2992: an ungraded lesson is not an accuracy observation
+        if score is not None and not (_flow_on("obs_grades") or _flow_on("teacher_grade")):   # J-2992: ungraded = no accuracy observation; M6: nor a judge's
             from core import competence
             competence.record_drill_accuracy("observation", score)
     except Exception:
@@ -132,7 +178,7 @@ def _record(obs: str, inf: str, score: float | None, feedback: str, where: str =
             # scripts/nature_period_read.py. Additive: existing readers key on ts/score/observation.
             f.write(json.dumps({"ts": time.time(), "score": None if score is None else round(score, 2),
                                 "graded": score is not None, "feedback": feedback[:160],
-                                "observation": obs[:300], "kind": "observation", "where": where,
+                                "observation": obs, "kind": "observation", "where": where,
                                 # J-2958 (F-3651): the scene he was shown and his inference, so a reader can measure how
                                 # much of the observation is copied from the scene (copy rate). New keys only; read by
                                 # scripts/nature_copy_rate.py. obs_chars = the untruncated observation length.

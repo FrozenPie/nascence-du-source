@@ -90,12 +90,14 @@ def main(argv=None) -> int:
     bak = path.with_name(path.name + f".premerge.{stamp}.bak")
     shutil.copy2(path, bak)
     print(f"backup: {bak}")
-    summary = apply_merge(plan)
-    if not a.file:
-        profile.mark_live()          # sole writer while Du is down; lets the fenced _write_light() refresh the sidecar
-        fr._save(data)
-    else:
-        sp.write_text_atomic(path, json.dumps(data, ensure_ascii=False))
+    from core.xlock import xlock         # J-4719: read-modify-write lock, only when NASCENCE_STATE_XLOCK is on
+    with xlock(path, suffix=".rmw.lock"):
+        summary = apply_merge(plan)
+        if not a.file:
+            profile.mark_live()          # sole writer while Du is down; lets the fenced _write_light() refresh the sidecar
+            fr._save(data)
+        else:
+            sp.write_text_atomic(path, json.dumps(data, ensure_ascii=False))
     print("merged:", json.dumps(summary, ensure_ascii=False))
     return 0
 

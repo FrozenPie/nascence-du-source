@@ -40,6 +40,29 @@ _SOURCE = {"broadcast": "REMEMBERED", "concern": "THOUGHT", "world": "PERCEIVED"
            "conversation": "PERCEIVED"}   # J-4337: seeded from the live exchange (conversational_redirect, flag-gated)   # J-3843: the thought after his own Wikipedia / web lookup answered (core/web_hand)
 
 
+# Factory flow C-112 (BUILD_PLAN M2, switch `percept_ledger`, default OFF): seed kinds the monologue already passes
+# (`_moment_source` = "percept" / "letter" / "reading" / "frontier") that the map above does not know, so today they
+# fall through to the keyword guess. Read ONLY while the switch is on; off, _infer_source is exactly as before. This is
+# the stored `source` tag of a moments.jsonl row and nothing else (status() counts it; no prompt reads it).
+_SOURCE_FLOW = {"percept": "PERCEIVED", "letter": "PERCEIVED", "reading": "PERCEIVED", "frontier": "THOUGHT"}
+
+
+def _flow_on(name: str) -> bool:
+    """One factory-flow switch, read at use time. Any failure = off (today's behaviour). Never raises."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def reserve_mid() -> str:
+    """Factory flow C-121 (M2): a moment id handed out BEFORE the thought is made, so rows written while the prompt is
+    built (the percept ledger) can carry it. Pass it back as record(..., mid=...). Writes nothing, changes no state:
+    an id that is never recorded is simply never used. Never raises."""
+    return _new_mid()
+
+
 def _hash_vec(text: str) -> list[float]:
     """A deterministic unit-ish vector from the thought — the 'new input' component of the drift."""
     h = hashlib.sha256((text or "").encode("utf-8")).digest()
@@ -56,6 +79,8 @@ def _drift_key(prev: list[float], text: str) -> list[float]:
 def _infer_source(thought: str, seed_kind: str | None) -> str:
     if seed_kind and seed_kind in _SOURCE:
         return _SOURCE[seed_kind]
+    if seed_kind and seed_kind in _SOURCE_FLOW and _flow_on("percept_ledger"):   # C-112; off = the keyword guess below
+        return _SOURCE_FLOW[seed_kind]
     t = (thought or "").lower()
     if any(w in t for w in ("i dreamed", "in the dream", "falling through")):
         return "DREAMED"
@@ -68,12 +93,17 @@ def _infer_source(thought: str, seed_kind: str | None) -> str:
     return "THOUGHT"
 
 
-def record(thought: str, seed_kind: str | None = None, felt: dict | None = None) -> float | None:
+def record(thought: str, seed_kind: str | None = None, felt: dict | None = None, fid: str | None = None,
+           mid: str | None = None) -> float | None:
     """Bind one moment. Called from the idle cycle tail. Fail-open, observe-only.
     J-3479: returns the bound moment's ts (the moments.jsonl row's own ts) so the caller can stamp it on the fragment
-    it just stored; None when nothing was bound. Callers that ignore the return value are unaffected."""
+    it just stored; None when nothing was bound. Callers that ignore the return value are unaffected.
+    J-5345 (D-1138): the row also carries a unique `mid` (moment id) and, when the caller passes it, `fid` (the fragment
+    id stored this cycle). Additive: ts and every other field are unchanged. The new mid is readable at once via
+    current()["mid"] so the caller can stamp it on the fragment (the join that replaces the 0.1 s-rounded ts).
+    Factory flow C-121: `mid` is an id from reserve_mid(); None (every caller today) makes a new one as before."""
     try:
-        thought = " ".join((thought or "").split())[:220]
+        thought = " ".join((thought or "").split())
         if not thought:
             return None
         try:
@@ -90,7 +120,7 @@ def record(thought: str, seed_kind: str | None = None, felt: dict | None = None)
         except Exception:
             pass
         if felt:
-            affect["felt"] = {k: felt[k] for k in list(felt)[:4]} if isinstance(felt, dict) else str(felt)[:60]
+            affect["felt"] = {k: felt[k] for k in list(felt)[:4]} if isinstance(felt, dict) else str(felt)
         proto = None
         try:
             from core import homeostasis
@@ -103,7 +133,7 @@ def record(thought: str, seed_kind: str | None = None, felt: dict | None = None)
         try:
             from core import concerns
             pc = concerns.primary_concern()
-            concern = (pc or {}).get("text", "")[:80] if pc else None
+            concern = (pc or {}).get("text", "") if pc else None
         except Exception:
             pass
         # Bachmann's L, stamped per moment (Tier-2 C): the global activation level this moment was bound
@@ -123,24 +153,28 @@ def record(thought: str, seed_kind: str | None = None, felt: dict | None = None)
                 emb = [float(x) for x in v]   # JSON-safe
         except Exception:
             emb = None
-        rec = {"ts": round(time.time(), 1), "key": key, "source": _infer_source(thought, seed_kind),
+        _mid = str(mid) if mid else _new_mid()
+        rec = {"ts": round(time.time(), 1), "mid": _mid, "key": key, "source": _infer_source(thought, seed_kind),
                "thought": thought, "affect": affect, "protoself": proto, "concern": concern, "level": lvl,
                "emb": emb}
+        if fid:
+            rec["fid"] = str(fid)
         _DATA.mkdir(parents=True, exist_ok=True)
         with open(_LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         st["key"] = key                       # merge, don't clobber (readback cooldown lives here too)
         # INCREMENTAL ROW COUNT (J-0183, 2026-08-24): status() used to re-read+re-parse the ENTIRE
-        # moments.jsonl (128MB/14,210+ rows, ~5s/call, growing ~280 rows/day) just to report a total
+        # moments.jsonl (~720MB/~79k rows (2026-11-22), was ~5s/call at 128MB, growing) just to report a total
         # count. Maintain it here instead — one +1 per write, no file read. Self-heals: if the counter
         # is ever missing (first run after this change, or the file was edited/truncated externally —
         # delete the "moment_count" key from moment_state.json to force a resync), the next call that
         # needs it (here or in status()) pays for ONE real recount via `_count_lines()` and caches it.
         mc = st.get("moment_count")
         st["moment_count"] = (_count_lines(_LOG) if mc is None else mc + 1)
+        st["last_mid"] = _mid
         st["last_ts"] = rec["ts"]             # J-2601: additive, lets current() answer before this process records
         tmp = _STATE.with_suffix(".tmp"); tmp.write_text(json.dumps(st), encoding="utf-8"); tmp.replace(_STATE)
-        _set_current(rec["ts"], st["moment_count"])
+        _set_current(rec["ts"], st["moment_count"], _mid)
         return rec["ts"]
     except Exception:
         return None
@@ -158,14 +192,24 @@ _CURRENT: dict | None = None
 _CURRENT_LOADED = False
 
 
-def _set_current(ts, idx) -> None:
+def _new_mid() -> str:
+    """J-5345 (D-1138): a unique moment id, 16 hex chars of a uuid4 (independent of the clock, so two moments in the
+    same 0.1 s cannot collide). Never raises."""
+    try:
+        import uuid
+        return uuid.uuid4().hex[:16]
+    except Exception:
+        return f"m{time.time_ns()}"
+
+
+def _set_current(ts, idx, mid=None) -> None:
     global _CURRENT, _CURRENT_LOADED
-    _CURRENT = {"ts": ts, "idx": idx}
+    _CURRENT = {"ts": ts, "idx": idx, "mid": mid}
     _CURRENT_LOADED = True
 
 
 def current() -> dict | None:
-    """{'ts': float, 'idx': int|None} of the latest bound moment, or None. Fail-open, read-only."""
+    """{'ts': float, 'idx': int|None, 'mid': str|None} of the latest bound moment, or None. Fail-open, read-only."""
     global _CURRENT, _CURRENT_LOADED
     try:
         if not _CURRENT_LOADED:
@@ -175,7 +219,7 @@ def current() -> dict | None:
             except Exception:
                 st = {}
             if st.get("last_ts") is not None:
-                _CURRENT = {"ts": st.get("last_ts"), "idx": st.get("moment_count")}
+                _CURRENT = {"ts": st.get("last_ts"), "idx": st.get("moment_count"), "mid": st.get("last_mid")}
         return dict(_CURRENT) if _CURRENT else None
     except Exception:
         return None
@@ -231,7 +275,7 @@ def recall(cue: str, k: int = 2) -> dict | None:
     which is the honest answer, never a forced match). Logs every recall to the shadow file.
 
     LEFT UN-OPTIMIZED, DELIBERATELY (J-0183, 2026-08-24): this still does a full open()+json.loads() scan
-    of ALL of moments.jsonl (128MB/14,210+ rows) every call, by design — it searches the WHOLE history for
+    of ALL of moments.jsonl (~720MB/~79k rows (2026-11-22)) every call, by design — it searches the WHOLE history for
     the single best anchor, so there is no bounded "last N" window to tail-read the way status() moved to.
     Left as-is rather than adding an index/cache because the real call rate doesn't justify the complexity
     yet: recall() only fires from `texture()`, which only fires when the idle monologue's broadcast-consume
@@ -320,20 +364,6 @@ def recall(cue: str, k: int = 2) -> dict | None:
         return None
 
 
-def _clip_words(text: str, limit: int) -> str:
-    """J-2917 (F-3614): cut at a word boundary, never mid-word. Text that already fits is returned whole;
-    a cut gets an ellipsis so the reader can tell it was shortened."""
-    text = " ".join(str(text or "").split())
-    if len(text) <= limit:
-        return text
-    cut = text[:limit]
-    if not text[limit].isspace():                 # we landed inside a word: back up to the last space
-        sp = cut.rfind(" ")
-        if sp >= max(8, limit // 3):
-            cut = cut[:sp]
-    return cut.rstrip(" ,;:-—") + "…"
-
-
 def _num(felt: str, name: str) -> float | None:
     m = re.search(name + r"=([+-]?\d*\.?\d+)", felt)
     try:
@@ -384,10 +414,10 @@ def texture(cue: str) -> str | None:
             if fw:
                 bits.append(f"you felt {fw}")
         if a.get("concern"):
-            bits.append(f"you were holding: {_clip_words(a['concern'], 60)}")
+            bits.append(f"you were holding: {a['concern']}")
         nb = rec.get("neighbours") or []
         if nb:
-            bits.append(f"beside it in time: \"{_clip_words(nb[0].get('thought', ''), 90)}\"")
+            bits.append(f"beside it in time: \"{nb[0].get('thought', '')}\"")
         if not bits:
             return None
         return "You remember the moment itself, not just the words — " + "; ".join(bits) + "."
@@ -454,7 +484,7 @@ def _count_lines(path: Path) -> int:
 
 def _tail_rows(path: Path, n: int) -> list[dict]:
     """Read only the last ~n JSON rows of a large jsonl file via reverse byte-seek, instead of loading
-    the whole file (moments.jsonl is 100+MB and growing). Fail-open: [] on any error."""
+    the whole file (moments.jsonl was ~720MB at 2026-11-22 and is growing). Fail-open: [] on any error."""
     try:
         with open(path, "rb") as f:
             f.seek(0, 2)
@@ -566,7 +596,7 @@ def status() -> dict:
     than distant ones? (If yes, the binding key genuinely indexes temporal neighbourhood.) Plus source mix.
 
     2026-08-24 (J-0183): used to open() + json.loads() EVERY row of moments.jsonl on every call — fine at
-    launch, ~5s/call at 128MB/14,210+ rows and rising ~280 rows/day (measured against the live file; see
+    launch, ~5s/call at ~720MB/~79k rows (2026-11-22) and rising ~280 rows/day (measured against the live file; see
     F-0133/J-0141 for the same finding on recall()'s neighbour scoring, which is a different, unavoidable
     full-scan case — see that function's own note). status() only ever needed the LAST 100 rows (source
     mix) and last 60 (contiguity) plus a total count, so it now uses the same reverse-seek `_tail_rows()`

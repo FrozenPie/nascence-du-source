@@ -77,6 +77,38 @@ Open suggestions show up in `docs/skill_index.md`'s own Suggestions section; rev
 (`skill_manager.py resolve S-0003 --status applied|declined --why "..."`) periodically, the same way
 `/decide-review` clears the decision backlog in one sitting.
 
+## Text that reaches a model is never cut: not sliced, not clipped, not summarised by length
+
+Rewritten 2026-11-24 (founder ruling in chat, J-4961, F-5630). The 11-23 rule ("shorten with `clip_sentence`") was wrong in
+principle: it made the cut sentence-aware but still threw text away, and 96% of real idle prompts (498 of 518) still carried
+a cut, the carry line 94% and every dream line, in a prompt whose whole median size is 6.8k characters. The founder's words:
+"I want all prompts fixed so that they do not get clipped. If they go over the context budget, we need to fix the whole
+thing, not cut information off."
+
+**The rule:** text that goes into a prompt, a seed, a scene, a system message or any string a model reads is passed WHOLE.
+Not `text[:N]`, not `clip_sentence`, not `_seed_cut`, not a local `_trim_words` or `_cut_at_word`, and not a replacement that
+drops or selects part of it to fit (no "first paragraph", no "top sentences", no dropping a section). Founder, second ruling
+the same day: "We lose valuable information and nuance from this. If the prompts end up too large, this means we need to
+discuss the prompt and not just cut it." So when a prompt is too big, the builder is not trimmed: the prompt is raised with the
+founder as a design question (what is it for, should it exist, should it be several calls), and the lane window
+(`core/model_client.py` `_NUM_CTX_BY_BASE`, hot lane :11433 = 24576 tokens since 2026-11-24, 6.3 GB, 100% GPU, card 8.2 of 11.3 GB) is the only
+dial changed without asking. `core.model_client._cap_prompt` no longer cuts anything: it logs `PROMPT OVER BUDGET` at WARNING
+with the sizes and the caller. Any such line in `data/nascence.log` is a prompt-design item to bring to the founder. (The model
+server itself will still drop tokens past its window, which is why the window is sized up and the warning exists.)
+
+**Text no model reads** (a log row, a telemetry field, an id, a hash or dedupe key, a UI label, a database column) may still
+be shortened, with `from core.text_clip import clip_field` and `clip_field(text, limit)`. `clip_sentence` is the retired
+name: it now returns the text whole and must not be added to new code. A slice that feeds a log row, id, hash or dedupe key
+is not a prompt cut and may stay.
+
+Before the session ends this must exit 0:
+```
+python scripts/cut_census.py --check
+```
+It names each file that gained a hard slice inside an f-string or string concatenation, or a new `clip_sentence` /
+`_seed_cut` call. It is a heuristic and cannot see a slice stored in a variable first, so the rule binds even where the tool
+is silent. Sites still marked `# NOCUT-TODO(J-4961)` are known exceptions waiting on a restructure.
+
 ## Every LLM prompt is registered — adding, removing or renaming one means updating the registry
 
 Added 2026-10-31 (founder ruling, T-0115). `docs/prompt_registry.jsonl` is the single list of every prompt Du
@@ -217,6 +249,22 @@ now also include per-function structural motif tags (FaultBarrier, StateAccumula
   UDMS's own maintenance, not part of this project's toolchain. If a UDMS tool call ever seems
   wrong, slow, or crashes, it's worth mentioning back so the log can be checked.
 
+## Read the planning estate through the front door, at the depth the task needs
+
+Added 2026-11-26 (T-0194, F-5785, plan `docs/completed/estate_method.md`). Measured over 4,907 transcripts: plan and
+ledger text was 37% of everything agents loaded, and subagents made 91% of plan reads. Full rules (16, under 10 KB):
+`docs/guidelines/estate_method.md`. The ones that bind every session:
+
+- Start at `docs/map/MAP.md` or `python C:/Users/USER/.claude/skills/estate/estate.py find WORDS`. Then
+  `estate.py get REF` (a 2 KB card; REF = plan slug or T-/I-/J-/D-/F- id), then `get SLUG --section N`. Do not
+  `Read` a plan doc, `ROADMAP.md`, `AWAITING_EVIDENCE.md`, `skill_index.md` or a ledger file whole.
+- Handed a job: `estate.py brief J-NNNN`. Handing one to a subagent: give it that command or the slug and section
+  numbers, never a pasted plan and never "read the plan".
+- State is the `plan-state` block or the ledger row. Prose that disagrees is a defect to fix or record, not to act on.
+- A new plan, idea or thought gets a card in the same turn (`estate.py cards set REF --line "..." --session ID`).
+- `estate.py triage` nominates. Nothing is closed, dropped or moved because a timer said so.
+- Before `/session-wrap`: `estate.py map --write --session ID`, then `estate.py check` prints GREEN.
+
 ## Which tool for which fact
 
 | You have... | Use |
@@ -236,6 +284,22 @@ now also include per-function structural motif tags (FaultBarrier, StateAccumula
 | A new, renamed or removed LLM prompt, or "where is the prompt that does X" | `prompt_registry.py check` / `add` / `list` / `show` (skill `prompt-registry`; rule above) |
 | "I'm done for now" | `/session-wrap` |
 | "What skills exist at all" | `/skill-manager list` or `docs/skill_index.md` |
+
+## Before staging a plan or building: search for what already exists, and finish by switching it on
+
+Added 2026-12-01 (founder, after the deep-memory re-ask work: the retry back-off J-4569, the feed cap D-1075 and
+memoise-only D-0893 had all been built or ruled and never switched on, and a new plan proposed them again; F-6296).
+`estate.py find` matches card lines only, so a "no match" there proves nothing.
+
+1. **Before a plan, idea or build:** search the code and the ledgers by the feature's words, not only the estate cards:
+   Grep `core nodes scripts` for the function or flag words, and Grep `docs/job_queue.jsonl`, `docs/decisions.jsonl`,
+   `docs/findings.jsonl` for the same words (these files are large: use Grep with `-o` or a count, never Read them whole).
+   Name what you found in the plan's first section. If something was built and is off, the plan starts there.
+2. **A flag-gated change is not done until the flag is on or a named owner holds the flip.** When a job ships a flag that
+   defaults off, the job's close note names the launcher line (`Nascence_Control_Panel.ps1`) or says "SHADOW, stays off, because X".
+   Closing "built" with an unset flag is how work gets done twice.
+3. **The pulse's "flags ORPHANED" count is an action item.** A nonzero count is read the same session, not passed along.
+   The standing list is `docs/reviews/flags_built_not_on_2026-12-01.md` (regenerate with `scripts/pending_restart_manifest.py`).
 
 ## Conventions this toolchain enforces — work with them, not around them
 
@@ -313,6 +377,19 @@ async output-event handlers instead, avoiding that silent format change (and a r
 deadlock risk). D-0277's own defeater (a new failure mode the cmd.exe pattern didn't have) was checked
 for and not found in the final, shipped mechanism. Full evidence: F-1894, job J-1341
 (`docs/staged/dream_overhaul.md`'s 2026-09-24 J-1341 note).
+
+## Never run an unscoped recursive `grep -r` from the repo root
+
+Added 2026-12-01. Two job-run workflows (08:29 and 08:40) had agents run `grep -rl X --include=*.py .` and
+`grep -rn Y --include=*.py -l . | head` from `C:\Nascence`. `--include` only filters which files are read; grep
+still walks every directory, including `data/` (large), and `| head` does not stop it while matches are fewer
+than head's limit. The agents ended, the greps survived as orphans, and the SSD sat at 100% busy (~56 MB/s)
+until they were killed by hand.
+
+**The rule:** search with the Grep tool (ripgrep). If shell grep is unavoidable, name the directories
+(`core nodes scripts docs`) and never `.`; exclude `data`, `.git`, `docs/lab`, `graphify-out`. Briefings that
+hand work to subagents or job-run waves repeat this line. After a wave, check for strays:
+`Get-Process grep -ErrorAction SilentlyContinue`.
 
 ## Never run `git stash` / `git reset` / `git checkout --` / `git restore` in the shared C:\Nascence tree
 

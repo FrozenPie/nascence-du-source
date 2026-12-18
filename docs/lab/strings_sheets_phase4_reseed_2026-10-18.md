@@ -288,3 +288,13 @@ wood_pigeon from J-2409) are byte-identical to before (`scripts/_test_reseed_rev
 Restart-gated like the original edit. Each reverted key still needs a file re-pick under the reviewed-before-download
 rule (D-0376/D-0377) and then a fresh measure; that re-measure was NOT done here (no audio fetched), so the headline
 J-2372 shares quoted above (51/64, later 52/64) include those 10 keys' now-reverted seeds and are stale until re-run.
+
+## J-4639 (D-0966, travis 2026-11-20): the remaining large-shift keys reverted
+
+41 of the 115 re-seeded values moved 0.40 or more. 26 of those sat in the 10 keys J-2440 already reverted. The other 15 keys
+(blackbird_alarm, branches_creak, canopy_drip, cat_meow_at_door, clock_tick, dawn_chorus, fire_crackle, footsteps_leafmould,
+footsteps_shingle, kereru_wingbeats, kettle_sing, penguin_bray, riroriro_trill, thunder, waves_crashing) are now back at their
+constructed seeds on every re-seeded axis (45 axis values, including small-move axes of those keys, matching J-2440's whole-key
+precedent). Re-seeded keys with no >=0.40 move are untouched. The pre-revert (re-seeded) values are kept in
+`strings_sheets_phase4_reseed_revert_J4639_2026-11-21.json`. Verified by comparing every applied row of the proposal file with
+live `_SOUNDS` (0 mismatches). Offline only; Du not restarted, so the change reaches him at next boot.

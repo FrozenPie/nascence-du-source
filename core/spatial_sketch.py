@@ -21,7 +21,7 @@ bearings correctly only ~20 percent of the time. So the pose arithmetic and the 
 
 HARD LIMITS (D-0434, J-2485): nothing here is ever rendered into Du's prompt, no reach/step consequence
 reads it, and there is no readout path to Du: the only readers are this module's own functions and offline
-scripts. The flag is OFF by default; flag off = record() returns immediately and writes nothing. It does not
+scripts. The flag is ON since J-5308; flag off = record() returns immediately and writes nothing. It does not
 decide whether render('study') goes on Du's prompt path (J-2485, founder call): it fills from wherever
 render() / spatial.shadow() are really called, and the shadow rows say how often that is.
 
@@ -47,7 +47,7 @@ _STORE = _DATA / "spatial_sketch.jsonl"
 _SHADOW = _DATA / "spatial_sketch_shadow.jsonl"
 _LOCK = threading.Lock()
 
-SKETCH_SHADOW_LIVE = False       # J-2661: OFF. record() is a no-op until this is flipped (restart-gated).
+SKETCH_SHADOW_LIVE = True        # J-5308 (FQ-05 option A): ON, log-only, restart-gated. Rollback: False.
 GRID_M = 0.1                     # the ideal decoder's grid pitch
 MOVING = ("waterline",)          # features whose authored position moves with the tide: never scored
 _SEP = " — "                # the renderer's clause separator (em dash)

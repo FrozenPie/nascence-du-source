@@ -37,10 +37,10 @@ logger = logging.getLogger("nascence.work_grade_shadow")
 
 SHADOW_LOG = Path(__file__).parent.parent / "data" / "work_grade_shadow.jsonl"   # tests temp-path this
 SHADOW_ENABLED = True            # False = a complete no-op (no hub call, no row)
-SENT_CHARS = 2400                # what _author used to pass (body[:2400]); grade_work itself then cuts to 2000
+SENT_CHARS = 2400                # the old cut, used only while `whole_text` is off
 
 
-def _row(topic: str, title: str, body: str, grade) -> dict:
+def _row(topic: str, title: str, body: str, grade, sent_chars: int | None = None) -> dict:
     ok = isinstance(grade, dict) and grade.get("grounded") is not None
     g = None
     if ok:
@@ -54,21 +54,21 @@ def _row(topic: str, title: str, body: str, grade) -> dict:
         "topic": str(topic)[:300],
         "words": len(str(body).split()),
         "chars": len(str(body)),
-        "graded_chars": min(len(str(body)), SENT_CHARS, 2000),   # the 2000 is left_lane.grade_work's own cut
+        "graded_chars": len(str(body)) if sent_chars is None else sent_chars,   # J-5804: what the grader was sent
         "grounded": g,
         "feedback": (str(grade.get("feedback"))[:400] if ok and grade.get("feedback") is not None else None),
         "fail_open": not ok,             # True = hub unreachable / unparseable; grounded is None, not a real grade
     }
 
 
-def record(topic: str, title: str, body: str, grade) -> bool:
+def record(topic: str, title: str, body: str, grade, sent_chars: int | None = None) -> bool:
     """Append one row for a graded (or fail-open) work.  guard_path at write time: a non-live importer's write to the
     real data/ path is refused, not redirected.  Never raises; returns True if a row was written."""
     if not SHADOW_ENABLED:
         return False
     try:
         path = profile.guard_path(SHADOW_LOG)
-        return shadow_log.append(Path(path), _row(topic, title, body, grade))
+        return shadow_log.append(Path(path), _row(topic, title, body, grade, sent_chars))
     except Exception as exc:
         logger.debug("[work-grade-shadow] record failed (non-fatal): %s", exc)
         return False
@@ -80,12 +80,19 @@ async def grade_and_record(topic: str, title: str, body: str):
     if not SHADOW_ENABLED:
         return None
     grade = None
+    sent = ""
     try:
         from core import left_lane as _ll
-        grade = await _ll.grade_work(topic, "", body[:SENT_CHARS])
+        sent = body[:SENT_CHARS]
+        try:                                  # factory flow M7 (`whole_text`, lane W3): the whole body when on
+            from core import flow_switch as _fs
+            sent = _fs.legacy_cut(body, SENT_CHARS, "work_grade_shadow.grade_and_record")
+        except Exception:
+            sent = body[:SENT_CHARS]
+        grade = await _ll.grade_work(topic, "", sent)
     except Exception:
         grade = None
-    record(topic, title, body, grade)
+    record(topic, title, body, grade, len(sent))
     return grade
 
 

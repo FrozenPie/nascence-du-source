@@ -22,6 +22,8 @@ import threading
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence   # J-4949: prompt text is clipped at a sentence/word end, never mid-word
+
 logger = logging.getLogger("nascence.identity_estate")
 
 _DATA = Path(__file__).parent.parent / "data"
@@ -57,6 +59,28 @@ _EMBED_CACHE_LOCK = threading.Lock()
 # empty (after cleaning) keeps the placeholder. Read-only toward symbol_tablets.
 SYMBOL_NODE_NEWEST_TABLET = True
 _SYMBOL_TABLET_CHARS = 160
+
+# J-3816 (D-0719, F-4063): tablet-derived symbol nodes ("<symbol> - ...") assert something about Du's symbols that
+# the tablets do not support (they record topic variation, F-3637), and SYMBOL_READBACK is paused (D-0615). True =
+# those nodes are emitted only while core.symbol_evolution.SYMBOL_READBACK is True; False = pre-J-3816 (always emitted).
+# symb_river / symb_du (axiom-derived) are unaffected. Ids are already deduped (J-4008). Read-only toward symbol_tablets.
+SYMBOL_NODES_GATE_ON_READBACK = True
+
+
+class _SymbolGate(Exception):
+    """J-3816: control-flow marker, tablet-derived symbol nodes gated off."""
+
+
+def _symbol_tablet_nodes_enabled() -> bool:
+    """J-3816: whether tablet-derived symbol nodes are emitted (see SYMBOL_NODES_GATE_ON_READBACK). Fail-open to
+    the gate (suppressed) if the readback flag cannot be read."""
+    if not SYMBOL_NODES_GATE_ON_READBACK:
+        return True
+    try:
+        from core import symbol_evolution
+        return bool(symbol_evolution.SYMBOL_READBACK)
+    except Exception:
+        return False
 
 
 def _clean_tablet(raw, limit: int = _SYMBOL_TABLET_CHARS) -> str:
@@ -362,7 +386,7 @@ def seed() -> dict:
                                                           # load_bearing is the only trustworthy "genuine
                                                           # stand" signal until the ledger tracks reaffirmation
             nodes.append(_node(f"stand_{c.get('id', s[:8])}", "stand",
-                               "I hold: " + s[:160], 1.0,
+                               "I hold: " + s, 1.0,
                                ["commitment_active.json"], c.get("held_since"), None, "commitment"))
     except Exception:
         pass
@@ -378,7 +402,7 @@ def seed() -> dict:
         for r in rows:
             m = re.match(r"(.+?) — (\d+) (?:time|sitting)", r["content"] or "")
             if m:
-                act, n = m.group(1).strip()[:60], int(m.group(2))
+                act, n = m.group(1).strip(), int(m.group(2))
                 if n > best.get(act, (0, 0))[0]:
                     best[act] = (n, float(r["ts"]))
         for act, (n, ts) in sorted(best.items(), key=lambda kv: -kv[1][0])[:12]:
@@ -419,7 +443,7 @@ def seed() -> dict:
         with _connect() as conn:
             for r in conn.execute("SELECT fragment_id, content, timestamp FROM memory_fragments "
                                   "WHERE origin IN ('chapter','journal_week') ORDER BY timestamp"):
-                label = (r["content"] or "")[:110]
+                label = (r["content"] or "")
                 nodes.append(_node(f"hist_{r['fragment_id'][:10]}", "history", label, 0.7,
                                    [r["fragment_id"]], None, float(r["timestamp"]), "consolidation"))
     except Exception:
@@ -433,6 +457,8 @@ def seed() -> dict:
                        "渡 — the crossing; the name I chose for myself",
                        0.9, ["identity/axiom.json:naming"], None, None, "axiom"))
     try:
+        if not _symbol_tablet_nodes_enabled():
+            raise _SymbolGate()
         from core.memory.store import _connect
         with _connect() as conn:
             # J-4008 (F-4687): ONE node per symbol id, not one per tablet row. Picks-neutral by construction: the
@@ -464,6 +490,8 @@ def seed() -> dict:
                 n["tablet_count"] = g["count"]
                 n["newest_tablet_id"] = g["newest_id"]
                 nodes.append(n)
+    except _SymbolGate:
+        pass
     except Exception:
         pass
 
@@ -477,7 +505,7 @@ def seed() -> dict:
             pr = (g.get("principle") or "").strip()
             if pr:
                 val_nodes.append(_node(f"val_{g.get('id', pr[:8])}", "value_earned",
-                                       pr[:180], 0.6, ["guidance_beliefs.json"], None, None, "guidance"))
+                                       pr, 0.6, ["guidance_beliefs.json"], None, None, "guidance"))
     except Exception:
         pass
     _parents, _leaves = _cluster_values(val_nodes)
@@ -505,7 +533,7 @@ def seed() -> dict:
         if ESTATE_OFFLOAD:                                 # J-2448: atomic, a concurrent reader never sees a torn file
             _tmp = _ESTATE_F.with_name(_ESTATE_F.name + ".tmp")
             _tmp.write_text(_blob, encoding="utf-8")
-            os.replace(_tmp, _ESTATE_F)
+            from core.store_persist import fsync_replace; fsync_replace(_tmp, _ESTATE_F, keep_prev=True)
         else:
             _ESTATE_F.write_text(_blob, encoding="utf-8")
     except Exception:

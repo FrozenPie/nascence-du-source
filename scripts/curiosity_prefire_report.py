@@ -23,8 +23,13 @@ def main() -> None:
     path = Path(a.path) if a.path else cp._SHADOW
     st = cp.status(path)
     print(json.dumps(st, indent=1))
+    night = path.parent / "curiosity_prefire_night"
+    print("saved and not yet judged (waiting for a sleep): %d" % len(list(night.glob("*.wait.json"))))
     if not st.get("rows"):
         return
+    print("\nPer material format (read these, not the pooled figures above):")
+    for fmt, f in st.get("formats", {}).items():
+        print("  %-15s %s" % (fmt, "  ".join("%s=%s" % kv for kv in f.items())))
     print("\nD-0608 defeater (same pick > %.0f%% or near-constant scores): %s" % (cp.DEFEATER_SAME_PICK * 100, st["defeater"]))
     rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
     diff = [r for r in rows if r.get("agree") is False]

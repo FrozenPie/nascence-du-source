@@ -1,0 +1,18 @@
+---
+name: nascence-j1484-hand-compact-giants
+description: J-1484 run end to end — hand-compacted the 6 giant plan docs plan_compact.py v1 can't parse (dated history as bullets/read-logs inside one heading, not repeated H2s); answered the fold-bullets feasibility question; filed 2 follow-ups.
+metadata:
+  type: project
+  originSessionId: cb9c1792-419a-4826-938a-81e10cd2809b
+  modified: 2026-09-27T09:05:28.270Z
+---
+
+Ran job J-1484 (the direct sibling of [[project_nascence_session_handoff_20260927_080245_j1483-plan-state-pass]], next in `planning_process_redesign`'s own build order) via 6 parallel background agents, one per plan doc: lane2_the_witness, social_world_school, train_split_merge, geometry_tuple_index, memory_multiway_linking, the_consciousness_program. Each kept its accumulated history as dated bullets/read-logs inside a single Current State heading (or scattered across several non-"Current State" sections) rather than repeated H2 headings, so `plan_compact.py` reported "nothing to fold" while every one sat 3-7x over the 40KB cap. Each agent hand-moved its file's history verbatim to `docs/plan_history/<slug>.md`, validated every J-/F-/D- id against the ledgers (0 unknown across 546 total citations), and verified its own edit byte-for-byte via a reconstruction diff. Combined plan-doc bytes ~989KB -> ~359KB (259 dated entries moved total). Committed as `41fafd4`.
+
+Caught mid-execution: the job's own briefing text banner said "(by hand, J-1465)" — J-1465 is an unrelated founder-decision job (Strings and Sheets). Used "(by hand, J-1484)" instead. **Lesson: a job's own briefing text can itself contain a copy-paste id error — verify a referenced id before propagating it into new files, the same discipline [[feedback_decide_batch_id_mixup]] already established for /decide ids.**
+
+**Answered the job's own conditional question** ("if a general bullet-folding mode turns out to be safely expressible, add `--fold-bullets`; otherwise leave the tool alone"): NOT safely expressible as a blind `--write`. All six files pair one dominant, mechanically-regular dated-entry pattern with a genuine file-specific irregularity a naive detector would mishandle (a fenced `plan-state` block sitting mid-history, non-chronological document order, two distinct shapes in one file, history nested inside bullet prose rather than as its own bullet, a parent bullet that must stay live as the only record of an untracked question, a heading name like "BUILD ORDER" that looks like a log trigger but is actually static creation-date content). Recorded as F-2047 (verified); evidence carried forward to `plan_compact.py` via S-0202 rather than building the feature now.
+
+Two genuinely new things surfaced and filed rather than left dangling: **J-1500** (needs_input) — an untracked design-overlap question between social_world_school's Item 1 (per-peer ToM) and peer_correspondence_plan's B5/G4 guardrails, previously recorded nowhere else in the toolchain; **J-1501** (ready) — a pre-existing dangling sentence fragment in lane2_the_witness.md's BUILD ORDER section (predates this job, just surfaced by it). Also F-2048 (verified): lane2_the_witness and geometry_tuple_index remain over the 40KB cap post-fold because the remainder is legitimate one-time design/research content, not further-foldable log — `plan_state.py lint`'s own fix-suggestion text is misleading for these two specifically.
+
+`planning_process_redesign`'s remaining sibling chain (untouched this session): J-1485 (migrate plan-index/liveness/snapshot to prefer the plan-state block), J-1486 (generate ROADMAP rows from `cluster:`), J-1487 (harvest `docs/plan_history/` in build_edges), J-1488.

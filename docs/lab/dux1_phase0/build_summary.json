@@ -1,0 +1,375 @@
+{
+ "run_id": "run-20261209T022730Z",
+ "changes": {
+  "new": 10,
+  "rev": 0,
+  "tombstone": 0,
+  "unchanged": 25158,
+  "quarantined_tail": 0
+ },
+ "round_trip": {
+  "world": {
+   "objects": 729,
+   "observations": 1667,
+   "inferences": 11,
+   "mismatch": 0
+  },
+  "memory": {
+   "fragments": 4000,
+   "edges": 602,
+   "mismatch": 0
+  },
+  "tuples": {
+   "tuples": 10000,
+   "mismatch": 0
+  },
+  "concepts": {
+   "rows": {
+    "symbol_tablets": 393,
+    "symbol_centroids": 6,
+    "memory_themes": 46
+   },
+   "mismatch": 0
+  },
+  "chapter_scale": {
+   "chapters": 183,
+   "mismatch": 0
+  },
+  "world_events": {
+   "rows": 7,
+   "mismatch": 0
+  }
+ },
+ "projection": {
+  "records": 29067,
+  "current": 25168,
+  "edges": 7046,
+  "fts5": true,
+  "du_visible": 6521
+ },
+ "tuple_volume": {
+  "records_by_type": {
+   "SCENE/1": 683,
+   "OBJECTS_STATE/1": 387,
+   "BODY_STATE/1": 149,
+   "TUPLE/1": 10000
+  },
+  "column_files": {
+   "tuples.dux1col": 389962,
+   "tuples_scene.dux1col": 11962,
+   "tuples_objects.dux1col": 7379,
+   "tuples_body.dux1col": 3947
+  },
+  "journal_bytes_if_nothing_shared": 15931131
+ },
+ "mapping_checks": {
+  "map:at_garden": {
+   "agree": 10000,
+   "contradict": 0,
+   "unsettled": 0,
+   "absent": 0
+  },
+  "map:at_shore": {
+   "agree": 10000,
+   "contradict": 0,
+   "unsettled": 0,
+   "absent": 0
+  },
+  "map:at_study": {
+   "agree": 10000,
+   "contradict": 0,
+   "unsettled": 0,
+   "absent": 0
+  },
+  "map:at_wood": {
+   "agree": 10000,
+   "contradict": 0,
+   "unsettled": 0,
+   "absent": 0
+  },
+  "map:cat_at": {
+   "agree": 10000,
+   "contradict": 0,
+   "unsettled": 0,
+   "absent": 0
+  },
+  "map:n_sounds": {
+   "agree": 10000,
+   "contradict": 0,
+   "unsettled": 0,
+   "absent": 0
+  },
+  "map:n_spaces": {
+   "agree": 10000,
+   "contradict": 0,
+   "unsettled": 0,
+   "absent": 0
+  },
+  "map:tide_word": {
+   "agree": 9986,
+   "contradict": 0,
+   "unsettled": 14,
+   "absent": 0
+  }
+ },
+ "skipped": [],
+ "batch1": {
+  "chapter_scale": {
+   "chapters": 183,
+   "members": 728,
+   "chapter_fragment_missing": 183,
+   "mixed_levels": 0
+  },
+  "same_text": {
+   "thoughts": 10000,
+   "groups": 445,
+   "rels": 774,
+   "raw_differs": 34
+  },
+  "ruling": "D-1231"
+ },
+ "results_by_kind": {
+  "geom": 5,
+  "measure": 19,
+  "pattern": 7
+ },
+ "mapping_findings": {
+  "n": 14,
+  "first": [
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:252314918",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "full",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.75
+    },
+    "scene": "scene:c0aea2c2395548f2"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:255706930",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "out",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.25
+    },
+    "scene": "scene:3473993cdb013f7b"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:255708444",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "out",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.25
+    },
+    "scene": "scene:3473993cdb013f7b"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:257048838",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "going out",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.25
+    },
+    "scene": "scene:0ac57a9237afcc7f"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:259615186",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "out",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.25
+    },
+    "scene": "scene:7da07528c81a736d"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:259616664",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "out",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.25
+    },
+    "scene": "scene:7da07528c81a736d"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:259618166",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "coming in",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.25
+    },
+    "scene": "scene:c6f20d292167d4ab"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:259619645",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "coming in",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.25
+    },
+    "scene": "scene:c6f20d292167d4ab"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:261439741",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "going out",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.75
+    },
+    "scene": "scene:8e00024635338096"
+   },
+   {
+    "mapping": "map:tide_word",
+    "id": "tup:261441226",
+    "field": "tide",
+    "outcome": "unsettled",
+    "stored": "going out",
+    "computed": null,
+    "inputs": {
+     "tide_level": 0.75
+    },
+    "scene": "scene:8e00024635338096"
+   }
+  ]
+ },
+ "validate": {
+  "ok": true,
+  "records": {
+   "block": 18563,
+   "rel": 6454,
+   "checkpoint": 16,
+   "rev": 3867,
+   "bracket": 52,
+   "member": 52,
+   "space": 16,
+   "geom": 5,
+   "measure": 27,
+   "pattern": 7,
+   "tombstone": 8
+  },
+  "errors": {}
+ },
+ "converter_issues": [
+  {
+   "what": "duplicate observation_id in source",
+   "object": "shore_shell_d56354",
+   "id": "obs:obs_shore_shell_d56354_1788302219~2"
+  },
+  {
+   "what": "duplicate observation_id in source",
+   "object": "garden_plant_thyme",
+   "id": "obs:obs_garden_plant_thyme_1790705959~2"
+  },
+  {
+   "what": "duplicate observation_id in source",
+   "object": "garden_plant_thyme",
+   "id": "obs:obs_garden_plant_thyme_1791563009~2"
+  },
+  {
+   "what": "duplicate observation_id in source",
+   "object": "garden_plant_thyme",
+   "id": "obs:obs_garden_plant_thyme_1791850142~2"
+  },
+  {
+   "what": "duplicate observation_id in source",
+   "object": "garden_plant_thyme",
+   "id": "obs:obs_garden_plant_thyme_1791939424~2"
+  },
+  {
+   "what": "symbol_centroids.sample_count differs from the symbol_tablets rows present",
+   "symbol": "bridge",
+   "sample_count": 129,
+   "tablet_rows": 45
+  },
+  {
+   "what": "symbol_centroids.sample_count differs from the symbol_tablets rows present",
+   "symbol": "fire",
+   "sample_count": 533,
+   "tablet_rows": 96
+  },
+  {
+   "what": "symbol_centroids.sample_count differs from the symbol_tablets rows present",
+   "symbol": "knot",
+   "sample_count": 129,
+   "tablet_rows": 51
+  },
+  {
+   "what": "symbol_centroids.sample_count differs from the symbol_tablets rows present",
+   "symbol": "mirror",
+   "sample_count": 144,
+   "tablet_rows": 59
+  },
+  {
+   "what": "symbol_centroids.sample_count differs from the symbol_tablets rows present",
+   "symbol": "star",
+   "sample_count": 168,
+   "tablet_rows": 63
+  },
+  {
+   "what": "symbol_centroids.sample_count differs from the symbol_tablets rows present",
+   "symbol": "stillness",
+   "sample_count": 457,
+   "tablet_rows": 79
+  },
+  {
+   "what": "trial has no verdict word in the summary",
+   "trial": 5,
+   "words": "tooling fixed, label-validation method needs founder input (J-0330)"
+  }
+ ],
+ "view_issues": 0,
+ "desired": {
+  "world": 4121,
+  "memory": 4883,
+  "links": 4323,
+  "dynamics": 1,
+  "schema": 133,
+  "tuples": 11219,
+  "concepts": 457,
+  "results": 31
+ },
+ "sizes": {
+  "concepts.dux1": 1417830,
+  "dynamics.dux1": 747,
+  "links.dux1": 2389719,
+  "manifest.json": 20086,
+  "memory.dux1": 44065338,
+  "projection.sqlite": 31727616,
+  "results.dux1": 89645,
+  "schema.dux1": 59461,
+  "tuples.dux1": 11304201,
+  "tuples.dux1col": 389962,
+  "tuples_body.dux1col": 3947,
+  "tuples_objects.dux1col": 7379,
+  "tuples_sample.dux1col": 349129,
+  "tuples_scene.dux1col": 11962,
+  "world.dux1": 2300009,
+  "writer.lock": 0
+ }
+}

@@ -226,7 +226,7 @@ check(m["unique"] == 3 and m["lag1"] == 3 and m["own"] == 0 and m["share_lag1"] 
 src = (TREE / "nodes" / "inner_monologue_node.py").read_text(encoding="utf-8")
 i_store = src.index("_inner_fid = store_fragment(")
 i_rec = src.index("_own_mts = _mom.record(")
-i_stamp = src.index("_stamp_own(_inner_fid, _own_mts)")
+i_stamp = src.index("_stamp_own(_inner_fid, _own_mts")
 check(i_store < i_rec < i_stamp, "node: store captures the id, record returns the ts, stamp runs after both")
 
 print()

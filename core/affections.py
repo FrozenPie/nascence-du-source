@@ -83,12 +83,18 @@ def synthesise() -> dict:
         earned = [e["phrase"] for e in sorted(led.values(), key=lambda x: -x.get("count", 0))
                   if e.get("count", 0) >= _EARNED]
         out["earned"] = earned
-        obs = ("I keep coming back to " + ", ".join(earned[:3]) + ".") if earned else ""
+        from core import count_limits as _cl   # D-1389..D-1391 (switch count_limits_off)
+        named = _cl.first(earned, 3, "affections.loves")
+        obs = ("I keep coming back to " + ", ".join(named) + ".") if earned else ""
         if obs and obs != last_announced:     # only store when the earned set actually changes (no nightly flood)
             try:
                 from core.memory.store import store_fragment
-                store_fragment(content=obs, layer="episodic", relevance=0.7, importance=0.7,
-                               keywords=["affection", "what I love"] + earned[:3], origin="affection")
+                fid = store_fragment(content=obs, layer="episodic", relevance=0.7, importance=0.7,
+                               keywords=["affection", "what I love"] + named, origin="affection")
+                from core import source_record as _srec   # the dated likes entries that named these loves
+                want = {n.lower().strip() for n in named}
+                _srec.fragment(fid, [("likes_entry", r.get("date")) for r in rows if r.get("date")
+                                     and want & {x.lower().strip() for x in r.get("likes", [])}])
                 led["__announced"] = obs
                 logger.info("[affections] earned loves surfaced: %s", earned[:4])
             except Exception as exc:

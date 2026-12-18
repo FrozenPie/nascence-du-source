@@ -10,7 +10,8 @@ no memory). The world is a static object on its own time schedule; Du gets to as
 P0 discipline: PRODUCE-ONLY. No existing consumer switches to it (they keep their own reads);
 the parity harness (scripts/test_world_manifest.py) proves the manifest tells the truth before
 anything is allowed to trust it. The live snapshot is written atomically to
-data/world_manifest_live.json (the HUD's read path) and sampled to
+data/world_manifest_live.json (the HUD's read path; since J-5138 by a writer thread when the caller
+is on the asyncio loop, so the loop does not wait on the fsync) and sampled to
 data/world_manifest_log.jsonl (~1/5min) so a day of world-states can be eyeballed.
 
 Parity by construction: fields are sourced through the SAME functions existing consumers use
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 import time
 from pathlib import Path
 
@@ -82,7 +84,7 @@ def _cat_visible() -> dict | None:
 def _garden_summary() -> str | None:
     try:
         from core import sensorium as _s
-        return (_s._bed_summary() or "")[:200] or None
+        return (_s._bed_summary() or "") or None
     except Exception:
         return None
 
@@ -129,13 +131,96 @@ def assemble() -> dict:
     return m
 
 
+# ── J-5138: the live snapshot's writer thread ───────────────────────────────────────────────────────────────
+# sensorium.tick() runs inline on the orchestrator's asyncio loop every 5 s, and this module's durable write of
+# data/world_manifest_live.json was one of the things it waited on (F-5961). One daemon thread now does that write.
+# It holds a single pending slot: a newer snapshot replaces an unwritten older one, so the thread can never fall
+# behind and the file is never written out of order. Kill switch: LIVE_WRITE_OFF_LOOP = False writes inline again.
+LIVE_WRITE_OFF_LOOP = True
+
+_writer_cond = threading.Condition()
+_writer = {"pending": None, "busy": False, "thread": None}
+
+
+def _on_event_loop() -> bool:
+    """True when the caller is running inside an asyncio event loop (the orchestrator's loop thread)."""
+    try:
+        import asyncio
+        asyncio.get_running_loop()
+        return True
+    except RuntimeError:
+        return False
+    except Exception:
+        return False
+
+
+def _write_live_now(path: Path, text: str) -> None:
+    from core import store_persist as _sp   # J-4442 (F-5157): was tmp+replace without fsync; now fsync + .prev
+    _sp.write_text_durable(path, text)
+
+
+def _live_writer_loop() -> None:
+    while True:
+        with _writer_cond:
+            while _writer["pending"] is None:
+                _writer_cond.wait()
+            path, text = _writer["pending"]
+            _writer["pending"], _writer["busy"] = None, True
+        try:
+            _write_live_now(path, text)
+        except Exception as exc:
+            logger.debug("[manifest] live snapshot write failed (non-fatal): %s", exc)
+        finally:
+            with _writer_cond:
+                _writer["busy"] = False
+                _writer_cond.notify_all()
+
+
+def _queue_live_write(path: Path, text: str) -> None:
+    """Hand the newest snapshot to the writer thread and return at once (starts the thread on first use)."""
+    with _writer_cond:
+        _writer["pending"] = (path, text)
+        t = _writer["thread"]
+        if t is None or not t.is_alive():
+            t = threading.Thread(target=_live_writer_loop, name="world-manifest-live-writer", daemon=True)
+            _writer["thread"] = t
+            t.start()
+        _writer_cond.notify_all()
+
+
+def flush_live_write(timeout: float = 2.0) -> bool:
+    """Wait until the writer thread has nothing pending and nothing in hand. True when it is idle, False on timeout.
+    Used by live() (so a reader in this process sees its own last tick) and at interpreter exit."""
+    deadline = time.monotonic() + max(0.0, timeout)
+    with _writer_cond:
+        while _writer["pending"] is not None or _writer["busy"]:
+            left = deadline - time.monotonic()
+            if left <= 0:
+                return False
+            _writer_cond.wait(left)
+    return True
+
+
+try:
+    import atexit as _atexit
+    _atexit.register(flush_live_write, 1.0)
+except Exception:
+    pass
+
+
 def tick() -> dict:
     """The per-tick production: assemble, write the live snapshot atomically, sample-log.
     Called from sensorium.tick (P0 wire-in). Fail-open; never disturbs the tick."""
     m = assemble()
     try:
-        from core import store_persist as _sp   # J-4442 (F-5157): was tmp+replace without fsync; now fsync + .prev
-        _sp.write_text_durable(_LIVE_F, json.dumps(m, ensure_ascii=False))
+        # J-5138 (F-5961): the durable write (temp file, fsync, .prev, replace) no longer waits on the asyncio loop.
+        # On the loop thread it is handed to one daemon writer thread; anywhere else (scripts, tests) it is written
+        # here, as before. The file's only reader outside this module is the HUD server (hud/server.py).
+        _text = json.dumps(m, ensure_ascii=False)
+        if LIVE_WRITE_OFF_LOOP and _on_event_loop():
+            _queue_live_write(_LIVE_F, _text)
+        else:
+            _write_live_now(_LIVE_F, _text)
     except Exception:
         pass
     try:
@@ -160,6 +245,10 @@ def tick() -> dict:
 
 def live() -> dict | None:
     """The last written snapshot — the cross-process read path (HUD, labs)."""
+    try:
+        flush_live_write()      # J-5138: a snapshot still with the writer thread lands before this process reads
+    except Exception:
+        pass
     try:
         from core import profile as _profile
         from core import store_persist as _sp   # J-4442 (F-5157): loud on damage, falls back to .prev

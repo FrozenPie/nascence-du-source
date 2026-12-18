@@ -30,7 +30,7 @@ def main(log: Path, since: float, out: Path | None) -> int:
                 r = json.loads(line)
             except Exception:
                 continue
-            if r.get("ts", 0) < since:
+            if r.get("ts", 0) < since or r.get("event"):
                 continue
             legacy = "raw_answer" not in r
             field = r.get("his_answer", "") if legacy else r.get("raw_answer", "")

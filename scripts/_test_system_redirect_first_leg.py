@@ -573,7 +573,10 @@ try:
     check(S.state.get("asleep") is True and bool(S.state.get("asleep_since")) and _ONSLEEP["n"] == 1, "he is marked asleep (and study_life.on_sleep ran once)")
     check(jsum(journey()) == ("study", ("study",), "garden", "garden"), f"the outward journey to the shore is REPLACED by the walk home: {jsum(journey())}")
     check(overrides() == [("study", "shore")] and declines() == [], f"one override line, no decline line: {overrides()!r} / {declines()!r}")
-    check(S.state["location"] == "garden" and _saves["n"] == 0, "no teleport: he is still walking (the night's stage ticks complete the leg)")
+    check(S.state["location"] == "garden", "no teleport: he is still walking (the night's stage ticks complete the leg)")
+    _on_disk = json.loads(S._STATE_F.read_text(encoding="utf-8"))
+    check(_saves["n"] == 1 and _on_disk.get("asleep") is True and _on_disk.get("location") == "garden",
+          f"to_bed() persists asleep at once, with one _save_now (J-5032 / F-5751), still in the garden: saves {_saves['n']}")
     force_due(); L.tick(time.time())                                    # what night.stage() -> sensorium.tick() does between stages
     check(S.state["location"] == "study" and journey() is None and S.state.get("asleep") is True,
           f"the night's tick lands him in the STUDY, asleep (before D-0246 he slept at the shore): {S.state['location']!r}")

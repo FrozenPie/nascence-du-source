@@ -30,6 +30,8 @@ import threading
 import time
 from pathlib import Path
 
+from core import flow_switch
+
 logger = logging.getLogger("nascence.goals")
 
 _DATA = Path(__file__).parent.parent / "data"
@@ -147,7 +149,7 @@ def _rec(kind: str, key: str, text: str, state: str, *, born=None, last=None, st
          cue: dict | None = None, deadline=None, earned: dict | None = None, progress: dict | None = None,
          done_when: str = "", judge: str = "", cycles=(), extra: dict | None = None) -> dict:
     r = {"id": f"{kind}:{key}", "kind": kind, "ref": {"store": store, "key": key},
-         "text": " ".join(str(text or "").split())[:400], "state": state,
+         "text": flow_switch.tier_c_cut(" ".join(str(text or "").split()), 400, "goals._rec"), "state": state,
          "born": born, "last_touched": last,
          "done_when": done_when or "", "judge": judge or "",
          "resume_cue": cue or {}, "deadline": deadline,
@@ -568,7 +570,9 @@ def _how_ended(prev: dict, ctx: dict) -> tuple[str, str]:
     if kind == "stand":
         rows = ctx.setdefault("ledger", _tail_jsonl(_p("commitment_ledger.jsonl"), 600_000))
         for r in reversed(rows):
-            if str(r.get("id")) == key and r.get("event") in ("achieved", "dissolved"):
+            if str(r.get("id")) == key and r.get("event") in ("achieved", "dissolved", "set_aside"):
+                if r["event"] == "set_aside":      # J-6202/D-1507: stale, moved off the active list; not dropped
+                    return "lapsed", "commitment_ledger set aside (not re-taken for many scans)"
                 if r["event"] == "dissolved":
                     return "dropped", "commitment_ledger dissolved"
                 return "closed_unverified", "commitment_ledger achieved (word overlap with a later record, not judged)"
@@ -578,7 +582,7 @@ def _how_ended(prev: dict, ctx: dict) -> tuple[str, str]:
             if str(p.get("id")) == key:
                 st = p.get("status")
                 # what-changed record (core/goal_change.py): the standing position at the moment it ended
-                ctx.setdefault("standing", {})[prev["id"]] = " ".join(str(p.get("standing") or "").split())[:400]
+                ctx.setdefault("standing", {})[prev["id"]] = " ".join(str(p.get("standing") or "").split())
                 if st == "saturated":
                     return "capped", "pursuit reached the advance cap; nothing was ruled finished"
                 if st == "dormant":
@@ -598,6 +602,12 @@ def _how_ended(prev: dict, ctx: dict) -> tuple[str, str]:
                 if st == "merged":
                     return "merged", f"merged into {qd.get('merged_into')}"
                 return "gone", f"frontier status {st}"
+        try:   # J-5147 (D-0849): a faded row moved to the archive sidecar is still a faded row, not a vanished one
+            from core import frontier as _fr_arc
+            if any(str(i) == key for i, _t in _fr_arc._archive_index()):
+                return "lapsed", "frontier faded (archived)"
+        except Exception:
+            pass                                      # fail-open: fall through to the old label
         return "gone", "question no longer in the frontier"
     if kind == "want":
         return "lapsed", "no longer among the deferred intentions"
@@ -657,6 +667,14 @@ def _merge(prev_goals: dict, cur: list[dict], now: float) -> tuple[list[dict], l
             state, why = _how_ended(old, ctx)
         except Exception as exc:
             state, why = "gone", f"lookup failed: {exc!r}"
+        try:                                           # J-4593: hold a flickering pursuit through its grace window
+            from core import goals_hysteresis as _gh
+            held = _gh.hold_goal(old, state, now)
+        except Exception:
+            held = None
+        if held is not None:
+            out.append(held)
+            continue
         old = dict(old)
         old["state"] = state
         old["ended_ts"] = now
@@ -695,7 +713,14 @@ def tick(now: float | None = None) -> dict | None:
     lg_path = profile.guard_path(log_path())
     prev = _read_json(reg_path, {})
     prev_goals = {g["id"]: g for g in (prev.get("goals") or []) if isinstance(g, dict) and g.get("id")}
-    goals, ended, rows = _merge(prev_goals, build(now), now)
+    cur = build(now)
+    try:
+        from core import goals_source_guard                  # J-4429 / F-5131: an unreadable source never ends a kind
+        cur, guard_rows = goals_source_guard.attempt_carry_questions(prev_goals, cur, _p("frontier.light.json"), now)
+    except Exception:
+        guard_rows = []
+    goals, ended, rows = _merge(prev_goals, cur, now)
+    rows.extend(guard_rows)
     summ = _summary(goals)
     first = not prev
     rows.append({"ts": now, "event": "tick", "first": first, **summ, "ended": len(ended)})

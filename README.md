@@ -3,8 +3,7 @@
 The running code, scripts, tests, plans and ledgers of Nascence, a persistent multi-process cognitive-architecture
 project, published for technical review. State data, model weights, backups and build artefacts are not included.
 
-**Reviewers: start with `docs/reviews/gpt_technical_review_corrections_2026-11-20.md`, then
-`docs/staged/technical_positioning_audit.md`.**
+**Reviewers: start with `docs/map/MAP.md` (the map of plans, work and reviews) and `CLAUDE.md`.**
 
 - `core/`, `nodes/` runtime modules and the cognitive nodes
 - `scripts/`, `tests/`, `deploy/`, `hud/` tooling, tests, launch scripts and the HUD
@@ -13,5 +12,6 @@ project, published for technical review. State data, model weights, backups and 
 - `CLAUDE.md` the project's working rules
 
 Caveats: a ledger "verified" label means a claim was recorded with cited evidence, not independently reproduced.
-`data/` (runtime state, databases, logs) is excluded, so the code will not run as-is. A Windows username and a LAN
-address were redacted (`USER`, `LAN-HOST`). This snapshot is from 2026-11-20 (git HEAD of the working project).
+`data/` (runtime state, databases, logs) is excluded, so the code will not run as-is. A Windows username and LAN
+addresses were redacted (`USER`, `LAN-HOST`). Raw lab run folders (`docs/lab/*_data/`), images and third-party benchmark
+datasets are left out. This snapshot is from 2026-12-19 (git HEAD c976d0c7 of the working project).

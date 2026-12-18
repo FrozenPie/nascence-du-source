@@ -17,11 +17,11 @@
 > shipped no judge code — J-0375 (below) is the first of the two spawned build jobs to actually land.
 
 ```plan-state
-stage: shipped
+stage: shadow
 phase: all 3 audit-spawned judges (dream resolution J-0375, active-imagination novelty J-0376, episodic-importance read-count J-0382) built and shipped shadow-only; J-0382s wiring was silently lost for 4 weeks and restored 2026-09-26 (J-1401/F-1969)
-verified: 2026-11-14
+verified: 2026-12-13
 evidence_read: 2026-11-07
-next: Run the order-control replays (J-3694 local hubs, J-3696 Ramses/hot lane when free); capture judge inputs first (J-3695); then D-0696.
+next: Order replays: falcon3 arm done (F-5893); J-5103 (gemma4) and J-5104 (hot-lane critic/executive) remain. D-0696 shadow arm is built, JUDGE_ORDER_SHADOW_ON off; making it live needs a separate ruling after those.
 cluster: 1
 ```
 
@@ -306,7 +306,24 @@ J-0376 stated for their own shadow logs.
 
 ---
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-13
+
+- **2026-12-13** (F-7116): J-6091 (D-1519): retired judge_panel shadow and adaptive-timeout code removed, commit d20d2a5b on jobrun/w10-judge-cleanup, awaiting merge.
+- **2026-12-12** (F-7034): J-4595/J-5617/J-5492 (2026-12-12 overnight). D-0815's judge seat is under the D-0899 bar over the live gating window (v1 null 14.7 percent, lane timeouts 15.9 percent; all errors on the gate lane 31.7 percent, mostly pre-reroute and 12-09), F-7034. Order-shadow and adaptive-timeout flags retired by D-1519 (code removal queued), F-7036. Listing of rulings on weak judge seats: docs/lab/J-5492_weak_judge_seat_rulings.py, F-7035.
+
+- **2026-12-11**: D-1453 built (J-5929, commit 78646c1e): panel asks once while both seats are one model on one URL; row says one_call; live at next restart. F-6920. Seats unchanged (D-1445).
+- **2026-12-11**: 12-11: both panel seats are one falcon3 (F-6896), kept one voter until the CPU benchmark (D-1445, J-5033); fallback audit F-6900; guidance classifier pinned off the hot lane (7e28ec05, F-6902, restart-gated). Founder: judges from inside are Du; teacher and penpals are external and fine
+
+- **2026-12-08** (F-6738): J-5780 (D-1317): seeded active-imagination shadow judge retired and removed (commit a7759ff8); J-4505, J-3558, J-3559 closed. The 'genuine' judge is unchanged.
+- **2026-12-08**: J-5464: narrative witness now skips coder scoring for title-only t4_arc (llm_skip_reason=title_only); restart-gated. Historical rows untagged: filter arc rows on det.n_chars<60 when averaging. Why stage-4 synthesis returns bare titles is untouched (prompt design question).
+
+- **2026-11-30** (F-6012): J-5100: the 19 (now 21) both-0.0 qwen3.5:9b narrative rows are all t4_arc rows whose scored text is a bare chapter title (20-46 chars); 0 of 96 arc rows with 60+ chars are both-0.0, which is why J-4141 did not reproduce it. Not prefill, not coder path.
+- **2026-11-28** (F-5893): J-4147: falcon3 R1 order replay, 260 pairs, 10% flips mostly False->True, significant only at P-0100 advances; gemma4 and hot-lane arms spawned.
+
+- **2026-11-28** (F-5890): J-4141: full-passage replay (90 passages x 4 arms) did not reproduce 0.5-prefill echo or exact-0.0; 1.0 prefill does anchor upward (25/90 echo). F-4958 anchoring was a short-input artefact.
+- **2026-11-21** (F-5373): J-4506 / F-5373: listed which rulings rest on hub1 above 25 percent unavailable. None by window mean: D-0530 8.5, D-0437 7.2, D-0424 1.2, D-0565 8.2, D-0815 19.7-23.5 percent. D-0815 is closest (days above 25 percent, hub1 69 percent on 11-21); re-measure job spawned. Rulings unchanged.
+
+- **2026-11-20**: 2026-11-20 J-4001: metaphor/coherent under 40 rows, cuts 97 pct splits; founder call opened on sampling rate vs dropping keys.
 - **2026-11-14** (F-4673): J-3995 read: kappa by era shows no gain in the current seating (genuine/metaphor saturated, coherent 0.04, cuts 0.02 opposite bias, held fell 0.63 to 0.15). Consumers mapped (F-4674). Labelled reference set blocked until judge_inputs_log accrues rows; J-4001 spawned, gated.
 
 - **2026-11-14**: J-3802 built D-0696 order-counterbalance SHADOW arm in core/judge_panel.py (JUDGE_ORDER_SHADOW_ON default False; extra JUDGE_2 call with reversed option order, logged as v2_rev, no verdict change; restart-gated, branch jobrun/w12_decoupled_judge_pattern commit 716fa46b). Promotion needs separate ruling after J-3694/J-3696.

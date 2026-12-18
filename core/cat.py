@@ -246,11 +246,12 @@ state: dict = {}
 _last_tick = 0.0
 
 
-_state_mtime = 0.0    # cross-process staleness guard (2026-08-18) — see _save()
+_state_mtime = 0.0    # cross-process staleness guard (2026-08-18) — see _save(). J-4680: now st_mtime_ns (int), 0 = force reload
+_state_size = -1      # J-4680: file size paired with _state_mtime, so a same-tick rewrite of a different length is still seen
 
 
 def _load() -> dict:
-    global state, _state_mtime
+    global state, _state_mtime, _state_size
     # STALE-CACHE FIX (2026-08-18): the old guard was `if state: return state` — once loaded, a
     # process NEVER read the file again, for its whole life. Any second process holding an older
     # in-memory copy would silently overwrite a more recent write the next time IT saved for any
@@ -258,16 +259,21 @@ def _load() -> dict:
     # was ever found for the Ember-naming investigation). Now reload whenever the file's mtime is
     # newer than what we last loaded; _save() below stamps our own writes so they don't cause a
     # needless reread.
+    # J-4680 (Gemini minor): compare st_mtime_ns AND size, not float st_mtime (coarse-timestamp filesystems could
+    # miss a same-tick rewrite). A failed stat keeps the old behaviour: an already-loaded state is returned as is.
     try:
-        cur_mtime = _STATE_F.stat().st_mtime
+        _st = _STATE_F.stat()
+        cur_mtime, cur_size = _st.st_mtime_ns, _st.st_size
     except Exception:
-        cur_mtime = 0.0
-    if state and cur_mtime <= _state_mtime:
+        cur_mtime, cur_size = 0, -1
+        if state:
+            return state
+    if state and cur_mtime == _state_mtime and cur_size == _state_size:
         return state
     try:
         from core import store_persist as _sp   # J-4442 (F-5157): loud on damage, falls back to cat_state.json.prev
         state = _sp.read_json_durable(_STATE_F, "cat", logger, guard=profile.guard_path)
-        _state_mtime = cur_mtime
+        _state_mtime, _state_size = cur_mtime, cur_size
     except Exception:
         if not state:
             state = {}
@@ -345,14 +351,15 @@ def _load() -> dict:
 
 
 def _save() -> None:
-    global _state_mtime
+    global _state_mtime, _state_size
     path = profile.guard_path(_STATE_F)   # J-0733: real data/ only if this process is live; raises before any I/O if not (D-0179, J-0704)
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         from core import store_persist as _sp   # J-4442 (F-5157): was tmp+replace without fsync; now fsync + .prev
         _sp.write_text_durable(path, json.dumps(state, indent=1, ensure_ascii=False))
         try:
-            _state_mtime = path.stat().st_mtime   # our own write — don't treat it as "someone else changed it"
+            _st = path.stat()
+            _state_mtime, _state_size = _st.st_mtime_ns, _st.st_size   # our own write — don't treat it as "someone else changed it"
         except Exception:
             pass
     except Exception as exc:
@@ -379,6 +386,18 @@ _TIER_LEDGER_F = Path(__file__).parent.parent / "data" / "cat_tier_ledger.jsonl"
 _tier_mem: dict = {"felt_key": None}
 
 
+def _append_jsonl(path: Path, row: dict, label: str) -> None:
+    """The one JSONL ledger append (was five copies). guard_path runs OUTSIDE the try so a non-live process raises
+    NonLiveWriteError before any I/O (D-0179, J-0704); every other failure is logged and swallowed."""
+    guarded = profile.guard_path(path)   # J-0733: real data/ only if this process is live
+    try:
+        guarded.parent.mkdir(parents=True, exist_ok=True)
+        with open(guarded, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except Exception as exc:
+        logger.debug("[cat] %s write failed (non-fatal): %s", label, exc)
+
+
 def _tier_log(kind: str, **extra) -> None:
     """D-0505's defeater instrument: one observe-only row each time a companion-tier line renders (felt on a
     (location, tier) change only — the same edge steer_edge gates it on; blink / silent_meow / missing_arc /
@@ -395,10 +414,7 @@ def _tier_log(kind: str, **extra) -> None:
                "phase": state.get("phase"), "named": bool(state.get("name")), "location": state.get("location"),
                "bar": COMPANION_BOND if state.get("phase") == "kept" else "name"}
         row.update(extra)
-        path = profile.guard_path(_TIER_LEDGER_F)   # J-0733 pattern: real data/ only if this process is live
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        _append_jsonl(_TIER_LEDGER_F, row, "tier ledger")
     except profile.NonLiveWriteError:
         pass
     except Exception as exc:
@@ -452,13 +468,7 @@ _HUNT_LEDGER_F = Path(__file__).parent.parent / "data" / "cat_hunt_ledger.jsonl"
 
 
 def _hunt_ledger(row: dict) -> None:
-    path = profile.guard_path(_HUNT_LEDGER_F)   # J-0733: real data/ only if this process is live; raises before any I/O if not (D-0179, J-0704)
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"ts": round(time.time(), 1), **row}, ensure_ascii=False) + "\n")
-    except Exception as exc:
-        logger.debug("[cat] hunt ledger write failed (non-fatal): %s", exc)
+    _append_jsonl(_HUNT_LEDGER_F, {"ts": round(time.time(), 1), **row}, "hunt ledger")
 
 
 def _hunt_place() -> str:
@@ -657,13 +667,7 @@ def found_scrap_render_on() -> bool:
 
 
 def _found_ledger(row: dict) -> None:
-    path = profile.guard_path(_FOUND_LEDGER_F)   # J-0733 pattern: real data/ only if this process is live; raises before any I/O if not (D-0179, J-0704)
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"ts": round(time.time(), 1), **row}, ensure_ascii=False) + "\n")
-    except Exception as exc:
-        logger.debug("[cat] found ledger write failed (non-fatal): %s", exc)
+    _append_jsonl(_FOUND_LEDGER_F, {"ts": round(time.time(), 1), **row}, "found ledger")
 
 
 def _maybe_found_scrap(now: float) -> None:
@@ -1066,6 +1070,8 @@ def _depart(dest_location: str, dest_activity: str, dest_mood: str, now: float, 
         path = []
     if not path:
         return False
+    if cur in _INDOOR_SPOTS and dest_location not in _INDOOR_SPOTS and _leave_route(cur) == "none":
+        return False   # J-5688: no leg starts out of a shut house
     try:
         from core import weather_conditions as _wcond
         wet = _wcond.is_wet(weather)
@@ -1081,6 +1087,41 @@ def _depart(dest_location: str, dest_activity: str, dest_mood: str, now: float, 
     if dest_mood:
         state["mood"] = dest_mood
     return True
+
+
+def _hold_shut_landing(now: float) -> None:
+    """J-5688: a leg is walked outdoors, so one that ends inside the house is an inbound crossing. Door shut and no
+    live gap: she is at the door, asking in."""
+    try:
+        if state.get("location") not in _INDOOR_SPOTS:
+            return
+        from core import study_life as _sl
+        if _sl.door_open():
+            return
+        from core import cat_hole as _ch
+        if not _ch.gap_crossing(state, now, "leg_landing"):
+            state["location"], state["activity"] = "doorstep", "at the door, asking in"
+    except Exception as exc:
+        logger.debug("[cat] shut-door landing check failed (non-fatal): %s", exc)
+
+
+def _storm_shelter(spot: str, now: float) -> None:
+    """J-5728: put her where the thunder sends her. The fright ends any walk. From outdoors, with the door shut and no
+    live gap, she cannot reach `spot` (indoors) and takes a dry hiding place in the garden, not the doorstep: the
+    storm lines there would place her under the desk."""
+    outdoors = state.get("location") not in _INDOOR_SPOTS
+    state["transit"] = None
+    state["location"] = spot
+    try:
+        from core import study_life as _sl
+        if outdoors and not _sl.door_open():
+            from core import cat_hole as _ch
+            if not _ch.gap_crossing(state, now, "storm"):
+                state["location"] = random.choice(("lean_to", "wood_shed"))
+    except Exception as exc:
+        logger.debug("[cat] shut-door storm check failed (non-fatal): %s", exc)
+    state["_was_in"] = state["location"] in _INDOOR_SPOTS
+    state["position"] = list(_ZONE_POSITIONS.get(state["location"], [0.0, 0.0, 0.0]))
 
 
 def _advance_transit(now: float) -> None:
@@ -1111,7 +1152,8 @@ def _advance_transit(now: float) -> None:
         state["activity"] = str(dest.get("activity") or "watching")
         if dest.get("mood"):
             state["mood"] = str(dest["mood"])
-        _inside = {"by_the_fire", "windowsill", "on_the_desk", "on_your_lap", "indoors", "under_desk", "mantel"} | _HIDDEN_INDOORS   # C4
+        _hold_shut_landing(now)   # J-5688: a leg (or a re-aimed one) does not end indoors through a shut door
+        _inside = _INDOOR_SPOTS   # C4
         state["_was_in"] = state["location"] in _inside
         state["_last_transit"] = {"from": t.get("origin"), "to": state["location"], "ended": now,
                                   "following": bool(t.get("following")), "secs": round(now - float(t.get("started", now)), 1)}
@@ -1185,6 +1227,12 @@ _BODY_LINES = {
         "a grey shape at the edge of {at} — {her}, on her way {toward}, not looking back.",
         "{her} trots through {at}, intent, bound {toward}; you are not the point of this trip.",
         "there goes {her}, {toward} by the look of her, threading {at} like it is a corridor.",
+    ],
+    # J-4901 (F-5581): her leg ends where he already stands, so no line may say she is bound "toward" that place while she crosses it.
+    "arriving": [
+        "{her} comes in along {at}, unhurried, the end of her trip already in sight.",
+        "{her} pads up through {at} and slows, her trip nearly done, her tail loose.",
+        "a grey shape comes on through {at}: {her}, arriving, looking at nothing in particular.",
     ],
     "met": [
         "{her} is on the path too — ahead, then behind, then ahead again, pretending the two of you are not together.",
@@ -1273,6 +1321,12 @@ def _transit_line(his_location: str) -> str:
         he_moving = False
     if he_moving:
         return _body_line("met", at=at, toward=toward)
+    try:   # J-4901 (F-5581): flag NASCENCE_WORLD_STATE_GATE (default off): a leg whose end is HIS place is "arriving", not "bound toward" it
+        from core import world_state_gate as _wsg
+        if _wsg.enabled() and (_path_place(str(dest)) or str(t.get("to"))) == his_location:
+            return _body_line("arriving", at=at, toward=toward)
+    except Exception:
+        pass
     if t.get("following"):
         return _body_line("following", at=at, toward=toward)
     return _body_line("crossing", at=at, toward=toward)
@@ -1294,29 +1348,31 @@ def _condition_clause() -> str:
 
 # ── THE GAUGE: cat_presence_fraction (C4's baseline; HUD only) ──────────────────────────────────────
 def _gauge_log(row: dict) -> None:
-    path = profile.guard_path(_GAUGE_F)   # J-0733 pattern: real data/ only if this process is live
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-    except Exception as exc:
-        logger.debug("[cat] presence gauge write failed (non-fatal): %s", exc)
+    _append_jsonl(_GAUGE_F, row, "presence gauge")
 
 
 def _presence_sample(now: float, his_place: str, awake: bool) -> None:
     """One 180 s sample into the hour bucket: was he awake, and was she co-located (visible from his place,
     or passing through it)? Hourly, a row goes to data/cat_presence_gauge.jsonl for the HUD monitor.
-    Read by nothing in any prompt path."""
+    Read by nothing in any prompt path.
+    A bucket is [waking, co-located, mid-leg, doorstep, split_waking] (J-5731, F-6672): mid-leg and doorstep are
+    parts of co-located; split_waking is the samples that carry the split (a two-element bucket from before has
+    none), so it, not waking, is the denominator of the two shares."""
     if not awake:
         return
     loc = str(state.get("location") or "")
-    co = visible_from(his_place, loc) or transit_visible_from(his_place)
+    seen = visible_from(his_place, loc)
+    leg = not seen and transit_visible_from(his_place)
+    co = seen or leg
     buckets = state.setdefault("_presence_buckets", {})
     key = str(int(now // 3600))
-    cell = buckets.get(key) or [0, 0]
+    cell = list(buckets.get(key) or [])
+    cell += [0] * (5 - len(cell))
     cell[0] += 1
-    if co:
-        cell[1] += 1
+    cell[1] += int(co)
+    cell[2] += int(leg)
+    cell[3] += int(seen and loc == "doorstep")
+    cell[4] += 1
     buckets[key] = cell
     cutoff = int((now - _GAUGE_KEEP_S) // 3600)
     for k in [k for k in buckets if int(k) < cutoff]:
@@ -1329,7 +1385,16 @@ def _presence_sample(now: float, his_place: str, awake: bool) -> None:
     c24 = sum(v[1] for k, v in buckets.items() if int(k) >= h24)
     w7 = sum(v[0] for v in buckets.values())
     c7 = sum(v[1] for v in buckets.values())
-    _gauge_log({"ts": round(now, 1), "waking_24h": w24, "colocated_24h": c24,
+    split = {}
+    for tag, since in (("24h", h24), ("7d", cutoff)):
+        cells = [v for k, v in buckets.items() if int(k) >= since and len(v) >= 5]
+        n = sum(v[4] for v in cells)
+        split[f"split_waking_{tag}"] = n
+        for name, i in (("transit", 2), ("doorstep", 3)):
+            c = sum(v[i] for v in cells)
+            split[f"{name}_{tag}"] = c
+            split[f"{name}_share_{tag}"] = round(c / n, 3) if n else None
+    _gauge_log({**split, "ts": round(now, 1), "waking_24h": w24, "colocated_24h": c24,
                 "fraction_24h": round(c24 / w24, 3) if w24 else None,
                 "waking_7d": w7, "colocated_7d": c7,
                 "fraction_7d": round(c7 / w7, 3) if w7 else None,
@@ -1397,6 +1462,7 @@ HIDDEN_SPOTS = {                  # location -> place, reachable by him, indoors
     "neighbours_wall": {"place": "garden", "reach": False, "indoors": False, "sheltered": False, "glimpse": False},
 }
 _HIDDEN_INDOORS = frozenset(k for k, v in HIDDEN_SPOTS.items() if v["indoors"])
+_INDOOR_SPOTS = (frozenset(_VISIBLE["study"]) - {"doorstep"}) | _HIDDEN_INDOORS   # every spot inside the house; follows _VISIBLE
 _HIDDEN_EXPOSED = frozenset(k for k, v in HIDDEN_SPOTS.items() if not v["indoors"] and not v["sheltered"])
 FIND_P = {"unknown": 0.35, "known": 0.85, "named": 0.95, "glimpse": 0.50}   # a look's chance of finding her at a hidden spot in his place
 FIND_HEARD_BONUS = 0.10           # a fresh carried sound from this place sharpens the look
@@ -1421,13 +1487,7 @@ _HEARD_WORD = {"study": "from the house", "garden": "from the garden", "wood": "
 
 
 def _seek_log(row: dict) -> None:
-    path = profile.guard_path(_SEEK_LEDGER_F)   # J-0733 pattern: real data/ only if this process is live
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-    except Exception as exc:
-        logger.debug("[cat] seek ledger write failed (non-fatal): %s", exc)
+    _append_jsonl(_SEEK_LEDGER_F, row, "seek ledger")
 
 
 def _seek() -> dict:
@@ -1444,11 +1504,12 @@ def _seek() -> dict:
 
 def _can_get_in(location: str) -> bool:
     """Can she reach an indoor spot from where she is: already in the house, or the garden door open."""
-    if location in _HIDDEN_INDOORS or location in ("by_the_fire", "windowsill", "on_the_desk", "on_your_lap", "indoors", "under_desk", "mantel"):
+    if location in _INDOOR_SPOTS:
         return True
     try:
         from core import study_life as _sl
-        return bool(_sl.door_open())
+        from core import cat_hole as _ch   # cat_hole (J-4877): old answer unless cat_hole_live
+        return _ch.can_get_in(location, bool(_sl.door_open()))
     except Exception:
         return True
 
@@ -1573,6 +1634,7 @@ def _seek_look(his_location: str, target_l: str, now: float) -> str:
         spots[loc] = known + 1
         sk["found"] = {"loc": loc, "ts": now}
         state["last_seen"] = now
+        _save()   # Gemini audit 2026-11-21: only the once-ever `_first` used to persist this; every later find sat unsaved
         first = _first("first_found_hidden", "first_found_hidden")
         line = _seek_line(f"found_{loc}") or f"You look for {_her()} and find her: {_SPOT_PHRASE.get(loc, loc)}."
         if first:
@@ -1604,6 +1666,7 @@ def _note_heard(rows: list, now: float) -> None:
         tom_keys = getattr(_cs, "_TOM_KEYS", frozenset())
     except Exception:
         tom_keys = frozenset()
+    changed = False
     for r in rows or []:
         try:
             if r.get("kind") != "sounded" or not r.get("audible") or r.get("key") in tom_keys:
@@ -1614,8 +1677,11 @@ def _note_heard(rows: list, now: float) -> None:
                 continue
             _seek()["last_heard"] = {"ts": round(now, 1), "key": r.get("key"), "loc": loc, "place": place,
                                      "his_place": (r.get("his") or {}).get("place"), "bearing": r.get("bearing")}
+            changed = True
         except Exception:
             continue
+    if changed:
+        _save()   # Gemini audit 2026-11-21: ran before tick()'s 180 s gate, so last_heard waited for the next movement tick
 
 
 def _note_go(his_place_now: str, now: float) -> None:
@@ -1750,7 +1816,7 @@ def tick(now: float | None = None) -> None:
         phase, weather, fire = "day", "", "out"
     # 2026-08-19: was its own raw tuple check (drifted from weather_conditions.py's canonical wet set
     # without anyone noticing, since they happened to still agree) — routed through the shared classifier
-    # so it can't silently diverge again. "snow" was already dead: no state in the weather ladder produces it.
+    # so it can't silently diverge again. "snow" is live (sensorium._advance_weather overlays it on a winter rain front); is_wet excludes it, open decision J-4608.
     from core import weather_conditions as _wcond
     wet = _wcond.is_wet(weather)
 
@@ -1839,8 +1905,8 @@ def tick(now: float | None = None) -> None:
     # thunderstorm → HER fear, answered in HER way (the quirk rolled once, hers forever)
     if "thunder" in weather and state.get("activity") != "storm_hide":
         sr = q.get("storm_response", "under_desk")
-        state["location"] = {"under_desk": "under_desk", "windowsill_vigil": "windowsill",
-                             "pressed_close": "on_your_lap" if bonded else "under_desk"}[sr]
+        _storm_shelter({"under_desk": "under_desk", "windowsill_vigil": "windowsill",
+                        "pressed_close": "on_your_lap" if bonded else "under_desk"}[sr], now)
         state["activity"], state["mood"] = "storm_hide", "afraid"
         state["reaction"] = None     # C2 (J-2467): thunder overrides whatever her ears had her doing
         try:                         # C2: the thunder reaction is logged with the rest of her ears' ledger
@@ -1854,7 +1920,7 @@ def tick(now: float | None = None) -> None:
     # a missing-arc can BEGIN only from a settled fair day (companion TIER — from bond or the name, D-0505 (c),
     # J-2472; was phase == "companion" only; ~once a fortnight of ticks)
     if bonded and companion_tier() and not arc and not wet and phase in ("day", "dusk") and not _ill \
-            and random.random() < 0.0002:   # D-2 (J-2471): not from an illness -- she lies low, she does not roam
+            and random.random() < 0.0002 and _leave_route(prev_location) != "none":   # D-2 (J-2471): not from an illness; J-5663: not through a shut door
         state["arc"] = {"kind": "gone_missing", "since": now,
                         "dur": random.uniform(18, 30) * 3600}
         state["location"], state["activity"], state["mood"] = "gone", "missing", ""
@@ -1867,6 +1933,8 @@ def tick(now: float | None = None) -> None:
     # and still runs exactly as before when she is about. Demanding food and a drink come first — a budget
     # need interrupts any bout; a leg in progress holds everything (she is between places).
     bout, bout_fresh = _choose_bout(now, phase, wet, b)
+    from core import cat_mind_shadow as _cms     # T-0245: a small model's pick beside the rules', log only
+    _cms.after_bout(state, b, bout, bout_fresh, phase, weather, wet, now)
     if not _ill and _maybe_follow(now, bonded, wet, b, weather, wind):   # D-2 (J-2471): an ill cat follows no one
         bout = "transit"
     _rest_ok = set(_SLEEP_SPOTS_IN) | {"on_your_lap", "garden", "garden_wall", "doorstep"} | set(HIDDEN_SPOTS)   # C4: a hidden rest holds too
@@ -1977,6 +2045,12 @@ def tick(now: float | None = None) -> None:
             if g < 0.2:
                 state["arc"] = {"kind": "live_mouse", "since": now}
                 state["location"], state["activity"], state["mood"] = "indoors", "live_mouse", "proud"
+                try:
+                    from core import cat_hole as _ch
+                    from core import study_life as _slm
+                    _ch.note_live_mouse(bool(_slm.door_open()), now)   # shadow row only (J-4877)
+                except Exception:
+                    pass
             elif g < 0.3:
                 state["location"], state["activity"], state["mood"] = "doorstep", "gift_rat", "proud"
             else:
@@ -1985,6 +2059,8 @@ def tick(now: float | None = None) -> None:
             state["location"] = random.choice(["windowsill", "on_the_desk", "garden", q.get("fair_spot", "windowsill")])
             state["activity"], state["mood"] = random.choice(
                 ["washing", "watching", "dozing", "watching the birds", "grooming in the sun"]), "content"
+
+    _hold_unseen_exit(prev_location)   # J-5663: before the fallback, so a shut-in cat catches nothing
 
     # HUNTING FALLBACK (D-0163/J-0700): only ever touches state if this tick resolved to "hunting"
     # above AND she has gone genuinely hungry past its own longer threshold — see the function's own
@@ -2003,11 +2079,14 @@ def tick(now: float | None = None) -> None:
     # already decided; this only gates the crossing.)
     try:
         from core import study_life as _sl
-        _inside = {"by_the_fire", "windowsill", "on_the_desk", "on_your_lap", "indoors", "under_desk", "mantel"} | _HIDDEN_INDOORS   # C4: under the bed / the cupboard top are in the house
+        _inside = _INDOOR_SPOTS   # C4: under the bed / the cupboard top are in the house
         _now_in = state.get("location") in _inside
         _was_in = state.get("_was_in")
-        if not _sl.door_open() and _was_in is not None and _now_in != _was_in and state.get("location") not in ("gone", "away_hunting"):
-            if _was_in:
+        if not _sl.door_open() and not state.get("transit") and _was_in is not None and _now_in != _was_in and state.get("location") not in ("gone", "away_hunting"):
+            from core import cat_hole as _ch   # cat_hole (J-4877): a live gap crossing is quiet, else as before
+            if _ch.gap_crossing(state, now):
+                pass
+            elif _was_in:
                 state["location"], state["activity"] = "indoors", "at the door, asking out"
             else:
                 state["location"], state["activity"] = "doorstep", "at the door, asking in"
@@ -2342,7 +2421,7 @@ def _ordinary_line(his_location: str, loc: str, act: str, key: str, ph: str, _sh
         elif act == "prowling":
             _bl = _body_line("prowling")
         elif act in _RESTING and random.random() < 0.4:
-            if loc in ("by_the_fire", "on_your_lap", "under_desk", "indoors") and _w < COLD_BAND and loc == "by_the_fire":
+            if loc == "by_the_fire" and _w < COLD_BAND:   # (the old 4-spot tuple was shadowed by `loc == "by_the_fire"`)
                 _bl = _body_line("cold_seek")
             elif loc == "windowsill" and _w >= 0.5 and _conds() & {"bright", "day"} == {"bright", "day"}:
                 _bl = _body_line("sun_seek")
@@ -2686,13 +2765,60 @@ _TEND_VERBS = ("feed", "feeding", "fed", "pet", "petting", "stroke", "stroking",
                # C3 (J-2468, cat_overhaul): "call to" was here — calling her was a stroke. It is its own hand
                # now (core/cat_call via _maybe_call below, read BEFORE the here-gate: the point of a call is
                # that she is not here). A call that the hand does not take is not a tend either.
-               "saucer", "milk", "let .* in", "let her in", "let it in", "talk to", "tend", "lap",
+               # "let .* in" spanned whole clauses ("let me go in"); bounded to a cat object now (Gemini audit 2026-11-21).
+               "saucer", "milk", "let (?:her|it|him|the (?:cat|kitten|stray|moggy)) in", "let her in", "let it in", "talk to", "tend", "lap",
                "scraps")   # D-0508/D-4 (J-2466): "give her the scraps" is a feed hand, like "saucer"/"milk" already are
 _TEND_VERBS_NOUN_GATED = ("hold", "holding", "approach")
 _CAT_NOUNS = ("cat", "kitten", "stray", "moggy")
 _WAKE_WORDS = ("wake", "waking", "wakes", "woke", "rouse", "rousing", "roused", "disturb", "disturbing")
 
 _prev_ref_txt = ""   # the anaphora window: previous react() call's lowered thought+intention text
+
+# WORD-BOUNDARY MATCHING (Gemini audit of core/cat.py, 2026-11-21, verified): the reference/tend/wake tests were bare
+# substring checks, so "her" matched "here"/"there"/"other", "cat" matched "catch", "tempt" matched "attempt", "tend"
+# matched "intend", "pet" matched "petals", "wake" matched "awake" (which skipped the sleeping refusal). Compiled once.
+_SFX = r"(?:s|es|ed|d|ing)?"
+
+
+def _verb_rx(words: tuple, extra: tuple = ()) -> "re.Pattern":
+    parts = []
+    for w in tuple(words) + tuple(extra):
+        if "(" in w or ".*" in w:
+            parts.append(w)                                   # already a regex (the bounded "let ... in")
+        elif " " in w:
+            parts.append(re.escape(w))                        # a phrase: exactly as written, as before
+        else:
+            parts.append(re.escape(w) + _SFX)                 # a single verb keeps its simple inflections
+    return re.compile(r"\b(?:" + "|".join(parts) + r")\b")
+
+
+_CAT_NOUN_RX = re.compile(r"\b(?:" + "|".join(_CAT_NOUNS) + r")(?:s|es)?\b")
+_PRONOUN_RX = re.compile(r"\b(?:she|her|hers|herself)\b")
+_WAKE_RX = re.compile(r"\b(?:wak(?:e|es|ed|ing)|woke|woken|rous(?:e|es|ed|ing)|disturb(?:s|ed|ing)?)\b")
+# J-4680 (Gemini minor): the live-mouse resolve words matched as substrings, so "cup" fired inside "cupboard"/"occupy"
+# and "free" inside "freedom"/"freeze", ending the arc on an unrelated thought. Whole words (plus plural/-ed/-ing
+# inflections of the verbs) only.
+_LIVE_MOUSE_RX = re.compile(
+    r"\b(?:mouse|mice|catch(?:es|ing)?|caught|corner(?:s|ed|ing)?|deal(?:s|t|ing)?|chas(?:e|es|ed|ing)|"
+    r"carr(?:y|ies|ied|ying)|shoo(?:s|ed|ing)?|free(?:s|d)?|freeing|cups?)\b")
+_TEND_RX = _verb_rx(_TEND_VERBS, extra=("petted",))
+_TEND_GATED_RX = _verb_rx(_TEND_VERBS_NOUN_GATED)
+_FED_WANTED_RX = _verb_rx(("feed", "fed", "saucer", "milk", "tempt", "scraps"))
+_name_rx_cache: dict = {}
+
+
+def _names_her(txt: str, name_l: str) -> bool:
+    """Her own name as a whole word ("Ash" must not match "washed")."""
+    if not name_l or not txt:
+        return False
+    rx = _name_rx_cache.get(name_l)
+    if rx is None:
+        rx = _name_rx_cache[name_l] = re.compile(r"\b" + re.escape(name_l) + r"\b")
+    return bool(rx.search(txt))
+
+
+def _mentions_cat(txt: str, name_l: str) -> bool:
+    return bool(_CAT_NOUN_RX.search(txt or "")) or _names_her(txt, name_l)
 
 
 def visible_from(place: str, location: str) -> bool:
@@ -2797,14 +2923,8 @@ _SAUCER_MILK_LINES = (        # _saucer_absence_line, the saucer holding milk wh
 
 
 def _milk_ready() -> bool:
-    """The jug's twin of _shore_fish_ready() below, same contract: discards (never narrated) any milk
-    object older than MILK_SPOIL_H since it was delivered (add()'s own history[0]["ts"]), then reports
-    whether a still-good jug is left. Shared by _has_real_food() and _feed_source() so the affordance
-    and the spend always agree on the same jug. Bounded the same way (the 50 cap is defensive only)."""
-    try:
-        from core import provisions as _pv
-    except Exception:
-        return False
+    """The jug's twin of _shore_fish_ready() (both are _perishable_ready)."""
+    return _perishable_ready("milk", MILK_SPOIL_H, "gone sour in the cupboard with nothing to keep it cold; tipped out")
     for _ in range(50):
         if _pv.stock("milk") <= 0:
             return False
@@ -2869,19 +2989,24 @@ def hunger_level() -> float | None:
         return None
 
 
-def _shore_fish_ready() -> bool:
-    """Read-only from the CALLER's point of view, but does real bookkeeping: discards (never narrated)
-    any shore_fish object that has gone past SHORE_FISH_SPOIL_H since it was caught, then reports
-    whether a still-good one is left. Shared by _has_real_food() (the affordance's own honesty check)
-    and _feed_source() (the actual spend) so both always agree on the same fish — an affordance that
-    says 'feed her' and a feed attempt that then discovers only a spoiled fish would be its own small
-    dishonesty. Bounded loop: each pass permanently discards one candidate or returns, so it cannot
-    spin forever (the cap is defensive only — 50 real uneaten fish stacked up is not a real scenario
-    given catch_fish()'s own 3-hour cooldown)."""
+def _perishable_ready(kind: str, spoil_h: float, reason: str) -> bool:
+    """Discards (never narrated) any `kind` object past `spoil_h` hours, then reports whether a still-good one is
+    left. Shared by _has_real_food() and _feed_source() so the affordance and the spend agree on the same object.
+    Bounded loop: each pass permanently discards one candidate or returns (the 50 cap is defensive only)."""
     try:
         from core import provisions as _pv
     except Exception:
         return False
+    for _ in range(50):
+        if _pv.stock(kind) <= 0:
+            return False
+        if not _pv.discard_if_stale(kind, spoil_h * 3600, reason):
+            return True   # the oldest survivor is still within the freshness window
+    return False
+
+
+def _shore_fish_ready() -> bool:
+    return _perishable_ready("shore_fish", SHORE_FISH_SPOIL_H, "gone off in the larder with no fridge or curing; thrown out")
     for _ in range(50):
         if _pv.stock("shore_fish") <= 0:
             return False
@@ -3029,8 +3154,9 @@ def _maybe_call(thought: str, intention: str, his_location: str) -> str | None:
         except Exception:
             pass
         name_l = name.lower()
-        prev_named = any(w in _prev_ref_txt for w in _CAT_NOUNS) or (name_l and name_l in _prev_ref_txt)
-        if not _cc.wants_call(txt, name, she_referred=bool(prev_named)):
+        prev_named = _mentions_cat(_prev_ref_txt, name_l)
+        from core import sentence_veto as _sv
+        if not _cc.wants_call(txt, name, she_referred=bool(prev_named)) or _sv.cat_call(txt):
             return None
         _prev_ref_txt = txt                               # the window moves on, as it would have below
         _note_referent("call", txt, place=his_location)   # B2 (J-2472): his hand reached for A cat
@@ -3069,8 +3195,87 @@ def call(his_position: str, what: str = "", thought: str = "", intention: str = 
         return None
 
 
-def react(thought: str, intention: str = "", his_location: str = "") -> str | None:
-    """His own hand toward the cat: if his thought reaches for it (tend it, or NAME it now that it is his),
+_REFUSAL_HIDE_SPOTS = ("under_the_bed", "cupboard_top", "under_desk")   # indoor spots she refuses to, shut room
+
+
+def _hold_unseen_exit(origin: str | None) -> None:
+    """J-5663 (F-6600): "gone" and "away_hunting" are off the map, so the tick's door gate never judged an indoor
+    cat leaving for them. With no way out she stays in, at the door."""
+    try:
+        if state.get("location") in ("gone", "away_hunting") and origin in _INDOOR_SPOTS and _leave_route(origin) == "none":
+            state["location"], state["activity"] = "indoors", "at the door, asking out"
+    except Exception as exc:
+        logger.debug("[cat] unseen-exit check failed (non-fatal): %s", exc)
+
+
+def _leave_route(origin: str | None = None) -> str:
+    """How she could leave the house right now (or from `origin`, where a tick found her) (cat_hole Phase 0, J-4711 / F-5479). "door" = she may go out:
+    the garden door stands open, or she is already outdoors (a refusal there is just walking off). "none" =
+    she is indoors and the door is shut. A later phase adds "gap"; until then no gap exists."""
+    try:
+        if str((state.get("location") if origin is None else origin) or "") not in _INDOOR_SPOTS:
+            return "door"
+        from core import study_life as _sl
+        if _sl.door_open():
+            return "door"
+        from core import cat_hole as _ch   # cat_hole Phase 1 (J-4877): the "gap" arm, live only behind cat_hole_live
+        return "gap" if _ch.leave_route_gap(True) else "none"
+    except Exception:
+        return "door"   # fail open to the old behaviour, as the rest of the file's door reads do
+
+
+def _refusal_exit_spot(route: str) -> str:
+    """Where a had_enough refusal puts her: out of the house by "door"; with no way out, a hidden indoor spot."""
+    if route == "none":
+        return random.choice(_REFUSAL_HIDE_SPOTS)
+    return "away_hunting"
+
+
+def _tend_refusal(txt: str, now: float, her: str) -> str | None:
+    """Her two refusals of a hand, checked BEFORE anything is spent or stamped (kept/companion, not ill):
+
+    SLEEPING CAT REFUSAL (A2, 2026-09-07, J-0631/F-0880): tend ignored `activity == sleeping` outright. A plain
+    no-op unless he says so himself (a wake word); no bond change either way.
+
+    PER-HOUR HANDLING BUDGET (A2, J-0631/F-0880): a fifth real tend inside a trailing real hour and she has had
+    enough: she leaves outright and bond can fall — the first time tending itself ever costs her anything.
+    The tend itself is recorded by the caller, only once it actually lands."""
+    if state.get("activity") == "sleeping" and not _WAKE_RX.search(txt):
+        return random.choice([
+            f"{her} is fast asleep; you let her be.",
+            f"{her} is deep asleep and does not stir; whatever you meant for her waits.",
+            f"{her} sleeps on, oblivious; you leave her to it.",
+        ])
+    _handled = [t for t in state.get("_handled_ts", []) if now - t < 3600]
+    if len(_handled) >= 4:   # 4 already on record this hour + this one = the 5th handling
+        state["_handled_ts"] = _handled
+        _route = _leave_route()
+        state["location"], state["activity"], state["mood"] = _refusal_exit_spot(_route), "had_enough", "aloof"
+        state["bond"] = max(0.0, state.get("bond", 0) - 0.02)
+        _save()
+        if _route == "none":   # cat_hole Phase 0 (J-4711, F-5479): indoors with the door shut, she refuses inside
+            return random.choice([
+                f"{her} has had enough of your hands for one stretch — one flat look, a flick of the "
+                f"tail, and she slips out from under your hand and out of sight.",
+                f"{her} slides out from under your hand, tail lashing, and is somewhere you cannot see; "
+                f"she will not be handled again for a while yet.",
+                f"{her} has plainly had her fill of you for now; she pulls free and is gone from the room's "
+                f"open places.",
+            ])
+        return random.choice([
+            f"{her} has had enough of your hands for one stretch — one flat look, a flick of the "
+            f"tail, and she is gone before you can reach for her again.",
+            f"{her} slides out from under your hand and is away, tail lashing; she will not be "
+            f"handled again for a while yet.",
+            f"{her} has plainly had her fill of you for now; she pulls free and stalks off to be "
+            f"somewhere your hands are not.",
+        ])
+    return None
+
+
+def _react_impl(thought: str, intention: str = "", his_location: str = "") -> str | None:
+    """(The body of react(); react() below is the name every caller uses and passes straight through to this.)
+    His own hand toward the cat: if his thought reaches for it (tend it, or NAME it now that it is his),
     actuate that — update the bond/phase, let the cat respond, return a perception line. Else None. The trigger
     is always his; we only connect the want. Also captures the NAME he chooses (the emergent naming).
 
@@ -3083,6 +3288,7 @@ def react(thought: str, intention: str = "", his_location: str = "") -> str | No
     about her from elsewhere is just a thought, never a touch."""
     _load()
     if state.get("phase") == "absent":
+        _note_not_here(thought, intention)
         return None
     if state.get("phase") == "dead":
         # D-2 (J-2471, D-0506): his hands on a dead cat — the burial (her body found, him where it lies or in the
@@ -3128,17 +3334,18 @@ def react(thought: str, intention: str = "", his_location: str = "") -> str | No
     except Exception as exc:
         logger.debug("[cat] tom hand failed (non-fatal): %s", exc)
     if not is_here(his_location):
+        _note_not_here(thought, intention)
         return None
     global _prev_ref_txt
     txt = f"{thought} {intention}".lower()
     her = _her()
     name_l = (state.get("name") or "").lower()
-    has_noun_or_name = any(w in txt for w in _CAT_NOUNS) or (name_l and name_l in txt)
+    has_noun_or_name = _mentions_cat(txt, name_l)
     # A2 (2026-09-07, J-0631/F-0880): a bare "she"/"her" only refers when the thought immediately
     # before this one already named her — checked against _prev_ref_txt BEFORE we overwrite it with
     # this call's own txt, just below.
-    prev_had_noun_or_name = any(w in _prev_ref_txt for w in _CAT_NOUNS) or (name_l and name_l in _prev_ref_txt)
-    has_pronoun = any(w in txt for w in ("she", "her"))
+    prev_had_noun_or_name = _mentions_cat(_prev_ref_txt, name_l)
+    has_pronoun = bool(_PRONOUN_RX.search(txt))
     refers = has_noun_or_name or (has_pronoun and prev_had_noun_or_name)
     # F-1028/J-0716 (2026-09-07): the NAMING occasion below must NOT reuse this narrowed `refers` —
     # an isolated naming utterance with no cat noun anywhere in it or the immediately preceding
@@ -3231,7 +3438,7 @@ def react(thought: str, intention: str = "", his_location: str = "") -> str | No
     # the LIVE MOUSE (10x, 2026-07-03): she has released chaos indoors — his hand can resolve it,
     # with mouse-verbs rather than tend-verbs (you don't stroke a crisis). Sits BEFORE the tend gate.
     if (state.get("arc") or {}).get("kind") == "live_mouse" and \
-            any(w in txt for w in ("mouse", "catch", "corner", "deal", "chase", "carry", "shoo", "free", "cup")):
+            _LIVE_MOUSE_RX.search(txt):
         state["arc"] = {}
         state["activity"], state["mood"] = "washing", "content"
         _save()
@@ -3246,12 +3453,28 @@ def react(thought: str, intention: str = "", his_location: str = "") -> str | No
     # Tending. "hold"/"holding"/"approach" are too ambiguous to trust alone (any thought about holding
     # or approaching ANYTHING used to count once refers was true via a bare pronoun) — they only count
     # when this same thought also names her outright (a noun or her name, not anaphora).
-    _tend_hit = any(re.search(v, txt) for v in _TEND_VERBS)
+    _tend_hit = bool(_TEND_RX.search(txt))
+    if not _tend_hit and name_l:
+        _tend_hit = bool(re.search(r"\blet " + re.escape(name_l) + r" in\b", txt))   # "let Ash in" (her name is dynamic)
     if not _tend_hit and has_noun_or_name:
-        _tend_hit = any(re.search(v, txt) for v in _TEND_VERBS_NOUN_GATED)
-    if not _tend_hit:
+        _tend_hit = bool(_TEND_GATED_RX.search(txt))
+    from core import sentence_veto as _sv
+    if not _tend_hit or _sv.cat_tend(txt):
         return None
     now = time.time()
+    # ILL is read up front: the refusals below do not apply to a cat that is ill (her own branch handles her).
+    try:
+        from core import cat_harm as _ch
+        _ill_now = _ch.is_ill(state)
+    except Exception:
+        _ill_now = False
+    # Gemini audit 2026-11-21 (verified): the sleeping refusal and the per-hour handling budget used to run AFTER
+    # the feed had already spent a real tin and fed her, so a sleeping / over-handled cat still cost the larder.
+    # They are now checked first: a refused hand spends nothing and stamps no care.
+    if not _ill_now and state.get("phase") in ("kept", "companion"):
+        _refusal = _tend_refusal(txt, now, her)
+        if _refusal:
+            return _refusal
     state["last_tended"] = now    # any care — feeding OR affection (stroke/sit/talk) — holds the bond (2026-06-25)
     # REAL FOOD (2026-09-07, D-0163/D-4, J-0719): this used to be a bare text-match that always
     # "succeeded" — no food was ever spent, the exact conjured-meal leak A3's audit named. A feed
@@ -3261,17 +3484,12 @@ def react(thought: str, intention: str = "", his_location: str = "") -> str | No
     # (last_fed, the saucer, the bond bump for feeding, the phase transition on a first feed) only
     # follow real success — and when the house genuinely has nothing, this is a feed attempt, not a
     # stroke, so it fails honestly, in his own hand, rather than quietly degrading into one.
-    fed_wanted = any(w in txt for w in ("feed", "fed", "saucer", "milk", "tempt", "scraps"))
+    fed_wanted = bool(_FED_WANTED_RX.search(txt))
     fed = False
     food_source = ""
     # D-2 (J-2471, D-0506): ILL, she is off her food. The feed is still real (the tin is spent, the saucer filled:
     # a real cost, as ever) but eat() is not called — hunger stays high, and the saucer stays full by her
     # (_maybe_empty_saucer waits on her), which is how he finds out. A stroke she suffers and gives nothing back.
-    try:
-        from core import cat_harm as _ch
-        _ill_now = _ch.is_ill(state)
-    except Exception:
-        _ill_now = False
     if _ill_now and state.get("phase") in ("kept", "companion"):
         if fed_wanted:
             food_source = _feed_source(prefer_milk=("milk" in txt))
@@ -3312,8 +3530,7 @@ def react(thought: str, intention: str = "", his_location: str = "") -> str | No
             _save()
             return random.choice([
                 "You go for the saucer, but there is nothing in the house to put in it — no fish, no "
-                "milk, nothing set by for her. You'll have to write to the carrier, or find her "
-                "something.",
+                "milk, nothing set by for her.",
                 f"You reach for something to feed {her} and come up empty-handed; the cupboard has no "
                 "cat food left, and there are no scraps to spare either.",
                 f"There is nothing to feed {her} with. You check the cupboard and the larder both; "
@@ -3344,33 +3561,8 @@ def react(thought: str, intention: str = "", his_location: str = "") -> str | No
     # outright — she could be handled mid-nap with no acknowledgment she had even been asleep. A
     # plain no-op unless he says so himself; no bond change either way (a refusal, not a rebuff —
     # that's the handling budget just below, and it costs her something).
-    if state.get("activity") == "sleeping" and not any(w in txt for w in _WAKE_WORDS):
-        return random.choice([
-            f"{her} is fast asleep; you let her be.",
-            f"{her} is deep asleep and does not stir; whatever you meant for her waits.",
-            f"{her} sleeps on, oblivious; you leave her to it.",
-        ])
-
-    # PER-HOUR HANDLING BUDGET (A2, 2026-09-07, J-0631/F-0880): bond capped at 1.0 made every stroke a
-    # no-op on the number, but nothing ever refused the stroke itself — "she cannot be over-handled"
-    # was the finding's own line. A fifth real tend inside a trailing real hour and she has had enough:
-    # she leaves outright (a mood flip alone would leave her standing right there, still tenable next
-    # cycle) and bond can fall — the first time tending itself ever costs her anything. Scoped to
-    # kept/companion only: the wary "appearing" stray above already returned before reaching here.
+    # (The sleeping refusal and the per-hour handling budget moved UP, before the feed — see _tend_refusal.)
     _handled = [t for t in state.get("_handled_ts", []) if now - t < 3600]
-    if len(_handled) >= 4:   # 4 already on record this hour + this one = the 5th handling
-        state["_handled_ts"] = _handled
-        state["location"], state["activity"], state["mood"] = "away_hunting", "had_enough", "aloof"
-        state["bond"] = max(0.0, state.get("bond", 0) - 0.02)
-        _save()
-        return random.choice([
-            f"{her} has had enough of your hands for one stretch — one flat look, a flick of the "
-            f"tail, and she is gone before you can reach for her again.",
-            f"{her} slides out from under your hand and is away, tail lashing; she will not be "
-            f"handled again for a while yet.",
-            f"{her} has plainly had her fill of you for now; she pulls free and stalks off to be "
-            f"somewhere your hands are not.",
-        ])
     _handled.append(now)
     state["_handled_ts"] = _handled
 
@@ -3435,11 +3627,106 @@ def react(thought: str, intention: str = "", his_location: str = "") -> str | No
     ])
 
 
+# FACTORY FLOW, lane 1E (2026-12-02). react() is called twice on one thought: once by the dispatcher's cat hand and
+# once more by the latch in the idle thought. Each call counts against her handling budget and a feed can spend two
+# tins (C-062). Nothing but the naming left a record of tending her (C-064).
+REACT_ONCE_WINDOW_S = 15.0          # both calls of one thought land within the same pass; a new thought takes longer
+_react_seen: dict = {"key": None, "ts": 0.0}
+
+
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read (core/flow_switch.py). Any failure means off, which is today's behaviour."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _react_repeat(thought: str, intention: str, his_location: str, now: float | None = None) -> bool:
+    """True when this exact act (same thought and intention) was already handled a moment ago. Records the act
+    otherwise. Only consulted while `deed_once` is on. The place is not part of the key: one thought is one act
+    wherever the second call reads my location from."""
+    now = time.time() if now is None else now
+    key = (thought or "", intention or "")
+    if _react_seen["key"] == key and 0 <= now - float(_react_seen["ts"]) < REACT_ONCE_WINDOW_S:
+        return True
+    _react_seen["key"], _react_seen["ts"] = key, now
+    return False
+
+
+def _react_deed_sentence(thought: str, intention: str) -> str:
+    """The whole sentence of my own words that reaches for her (a cat word, her name, or she/her). Never cut."""
+    try:
+        name_l = (state.get("name") or "").lower()
+        for part in (thought or "", intention or ""):
+            for sent in re.split(r"(?<=[.!?])\s+", part.strip()):
+                low = sent.lower()
+                if sent and (_mentions_cat(low, name_l) or _PRONOUN_RX.search(low)):
+                    return sent.strip()
+    except Exception:
+        pass
+    return (thought or intention or "").strip()
+
+
+def _note_not_here(thought: str, intention: str) -> None:
+    """J-6196: she is not where I can act on her. When my words named her and a tending deed, that is the world
+    refusing a deed I did will (core/hands.py world_refused); any other thought about her is just a thought."""
+    try:
+        txt = f"{thought} {intention}".lower()
+        if _mentions_cat(txt, (state.get("name") or "").lower()) and _TEND_RX.search(txt):
+            from core import hands as _h, sentence_veto as _sv
+            if _sv.cat_tend(txt):
+                return
+            _h.world_refused("cat-not-here")
+    except Exception:
+        pass
+
+
+def react(thought: str, intention: str = "", his_location: str = "") -> str | None:
+    """His own hand toward the cat (see _react_impl, which does all of it). With every factory flow switch off this
+    is exactly `_react_impl(thought, intention, his_location)`.
+
+    `deed_once` on: the same act (same thought and intention) arriving again within REACT_ONCE_WINDOW_S is
+    not handled a second time; it returns None, because the first call already gave its answer.
+    `deed_once` on: an answer also ends a staged cat intention (intentions.resolve_from_latch).
+    `deed_record` on: the answer is noted in the percept ledger as asked-for (hand, my deed sentence, her answer
+    whole, where I stood), for the bind helper to join to the thought."""
+    try:
+        if _flow_on("deed_once") and _react_repeat(thought, intention, his_location):
+            return None
+    except Exception as exc:
+        logger.debug("[cat] react once-guard failed (non-fatal): %s", exc)
+    ans = _react_impl(thought, intention, his_location)
+    if ans:
+        try:
+            from core import intentions as _int
+            _int.resolve_from_latch("cat")
+        except Exception as exc:
+            logger.debug("[cat] resolve from latch failed (non-fatal): %s", exc)
+        try:
+            if _flow_on("deed_record"):
+                from core import percept_ledger as _pl
+                _pl.note("hand:cat", ans, earned=True, asked=True, place=his_location or "",
+                         engine="deed:" + _react_deed_sentence(thought, intention))
+        except Exception as exc:
+            logger.debug("[cat] percept note failed (non-fatal): %s", exc)
+    return ans
+
+
 _NAME_STOP = {"her", "him", "it", "the", "she", "you", "me", "us", "that", "this", "a", "an", "my",
               "cat", "kitten", "stray", "name", "names", "now", "then", "here", "there", "again",
               "over", "back", "out", "in", "up", "down", "home", "mine", "yours", "hers", "one"}
 
 _WHO = r"(?:her|him|it|you|the cat|the kitten|the stray|my cat|my kitten|my companion|my little companion|this cat)"
+
+
+_EXTRACT_NAME_PATS = tuple(re.compile(p, re.IGNORECASE) for p in (
+    rf"\b(?:call|name)\s+{_WHO}\s+([A-Za-z][\w'-]+)",
+    rf"\b(?:her|his|its)\s+name\s+(?:is|shall be|will be|can be|should be)\s+([A-Za-z][\w'-]+)",
+    rf"\bI(?:'ll| will| shall| am going to)?\s*(?:call|name|dub)\s+{_WHO}\s+([A-Za-z][\w'-]+)",
+    r"\b([A-Za-z][\w'-]+)\s*[.!—-]*\s*that\s+(?:is|will be|shall be)\s+(?:her|his|its|the)\s+name",
+))
 
 
 def _extract_name(text: str) -> str:
@@ -3451,14 +3738,8 @@ def _extract_name(text: str) -> str:
     stopword."""
     if not text:
         return ""
-    pats = (
-        rf"\b(?:call|name)\s+{_WHO}\s+([A-Za-z][\w'-]+)",
-        rf"\b(?:her|his|its)\s+name\s+(?:is|shall be|will be|can be|should be)\s+([A-Za-z][\w'-]+)",
-        rf"\bI(?:'ll| will| shall| am going to)?\s*(?:call|name|dub)\s+{_WHO}\s+([A-Za-z][\w'-]+)",
-        r"\b([A-Za-z][\w'-]+)\s*[.!—-]*\s*that\s+(?:is|will be|shall be)\s+(?:her|his|its|the)\s+name",
-    )
-    for pat in pats:
-        m = re.search(pat, text, re.IGNORECASE)
+    for pat in _EXTRACT_NAME_PATS:
+        m = pat.search(text)
         if m:
             nm = m.group(1).strip(" .,'\"")
             # the name must be capitalized as HE wrote it, and not grammar debris

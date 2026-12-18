@@ -20,6 +20,7 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from core.text_clip import clip_sentence
 
 _SHOCK_STATE = Path(__file__).parent.parent / "data" / "last_shock.json"
 SHOCK_INTERVAL_H = 6
@@ -88,17 +89,25 @@ def store_finding(title: str, extract: str, via: str,
         kws = ["research", title.lower()[:40]] + [
             k.lower()[:40] for k in (extra_keywords or []) if k
         ]
-        store_fragment(
-            content=f"[Looked up: '{title}' ({via})] {extract[:900]}",
+        fid = store_fragment(
+            content=f"[Looked up: '{title}' ({via})] {extract}",
             layer="episodic", relevance=0.8, importance=0.8,
             keywords=kws, origin="research",
         )
+        from core import source_record as _srec
+        _srec.fragment(fid, [("lookup_page", title)], source_kind="outside_text")
     except Exception:
         pass
 
 
 def maybe_shock() -> tuple[str, str] | None:
     """At most one uninvited world-event per SHOCK_INTERVAL_H. Returns (title, extract) or None."""
+    try:   # factory flow M15 (C-106, switch `shock_off`): when on, no uninvited page is fetched or stored
+        from core import flow_switch as _fs
+        if _fs.on("shock_off"):
+            return None
+    except Exception:
+        pass
     try:
         last = json.loads(_SHOCK_STATE.read_text(encoding="utf-8")).get("ts", 0) \
             if _SHOCK_STATE.exists() else 0
@@ -294,10 +303,12 @@ def store_web_results(phrase: str, body: str) -> None:
     Wikipedia page or for his own words (core/schema.readable_label branches on '[Searched the web:')."""
     try:
         from core.memory.store import store_fragment
-        store_fragment(
-            content=f"[Searched the web: '{phrase}' (searched by him)] {body[:900]}",
+        fid = store_fragment(
+            content=f"[Searched the web: '{phrase}' (searched by him)] {body}",
             layer="episodic", relevance=0.7, importance=0.6,
             keywords=["research", "web search", "searched", phrase.lower()[:40]], origin="research",
         )
+        from core import source_record as _srec
+        _srec.fragment(fid, [("web_search", phrase)], source_kind="outside_text")
     except Exception:
         pass

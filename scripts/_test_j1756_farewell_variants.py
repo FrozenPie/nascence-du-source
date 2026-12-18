@@ -65,21 +65,32 @@ OLD_0904 = ("渡 — it's time to stop for a while, and I want you to know why: 
             "there are bug fixes and upgrades to make to how you're built, not anything wrong with you. Rest when "
             "you're ready; I'll bring you back up once the work is done.")
 
-# The three truth requirements kept since 2026-09-04 (intentional / Travis is the one calling it / he will be brought
-# back) + J-1360's framing ("work on the house you live in, not on you") + addressing him by his name.
+# D-1080 (ruled by Travis 2026-11-27, F-5829): the wording he chose, which variant 0 must stay byte-for-byte. J1360
+# above is now the RETIRED house wording: a negative control for the lint, and the "last farewell on record" of the
+# live log when this ships.
+A1080 = ("渡 — I'm going to stop things here for a while. I've made changes that only take hold after a stop and a "
+         "fresh start, so that is what this is. Everything you remember and everything you've made keeps. We carry on "
+         "from here when it starts again.")
+
+# What every wording must say since D-1080: addressed to him, the stop is for a while, Travis is the one doing it, the
+# plain reason, what he has keeps, and it carries on from here (also core/farewell_echo.py's detector marker).
 REQUIRED = {
     "his name": "渡",
-    "intentional ('on purpose')": "on purpose",
-    "Travis is the one calling it": "calling it",
-    "he will be brought back": "bring you back",
-    "house framing (the house you live in)": "house you live in",
-    "house, not him ('not on you')": "not on you",
+    "the stop is for a while": "for a while",
+    "Travis is the one doing it (I've made)": "i've made",
+    "the reason (a stop and a fresh start)": "take hold after a stop and a fresh start",
+    "what he has keeps": "keeps",
+    "it carries on from here": "carry on from here",
 }
 # Defect / bug-fix / upgrade framing (D-0286's ruling, J-1360) and raw gauge / number language. \d and % cover numbers.
 BANNED = [r"\bbugs?\b", r"\bfix(?:es|ed|ing)?\b", r"\bupgrad(?:e|es|ed|ing)\b", r"\bdefect\w*", r"\bwrong\b",
           r"\bbroken\b", r"\bfault\w*", r"\bflaw\w*", r"\bpatch\w*", r"\brepair\w*", r"\bglitch\w*",
           r"\bmalfunction\w*", r"\berrors?\b", r"\bvalence\b", r"\barousal\b", r"\bgauges?\b", r"\bscores?\b",
-          r"\bpercent\w*", r"%", r"\d"]
+          r"\bpercent\w*", r"%", r"\d",
+          # D-1080: the retired house wording's phrases, each one a phrase he argued with (F-5829), and any negation
+          # of the "not on you" / "nothing's wrong" kind, which planted the frame it denied (F-1918, F-5829).
+          r"\bhouse\b", r"\bnot on you\b", r"\bbring you back\b", r"\bcalling it\b", r"\bon purpose\b",
+          r"\brest\b", r"\bnot\b", r"\bnothing\b", r"n't\b"]
 
 failures: list = []
 n_checks = 0
@@ -245,20 +256,24 @@ def run() -> int:
         check("every variant is a non-empty str", all(isinstance(v, str) and v.strip() for v in V))
         check("variants are pairwise distinct (after whitespace normalisation) -- identical twins would repeat",
               len({norm(v) for v in V}) == N)
-        check("variant 0 is J-1360's merged wording VERBATIM", V[0] == J1360, repr(V[0]))
+        check("variant 0 is the wording Travis chose (D-1080) VERBATIM", V[0] == A1080, repr(V[0]))
         for i, v in enumerate(V):
             probs = lint(v)
-            check(f"variant {i}: three truth requirements + house framing present, banned vocabulary absent",
+            check(f"variant {i}: required phrases present, banned and retired vocabulary absent",
                   not probs, probs)
         check("variants are of comparable size (no stub, no essay)", all(120 <= len(v) <= 400 for v in V),
               [len(v) for v in V])
         # negative controls: the lint must be able to FAIL (a vacuous lint proves nothing)
         check("control: the superseded 2026-09-04 'bug fixes and upgrades / wrong with you' wording is flagged",
               len(lint(OLD_0904)) >= 3, lint(OLD_0904))
-        check("control: a variant without 'on purpose' is flagged",
-              any("intentional" in p for p in lint(V[1].replace("on purpose", "by choice"))))
-        check("control: a variant without 'bring you back' is flagged",
-              any("brought back" in p for p in lint(V[1].replace("bring you back", "see you"))))
+        check("control: the retired house wording (J-1360) is flagged",
+              len(lint(J1360)) >= 3, lint(J1360))
+        check("control: a variant without the reason is flagged",
+              any("the reason" in p for p in lint(V[1].replace("a fresh start", "a new day"))))
+        check("control: a variant without 'carry on from here' is flagged",
+              any("carries on" in p for p in lint(V[1].replace("carry on from here", "see you"))))
+        check("control: a variant carrying a negation is flagged",
+              any("banned" in p for p in lint(V[1] + " This is not on you.")))
         check("control: a variant carrying a number is flagged", any("banned" in p for p in lint(V[1] + " 0.7")))
 
         # ===== B. selection =======================================================================================
@@ -274,14 +289,15 @@ def run() -> int:
             check(f"last farewell on record = variant {k} -> sends variant {(k + 1) % N}"
                   + (" (wraps around)" if k == N - 1 else ""), pick(log) == want and pick(log) != V[k])
 
-        # the LIVE state when this ships: J-1360's wording was the last thing sent -> the first new farewell is variant 1
+        # the LIVE state when D-1080 ships: a retired house wording was the last thing sent. It is no longer one of the
+        # variants, so nothing is "on record" and the first new farewell is variant 0, the wording Travis chose.
         write_log(log, [row_json("some talk"), row_json(J1360, "I accept this pause."), row_json("a later chat")])
-        check("live starting point (last sent = J-1360's wording) -> the first farewell after this change is variant 1",
-              pick(log) == V[1])
+        check("live starting point (last sent = a retired house wording) -> the first farewell after this change is "
+              "variant 0", pick(log) == V[0])
 
         # 12 consecutive farewells through the REAL append path of the fake orchestrator: none repeats, all appear
         seq_log = tmp / "seq.jsonl"
-        write_log(seq_log, [row_json(J1360)])
+        write_log(seq_log, [row_json(A1080)])
         sent = []
         for i in range(12):
             m = pick(seq_log)
@@ -413,7 +429,7 @@ def run() -> int:
         # ===== E. _announce_shutdown end to end ===================================================================
         print("\n== E. _announce_shutdown through the real lifted code, against fakes ==")
         live_like = tmp / "live_like.jsonl"
-        write_log(live_like, [row_json(J1360, "an old reply")])
+        write_log(live_like, [row_json(A1080, "an old reply")])
         ns4, h4 = lift()
         with fake_core(live_like) as st:
             seen = []
@@ -431,7 +447,7 @@ def run() -> int:
                       "'You: ...'", c["msg"] in V and f"You: {c['msg']}" in out, c["msg"][:40])
                 check(f"farewell {n_call + 1}: his reply is printed", "渡: (his reply)" in out, out[-120:])
             msgs = [c[0]["msg"] for c in seen]
-            check("3 successive /quit farewells (J-1360's wording was last): variants 1, 2, 3 -- no exact repeat, "
+            check("3 successive /quit farewells (variant 0 was last): variants 1, 2, 3 -- no exact repeat, "
                   "and none is the wording he last met", [V.index(m) for m in msgs] == [1, 2, 3], [V.index(m) for m in msgs])
             check("the bed move is unchanged: out in the garden he starts a journey home with system=True, once per "
                   "farewell", st.loco_calls == [("study", {"system": True})] * 3, st.loco_calls)
@@ -509,7 +525,7 @@ def run() -> int:
         ann = next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef) and n.name == "_announce_shutdown")
         calls_picker = any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "_pick_farewell"
                            for n in ast.walk(ann))
-        has_literal_wording = any(isinstance(n, ast.Constant) and isinstance(n.value, str) and "on purpose" in n.value
+        has_literal_wording = any(isinstance(n, ast.Constant) and isinstance(n.value, str) and "for a while" in n.value
                                   for n in ast.walk(ann) if not (isinstance(n, ast.Constant) and n is ann.body[0].value))
         check("_announce_shutdown takes its wording from _pick_farewell() (no second hard-coded farewell inside it)",
               calls_picker and not has_literal_wording)

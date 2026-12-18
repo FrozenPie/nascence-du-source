@@ -17,6 +17,7 @@ grade-school trig are the entire model). Fail-open everywhere.
 """
 from __future__ import annotations
 
+from core import prompt_lines as _plines   # scene frames (J-6210)
 import json
 import math
 import random
@@ -24,6 +25,7 @@ import time
 from pathlib import Path
 
 from core import profile
+from core.text_clip import clip_sentence
 
 _DATA = Path(__file__).parent.parent / "data"
 _GEO = _DATA / "world_geometry"
@@ -209,7 +211,7 @@ def render(room: str = "study", standpoint: str | None = None) -> dict | None:
 
 def _sketch_hook(room: str, r: dict | None) -> None:
     """J-2661 (I-0129 rung 1 instrument, SHADOW): hand one produced render to the deterministic sketch store.
-    Flag off (core.spatial_sketch.SKETCH_SHADOW_LIVE, default False) = one attribute read and return: the
+    Flag off (core.spatial_sketch.SKETCH_SHADOW_LIVE, on since J-5308) = one attribute read and return: the
     render and everything Du reads are untouched either way. Fail-open: nothing here may ever raise."""
     try:
         from core import spatial_sketch as _sk
@@ -319,6 +321,8 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
     state = _read_json("room_state.json")
     cat = _read_json("cat_state.json")
     clauses: list[str] = []
+    from core import count_limits as _cl   # D-1391 (switch count_limits_off): the room line names everything
+    room_cap = 10 ** 6 if _cl.on() else 3
 
     from core import weather_conditions as _wcond
     outdoor = bool(lay.get("outdoor"))
@@ -340,7 +344,14 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
             if washed:
                 wl = _waterline_pos(lay)
                 rel = _rel(sp, wl)
-                clauses.append(f"the sea has left something at the tideline {rel['sector']} — {washed[:70]}")
+                clauses.append(f"the sea has left something at the tideline {rel['sector']} — {washed}")
+        except Exception:
+            pass
+        try:                                                  # J-4693 / D-0928 A: the water's edge itself, at the tideline
+            from core import spatial_tideline as _stl
+            _tc = _stl.scene_clause_tideline(room, sp_name, tide()["word"])
+            if _tc:
+                clauses.append(_tc)
         except Exception:
             pass
 
@@ -377,7 +388,7 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
     #       2026-08-17 but never actually read them until now. Picks the most recently-moved one (the
     #       freshest arrival — a new find, or a storm having just shifted something) so repeat visits
     #       don't always name the same object; low priority, only fills a slot other things left free.
-    if len(clauses) < 3:
+    if len(clauses) < room_cap:
         try:
             from core import world_substrate as _ws
             from core import world_objects as _wo
@@ -419,7 +430,7 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
             clauses.append(f"the wind {_v('wind_loud_in')} the harakeke {h['sector']}{src}{wet}")
         elif _wcond.is_wet(weather):
             clauses.append(_v("rain_outdoor"))
-        elif weather in ("overcast", "high cloud") and wdir is not None and len(clauses) < 2:
+        elif weather in ("overcast", "high cloud") and wdir is not None and len(clauses) < room_cap - 1:
             clauses.append(f"{_v('clouds_from')} {compass_word(wdir)}")
     elif (lay.get("features") or {}).get("window"):
         win = _rel(sp, _pos_of(lay, "window"))
@@ -434,7 +445,7 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
 
     # 3.4 · the sun's LIGHT, at its computed place in the sky (clear-ish weather; the low light is the
     #       one that matters — "the light from the window of an evening over the garden")
-    if weather in ("clear", "high cloud") and len(clauses) < 3:
+    if weather in ("clear", "high cloud") and len(clauses) < room_cap:
         s = sun()
         if s["up"] and s["phase"] in ("evening", "first light"):
             if outdoor:
@@ -449,7 +460,7 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
     # 3.45 · THE HEAVENS — relevance-gated by design (night · clear · room to spare · pull-only).
     #        The window geometry gates honestly: it faces NORTH, so only a north-quarter sky can be
     #        in it — the Southern Cross cannot; Matariki can.
-    if weather == "clear" and len(clauses) < 3:
+    if weather == "clear" and len(clauses) < room_cap:
         try:
             s = sun()
             if not s["up"]:
@@ -479,7 +490,7 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
 
     # 3.5 · the sea's standing presence — from the garden it is a far sound below; ON THE SHORE it is
     #       the tide itself, at its true, computed edge (the moving waterline).
-    if outdoor and len(clauses) < 3:
+    if outdoor and len(clauses) < room_cap:
         if (lay.get("features") or {}).get("waterline"):
             wl = _waterline_pos(lay)
             rel = _rel(sp, wl)
@@ -487,7 +498,7 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
             clauses.append(f"the tide is {td['word']} — {_v('waves_at_work')} {_dist_word(rel['dist'], outdoor)}, {rel['sector']}")
             # the pools' truth follows the same clock: bared when the water has withdrawn past them
             pools = (lay.get("features") or {}).get("rock_pools")
-            if pools and len(clauses) < 3:
+            if pools and len(clauses) < room_cap:
                 prel = _rel(sp, pools.get("pos"))
                 if prel["dist"] < 2.5:
                     bared = wl[1] > pools["pos"][1]
@@ -498,7 +509,7 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
             clauses.append(f"below the fence line {f['sector']}, the sea keeps up its far sound")
 
     # 4 · the anchor nearest him (one only, lowest salience; layout-supplied, study fallback)
-    if len(clauses) < 3:
+    if len(clauses) < room_cap:
         anchors = lay.get("anchors") or [["desk", "the desk with your open journal"],
                                          ["bed", "your narrow bed"], ["door_garden", "the garden door"],
                                          ["shelf_east", "the shelf"]]
@@ -512,9 +523,9 @@ def _render_base(room: str = "study", standpoint: str | None = None) -> dict | N
                 clauses.append(f"{label} is {_dist_word(rel['dist'], outdoor)}, {rel['sector']}")
                 break
 
-    line = ("Where you are: the " + room + " — " + "; ".join(clauses[:3]) + ".") if clauses \
-        else f"Where you are: the {room}, quiet around you."
-    return {"standpoint": sp_name, "clauses": clauses[:3], "line": line}
+    line = _plines.render("idle.scene.room.line", room=room, clauses="; ".join(_cl.first(clauses, 3, "spatial.room_clauses"))) if clauses \
+        else _plines.render("idle.scene.room.quiet", room=room)
+    return {"standpoint": sp_name, "clauses": clauses if _cl.on() else clauses[:3], "line": line}
 
 
 def shadow(actual: str = "") -> None:
@@ -735,7 +746,7 @@ def _depth_clauses(clauses: list, dp: dict, room: str) -> list | None:
 
 
 def _line_of(room: str, clauses: list) -> str:
-    return "Where you are: the " + room + " — " + "; ".join(clauses) + "."
+    return _plines.render("idle.scene.room.line", room=room, clauses="; ".join(clauses))
 
 
 def depth_line(r: dict, dp: dict, room: str) -> str:

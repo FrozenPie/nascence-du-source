@@ -1,0 +1,1 @@
+Fix scripts/j2916_shock_trace.py so --days 7 and --days 14 do not crash: line 399 reads out["lexical_control_all"]["T2"]["post"]["frac_ge1"] and the key is missing when the window has too few control rows. Do not change the metrics, only guard the empty case and report n. Found by J-3764. Test: python scripts/j2916_shock_trace.py --days 14 --out <scratch> exits 0.

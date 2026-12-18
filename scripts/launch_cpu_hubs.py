@@ -19,7 +19,7 @@ LOGDIR.mkdir(parents=True, exist_ok=True)
 tier = [
     {"name": "Judge1 gemma4:12b", "model": "gemma4", "tag": "12b", "alias": "gemma4:12b", "port": 11439, "threads": 14},
     {"name": "Judge2 falcon3:7b", "model": "falcon3", "tag": "7b", "alias": "falcon3:7b", "port": 11440, "threads": 14},
-    {"name": "Dreamer yi34b (lazy)", "model": "yi", "tag": "34b-v1.5", "alias": "yi:34b-v1.5", "port": 11442, "threads": 20},
+    {"name": "Dreamer yi34b (lazy)", "model": "yi", "tag": "34b-v1.5", "alias": "yi:34b-v1.5", "port": 11442, "threads": 20, "ctx": 8192},
 ]
 
 
@@ -54,7 +54,7 @@ def main():
             "--alias", t["alias"],
             "--port", str(port),
             "--threads", str(t["threads"]),
-            "--ctx", "8192",
+            "--ctx", str(t.get("ctx", 8192)),
             "--lazy",
             "--idle-unload", "300",
         ]

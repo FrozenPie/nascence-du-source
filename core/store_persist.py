@@ -62,13 +62,48 @@ _LOCKS: dict[str, threading.Lock] = {}
 _LOCKS_GUARD = threading.Lock()
 
 
-def _lock_for(path: Path) -> threading.Lock:
+def _thread_lock_for(path: Path) -> threading.Lock:
     key = str(path)
     with _LOCKS_GUARD:
         lk = _LOCKS.get(key)
         if lk is None:
             lk = _LOCKS[key] = threading.Lock()
         return lk
+
+
+class _PathLock:
+    """The per-path thread lock, plus (J-4719, NASCENCE_STATE_XLOCK, default off) a fail-open cross-process lock on
+    <file>.lock. With the flag off this is exactly the old threading.Lock."""
+
+    def __init__(self, path: Path):
+        self._path = Path(path)
+        self._tl = _thread_lock_for(path)
+        self._x = None
+
+    def __enter__(self):
+        self._tl.acquire()
+        try:
+            from core import xlock as _xl
+            if _xl.xlock_on():
+                self._x = _xl.xlock(self._path)
+                self._x.__enter__()
+        except Exception:
+            self._x = None
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            if self._x is not None:
+                self._x.__exit__(None, None, None)
+        except Exception:
+            pass
+        self._x = None
+        self._tl.release()
+        return False
+
+
+def _lock_for(path: Path) -> _PathLock:
+    return _PathLock(path)
 
 
 def write_text_atomic(path: Path, text: str) -> None:
@@ -220,18 +255,38 @@ def _write_bytes_durable(path: Path, data: bytes, keep_prev: bool) -> None:
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
+        rotated = False
         if keep_prev:
             try:
-                _rotate_prev(path)
+                rotated = bool(_rotate_prev(path))
             except Exception as exc:
                 _PLOG.debug("[store_persist] keeping %s.prev failed (non-fatal, save goes on): %s", path.name, exc)
         _replace_retry(tmp, path)
+        _shadow_write_sidecar(path, data, rotated)
     except BaseException:
         try:
             tmp.unlink()
         except OSError:
             pass
         raise
+
+
+def fsync_replace(tmp, dst, keep_prev: bool = False) -> None:
+    """F-5638 / J-4969: drop-in for os.replace(tmp, dst) at a site that wrote `tmp` itself. fsyncs `tmp` first (without
+    it a crash can leave `dst` full-size but all NUL), optionally keeps the outgoing `dst` as <name>.prev, then
+    os.replace -- so PermissionError and every other replace error propagate exactly as before. An fsync or .prev
+    failure never blocks the replace (fail-open)."""
+    try:
+        with open(tmp, "rb+") as f:
+            os.fsync(f.fileno())
+    except OSError:
+        pass
+    if keep_prev:
+        try:
+            _rotate_prev(Path(dst))
+        except Exception:
+            pass
+    os.replace(tmp, dst)
 
 
 def write_text_durable(path: Path, text: str, keep_prev: bool = True) -> None:
@@ -279,6 +334,36 @@ def _corrupt_dest(path: Path) -> Path:
     return dest
 
 
+def _shadow_state_check(path, label, raw, val, log) -> None:
+    """J-4718 (F-5492): flag-gated shadow schema / hash check on a healthy load. Never raises."""
+    try:
+        from core import state_validate as _sv
+        if _sv.validate_on() or _sv.sha_on():
+            _sv.shadow_check_loaded(path, label, raw, val, log)
+    except Exception:
+        pass
+
+
+def _shadow_prev_check(path, label, praw, log) -> None:
+    try:
+        from core import state_validate as _sv
+        if _sv.sha_on() and _sv.verify_generation(path, praw, prev=True) is False:
+            log.warning("[%s] STATE FILE HASH (shadow, J-4718) -- %s does not match its sidecar %s; using it "
+                        "anyway (it is the only parseable generation).", label, prev_path_for(path).name,
+                        _sv.prev_sidecar_path(path).name)
+    except Exception:
+        pass
+
+
+def _shadow_write_sidecar(path, data, rotated) -> None:
+    try:
+        from core import state_validate as _sv
+        if _sv.sha_on():
+            _sv.write_sidecar(path, data, rotated)
+    except Exception:
+        pass
+
+
 def read_json_durable(path: Path, label: str, logger: logging.Logger | None = None,
                       guard: Callable[[Path], Any] | None = None) -> Any:
     """Drop-in for json.loads(path.read_text(encoding="utf-8")).
@@ -294,6 +379,7 @@ def read_json_durable(path: Path, label: str, logger: logging.Logger | None = No
     raw = _read_bytes_retry(path)
     val, reason = _parse_or_reason(raw)
     if reason is None:
+        _shadow_state_check(path, label, raw, val, log)     # J-4718: shadow only, flag-gated, never raises
         return val
     key = str(path)
     try:
@@ -322,6 +408,7 @@ def read_json_durable(path: Path, label: str, logger: logging.Logger | None = No
                     "J-4426 / F-5128.", label, path, len(raw), reason, prev.name)
     _DAMAGE_WARNED[key] = sig
     if preason is None:
+        _shadow_prev_check(path, label, praw, log)
         if writable:
             try:
                 with _lock_for(path):
@@ -429,12 +516,19 @@ class CoalescedJsonStore:
         self._log = log
         self._lock = threading.RLock()
         self._entries: dict[str, dict] = {}
+        self.dropped_dirty = 0
         import atexit
         atexit.register(self.flush)
 
-    def load(self, path: Path, reader: Callable[[Path], dict]) -> dict:
+    def load(self, path: Path, reader: Callable[[Path], dict],
+             merge: Callable[[dict, dict], dict] | None = None) -> dict:
         """The cached dict while the file still carries the signature we last read/wrote; else reader(path).
-        The SAME object is returned each time: the caller mutates it and passes it back to save()."""
+        The SAME object is returned each time: the caller mutates it and passes it back to save().
+        J-4488 (F-5268): if the entry is DIRTY (an unflushed save) when the file changed externally, the external
+        file still wins by default (a restored backup must be picked up) but the drop is no longer silent: it is
+        logged at WARNING and counted in self.dropped_dirty. A caller that can reconcile passes
+        merge(external_state, dirty_state) -> state; the merged result is kept dirty and re-flushed by the
+        entry's own writer, so the in-process update survives."""
         path = Path(path)
         key = str(path)
         with self._lock:
@@ -443,12 +537,27 @@ class CoalescedJsonStore:
             if e is not None and e["sig"] == sig:
                 return e["state"]
             state = reader(path)
-            self._entries[key] = {"state": state, "sig": _file_sig(path), "dirty": False,
+            was_dirty = bool(e and e.get("dirty") and e.get("writer") is not None)
+            dirty_state = e["state"] if was_dirty else None
+            merged = False
+            if was_dirty and merge is not None:
+                try:
+                    state = merge(state, dirty_state)
+                    merged = True
+                except Exception as exc:
+                    self._log.warning("[%s] coalesced merge failed, external file wins: %s", self._label, exc)
+            if was_dirty and not merged:
+                self.dropped_dirty += 1
+                self._log.warning("[%s] external change to %s discarded an unflushed update (no merge given)",
+                                  self._label, path)
+            if e is not None and e.get("timer") is not None:
+                e["timer"].cancel()
+            self._entries[key] = {"state": state, "sig": _file_sig(path), "dirty": merged,
                                   "last_flush": e["last_flush"] if e else float("-inf"),
                                   "writer": e["writer"] if e else None, "timer": None,
                                   "path": path}
-            if e is not None and e.get("timer") is not None:
-                e["timer"].cancel()
+            if merged:
+                self._flush_entry(self._entries[key])
             return state
 
     def save(self, path: Path, state: dict, writer: Callable[[Path, dict], bool],

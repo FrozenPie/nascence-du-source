@@ -1,7 +1,7 @@
 """J-2828 (F-3471, P-0012): ConsolidationNode stops requesting the write-only memories_processed / patterns_noted.
 
 Checks (no model call, store_fragment and the dedup probe stubbed, nothing live touched):
-  (a) the system prompt asks only wisdom_extracted and still keeps the Entity-name sentence;
+  (a) the system prompt asks only wisdom_extracted, keeps the JSON-only instruction and has no own-name sentence (D-0680);
   (b) ConsolidationOutput.JSON_SCHEMA requires only wisdom_extracted (old keys still allowed);
   (c) _write_output with a NEW object {"wisdom_extracted": ...} and with an OLD object (extra legacy keys) stores the same
       fragment (same content / layer / origin / derived_from), and ignores the legacy keys without raising;
@@ -33,7 +33,8 @@ node = CN.ConsolidationNode()
 sp = node.system_prompt
 check("prompt has no memories_processed / patterns_noted", "memories_processed" not in sp and "patterns_noted" not in sp)
 check("prompt asks wisdom_extracted only", sp.count('"wisdom_extracted"') == 1 and "Schema: {\"wisdom_extracted\": \"one sentence or null\"}" in sp)
-check("Entity-name sentence kept", "personal name" in sp and "Output ONLY a valid JSON object" in sp)
+check("no own-name sentence (D-0680), JSON-only instruction kept",
+      "personal name" not in sp and "Output ONLY a valid JSON object" in sp)
 sch = ConsolidationOutput.JSON_SCHEMA
 check("schema requires only wisdom_extracted", sch["required"] == ["wisdom_extracted"])
 check("schema still allows the legacy keys", {"memories_processed", "patterns_noted"} <= set(sch["properties"]))

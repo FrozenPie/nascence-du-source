@@ -192,6 +192,8 @@ def static_checks() -> None:
 def behaviour_checks(tmp: Path) -> None:
     info = build_db(tmp)
     CDS._LOG = tmp / "cds.jsonl"
+    check(CDS.CHAPTER_DESCENT_SHADOW is False, "the shadow ships off (D-1277)")
+    CDS.CHAPTER_DESCENT_SHADOW = True   # the checks below exercise the kept module
     served_plain = [frag("p0005"), frag("p0010"), frag("p0020")]
 
     print("== B (a): no chapter served -> no row ==")

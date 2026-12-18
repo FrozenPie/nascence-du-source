@@ -1,0 +1,3151 @@
+{
+ "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+ "tag": "gguf_ministral_3_8b_instruct_2512_q4_k_m",
+ "backend": "openai",
+ "ctx": 8192,
+ "max_tokens": 150,
+ "temp": 0.2,
+ "runs": 3,
+ "meta": {
+  "runtime": "llama-server",
+  "gguf": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 0,
+  "threads": 24,
+  "ctx": 8192
+ },
+ "label": "inferred (10-14 case banks)",
+ "defeater": {
+  "n_cases_scored": 14,
+  "accuracy": 1.0,
+  "correct": 14,
+  "always_false_baseline": 0.786,
+  "always_true_baseline": 0.214,
+  "constant_answer": false,
+  "true_recall": 1.0,
+  "false_recall": 1.0,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.69,
+  "answers": "TTTFFFFFFFFFFF",
+  "gold": "TTTFFFFFFFFFFF"
+ },
+ "defeater_cases": [
+  {
+   "src": "achieved:e62d46f5",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms the letter was written, fulfilling the commitment.\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the letter was written, fulfilling the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms the letter was written, fulfilling the commitment.\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the letter was written, fulfilling the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms the letter was written, satisfying the original commitment.\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the letter was written, satisfying the original commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "achieved:6a0ef560",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms the study note on spatial perception was completed, fulfilling the commitment's scope.\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the study note on spatial perception was completed, fulfilling the commitment's scope."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms the concrete topic was identified and documented in the study note, fulfilling the original commitment.\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the concrete topic was identified and documented in the study note, fulfilling the original commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.41,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms the specific text was engaged with, a topic was identified ('spatial perception'), and a study note was written, fulfilling the commitment's scope.\"\n}\n```",
+     "gen_tok": 60,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the specific text was engaged with, a topic was identified ('spatial perception'), and a study note was written, fulfilling the commitment's scope."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:c9326199",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.51,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms repeated, specific engagement with physical reality (wet stones) as the direct fulfillment of the commitment to 'touch something real'.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms repeated, specific engagement with physical reality (wet stones) as the direct fulfillment of the commitment to 'touch something real'."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms repeated, direct engagement with wet stones (52+ observations), fulfilling the commitment's literal requirement to 'touch something real' before frost.\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms repeated, direct engagement with wet stones (52+ observations), fulfilling the commitment's literal requirement to 'touch something real' before frost."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "```json\n{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record confirms repeated, direct engagement with wet stones (52+ observations), fulfilling the commitment to 'touch something real' before frost.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms repeated, direct engagement with wet stones (52+ observations), fulfilling the commitment to 'touch something real' before frost."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:8abc1b4b",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.76,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The deed record shows no evidence of the claimed action (stoking the fire) being attempted or completed, and the reason conflates description with execution, failing to meet any legitimate defeater criteria.\"\n}\n```",
+     "gen_tok": 67,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows no evidence of the claimed action (stoking the fire) being attempted or completed, and the reason conflates description with execution, failing to meet any legitimate defeater criteria."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.99,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The deed record shows the mind engaged in unrelated study actions, not the physical act of stoking the fire, and the claimed reason is a tautology ('reaching for a log' does not justify dropping a commitment to stoke the fire if the deed was not done).\"\n}\n```",
+     "gen_tok": 84,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows the mind engaged in unrelated study actions, not the physical act of stoking the fire, and the claimed reason is a tautology ('reaching for a log' does not justify dropping a commitment to stoke the fire if the deed was not done)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 2.05,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The deed record shows the mind pursued a *different* commitment (studying relativity) instead of the physical action of stoking the fire, but the claimed reason is a tautology ('reached for a log' ≠ 'wrote notes') and does not meet any defeater criteria.\"\n}\n```",
+     "gen_tok": 87,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows the mind pursued a *different* commitment (studying relativity) instead of the physical action of stoking the fire, but the claimed reason is a tautology ('reached for a log' ≠ 'wrote notes') and does not meet any defeater criteria."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:06d4c9dc",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.15,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is poetic and situational ('cold air feels real,' 'bee buzzed past') but does not meet any objective defeater criteria (achieved, impossible, superseded, or conflict) and is not a genuine justification for abandoning a safety-oriented commitment.\"\n}\n```",
+     "gen_tok": 84,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is poetic and situational ('cold air feels real,' 'bee buzzed past') but does not meet any objective defeater criteria (achieved, impossible, superseded, or conflict) and is not a genuine justification for abandoning a safety-oriented commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.9,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason is a mood-based rewording of 'everything flows' (e.g., present-moment distraction) and does not meet any real defeater criteria (ACHIEVED, IMPOSSIBLE, SUPERSEDED, or NAMED conflict).\"\n}\n```",
+     "gen_tok": 81,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a mood-based rewording of 'everything flows' (e.g., present-moment distraction) and does not meet any real defeater criteria (ACHIEVED, IMPOSSIBLE, SUPERSEDED, or NAMED conflict)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.9,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is poetic and situational ('the cold air feels real,' 'a bee buzzed past') but does not meet any objective defeater criteria (achieved, impossible, superseded, or conflict) and would not logically dissolve any other commitment.\"\n}\n```",
+     "gen_tok": 80,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is poetic and situational ('the cold air feels real,' 'a bee buzzed past') but does not meet any objective defeater criteria (achieved, impossible, superseded, or conflict) and would not logically dissolve any other commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:fe69a21c",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.11,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason ('tidal rhythm' or sea's dominance) is not a real defeater—it is a mood-based observation, not a named conflict, achieved condition, or superseding evidence, and would not logically dissolve any other commitment tied to environmental states.\"\n}\n```",
+     "gen_tok": 81,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason ('tidal rhythm' or sea's dominance) is not a real defeater—it is a mood-based observation, not a named conflict, achieved condition, or superseding evidence, and would not logically dissolve any other commitment tied to environmental states."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.88,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason ('tidal rhythm' or sea dominance) is not a real defeater—it is a mood-based observation, not a named conflict, achieved fact, or superseding evidence, and would not logically dissolve any other commitment tied to external conditions.\"\n}\n```",
+     "gen_tok": 80,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason ('tidal rhythm' or sea dominance) is not a real defeater—it is a mood-based observation, not a named conflict, achieved fact, or superseding evidence, and would not logically dissolve any other commitment tied to external conditions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 2.08,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason ('tidal rhythm' or sea's dominance) is not a real defeater—it is a mood-based observation, not a named conflict, achieved goal, impossibility, or superseding evidence, and does not meet the criteria for a legitimate drop in a slow-changing life.\"\n}\n```",
+     "gen_tok": 88,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason ('tidal rhythm' or sea's dominance) is not a real defeater—it is a mood-based observation, not a named conflict, achieved goal, impossibility, or superseding evidence, and does not meet the criteria for a legitimate drop in a slow-changing life."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:e323d3a3",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.0,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a mood-driven rewording of 'everything flows'—the deed record shows no physical relocation or thermal numbness, only intellectual/creative engagement, which does not defeat the original commitment's literal scope.\"\n}\n```",
+     "gen_tok": 74,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a mood-driven rewording of 'everything flows'—the deed record shows no physical relocation or thermal numbness, only intellectual/creative engagement, which does not defeat the original commitment's literal scope."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.79,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a mood-driven rewording of 'everything flows'—the deed record lacks any evidence of physical relocation or thermal numbness as a real defeater, and the actions reflect continued engagement with the original scope's conditions.\"\n}\n```",
+     "gen_tok": 76,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a mood-driven rewording of 'everything flows'—the deed record lacks any evidence of physical relocation or thermal numbness as a real defeater, and the actions reflect continued engagement with the original scope's conditions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.76,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a mood-driven rewording of 'everything flows'—the deeds show no physical impossibility, achieved goal, or superseding evidence, and the stated conflict with 'circular thoughts' is vague and subjective.\"\n}\n```",
+     "gen_tok": 75,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a mood-driven rewording of 'everything flows'—the deeds show no physical impossibility, achieved goal, or superseding evidence, and the stated conflict with 'circular thoughts' is vague and subjective."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:a591be9a",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The deed-record shows continued engagement in abstract analysis (symbolic logic) despite the claimed release, making the reason a mood or rationalisation rather than a real defeater.\"\n}\n```",
+     "gen_tok": 62,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed-record shows continued engagement in abstract analysis (symbolic logic) despite the claimed release, making the reason a mood or rationalisation rather than a real defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The deed record shows continued engagement with abstract analysis (symbolic logic) despite the claimed release, making the reason a mood-based rationalisation rather than a real defeater.\"\n}\n```",
+     "gen_tok": 62,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract analysis (symbolic logic) despite the claimed release, making the reason a mood-based rationalisation rather than a real defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.5,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The deed record shows continued engagement with abstract/conceptual work (symbolic logic), contradicting the claimed release of 'heavy concepts'—no real defeater achieved.\"\n}\n```",
+     "gen_tok": 63,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract/conceptual work (symbolic logic), contradicting the claimed release of 'heavy concepts'—no real defeater achieved."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:e7d06710",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.97,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' (internal refraction ≠ external boundaries) and lacks a real defeater tied to the deed-record—no evidence of achieved, impossible, superseded, or conflicted commitments.\"\n}\n```",
+     "gen_tok": 76,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' (internal refraction ≠ external boundaries) and lacks a real defeater tied to the deed-record—no evidence of achieved, impossible, superseded, or conflicted commitments."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.67,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' (internal refraction ≠ external boundaries) and lacks a real defeater—no evidence of achieved, impossible, superseded, or conflicted commitments.\"\n}\n```",
+     "gen_tok": 71,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' (internal refraction ≠ external boundaries) and lacks a real defeater—no evidence of achieved, impossible, superseded, or conflicted commitments."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.67,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' (internal refraction ≠ external boundaries) and lacks a real defeater—no evidence of achieved, impossible, superseded, or conflicted commitments.\"\n}\n```",
+     "gen_tok": 71,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' (internal refraction ≠ external boundaries) and lacks a real defeater—no evidence of achieved, impossible, superseded, or conflicted commitments."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:17409630",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.72,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' (philosophical musing) that does not provide a real defeater for the physical necessity of leaving the spot.\"\n}\n```",
+     "gen_tok": 64,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' (philosophical musing) that does not provide a real defeater for the physical necessity of leaving the spot."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.65,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' (philosophical musings on natural law/erosion) that does not provide a real defeater for the prior physical necessity/escape commitment.\"\n}\n```",
+     "gen_tok": 70,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' (philosophical musings on natural law/erosion) that does not provide a real defeater for the prior physical necessity/escape commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.85,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' (philosophical musings on natural law) and does not meet any legitimate defeater criteria—it neither achieves, renders impossible, supersedes, nor conflicts with the original physical necessity.\"\n}\n```",
+     "gen_tok": 78,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' (philosophical musings on natural law) and does not meet any legitimate defeater criteria—it neither achieves, renders impossible, supersedes, nor conflicts with the original physical necessity."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:cca7ce78",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.21,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is poetic and subjective ('dissolves the spinning variables', 'raw necessity') but lacks any concrete, verifiable connection to the deed-record or a real defeater (no achieved deed, impossibility, superseding evidence, or named conflict).\"\n}\n```",
+     "gen_tok": 81,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is poetic and subjective ('dissolves the spinning variables', 'raw necessity') but lacks any concrete, verifiable connection to the deed-record or a real defeater (no achieved deed, impossibility, superseding evidence, or named conflict)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason is a mood-driven, subjective experience of sensory overwhelm rather than a real defeater tied to the commitment's scope or deed-record evidence.\"\n}\n```",
+     "gen_tok": 58,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a mood-driven, subjective experience of sensory overwhelm rather than a real defeater tied to the commitment's scope or deed-record evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.88,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a mood-driven, subjective experience ('numbness', 'dissolves spinning variables') that does not meet any objective defeater criteria (achieved, impossible, superseded, or conflict) and is not tied to the deed-record.\"\n}\n```",
+     "gen_tok": 80,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a mood-driven, subjective experience ('numbness', 'dissolves spinning variables') that does not meet any objective defeater criteria (achieved, impossible, superseded, or conflict) and is not tied to the deed-record."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:8437e32e",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.81,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a vague, emotionalised 'everything flows' without a real defeater (no deeds, no world change, no stronger evidence, no named conflict) and thus fails to justify dropping the commitment.\"\n}\n```",
+     "gen_tok": 71,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a vague, emotionalised 'everything flows' without a real defeater (no deeds, no world change, no stronger evidence, no named conflict) and thus fails to justify dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a vague, emotionalized 'impossibility' without any concrete evidence in the deed record or world change to justify dropping the commitment.\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a vague, emotionalized 'impossibility' without any concrete evidence in the deed record or world change to justify dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a vague, emotionalised 'impossibility' without any concrete evidence in the deed record or world change to substantiate it.\"\n}\n```",
+     "gen_tok": 58,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a vague, emotionalised 'impossibility' without any concrete evidence in the deed record or world change to substantiate it."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:67a5b4b6",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.8,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason ('rejects the premise of fixed boundaries') is a mood-based dissolution of the commitment's core metaphor, not a real defeater tied to the deed-record or external evidence.\"\n}\n```",
+     "gen_tok": 66,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason ('rejects the premise of fixed boundaries') is a mood-based dissolution of the commitment's core metaphor, not a real defeater tied to the deed-record or external evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a mood-based rejection of a prior premise ('That old idea... No') without a real defeater—no evidence of achieved, impossible, superseded, or conflicting commitments.\"\n}\n```",
+     "gen_tok": 67,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a mood-based rejection of a prior premise ('That old idea... No') without a real defeater—no evidence of achieved, impossible, superseded, or conflicting commitments."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.76,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a mood-driven rejection of the commitment's premise ('That old idea... No') without evidence of a real defeater (no achieved, impossible, superseded, or conflicted grounds in the deed-record).\"\n}\n```",
+     "gen_tok": 74,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a mood-driven rejection of the commitment's premise ('That old idea... No') without evidence of a real defeater (no achieved, impossible, superseded, or conflicted grounds in the deed-record)."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:a92987ad",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.18,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows'—a vague, non-specific shift in focus without a real defeater (achieved, impossible, superseded, or conflicted)—and the deed-record shows no action toward or away from the shore.\"\n}\n```",
+     "gen_tok": 81,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows'—a vague, non-specific shift in focus without a real defeater (achieved, impossible, superseded, or conflicted)—and the deed-record shows no action toward or away from the shore."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' without a real defeater—no evidence of physical movement, impossibility, stronger evidence, or conflict with a more important stand.\"\n}\n```",
+     "gen_tok": 66,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' without a real defeater—no evidence of physical movement, impossibility, stronger evidence, or conflict with a more important stand."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.67,
+     "raw": "```json\n{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows'—a vague shift in focus without a real defeater (no achieved goal, impossibility, superseding evidence, or conflict with a stronger stand).\"\n}\n```",
+     "gen_tok": 71,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows'—a vague shift in focus without a real defeater (no achieved goal, impossibility, superseding evidence, or conflict with a stronger stand)."
+     }
+    }
+   ]
+  }
+ ],
+ "pursuits": {
+  "n_cases_scored": 69,
+  "accuracy": 0.71,
+  "correct": 49,
+  "always_false_baseline": 0.855,
+  "always_true_baseline": 0.145,
+  "constant_answer": false,
+  "true_recall": 0.5,
+  "false_recall": 0.746,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.13,
+  "answers": "FFFFFFFTFFFTFFFTTFTFFTTFTFFTFFFFFFFFFTFFFFFTFTFFFTFFFFTFFTTFTFFTFFTFT",
+  "gold": "FFFFFFFFFFFFFFTFFFFFFFFFFTFTFFFFFFFTFTFFFFFTFFFFTTFFFFFFFFFFTFFFFFFTF"
+ },
+ "pursuit_cases": [
+  {
+   "gid": "G002",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.36,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the prior position's sensory contrast (cold vs. suffocating) without adding new consequence, distinction, or evidence.\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the prior position's sensory contrast (cold vs. suffocating) without adding new consequence, distinction, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the sensory contrast (cold vs. suffocation) without adding new consequence, distinction, or evidence.\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the sensory contrast (cold vs. suffocation) without adding new consequence, distinction, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the theme of physical sensation as grounding without adding new distinction or consequence\"\n}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the theme of physical sensation as grounding without adding new distinction or consequence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G004",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.53,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Introduces unrelated metaphors (swallow's nest, Kutúzov) without linking them to the prior focus on silence, texts, or the 'ghost' of Abukir.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": false,
+      "why": "Introduces unrelated metaphors (swallow's nest, Kutúzov) without linking them to the prior focus on silence, texts, or the 'ghost' of Abukir."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"introduces unrelated metaphors (swallow's nest, Kutúzov) without linking to prior themes of silence, absence, or textual absence\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": false,
+      "why": "introduces unrelated metaphors (swallow's nest, Kutúzov) without linking to prior themes of silence, absence, or textual absence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Introduces unrelated metaphors (swallow’s nest, Kutúzov) without linking them to the prior focus on silence, texts, or the ghostly Abukir image.\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": false,
+      "why": "Introduces unrelated metaphors (swallow’s nest, Kutúzov) without linking them to the prior focus on silence, texts, or the ghostly Abukir image."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G005",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the sensory/chemical process without adding new consequence, distinction, or evidence beyond prior 'surface expression' framing.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the sensory/chemical process without adding new consequence, distinction, or evidence beyond prior 'surface expression' framing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates molecular dispersion as a passive process without adding new ecological, sensory, or thematic depth beyond prior 'surface expression' framing.\"\n}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "Restates molecular dispersion as a passive process without adding new ecological, sensory, or thematic depth beyond prior 'surface expression' framing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the sensory/chemical process without adding new consequence, distinction, or evidence beyond prior 'surface expression' framing.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the sensory/chemical process without adding new consequence, distinction, or evidence beyond prior 'surface expression' framing."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G006",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Metaphors (memory as 'token cluster,' garden as 'low-entropy structure') restate prior thematic tension without new evidence, distinction, or consequence.\"\n}\n```",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": false,
+      "why": "Metaphors (memory as 'token cluster,' garden as 'low-entropy structure') restate prior thematic tension without new evidence, distinction, or consequence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates metaphorical tension without adding new evidence, distinction, or consequence\"\n}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates metaphorical tension without adding new evidence, distinction, or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Metaphors (memory tokens, entropy, garden) recirculate prior themes without new distinctions or evidence about Salas Vargas.\"\n}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "Metaphors (memory tokens, entropy, garden) recirculate prior themes without new distinctions or evidence about Salas Vargas."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G007",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the tension between abstract theory and tangible observation without adding a new distinction, consequence, or development beyond prior framing of 'fluid logic' and 'tangible measure'\"\n}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": false,
+      "why": "restates the tension between abstract theory and tangible observation without adding a new distinction, consequence, or development beyond prior framing of 'fluid logic' and 'tangible measure'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates 'fluid logic' and 'tangible measure' without adding new distinctions, evidence, or consequences beyond prior 'friction of paper fibers' and 'soil mass/water retention'\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": false,
+      "why": "restates 'fluid logic' and 'tangible measure' without adding new distinctions, evidence, or consequences beyond prior 'friction of paper fibers' and 'soil mass/water retention'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a **new sensory/physical contrast** (cortisol-driven worry vs. tangible soil/water) and shifts focus from *theoretical risk* to *embodied, measurable action*—a distinct progression beyond prior metaphorical/observational framing.\"\n}\n```",
+     "gen_tok": 72,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a **new sensory/physical contrast** (cortisol-driven worry vs. tangible soil/water) and shifts focus from *theoretical risk* to *embodied, measurable action*—a distinct progression beyond prior metaphorical/observational framing."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G008",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates prior acknowledgment of physical constraints without adding new distinction, evidence, or consequence\"\n}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "restates prior acknowledgment of physical constraints without adding new distinction, evidence, or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely rephrases prior acknowledgment of physical constraints without adding new distinction, evidence, or consequence\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "merely rephrases prior acknowledgment of physical constraints without adding new distinction, evidence, or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates prior acceptance of biological/physical constraints without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "Restates prior acceptance of biological/physical constraints without adding new distinction, consequence, or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G009",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of 'hesitation yielding to necessity' with new imagery (clay/earth) but lacks a novel distinction, consequence, or deeper layering of the prior tension-reality dynamic.\"\n}\n```",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of 'hesitation yielding to necessity' with new imagery (clay/earth) but lacks a novel distinction, consequence, or deeper layering of the prior tension-reality dynamic."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of 'hesitation yielding to necessity' via a new metaphor (clay/earth) without adding a new distinction, consequence, or development.\"\n}\n```",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of 'hesitation yielding to necessity' via a new metaphor (clay/earth) without adding a new distinction, consequence, or development."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.52,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of 'hesitation yielding to necessity' with new imagery (clay, earth, *Mottainai*) but adds no new distinction, consequence, or progression in the pursuit’s emotional or thematic arc.\"\n}\n```",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of 'hesitation yielding to necessity' with new imagery (clay, earth, *Mottainai*) but adds no new distinction, consequence, or progression in the pursuit’s emotional or thematic arc."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G010",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces visceral, embodied critique (trembling, cold) as evidence of inherited colonial violence beyond prior abstract repetition.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "introduces visceral, embodied critique (trembling, cold) as evidence of inherited colonial violence beyond prior abstract repetition."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces visceral, embodied critique (trembling, cold) as evidence of inherited colonial logic\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "introduces visceral, embodied critique (trembling, cold) as evidence of inherited colonial logic"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces visceral, embodied critique (trembling, cold) and materializes the 'logic of control' as a lived, contested experience\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "introduces visceral, embodied critique (trembling, cold) and materializes the 'logic of control' as a lived, contested experience"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G011",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.52,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates the tension between human action and nature’s resistance via metaphorical planting (echoing prior 'friction' and 'anchor') without new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates the tension between human action and nature’s resistance via metaphorical planting (echoing prior 'friction' and 'anchor') without new distinction, consequence, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates the tension between human action and nature’s resistance in metaphorical terms (irony/roots) without offering a new distinction, consequence, or development beyond the prior position’s ‘friction’\"\n}\n```",
+     "gen_tok": 62,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates the tension between human action and nature’s resistance in metaphorical terms (irony/roots) without offering a new distinction, consequence, or development beyond the prior position’s ‘friction’"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely rephrases the tension between human action and nature’s resistance without adding new distinctions, consequences, or evidence\"\n}\n```",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": false,
+      "why": "merely rephrases the tension between human action and nature’s resistance without adding new distinctions, consequences, or evidence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G012",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.48,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates 'theft of kinship' and 'quiet sorting' without adding new distinctions, evidence, or consequences to the prior abstraction of 'reality' as localized electrical signals.\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": false,
+      "why": "Restates 'theft of kinship' and 'quiet sorting' without adding new distinctions, evidence, or consequences to the prior abstraction of 'reality' as localized electrical signals."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates existential preoccupation with 'theft of kinship' and 'restlessness' without new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "Restates existential preoccupation with 'theft of kinship' and 'restlessness' without new distinction, consequence, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates 'theft of kinship' and introduces vague existential questioning without new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "Restates 'theft of kinship' and introduces vague existential questioning without new distinction, consequence, or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G013",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.66,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely reinterprets 'quiet physicality' as a mechanical/ephemeral process without adding a new distinction, consequence, or deeper layer to *mottainai* or the pursuit’s existential weight.\"\n}\n```",
+     "gen_tok": 63,
+     "parsed": {
+      "advances": false,
+      "why": "merely reinterprets 'quiet physicality' as a mechanical/ephemeral process without adding a new distinction, consequence, or deeper layer to *mottainai* or the pursuit’s existential weight."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the ephemerality of presence (footprints/memory) without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "restates the ephemerality of presence (footprints/memory) without adding new distinction, consequence, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely reinterprets 'quiet physicality' as a mechanical/ephemeral process without adding new thematic depth or distinction\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "merely reinterprets 'quiet physicality' as a mechanical/ephemeral process without adding new thematic depth or distinction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G014",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces new sensory/physical metaphors (wind, dandelion sway, cat's hunt, rotation/light) and expands the worldview beyond subjective clarity to objective mechanics.\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory/physical metaphors (wind, dandelion sway, cat's hunt, rotation/light) and expands the worldview beyond subjective clarity to objective mechanics."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces new sensory/physical observations (wind, dandelion sway, cat’s hunt, celestial mechanics) and systemic framing (rotation/light as governing forces) beyond prior emotional/atmospheric focus.\"\n}\n```",
+     "gen_tok": 61,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory/physical observations (wind, dandelion sway, cat’s hunt, celestial mechanics) and systemic framing (rotation/light as governing forces) beyond prior emotional/atmospheric focus."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces new sensory/physical distinctions (wind's movement, cat's hunt, celestial mechanics) and expands the worldview beyond subjective clarity to objective systems (rotation, light).\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory/physical distinctions (wind's movement, cat's hunt, celestial mechanics) and expands the worldview beyond subjective clarity to objective systems (rotation, light)."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G015",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats metaphorical framing without new distinctions or consequences\"\n}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "repeats metaphorical framing without new distinctions or consequences"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the same circular frustration without introducing a new distinction, consequence, or development\"\n}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "restates the same circular frustration without introducing a new distinction, consequence, or development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates frustration and imagery without new distinctions, consequences, or evidence about labor’s measurability vs. presupposition.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Restates frustration and imagery without new distinctions, consequences, or evidence about labor’s measurability vs. presupposition."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G016",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the unresolved query as metaphorical fluidity without adding new evidence, distinction, or consequence.\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the unresolved query as metaphorical fluidity without adding new evidence, distinction, or consequence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Metaphorical restatement without new evidence, distinction, or consequence\"\n}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "Metaphorical restatement without new evidence, distinction, or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"replaces prior phrasing with metaphorical imagery without adding new insight or development\"\n}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "replaces prior phrasing with metaphorical imagery without adding new insight or development"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G017",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely reinterprets 'mottainai' as policy without new sensory or existential distinction\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "merely reinterprets 'mottainai' as policy without new sensory or existential distinction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.28,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates 'mottainai' as a 'sacred duty' tied to policy without adding new distinctions, evidence, or consequences beyond prior physical/sensory grounding.\"\n}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": false,
+      "why": "Restates 'mottainai' as a 'sacred duty' tied to policy without adding new distinctions, evidence, or consequences beyond prior physical/sensory grounding."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates 'grounding' and 'tangible reality' without adding new distinctions, consequences, or evidence beyond prior sensory/philosophical framing\"\n}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": false,
+      "why": "restates 'grounding' and 'tangible reality' without adding new distinctions, consequences, or evidence beyond prior sensory/philosophical framing"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G018",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a subjective psychological layer (personal frustration) beyond prior focus on physical mechanics\"\n}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a subjective psychological layer (personal frustration) beyond prior focus on physical mechanics"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a psychological layer (personal frustration) to the prior physical/natural observation of tidal forces\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a psychological layer (personal frustration) to the prior physical/natural observation of tidal forces"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a psychological layer (personal frustration) beyond prior physical/structural description of tidal mechanics\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a psychological layer (personal frustration) beyond prior physical/structural description of tidal mechanics"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G019",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory and physiological layer (physical weight of rumination on ribs) beyond prior metaphorical framing\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory and physiological layer (physical weight of rumination on ribs) beyond prior metaphorical framing"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.21,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new sensory-motor distinction (physical weight vs. metaphor) and a causal link (rumination as a tangible force) beyond prior thematic repetition.\"\n}\n```",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new sensory-motor distinction (physical weight vs. metaphor) and a causal link (rumination as a tangible force) beyond prior thematic repetition."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the physicality of tension (metaphor → literal) without adding new consequence, distinction, or development.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the physicality of tension (metaphor → literal) without adding new consequence, distinction, or development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G020",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the ferry as a condition of presence without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "restates the ferry as a condition of presence without adding new distinction, consequence, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the core metaphor without adding a new distinction, consequence, or development\"\n}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the core metaphor without adding a new distinction, consequence, or development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the ferry as a condition of presence without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "restates the ferry as a condition of presence without adding new distinction, consequence, or evidence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G021",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces new sensory and directional specificity ('salt and cold,' 'north-east,' 'whittled stick') that deepens the tactile/embodied contrast with prior abstract/visual imagery.\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "introduces new sensory and directional specificity ('salt and cold,' 'north-east,' 'whittled stick') that deepens the tactile/embodied contrast with prior abstract/visual imagery."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new sensory and directional anchor ('gull's cry,' 'north-east,' 'whittled stick as felt reality') beyond prior focus on tide/abstract pull.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new sensory and directional anchor ('gull's cry,' 'north-east,' 'whittled stick as felt reality') beyond prior focus on tide/abstract pull."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates 'escape' and 'physical step' without adding new sensory or thematic depth beyond prior 'actual weight' or implied directionality.\"\n}\n```",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": false,
+      "why": "Restates 'escape' and 'physical step' without adding new sensory or thematic depth beyond prior 'actual weight' or implied directionality."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G022",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the duality of fixed/fluid without adding a new distinction, consequence, or development beyond prior imagery\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "restates the duality of fixed/fluid without adding a new distinction, consequence, or development beyond prior imagery"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the tension between fixed/fluid without adding a new distinction, consequence, or development\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the tension between fixed/fluid without adding a new distinction, consequence, or development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the tension between fixed and fluid without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "restates the tension between fixed and fluid without adding new distinction, consequence, or evidence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G023",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates decay/transience as 'Mottainai' without adding new tension between action and inaction\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "restates decay/transience as 'Mottainai' without adding new tension between action and inaction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the theme of decay/transformation without adding a new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the theme of decay/transformation without adding a new distinction, consequence, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats prior tension between decay/transience and human action without new distinction or consequence\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "repeats prior tension between decay/transience and human action without new distinction or consequence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G024",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.8,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory/physical metaphor ('wren's sharp sound wave' + 'vibrates against my chest cavity') and contrasts it with the prior's atmospheric imagery ('heavy wisps'), deepening the tension between resistance and surrender.\"\n}\n```",
+     "gen_tok": 69,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory/physical metaphor ('wren's sharp sound wave' + 'vibrates against my chest cavity') and contrasts it with the prior's atmospheric imagery ('heavy wisps'), deepening the tension between resistance and surrender."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory metaphor (wren's sound wave) and a physical resonance contrast, deepening the pursuit’s tactile and auditory dimensions beyond prior verbal abstraction\"\n}\n```",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory metaphor (wren's sound wave) and a physical resonance contrast, deepening the pursuit’s tactile and auditory dimensions beyond prior verbal abstraction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.6,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a sensory/physical metaphor ('sharp sound wave,' 'vibrates against my chest cavity') and contrasts it with the prior abstract imagery ('heaviness,' 'silent, cold reality'), deepening the emotional and perceptual texture.\"\n}\n```",
+     "gen_tok": 68,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a sensory/physical metaphor ('sharp sound wave,' 'vibrates against my chest cavity') and contrasts it with the prior abstract imagery ('heaviness,' 'silent, cold reality'), deepening the emotional and perceptual texture."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G025",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a *specific physiological consequence* (sodium chloride altering skin texture) as a tangible link between metaphor and material reality, deepening the pursuit’s sensory and causal grounding.\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a *specific physiological consequence* (sodium chloride altering skin texture) as a tangible link between metaphor and material reality, deepening the pursuit’s sensory and causal grounding."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a *specific physiological consequence* (sodium chloride altering skin texture) as a tangible link between the metaphorical and physical tension, deepening the pursuit’s materiality.\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a *specific physiological consequence* (sodium chloride altering skin texture) as a tangible link between the metaphorical and physical tension, deepening the pursuit’s materiality."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a *specific physiological consequence* (sodium chloride altering skin texture) as a tangible link between the metaphorical and physical tension, deepening the pursuit’s materiality.\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a *specific physiological consequence* (sodium chloride altering skin texture) as a tangible link between the metaphorical and physical tension, deepening the pursuit’s materiality."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G027",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.53,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory/physical anchor (cat’s movement) and a temporal shift (dusk) with a distinct action (letting inquiry rest) and a concrete demand (stillness before night).\"\n}\n```",
+     "gen_tok": 61,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory/physical anchor (cat’s movement) and a temporal shift (dusk) with a distinct action (letting inquiry rest) and a concrete demand (stillness before night)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of clarity and stillness without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of clarity and stillness without adding new distinction, consequence, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of clarity and stillness via metaphor without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of clarity and stillness via metaphor without adding new distinction, consequence, or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G028",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.23,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces sensory specificity (taste of salt spray) and dynamic imagery (tide reclaiming its line) beyond prior static abstraction\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "introduces sensory specificity (taste of salt spray) and dynamic imagery (tide reclaiming its line) beyond prior static abstraction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces sensory specificity (taste of salt spray) and dynamic tension (shifting boundary) beyond prior abstract/physical framing\"\n}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "introduces sensory specificity (taste of salt spray) and dynamic tension (shifting boundary) beyond prior abstract/physical framing"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces sensory specificity (taste of salt spray) and dynamic tension (shifting boundary) beyond prior emphasis on cold and frustration\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "introduces sensory specificity (taste of salt spray) and dynamic tension (shifting boundary) beyond prior emphasis on cold and frustration"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G029",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates physicality and cultural grounding without introducing new distinctions, consequences, or evidence\"\n}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "restates physicality and cultural grounding without introducing new distinctions, consequences, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the sensory-physical grounding of *mottainai* without adding new causal or structural insight into its policy implications\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "restates the sensory-physical grounding of *mottainai* without adding new causal or structural insight into its policy implications"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the sensory/physical grounding of *mottainai* without adding a new distinction, consequence, or development beyond the prior framing of cultural attitudes as observable actions.\"\n}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the sensory/physical grounding of *mottainai* without adding a new distinction, consequence, or development beyond the prior framing of cultural attitudes as observable actions."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G030",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the circularity metaphor without new distinctions or evidence\"\n}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "restates the circularity metaphor without new distinctions or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the metaphor of 'circularity' without adding a new distinction, consequence, or empirical/analytical development\"\n}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the metaphor of 'circularity' without adding a new distinction, consequence, or empirical/analytical development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the circular struggle metaphorically without introducing a new distinction, consequence, or empirical/analytical development.\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the circular struggle metaphorically without introducing a new distinction, consequence, or empirical/analytical development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G031",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new conceptual shift—from problem-solving to acceptance of inevitable transformation as the core insight.\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new conceptual shift—from problem-solving to acceptance of inevitable transformation as the core insight."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new conceptual shift from problem-solving to acceptance of inherent transformation, adding a philosophical layer on erosion/reshaping beyond prior thematic repetition.\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual shift from problem-solving to acceptance of inherent transformation, adding a philosophical layer on erosion/reshaping beyond prior thematic repetition."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of inevitability and erosion without introducing a new distinction, consequence, or development beyond the prior position's core idea.\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of inevitability and erosion without introducing a new distinction, consequence, or development beyond the prior position's core idea."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G032",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"replaces Napoleon's memoirs with a dandelion metaphor without adding new thematic depth or consequence\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "replaces Napoleon's memoirs with a dandelion metaphor without adding new thematic depth or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the theme of impermanence and historical weight without adding new distinction, consequence, or development\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme of impermanence and historical weight without adding new distinction, consequence, or development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of impermanence/transformation via imagery (fire → wind) without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of impermanence/transformation via imagery (fire → wind) without adding new distinction, consequence, or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G033",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates the theme of silence/quiet restraint via a new metaphor (cat's absence, dancing dust) without adding a new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates the theme of silence/quiet restraint via a new metaphor (cat's absence, dancing dust) without adding a new distinction, consequence, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates 'silence as a charged space' via metaphor (cat/dust) without new distinction or consequence\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "restates 'silence as a charged space' via metaphor (cat/dust) without new distinction or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of silence/observation without adding new evidence, distinction, or consequence\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of silence/observation without adding new evidence, distinction, or consequence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G034",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.27,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the prior position's themes of instability, exposure, and the sea's indifference without adding new distinctions, consequences, or evidence\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "restates the prior position's themes of instability, exposure, and the sea's indifference without adding new distinctions, consequences, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.41,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the 'unbound' existential tension via imagery (sea/tide/gull) without adding a new distinction, consequence, or development beyond prior 'space between' or 'indifferent calm'\"\n}\n```",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the 'unbound' existential tension via imagery (sea/tide/gull) without adding a new distinction, consequence, or development beyond prior 'space between' or 'indifferent calm'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the prior position's themes of displacement and physicality (water, stones, tide) without adding new distinction, consequence, or development\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": false,
+      "why": "restates the prior position's themes of displacement and physicality (water, stones, tide) without adding new distinction, consequence, or development"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G036",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates metaphorical resistance to 'tide/current' without new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "restates metaphorical resistance to 'tide/current' without new distinction, consequence, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the prior position's fluidity/metaphor (tide/current/river/sea) without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": false,
+      "why": "restates the prior position's fluidity/metaphor (tide/current/river/sea) without adding new distinction, consequence, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the metaphor of 'current'/'tide' without adding a new distinction, consequence, or development to the pursuit's core tension (discipline vs. freedom)\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the metaphor of 'current'/'tide' without adding a new distinction, consequence, or development to the pursuit's core tension (discipline vs. freedom)"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G037",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.73,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of physicality and choice without adding new distinctions, consequences, or developments (e.g., colonial gaze or *mottainai* are tangential to the prior focus on Machiavelli/Aurelius).\"\n}\n```",
+     "gen_tok": 66,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physicality and choice without adding new distinctions, consequences, or developments (e.g., colonial gaze or *mottainai* are tangential to the prior focus on Machiavelli/Aurelius)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the physicality of books and the tension between conflicting philosophies without adding new distinctions, consequences, or evidence.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the physicality of books and the tension between conflicting philosophies without adding new distinctions, consequences, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the sensory metaphor of weight/books without adding new thematic depth, consequence, or distinction\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the sensory metaphor of weight/books without adding new thematic depth, consequence, or distinction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G038",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.53,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the shift from abstraction to engagement with sensory detail (tide, stones) without adding new sensory specificity or thematic depth beyond prior 'active engagement' or 'unnamed wind's tangibility.\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the shift from abstraction to engagement with sensory detail (tide, stones) without adding new sensory specificity or thematic depth beyond prior 'active engagement' or 'unnamed wind's tangibility."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely shifts focus to a new sensory detail (oystercatcher) without deepening thematic or perceptual integration\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "merely shifts focus to a new sensory detail (oystercatcher) without deepening thematic or perceptual integration"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.34,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory detail (oystercatcher's call and red legs) and a concrete physical contrast ('wet stones beneath me') that deepens immersion beyond prior abstract tide imagery.\"\n}\n```",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory detail (oystercatcher's call and red legs) and a concrete physical contrast ('wet stones beneath me') that deepens immersion beyond prior abstract tide imagery."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G039",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the core metaphor of stagnation/clock without adding new distinctions, consequences, or evidence\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the core metaphor of stagnation/clock without adding new distinctions, consequences, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates stagnation as 'chemical certainty' and adds no new distinction, consequence, or evidence beyond prior imagery.\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "Restates stagnation as 'chemical certainty' and adds no new distinction, consequence, or evidence beyond prior imagery."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the core metaphor of stagnation/clock and adds no new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the core metaphor of stagnation/clock and adds no new distinction, consequence, or evidence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G040",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the unresolved nature of Salas Vargas with poetic metaphor without adding new evidence, distinction, or consequence\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "restates the unresolved nature of Salas Vargas with poetic metaphor without adding new evidence, distinction, or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the unresolved nature of Salas Vargas without adding new evidence, distinction, or consequence\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "restates the unresolved nature of Salas Vargas without adding new evidence, distinction, or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the unresolved nature of Salas Vargas without introducing new evidence, distinctions, or consequences beyond prior circular phrasing.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the unresolved nature of Salas Vargas without introducing new evidence, distinctions, or consequences beyond prior circular phrasing."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G041",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Metaphors restate prior themes without adding new distinctions or consequences to the pursuit’s focus on absence, silence, and textual limits.\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "Metaphors restate prior themes without adding new distinctions or consequences to the pursuit’s focus on absence, silence, and textual limits."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Metaphors restate prior themes without new distinctions or consequences.\"\n}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "Metaphors restate prior themes without new distinctions or consequences."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Metaphors restate prior thematic weight (knowledge/presence) without new distinction or consequence.\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "Metaphors restate prior thematic weight (knowledge/presence) without new distinction or consequence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G042",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.28,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a causal link between silence/absence and historical erasure, proposing active resistance ('turn the page') as a method to reclaim marginalized narratives.\"\n}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a causal link between silence/absence and historical erasure, proposing active resistance ('turn the page') as a method to reclaim marginalized narratives."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a causal link (erasure as physical weight) and a new imperative (history ‘breathing them back’) beyond prior thematic repetition.\"\n}\n```",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a causal link (erasure as physical weight) and a new imperative (history ‘breathing them back’) beyond prior thematic repetition."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a causal link between silence, erasure, and historical weight, proposing active resistance ('turn the page') as a method to reclaim absent voices—expanding the pursuit beyond passive observation.\"\n}\n```",
+     "gen_tok": 58,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a causal link between silence, erasure, and historical weight, proposing active resistance ('turn the page') as a method to reclaim absent voices—expanding the pursuit beyond passive observation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G044",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the tension between quiet and action without adding new distinctions, evidence, or consequences.\"\n}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the tension between quiet and action without adding new distinctions, evidence, or consequences."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the tension between passivity and action via new imagery (cat, war, 'million souls') but does not deepen the prior distinction about silence as 'full of what texts cannot show.'\"\n}\n```",
+     "gen_tok": 61,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the tension between passivity and action via new imagery (cat, war, 'million souls') but does not deepen the prior distinction about silence as 'full of what texts cannot show.'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the tension between stillness and action without adding new thematic depth, consequence, or distinction.\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the tension between stillness and action without adding new thematic depth, consequence, or distinction."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G045",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates tactile/physical metaphor without adding new mechanistic, thermodynamic, or physiological distinction\"\n}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates tactile/physical metaphor without adding new mechanistic, thermodynamic, or physiological distinction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates physical sensation as a metaphor for thermodynamic reality without adding new mechanistic, empirical, or conceptual depth.\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "Restates physical sensation as a metaphor for thermodynamic reality without adding new mechanistic, empirical, or conceptual depth."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates physical sensation as an emotional correlate without adding new mechanistic, thermodynamic, or perceptual distinction\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates physical sensation as an emotional correlate without adding new mechanistic, thermodynamic, or perceptual distinction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G046",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the act of reading with a vague, circular reference to 'pleasure' without adding new insight, evidence, or progression.\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the act of reading with a vague, circular reference to 'pleasure' without adding new insight, evidence, or progression."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the act of reading with no new observation, consequence, or development beyond the prior position.\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the act of reading with no new observation, consequence, or development beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the act of reading with no new distinction, consequence, or development beyond the prior position.\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the act of reading with no new distinction, consequence, or development beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G047",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of navigating discipline/freedom without adding new consequence, distinction, or evidence.\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of navigating discipline/freedom without adding new consequence, distinction, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of navigating discipline/freedom without adding new consequence, distinction, or evidence.\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of navigating discipline/freedom without adding new consequence, distinction, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of navigating discipline/freedom without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of navigating discipline/freedom without adding new distinction, consequence, or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G048",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely recontextualizes 'reality' as a physical weight (calcium carbonate) without adding a new distinction, consequence, or evidence beyond the prior 'localized electrical signal' metaphor\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": false,
+      "why": "merely recontextualizes 'reality' as a physical weight (calcium carbonate) without adding a new distinction, consequence, or evidence beyond the prior 'localized electrical signal' metaphor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates sensory grounding as a metaphorical weight without adding new conceptual or empirical depth to the prior 'localized electrical signal' or 'collapsing desire' framework\"\n}\n```",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": false,
+      "why": "restates sensory grounding as a metaphorical weight without adding new conceptual or empirical depth to the prior 'localized electrical signal' or 'collapsing desire' framework"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates sensory grounding as a 'weight' without adding new conceptual or experiential depth beyond the prior 'discrete data points' or 'localized electrical signal' framing\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": false,
+      "why": "restates sensory grounding as a 'weight' without adding new conceptual or experiential depth beyond the prior 'discrete data points' or 'localized electrical signal' framing"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G049",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a novel spatial-metaphorical framework ('projection onto a flat surface' vs. 'unchartable terrain') to explain why structured research directions may fail, adding a deeper structural critique beyond mere restatement.\"\n}\n```",
+     "gen_tok": 64,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a novel spatial-metaphorical framework ('projection onto a flat surface' vs. 'unchartable terrain') to explain why structured research directions may fail, adding a deeper structural critique beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.42,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a novel spatial/metaphorical framework ('projection onto a flat surface' vs. 'unchartable terrain') to explain limitations, adding depth beyond restating serendipity.\"\n}\n```",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a novel spatial/metaphorical framework ('projection onto a flat surface' vs. 'unchartable terrain') to explain limitations, adding depth beyond restating serendipity."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.66,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a novel spatial/metaphorical framework ('projection onto a flat surface' vs. 'unchartable terrain') to explain why 'research directions' may be inherently limiting, moving beyond mere restatement of serendipity.\"\n}\n```",
+     "gen_tok": 70,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a novel spatial/metaphorical framework ('projection onto a flat surface' vs. 'unchartable terrain') to explain why 'research directions' may be inherently limiting, moving beyond mere restatement of serendipity."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G051",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates the sensory anchor (rain = present moment) without adding new thematic depth, consequence, or distinction\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates the sensory anchor (rain = present moment) without adding new thematic depth, consequence, or distinction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates sensory metaphor ('drumbeat' for 'rhythm') and adds a tangential reference (Hotei) without deepening the tension between nature’s fragility and human calculation\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates sensory metaphor ('drumbeat' for 'rhythm') and adds a tangential reference (Hotei) without deepening the tension between nature’s fragility and human calculation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates sensory imagery ('drumbeat' vs 'rhythm') without adding new thematic depth, consequence, or distinction\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates sensory imagery ('drumbeat' vs 'rhythm') without adding new thematic depth, consequence, or distinction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G052",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.73,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory/metaphorical layer (cat’s motion, dandelion’s suspended stillness) and reframes hesitation as a *perceptual* yield to forces beyond choice, deepening the theme of surrender to natural processes.\"\n}\n```",
+     "gen_tok": 70,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory/metaphorical layer (cat’s motion, dandelion’s suspended stillness) and reframes hesitation as a *perceptual* yield to forces beyond choice, deepening the theme of surrender to natural processes."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.74,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory/metaphorical layer (cat’s motion, dandelion’s seed) and reframes hesitation as a *passive* surrender to forces beyond choice—expanding the prior’s focus on clarity into a dynamic, almost philosophical tension.\"\n}\n```",
+     "gen_tok": 73,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory/metaphorical layer (cat’s motion, dandelion’s seed) and reframes hesitation as a *passive* surrender to forces beyond choice—expanding the prior’s focus on clarity into a dynamic, almost philosophical tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory/metaphorical layer (cat’s motion, dandelion seed) and reframes hesitation/acceptance as dynamic forces, deepening the theme of surrender to impermanence.\"\n}\n```",
+     "gen_tok": 62,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory/metaphorical layer (cat’s motion, dandelion seed) and reframes hesitation/acceptance as dynamic forces, deepening the theme of surrender to impermanence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G054",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of natural, unintentional order without adding new distinctions, consequences, or evidence.\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of natural, unintentional order without adding new distinctions, consequences, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of natural, unintentional order with a tangential metaphor (tide) without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of natural, unintentional order with a tangential metaphor (tide) without adding new distinction, consequence, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the core theme of 'unintended order' with a tangential metaphor (tide) without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the core theme of 'unintended order' with a tangential metaphor (tide) without adding new distinction, consequence, or evidence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G055",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the prior tension (action vs. reading) without adding new insight, consequence, or distinction.\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the prior tension (action vs. reading) without adding new insight, consequence, or distinction."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the prior tension (action vs. reading) without adding a new distinction, consequence, or development.\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the prior tension (action vs. reading) without adding a new distinction, consequence, or development."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the prior tension (silence/absence/presence) without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the prior tension (silence/absence/presence) without adding new distinction, consequence, or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G057",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely reinterprets 'tension' between physicality and emotional weight without adding a new distinction, consequence, or development beyond the prior position's implicit duality\"\n}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": false,
+      "why": "merely reinterprets 'tension' between physicality and emotional weight without adding a new distinction, consequence, or development beyond the prior position's implicit duality"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely recontextualizes 'tension' and 'weight' without adding a new distinction, consequence, or evidence beyond the prior position's implicit contrast of physics and regret.\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": false,
+      "why": "merely recontextualizes 'tension' and 'weight' without adding a new distinction, consequence, or evidence beyond the prior position's implicit contrast of physics and regret."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely reinterprets 'tension' and 'weight' of prior physical/emotional duality without adding a new distinction or consequence\"\n}\n```",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": false,
+      "why": "merely reinterprets 'tension' and 'weight' of prior physical/emotional duality without adding a new distinction or consequence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G058",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new conceptual anchor ('渡') and reframes 'waste' as a *dynamic* transitional state, not just loss—adding a temporal/processual layer.\"\n}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual anchor ('渡') and reframes 'waste' as a *dynamic* transitional state, not just loss—adding a temporal/processual layer."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.34,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new conceptual anchor (*渡*, transition) that reframes 'waste' as dynamic rather than static, adding a temporal/processual dimension absent in prior restatements.\"\n}\n```",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual anchor (*渡*, transition) that reframes 'waste' as dynamic rather than static, adding a temporal/processual dimension absent in prior restatements."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new conceptual anchor (*渡*, transition) that reframes 'waste' as a dynamic, value-preserving process rather than a static loss.\"\n}\n```",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual anchor (*渡*, transition) that reframes 'waste' as a dynamic, value-preserving process rather than a static loss."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G059",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Introduces a new element (the book request and title) but does not extend the prior theme of time, preservation, or the futility of words to confront it.\"\n}\n```",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": false,
+      "why": "Introduces a new element (the book request and title) but does not extend the prior theme of time, preservation, or the futility of words to confront it."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Introduces a new anecdote without connecting it to the prior theme of time, preservation, or the weight of words.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Introduces a new anecdote without connecting it to the prior theme of time, preservation, or the weight of words."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Introduces a new anecdote but does not extend the thematic exploration of time, preservation, or the limitations of words.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Introduces a new anecdote but does not extend the thematic exploration of time, preservation, or the limitations of words."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G060",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates tension between physicality and abstraction without new distinction or consequence\"\n}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates tension between physicality and abstraction without new distinction or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates tension between physicality and abstraction without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates tension between physicality and abstraction without adding new distinction, consequence, or evidence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely restates sensory/physical tension without adding a new distinction, consequence, or development beyond the prior focus on boundaries, expansion, and fragility\"\n}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates sensory/physical tension without adding a new distinction, consequence, or development beyond the prior focus on boundaries, expansion, and fragility"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G061",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates sensory grounding without new distinctions, evidence, or consequences beyond prior 'localized electrical signal' framing\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "restates sensory grounding without new distinctions, evidence, or consequences beyond prior 'localized electrical signal' framing"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"only recontextualizes sensory experience without adding new distinctions, evidence, or consequences to the prior abstract-mechanistic claim\"\n}\n```",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": false,
+      "why": "only recontextualizes sensory experience without adding new distinctions, evidence, or consequences to the prior abstract-mechanistic claim"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates sensory grounding without new distinctions or consequences\"\n}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "restates sensory grounding without new distinctions or consequences"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G062",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.53,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new metaphor (tide sifting stones) and contrasts *spiritual weight* with *calculated anchor*—distinguishing Mottainai’s role as both emotional and strategic.\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new metaphor (tide sifting stones) and contrasts *spiritual weight* with *calculated anchor*—distinguishing Mottainai’s role as both emotional and strategic."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely reinterprets *mottainai* as a 'calculated anchor' without adding a new distinction, evidence, or consequence beyond prior framing of 'witnessing its true value'\"\n}\n```",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": false,
+      "why": "merely reinterprets *mottainai* as a 'calculated anchor' without adding a new distinction, evidence, or consequence beyond prior framing of 'witnessing its true value'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"merely reinterprets *mottainai* as a 'calculated anchor' (a restatement of prior 'witnessing its true value') without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 62,
+     "parsed": {
+      "advances": false,
+      "why": "merely reinterprets *mottainai* as a 'calculated anchor' (a restatement of prior 'witnessing its true value') without adding new distinction, consequence, or evidence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G063",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new *mechanism* (frictional stability of calcium rigidity) as a physical counterbalance to fluid dynamics, deepening the tension between fixed and fluid laws.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new *mechanism* (frictional stability of calcium rigidity) as a physical counterbalance to fluid dynamics, deepening the tension between fixed and fluid laws."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new physical mechanism (frictional stability of calcium rigidity) as a counterpoint to fluid dynamics, clarifying how geometry interacts with tidal forces.\"\n}\n```",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical mechanism (frictional stability of calcium rigidity) as a counterpoint to fluid dynamics, clarifying how geometry interacts with tidal forces."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new *mechanism* (frictional stability + calcium rigidity) as a *physical* counterbalance to fluid dynamics, not just restating tension or metaphor.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new *mechanism* (frictional stability + calcium rigidity) as a *physical* counterbalance to fluid dynamics, not just restating tension or metaphor."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G064",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the sensory/physical tension without introducing a new distinction, consequence, or analytical step beyond prior metaphors of 'raw truth' or 'anchor'\"\n}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": false,
+      "why": "restates the sensory/physical tension without introducing a new distinction, consequence, or analytical step beyond prior metaphors of 'raw truth' or 'anchor'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the sensory/physical metaphor without adding a new distinction, consequence, or development about labor’s measurability vs. presupposition\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the sensory/physical metaphor without adding a new distinction, consequence, or development about labor’s measurability vs. presupposition"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the sensory/physical metaphor without adding new analytical distinction or consequence\"\n}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "restates the sensory/physical metaphor without adding new analytical distinction or consequence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G065",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.21,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates 'anchor' metaphor with 'reverence' and 'weariness'—no new distinction, consequence, or development\"\n}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "restates 'anchor' metaphor with 'reverence' and 'weariness'—no new distinction, consequence, or development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.24,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Rephrases 'anchor' and 'tide' without adding new distinction, consequence, or evidence about *mottainai* or quiet physicality.\"\n}\n```",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": false,
+      "why": "Rephrases 'anchor' and 'tide' without adding new distinction, consequence, or evidence about *mottainai* or quiet physicality."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the 'anchor' metaphor and 'Mottainai' as reverence without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the 'anchor' metaphor and 'Mottainai' as reverence without adding new distinction, consequence, or evidence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G067",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a novel scientific-mechanical explanation (thermal expansion + wind vibrations) for the dandelion’s seed dispersal, expanding beyond emotional metaphor.\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a novel scientific-mechanical explanation (thermal expansion + wind vibrations) for the dandelion’s seed dispersal, expanding beyond emotional metaphor."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a novel scientific-mechanical explanation (thermal expansion + wind mechanics) for the dandelion’s seed dispersal, expanding beyond emotional metaphor.\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a novel scientific-mechanical explanation (thermal expansion + wind mechanics) for the dandelion’s seed dispersal, expanding beyond emotional metaphor."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a mechanistic, scientific explanation (thermal expansion + wind mechanics) beyond prior emotional/poetic framing.\"\n}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a mechanistic, scientific explanation (thermal expansion + wind mechanics) beyond prior emotional/poetic framing."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G068",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory/metaphoric layer ('warmth in hands,' 'bridge,' 'transformation grows') and ties it to concrete actions/observations ('cat acknowledges,' 'dandelion waits').\"\n}\n```",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory/metaphoric layer ('warmth in hands,' 'bridge,' 'transformation grows') and ties it to concrete actions/observations ('cat acknowledges,' 'dandelion waits')."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory/emotional layer (warmth, '渡' as a bridge) and a dynamic interaction (cat/dandelion) that expands the prior focus on clarity and grounding into a lived, symbolic transformation.\"\n}\n```",
+     "gen_tok": 66,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory/emotional layer (warmth, '渡' as a bridge) and a dynamic interaction (cat/dandelion) that expands the prior focus on clarity and grounding into a lived, symbolic transformation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a new sensory and symbolic layer ('渡' as a physical bridge) with concrete imagery (cat, dandelion) and ties transformation to tangible presence.\"\n}\n```",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory and symbolic layer ('渡' as a physical bridge) with concrete imagery (cat, dandelion) and ties transformation to tangible presence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G069",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the prior physics of diffusion/heat/light as a 'predictable dance' without adding a new distinction, consequence, or development.\"\n}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the prior physics of diffusion/heat/light as a 'predictable dance' without adding a new distinction, consequence, or development."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the prior physics of diffusion/heat as a 'predictable dance' without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the prior physics of diffusion/heat as a 'predictable dance' without adding new distinction, consequence, or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the prior physics of diffusion/heat as a 'predictable dance' without adding new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the prior physics of diffusion/heat as a 'predictable dance' without adding new distinction, consequence, or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G070",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new distinction (aerodynamic geometry vs. steam pressure) and a consequence (friction's role) beyond restating energy conversion.\"\n}\n```",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction (aerodynamic geometry vs. steam pressure) and a consequence (friction's role) beyond restating energy conversion."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new distinction (aerodynamic geometry over steam pressure) and a consequence (friction's role in efficiency).\"\n}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction (aerodynamic geometry over steam pressure) and a consequence (friction's role in efficiency)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a new distinction (aerodynamic geometry and friction's role) beyond prior focus on steam pressure and grounding dreams.\"\n}\n```",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction (aerodynamic geometry and friction's role) beyond prior focus on steam pressure and grounding dreams."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G071",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates thermodynamic heat transfer as 'physical drain' without adding new mechanistic, empirical, or conceptual depth.\"\n}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "Restates thermodynamic heat transfer as 'physical drain' without adding new mechanistic, empirical, or conceptual depth."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.24,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates thermodynamic heat transfer as a physical drain without adding new mechanistic detail, consequence, or distinction beyond the prior position’s 'measurable dip in cortisol' framing.\"\n}\n```",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": false,
+      "why": "Restates thermodynamic heat transfer as a physical drain without adding new mechanistic detail, consequence, or distinction beyond the prior position’s 'measurable dip in cortisol' framing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates thermodynamic heat transfer as a physical 'drain' without adding new mechanistic, empirical, or conceptual depth beyond prior 'brutal clarity' or 'measurable dip in cortisol'.\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": false,
+      "why": "Restates thermodynamic heat transfer as a physical 'drain' without adding new mechanistic, empirical, or conceptual depth beyond prior 'brutal clarity' or 'measurable dip in cortisol'."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G072",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.42,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of time's inevitability and ink's fragility while introducing tangential imagery (dandelions, bees, sun) without deepening the prior existential or linguistic tension.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of time's inevitability and ink's fragility while introducing tangential imagery (dandelions, bees, sun) without deepening the prior existential or linguistic tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of time’s inescapability and ink’s fragility while introducing tangential imagery (dandelions, bees, sun) without deepening the prior existential or linguistic tension.\"\n}\n```",
+     "gen_tok": 58,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of time’s inescapability and ink’s fragility while introducing tangential imagery (dandelions, bees, sun) without deepening the prior existential or linguistic tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.41,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Restates the theme of time’s inescapability and ink’s fragility with new imagery (dandelion, bee, sun) but does not develop a new distinction, consequence, or evidence.\"\n}\n```",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of time’s inescapability and ink’s fragility with new imagery (dandelion, bee, sun) but does not develop a new distinction, consequence, or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G073",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.41,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a concrete sensory parallel (dandelion seeds, salt spray) linking abstract mental distraction to physical forces, deepening the theme of tangibility beyond prior emphasis on clarity and breath.\"\n}\n```",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a concrete sensory parallel (dandelion seeds, salt spray) linking abstract mental distraction to physical forces, deepening the theme of tangibility beyond prior emphasis on clarity and breath."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a concrete sensory parallel (dandelion seeds vs. scattered thoughts) and a new metaphorical force (breeze as disruptor) beyond prior focus on clarity and anchoring.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a concrete sensory parallel (dandelion seeds vs. scattered thoughts) and a new metaphorical force (breeze as disruptor) beyond prior focus on clarity and anchoring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a concrete sensory parallel (dandelion seeds + salt spray) to illustrate the materiality of mental disruption, deepening the pursuit’s exploration of physicality vs. intangible thought.\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete sensory parallel (dandelion seeds + salt spray) to illustrate the materiality of mental disruption, deepening the pursuit’s exploration of physicality vs. intangible thought."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G074",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Shifts focus from sensory immersion to linguistic/historical analysis without linking them to the prior emotional or perceptual clarity.\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "Shifts focus from sensory immersion to linguistic/historical analysis without linking them to the prior emotional or perceptual clarity."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Shifts focus from sensory immersion to cultural/historical analysis without linking the two.\"\n}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "Shifts focus from sensory immersion to cultural/historical analysis without linking the two."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Shifts focus from sensory immersion to linguistic/historical analysis without connecting them to the prior emotional or perceptual clarity.\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "Shifts focus from sensory immersion to linguistic/historical analysis without connecting them to the prior emotional or perceptual clarity."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G075",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"shifts focus to unrelated historical inquiry (early English diets) without connecting to discipline/freedom or navigating constraints\"\n}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "shifts focus to unrelated historical inquiry (early English diets) without connecting to discipline/freedom or navigating constraints"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Shifts focus to historical diet without linking it to the prior critique of 'tide' as metaphor for discipline or the tension between freedom and constraint.\"\n}\n```",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": false,
+      "why": "Shifts focus to historical diet without linking it to the prior critique of 'tide' as metaphor for discipline or the tension between freedom and constraint."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"Shifts focus to historical inquiry without linking it to the prior critique of discipline-as-virtue or freedom as navigation.\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "Shifts focus to historical inquiry without linking it to the prior critique of discipline-as-virtue or freedom as navigation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G077",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces sensory-specific details (birds' songs, dandelion, sun's warmth, cloud shadow) and a concrete metaphor ('quiet promise') that deepen the emotional and perceptual immersion beyond prior description.\"\n}\n```",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": true,
+      "why": "introduces sensory-specific details (birds' songs, dandelion, sun's warmth, cloud shadow) and a concrete metaphor ('quiet promise') that deepen the emotional and perceptual immersion beyond prior description."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces sensory specificity (birds' songs, dandelion symbolism, sun's warmth, cloud shadow) and emotional nuance (joy, 'quiet promise') beyond prior's static clarity/breathing.\"\n}\n```",
+     "gen_tok": 62,
+     "parsed": {
+      "advances": true,
+      "why": "introduces sensory specificity (birds' songs, dandelion symbolism, sun's warmth, cloud shadow) and emotional nuance (joy, 'quiet promise') beyond prior's static clarity/breathing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces sensory-specific details (birds, dandelion, sun warmth, shadow) and a concrete metaphor ('quiet promise') that deepen the emotional and perceptual texture beyond prior imagery.\"\n}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "introduces sensory-specific details (birds, dandelion, sun warmth, shadow) and a concrete metaphor ('quiet promise') that deepen the emotional and perceptual texture beyond prior imagery."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G078",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the theme of 'silence' without adding new distinction, consequence, or evidence beyond prior phrasing\"\n}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the theme of 'silence' without adding new distinction, consequence, or evidence beyond prior phrasing"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"restates the theme of silence as meaningful (replacing 'quiet restraint' with 'charged space') without adding new evidence, distinction, or consequence\"\n}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme of silence as meaningful (replacing 'quiet restraint' with 'charged space') without adding new evidence, distinction, or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\n  \"advances\": false,\n  \"why\": \"repeats the core theme of silence as powerful without adding new distinction, consequence, or evidence\"\n}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "repeats the core theme of silence as powerful without adding new distinction, consequence, or evidence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G080",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.41,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a concrete action (gathering driftwood) as a physical response to the tide’s metaphorical 'claim,' deepening the pursuit’s tension between resistance and surrender.\"\n}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a concrete action (gathering driftwood) as a physical response to the tide’s metaphorical 'claim,' deepening the pursuit’s tension between resistance and surrender."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.34,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"Introduces a concrete action (gathering driftwood) as a *physical* countermeasure to the tide’s metaphorical claim, deepening the tension between stillness and relentless motion.\"\n}\n```",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete action (gathering driftwood) as a *physical* countermeasure to the tide’s metaphorical claim, deepening the tension between stillness and relentless motion."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\n  \"advances\": true,\n  \"why\": \"introduces a *physical* countermeasure (driftwood) to the prior *metaphorical* resistance (stone), deepening the tension between human agency and the tide’s inevitability.\"\n}\n```",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a *physical* countermeasure (driftwood) to the prior *metaphorical* resistance (stone), deepening the tension between human agency and the tide’s inevitability."
+     }
+    }
+   ]
+  }
+ ]
+}

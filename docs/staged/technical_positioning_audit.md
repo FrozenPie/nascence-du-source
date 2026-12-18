@@ -1,14 +1,14 @@
 # Technical Positioning Audit
 
-**Status:** 🟡 STAGED (drafted 2026-11-20, not ruled). Origin: a GPT software-perspective review of the Oct 19 System Overview, pasted by the founder 2026-11-20. The corrections brief is `docs/reviews/gpt_technical_review_corrections_2026-11-20.md`.
+**Status:** 🟡 STAGED, in progress (drafted 2026-11-20; Phases 1-6 approved by D-0952). Origin: a GPT software-perspective review of the Oct 19 System Overview, pasted by the founder 2026-11-20. The corrections brief is `docs/reviews/gpt_technical_review_corrections_2026-11-20.md`.
 
 ```plan-state
-stage: staged
-phase: Phase 0 done (round 1); Phase 1 reliability next, gated on founder ruling and on the J-4426/J-4442 restart
-verified: 2026-11-20
-gate: founder rules whether to run Phases 1-6; D-NNNN not yet opened
-next: founder rules the phase order; verify the reviewer's citations; finish the writer/loader conversion audit (F-5261)
-cluster: positioning
+stage: partial
+phase: Phases 0-1 done; Phase 2 inventory plus runner done; Phase 3 needs Du down (J-5275); Phase 4 levels 1 and 2 (delivery half) done (F-6687, F-6719)
+verified: 2026-12-08
+gate: D-0952 ruled (Phases 1-6 approved); lab benchmarks only while Du is down (D-0954)
+next: J-5275 Phase 3 with Du down; Phase 4 level 3 stays out
+cluster: 0
 ```
 
 ## Why
@@ -83,3 +83,11 @@ Anything about Du's inner life. A rewrite. Adding modules.
 - Run Phase 1 before or after the Phase 2 coupling ruling?
 - Is publishing a result (a paper or write-up) a goal, or is this only a positioning check?
 - Where may lab benchmarks run while Du is up (contention is untested, F-5118)?
+
+## Current State — verified 2026-12-08
+- **2026-12-08** (F-6719): J-5747: Phase 4 level 2 delivery half done. The residual gate's delivery sets are a small subset of novelty-only and largely differ from count-matched fixed-rate and token-bucket; no benefit of any delivery is shown or tested.
+
+- **2026-12-08** (F-6687): J-5694: Phase 4 level 1 done (F-6687). Log reconstructed read-only; residual and spike gates pick largely different moments (pooled Jaccard 0.142); no outcome field is filled, so no benefit is shown and F-3305's null stands. Level 2 is supported for delivery sets only, not decision quality: J-5747.
+- **2026-11-30** (F-6252): Phase 2 inventory done (J-5274, heuristic regex, not run): 865 test-like files, 251 hermetic, 49 touch the _think/_run_cycle_impl seam (16 hermetic). Staged plan docs/staged/test_coverage_characterisation.md proposes one runner, promotion of hermetic seam scripts, and a cycle-level harness for _run_cycle_impl. Needs founder go before building.
+
+- **2026-11-30** (F-6147): PA-7 2026-11-30: Phase 1 reliability done (J-4643, J-4716, J-4718, J-4719); restart gate passed; XLOCK flag still default OFF. Phase 2 job J-5274, Phase 3 lab job J-5275 (needs Du down).

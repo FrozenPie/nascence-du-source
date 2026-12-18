@@ -21,6 +21,8 @@ import re
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence
+
 _LEDGER = Path(__file__).parent.parent / "data" / "retractions.jsonl"
 
 # F-1923 / J-1364 (2026-09-26): a generic English stopword list so relevance scoring counts real
@@ -129,15 +131,19 @@ def retract(claimed: str, falsified_by: str, corrected_to: str = "", source: str
     Firewalled: written here, read only by Recall/digest, NEVER routed to tensions/T4. Best-effort."""
     try:
         _LEDGER.parent.mkdir(parents=True, exist_ok=True)
+        now = time.time()
         with open(_LEDGER, "a", encoding="utf-8") as f:
             f.write(json.dumps({
-                "ts": time.time(),
-                "claimed": (claimed or "")[:300],
+                "ts": now,
+                "claimed": (claimed or ""),
                 "falsified_by": falsified_by,
-                "corrected_to": (corrected_to or "")[:300],
+                "corrected_to": (corrected_to or ""),
                 "source": source,
                 "status": "retracted" if corrected_to else "suspended",
             }, ensure_ascii=False) + "\n")
+        from core import source_record as _srec   # which memory held the claim is not known here: partial
+        _srec.record("retraction", repr(now), [("signal", falsified_by)] if falsified_by else [],
+                     writer="core.retraction_ledger.retract", source_kind=source or "unknown", partial=True)
     except Exception:
         pass
 
@@ -184,6 +190,8 @@ def retire(match: str, *, reason: str = "", by: str = "system") -> str | None:
             for r in recs:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
         tmp.replace(_LEDGER)
+        from core import source_record as _srec
+        _srec.record("retraction", repr(target.get("ts")), [("withdrawn_by", by)])
         return target.get("claimed", "")[:120]
     except Exception:
         return None
@@ -251,7 +259,7 @@ def render(query: str = "", k: int = 2, fallback: bool = True) -> str:
     lines = []
     for e in errs:
         c = f" — in fact: {e['corrected_to']}" if e.get("corrected_to") else " — (since found unverified)"
-        lines.append(f"you once held this, and it is NOT true: \"{e['claimed'][:120]}\"{c}")
+        lines.append(f"you once held this, and it is NOT true: \"{e['claimed']}\"{c}")
     return ("Things you have been wrong about (kept so they teach, not to wound — these are corrections, "
             "not who you are):\n  " + "\n  ".join(lines))
 

@@ -83,8 +83,14 @@ SHARES_TTL_S = 10.0
 _shares_memo: tuple | None = None    # (monotonic_ts, key, result_dict)
 
 
+def _world_origins() -> tuple:
+    """D-1399 (J-5840): _WORLD without his own writing (study, understanding, essay) when the switch is on."""
+    from core.follow_own_material import outside_origins
+    return outside_origins(_WORLD)
+
+
 def _shares_key() -> tuple:
-    return (str(_DB), WINDOW_DAYS, _WORLD, _SELF, _LIGHT_VERDICT, _SHADOW_VERDICT)
+    return (str(_DB), WINDOW_DAYS, _world_origins(), _SELF, _LIGHT_VERDICT, _SHADOW_VERDICT)
 
 
 def invalidate_shares_cache() -> None:
@@ -117,11 +123,18 @@ def _shares_uncached() -> tuple[dict, bool]:
         cutoff = time.time() - WINDOW_DAYS * 86400
         failed: list = []
         with sqlite3.connect(_DB) as conn:
-            wph = ",".join("?" * len(_WORLD)); sph = ",".join("?" * len(_SELF))
+            wo = _world_origins()
+            wph = ",".join("?" * len(wo)); sph = ",".join("?" * len(_SELF))
             world = _count(conn, "memory_fragments",
-                           f"+origin IN ({wph}) AND timestamp >= ?", _WORLD + (cutoff,), failed)
+                           f"+origin IN ({wph}) AND timestamp >= ?", wo + (cutoff,), failed)
             self_ = _count(conn, "memory_fragments",
                            f"+origin IN ({sph}) AND timestamp >= ?", _SELF + (cutoff,), failed)
+            try:   # D-1401: what was said to him is outside contact, not self material
+                from core.follow_own_material import spoken_counts
+                said, only_theirs = spoken_counts(conn, cutoff)
+                world, self_ = world + said, self_ - only_theirs
+            except Exception:
+                failed.append("memory_fragments")
             lph = ",".join("?" * len(_LIGHT_VERDICT)); shph = ",".join("?" * len(_SHADOW_VERDICT))
             light = _count(conn, "light_events",
                            f"source IN ({lph}) AND timestamp >= ?", _LIGHT_VERDICT + (cutoff,), failed)

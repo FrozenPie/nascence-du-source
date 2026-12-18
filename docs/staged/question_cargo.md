@@ -1,6 +1,6 @@
 # Question Cargo — the Follow Line: Du's questions and claims, wherever they arise, go down a side line through his own memory and come back worked (staged 2026-10-27, reshaped the same day)
 
-**Status:** 🟡 SHADOW (BUILT, merged c5454428 2026-10-28; live on next Du restart) — designed from a live read of Du's last day, reshaped the same session on the founder's
+**Status:** 🟢 LIVE (built, merged c5454428 2026-10-28; a flip back to shadow is queued for the next planned restart, FQ-01) — designed from a live read of Du's last day, reshaped the same session on the founder's
 redirect, D-0494 RULED 2026-10-28, Phase 0 + Phase 1 built. Comes out of thought T-0102 and idea I-0100 (2026-10-27,
 founder: "we want to implement this asap"). Evidence: F-3163, F-3164, F-3165 (corrects F-3164: the one closure
 in Du's last live hour was a frontier Wikipedia offer, not the library), F-3166 (the follow-a-claim machinery
@@ -13,12 +13,12 @@ and then cares nothing more for if it has potential for further thought." And: "
 do not go unanswered, maybe he will ask more." On what boards: "Both is good. He should reason on all questions
 no matter where they come up." Prove/disprove (train_split_merge) is explicitly parked: "We will come back to
 the prove/disprove work. I want you working on what we are looking at here first."
-**Parent plans:** [thought_grounding](../plans/thought_grounding.md) / `core/evidence_recall.py` (memory as
+**Parent plans:** [thought_grounding](../completed/thought_grounding.md) / `core/evidence_recall.py` (memory as
 evidence: the grounds stop), [memory_as_a_service](memory_as_a_service.md) (the six-slot `ask()`: the
 connections stop; D-0292's caller list needs one new name), [closure_law](closure_law.md) (a settled return
 writes the resolution fragment through its writer; fourth arm), [curiosity_goals_dreams](../plans/curiosity_goals_dreams.md)
 (curiosity was meant to do this and was subverted into a frontier seeder; left as it is), [self_interrogation](../plans/self_interrogation.md)
-(its open-doubt cup is the fire-then-consume-at-next-step return pattern), [train_courier_cargo_ids](../plans/train_courier_cargo_ids.md)
+(its open-doubt cup is the fire-then-consume-at-next-step return pattern), [train_courier_cargo_ids](../completed/train_courier_cargo_ids.md)
 (cargo-type vocabulary; this adds QUESTION and CLAIM), [train_split_merge](../plans/train_split_merge.md)
 (PARKED; its prove/disprove branches are the future "against" stop — not depended on here),
 [dosed_coupling](dosed_coupling.md) (§5 block below).
@@ -27,16 +27,35 @@ F-3165 · F-3166 · D-0494 (open) · D-0486 (frontier semantic dedupe, the topic
 callers) · J-2457 (first Phase 0 briefing, superseded) · J-2459 (Phase 0 build, this shape) · J-2458 (first read).
 
 ```plan-state
-stage: built
-phase: Phase 0 + Phase 1 BUILT (J-2459 eb0f180b, J-2460 1b780119) and MERGED to master c5454428 2026-10-28, FOLLOW_LINE=live per D-0494 (3); LIVE only after Du restarts; closure arm writes stay shadow under CLOSURE_WRITE_LIVE=False
-verified: 2026-11-16
-evidence_read: 2026-11-14
-next: J-2610 re-score after next boot
-open_decisions: D-0785
+stage: live
+phase: Follow Line live (FOLLOW_LINE=live in core/follow_line.py) and closure writes live (CLOSURE_WRITE_LIVE=True, D-0495); J-5132 review done 11-28; study-note grounds filter built shadow-first (J-5539)
+verified: 2026-12-15
+evidence_read: 2026-12-13
+next: Flip FOLLOW_LINE to shadow at the next planned restart (FQ-01 Q11, restart_flip_queue_2026-12-07); J-5595 reads the grounds shadow (not before 12-16); J-5132 holds the unanswered review questions for the founder
+open_decisions: D-1561
 cluster: 7
 ```
 
-## Current State — verified 2026-11-16
+## Current State — verified 2026-12-15
+- **2026-12-15** (F-7299): J-6220 (F-7299, D-1538 B): offline replay of 128 delivered idle prompts, 2 reps. Settled schema example "" gives empty on 69.7%; the three words give empty on 0% (no 39.8, yes 34.3, partly 25.9). The example drives the empty return. No prompt change made; the change is brought back as a new decision.
+
+- **2026-12-13**: J-6040 (F-7176): D-1423 (claim_whole) and D-1424 (partly_match) are merged and OFF. D-1420 now has its own switch cons_no_reboard on branch jobrun/J-6040 (c5bad359, not merged), so it no longer waits on own_why. D-1425 (closure_sources) waits on D-1529. Flips are the founder's: D-1542; the agent's flip command was refused by the session permission check.
+- **2026-12-13** (F-7163): J-5553 split read (F-7163): `settled` is "" on 128 of 179 delivered ticks (71.5%), a yes/partly/no word on 51, nothing absent or non-conforming, so the parser is not the cause. Prompt wording is unchanged and waits on D-1538. Count per tick (last row per q_id+cycle_id): the logger writes once per retry attempt.
+
+- **2026-12-12** (F-7104): J-6040: D-1423/1424/1425 built on jobrun/w9-follow-line-rulings (67dd98b2, not merged), switches claim_whole, partly_match, closure_sources, all off. Flip is J-6040's after merge; D-1529 asks about per-source confidence and the held note before closure_sources flips.
+- **2026-12-12** (F-7024): J-5132 closed (F-7010): all 11 review questions answered; D-1350 (stay live) holds over D-1494's 'stays in shadow' wording. J-5551 and J-5863 (switch own_why, off) built on jobrun/w2-follow-line, not merged. Next: J-6046 flip after wording sign-off, J-6040 builds D-1423..D-1425.
+
+- **2026-12-09**: 12-09 founder: generated WHY (stop 2) retired, Du does the why himself; Q3/Q5/Q6/Q7/Q8/Q9 ruled D-1419,1420,1423-1426; arrival hook built shadow (J-5862), not live
+- **2026-11-30**: PA-7 2026-11-30: J-5132 (founder-asked follow-line audit, needs-input) is the open item; gauge precedence update is low value while the gauge stays unwired.
+
+- **2026-11-21** (F-5376): J-4590: second-labeller read of the rehearse/regulate mixed-turn question. 24 of 50 rehearse-labelled rows are mixed (turn away from circling plus action); rehearse precision about 0.42 under the gauge's regulate-first precedence, about 0.90 if mixed counts as rehearse. Cause is a regulate cue gap. Candidate cues would move about 3,500 none rows to regulate. Labeller was Claude again, not independent. Decision D-0927 opened; follow-up J-4597.
+- **2026-11-20** (F-5172): J-4152 (D-0785): speech-function gauge rehearse/self_distance cues tightened, gauge still unwired; in-sample 49/60 to 56/60; out-of-sample read is J-4456; effect at next boot.
+
+- **2026-11-20** (F-5140): J-4225 (D-0825 timeout build) not built: JUDGE_1 is slow, not only hung (successful p50 about 55 s, p90 about 82 s since 11-12), so a flat cut trips D-0825's own defeater. Founder choice opened between breaker, flat cut, or supersede.
+- **2026-11-20** (F-5139): J-4162 hand read of 20 asked questions (F-5139): not slot-leading. About 14 of 20 follow a gap in the thought, 3 unlinked, 3 partial; slot labels are post-hoc (about 11 of 20 lead-ins do not match the slot). D-0494 sub-question 1 revisit clause not triggered; D-0494 not under Hold, no new ruling. The 11-07 boot did carry a prompt change (e3d87a4c, J-3221: ask rule no longer says 'almost all thoughts'), so the ask rate step from about 300 to about 420 per 1000 is confounded and the day-one rise is not evidence for the delivery hypothesis.
+
+- **2026-11-20** (F-5138): J-4161 read of settled-yes inflation (F-5138): full-log re-measure 231 yes of 1359 judged deliveries (17.0 percent); a strict rule (grounds found, merge not objected, no-grounds cannot be yes) gives 10.4 percent. Fresh hand read 10 of 20 yes unrelated to the question. The live-write half was already closed by the closure gate enforce mode on 11-16 (3 of 35 post-gate yes resolved). Remaining work is a log-only strict_yes field, spawned as a build job. D-0494 not under Hold; no new ruling.
+- **2026-11-20** (F-5135): J-3932 closed the Follow Line topic-lock question as not supported at the return level: with 13 uncapped days (was 5) the delivered-return effect on next-hour topic share is -0.009 (95 pct interval -0.027 to +0.015), below the +0.03 trigger; lock lead-lag still runs thought share to return share, not the reverse. No damper, no decision, no code change. Remaining unknown: no line-off control exists.
 
 - **2026-11-16**: J-3793 bridge lab run (report docs/lab/FL_bridge_data/report.md): Q1 not passed, Q2 not passed, Q3 hard stop (bridge claims a structure on 97% of mismatched controls); single-judge (falcon3) caveat; no build job.
 - **2026-11-16**: J-2600 / F-4779: J-2570 defer gate post-boot read done. 711 deferred rows (671 grounds_unclear, 40 gen_dead), no false defers, 120s empty threshold never fires (max real-empty stop-1 100.1s), 90 q_ids unjudged after 3 tries, one q_id got a 4th try (85fd7f9e2f).
@@ -352,3 +371,16 @@ line is not the lever; re-read against pursuits' resolution gap (D-0426).
 - **Self-interrogation**'s doubt boards as `slot=why` once D-0396 is decided. Listed, not wired.
 - **train_split_merge** is parked (founder, 2026-10-27). Stop 5 is its berth.
 - **Closure law** gets a fourth arm; its writer and flags are reused unchanged.
+
+## 2026-12-09 J-5803 (D-1350): his own writing is not a ground
+
+Ruled by Travis: filter first, then sittings, stay live, no pause. Built `core/follow_own_material.py`, switch
+`own_not_grounds` ON, then `return_sittings` ON (`hold_filter` stays off). Labelled version: his own passages leave the
+grounds (WHY, consequences, against, judges and the closure memory no longer see them) and are shown whole in the
+return, each labelled as his own unchecked musing; own sentences under "It touches" are marked too. Own = D-1095
+classes (study note, understanding, essay, journal, own week) plus his letters, gists, dreams, resolutions and
+non-Travis `lived` rows. Reading, research, sound, deed and lesson records stay grounds (`[My nature study]` rows
+too: undecided). No back-fill of the freed shortlist places. Replay over 437 returns since 12-06 12:00 UTC: 1183 of
+5227 grounds (22.6%) are his own, 354 returns carried at least one, 1 is left with none and says so
+(outcome `own_only`, not deferred). Supersedes J-5595 and J-5685. Undo:
+`python scripts/flow_switch.py off own_not_grounds` (and `off return_sittings`).

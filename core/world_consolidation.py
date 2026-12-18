@@ -425,7 +425,7 @@ def file_book_notes(book_title: str, now: float | None = None, _cache: "_NoteCac
         import logging
         logging.getLogger("nascence.world_consolidation").warning(
             "[world-consolidation] file_book_notes(%r) called while an off-process sweep is running "
-            "(the J-2404 same-task argument no longer holds)", (book_title or "")[:60])
+            "(the J-2404 same-task argument no longer holds)", (book_title or ""))
     with _FILE_LOCK:
         return _file_book_notes(book_title, now, _cache)
 

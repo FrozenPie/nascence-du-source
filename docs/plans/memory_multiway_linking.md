@@ -8,11 +8,11 @@
 
 ```plan-state
 stage: live
-phase: M2 now genuinely live: co_recalled_developing writes live (D-0215, J-1348) and recall_trail_edge_aware live for mode=relational only (D-0287, J-1415); both restart-gated, defeaters not yet fired
-verified: 2026-10-18
+phase: M2 live: co_recalled_developing writes (D-0215) and relational recall_trail_edge_aware (D-0287); stale-vector fix J-5229 merged; DB-verified adoption J-5538 built, NASCENCE_ASSOC_VERIFY not set in the launcher
+verified: 2026-12-12
 evidence_read: 2026-10-18
 gate: D-0287's relational usage-proxy rate must not fall well below the shadow-observed 39% once restarted
-next: Per-event re-read after next boot with >=20 relational usage events (J-2369, not-before 2026-10-25).
+next: J-5589 set NASCENCE_ASSOC_VERIFY=shadow at a planned restart, read, then 1; J-2369 gated 41 of 450 usage rows
 history: docs/plan_history/memory_multiway_linking.md
 cluster: 2
 ```
@@ -33,7 +33,17 @@ cluster: 2
 
 ---
 
-## Current State — verified 2026-10-18
+## Current State — verified 2026-12-12
+- **2026-12-12** (F-7101): D-0287 usage rate read pooled across boots (J-6052, closes J-2369): 30 events, 0.37 row / 0.34 event share at cos>=0.4, CIs include the 0.39 baseline; not reopened.
+
+- **2026-12-12** (F-7014): J-5589 done 2026-12-12: assoc_verify heal finished, 38,194 vectors rewritten, 0 of 208,223 cached rows differ from the DB.
+- **2026-12-01**: J-5229 built: associative_recall _refresh re-reads rows whose signature changed (core/assoc_cache_sig.py), restart-gated; legacy npz adopts baseline, stale matrix rebuild (delete data/embedding_matrix.npz, Du down) waits on J-5230
+
+- **2026-11-30**: Added core/m2_shadow_fields.py (seed_fields) called by one line in shadow_compare; M2 shadow rows gain seeds [id, seed_score, importance, sim], trail_ids, mode_trail_ids. Test scripts/_test_J5210_m2_shadow_fields.py passes on temp-path log. Restart-gated, uncommitted.
+- **2026-11-26** (F-5686): J-2369 re-read: no incarnation has >=20 relational events yet; per-event rate unreadable (F-5686); D-0287 untouched
+
+- **2026-11-21** (F-5321): J-2369: D-0287 relational usage-rate per-event re-read deferred; no incarnation since 10-18 has 20 relational usage events (11-02: 5 events, 5/27 >=0.4; 11-08: 0 events). Relational lane near silent, letter/peer trigger absent.
+- **2026-11-20**: 2026-11-20 J-2369: inconclusive, 2 vs 20 relational events; D-0287 not reopened; letter/peer trigger share fell to 0.7%.
 
 - **2026-10-18** (F-3061): J-2128 (2026-10-18): zero relational additions in 10-09..10-16 was NOT the system_note/dormant exclusions (0/332 pre-change additions were either; 90% were letter/peer via correspondence hubs, trigger absent 0/99 rows); 10-16..10-18 relational live: 7/47 rows with adds, usage 18/33=54.5% (CI 38-70, only 6 events); defeater not fired, no decide opened.
 - **2026-10-15** (F-2784): J-2050 (2026-10-15): D-0287 relational re-check - post 10-09 boot window has zero relational usage entries and 0/87 relational additions; pre-change pool still 11/22 (50%, CI 30.7-69.3%). Defeater not fired but unmeasurable; follow-up filed.

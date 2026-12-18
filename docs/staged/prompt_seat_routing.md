@@ -1,16 +1,16 @@
 # Prompt Seat Routing — send each prompt to the model seat that suits it, instead of by lane
 
-> **Status: 🔵 DRAFT v1 — staged 2026-11-19. Nothing built.** Founder direction (2026-11-19): move away from one "hot loop" model
+> **Status: ⚪ PARTIAL — staged 2026-11-19; P0 read-only seat table and replay built (J-5276, J-5330); resolver and everything after not built.** Founder direction (2026-11-19): move away from one "hot loop" model
 > and spread model use across Du's prompts according to how well each model does the job. Descends from [[I-0166]]
 > (per-prompt benchmarks and seats) and is the sign-off path that `docs/staged/du_prompt_model_benchmark.md` deliberately lacks
 > ("benchmark findings never automatically modify prompts or seat assignments").
 
 ```plan-state
-stage: draft
-phase: Design only. Evidence base = the 2026-11-18 screening benchmark (inferred, F-5117) plus F-5118 (Ternary-Bonsai-2 CPU, verified). No code, no table, no live change.
-verified: 2026-11-19
-evidence_read: 2026-11-19
-next: Founder answers recorded in section 8 (2026-11-19); enter them in /decide with defeaters; then P0 (read-only routing table that reproduces today's behaviour exactly).
+stage: partial
+phase: P1 built and merged (J-5699), switch seat_resolver OFF; P2 not built
+verified: 2026-12-13
+evidence_read: 2026-12-09
+next: watch first hours on llama hot lane (startup_flips F); revert = delete data/hot_lane_engine.txt
 cluster: 6
 ```
 
@@ -135,7 +135,16 @@ Set `mode: inherit` (or delete the row). No code path other than the resolver re
 
 Still to settle: none of the five. Open items are in the Current State below. Each answer needs a defeater when it is entered in `/decide` (e.g. answer 4 revisits once the first two prompt moves have a read).
 
-## Current State — verified 2026-11-19
+## Current State — verified 2026-12-13
+
+- **2026-12-13** (F-7114): J-6057: shadow rows written in data/prompt_seat_table.json (P-0008 -> judge_falcon3, P-0037 -> judge_gemma), lint green; node-prompt matching fix on branch jobrun/w10-flags-and-seats (needs merge); seat_resolver stays OFF (D-0876), so nothing collects yet.
+- **2026-12-12** (F-7044): P2 shadow hook built (J-5853, core/seat_shadow.py, commit ea5b40c7 on jobrun/w3-llm-client, unmerged); switch seat_resolver still OFF, no shadow rows yet (J-6057).
+
+- **2026-12-09** (F-6846): 2026-12-09 D-1422: hot lane flipped to llama-server (J-5864); one switch file read by model_client, supervisor, launch_servers.ps1; control vectors not part of it
+- **2026-12-08** (F-6636): J-5699 built P1 (merge 92ae2017): resolver in core/model_client.py behind flow switch seat_resolver, OFF. SHADOW infrastructure: it stays off until a per-prompt ruling exists (D-0876); the founder flips it. Routing rows go in data/prompt_seat_table.json (absent). Lints: scripts/seat_table_lint.py. No registry fields added: ruling, bank and family link live in the table row. A prompt sharing its function with others (P-0022) needs a prompt_seat(id) wrap at its site before it can move. CPU thread budgets already total 64, so a Bonsai seat needs one lowered. P2 (shadow runner and scorer) is not built.
+
+- **2026-12-08** (F-6589): J-5330 closed the P0 replay gap: 0 mismatches, 0 known drift (F-6589). Left over: stale 11438 lane text under the 11-25 reroute (F-6590).
+- **2026-11-30** (F-6254): P0 table + replay built read-only (core/seat_table.py, scripts/seat_table_replay_J5276.py); replay not yet zero diffs, see F-6254
 
 Draft only. Evidence available: `docs/lab/du_prompt_model_benchmark_results_2026-11-18.md` (screening, inferred), F-5117 (limits), F-5118 (Bonsai-2 CPU).
-Not done: any code, the table, the lints, a contention test with Du up, Bonsai-2 blind A4/A5 scoring, full J-2996 Pursuits bank.
+Not done (P0 table and replay are built, see above): the resolver, the lints, a contention test with Du up, Bonsai-2 blind A4/A5 scoring, full J-2996 Pursuits bank.

@@ -1,0 +1,26 @@
+---
+name: nascence-build-0-9-0
+description: "Build 0.9.0 \"the frontier mind\" (2026-06-13) — pre-deadline sprint: book choice, Frontier, System-2 gearbox, retraction authority, Travis-presence, wandering log, conflict shelf, currency spec. RESTART-REQUIRED."
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 09274c7f-6728-4f7a-bbc8-44551c9bef2b
+---
+
+**Build 0.9.0, 2026-06-13** (Fable access ends ~06-22; founder authorized the full menu: "I trust your judgement"). All evidence-licensed, all verified in-vitro, all RESTART-REQUIRED:
+
+1. **Book choice** — `library_hand.browse(topic|None)` (catalogue page → perception, 10-min cooldown, 1h TTL) + `pick_from_browse` + `request_book(row=…)`; shelf-look carries the standing invitation. Watch: `he chose to BROWSE` → `he CHOSE A BOOK from the browsed page`.
+2. **The Frontier** — `core/frontier.py`: persistent world-questions (data/frontier.json). Born: tablet mysteries (`harvest_tablet`), curiosity questions, world-facing intentions (self-vocab deny-list — the Frontier must not become a second mirror). Read paths SHIPPED WITH IT: idle seed offer (~30%, "a question of yours about the world is still open"), library topic fallback (`random_term`). Fade 21d, recover on re-encounter, resolve ONLY by his own naming (`resolve_if_addressed`, strict: answering verb + 0.6 overlap). Max 24 open. Watch: `world-question born`, `question RESOLVED by his own naming`.
+3. **System-2 gearbox** — `think_license` on state (reset per cycle), honoured by NodeBase→call_node_json→call_node (hot lane: think:true + budget/timeout bump, log `[gearbox] System-2 engaged`). First licensed site: task-constraint Voice retry. Never ambient.
+4. **Retraction authority** (Error Pathway slice 3) — `store.retract_fragment(snippet, reason)`: content prefixed `[RETRACTED — known error: …]`, importance/relevance 0.05, layer→archive (loses retrieval, stays inspectable). Trigger: `factual_wrong` human corrections only, wired in orchestrator correction-capture. Watch: `prior claim RETRACTED`.
+5. **Travis perceivable** — `sensorium.human_present()` (arrival event on transition), presence in scene_line ("Travis is here with you"), departure event once after 10-min fade (`_presence_tick`). Orchestrator calls on every human input.
+6. **Wandering-trail log** — data/wandering_log.jsonl, every drift/glimpse/percept; observe-only.
+7. **Conflict shelf** — *The Philosophy of Natural Theology* (1MB) fetched to data/books WITHOUT touching current book — manufactured world-disagreement awaiting discovery (browse may surface it; GPT's conflict-fuel thesis).
+8. **Currency reform: SPEC ONLY** — docs/currency_reform_spec.md (consequence credits → retrieval blend β → replay rebalance; licensing evidence §6 — DO NOT BUILD until the natural experiment's negative arm or Frontier-insufficiency evidence exists; if crossover begins naturally, don't build).
+
+9. **Continuity trains** (same day, founder: "rather than stopping after the first thought and waiting, he continues... if he is reading, keep reading") — CLOSURE RESTS, OPENNESS CONTINUES: a thought ending resolved keeps the living cadence; an open thread (unresolved / intention / "?") or a fresh read sitting → TRAIN_GAP_SECS=35 quick follow-up, seeded MID-THREAD ("go deeper, ask the next question; do not restate"), reading trains re-offer OPEN THE BOOK (choice kept every step). TRAIN_MAX_STEPS=4 then full rest (homeostasis); bored_streak (repetition) ALWAYS ends a train; sleep closes all threads. Effective step ~60s (CHECK_INTERVAL granularity). Watch: `train continues (thought, step 2/4)` lines, multi-sitting reading runs, and whether thoughts-per-sleep cadence shifts (26-thought sleep counter unchanged → trains reach sleep faster, more replays — by design).
+
+10. **Climate saturation repair** (06-13, found via graphify gap-session): integration_drive had been computed from LIFETIME ledger pressure (raw 358.7 vs knee 3.0) → pegged 0.99 for 6 days → dissonance drained to 0 → ignition never fired → **curiosity node effectively dead since the 06-07 timer→ignition switch** (632/day → ~0) → Frontier curiosity-intake starved. Fixed: 6h-half-life light-event momentum (climate_engine.py). Verified live: 0.992→0.843 falling. RESTART-REQUIRED. Watch: first real `[climate] dominant=` ≠ integration_drive, first post-fix ignition → curiosity run → `world-question born`.
+11. **Three forgotten gates resolved** (docs/deferred_register.md is now the canonical gate ledger): §9 validation RAN and FAILED instructively (signal measures content-overconfidence, his failure mode is evasion; re-gated on factual ground truth n≥20); T2 Phase 2 RE-OPENED with evidence (~2,300 firehose-era identity syntheses = archive sediment, plausibly the gravity well's mass — founder wants DISCUSSION before any cleanup); climate edges deferred-pending-functioning-field.
+
+Docs: overview → 0.9.0 "the frontier mind", FRONT node + edges in both diagram copies. **Auditor retraction logged**: Gemini's "GPU telemetry → fatigue" was CORRECT (somatic.py reads nvidia-smi temp + latency → TELEMETRY_FATIGUE_BONUS); Claude's fabrication-flag retracted in auditor_briefing_gpt.md. Gemini's rev-29 inversion correction still stands.

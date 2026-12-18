@@ -13,9 +13,9 @@ is boxed? Compressed tuples where using some of the techniques in the pillars fr
 Indexed, boxed, llm assisted, compressed and multidimensional tuples?" And on the ghost index: "Maybe we
 can look into reviving this. We have the 1650s on ramses which might be useful for the llm part of it?"
 **Parent plans:** [cognitive_geometry](../plans/cognitive_geometry.md) (the beta roster, the realness
-test §5.3, the provenance law §0.4, the bundle §2.6), [geometry_tuple_index](geometry_tuple_index.md)
+test §5.3, the provenance law §0.4, the bundle §2.6), [geometry_tuple_index](../shelf/geometry_tuple_index.md)
 (the August index investigation: checkpointing, the P1 learned index, the pillar archaeology, the T-KGC
-quadruple), [golden_spiral_recall](golden_spiral_recall.md) (detail falls with radius: the read-side box),
+quadruple), [golden_spiral_recall](../shelf/golden_spiral_recall.md) (detail falls with radius: the read-side box),
 [dosed_coupling](dosed_coupling.md) (coupling tuples, cups, the no-standing-view law),
 [memory_as_a_service](memory_as_a_service.md) (the only door an LLM-assisted leg may stand behind),
 [../completed/ghost_tuple_index.md](../completed/ghost_tuple_index.md) (the 2026-08-16 verdict this plan
@@ -28,14 +28,20 @@ J-2542 (ghost reader or retire, founder call).
 
 ```plan-state
 stage: designed
-phase: Five lenses mapped over nine tuple families; two reads filed (J-2535, J-2536), one founder call open (J-2542); no build authorised
-verified: 2026-11-06
-evidence_read: 2026-10-30
-next: J-2536 join audit lands first (every lens inherits it); then the founder rules on sec 6's three questions; then Lens 1 Phase 0 (per-coordinate colour, shadow columns, no reader)
+phase: Five lenses mapped; J-3307 and J-3309 replays read (F-4782, F-5912); Lens 2 box script run (J-5297); D-1165 ruled keep the weave door closed; no build authorised
+verified: 2026-12-08
+evidence_read: 2026-12-08
+next: No Lens 1 build until a named reader wants per-coordinate origin or confidence (D-1341 defeater).
 cluster: 0
 ```
 
-## Current State — verified 2026-11-06
+## Current State — verified 2026-12-08
+
+- **2026-12-08** (F-6714): J-5763 reviewed the R1 census (F-6712): D-1341 (claude) rules no Phase 0 columns and no new code; origin is derived at read from source/stamp when a first reader exists; cache age is not worth storing (F-6714). D-0510 unchanged.
+- **2026-11-30** (F-6247): Lens 2 offline place-session box script built (scripts/lens2_place_session_box.py) and run: place flags reliable (0 of 201,573 disagree), boxes SOLID on slow coordinates (moon, fire, weather, tide) but BRANCH on cat_at, affect, sun; 90.7 percent of recalls sit inside a box; no recall needs all core coords SOLID. Box is a place-and-weather summary, not a full answer.
+
+- **2026-11-30** (F-5999): J-2618 read (F-5999): 30 days of cue_hash rides give the weave cache miss ceiling. Ask-level exact repeat: follow 2.9%, curiosity 74.6%, dream 67.9%, pursuits 60.7%, pooled 26.3%. A 24h exact cache would save a lot on curiosity/dream/pursuits but almost nothing on follow, which is 68% of asks and 97% of misses (about 198 of 220 asks/day). Feeds D-0511: the exact tier alone does not hold the 1650 call rate near the 77/day lifetime pace for follow.
+- **2026-11-21** (F-5317): J-2618: per-loop cue repetition read. 69 percent of rides repeat a cue seen in prior 24h; expansion-cache miss ceiling ~228/day (follow 203) vs ~77 asks/day lifetime pace. Feeds D-0511 Lens 4.
 
 - **2026-11-06** (F-4094): 2026-11-06: the J-2536 join audit's 'double census calls for one thought, not further characterised' (docs/lab/tuple_join_integrity_2026-10-31.md line 111) is now characterised by F-4078 (UDMS Argon-audit follow-up): a stamp row from store.py:1080 plus the idle row, 40,795 twins on the live file. Every lens in this plan that counts idle rows inherits it; J-3455 holds the canonical-row ruling.
 - **2026-10-31**: J-2590 BUILT (e1343f98): ride rows carry cue_hash + slots_filled, restart-gated, no reader. The sec 4 step 5 precondition (cue repetition per loop) becomes readable >=14 live days after the next boot; D-0511 still gates any weave code.

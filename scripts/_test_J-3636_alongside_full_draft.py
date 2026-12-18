@@ -7,6 +7,7 @@ from core import decomposed_critic as dc
 assert Path(dc.__file__).resolve().is_relative_to(Path(core.__file__).resolve().parent.parent)
 tmp = Path(tempfile.mkdtemp()) / "alongside.jsonl"
 dc._ALONGSIDE = tmp
+dc.SHADOW_ALONGSIDE_ON = True   # J-5934: test the logger itself; it ships paused
 async def fake(*a, **k):
     return {"approved": True, "violations": [], "requested_modes": [], "judge_ok": True, "error": None}
 dc.evaluate = fake

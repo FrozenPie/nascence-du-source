@@ -65,6 +65,8 @@ machinery. Full account: docs/plans/t4_watershed.md, "THE DELIBERATIVE JUDGE" se
 """
 from __future__ import annotations
 
+from core.gauge_lines import hide_in_payload as _hide_in_payload
+from core import prompt_call_provenance as _pcp   # J-6157: hash-only row per raw send
 import json
 import logging
 import time
@@ -109,7 +111,8 @@ async def _call(session, url: str, system: str, user: str, max_tokens: int = 300
                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                "options": {"temperature": 0.0, "num_predict": max_tokens}}
     try:
-        async with _tel_lat.raw_http_latency(url, payload.get("model", "judge")), session.post(url + "/api/chat", json=payload,
+        _pcp.observe_payload(payload, url)
+        async with _tel_lat.raw_http_latency(url, payload.get("model", "judge")), session.post(url + "/api/chat", json=_hide_in_payload(payload),
                                 timeout=aiohttp.ClientTimeout(total=timeout)) as resp:
             resp.raise_for_status()
             data = await resp.json()

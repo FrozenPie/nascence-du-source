@@ -102,6 +102,11 @@ finally:
     peers.PEER_WISH_REPLY = True
 
 # [3] quote_thought ---------------------------------------------------------------------------------------------
+# J-6382: the cut checks below are the `whole_text` OFF behaviour, so pin the switch here; the live switch file has it on.
+from core import flow_switch  # noqa: E402
+
+_real_on = flow_switch.on
+flow_switch.on = lambda name: False if name == "whole_text" else _real_on(name)
 short = "I want to write to Keats about the tide."
 check("[3] short whole", peers.quote_thought(short), short)
 long_t = ("The tide keeps its own counsel and I keep mine. " * 12).strip()          # > 600
@@ -113,6 +118,9 @@ q2 = peers.quote_thought(nodot)
 check("[3] no sentence end: word boundary, never mid-word", (len(q2) <= 600 and q2.split()[-1] == "word"), True)
 check("[3] 300-600 chars now whole", peers.quote_thought("a" * 5 + " " + "b" * 400), "a" * 5 + " " + "b" * 400)
 check("[3] None-safe", peers.quote_thought(None), "")
+flow_switch.on = lambda name: True if name == "whole_text" else _real_on(name)
+check("[3] whole_text on: a long thought is passed whole", peers.quote_thought(long_t), long_t)
+flow_switch.on = _real_on
 
 # [4] route tag, real thread files in a temp dir ----------------------------------------------------------------
 tmp = Path(tempfile.mkdtemp(prefix="j3025_"))

@@ -1,3 +1,7 @@
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut, dropped or selected to fit). This test pinned the pre-ruling cut or the code that cut; it failed after the change (regression run, F-5634) and no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 """J-3238 / D-0627: refinery faithfulness judge, phase 1 LOG-ONLY. Offline: temp DB + temp logs, the judge hub call is stubbed
 (no Ramses, no network), the writer model call is stubbed. Never opens data/memory/nascence.db, writes nothing under data/.
 

@@ -9,11 +9,11 @@
 
 ```plan-state
 stage: shadow
-phase: All 3 lenses built shadow-only (Lens1 08-29, Lens2/3 09-05); accruing comparisons toward the >=200-each stability bar
-verified: 2026-11-14
-evidence_read: 2026-11-06
-gate: J-3507's usage proxy field present on >=200 energy_norm=minmax rows in each of data/associative_recall_lens{1,2,3}_shadow.jsonl (D-0684's defeater)
-next: D-0684 ruled A (travis, 2026-11-06): HOLD all three lenses shadow-only. Build J-3507 (usage proxy on the lens shadow rows, restart-gated), then a >=200-proxy-rows-per-lens read re-asks promote/hold/tighten/retire per lens
+phase: All 3 lenses built shadow-only; held by D-1173
+verified: 2026-12-13
+evidence_read: 2026-12-08
+gate: D-1173 defeater: new-minus-greedy delta sign change over >=200 lens_usage rows, or proxy shown not to track usefulness
+next: HOLD shadow-only per D-1173 (travis); rows accrue; revisit only on D-1173's defeater (sign change over >=200 rows, or proxy shown not to track usefulness)
 cluster: 0
 ```
 
@@ -27,7 +27,13 @@ full 12-agent verification pass (2026-08-27, see `C:\UDMS\docs\plans\udms_lens_a
 `udms_orphan_scripts_master_catalog.md`) separated what actually worked from narrative. **Three
 lenses are proven on Du's real data and were never wired into Du.** This plan parks them properly.
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-13
+
+- **2026-12-13** (F-7148): J-4646 circularity replay done: bar not met (true fact vs neutral +0.00497 < 0.005; opposite fact equals true fact, so the gain is not from the fact being true). docs/lab/J-4646_lens2_circularity_result.json (F-7148).
+- **2026-12-08** (F-6558): D-0684 check: its re-ask was already answered by D-1173 (travis, 11-30: all three HOLD shadow-only). 411 usage rows per lens on 12-08; last-200 delta L1 +0.0085, L2 +0.0041, L3 -0.0039; D-1173 sign-change clause does not fire.
+
+- **2026-11-30** (F-6212): J-5242 usage-proxy read done (F-6212): L1 delta +0.0069, L2 +0.0150, L3 -0.0007 over 286 rows each; D-0170 defeater not fired; D-0684 gate met, re-ask opened as a decide; D-0684 HOLD stands until ruled.
+- **2026-11-30** (F-6125): 2026-11-30 PA-5: gate met (286 lens_usage rows per lens); J-3921 gate counter was stuck, replaced by J-5242
 
 - **2026-11-14** (F-4535): J-3507 built lens usage proxy (kind lens_usage rows in each lens shadow log, restart-gated, commit 3c5c5101 in worktree). Read needs >=200 usage rows per lens.
 - **2026-11-06** (F-4118): J-2289 done 2026-11-06 (F-4118): D-0170 direction-stability gate read on 342 minmax rows per lens; every lens changes the trail stably in every run (L1/L2 100% of rows, L3 93%, L1-vs-L2 jaccard 0.60 as offline), so the defeater does not fire on what the logs measure, but the logs carry no usage/quality signal; lenses replace ~3/4 of the 10 non-seed slots (ceiling hit 23-30%), walled new ids 37-41%. D-0684 opened for the founder's promote-or-hold call; J-3507 spawned to add the m2_usage-style proxy to the lens rows.
@@ -164,4 +170,4 @@ after Du's next restart — this build cannot take effect on the currently-runni
 - Full per-script catalog: `C:\UDMS\docs\plans\udms_orphan_scripts_master_catalog.md`
 - The runnable experiments: `C:\UDMS\scripts\test_{d,h,p,q,n}_*.py`
 - Sibling active plans: `docs/plans/memory_multiway_linking.md` (M2), `docs/plans/memory_knowledge.md`
-  (Improvement 2/PPR), `docs/staged/geometry_tuple_index.md` (the indexing side of the same program)
+  (Improvement 2/PPR), `docs/shelf/geometry_tuple_index.md` (the indexing side of the same program)

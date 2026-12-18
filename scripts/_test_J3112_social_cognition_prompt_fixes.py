@@ -83,7 +83,7 @@ check("plan line no longer says 'No new rows until Travis talks to Du again.' as
       and "J-3112" in plan)
 
 # ---- 4. PROMPT_V bumped; v3 rows readable and never pooled with the default
-check("PROMPT_V bumped to 5 (v3 text changed)", S.PROMPT_V == 5 and S.PROMPT_V4 == 4)
+check("PROMPT_V past 5 (J-5141: whole text is v7)", S.PROMPT_V == 7 and S.PROMPT_V4 == 4)
 with tempfile.TemporaryDirectory() as td:
     log = pathlib.Path(td) / "scs.jsonl"
     rows = []
@@ -93,7 +93,7 @@ with tempfile.TemporaryDirectory() as td:
                      "lex_earlier_overlap": 0, "votes": {}})
     log.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
     check("status(prompt_v=3) still reads the v3 rows", S.status(log, prompt_v=3, conv_path=None)["scored"] == 2)
-    check("status() default reads only the v5 row (no pooling)", S.status(log, conv_path=None)["scored"] == 1)
+    check("status(prompt_v=5) reads only the v5 row (no pooling)", S.status(log, prompt_v=5, conv_path=None)["scored"] == 1)
 
 after = fp()
 leak = {k for k in set(before) | set(after) if before.get(k) != after.get(k)}

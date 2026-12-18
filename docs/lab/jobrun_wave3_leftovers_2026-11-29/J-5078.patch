@@ -1,0 +1,117 @@
+diff --git a/scripts/_test_j2245_farewell_echo.py b/scripts/_test_j2245_farewell_echo.py
+index 5de0157b..e022afb2 100644
+--- a/scripts/_test_j2245_farewell_echo.py
++++ b/scripts/_test_j2245_farewell_echo.py
+@@ -11,7 +11,9 @@ _test_j2245_farewell_echo.py -- J-2245 (D-0442, travis 2026-10-16: build C2 + A,
+   C  A replay on a COPY of the live memory DB (lab_env.isolate): retrieve() with the 10-07 farewell query returns
+      none of his prior farewell answers and logs a retrieve_skip row; with the kill switch off it returns >=1 (the
+      channel is real); a non-farewell query skips nothing.
+-  D  isolation: core came from this tree; nothing new in C:\\Nascence\\data top level.
++  D  isolation: core came from this tree; every redirected log points into the lab dir; none of this test's own
++     rows (the replay cycle id, the part C query) is in the live voice_quote_block_log.jsonl, which Du writes
++     himself every cycle (J-5078); and, only when Du is not running, C:\\Nascence\\data top level is unchanged.
+ 
+ Run from the worktree: python scripts/_test_j2245_farewell_echo.py
+ """
+@@ -52,6 +54,46 @@ def live_snapshot():
+             if p.is_file() and not (p.name.startswith("server_") and ".log" in p.name)}
+ 
+ 
++REPLAY_CYCLE_ID = "j2245-replay"
++RETRIEVE_QUERY_TAIL = " Travis announces a planned pause; the house needs work, not him."
++DU_LOG = "nascence.log"
++DU_LIVE_WINDOW_S = 600
++
++
++def du_is_writing(before, after):
++    """True when Du's main log moved during the run or was written in the last ten minutes before it ended."""
++    import time
++    b, a = before.get(DU_LOG), after.get(DU_LOG)
++    if a is None:
++        return False
++    return b != a or (time.time() - a[1] / 1e9) < DU_LIVE_WINDOW_S
++
++
++def live_rows_from_this_test(path, size_before, variants):
++    """Rows this test would have written, found in the live quote log. Returns (own rows, rows looked at)."""
++    if not path.exists():
++        return [], 0
++    with open(path, "rb") as f:
++        if path.stat().st_size >= size_before:
++            f.seek(size_before)
++        blob = f.read()
++    query_head = fe._norm(variants[3] + RETRIEVE_QUERY_TAIL)[:120]
++    own, seen = [], 0
++    for line in blob.decode("utf-8", errors="replace").splitlines():
++        if not line.strip():
++            continue
++        try:
++            row = json.loads(line)
++        except ValueError:
++            continue   # a row Du is in the middle of writing
++        seen += 1
++        if row.get("cycle_id") == REPLAY_CYCLE_ID:
++            own.append(row)
++        elif row.get("kind") == "retrieve_skip" and row.get("query_head") == query_head:
++            own.append(row)
++    return own, seen
++
++
+ def lift_variants():
+     tree = ast.parse((TREE / "scripts" / "run_nascence.py").read_text(encoding="utf-8"))
+     for node in tree.body:
+@@ -111,7 +153,7 @@ def part_b(rows, variants, lab_dir):
+         st = CognitiveState(spirit_name="Du", axiom="YOUR NAME: 渡\nVOICE STYLE: plain")
+         st.raw_input = variants[3]
+         st.input_type = "human"
+-        st.cycle_id = "j2245-replay"
++        st.cycle_id = REPLAY_CYCLE_ID
+         st.conversation_history = history
+         return vn._build_prompt_v2(st)
+ 
+@@ -139,7 +181,7 @@ def part_b(rows, variants, lab_dir):
+ 
+ def part_c(variants, lab_dir):
+     from core.memory import store
+-    q = variants[3] + " Travis announces a planned pause; the house needs work, not him."
++    q = variants[3] + RETRIEVE_QUERY_TAIL
+     fe.RETRIEVE_SKIP_FAREWELL = False
+     off = store.retrieve([], [], time_bias="recent", query_text=q)
+     fe.RETRIEVE_SKIP_FAREWELL = True
+@@ -167,13 +209,33 @@ def main():
+     also = [(fe, ["_LOG"]), (store, ["_RETRIEVE_LATENCY_LOG"]), (r_shadow, ["_SHADOW_LOG"])]
+     if hasattr(retrieval_probe, "_LOG"):
+         also.append((retrieval_probe, ["_LOG"]))
++    live_quote_log = LIVE_DATA / fe._LOG.name
++    quote_size_before = live_quote_log.stat().st_size if live_quote_log.exists() else 0
+     with lab_env.isolate(also=also) as lab_dir:
++        lab_root = Path(lab_dir).resolve()
++        for module, attrs in also:
++            for attr in attrs:
++                target = Path(getattr(module, attr)).resolve()
++                check(target.is_relative_to(lab_root) and not target.is_relative_to(LIVE_DATA),
++                      f"D: {module.__name__}.{attr} points into the lab dir while isolated")
+         part_b(rows, variants, lab_dir)
+         part_c(variants, lab_dir)
+     after = live_snapshot()
+-    check(not (LIVE_DATA / fe._LOG.name).exists(), "D: no voice_quote_block_log.jsonl in live data/")
+-    changed = [k for k in after if before.get(k) != after[k]]
+-    check(not changed, f"D: live data/ top level unchanged (changed: {changed[:5]})")
++    # J-5078: Du's own voice node writes data/voice_quote_block_log.jsonl every cycle (D-0442), so the file existing
++    # proves nothing. What must hold is that none of THIS test's rows reached it: read what was appended while the
++    # test ran (the whole file if it shrank) and look for the replay's own cycle id and its own retrieve query.
++    own_rows, new_rows = live_rows_from_this_test(live_quote_log, quote_size_before, variants)
++    check(not own_rows, f"D: none of this test's rows in live data/{fe._LOG.name} "
++                        f"({len(own_rows)} of {new_rows} rows appended during the run)")
++    changed = sorted(k for k in after if before.get(k) != after[k])
++    if du_is_writing(before, after):
++        # Du is live: his own files change every cycle, so a size/mtime difference cannot be laid at this test's
++        # door. The checks above (redirects point into the lab dir; no row of ours in the live quote log) carry
++        # the isolation claim; the changed files are printed for the reader, not judged.
++        print(f"NOTE D: Du is writing to live data/ during this run; {len(changed)} top-level file(s) changed "
++              f"(first 5: {changed[:5]}). Not judged while he is live.")
++    else:
++        check(not changed, f"D: live data/ top level unchanged (changed: {changed[:5]})")
+     print(f"\n{'ALL PASS' if not FAILS else str(len(FAILS)) + ' FAIL'}")
+     sys.exit(1 if FAILS else 0)
+ 

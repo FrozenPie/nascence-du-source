@@ -408,7 +408,7 @@ for key, r in sorted(ROWS.items()):
             if exp:
                 n_line += 1
                 quiet(res["line"] == exp, f"[{key}@{place}/{ph}] real line changed: {res['line'][:50]!r} != {exp[:50]!r}", bad1)
-                quiet(ev.get("outcome") == "sighting" and ev.get("line") == exp[:160] and ev.get("key") == key,
+                quiet(ev.get("outcome") == "sighting" and ev.get("line") == exp and ev.get("key") == key,
                       f"[{key}@{place}/{ph}] events row {ev}", bad1)
                 quiet(len(res["ledger"]) == 1 and res["ledger"][0].get("kind") == "sighting" and res["ledger"][0].get("key") == key,
                       f"[{key}@{place}/{ph}] a real sighting must credit exactly one ledger sighting: {res['ledger']}", bad1)
@@ -502,7 +502,7 @@ for key in ("gulls", "gannet", "kingfisher", "hedgehog", "rabbit", "reef_heron",
             n_shadow += 1
             ev = res["events"][0] if len(res["events"]) == 1 else {}
             quiet(res["line"] == "" and ev.get("kind") == "would_answer" and ev.get("outcome") == "sighting"
-                  and ev.get("line") == feat_line(r, ph, place)[:160] and res["ledger"] == [] and res["learn"] == 0 and res["note"] == 0
+                  and ev.get("line") == feat_line(r, ph, place) and res["ledger"] == [] and res["learn"] == 0 and res["note"] == 0
                   and res["state_after"].get("recent_sightings", {}) == res["state_before"].get("recent_sightings", {}),
                   f"[{key}@{place}/{ph}] shadow row {ev}", bad1e)
             quiet(set(ev) == {"kind", "key", "place", "target", "outcome", "activity", "visibility", "phase", "light", "adapt", "learned", "line"},

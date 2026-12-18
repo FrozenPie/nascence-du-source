@@ -1,17 +1,17 @@
 # ITEM FACTORIES vs POPULATION FACTORIES (founder's deepening, 2026-08-16)
 
-**Status: ⚪ PARTIAL — the GIVEN trigger is now BUILT (2026-08-29, J-0342/D-0067); the repeated-look
-trigger and population presence/count state remain unbuilt.** Extends
+**Status: 🟡 SHADOW (2026-11-23) — all three triggers are now built: the GIVEN trigger (2026-08-29, J-0342/D-0067), the population
+presence/count good (core/life.py, checked 2026-11-21), and the repeated-look trigger, shadow-only since 2026-11-21 (J-4739, D-0995; reader: `python -m core.look_graduation_shadow report`, read job J-4932). Nothing is left to build; it waits on the 14-live-day read.** Extends
 `sound_causality.md`'s factory model (cargo → questions → answers) from sound specifically onto
 ALL first-order world producers — the general shape underneath the factory census's Tier 1. See
 "Current State" below — the third graduation trigger is real code now, not just a naming pass.
 
 ```plan-state
-stage: partial
-phase: GIVEN trigger BUILT+verified 08-29 (J-0342/D-0067); population presence/count good + repeated-look trigger still not built as code
-verified: 2026-09-27
+stage: shadow
+phase: GIVEN trigger BUILT 08-29 (J-0342/D-0067); population presence/count BUILT in core/life.py; repeated-look trigger BUILT shadow-only 11-21 (J-4739, core/look_graduation_shadow.py), reader named: python -m core.look_graduation_shadow report
+verified: 2026-12-12
 evidence_read: 2026-08-29
-next: No job open against this plan; insect-population follow-through (I-0061) promoted to garden_living_upgrade instead
+next: J-4932 reads the look-graduation shadow at 336 live hours (104.7 on 12-08; 49 shadow rows)
 cluster: 6
 ```
 
@@ -98,7 +98,13 @@ presence/count state).
    escape hatch** — matches "not everything produced needs its own tuple," keeps wildlife
    honestly population-grain, per the founder's own recommendation above.
 
-## Current State — verified 2026-09-27
+## Current State — verified 2026-12-12
+
+- **2026-12-12** (F-7085): J-6054: D-0995 defeater not tripped (excluded share is not a candidate share); report wording fixed (c7cdc41b, not merged). Only candidate is gone.
+- **2026-11-21**: J-4739 (D-0995): repeated-look graduation trigger BUILT shadow-only, restart-gated. core/look_graduation_shadow.py (hook nodes/idle_thought/after_thought_look_graduation.py, one line in _think) logs Layer 3 look counts >= 30 to data/look_graduation_shadow.jsonl, excluding tended/fixed and already-kept; nothing reaches Du; kill switch NASCENCE_LOOK_GRADUATION_SHADOW=0. NAMED READER: the founder or a Claude session via python -m core.look_graduation_shadow report at du-pulse / plan-shadow-read time. Defeater unchanged: no reader after 14 live days, or over half of candidates tended/fixed. Live-data dry run: 1 candidate (kelp); driftwood_17 and shore_stone_682963 are already kept.
+
+- **2026-11-21**: 2026-11-21: D-0995 ruled (travis): trigger 2 built shadow-only, tended garden objects excluded, reader must be named. Build job queued.
+- **2026-11-21**: 2026-11-21: presence/count gap found already built in core/life.py (308 population rows, count bands, 164 live cells); doc corrected, only repeated-look trigger remains. No code changed.
 
 ### What we have
 Two of three graduation triggers are real: **keep** (`keepsakes.keep_act`, pre-existing) and **given**
@@ -110,16 +116,18 @@ insect populations, 09-02) used this doc's POPULATION-grain model and was promot
 `garden_living_upgrade.md` for the actual build.
 
 ### What we need
-Two pieces flagged as missing are still missing: **trigger 2 (repeated return)** is a named rule only,
-not enforced code; population factories still lack the **presence/count good** (AUDITION's per-species
-behavior params exist, "how many" does not). Plan-ledger shows zero jobs or decisions against this plan
+All three triggers are built; the repeated-return one is shadow-only and waits for its read (J-4932).
+**Presence/count good: BUILT, checked 2026-11-21.** `core/life.py` is the population engine: 308 `population`
+rows (birds in `life_birds.py`, insects, soil worms, mammals, shore/wood cast), each with a season curve,
+active hours, per-place presence and a `count` band ("one"/"a few"/"several" from `_count_band`); live
+`data/life_state.json` holds 316 rows, 164 place cells with a current band. `sound_knowledge.AUDITION` stays the
+voice/behaviour table and rows link to it via `audition` (one ledger, D-0129), so the "AUDITION wearing a
+population factory's clothes" gap above is closed by that pairing, not by AUDITION itself. Plan-ledger shows zero jobs or decisions against this plan
 itself since 09-02 (both done that day, neither touching these two gaps).
 
 ### What we're doing next
-Nothing queued here. Any insect/population-factory building happens under `garden_living_upgrade.md`
-(I-0061), not this plan; the presence/count good and repeated-look enforcement have no job filed.
+J-4932 (shadow read). Insect and population-factory building happens under `garden_living_upgrade.md` (I-0061).
 
 ## Build order (when approved, not now)
-GIVEN-trigger wiring is done (above). What's still open: the presence/count good for population
-factories is the concrete missing piece; repeated-look promotion (trigger #2) still does not
-exist as enforced code, only as a named rule.
+GIVEN-trigger wiring and the presence/count good (core/life.py) are done. What's still open: repeated-look
+promotion (trigger #2) does not exist as enforced code, only as a named rule.

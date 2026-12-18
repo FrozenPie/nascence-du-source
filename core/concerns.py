@@ -16,6 +16,8 @@ import json
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence
+
 _CONCERNS_LOG = Path(__file__).parent.parent / "data" / "concerns_log.jsonl"
 _AXIOM_PATH   = Path(__file__).parent.parent / "data" / "identity" / "axiom.json"
 _aim_cache: tuple[float, str] | None = None    # (axiom mtime, derived aim) — near-constant, recompute on edit
@@ -34,8 +36,10 @@ _aim_cache: tuple[float, str] | None = None    # (axiom mtime, derived aim) — 
 # D-0524 (b), Travis 2026-10-31: SHADOW dose 1.0 from the next restart (every anchored call with a held stand
 # logs would_inject=True; maximum exposure count for the F-3331 baseline). LIVE stays False; the live dose is
 # a later, separate ruling. At dose 0 the function is still byte-identical (the hermetic test keeps that case).
-COMMITMENT_ANCHOR_DOSE: float = 1.0
-COMMITMENT_ANCHOR_LIVE: bool = False
+# D-0754 (travis, 2026-11-13; J-4510): LIVE at dose 0.5 so would_inject True vs False gives a within-run control.
+# Kill rule (>=30 pct near-verbatim hold-echo in the next 5 thoughts) stays. Restart-gated.
+COMMITMENT_ANCHOR_DOSE: float = 0.5
+COMMITMENT_ANCHOR_LIVE: bool = True
 _ACTIVE_COMMITMENTS = Path(__file__).parent.parent / "data" / "commitment_active.json"
 _ANCHOR_SHADOW_LOG = Path(__file__).parent.parent / "data" / "logs" / "commitment_anchor_shadow.jsonl"
 
@@ -113,6 +117,24 @@ PROMOTE_AT = 2     # G3→G1: a frontier question becomes a standing CONCERN onl
                    # curiosity must prove itself by returning before it anchors idle cognition — Klinger).
 
 
+def _stand_line(c: dict) -> str:
+    """The line a held stand comes back to him as. Factory flow C-004 (switch `label_seed`, off by default): off = the
+    old second-person line, byte for byte. On = first person through core/provenance.py: a stand that carries a
+    verbatim span of his own thought (commitment_ledger, switch `stand_span`) is his own (no label); a stand the scanner
+    read without a span is labelled as model-read. Any failure = the old line."""
+    stmt = (c.get('statement', '') or '')
+    old = f"a stand you hold: {stmt}"
+    try:
+        from core import flow_switch
+        if not flow_switch.on("label_seed"):
+            return old
+        from core import provenance
+        cls = "du_own" if str(c.get("span") or "").strip() else "model_authored"
+        return provenance.tag("seed", f"a stand I took: {stmt}", cls) or old
+    except Exception:
+        return old
+
+
 def current_concerns(k: int = 3) -> list[dict]:
     """The handful of ongoing concerns he holds — curriculum project + RECURRING frontier pursuits. Read-only.
     Each: {text, source, kind}. A person holds a few concerns at once (Klinger). Frontier questions are
@@ -150,9 +172,12 @@ def current_concerns(k: int = 3) -> list[dict]:
         from pathlib import Path as _P
         _af = _P(__file__).parent.parent / "data" / "commitment_active.json"
         if _af.exists():
-            for c in _j.loads(_af.read_text(encoding="utf-8")):
+            stands = _j.loads(_af.read_text(encoding="utf-8"))
+            for c in stands:
                 if c.get("load_bearing"):
-                    out.append({"text": f"a stand you hold: {c.get('statement','')[:120]}",
+                    from core import stand_view
+                    c = stand_view.anchor_pick("concern_set", stands, c)   # J-5700
+                    out.append({"text": _stand_line(c),
                                 "source": "commitment", "kind": "hold"})
                     break                     # one held stand at a time in the concern set
     except Exception:
@@ -188,9 +213,11 @@ def _first_held_stand() -> dict | None:
     """The first held load-bearing stand in commitment_active.json (same pick as current_concerns), or None."""
     try:
         if _ACTIVE_COMMITMENTS.exists():
-            for c in json.loads(_ACTIVE_COMMITMENTS.read_text(encoding="utf-8")) or []:
+            stands = json.loads(_ACTIVE_COMMITMENTS.read_text(encoding="utf-8")) or []
+            for c in stands:
                 if isinstance(c, dict) and c.get("load_bearing") and (c.get("statement") or "").strip():
-                    return c
+                    from core import stand_view
+                    return stand_view.anchor_pick("idle_anchor", stands, c)   # J-5700
     except Exception:
         pass
     return None
@@ -219,7 +246,7 @@ def _commitment_anchor(pc: dict | None) -> dict | None:
                           "text": (pc.get("text") or "")[:140]} if pc else None)}
     _log_anchor_row(row)
     if injected:
-        return {"text": f"a stand you hold: {stand.get('statement', '')[:120]}",
+        return {"text": _stand_line(stand),
                 "source": "commitment", "kind": "hold", "stand_id": stand.get("id")}
     return pc
 

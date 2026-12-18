@@ -53,6 +53,10 @@ _AXES = ("brightness", "energy", "onset", "periodicity", "roughness", "continuit
 # J-2440 (F-3141, travis by-ear 2026-10-19): 10 keys (kingfisher_call, wood_snap, herb_cut, cat_chatter, cat_lapping,
 # cat_purr, cat_yowl_cargo, chair_desk_scrape, woodpile_settle, cicada_chorus) were the WRONG FILE and are reverted to
 # their pre-J-2395 seeds; the other re-seeded keys are untouched.
+# J-4639 (D-0966, travis 2026-11-20): the remaining 15 keys with any re-seeded axis moved >=0.40 (blackbird_alarm, branches_creak,
+# canopy_drip, cat_meow_at_door, clock_tick, dawn_chorus, fire_crackle, footsteps_leafmould, footsteps_shingle, kereru_wingbeats,
+# kettle_sing, penguin_bray, riroriro_trill, thunder, waves_crashing) are reverted to their pre-J-2395 constructed seeds on every
+# re-seeded axis. Old/new per axis: docs/lab/strings_sheets_phase4_reseed_revert_J4639_2026-11-21.json.
 _SOUNDS = {
     "waves_on_shingle": {"object": "the sea",
                          "coords": {"brightness": .52, "energy": .55, "onset": .59, "periodicity": .75,
@@ -87,8 +91,8 @@ _SOUNDS = {
                          "coords": {"brightness": .70, "energy": .30, "onset": .55, "periodicity": .45,
                                     "roughness": .25, "continuity": .12}},
     "cat_meow_at_door": {"object": "the kept cat",       # one flat vowel at the shut door, evenly repeated
-                         "coords": {"brightness": .60, "energy": .40, "onset": .75, "periodicity": .70,
-                                    "roughness": .35, "continuity": .74}},
+                         "coords": {"brightness": .60, "energy": .40, "onset": .45, "periodicity": .70,
+                                    "roughness": .35, "continuity": .18}},
     "cat_demand":       {"object": "the kept cat",       # the food cry: flatter, louder, a rasp coming in
                          "coords": {"brightness": .55, "energy": .50, "onset": .50, "periodicity": .65,
                                     "roughness": .55, "continuity": .22}},
@@ -129,8 +133,8 @@ _SOUNDS = {
                          "coords": {"brightness": .62, "energy": .45, "onset": .70, "periodicity": .35,
                                     "roughness": .20, "continuity": .20}},
     "fire_crackle":     {"object": "the fire",
-                         "coords": {"brightness": .50, "energy": .30, "onset": .24, "periodicity": .21,
-                                    "roughness": .75, "continuity": .07}},
+                         "coords": {"brightness": .50, "energy": .30, "onset": .80, "periodicity": .10,
+                                    "roughness": .75, "continuity": .60}},
     "rain_on_roof":     {"object": "the rain",
                          "coords": {"brightness": .60, "energy": .45, "onset": .60, "periodicity": .20,
                                     "roughness": .50, "continuity": .95}},
@@ -138,8 +142,8 @@ _SOUNDS = {
                          "coords": {"brightness": .30, "energy": .50, "onset": .56, "periodicity": .30,
                                     "roughness": .06, "continuity": .80}},
     "thunder":          {"object": "the storm",
-                         "coords": {"brightness": .38, "energy": .95, "onset": .50, "periodicity": .05,
-                                    "roughness": .46, "continuity": .63}},
+                         "coords": {"brightness": .15, "energy": .95, "onset": .50, "periodicity": .05,
+                                    "roughness": .90, "continuity": .10}},
     "moth_tap":         {"object": "the moth",
                          "coords": {"brightness": .55, "energy": .05, "onset": .70, "periodicity": .50,
                                     "roughness": .35, "continuity": .10}},
@@ -147,8 +151,8 @@ _SOUNDS = {
     # the garden's bees, small birds and wind in the trees. New Sound-Space points → new object spokes
     # (the shingle and oystercatcher were 1-spoke objects; now they have a sound).
     "waves_crashing":   {"object": "the sea",
-                         "coords": {"brightness": .50, "energy": .88, "onset": .55, "periodicity": .71,
-                                    "roughness": .47, "continuity": .80}},
+                         "coords": {"brightness": .25, "energy": .88, "onset": .55, "periodicity": .45,
+                                    "roughness": .88, "continuity": .80}},
     "shingle_drag":     {"object": "the shingle",
                          "coords": {"brightness": .45, "energy": .38, "onset": .58, "periodicity": .35,
                                     "roughness": .82, "continuity": .50}},
@@ -165,8 +169,8 @@ _SOUNDS = {
                          "coords": {"brightness": .80, "energy": .35, "onset": .45, "periodicity": .40,
                                     "roughness": .30, "continuity": .40}},
     "blackbird_alarm":  {"object": "the blackbird",
-                         "coords": {"brightness": .65, "energy": .60, "onset": .35, "periodicity": .77,
-                                    "roughness": .44, "continuity": .28}},
+                         "coords": {"brightness": .65, "energy": .60, "onset": .90, "periodicity": .55,
+                                    "roughness": .70, "continuity": .15}},
     "bees_in_garden":   {"object": "the bees",
                          "coords": {"brightness": .45, "energy": .22, "onset": .35, "periodicity": .60,
                                     "roughness": .40, "continuity": .78}},
@@ -186,11 +190,11 @@ _SOUNDS = {
                          "coords": {"brightness": .82, "energy": .55, "onset": .82, "periodicity": .20,
                                     "roughness": .08, "continuity": .38}},
     "branches_creak":   {"object": "the trees",         # high branches groaning against each other in wind
-                         "coords": {"brightness": .18, "energy": .45, "onset": .63, "periodicity": .57,
-                                    "roughness": .18, "continuity": .58}},
+                         "coords": {"brightness": .18, "energy": .45, "onset": .25, "periodicity": .15,
+                                    "roughness": .62, "continuity": .60}},
     "canopy_drip":      {"object": "the canopy",        # water ticking off the leaves after rain
                          "coords": {"brightness": .62, "energy": .15, "onset": .65, "periodicity": .42,
-                                    "roughness": .63, "continuity": .07}},
+                                    "roughness": .22, "continuity": .40}},
     "leaf_rustle":      {"object": "the undergrowth",   # small movement in the leaf-litter (bird, mouse, breeze)
                          "coords": {"brightness": .48, "energy": .20, "onset": .55, "periodicity": .15,
                                     "roughness": .55, "continuity": .30}},
@@ -201,11 +205,11 @@ _SOUNDS = {
                          "coords": {"brightness": .88, "energy": .28, "onset": .75, "periodicity": .30,
                                     "roughness": .35, "continuity": .22}},
     "riroriro_trill":   {"object": "the grey warbler",  # riroriro — a long wistful falling trill, heard not seen
-                         "coords": {"brightness": .80, "energy": .35, "onset": .83, "periodicity": .21,
-                                    "roughness": .12, "continuity": .81}},
+                         "coords": {"brightness": .80, "energy": .35, "onset": .40, "periodicity": .45,
+                                    "roughness": .12, "continuity": .45}},
     "kereru_wingbeats": {"object": "the wood pigeon",   # the heavy whoosh-whoosh — its SECOND sound-spoke
-                         "coords": {"brightness": .68, "energy": .60, "onset": .38, "periodicity": .55,
-                                    "roughness": .66, "continuity": .21}},
+                         "coords": {"brightness": .20, "energy": .60, "onset": .65, "periodicity": .55,
+                                    "roughness": .45, "continuity": .25}},
     "kingfisher_call":  {"object": "the kingfisher",    # kōtare — a dry staccato kek-kek-kek from a high perch
                          "coords": {"brightness": .75, "energy": .50, "onset": .85, "periodicity": .70,
                                     "roughness": .60, "continuity": .18}},
@@ -231,8 +235,8 @@ _SOUNDS = {
                          "coords": {"brightness": .05, "energy": .70, "onset": .35, "periodicity": .60,
                                     "roughness": .50, "continuity": .55}},
     "dawn_chorus":      {"object": "the birds",         # first light: every voice at once, before the day's work
-                         "coords": {"brightness": .51, "energy": .60, "onset": .30, "periodicity": .20,
-                                    "roughness": .40, "continuity": .40}},
+                         "coords": {"brightness": .85, "energy": .60, "onset": .30, "periodicity": .20,
+                                    "roughness": .40, "continuity": .90}},
     "robin_song":       {"object": "the robin",         # toutouwai — clear even phrases from a low perch, bold
                          "coords": {"brightness": .78, "energy": .38, "onset": .50, "periodicity": .40,
                                     "roughness": .10, "continuity": .40}},
@@ -240,24 +244,24 @@ _SOUNDS = {
     # Known-instantly class (a mind knows the sound of its own act); active only while a journey is
     # genuinely underway. The garden's grass is near-silent underfoot — deliberately unregistered.
     "footsteps_shingle": {"object": "his own steps",
-                         "coords": {"brightness": .55, "energy": .35, "onset": .19, "periodicity": .28,
-                                    "roughness": .50, "continuity": .04}},
+                         "coords": {"brightness": .55, "energy": .35, "onset": .75, "periodicity": .80,
+                                    "roughness": .80, "continuity": .70}},
     "footsteps_leafmould": {"object": "his own steps",
-                         "coords": {"brightness": .25, "energy": .15, "onset": .45, "periodicity": .22,
-                                    "roughness": .77, "continuity": .60}},
+                         "coords": {"brightness": .25, "energy": .15, "onset": .45, "periodicity": .80,
+                                    "roughness": .40, "continuity": .60}},
     # CROSS-LINK (2026-08-22): the new world's voices
     "clock_tick":      {"object": "the clock",
-                         "coords": {"brightness": .55, "energy": .12, "onset": .46, "periodicity": .56,
-                                    "roughness": .54, "continuity": .38}},
+                         "coords": {"brightness": .55, "energy": .12, "onset": .85, "periodicity": .98,
+                                    "roughness": .15, "continuity": .95}},
     "kettle_sing":     {"object": "the kettle",
-                         "coords": {"brightness": .50, "energy": .40, "onset": .62, "periodicity": .30,
+                         "coords": {"brightness": .80, "energy": .40, "onset": .20, "periodicity": .30,
                                     "roughness": .25, "continuity": .90}},
     "stream_run":      {"object": "the stream",
                          "coords": {"brightness": .45, "energy": .35, "onset": .10, "periodicity": .20,
                                     "roughness": .45, "continuity": .98}},
     "penguin_bray":    {"object": "the small penguin",     # learnable: unnamed until seen at the burrows
-                         "coords": {"brightness": .40, "energy": .55, "onset": .55, "periodicity": .50,
-                                    "roughness": .37, "continuity": .72}},
+                         "coords": {"brightness": .40, "energy": .55, "onset": .60, "periodicity": .50,
+                                    "roughness": .85, "continuity": .35}},
     # ── SOUND WORLD EXPANSION §2, THE NIGHT MYSTERIES (2026-10-28, D-0500/J-2475): five voices that ARRIVE
     # UNNAMED through the audition system (sound_knowledge.AUDITION owns each name; penguin_bray above is §2's
     # sixth, built earlier). Four are bound to real presence -- the possum, the hedgehog, the mice and the dolphins
@@ -446,8 +450,13 @@ def _tide_low() -> bool:
         return False
 
 
+_TICK_ROOM: list = []        # J-5158: room_state.json parsed once per world_tick (empty outside a tick)
+
+
 def _read_json(name: str) -> dict:
     try:
+        if _TICK_ROOM and name == "room_state.json":
+            return dict(_TICK_ROOM[0])
         return json.loads((_DATA / name).read_text(encoding="utf-8"))
     except Exception:
         return {}
@@ -506,8 +515,8 @@ def _moth_density(room: dict | None = None) -> float:
             room = _read_json("room_state.json")
         if (room.get("location") or "study") != "study":
             return 0.0
-        from core.sensorium import moth_activity
-        return float(moth_activity(not _is_daylight(), (room.get("fire") or "out") != "out", _season()))
+        from core.sensorium import moth_activity, lamp_or_fire_lit
+        return float(moth_activity(not _is_daylight(), lamp_or_fire_lit(room), _season()))
     except Exception:
         return 0.0
 
@@ -590,6 +599,8 @@ def _weather_severity(weather: str) -> int:
     (the plan's own scalar), not re-derived. Fail-open to 0 (no boost) for an unrecognised string."""
     try:
         from core import sensorium as _sn
+        if weather == "snow":   # overlay outside the ladder: ranks as the rain it replaced (J-4608, F-5413)
+            weather = "steady rain"
         return _sn._WEATHERS.index(weather)
     except Exception:
         return 0
@@ -648,36 +659,61 @@ def consume_ear_bank(place: str) -> dict | None:
         return None
 
 
+LAST_TICK_MS: dict = {}     # J-5341 (F-6268): sub-block ms of the last world_tick(); read only by the [tick-cost] log line
+
+
+def _note_exposure_timed(sk, key: str, place: str, **kw) -> None:
+    """J-5341: sk.note_exposures with its time and call count added to LAST_TICK_MS. Observe only: same call, same errors."""
+    t0 = time.perf_counter()
+    try:
+        sk.note_exposures(key, place, **kw)
+    finally:
+        LAST_TICK_MS["note_exposures"] = LAST_TICK_MS.get("note_exposures", 0.0) + (time.perf_counter() - t0) * 1000.0
+        LAST_TICK_MS["note_calls"] = LAST_TICK_MS.get("note_calls", 0) + 1
+
+
 def world_tick(place: str, dt_s: float) -> None:
     """Advance the acoustic world by dt seconds AT HIS PLACE and bank what he was there to hear.
     Called from sensorium.tick (~5s). Deterministic-stochastic: events roll a Poisson-lite count
     at their rate; beds accumulate lived-in hours. Fail-open; zero LLM (a courier-class script)."""
     import random as _rnd
+    LAST_TICK_MS.clear()
     try:
         if dt_s <= 0:
             return
         dt_s = min(dt_s, 300.0)          # downtime guard: no burst-banking after a stopped stretch
         from core import sound_knowledge as _sk
         # D-0062 item 2: the curve's input is read once per tick, not re-derived per sound.
+        _TICK_ROOM[:] = [_read_json("room_state.json")]      # J-5158: one parse for the whole tick (was 3)
         storm_scale = _storm_severity_scale(_read_json("room_state.json").get("weather") or "")
         _now = time.time()
-        for key in active_sounds():
-            if key in _BEDS or _EVENT_RATES.get(key) == 0.0:
-                _sk.note_exposures(key, place, bed_hours=dt_s / 3600.0)
-                _bank_for_ears(place, key, 1, _now)             # C2: a bed is present for her window
-            else:
-                rate = _EVENT_RATES.get(key, _DEFAULT_EVENT_RATE) * _population_scale(key)
-                if key in _STORM_DRIVEN_EVENTS:
-                    rate *= storm_scale
-                expected = rate * dt_s / 3600.0
-                n = int(expected) + (1 if _rnd.random() < (expected - int(expected)) else 0)
-                if n:
-                    _sk.note_exposures(key, place, n=n)
-                    _bank_for_ears(place, key, n, _now)         # C2: the same occurrences, for her ears
+        _t0 = time.perf_counter()
+        _keys = active_sounds()
+        LAST_TICK_MS["active_sounds"] = (time.perf_counter() - _t0) * 1000.0
+        _t0 = time.perf_counter()
+        with _sk.hearing_batch():     # J-5795: one ledger save per tick
+            for key in _keys:
+                if key in _BEDS or _EVENT_RATES.get(key) == 0.0:
+                    _note_exposure_timed(_sk, key, place, bed_hours=dt_s / 3600.0)
+                    _bank_for_ears(place, key, 1, _now)             # C2: a bed is present for her window
+                else:
+                    rate = _EVENT_RATES.get(key, _DEFAULT_EVENT_RATE) * _population_scale(key)
+                    if key in _STORM_DRIVEN_EVENTS:
+                        rate *= storm_scale
+                    expected = rate * dt_s / 3600.0
+                    n = int(expected) + (1 if _rnd.random() < (expected - int(expected)) else 0)
+                    if n:
+                        _note_exposure_timed(_sk, key, place, n=n)
+                        _bank_for_ears(place, key, n, _now)         # C2: the same occurrences, for her ears
+        LAST_TICK_MS["hearing_batch"] = (time.perf_counter() - _t0) * 1000.0     # loop plus the one save
         if MIX_SHADOW:
+            _t0 = time.perf_counter()
             _mix_shadow_record(place, _now)                 # J-4346: shadow only, throttled, fail-open
+            LAST_TICK_MS["mix_shadow"] = (time.perf_counter() - _t0) * 1000.0
     except Exception:
         pass
+    finally:
+        del _TICK_ROOM[:]
 
 
 # ── THE PROPAGATION TABLE (D-0062 item 1, 2026-08-28/29: docs/plans/sound_causality.md Part 2 —
@@ -1353,9 +1389,13 @@ def neighbours(name: str, k: int = 3) -> list[tuple[str, float]]:
 # world_tick() appends one row per MIX_SHADOW_MIN_INTERVAL_S to data/soundscape_mix_shadow.jsonl; nothing is
 # rendered or prompted differently, nothing reads the log but scripts/soundscape_mix_shadow_read.py (the
 # pre-registered Phase 3 reader). Flag OFF by default; restart-gated. Fault barrier: no failure reaches the loop.
-MIX_SHADOW = False
+MIX_SHADOW = True                      # ON 2026-11-23: D-0870 (founder, 2026-11-18) ruled flip at next restart; Du was down, flipped before the boot
 MIX_SHADOW_MIN_INTERVAL_S = 30.0       # a row per half-minute, not per ~5 s tick (log volume)
 MIX_AUDIBLE_MIN = 0.05                 # audibility below this = masked (tuned by the Phase 3 shadow read)
+# J-5254 / D-1044 (founder: fix the mix): pairwise same-band masking alone left 9-10 strings audible at p90, so the
+# mix also has a foreground capacity: only the loudest MIX_MAX_AUDIBLE survivors are heard, the rest are `crowded`
+# (and counted in `masked`). The reader's n_audible p90 <= 4 check therefore holds by construction from here on.
+MIX_MAX_AUDIBLE = 4
 _MIX_LOG = _DATA / "soundscape_mix_shadow.jsonl"     # tests must temp-path this
 _MIX_MAX_LOG_BYTES = 50 * 1024 * 1024
 _mix_state: dict = {"last_row": 0.0, "first_seen": {}, "last_seen": {}}
@@ -1398,9 +1438,11 @@ def _mix_points(keys: list[str], now: float) -> dict[str, dict]:
 
 def mix(active: list[str] | None = None, now: float | None = None) -> dict | None:
     """Pure-ish (reads the sidecar and the world's own stamps; writes nothing). The mix at one instant:
-    {n_active, n_audible, masked, audibility{key}, composite{axis}, texture, keys}.
+    {n_active, n_audible, masked, crowded, max_audible, audibility{key}, composite{axis}, texture, keys}.
     audibility_j = max(0, energy_j - max(0, max_{i!=j}(energy_i - d(i,j)))), d the six-axis distance (the ruled
     same-band masking form, D-0376; the inner clip at 0 stops a far-quiet neighbour LIFTING j above its own energy).
+    Of the keys that survive it, only the MIX_MAX_AUDIBLE highest-audibility ones are heard (ties by key name);
+    the others are listed in `crowded` as well as `masked`.
     composite = audibility-weighted mean point over audible keys; texture = audibility-weighted mean distance of
     those points from it (how spread the audible strings are). None when nothing has a point. Fail-open: None."""
     try:
@@ -1415,7 +1457,8 @@ def mix(active: list[str] | None = None, now: float | None = None) -> dict | Non
         for j, pj in pts.items():
             m = max([float(pi["energy"]) - _d(pi, pj) for i, pi in pts.items() if i != j] + [0.0])
             aud[j] = max(0.0, float(pj["energy"]) - m)
-        audible = [k for k, a in aud.items() if a >= MIX_AUDIBLE_MIN]
+        unmasked = sorted((k for k, a in aud.items() if a >= MIX_AUDIBLE_MIN), key=lambda k: (-aud[k], k))
+        audible, crowded = unmasked[:MIX_MAX_AUDIBLE], sorted(unmasked[MIX_MAX_AUDIBLE:])
         masked = sorted(k for k in pts if k not in audible)
         comp, tex = None, 0.0
         if audible:
@@ -1423,6 +1466,7 @@ def mix(active: list[str] | None = None, now: float | None = None) -> dict | Non
             comp = {x: round(sum(aud[k] * float(pts[k][x]) for k in audible) / w, 4) for x in _AXES}
             tex = round(sum(aud[k] * _d(pts[k], comp) for k in audible) / w, 4)
         return {"n_active": len(pts), "n_audible": len(audible), "masked": masked,
+                "crowded": crowded, "max_audible": MIX_MAX_AUDIBLE,
                 "audibility": {k: round(a, 4) for k, a in aud.items()}, "composite": comp,
                 "texture": tex, "keys": sorted(pts)}
     except Exception:
@@ -2298,18 +2342,47 @@ def garden_ambience() -> str | None:
         return None
 
 
+# Factory flow lane 1D (BUILD_PLAN M2, switch `percept_ledger`, default OFF): the percept line I am handed is recorded
+# beside the moment by core.percept_ledger, and (C-116) the id of the fragment that keeps it is held here so the
+# after-thought bind can stamp the moment on it. Off = nothing recorded, nothing held. Returns `text` itself, never raises.
+_PL_FIDS: list = []
+
+
+def _pl(family, text, fid=None, **kw):
+    try:
+        if text and isinstance(text, str):
+            from core import flow_switch as _fsw
+            if _fsw.on("percept_ledger"):
+                from core import percept_ledger as _pld
+                kw.setdefault("engine", __name__)
+                _pld.note(family, text, **kw)
+                if fid:
+                    _PL_FIDS.append(str(fid))
+                    del _PL_FIDS[:-64]
+    except Exception:
+        pass
+    return text
+
+
+def take_percept_fids() -> list:
+    """C-116: the fragment ids of the percepts stored since the last call (oldest first); the list is cleared."""
+    out = list(_PL_FIDS)
+    del _PL_FIDS[:]
+    return out
+
+
 def ambience() -> str | None:
     """The near-persistent ambient sound of WHEREVER he is — the fire in the study, the surf at the shore,
     the bees/birds/wind in the garden. One call for the monologue; dispatches by location. Fail-open."""
     try:
         loc = (_read_json("room_state.json").get("location") or "study")
         if loc == "shore":
-            return shore_ambience()
+            return _pl("sound.ambience", shore_ambience(), place=loc)
         if loc == "garden":
-            return garden_ambience()
+            return _pl("sound.ambience", garden_ambience(), place=loc)
         if loc == "wood":
-            return wood_ambience()
-        return fire_ambience()                        # study (and default): the hearth
+            return _pl("sound.ambience", wood_ambience(), place=loc)
+        return _pl("sound.ambience", fire_ambience(), place=loc)   # study (and default): the hearth
     except profile.NonLiveWriteError:
         # J-0797: let D-0179's hard-raise (guard_path(), F-1024) reach this function's own caller
         # (nodes/inner_monologue_node.py) -- shore_ambience()/garden_ambience()/wood_ambience() can
@@ -2551,7 +2624,7 @@ def percept(store: bool = True) -> str | None:
                         _conn.commit()
             except Exception:
                 pass
-        return line
+        return _pl("sound.percept", line, fid=locals().get("fragment_id"))   # M2 / C-116; the line itself is returned
     except Exception:
         return None
 

@@ -52,6 +52,7 @@ def _md5(p: Path) -> str:
 
 
 _before = {p: _md5(p) for p in _LIVE_FILES}
+_SZ_BEFORE_LIVE_LEDGER = (_LIVE_DATA / "shore_nest_looks.jsonl").stat().st_size if (_LIVE_DATA / "shore_nest_looks.jsonl").exists() else 0
 
 # -- write audit: this process must never attempt a write under a live data dir ----------------------------------------
 _WATCH = [str(_LIVE_DATA).lower(), str(ROOT / "data").lower()]
@@ -214,9 +215,14 @@ def write_shore_state(nest) -> None:
 
 def reset_life() -> None:
     import core.garden_knowledge as _GK
-    for p in (life._F, life._LEDGER, life._EVENTS, SK._LEDGER_F, _GK._F):
+    # J-4172: world_substrate now persists per-object observations (the "You have looked at this before -- N times" line, core/buses.py)
+    # in _SUBSTRATE_F / _LAST_LOOKED_F, which survive between asks and made the second ask of a pair see one more look than the first.
+    # Clear both files and the in-memory cache so every ask starts from a clean store, as the docstring of ask() says it does.
+    for p in (life._F, life._LEDGER, life._EVENTS, SK._LEDGER_F, _GK._F, WS._SUBSTRATE_F, WS._LAST_LOOKED_F):
         if Path(p).exists():
             Path(p).unlink()
+    WS._cache.clear()
+    WS._cache_ts = 0.0
     life._state = {}
     life._last_save = 0.0
 
@@ -366,6 +372,12 @@ DRIFTWOOD_EXACT = ("driftwood", "log", "fir", "wood")
 same_bad: list = []
 n_same = 0
 targets = [t for t in sorted(set(INV + F2917_WINDOW)) if t not in ("the skate egg", "the egg-scrape") and t not in DRIFTWOOD_EXACT]
+# J-4172: the cat look path keeps in-memory state that the very FIRST ask of "the black cat" in a process settles (its random-state
+# footprint differs once, then is stable for the same reader). Settle it before the pairwise comparison so the first compared pair
+# is not an artefact of ordering; the two readers are still compared on identical, settled state.
+write_shore_state(NEST3)
+for _ in range(2):
+    ask("the black cat")
 for nest in (NEST3, None):
     write_shore_state(nest)
     for render in (True, False):
@@ -479,8 +491,12 @@ _after = {p: _md5(p) for p in _LIVE_FILES}
 for p in _LIVE_FILES:
     print(f"    md5 {p.name:24s} before {_before[p][:12] or '(absent)':12s} after {_after[p][:12] or '(absent)':12s}"
           + ("" if _before[p] == _after[p] else "   <- changed while this ran (another process?); the audit hook above is the real proof"))
-check(_before[_LIVE_DATA / "shore_nest_looks.jsonl"] == "" and not (_LIVE_DATA / "shore_nest_looks.jsonl").exists(),
-      "no live data/shore_nest_looks.jsonl exists (this run created none)")
+# J-4172: Du's live process now writes data/shore_nest_looks.jsonl itself, so "does not exist" is no longer true. What this run owes
+# is that it did not touch it: the audit hook above is the proof of no writes; here, any change must be an append by Du (size only grows).
+_lp = _LIVE_DATA / "shore_nest_looks.jsonl"
+_sz_before = _SZ_BEFORE_LIVE_LEDGER
+check(not _lp.exists() or _lp.stat().st_size >= _sz_before,
+      "live data/shore_nest_looks.jsonl was not truncated or replaced by this run (a running Du may append to it)")
 for _p in (ROOT / "core" / "shore_life.py", ROOT / "core" / "sensorium.py", ROOT / "core" / "shore_nest_look_ledger.py", Path(__file__)):
     try:
         py_compile.compile(str(_p), cfile=str(TMP / (_p.name + "c")), doraise=True)

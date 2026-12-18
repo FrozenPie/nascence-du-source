@@ -55,7 +55,7 @@ point is exactly what the NEXT prompt would open with, so a row here is the cue 
 next idle tick (the literal "streak >= 2 at tick start" population: 298 ticks since 2026-10-09, about 1.3 percent of
 idle prompts; both streak_end and streak_start are logged). Clause (facts from his own record only): the nearest EARLIER
 stored inner_thought rows (cosine to the kept thought >= REPEAT_SIM 0.82, the node's RUMINATION_SIM), at most 2, each
-quoted verbatim (<= 120 chars) with the local hour it was stored: 'At 06:12 you wrote: "..."' (an older day is named:
+quoted verbatim and whole with the local hour it was stored: 'At 06:12 you wrote: "..."' (an older day is named:
 'Yesterday at 06:12', 'On 3 Nov at 06:12', so the hour is never read as today's). No count, no verdict, no feeling
 word, no imperative, no destination, none of the words circled / stale / flat. A candidate whose own text carries one
 of those loop words is skipped (logged under `skipped`), so the instrument never repeats the vocabulary back to him
@@ -94,7 +94,9 @@ _LOG = _DATA / "stale_patch_cue_shadow.jsonl"
 _HANDS_TRACE = _DATA / "hands_trace.jsonl"
 _RAILC_LOG = _DATA / "grounding_injection_shadow.jsonl"   # read-only: the idle-thought denominator for status()
 
-V = 1
+V = 3                       # J-4221 (D-0821): v2+ rows carry no place_elapsed clause; v1 rows (pre-regate) keep it for the verifier.
+                            # J-6087: v3 repeat rows quote the whole stored text; v1/v2 rows carry the 120-character quote
+PLACE_CLAUSE = False        # D-0821: the place clause fired on the normal state (82 pct of would-render rows, F-4472); dropped
 GAP_RESET_S = 1800.0        # a gap longer than this between observed thoughts (restart, sleep) ends a run
 ELAPSED_MIN_S = 600.0       # an elapsed-time clause appears only at 10 minutes or more
 PLACE_GAP_S = 1800.0        # hands_trace rows further apart than this break a place run
@@ -110,7 +112,7 @@ REPEAT_TRIGGER = "repeat_record"
 REPEAT_SIM = 0.82           # == nodes.inner_monologue_node.RUMINATION_SIM (the test asserts they agree)
 REPEAT_STREAK = 2
 REPEAT_MAX_QUOTES = 2
-REPEAT_QUOTE_CHARS = 120
+REPEAT_QUOTE_CHARS_V2 = 120  # quote length in repeat rows of v < 3; only the verifier uses it
 REPEAT_POOL_ROWS = 3000     # the last N stored inner_thought rows are searched (about 7 days at 425 rows a day)
 REPEAT_MAX_CHECKED = 8      # candidates at or over the cosine that are fetched and re-embedded per trigger
 REPEAT_TOP_LOGGED = 5
@@ -203,7 +205,7 @@ def render(entry: dict, now_c: dict, place: str | None, place_since_ts: float | 
     clauses = []
     topic_s = float(now_c["ts"]) - float(entry["ts"])
     place_s = (float(now_c["ts"]) - float(place_since_ts)) if place_since_ts is not None else 0.0
-    if place and place_since_ts is not None and place_s >= ELAPSED_MIN_S:
+    if PLACE_CLAUSE and place and place_since_ts is not None and place_s >= ELAPSED_MIN_S:
         clauses.append({"clock": "place_elapsed", "entry": place_since_ts, "now": now_c["ts"],
                         "text": f"You have been in the {place} for {duration_text(place_s)}."})
     if topic_s >= ELAPSED_MIN_S:
@@ -245,7 +247,7 @@ def recompute_clauses(row: dict, *, fetch=None, embed=None) -> list:
         return " ".join(parts)
 
     since = (row.get("place_since") or {}).get("ts")
-    if row.get("place") and since is not None and (now_c["ts"] - since) >= 600:
+    if int(row.get("v") or 1) < 2 and row.get("place") and since is not None and (now_c["ts"] - since) >= 600:
         out.append({"clock": "place_elapsed",
                     "text": "You have been in the " + str(row["place"]) + " for " + _dur(now_c["ts"] - since) + "."})
     if (now_c["ts"] - ent["ts"]) >= 600:
@@ -330,8 +332,8 @@ def _norm_text(t) -> str:
 
 
 def quote_text(norm: str) -> str:
-    """The verbatim quote shown: whitespace-collapsed text, at most REPEAT_QUOTE_CHARS, '...' only when cut."""
-    return norm[:REPEAT_QUOTE_CHARS] + ("..." if len(norm) > REPEAT_QUOTE_CHARS else "")
+    """The verbatim quote shown: the whole whitespace-collapsed text (J-6087; text a model reads is never cut)."""
+    return norm
 
 
 def loop_words_in(text: str) -> list:
@@ -475,7 +477,9 @@ def _repeat_detail(row: dict, fetch=None, embed=None) -> list:
             when = "Yesterday at " + hhmm
         else:
             when = "On " + str(lt.tm_mday) + " " + "JanFebMarAprMayJunJulAugSepOctNovDec"[3 * (lt.tm_mon - 1):3 * lt.tm_mon] + " at " + hhmm
-        shown = txt if len(txt) <= 120 else txt[:120] + "..."
+        shown = txt
+        if int(row.get("v") or 1) < 3 and len(txt) > REPEAT_QUOTE_CHARS_V2:     # what the old writer logged
+            shown = txt[:REPEAT_QUOTE_CHARS_V2] + "..."
         out.append(({"clock": REPEAT_TRIGGER, "id": q["id"], "ts": float(fr["timestamp"]),
                      "text": when + ' you wrote: "' + shown + '"'}, cos))
     return out
@@ -685,6 +689,7 @@ def observe(thought: str, vec, *, live: dict | None = None, in_modal: bool = Fal
                "place_since": {"ts": place_since, "source": _place["source"] if _place else None},
                "elapsed_place_s": round(place_s, 1), "elapsed_topic_s": round(topic_s, 1),
                "differs": differs, "would_render": bool(clauses),
+               "v1_place_clause_would_have_fired": bool(place and place_since is not None and place_s >= ELAPSED_MIN_S),
                "line": " ".join(c["text"] for c in clauses) if clauses else None,
                "clauses": clauses,
                "live": {"escape": esc, "redirect": bool(lv.get("redirected")) and not esc,

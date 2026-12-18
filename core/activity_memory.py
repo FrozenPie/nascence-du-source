@@ -44,6 +44,15 @@ AFFECT_NOTE_GATE = 0.60        # a session this intense attaches a notable momen
 _MAX_NOTABLE = 8              # keep the attached list bounded
 
 
+def _sighting_shadow(action_type, target, fid, now) -> None:
+    """J-5226: one world-context row per deed (core/activity_sighting.py). Own try/except; never affects the record."""
+    try:
+        from core.activity_sighting import attempt_sighting_shadow
+        attempt_sighting_shadow(action_type, target, fid, now)
+    except Exception:
+        pass
+
+
 def _date(ts: float) -> str:
     return datetime.fromtimestamp(ts).strftime("%b %d")
 
@@ -70,12 +79,22 @@ def _summary(action_type: str, target: str, count: int, first_ts: float, last_ts
     return verbs.get(action_type, f"{action_type} {target} — {count} time(s), most recent {l}.")
 
 
+def _record_event_source(fid, event_id) -> None:
+    """Switch source_record (record only): the activity_events row of each time the deed was done."""
+    try:
+        from core import source_record as _srec
+        _srec.fragment(fid, [("activity_event", event_id)], writer="core.activity_memory.record_activity",
+                       source_kind="own_act")
+    except Exception:
+        pass
+
+
 def record(action_type: str, target: str, affect: dict | None = None) -> str | None:
     """One deliberate act happened. Create the general-event record, or UPDATE the existing
     one for this (action_type, target). Observe-only in Phase 0. Returns the fragment_id."""
     try:
         from core.memory.store import _connect, _embed, _vec_to_blob
-        target = (target or "").strip()[:80] or "(unspecified)"
+        target = (target or "").strip() or "(unspecified)"
         now = time.time()
 
         # affect peak (for the notable-moment gate) — highest tracked negative/arousal value
@@ -146,12 +165,14 @@ def record(action_type: str, target: str, affect: dict | None = None) -> str | N
                         "derived_from=? WHERE fragment_id=?",
                         (summary, _vec_to_blob(vec) if vec is not None else None, now,
                          json.dumps([m]), fid))
-                conn.execute(
+                _ev = conn.execute(
                     "INSERT INTO activity_events (ts, action_type, target, fragment_id) "
-                    "VALUES (?, ?, ?, ?)", (now, action_type, target, fid))
+                    "VALUES (?, ?, ?, ?)", (now, action_type, target, fid)).lastrowid
                 conn.commit()
                 logger.info("[activity] updated: %s '%s' (×%d)", action_type, target,
                             m["session_count"])
+                _record_event_source(fid, _ev)
+                _sighting_shadow(action_type, target, fid, now)   # J-5226 (D-1149): log-only world context, flag off by default
                 return fid
 
             # new general-event record
@@ -186,11 +207,13 @@ def record(action_type: str, target: str, affect: dict | None = None) -> str | N
                     "VALUES (?, ?, 'episodic', 0.6, 0.6, ?, ?, ?, 'action', ?, 1, 'procedural')",
                     (fid, summary, now, f"action {action_type} {target}",
                      _vec_to_blob(vec) if vec is not None else None, json.dumps([m])))
-            conn.execute(
+            _ev = conn.execute(
                 "INSERT INTO activity_events (ts, action_type, target, fragment_id) "
-                "VALUES (?, ?, ?, ?)", (now, action_type, target, fid))
+                "VALUES (?, ?, ?, ?)", (now, action_type, target, fid)).lastrowid
             conn.commit()
             logger.info("[activity] NEW general-event: %s '%s'", action_type, target)
+            _record_event_source(fid, _ev)
+            _sighting_shadow(action_type, target, fid, now)   # J-5226 (D-1149): log-only world context, flag off by default
             return fid
     except Exception as exc:
         logger.debug("[activity] record failed (non-fatal): %s", exc)

@@ -29,7 +29,7 @@ live_frag = ["You are a strict resolution judge for an internal tension ledger. 
              "Output ONLY valid JSON: {\"resolves\": true|false, \"why\": \"<one short clause>\"}"]
 assert all(f in src for f in live_frag)
 assert "".join(live_frag[:5]) + 'Output ONLY valid JSON: {"resolves": true|false, "why": "<one short clause>"}' == rp.SYS_LIVE
-assert 'f"TENSION: {label[:200]}\\n\\nTHOUGHT: {thought[:600]}\\n\\nDoes the thought resolve the tension?"' in src
+assert 'f"TENSION: {label}\\n\\nTHOUGHT: {thought}\\n\\nDoes the thought resolve the tension?"' in src   # whole since J-4961
 assert '"resolves"' in src and "GRANITE_CONSTANT_TIEBREAK_KEYS" in (ROOT / "core" / "judge_panel.py").read_text(encoding="utf-8")
 assert "resolves" in jp.GRANITE_CONSTANT_TIEBREAK_KEYS
 
@@ -73,8 +73,9 @@ with tempfile.TemporaryDirectory() as d:
     async def fake_ask(session, url, system, user, key, timeout=0, num_predict=0):
         return answers[url], "w", None, 0.1
 
-    orig = jp._ask
+    orig, seats = jp._ask, (jp.JUDGE_1, jp.JUDGE_2, jp.TIEBREAK)
     jp._ask = fake_ask
+    jp.JUDGE_1, jp.JUDGE_2, jp.TIEBREAK = "seat1", "seat2", "seat3"   # two voters: live may seat one hub twice
     try:
         for a1, a2, exp in [(True, True, (True, "agreed")), (False, False, (False, "agreed")),
                             (True, False, (None, "split_no_tiebreak")), (False, True, (None, "split_no_tiebreak"))]:
@@ -83,6 +84,7 @@ with tempfile.TemporaryDirectory() as d:
             assert (out["verdict"], out["how"]) == exp, (a1, a2, out)
     finally:
         jp._ask = orig
+        jp.JUDGE_1, jp.JUDGE_2, jp.TIEBREAK = seats
     assert (d / "jp.jsonl").exists()
 
 # 6. report: panel composition, scorer, flips
@@ -105,4 +107,18 @@ assert abs(rep.kappa(1, 1, 0, 2) - 0.5) < 1e-9
 lo, hi = rep.wilson(5, 10)
 assert 0.23 < lo < 0.25 and 0.75 < hi < 0.77
 assert rep.flips({"a": True, "b": True, "c": False}, {"a": False, "b": True, "c": True}, {"a": {"label": "R"}, "b": {"label": "S"}, "c": {"label": "S"}}) == (1, 0, 1, 0)
+
+# 7. J-5572: the v2 gold set is read from its own folder, sent whole, and V2/V3 skip the rows with no reliable tension id
+v2 = rp.DATA / "v2"
+g2 = rp.load_gold(v2)
+bad = [g for g in g2 if g["tension_id_reliable"] is False]
+assert len(g2) == 180 and len(bad) == 60 and set(rep.load_gold(v2)) == {g["gid"] for g in g2}
+assert rp.asks("V0", bad[0]) and not rp.asks("V2", bad[0]) and not rp.asks("V3", bad[0])
+assert rp.user_for("V0", r, True) == "TENSION: unresolved: asking the library\n\nTHOUGHT: " + "T" * 700 + "\n\nDoes the thought resolve the tension?"
+assert "- " + "A" * 300 + "\n" in rp.user_for("V2", r, True) and "\n- D" in rp.user_for("V2", r, True)
+kept = rep.reliable_only({("panel", "V0"): {"a": True, "b": True}, ("panel", "V2"): {"a": True, "b": True}},
+                         [{"gid": "a", "tension_id_reliable": False}, {"gid": "b"}])
+assert kept[("panel", "V2")] == {"b": True} == kept[("panel", "V0r")] and len(kept[("panel", "V0")]) == 2
+assert "gold:" in rep.report(v2) and "gold:" in rep.report()
+assert rp.DATA.name == "J-3048_data" and (rp.DATA / "replay_gemma.jsonl").exists()
 print("J-3048 test OK")

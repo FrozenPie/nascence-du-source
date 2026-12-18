@@ -1,3 +1,7 @@
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut, dropped or selected to fit). This test pinned the pre-ruling cut or the code that cut; it failed after the change (regression run, F-5634) and no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 """
 Offline test for J-1788 -- the observe-only per-cycle best-of-N pre-affect log (C.2 amygdala gate).
 No LLM, no hub, no live data: a stubbed (deterministic bag-of-words) embedder over a tiny synthetic

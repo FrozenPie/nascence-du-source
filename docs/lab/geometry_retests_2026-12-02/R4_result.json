@@ -1,0 +1,96 @@
+{
+ "queries": 600,
+ "heldout": 180,
+ "edges": 94632,
+ "edges_unflagged": 92352,
+ "control": {
+  "W_heldout": 0.436,
+  "spring_edges": 555,
+  "spring_not_at_1": 0
+ },
+ "arms": {
+  "primary": {
+   "pairs_reached": 35,
+   "hop_counts": {
+    "2": 31,
+    "4": 3,
+    "5": 1
+   },
+   "queries_vary": 32,
+   "heldout_vary": 7,
+   "heldout_W": 0.4361,
+   "heldout_WL": 0.4417,
+   "weights_sim_link": [
+    0.491,
+    0.061
+   ],
+   "WL_minus_W": {
+    "points": 0.56,
+    "ci95": [
+     0.0,
+     1.67
+    ]
+   },
+   "heldout_WR": 0.4328,
+   "WL_minus_WR": {
+    "points": 0.89,
+    "ci95": [
+     0.0,
+     2.25
+    ]
+   },
+   "rewired_pairs_reached_mean": 80.6
+  },
+  "with_flagged": {
+   "pairs_reached": 35,
+   "hop_counts": {
+    "2": 31,
+    "4": 3,
+    "5": 1
+   },
+   "queries_vary": 32,
+   "heldout_vary": 7,
+   "heldout_W": 0.4361,
+   "heldout_WL": 0.4417,
+   "weights_sim_link": [
+    0.491,
+    0.061
+   ],
+   "WL_minus_W": {
+    "points": 0.56,
+    "ci95": [
+     0.0,
+     1.67
+    ]
+   },
+   "heldout_WR": 0.4303,
+   "WL_minus_WR": {
+    "points": 1.14,
+    "ci95": [
+     0.08,
+     2.65
+    ]
+   },
+   "rewired_pairs_reached_mean": 84.45
+  },
+  "as_of_query": {
+   "pairs_reached": 0,
+   "hop_counts": {},
+   "queries_vary": 0,
+   "heldout_vary": 0,
+   "heldout_W": 0.4361,
+   "heldout_WL": 0.4361,
+   "weights_sim_link": [
+    0.487,
+    0.0
+   ],
+   "WL_minus_W": {
+    "points": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}

@@ -184,8 +184,8 @@ import core.light as LT                                 # noqa: E402
 LT.field_at = lambda *a, **k: 0.0
 dark = SL.can_read()
 print("     can_read():", dark)
-check("can_read()'s dark line is unchanged (still names the shelf and the mantel tin honestly, no 'box')",
-      dark == "It is too dark to read; the lamp is dry. There are candles on the east shelf, and the match tin on the mantel.",
+check("can_read()'s dark line states only the lack (J-6321: names no place)",
+      dark == "It is too dark to read; the lamp is dry.",
       repr(dark))
 
 print("-- isolation")

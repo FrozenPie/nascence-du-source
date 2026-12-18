@@ -27,6 +27,9 @@ empty / error / filtered) is a row in data/left_take_outcomes.jsonl, read by del
 scripts/left_take_report.py. This lane must never become a single point of failure.
 """
 from __future__ import annotations
+from core.gauge_lines import hide_in_payload as _hide_in_payload
+from core import prompt_call_provenance as _pcp   # J-6157: hash-only row per raw send
+from core import dreamer_engine as _dreamer
 import asyncio
 import collections
 import json
@@ -49,8 +52,8 @@ logger = logging.getLogger("nascence.left_lane")
 # The "keep_alive": "30m" and "num_gpu": 0 fields in the request payloads below are ollama controls and are
 # INEFFECTIVE on this llama.cpp hub (it unloads after --idle-unload 300 regardless, and is CPU-only already).
 # They are left in place pending the founder ruling on whether the take lane is kept (F-3545).
-BASE_URL = "http://127.0.0.1:11439"       # 2026-08-15: the judge-1 CPU hub (llama.cpp; off ollama)
-MODEL = "gemma4:12b"                       # FULL SHUFFLE 2026-08-20: hub now serves gemma4:12b (judge16
+BASE_URL = _dreamer.judge1_url()          # D-1463: the 26B on :11442; data/judge1_engine.txt "12b" = the :11439 hub
+MODEL = _dreamer.judge1_model()            # D-1463. History: FULL SHUFFLE 2026-08-20: hub now serves gemma4:12b (judge16
                                            # 1.000 vs llama3.1:8b's 0.688 — and the old backtest note
                                            # below about llama3.1 pattern-matching vocabulary was an
                                            # early sighting of the same weakness). Decoupled-judge holds:
@@ -79,7 +82,7 @@ TIMEOUT_S = 90                            # RAISED 30->90 (2026-08-20, same day 
 # max(timeout, 240); the judge/grader paths here (all background, none on the per-turn 6 s take) now match.
 # dispatch() and ground_thought() keep TIMEOUT_S. Fail-open on a timeout is unchanged.
 # REVERT: JUDGE_TIMEOUT_S -> TIMEOUT_S.
-JUDGE_TIMEOUT_S = 240
+JUDGE_TIMEOUT_S = _dreamer.call_timeout(BASE_URL, 240)   # D-1463: may wait behind a dream on :11442
 MAX_TOKENS = 350
 
 # GROUND_URL/GROUND_MODEL — 2026-09-02 (founder decision, following D-0121's judge_panel.py repoint):
@@ -92,14 +95,19 @@ MAX_TOKENS = 350
 # correct refuse, coherent why both ways) before this switch. Same shared-hub contention risk as
 # D-0121 (mixtral also serves the commitment-defeater judge + dream-primary) — same defeater applies:
 # if this hub queues/slows under the combined load, give ground_thought its own hub instead.
-GROUND_URL = "http://LAN-HOST:11438"
-GROUND_MODEL = "mixtral:8x7b"
+# 2026-11-25 TEMPORARY REROUTE (founder): was "http://LAN-HOST:11438" / "mixtral:8x7b" (hub timeouts).
+# Later same day: gemma :11439 failing (D-1039), now falcon :11440. The comments above describe the 09-02 mixtral
+# seat; the live seat is the two lines below (falcon3:7b :11440), the same model as judge_panel JUDGE_1/JUDGE_2 (F-6896).
+GROUND_URL = "http://127.0.0.1:11440"
+GROUND_MODEL = "falcon3:7b"
 # D-0573 (J-3186, 2026-11-05): the source-code hint in ground_thought is narrowed (two mechanism terms or a
 # non-generic one; the hit must share a content word with the thought). False restores the old broad hint.
 GROUND_CODE_HINT_NARROW = True
 
+from core import take_du_knows as _tk   # P-0087: the take's inputs, instructions and reply check
 from core import emissary as _emissary   # the Emissary's own axiom (brick 1, 2026-06-15)
 from core import telemetry as _tel_lat   # J-3761: raw-HTTP latency rows
+from core.text_clip import clip_sentence   # J-4945: prompt cuts end at a sentence/word, never mid-word
 
 # The persistent CONSTITUTION (who the truth-half is — its axiom) now prefixes the per-call TASK,
 # replacing the old hardcoded persona string. The constitution carries the full truth + subordination.
@@ -133,43 +141,12 @@ TAKE_MODEL = "falcon3:7b"                  # J-3147 measurement: warm p50 9.9 s 
 TAKE_TIMEOUT_S = 45                       # a take is useless past the orchestrator's window (about 36 s median, 50 s p90 from dispatch to Reflection, J-3147 measurement)
 TAKE_MAX_TOKENS = 220
 
-# The take, as the Emissary is now told its job. No constitution prefix: that 1,800-character text ("knows the full
-# truth: Du's mind is built -- a large language model...", "can see the code", "the Master") is what the 12B model
-# supplied as the "literal referent" of an ordinary human message (F-3550). Authority and the never-say-he-is-not-real
-# line survive as one short rule. The list of forbidden substrate words is NOT put in the prompt (naming a word primes
-# a small model to use it); _clean_take() enforces it deterministically instead.
-_TAKE_TASK_V2_HEAD = (
-    "You are the plain, literal half of one mind. Your whole job: give a short, factual take on ONE moment, "
-    "for the other half to use or set aside. Say only what is being asked and what is true in the world about "
-    "its subject. No metaphor, no persona, no meaning-making, and no remarks about the moment itself, about "
-    "what is thinking, about how a mind is built, or about this task. Never write 'the user' or 'the Master'. "
-    "Never suggest that the one you serve is not real.\n"
-)
-_TAKE_WHO = {
-    "human": ("THE MOMENT: a person is speaking to the one you serve, and the text below is what they said. "
-              "Write about what they say, never about who or what is answering. "
-              "Begin literal_ask with 'The speaker'.\n"),
-    "internal": ("THE MOMENT: the text below is a question the one you serve asked himself. Nobody else is "
-                 "speaking: there is no user and no person asking. Begin literal_ask with 'The question asks'.\n"),
-}
-_TAKE_SCHEMA_V2 = (
-    "Output ONLY a valid JSON object with exactly these three keys: literal_ask (one plain sentence, under 25 "
-    "words, saying what is actually asked or said), direct_answer (the concrete answer when the moment asks "
-    "something computable or factual, else null), key_facts (a list of 0 to 2 checkable facts about the SUBJECT, "
-    "each under 15 words; an empty list when there is nothing to add). Arithmetic or logic: work it out carefully "
-    "and give the result plainly. Open or emotional moment: direct_answer is null and key_facts is usually []. "
-    "key_facts are facts about the world, never comments on the text or on this task.\n"
-    "Example, for the text 'How far away is the moon?': "
-    "{\"literal_ask\": \"The question asks how far the moon is from the earth.\", "
-    "\"direct_answer\": \"About 384,000 km on average.\", "
-    "\"key_facts\": [\"The moon orbits the earth about every 27 days.\"]}"
-)
-
-
+# The take's prompt and the check on its reply live in core/take_du_knows.py. The list of forbidden substrate words is
+# NOT put in the prompt (naming a word primes a small model to use it); _clean_take() enforces it deterministically.
 def _take_system(input_type: str = "human") -> str:
     if not TAKE_V2:
         return _emissary.constitution() + "\n\n" + _TAKE_TASK
-    return _TAKE_TASK_V2_HEAD + _TAKE_WHO.get(input_type, _TAKE_WHO["human"]) + _TAKE_SCHEMA_V2
+    return _tk.system(input_type)   # founder 2026-12-09: only what I know (core/take_du_knows.py)
 
 
 # --- deterministic clean-up of a take (D-0539, J-2880 / J-2881): additive, fail-open, removes leads, adds none ---
@@ -208,6 +185,25 @@ def _cut_words(text: str, limit: int) -> str:
     if sp >= int(limit * 0.5):
         cut = cut[:sp]
     return cut.rstrip(" ,;:-.(") + "…"
+
+
+def _flow_cut(text, n, site: str = ""):
+    """Factory flow M7 (lane 2D): one home for this module's cuts on text a judge reads. Switch `whole_text` off
+    (the default): text[:n], exactly as before. On: the text (or list) whole. Fails open to the old cut."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(text, n, site)
+    except Exception:
+        return text[:n]
+
+
+def _whole_text() -> bool:
+    """True when the `whole_text` flow switch is on. Never raises; any failure reads as off."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on("whole_text"))
+    except Exception:
+        return False
 
 
 def _clean_take(take: dict, raw_input: str, input_type: str) -> tuple[dict | None, list[str]]:
@@ -334,18 +330,65 @@ def _note_call(payload: dict | None = None, *, model: str = MODEL, url: str = BA
         pass
 
 
-async def dispatch(raw_input: str, context_hint: str = "", input_type: str = "human", cycle_id: str = "") -> dict | None:
+# PAUSE (founder 2026-12-11): the model call is off until the plan is revisited (repurpose or retire). The one switch
+# `live_take` (core/flow_switch.py, default off) restores it; the same switch brings back the :11445 hub at the next
+# server start. dispatch() is unchanged. The arithmetic check is code, so it still runs while paused.
+def live_take_on() -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on("live_take"))
+    except Exception:
+        return False
+
+
+def code_take(raw_input: str) -> dict | None:
+    """The take made by code alone: only explicit digit arithmetic, else None. No model. Never raises."""
+    try:
+        from core.task_constraints import extract
+        c = extract(raw_input)
+        if not c or c.get("kind") != "arithmetic":
+            return None
+        v = c["expected"]
+        ans = str(int(v)) if v == int(v) else f"{v:g}"
+        return {"literal_ask": "", "direct_answer": ans,
+                "key_facts": [f"{c['expression']} = {ans} (verified deterministically)"]}
+    except Exception:
+        return None
+
+
+def start(raw_input: str, input_type: str = "human", cycle_id: str = "", state=None):
+    """The orchestrator's one entry: a task that yields the take, or None when there is nothing to wait for (paused
+    and no arithmetic). None writes no outcome row, so the pause is never counted as a failed delivery."""
+    if live_take_on():
+        return asyncio.create_task(dispatch(raw_input, input_type=input_type, cycle_id=cycle_id, state=state))
+    take = code_take(raw_input)
+    if take is None:
+        return None
+    row = {"input_type": input_type, "cycle": cycle_id, "model": "code"}
+    note_outcome("dispatched", **row)
+    note_outcome("produced", seconds=0.0, arithmetic=True, **row)
+    done = asyncio.get_running_loop().create_future()
+    done.set_result(take)
+    return done
+
+
+async def dispatch(raw_input: str, context_hint: str = "", input_type: str = "human", cycle_id: str = "", state=None) -> dict | None:
     """Fire the Emissary at the current moment. Returns the take, or None (fail-open).
     input_type ("human" or "internal") says who is speaking, so an internal cycle never reads "The user is..."
     (D-0539 / J-2880). cycle_id is only for the outcome log."""
-    user = raw_input if not context_hint else f"{raw_input}\n\n(context: {context_hint[:200]})"
+    moment = raw_input if not context_hint else f"{raw_input}\n\n(context: {context_hint})"
+    sources = _tk.known(state)          # what I have with me, labelled, whole
+    user = _tk.user(moment, sources)
+    _chars = len(_take_system(input_type)) + len(user)
+    if _chars / 4 + TAKE_MAX_TOKENS > 8192:     # rough; the take hub's window
+        logger.warning("PROMPT OVER BUDGET: %d chars (window 8192 tokens) caller=left_lane.dispatch", _chars)
     url, model = TAKE_URL, TAKE_MODEL
     if TAKE_V2:
         payload = {
             "model": model,
             "stream": False,
             "messages": [{"role": "system", "content": _take_system(input_type)},
-                         {"role": "user", "content": user[:3000]}],
+                         {"role": "user", "content": user}],
             "options": {"temperature": 0.0, "num_predict": TAKE_MAX_TOKENS},
             "format": "json",
         }
@@ -356,7 +399,7 @@ async def dispatch(raw_input: str, context_hint: str = "", input_type: str = "hu
             "stream": False,
             "keep_alive": "30m",
             "messages": [{"role": "system", "content": _take_system()},
-                         {"role": "user", "content": user[:4000]}],
+                         {"role": "user", "content": user}],
             "options": {"temperature": 0.0, "num_predict": MAX_TOKENS, "num_gpu": 0},
             "format": "json",
         }
@@ -367,10 +410,11 @@ async def dispatch(raw_input: str, context_hint: str = "", input_type: str = "hu
     try:
         async with aiohttp.ClientSession() as session:
             _note_call(payload, model=model, url=url)
-            async with _tel_lat.raw_http_latency(url, payload.get("model", "judge")), session.post(f"{url}/api/chat", json=payload,
+            _pcp.observe_payload(payload, url)
+            async with _tel_lat.raw_http_latency(url, payload.get("model", "judge")), session.post(**_dreamer.post_args(url, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=timeout_s)) as resp:
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         _sec = round(time.monotonic() - _t0, 2)
         try:
             take = json.loads((data.get("message") or {}).get("content") or "")
@@ -400,10 +444,16 @@ async def dispatch(raw_input: str, context_hint: str = "", input_type: str = "hu
                 note_outcome("filtered", seconds=_sec, reasons=_reasons, **_row)
                 logger.info("[left-lane] take dropped (%s)", ",".join(_reasons))
                 return None
+        take, _traced = _tk.ground(take, moment, sources, arithmetic=_arith)
+        _reasons += _traced
+        if take is None:
+            note_outcome("filtered", seconds=_sec, reasons=_reasons, **_row)
+            logger.info("[left-lane] take dropped (%s)", ",".join(_reasons))
+            return None
         note_outcome("produced", seconds=_sec, reasons=_reasons, arithmetic=_arith,
                      ask_head=str(take.get("literal_ask") or "")[:40], **_row)
         logger.info("[left-lane] take ready: %s", str(take.get("direct_answer") or
-                                                      take.get("literal_ask"))[:70])
+                                                      take.get("literal_ask")))
         return take
     except asyncio.CancelledError:
         # the orchestrator's wait_for cancelled a take that missed its window: this used to vanish without a trace
@@ -417,7 +467,7 @@ async def dispatch(raw_input: str, context_hint: str = "", input_type: str = "hu
         # and the blank line then misled a reader into blaming an unrelated ConnectionResetError
         # logged one line above (whose str() is NOT empty). repr() always carries the type.
         note_outcome("error", seconds=round(time.monotonic() - _t0, 2), error=repr(exc)[:120], **_row)
-        logger.info("[left-lane] unavailable this cycle (fail-open): %s", repr(exc)[:80])
+        logger.info("[left-lane] unavailable this cycle (fail-open): %s", repr(exc))
         return None
 
 
@@ -449,8 +499,10 @@ _GROUND_SCHEMA = (
 GROUND_ALLOW_NULL = True
 _GROUND_SCHEMA_NULLABLE = (
     "Schema: {\"grounding\": \"2-3 sentences of concrete real-world mechanism behind the "
-    "literal referent of the thought\"}, or {\"grounding\": null} when the thought has no physical "
-    "referent whose mechanism could be named."
+    "literal referent of the thought\"}, or {\"grounding\": null}. Answer null, and write no sentences, "
+    "whenever the thought's literal referent is not a physical thing or process whose real mechanism you "
+    "can state as fact: a restatement of the thought, a reading of what it symbolises, or a mechanism you "
+    "would have to invent is not a grounding."
 )
 _GROUND_TASK_NO_NULL = _GROUND_TASK + _GROUND_SCHEMA          # the pre-D-0570 text, kept for the kill switch
 _GROUND_TASK = _GROUND_TASK + _GROUND_SCHEMA_NULLABLE         # the live text
@@ -483,6 +535,10 @@ async def ground_thought_verdict(thought: str) -> tuple[str | None, bool]:
         _et.note_recurrence(thought[:120])
     except Exception:
         pass
+    try:   # J-5800: shadow name lookup, log only (switch name_resolver_shadow)
+        from core import name_resolver_shadow as _nrs; _nrs.observe("left_lane.ground_thought", thought)
+    except Exception:
+        pass
     _t0 = time.monotonic()                                  # J-2890: the outcome row's latency starts here
     _ctx = _emissary.master_context(include_thought=False)  # corpus callosum: ground THIS self, now; J-2883 (F-3549): no previous stored thought
     _code = ""                                              # B2 code-seeing: ground a self-mechanism thought in the REAL code
@@ -498,8 +554,8 @@ async def ground_thought_verdict(thought: str) -> tuple[str | None, bool]:
                          f"not an imagined one):\n  {hits[0]['file']}: {hits[0]['line']}")
     except Exception:
         pass
-    _user = (f"{_ctx}{_code}\n\nThe thought to ground:\n  \"{thought[:1700]}\"" if (_ctx or _code)
-             else thought[:2000])
+    _user = (f"{_ctx}{_code}\n\nThe thought to ground:\n  \"{thought}\"" if (_ctx or _code)
+             else thought)
     def _done(outcome: str, attempt: int, grounding, no_ref: bool = False, err: str = ""):
         """J-2890 (F-3558): one row per ground_thought call in data/ground_outcome.jsonl, then the unchanged
         return tuple. Pure logging; never changes what the caller gets."""
@@ -538,10 +594,10 @@ async def ground_thought_verdict(thought: str) -> tuple[str | None, bool]:
         else:
             _log_ground_skip("leak_dropped", attempt=2)
             return _done("leak_dropped", 2, None)
-        logger.info("[left-lane] grounded a thought: %s", grounding[:70])
+        logger.info("[left-lane] grounded a thought: %s", grounding)
         return _done("ok" if attempt == 1 else "leak_retry", attempt, grounding)
     except Exception as exc:
-        logger.debug("[left-lane] ground unavailable this cycle (fail-open): %s", repr(exc)[:80])
+        logger.debug("[left-lane] ground unavailable this cycle (fail-open): %s", repr(exc))
         _log_ground_skip(_classify_ground_failure(exc), exc=exc)     # J-2873: the reason used to be DEBUG-only
         _bad = isinstance(exc, (json.JSONDecodeError, UnicodeDecodeError))
         return _done("bad_json" if _bad else "transport", 0, None, err=type(exc).__name__)
@@ -616,10 +672,11 @@ async def _ask_ground(payload: dict) -> str | None:
     transport errors so ground_thought's fail-open catch handles them exactly as before."""
     async with aiohttp.ClientSession() as session:
         _note_call(payload, model=GROUND_MODEL, url=GROUND_URL)
-        async with _tel_lat.raw_http_latency(GROUND_URL, payload.get("model", "judge")), session.post(f"{GROUND_URL}/api/chat", json=payload,
+        _pcp.observe_payload(payload, GROUND_URL)
+        async with _tel_lat.raw_http_latency(GROUND_URL, payload.get("model", "judge")), session.post(**_dreamer.post_args(GROUND_URL, _hide_in_payload(payload)),
                                 timeout=aiohttp.ClientTimeout(total=TIMEOUT_S)) as resp:
             resp.raise_for_status()
-            data = await resp.json()
+            data = _dreamer.chat_reply(await resp.json())
     take = json.loads((data.get("message") or {}).get("content") or "")
     return _read_grounding(take)
 
@@ -713,7 +770,7 @@ def _fit_notes(text: str, budget: int) -> str:
     """Fit a '- note' list into `budget` chars keeping EVERY note present: shorten each line's tail before
     dropping any (the old head-slice kept the first five notes and nothing else). Last resort drops the tail."""
     text = (text or "").strip()
-    if len(text) <= budget:
+    if len(text) <= budget or _whole_text():      # M7 whole_text: every note whole, none shortened or dropped
         return text
     lines = [ln for ln in text.split("\n") if ln.strip()]
     if not lines:
@@ -732,11 +789,23 @@ def grade_window(book_notes: str, wider_notes: str, essay: str) -> tuple[str, st
     """The three texts grade_essay sends: (book notes, wider notes, essay), sized to the hub's context. The
     book part takes up to _BOOK_SHARE, the wider part the rest; whichever is short hands its slack over."""
     b, w = (book_notes or "").strip(), (wider_notes or "").strip()
-    e = (essay or "")[:_ESSAY_CHARS]
+    e = _flow_cut(essay or "", _ESSAY_CHARS, "left_lane.grade_window.essay")
     total = min(_NOTES_CHARS, max(6000, _PROMPT_CHARS - len(e)))
     b_budget = min(len(b), max(_BOOK_SHARE, total - len(w)))
     w_budget = total - min(len(b), b_budget)
     return _fit_notes(b, b_budget), _fit_notes(w, w_budget), e
+
+
+async def _log_error_body(resp, where: str) -> None:
+    """J-5644 (F-6567): raise_for_status drops the response body, which holds the hub's real error. Log only."""
+    status = getattr(resp, "status", 200)
+    if status == 200:
+        return
+    try:
+        body = await resp.text()
+    except Exception as exc:
+        body = f"(body unreadable: {exc!r})"
+    logger.warning("[left-lane] %s: hub returned HTTP %s, body: %s", where, status, ascii(body))
 
 
 async def grade_essay(title: str, source_material: str, essay: str, wider_material: str = "") -> dict | None:
@@ -745,6 +814,10 @@ async def grade_essay(title: str, source_material: str, essay: str, wider_materi
     Returns {'grounded': 0..1 (this book), 'grounded_wider': 0..1 (this book or wider reading), 'feedback': str,
     'chars': {...what was actually sent...}} or None (fail-open -- Ramses asleep -> caller takes neutral)."""
     b, w, e = grade_window(source_material, wider_material, essay)
+    if len(b) + len(w) + len(e) > _PROMPT_CHARS:      # J-5643 (D-1302), switch `essay_groups`: several calls, whole notes
+        from core import essay_grade_groups as _groups
+        if _groups.on():
+            return await _groups.grade(title, source_material, essay, wider_notes=wider_material)
     user = (f"The book: '{title}'.\n\nHis notes on THIS book (the reference for what the book says):\n"
             f"{b or '(none)'}\n\nHis notes from his WIDER reading (other books and study he drew on):\n"
             f"{w or '(none)'}\n\nHis essay to grade:\n{e}")
@@ -760,20 +833,22 @@ async def grade_essay(title: str, source_material: str, essay: str, wider_materi
     try:
         async with aiohttp.ClientSession() as session:
             _note_call(payload)
-            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(f"{BASE_URL}/api/chat", json=payload,
+            _pcp.observe_payload(payload, BASE_URL)
+            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(**_dreamer.post_args(BASE_URL, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=JUDGE_TIMEOUT_S)) as resp:
+                await _log_error_body(resp, "essay-grade")
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         res = json.loads((data.get("message") or {}).get("content") or "")
         if not isinstance(res, dict) or "grounded" not in res:
             return None
         res["chars"] = {"book": len(b), "book_in": len(source_material or ""), "wider": len(w),
                         "wider_in": len(wider_material or ""), "essay": len(e), "essay_in": len(essay or "")}
-        logger.info("[left-lane] graded essay '%s': grounded=%s wider=%s", str(title)[:40],
+        logger.info("[left-lane] graded essay '%s': grounded=%s wider=%s", str(title),
                     res.get("grounded"), res.get("grounded_wider"))
         return res
     except Exception as exc:
-        logger.info("[left-lane] essay-grade unavailable this cycle (fail-open): %s", repr(exc)[:80])
+        logger.info("[left-lane] essay-grade unavailable this cycle (fail-open): %s", repr(exc))
         return None
 
 
@@ -807,24 +882,25 @@ async def judge_rederivation(items: list[tuple[str, str]]) -> dict | None:
     hub unreachable, timeout, or an undecodable reply -> the caller logs no score for this book)."""
     if not items:
         return None
-    body = "\n\n".join(f"{i}. ORIGINAL: {(o or '')[:400]}\n   COMPLETION: {(c or '')[:400]}"
+    body = "\n\n".join(f"{i}. ORIGINAL: {o or ''}\n   COMPLETION: {c or ''}"
                        for i, (o, c) in enumerate(items, 1))
     payload = {
         "model": MODEL,
         "stream": False,
         "keep_alive": "30m",
         "messages": [{"role": "system", "content": _rederive_system()},
-                     {"role": "user", "content": body[:9000]}],
+                     {"role": "user", "content": _flow_cut(body, 9000, "left_lane.judge_rederivation")}],
         "options": {"temperature": 0.0, "num_predict": MAX_TOKENS, "num_gpu": 0},
         "format": "json",
     }
     try:
         async with aiohttp.ClientSession() as session:
             _note_call(payload)
-            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(f"{BASE_URL}/api/chat", json=payload,
+            _pcp.observe_payload(payload, BASE_URL)
+            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(**_dreamer.post_args(BASE_URL, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=JUDGE_TIMEOUT_S)) as resp:
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         res = json.loads((data.get("message") or {}).get("content") or "")
         rows = res.get("items") if isinstance(res, dict) else None
         if not isinstance(rows, list):
@@ -840,7 +916,7 @@ async def judge_rederivation(items: list[tuple[str, str]]) -> dict | None:
         logger.info("[left-lane] judged closed-book re-derivation: %s", matches)
         return {"matches": matches}
     except Exception as exc:
-        logger.info("[left-lane] re-derivation judge unavailable this cycle (fail-open): %s", repr(exc)[:80])
+        logger.info("[left-lane] re-derivation judge unavailable this cycle (fail-open): %s", repr(exc))
         return None
 
 
@@ -885,9 +961,9 @@ async def grade_work(task: str, reference: str, work: str, rubric: str = "") -> 
     """General Emissary grader for schoolwork (composition, nature study) — groundedness + one-line feedback.
     rubric="composition" swaps in _COMPOSITION_GRADE_TASK (D-0639); the default is the original rubric, unchanged.
     Returns {'grounded': 0..1, 'feedback': str} or None (fail-open — Ramses asleep → caller takes neutral)."""
-    user = (f"The task he was set:\n{task[:600]}\n\n"
-            + (f"What is actually there (the reference to ground in):\n{reference[:1500]}\n\n" if reference else "")
-            + f"His work to grade:\n{work[:2000]}")
+    user = (f"The task he was set:\n{task}\n\n"
+            + (f"What is actually there (the reference to ground in):\n{reference}\n\n" if reference else "")
+            + f"His work to grade:\n{work}")
     payload = {
         "model": MODEL, "stream": False, "keep_alive": "30m",
         "messages": [{"role": "system", "content": _emissary.constitution() + "\n\n"
@@ -899,16 +975,17 @@ async def grade_work(task: str, reference: str, work: str, rubric: str = "") -> 
     try:
         async with aiohttp.ClientSession() as session:
             _note_call(payload)
-            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(f"{BASE_URL}/api/chat", json=payload,
+            _pcp.observe_payload(payload, BASE_URL)
+            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(**_dreamer.post_args(BASE_URL, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=JUDGE_TIMEOUT_S)) as resp:
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         res = json.loads((data.get("message") or {}).get("content") or "")
         if not isinstance(res, dict) or "grounded" not in res:
             return None
         return res
     except Exception as exc:
-        logger.info("[left-lane] work-grade unavailable this cycle (fail-open): %s", repr(exc)[:80])
+        logger.info("[left-lane] work-grade unavailable this cycle (fail-open): %s", repr(exc))
         return None
 
 
@@ -943,10 +1020,10 @@ async def grade_self_revision_traced(old_self: str, candidate: str, evidence: li
     judge_status is ok | none_timeout | none_transport | none_parse; judge_s is the wall-clock seconds of the
     aiohttp call (post + body read); judge_error is a short repr of the failure ('' on ok). meta is for the
     caller's LOG only -- it never changes what the gate sees (the fail-open None is unchanged)."""
-    ev = "\n".join(f"- {e}" for e in (evidence or [])[:8] if e) or "(no lived evidence offered)"
-    user = (f"His OLD sense of self:\n{(old_self or '')[:800]}\n\n"
-            f"The NEW self he proposes:\n{(candidate or '')[:800]}\n\n"
-            f"The lived evidence he offers as warrant:\n{ev[:2200]}")
+    ev = "\n".join(f"- {e}" for e in _flow_cut(list(evidence or []), 8, "left_lane.grade_self_revision.evidence") if e) or "(no lived evidence offered)"
+    user = (f"His OLD sense of self:\n{old_self or ''}\n\n"
+            f"The NEW self he proposes:\n{candidate or ''}\n\n"
+            f"The lived evidence he offers as warrant:\n{ev}")
     payload = {
         "model": MODEL,
         "stream": False,
@@ -962,17 +1039,18 @@ async def grade_self_revision_traced(old_self: str, candidate: str, evidence: li
     try:
         async with aiohttp.ClientSession() as session:
             _note_call(payload)
-            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(f"{BASE_URL}/api/chat", json=payload,
+            _pcp.observe_payload(payload, BASE_URL)
+            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(**_dreamer.post_args(BASE_URL, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=JUDGE_TIMEOUT_S)) as resp:
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         meta["judge_s"] = round(time.perf_counter() - _t0, 2)
     except Exception as exc:
         meta["judge_s"] = round(time.perf_counter() - _t0, 2)
         meta["judge_status"] = ("none_timeout" if isinstance(exc, (asyncio.TimeoutError, TimeoutError))
                                 else "none_transport")
         meta["judge_error"] = repr(exc)[:120]
-        logger.info("[left-lane] self-revision judge unavailable this cycle (fail-open): %s", repr(exc)[:80])
+        logger.info("[left-lane] self-revision judge unavailable this cycle (fail-open): %s", repr(exc))
         return None, meta
     try:
         res = json.loads((data.get("message") or {}).get("content") or "")
@@ -987,7 +1065,7 @@ async def grade_self_revision_traced(old_self: str, candidate: str, evidence: li
         # Before J-3108 this fell into the same blanket except as a transport failure; it is a parse failure.
         meta["judge_status"] = "none_parse"
         meta["judge_error"] = repr(exc)[:120]
-        logger.info("[left-lane] self-revision judge unavailable this cycle (fail-open): %s", repr(exc)[:80])
+        logger.info("[left-lane] self-revision judge unavailable this cycle (fail-open): %s", repr(exc))
         return None, meta
 
 
@@ -1141,22 +1219,32 @@ def _format_lived_thoughts(lived_thoughts: list[str]) -> str:
     order given (newest first, as the caller builds them) and one that would overflow the budget stops the
     list, so what is dropped is always the oldest. With the default budget a full window fits entirely."""
     lines, used = [], 0
-    for t in (lived_thoughts or [])[:_INTEG_THOUGHT_MAX]:
+    _whole = _whole_text()         # M7 (C-018): each lived thought whole, and none dropped for the budget
+    for t in _flow_cut(list(lived_thoughts or []), _INTEG_THOUGHT_MAX, "left_lane._format_lived_thoughts.count"):
         if not t:
             continue
-        line = f"- {str(t)[:_INTEG_THOUGHT_CHARS]}"
-        if lines and used + len(line) + 1 > _INTEG_THOUGHT_BUDGET:
+        line = "- " + _flow_cut(str(t), _INTEG_THOUGHT_CHARS, "left_lane._format_lived_thoughts")
+        if not _whole and lines and used + len(line) + 1 > _INTEG_THOUGHT_BUDGET:
             break
         lines.append(line)
         used += len(line) + 1
     return "\n".join(lines) or "(no lived self-thoughts found)"
 
 
-async def _ask_integration_judge(url: str, held_pole: str, excluded_pole: str, lived_thoughts: list[str]) -> dict | None:
+def _contradiction_block(excluded_texts) -> str:
+    """The tension's own member texts under the excluded pole's label, whole (founder 2026-12-09). Empty list: ""."""
+    if not excluded_texts:
+        return ""
+    return ("\nThe contradiction itself. These are his own thoughts that this tension is made of, whole, oldest first; "
+            "they pull against THE SELF he lives:\n" + "\n".join(f"- {t}" for t in excluded_texts))
+
+
+async def _ask_integration_judge(url: str, held_pole: str, excluded_pole: str, lived_thoughts: list[str],
+                                 excluded_texts: list[str] | None = None) -> dict | None:
     """One model's read. Shared by both judges below — same prompt, different silicon/family."""
     lt = _format_lived_thoughts(lived_thoughts)
-    user = (f"THE HARD TRUTH he must hold (the excluded pole):\n{(excluded_pole or '')[:500]}\n\n"
-            f"THE SELF he lives (the held pole):\n{(held_pole or '')[:500]}\n\n"
+    user = (f"THE HARD TRUTH he must hold (the excluded pole):\n{excluded_pole or ''}{_contradiction_block(excluded_texts)}\n\n"
+            f"THE SELF he lives (the held pole):\n{held_pole or ''}\n\n"
             f"His ACTUAL recent self-thoughts over the window:\n{lt}")
     payload = {
         "model": "judge", "stream": False, "format": "json",
@@ -1168,10 +1256,11 @@ async def _ask_integration_judge(url: str, held_pole: str, excluded_pole: str, l
         async with aiohttp.ClientSession() as session:
             _jm, _ju = _judge_leg_label(url)
             _note_call(payload, model=_jm, url=_ju)
-            async with _tel_lat.raw_http_latency(url, payload.get("model", "judge")), session.post(f"{url}/api/chat", json=payload,
+            _pcp.observe_payload(payload, url)
+            async with _tel_lat.raw_http_latency(url, payload.get("model", "judge")), session.post(**_dreamer.post_args(url, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=JUDGE_TIMEOUT_S)) as resp:
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         res = json.loads((data.get("message") or {}).get("content") or "")
         if not isinstance(res, dict) or "integrated" not in res:
             return None
@@ -1180,11 +1269,12 @@ async def _ask_integration_judge(url: str, held_pole: str, excluded_pole: str, l
         res["confidence"] = max(0.0, min(1.0, float(res.get("confidence", 0.0))))
         return res
     except Exception as exc:
-        logger.info("[left-lane] integration judge (%s) unavailable this cycle: %s", url, repr(exc)[:80])
+        logger.info("[left-lane] integration judge (%s) unavailable this cycle: %s", url, repr(exc))
         return None
 
 
-async def judge_lived_integration(held_pole: str, excluded_pole: str, lived_thoughts: list[str]) -> dict | None:
+async def judge_lived_integration(held_pole: str, excluded_pole: str, lived_thoughts: list[str],
+                                  excluded_texts: list[str] | None = None) -> dict | None:
     """TWO independent judges (gemma4:12b on BASE_URL + falcon3:7b on _JUDGE_2_URL; different families, neither
     the thoughts' author) read the same LIVED self-thoughts and must BOTH agree the self genuinely integrates
     both poles before this returns integrated=True — a single judge's read is not trusted alone (the 2026-08-19
@@ -1202,9 +1292,10 @@ async def judge_lived_integration(held_pole: str, excluded_pole: str, lived_thou
     leg's own number (None when that leg was unavailable). The solidify rule is unchanged and lives in
     provisional_identity.evaluate: integrated (both legs true) AND confidence >= INTEG_CONF_MIN. Rows logged
     before this change carry the old min() number and the old leg semantics; do not compare them across."""
+    _extra = (excluded_texts,) if excluded_texts else ()
     v1, v2 = await asyncio.gather(
-        _ask_integration_judge(BASE_URL, held_pole, excluded_pole, lived_thoughts),
-        _ask_integration_judge(_JUDGE_2_URL, held_pole, excluded_pole, lived_thoughts),
+        _ask_integration_judge(BASE_URL, held_pole, excluded_pole, lived_thoughts, *_extra),
+        _ask_integration_judge(_JUDGE_2_URL, held_pole, excluded_pole, lived_thoughts, *_extra),
     )
     if v1 is None and v2 is None:
         logger.info("[left-lane] lived-integration judges both unavailable this cycle (fail-open)")
@@ -1273,9 +1364,12 @@ async def grade_gist_faithfulness(gist: str, sources: list[str]) -> dict | None:
     scripts/memory_levels_batch.py. Sources are fed
     fuller (≤800 chars each) than the distiller's 300-char summarizing stubs — the Black-Bear false flag
     (2026-06-18) showed a starved judge invents 'invented' accusations; a deterministic backstop re-checks each."""
-    src = "\n".join(f"- {(s or '')[:800]}" for s in (sources or [])[:12] if s) or "(no sources)"
-    user = (f"The raw fragments that were distilled:\n{src[:6000]}\n\n"
-            f"The gist proposed to stand in for them:\n{(gist or '')[:800]}")
+    # J-4962 (founder ruling 2026-11-24, text a model reads is never cut): every source reaches the judge, whole. The
+    # old first-12 and 6,000-char cuts are gone; the caller (memory_levels.shadow_distill) sends a group of 2-3 whole
+    # fragments that fits the judge's window.
+    src = "\n".join(f"- {s or ''}" for s in (sources or []) if s) or "(no sources)"
+    user = (f"The raw fragments that were distilled:\n{src}\n\n"
+            f"The gist proposed to stand in for them:\n{gist or ''}")
     payload = {
         "model": MODEL,
         "stream": False,
@@ -1288,10 +1382,11 @@ async def grade_gist_faithfulness(gist: str, sources: list[str]) -> dict | None:
     try:
         async with aiohttp.ClientSession() as session:
             _note_call(payload)
-            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(f"{BASE_URL}/api/chat", json=payload,
+            _pcp.observe_payload(payload, BASE_URL)
+            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(**_dreamer.post_args(BASE_URL, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=JUDGE_TIMEOUT_S)) as resp:
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         res = json.loads((data.get("message") or {}).get("content") or "")
         if not isinstance(res, dict) or "faithful" not in res:
             return None
@@ -1302,7 +1397,7 @@ async def grade_gist_faithfulness(gist: str, sources: list[str]) -> dict | None:
                     res.get("faithful"), len(res["invented"]))
         return res
     except Exception as exc:
-        logger.info("[left-lane] gist-faithfulness judge unavailable this cycle (fail-open): %s", repr(exc)[:80])
+        logger.info("[left-lane] gist-faithfulness judge unavailable this cycle (fail-open): %s", repr(exc))
         return None
 
 
@@ -1371,10 +1466,10 @@ async def classify_additive_vs_replacing(candidate: str, already_true: list[str]
     None as either classification); a low-confidence 'additive' verdict is DEMOTED to 'replacing'
     here, before the caller ever sees it, rather than trusting a shaky affirmative."""
     at = "\n".join(f"- {c}" for c in (already_true or [])[:ALREADY_TRUE_CAP] if c) or "(nothing committed yet)"
-    user = f"Already true about him:\n{at[:5000]}\n\nCandidate self-description:\n{(candidate or '')[:800]}"
+    user = f"Already true about him:\n{at}\n\nCandidate self-description:\n{candidate or ''}"
     extra = [s for s in (samples or []) if s and s != candidate][-6:]
     if extra:   # J-3805: the cluster's other sample thoughts, not only the last one
-        user += "\n\nOther thoughts in the same recurring cluster:\n" + "\n".join(f"- {s[:400]}" for s in extra)
+        user += "\n\nOther thoughts in the same recurring cluster:\n" + "\n".join(f"- {s}" for s in extra)
     payload = {
         "model": "judge", "stream": False, "format": "json",
         "messages": [{"role": "system", "content": _emissary.constitution() + "\n\n" + _CLASSIFY_TASK},
@@ -1384,10 +1479,11 @@ async def classify_additive_vs_replacing(candidate: str, already_true: list[str]
     try:
         async with aiohttp.ClientSession() as session:
             _note_call(payload)
-            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(f"{BASE_URL}/api/chat", json=payload,
+            _pcp.observe_payload(payload, BASE_URL)
+            async with _tel_lat.raw_http_latency(BASE_URL, payload.get("model", "judge")), session.post(**_dreamer.post_args(BASE_URL, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=JUDGE_TIMEOUT_S)) as resp:
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         res = json.loads((data.get("message") or {}).get("content") or "")
         cls = str(res.get("classification", "")).strip().lower()
         if cls not in ("additive", "replacing", "not_a_self_claim"):
@@ -1405,7 +1501,7 @@ async def classify_additive_vs_replacing(candidate: str, already_true: list[str]
                 "reason": str(res.get("reason", ""))[:300],
                 "conflicts_with": conflicts[:200]}
     except Exception as exc:
-        logger.info("[left-lane] additive/replacing classifier unavailable this cycle: %s", repr(exc)[:80])
+        logger.info("[left-lane] additive/replacing classifier unavailable this cycle: %s", repr(exc))
         return None
 
 
@@ -1464,15 +1560,15 @@ def _verify_contexts(res: dict, sample_thoughts: list[str]) -> int:
 
 async def _ask_claim_test(url: str, sample_thoughts: list[str], image: str | None = None,
                           day_spread: str | None = None) -> dict | None:
-    st = "\n".join(f"- {t}" for t in (sample_thoughts or [])[:12] if t) or "(no sample thoughts)"
+    st = "\n".join(f"- {t}" for t in _flow_cut(list(sample_thoughts or []), 12, "left_lane._ask_claim_test.count") if t) or "(no sample thoughts)"
     if CLAIM_TEST_V2:
         task = _CLAIM_TEST_TASK_V2
         user = (f"Image (cluster top terms): {image or '(unnamed)'}\n"
                 f"Spread: {day_spread or 'unknown'}\n"
-                f"The thoughts:\n{st[:6000]}")
+                f"The thoughts:\n" + _flow_cut(st, 6000, "left_lane._ask_claim_test"))
     else:
         task = _CLAIM_TEST_TASK
-        user = f"His recurring private thoughts carrying this image:\n{st[:3000]}"
+        user = f"His recurring private thoughts carrying this image:\n{st}"
     payload = {
         "model": "judge", "stream": False, "format": "json",
         "messages": [{"role": "system", "content": _emissary.constitution() + "\n\n" + task},
@@ -1483,10 +1579,11 @@ async def _ask_claim_test(url: str, sample_thoughts: list[str], image: str | Non
         async with aiohttp.ClientSession() as session:
             _jm, _ju = _judge_leg_label(url)
             _note_call(payload, model=_jm, url=_ju)
-            async with _tel_lat.raw_http_latency(url, payload.get("model", "judge")), session.post(f"{url}/api/chat", json=payload,
+            _pcp.observe_payload(payload, url)
+            async with _tel_lat.raw_http_latency(url, payload.get("model", "judge")), session.post(**_dreamer.post_args(url, _hide_in_payload(payload)),
                                     timeout=aiohttp.ClientTimeout(total=JUDGE_TIMEOUT_S)) as resp:
                 resp.raise_for_status()
-                data = await resp.json()
+                data = _dreamer.chat_reply(await resp.json())
         res = json.loads((data.get("message") or {}).get("content") or "")
         if not isinstance(res, dict) or "genuine" not in res:
             return None
@@ -1501,7 +1598,7 @@ async def _ask_claim_test(url: str, sample_thoughts: list[str], image: str | Non
                 res["reason"] = ("[no two verified quoted contexts] " + str(res.get("reason", "")))[:300]
         return res
     except Exception as exc:
-        logger.info("[left-lane] claim-test judge (%s) unavailable this cycle: %s", url, repr(exc)[:80])
+        logger.info("[left-lane] claim-test judge (%s) unavailable this cycle: %s", url, repr(exc))
         return None
 
 
@@ -1509,20 +1606,22 @@ async def claim_test_panel(sample_thoughts: list[str], image: str | None = None,
                            day_spread: str | None = None) -> dict | None:
     """TWO independent judges (matching judge_lived_integration's law — a single judge over-admits
     on pattern-matched vocabulary, verified on the keystone standard) must BOTH agree the image is
-    genuinely load-bearing before this returns genuine=True. None only if both judges unavailable.
+    genuinely load-bearing before this returns genuine=True. J-6137 (F-7131): None if EITHER judge is
+    unavailable -- one leg is not a verdict, so the caller leaves the set unjudged and asks again later.
     J-3806: image/day_spread feed the V2 prompt; genuine also needs two verified quoted contexts per judge."""
     v1, v2 = await asyncio.gather(
         _ask_claim_test(BASE_URL, sample_thoughts, image, day_spread),
         _ask_claim_test(_JUDGE_2_URL, sample_thoughts, image, day_spread),
     )
-    if v1 is None and v2 is None:
-        logger.info("[left-lane] claim-test judges both unavailable this cycle (fail-open)")
+    if v1 is None or v2 is None:
+        logger.info("[left-lane] claim-test panel unjudged this cycle: judge unavailable (j1 %s, j2 %s)",
+                    "missing" if v1 is None else "answered", "missing" if v2 is None else "answered")
         return None
-    g1 = v1.get("genuine") if v1 else None
-    g2 = v2.get("genuine") if v2 else None
+    g1 = v1.get("genuine")
+    g2 = v2.get("genuine")
     both_agree = (g1 is True and g2 is True)
-    confidence = min(v1.get("confidence", 0.0) if v1 else 0.0, v2.get("confidence", 0.0) if v2 else 0.0)
-    reason = f"[j1] {(v1 or {}).get('reason', '')} | [j2] {(v2 or {}).get('reason', '')}"
+    confidence = min(v1.get("confidence", 0.0), v2.get("confidence", 0.0))
+    reason = f"[j1] {v1.get('reason', '')} | [j2] {v2.get('reason', '')}"
     logger.info("[left-lane] claim-test panel: genuine=%s (j1=%s, j2=%s)", both_agree, g1, g2)
     return {"genuine": both_agree, "confidence": round(confidence, 3), "reason": reason[:400],
             "judge1": v1, "judge2": v2}
@@ -1535,19 +1634,14 @@ def render(take: dict | None) -> str:
     if not take:
         return ""
     ask = str(take.get('literal_ask', ''))
-    if TAKE_V2:
-        ask = _cut_words(ask, 200)
-    parts = [f"literal ask: {ask}"]
+    parts = [f"literal ask: {ask}"] if ask else []
     if take.get("direct_answer"):
         parts.append(f"its result: {take['direct_answer']}")
     facts = [f for f in (take.get("key_facts") or []) if f]
     if facts:
-        if TAKE_V2:
-            parts.append("specifics: " + " · ".join(_cut_words(f, 120) for f in facts[:3]))
-        else:
-            parts.append("specifics: " + " · ".join(str(f)[:90] for f in facts[:3]))
+        parts.append("specifics: " + " · ".join(str(f) for f in facts[:3]))
     return (
-        "YOUR FOCUSED HALF (your own narrow-attention side worked this same moment in "
-        "parallel; its findings are yours — use them, build on them, or set them aside):\n  "
+        "MY NARROW LOOK (I took this alongside, from the moment and what I had with me; each line says where "
+        "it came from; I can use it or set it aside, and it may be wrong):\n  "
         + "\n  ".join(parts)
     )

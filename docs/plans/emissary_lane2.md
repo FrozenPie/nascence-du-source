@@ -21,16 +21,28 @@
 ```plan-state
 stage: partial
 phase: Object-graph (L1/L2/L4/L5/L6/L9) BUILT index/produce-only, unwired to any consumer; grounding leak gate D-0153 LIVE and validated; standing loop and affect courier excluded per D-0080/K1/K3
-verified: 2026-10-16
-evidence_read: 2026-09-19
-next: After 3 live days read the would-return shadow and bring the first 20 rows to Travis
+verified: 2026-12-12
+evidence_read: 2026-11-30
+next: J-5566: founder blind-labels about 60 cues to check the cue-form would-block (J-5338 and J-5463 done, shadow only; D-0971 stays shadow)
 cluster: 2
 ```
 
 
 > **History folded** — 3 dated Current State section(s) (2026-08-23 … 2026-09-06) moved to `docs/plan_history/emissary_lane2.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py emissary_lane2`.
 
-## Current State — verified 2026-10-16
+## Current State — verified 2026-12-12
+
+- **2026-12-12**: J-6056: blind sheet for J-5566 is ready (docs/reviews/J-5566_cue_labels_2026-12-12.xlsx, 60 of 78 cues, key separate, scorer docs/lab/J-6056_score.py).
+- **2026-12-01** (F-6266): J-5321 built shadow-only roll-up gate (9613400c): per_property needs 2+ evidencing instances, evidence shown first; restart-gated. Cue-literal test spawned. F-6266.
+
+- **2026-11-30** (F-6235): J-5311 read the post-J-4239 world_ledger_ask shadow (F-6235, F-6236): of 1,082 rows 93 entries are per_property class roll-ups (16 single-instance, 5 plant entries with no property behind the label); the 20-row hand read finds the class word mostly used metaphorically, so labels are not earned by the cue. D-0971 stays shadow; no consumer, no decide opened.
+- **2026-11-30** (F-6210): PB-5 2026-11-30: post-J-4239 ask shadow evidence has arrived (607 new rows, 76 per_property); unread; J-5311 spawned for the 20-row hand read
+
+- **2026-11-30** (F-5998): J-3451: take delivery on falcon3:7b hub re-seat is 95.4 percent over 24h (62/65 internal), above D-0539's 80 percent defeater; gen p50 25 s, no 'The user' openings, hub resident. Take content is mostly restated ask; human-input takes not exercised in window.
+- **2026-11-21** (F-5499): J-4629 consequences analysis for D-0971 (already ruled B, shadow-only, by travis; this is the read the ruling asked for; no code or flags changed). Where it would land: core/memory_service.ask() returns `merged` (a list of fragment dicts keyed fragment_id/content/origin/slots_answered) right after shadow_from_ask() at ~line 323; callers (curiosity, follow_line, dream, pursuits) consume that list, and _stash_pending/note_usage key on fragment_id, so an object-graph record cannot be appended as a fake fragment without breaking usage accounting; it needs a separate return channel or a synthetic fragment with its own origin and no fragment_id, plus a prompt rendering. Du would see, per named referent, a depth ladder plus entry-channel mix, and per-property atoms only where earned. Reality in the data (F-5499): the live shadow log has 0 per_property rows because Du has not restarted onto J-4239; replay gives 117 per_property of 3,018 matches, every one a class rolled up from a single possibly_same_referent_as instance. Only 75 item referents hold earned properties (276 KNOWN, 8 SUSPECTED). Epistemic check: ledger/ws_name, reachable_unobserved, trend/commonality and Layer 1 are excluded in code, good; open risks: (1) the class-label rollup asserts per_property for "stone" on one unproven instance, and the cue often uses the word abstractly; (2) instance ids embed world-side class words (shore_birch_042); (3) property names carry world vocabulary (quartz_veining) and parser junk (the, maybe, yet); (4) 27.5 percent of matched referents appear in no actual recalled fragment, so the label would often be new, unrelated context. Failure modes: coreference, generic words (J-4239 filter removes 65.7 percent of old matches), prompt size (would_return p50 535 / p90 1361 / max 10.8k chars, needs a hard cap), double counting with recall is low because matches are by referent not by fragment. Dose: follow loop makes 58 percent of rows, peak 597 asks per day, match cost under 6 ms; a live consumer should ride the Dosed Coupling dispatcher (novelty/drought against the line's own history), one cup per ask, per-referent habituation so the same referent is not re-offered each tick, Witness and lane2 loops refused as today. Rollback: a new kill-switch flag defaulting off, restart-gated like the shadow. Recommended flag WORLD_LEDGER_ASK_LIVE=False, gate: after a restart on J-4239 code, a 7-day shadow read showing per_property rows that survive a hand check of the first 20 (no unearned or abstract-word labels), instance-ids and property names sanitised or hidden, and a hard size cap; the D-0971 defeater (unearned facts surfacing) is not yet testable on live rows.
+
+- **2026-11-21** (F-5441): J-4645 prepared the Lane 2 connection session agenda: docs/reviews/lane2_connection_session_agenda_2026-11-21.md. D-0970 and D-0971 are both ruled (shadow only); the job briefing's "still open" was stale. Cup-empty cause still owed by J-4626.
+- **2026-11-21** (F-5378): J-4239 (commit f8e32584 on branch jobrun/J-4239, not yet merged): world_ledger_ask shadow now rolls the class knowledge label up from nested instances (knowledge_own/knowledge_via kept) and suppresses generic single-token aliases (WORLD_LEDGER_GENERIC_FILTER; count in row field generic_suppressed). Replay: 117 per_property labels, 65.7% of old matches suppressed. Shadow-only; restart-gated, lands at Du's next boot after merge.
 
 - **2026-10-16** (F-2946): J-2217 built shadow-only World Ledger consumer (core/world_ledger_ask.py): memory_service.ask logs what a what-do-I-know-about-X query would return (earned per-property knowledge only) to data/world_ledger_ask_shadow.jsonl; graph refreshed once per sleep off-loop; worktree commit 57b13903, restart-gated
 - **2026-10-16**: 2026-10-16: Travis asked whether the Witness supersedes this -- it does not (the Witness reads nothing from the World Ledger by its own section 2.8; they are different voices). Ruled: give the World Ledger its first consumer, a 'what do I know about X' query through memory-as-a-service, shadow-first; job queued. Standing loop and affect courier stay out (D-0080 K1/K3).

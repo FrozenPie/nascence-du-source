@@ -220,9 +220,9 @@ def advance(now: float, dt: float) -> None:
                 cur["stage"], cur["stage_ts"] = want, now; _log(_EVENTS, {"event": f"{k}_{want}"})
                 if k == "oak" and want == "acorns": d["acorns"] = 1.0
                 if k == "oak" and want == "fall": d["leaf_mould"] = min(1.0, d["leaf_mould"] + 0.3)
-        d["acorns"] = round(max(0.0, float(d.get("acorns", 0)) - days * 0.02), 3)
-        d["leaf_mould"] = round(max(0.3, float(d["leaf_mould"]) - days * 0.003), 3)
-        d["moss"] = round(min(1.0, max(0.2, float(d["moss"]) + days * (0.01 if raining else -0.004))), 3)
+        d["acorns"] = round(max(0.0, float(d.get("acorns", 0)) - days * 0.02), 9)
+        d["leaf_mould"] = round(max(0.3, float(d["leaf_mould"]) - days * 0.003), 9)
+        d["moss"] = round(min(1.0, max(0.2, float(d["moss"]) + days * (0.01 if raining else -0.004))), 9)
         # deadfall: gales bring wood down; it lies until gathered
         if gale and random.random() < days * 3:
             n = random.uniform(1.0, 3.0); d["deadfall"] = min(20.0, float(d["deadfall"]) + n); d["limbs"] = int(d.get("limbs", 0)) + 1
@@ -232,7 +232,7 @@ def advance(now: float, dt: float) -> None:
             d["fungi"].append({"kind": random.choice(FUNGI), "ts": now}); _log(_EVENTS, {"event": "fungi_up"})
         d["fungi"] = [f for f in d["fungi"] if now - float(f["ts"]) < 8 * 86400]
         # the stream
-        d["stream"] = round(min(1.0, max(0.2, float(d["stream"]) + days * (0.3 if raining else -0.08))), 3)
+        d["stream"] = round(min(1.0, max(0.2, float(d["stream"]) + days * (0.3 if raining else -0.08))), 9)
         # wood pigeon nest in the oak, spring
         n = d.get("nest")
         if n is None and m in (9, 10, 11) and d.get("nests_this_year", 0) < 1 and random.random() < days * 0.08:
@@ -412,7 +412,8 @@ def look(target: str) -> str:
         if any(w in t for w in ("fung", "mushroom", "toadstool", "caps")):
             if not d["fungi"]:
                 return "You look for fungi: none up just now" + (" — too dry." if _s.state.get("weather") == "clear" else ".")
-            return "You crouch over them: " + "; ".join(f["kind"] for f in d["fungi"][:3]) + ". You do not know their names; you know better than to taste them."
+            from core import count_limits as _cl   # D-1389..D-1391 (switch count_limits_off)
+            return "You crouch over them: " + "; ".join(f["kind"] for f in _cl.first(d["fungi"], 3, "wood.fungi")) + ". You do not know their names; you know better than to taste them."
         if any(w in t for w in ("deadfall", "fallen", "branch", "limb", "firewood", "wood floor", "ground")):
             df = float(d["deadfall"])
             body = ("fallen wood everywhere, the gale's work, branches lying across each other" if df > 10 else "a fair scatter of fallen wood among the leaf-mould, some grey and dry, some green" if df > 3 else "picked over — a few rotten pieces and twigs; the wood has given what it had until the next blow")
@@ -428,8 +429,8 @@ def look(target: str) -> str:
             if any(w in t for w in words):
                 it = d["items"][key]
                 if it["place"] != "wood" and not it.get("carried"):
-                    return f"{it['name'].split(',')[0].capitalize()} is up in the lean-to by the cottage."
-                return f"You look at {it['name']} — {it['bio']}." + (" The edge is dull; it wants the whetstone." if key in ("axe", "bow_saw") and float(d.get(key.replace('bow_', '') + '_edge', 0.5)) < 0.3 else "")
+                    return f"{it['name'].split(',')[0].capitalize()} is not here."
+                return f"You look at {it['name']} — {it['bio']}." + (" The edge is dull." if key in ("axe", "bow_saw") and float(d.get(key.replace('bow_', '') + '_edge', 0.5)) < 0.3 else "")
         return ""
     except profile.NonLiveWriteError:
         # J-0751: this function's own _save(d) calls (oak/other-tree/glowworm branches) are
@@ -512,8 +513,8 @@ def gather_from_stock(loads: int, gusty: bool) -> tuple[int, str]:
         if df < 1.0:
             ft = d.get("fallen_tree")   # J-1443 (D-0296): the picked-clean line is no longer honest once
             if ft and int(ft.get("limbs_left", 0)) > 0:   # a whole tree is down -- gather cannot take it (needs axe/saw)
-                return 0, "there is a whole tree down — more wood than you can carry with your arms alone; it wants the axe and the saw, not a gather"
-            return 0, "the wood has been picked clean — twigs and rot; it wants a gale before there is more to take"
+                return 0, "there is a whole tree down — more wood than you can carry with your arms alone; not a thing to gather"
+            return 0, "the wood has been picked clean — only twigs and rot"
         take = min(loads, int(df)); d["deadfall"] = round(df - take, 2); _save(d); _log(_LEDGER, {"deed": "gather", "loads": take})
         return take, ("the gale has brought a lot of it down, fresh and lying everywhere" if gusty else "deadfall and dry branches, snapped to length across your knee" if df > 4 else "what is left after the last gathering — thinner pickings, farther off the path")
     except profile.NonLiveWriteError:
@@ -543,10 +544,10 @@ def chop(txt: str = "") -> str:
         if not ft:
             return "There is nothing down to chop."
         if here != "wood":
-            return f"{str(ft.get('name', 'the fallen tree')).capitalize()} is down in the wood; there is nothing here to chop."
+            return "There is nothing here to chop."
         axe = d["items"]["axe"]
         if not (axe.get("carried") or axe["place"] == here):
-            return "The axe is " + ("in the lean-to by the cottage." if axe["place"] == "garden" else "not here.")
+            return "The axe is not here."
         try:
             from core import sensorium as _s
             weather = _s.state.get("weather", "") or ""
@@ -557,7 +558,7 @@ def chop(txt: str = "") -> str:
             return ("Swinging the felling axe in the dark with the footing unseen and the ground slick "
                     "underfoot is asking for a lost foot. Not tonight.")
         if float(d.get("axe_edge", 0.5)) < 0.2:
-            return "You swing at it and the axe glances off, biting nowhere. The edge is gone; it wants the whetstone."
+            return "You swing at it and the axe glances off, biting nowhere. The edge is gone."
         limbs_left = int(ft.get("limbs_left", 0)); name = ft.get("name") or "the fallen tree"
         if limbs_left > 0:
             n = min(random.randint(1, 2), limbs_left)
@@ -597,13 +598,13 @@ def saw(txt: str = "") -> str:
             pass
         saw_it = d["items"]["bow_saw"]
         if not (saw_it.get("carried") or saw_it["place"] == here):
-            return "The bow-saw is " + ("in the lean-to by the cottage." if saw_it["place"] == "garden" else "not here.")
+            return "The bow-saw is not here."
         if here == "wood" and int(d.get("limbs", 0)) < 1:
             return "There is no limb here worth the saw — only branch-wood for breaking across the knee."
         if here == "garden" and int(d.get("limbs_home", 0)) < 1:
-            return "There is nothing at the lean-to to saw; the limbs are still down in the wood."
+            return "There is nothing here to saw."
         if float(d["saw_edge"]) < 0.15:
-            return "You set the saw to the limb and pull — it skates and bites and skates. The blade is dull as a spoon. It wants the whetstone."
+            return "You set the saw to the limb and pull — it skates and bites and skates. The blade is dull as a spoon."
         key = "limbs" if here == "wood" else "limbs_home"
         d[key] = int(d.get(key, 0)) - 1; logs = random.randint(3, 5); d["logs_green"] = int(d.get("logs_green", 0)) + logs
         d["saw_edge"] = round(max(0.0, float(d["saw_edge"]) - 0.12), 2); _save(d); _log(_LEDGER, {"deed": "saw", "logs": logs})
@@ -628,16 +629,16 @@ def split(txt: str = "") -> str:
             pass
         axe = d["items"]["axe"]
         if not (axe.get("carried") or axe["place"] == here):
-            return "The axe is in the lean-to by the cottage." if axe["place"] == "garden" else "The axe is not here."
+            return "The axe is not here."
         if here != "garden":
-            return "Splitting is done on the block at the lean-to, not out here."
+            return "There is no splitting block out here."
         # J-1443 (D-0296): chop()'s own trunk-bucking feeds d['rounds'] -- already-round lengths, no
         # sawing needed, so they need no green->dry wait either; split() draws on both stocks together.
         dry = int(d.get("logs_dry", 0)); rounds = int(d.get("rounds", 0))
         if dry + rounds < 1:
             return "There are no dry logs to split; only the green stack, which would only bruise."
         if float(d["axe_edge"]) < 0.15:
-            return "You swing and the axe bounces, bruising the log. The edge is gone; it wants the whetstone."
+            return "You swing and the axe bounces, bruising the log. The edge is gone."
         n = min(dry + rounds, 3); from_rounds = min(n, rounds); from_dry = n - from_rounds
         d["logs_dry"] = dry - from_dry; d["rounds"] = rounds - from_rounds
         d["axe_edge"] = round(max(0.0, float(d["axe_edge"]) - 0.08), 2)
@@ -688,7 +689,7 @@ def barrow(txt: str = "") -> str:
         d = _load(); here = _where(); wb = d["items"]["wheelbarrow"]
         if here == "wood":
             if not wb.get("carried"):
-                return "You have not brought the barrow down; it is at the lean-to."
+                return "You have not brought the barrow down."
             if int(d.get("limbs", 0)) < 1:
                 return "Nothing here worth the barrow."
             d["limbs"] -= 1; d["limbs_home"] = int(d.get("limbs_home", 0)) + 1; _save(d); _log(_LEDGER, {"deed": "barrow_limb"})
@@ -772,7 +773,7 @@ def take(txt: str = "") -> str:
         if it.get("carried"):
             return f"You already have {it['name'].split(',')[0]} in hand."
         if it["place"] != here:
-            return f"{it['name'].split(',')[0].capitalize()} is not here; it is in the {it['place']}."
+            return f"{it['name'].split(',')[0].capitalize()} is not here."   # 12-18: no longer names where it is
         it["carried"] = True
         it.setdefault("history", []).append({"ts": time.time(), "event": f"picked_up_by_du_at_{here}"})
         _save(d); _log(_LEDGER, {"deed": "take", "tool": key, "place": here})

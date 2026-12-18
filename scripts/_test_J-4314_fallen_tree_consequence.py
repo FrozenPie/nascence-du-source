@@ -12,7 +12,8 @@ def put(ft): tmp.write_text(json.dumps({"fallen_tree": ft}), encoding="utf-8")
 ft = {"across_path": True, "trunk_rounds_left": 18}
 put(ft)
 base = L._leg_secs("garden", "wood", "", False, "")
-check("flag OFF: no change", L._du_leg_secs("garden", "wood", "", False, "") == base and L._du_leg_line("garden", "wood", "", False, "") == L._du_leg_line("garden", "wood", "", False, "") and "trunk" not in L._du_leg_line("garden", "wood", "", False, ""))
+L.FALLEN_TREE_CONSEQUENCE = False  # J-4511: shipped default is now True; this block checks the OFF state
+check("flag OFF: no change", L._du_leg_secs("garden", "wood", "", False, "") == base and "trunk" not in L._du_leg_line("garden", "wood", "", False, ""))
 L.FALLEN_TREE_CONSEQUENCE = True
 check("flag ON, across: slower garden->wood", abs(L._du_leg_secs("garden", "wood", "", False, "") - base * 1.5) < 1e-6)
 check("flag ON, wood->garden slower too", L._du_leg_secs("wood", "garden", "", False, "") > L._leg_secs("wood", "garden", "", False, ""))

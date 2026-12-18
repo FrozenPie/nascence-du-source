@@ -21,6 +21,7 @@ import lab_env  # noqa: E402
 
 from core import theme_dose as td, profile  # noqa: E402
 from nodes import curiosity_node as cn  # noqa: E402
+import core.curiosity_flow as _cflow; _cflow.FLOW_LIVE = False   # J-5014: this test covers the OLD prompt, which is the fallback
 
 ok_all = True
 
@@ -66,8 +67,8 @@ _FLAG_LIVE = td.SELF_THEME_DOSE   # D-0485: the shipped default is now 1; sectio
 td.SELF_THEME_DOSE = None
 
 
-def old_themes_text(themes):   # pre-J-2322 expression; J-2846 swapped the [:70] slice for the word-boundary trim
-    return ("\n".join(f"  - {cn._trim_words(t, 70)}" for t in themes[-10:]) if themes else "  (no recent themes yet)")
+def old_themes_text(themes):   # pre-J-2322 expression; J-2846 swapped the [:70] slice for the word-boundary trim; 2026-11-23 for clip_sentence at 200
+    return ("\n".join(f"  - {cn._clip_sentence(t, cn._THEME_LINE_CHARS)}" for t in themes[-10:]) if themes else "  (no recent themes yet)")
 
 
 with lab_env.isolate(also=[(td, ["_LOG"])], db="empty") as lab:

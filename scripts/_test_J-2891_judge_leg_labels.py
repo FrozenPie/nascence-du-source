@@ -1,6 +1,8 @@
 """Hermetic test for J-2891 (F-3561): the second leg of left_lane's two-judge stations is telemetered with its
 own model and url (falcon3:7b @ :11440), the first leg stays gemma4:12b @ :11439, and the POST target and payload
 are unchanged. aiohttp and core.telemetry.log_llm_call are stubbed; nothing touches data/ or any hub."""
+import os as _os
+_os.environ["NASCENCE_JUDGE1_ENGINE"] = "12b"   # J-5940: written against the :11439 hub (the revert seat)
 import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); import _hermetic_data; _hermetic_data.install()  # J-3789: no write to the tree's data/
 import asyncio
 import sys

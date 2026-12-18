@@ -143,9 +143,9 @@ def advance(now: float, dt: float) -> None:
         warmth = min(1.0, float(c["raw"]) * (0.5 + 0.5 * min(1.0, m / 0.7)) * (0.6 + 0.4 * max(0.0, min(1.0, (t - 5.0) / 15.0))) * (1.6 if turned else 1.0))
         c["warmth"] = round(warmth, 3)
         rot = min(float(c["raw"]), ROT_PER_DAY * (0.3 + warmth) * days * (2.0 if turned else 1.0))
-        c["raw"] = round(float(c["raw"]) - rot + KITCHEN_PER_DAY * days, 4)
-        c["finished"] = round(min(1.5, float(c["finished"]) + rot * 0.6), 4)
-        c["worms"] = round(max(0.05, min(1.0, float(c["worms"]) + days * (0.05 if (m > 0.5 and 6.0 < t < 22.0) else -0.03))), 3)
+        c["raw"] = round(float(c["raw"]) - rot + KITCHEN_PER_DAY * days, 9)
+        c["finished"] = round(min(1.5, float(c["finished"]) + rot * 0.6), 9)
+        c["worms"] = round(max(0.05, min(1.0, float(c["worms"]) + days * (0.05 if (m > 0.5 and 6.0 < t < 22.0) else -0.03))), 9)
         # the bed's soil health: worms feed it, cropping and bare wet winters drain it
         worms = _life.rows().get("earthworms")
         w_act = _life.activity(worms, "garden", now) if worms else 0.0

@@ -57,6 +57,7 @@ import logging
 import re
 import time
 from pathlib import Path
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.narrative")
 
@@ -70,6 +71,10 @@ SCORING_VERSION = "nq-v2.0-audit1"
 # SERVE_CHAINS["background"]). falcon3:7b = Ramses i9 CPU "reserve" hub, nothing else wired to it. Never the hot lane.
 CHAPTER_CODER_URLS = ["http://LAN-HOST:11436"]
 _HOT_LANE_PORT = ":11433"
+
+# J-5464 (F-6435): the T4 synthesis sometimes returns a bare title as the arc entry. A title has no narrative
+# structure to code, and its 0.0 scores dragged the arc means down. Under this length (stripped) it is not sent.
+_TITLE_ONLY_MAX_CHARS = 60
 
 # --- Agency: SYNTAX, not wordcount (Gemini ruling — "I tried but nothing worked" is
 #     grammatically active yet narratively helpless). Active-subject + agentic verb raises;
@@ -247,7 +252,7 @@ async def score_llm(call_json, base_urls, text: str, *, coder_urls=None,
             kw["served"] = served
         if coder_urls is not None and _accepts(call_json, "timeout", "retries"):
             kw["timeout"], kw["retries"] = _CODER_TIMEOUT_S, _CODER_RETRIES
-        d = await call_json(urls, sys_p, f"The self-narrative passage:\n{text[:1500]}", **kw)
+        d = await call_json(urls, sys_p, f"The self-narrative passage:\n{text}", **kw)
         if meta is not None and served:
             meta["coder_endpoint"] = served.get("url") or meta.get("coder_endpoint")
             meta["coder_model"] = served.get("model") or meta.get("coder_model")
@@ -308,10 +313,16 @@ async def observe(call_json, base_urls, artifact_kind: str, text: str,
     """The live hook (Phase 0): score an artifact at authoring, log it, return the
     deterministic scores. Reads into NO behaviour. Fire-and-forget friendly.
     J-3345: `coder_urls` (chapter call only) pins the coder to an explicit different-family hub and SKIPS, never
-    fails over, when it is down; `artifact_id` names the thing coded (the chapter fragment_id)."""
+    fails over, when it is down; `artifact_id` names the thing coded (the chapter fragment_id).
+    J-5464: a title-only t4_arc is not sent to the coder; its row has llm=null, llm_skip_reason="title_only".
+    Its det scores are still logged, so a reader averaging `det` must drop rows with that reason."""
     det = score_deterministic(text)
     meta: dict = {}
-    llm = await score_llm(call_json, base_urls, text, coder_urls=coder_urls, meta=meta)
+    if artifact_kind == "t4_arc" and det["n_chars"] < _TITLE_ONLY_MAX_CHARS:
+        llm = None
+        meta["llm_skip_reason"] = "title_only"
+    else:
+        llm = await score_llm(call_json, base_urls, text, coder_urls=coder_urls, meta=meta)
     log_score(artifact_kind, text, det, llm, ts=ts, era=era,
               coder_model=meta.get("coder_model"), coder_endpoint=meta.get("coder_endpoint"),
               coder_fallback=meta.get("coder_fallback"), artifact_id=artifact_id,

@@ -64,8 +64,8 @@ _row = AC.BY_FAMILY["fieldcraft"]
 # hands (14 verbs, 24 objects added, each claimed by exactly one craft -- the audit checks above prove
 # it). The original J-0736 assertion ("this job changed no table row") is kept as an exact count so the
 # next widening has to say so here too.
-check("the table row is 32 verbs / 44 objects (18/20 from J-0736, +14/+24 from J-2483)",
-      len(_row.verbs) == 32 and len(_row.objects) == 44, f"{len(_row.verbs)} verbs, {len(_row.objects)} objects")
+check("the table row is 32 verbs / 46 objects (18/20 from J-0736, +14/+24 from J-2483, +wood/block J-5623)",
+      len(_row.verbs) == 32 and len(_row.objects) == 46, f"{len(_row.verbs)} verbs, {len(_row.objects)} objects")
 
 # (a) no two crafts claim the same verb+object PAIR, except the one DELIBERATE overlap: "hitch"/"stake"
 #     on clothesline+handrail (both hands share the clove-hitch/bowline skill check core/actions.py's own

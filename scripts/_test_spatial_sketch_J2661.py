@@ -44,6 +44,7 @@ assert Path(core.__file__).resolve().is_relative_to(ROOT.resolve()), f"core reso
 from core import profile                                          # noqa: E402
 from core import spatial as SPT                                   # noqa: E402
 from core import spatial_sketch as SK                             # noqa: E402
+DEFAULT_FLAG = SK.SKETCH_SHADOW_LIVE                             # read before any case sets it
 import spatial_map_ideal_decoder as IDEAL                         # noqa: E402  (imports the lab, which imports core.spatial)
 import spatial_map_reconstruction_lab as LAB                      # noqa: E402
 assert Path(SPT.__file__).resolve().is_relative_to(ROOT.resolve()), SPT.__file__
@@ -175,7 +176,8 @@ for R in RENDERS:
 check("the tideline is excluded from default scoring (it moves)", "the tideline" not in SK.truth_of("shore", LAYOUT["shore"]))
 
 print("[4] flag off")
-check("default flag is False", SK.SKETCH_SHADOW_LIVE is False)
+check("default flag is True (J-5308)", DEFAULT_FLAG is True)
+SK.SKETCH_SHADOW_LIVE = False
 before_files = set(p.name for p in TMP.iterdir())
 check("record() flag-off returns None", SK.record("study", "at_desk", {"x": 1, "y": 1, "facing_deg": 0},
                                                   ["the fire is near, ahead"], store=TMP / "off.jsonl", shadow=TMP / "off_sh.jsonl") is None)

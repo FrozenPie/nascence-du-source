@@ -138,6 +138,11 @@ def assess(thought: str, vec, seed_kind: str | None = None) -> dict | None:
                # J-2886 (F-3567): the 120-char log field is kept as is; arrival_note() quotes this longer one,
                # cut at a word/sentence boundary, so the quote Du sees no longer ends mid-word.
                "thought_full": " ".join((thought or "").split())[:_QUOTE_STORE]}
+        try:                                        # J-6070: self-voice centroid fields, logged only
+            from core import mineness_voice
+            rec.update(mineness_voice.fields(vec, _LOG))
+        except Exception:
+            pass
         _groove.append(vec)
         _DATA.mkdir(parents=True, exist_ok=True)
         with open(_LOG, "a", encoding="utf-8") as f:

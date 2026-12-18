@@ -155,7 +155,7 @@ src = (ROOT / "core" / "peers.py").read_text(encoding="utf-8")
 mutated, n = src, 0
 for v in victims:
     # Each PERSONAS entry opens on one line:  "key": {"name": ..., "model": "<m>", ...  -- swap that persona's model.
-    pat = re.compile(r'(^\s*"' + re.escape(v) + r'":\s*\{[^\n]*?"model":\s*)"[^"]*"', re.M)
+    pat = re.compile(r'(^\s*"' + re.escape(v) + r'":\s*\{[^\n]*?"model":\s*)(?:"[^"]*"|_\w+)', re.M)
     mutated, k = pat.subn(r'\1"llama3.1:8b"', mutated, count=1)
     n += k
 check("mutation constructed (source layout still matches)", bool(victims) and n == len(victims),

@@ -408,11 +408,6 @@ def activate_profile(name: str | None) -> Path:
         # named-profile boot (mark_live() + a profile) would have appended to Du's own instrument files.
         # Plain module-level data/ Path constants, nothing to hoist.
         "core.retrieval_probe", "core.r_shadow",
-        # J-1867, 2nd audit re-run after the fix above (the cycle path is stochastic -- LLM replies decide
-        # which shadow instruments fire): core.reentry (_DATA/_LOG/_STATE) from orchestrator._reentry_shadow
-        # -> settle_shadow -> _save_state (reentry_state.tmp) and _log_row (reentry_shadow.jsonl), UNFENCED
-        # (no guard_path) -- a genuine hook-visible leak, cycle 3 of that re-run.
-        "core.reentry",
         # J-2245 (D-0442): core.farewell_echo._LOG (voice_quote_block_log.jsonl), written from voice_node and
         # store.retrieve() on every voice build / farewell retrieve; fenced with guard_path, named here so a
         # live named-profile boot writes its own copy, not Du's.
@@ -423,6 +418,8 @@ def activate_profile(name: str | None) -> Path:
         # J-2576 (F-3306): core.recall_served_log._LOG (recall_served_log.jsonl), written from orchestrator
         # just before voice on every voiced cycle; fenced with guard_path.
         "core.recall_served_log",
+        # J-5846: core.recall_world_check._LOG (recall_world_check.jsonl), written from recall_wager.place().
+        "core.recall_world_check",
         # J-3310 (D-0552): core.memory.key_shadow._LOG (key_shadow.jsonl), written from orchestrator
         # _retrieve_memory beside the lens shadows; fenced with guard_path.
         "core.memory.key_shadow",
@@ -435,6 +432,9 @@ def activate_profile(name: str | None) -> Path:
         # J-4420: core.rewarm_shadow._LOG (rewarm_shadow.jsonl), written off-thread after voice / idle thought;
         # fenced with guard_path.
         "core.rewarm_shadow",
+        # J-5716 (F-6650): core.commitment_trials._DATA/_ACTIVE/_LOG (naming trial state + event log, and the
+        # outcome probe's memory DB read via _DATA); fenced with guard_path.
+        "core.commitment_trials",
     ):
         _rebase_module_paths(_mod)
 

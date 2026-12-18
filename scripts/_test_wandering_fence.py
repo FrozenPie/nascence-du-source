@@ -111,8 +111,12 @@ for _m in (core, P, W):
         sys.exit(2)
 check(True, "core, core.profile, core.wandering are THIS root's")
 check(getattr(W, "profile", None) is P, "core.wandering.profile is core.profile (one module object)")
-check(list(inspect.signature(W._log_trail).parameters) == ["item"] and list(inspect.signature(W.perceive).parameters) == ["text"],
-      "_log_trail(item) / perceive(text) signatures unchanged")
+# J-6211: 1bbffb52 (factory flow, 2026-12-02) added optional keyword-only metadata to perceive(). What callers rely on is that
+# perceive(text) alone still works: one positional parameter, everything after it keyword-only with a default.
+_first, *_rest = inspect.signature(W.perceive).parameters.values()
+check(list(inspect.signature(W._log_trail).parameters) == ["item"] and _first.name == "text"
+      and all(p.kind is p.KEYWORD_ONLY and p.default is not p.empty for p in _rest),
+      "_log_trail(item) unchanged; perceive(text) takes only optional keyword arguments after text")
 
 print("\n[1] static: every write-mode open()/write_text() in core/wandering.py takes a guard_path() result")
 

@@ -348,9 +348,10 @@ def provisional_state(root: dict, now: float | None = None, *, dream_log: Path |
 def _load_waking(db_path: Path, since_ts: float):
     c = sqlite3.connect(f"file:{Path(db_path).as_posix()}?mode=ro", uri=True, timeout=30.0)
     try:
-        first = c.execute("SELECT MIN(timestamp) FROM memory_fragments WHERE origin IN ('inner_thought','study') "
+        # 'work': the `own_origins` name for my own works, which were 'study' rows before and stay in the waking set
+        first = c.execute("SELECT MIN(timestamp) FROM memory_fragments WHERE origin IN ('inner_thought','study','work') "
                           "AND embedding IS NOT NULL").fetchone()[0]
-        rows = c.execute("SELECT timestamp, embedding FROM memory_fragments WHERE origin IN ('inner_thought','study') "
+        rows = c.execute("SELECT timestamp, embedding FROM memory_fragments WHERE origin IN ('inner_thought','study','work') "
                          "AND embedding IS NOT NULL AND timestamp >= ? ORDER BY timestamp", (since_ts,)).fetchall()
     finally:
         c.close()

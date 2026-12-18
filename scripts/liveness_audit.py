@@ -151,6 +151,15 @@ def _age(ts: float | None) -> str:
     return f"{h*60:.0f}m" if h < 1 else (f"{h:.1f}h" if h < 48 else f"{h/24:.1f}d")
 
 
+def _chapters_retired() -> bool:
+    """Source read, not an import (this audit stays free of core). Unreadable = not retired, so it still warns."""
+    try:
+        src = (ROOT / "core" / "chapters.py").read_text(encoding="utf-8")
+    except Exception:
+        return False
+    return any(l.startswith("RETIRE_THEME_CHAPTERS = True") for l in src.splitlines())
+
+
 # name · getter · cadence kind ("sleeps", N) = stale past N sleeps · ("hours", N) · ("event", why-quiet-is-ok)
 #   · ("sleeps_if_queued", N, backlog_getter) = like "sleeps" but only judged when backlog_getter() > 0; a zero
 #     backlog prints IDLE (J-1841 / F-2473: formation that has nothing captured to form is not overdue)
@@ -165,7 +174,10 @@ STREAMS = [
     ("dreams",                  lambda: _jsonl_last(DATA / "dream_log.jsonl"),                  ("sleeps", 1)),
     ("memory-levels distiller", lambda: _jsonl_last(DATA / "memory_levels_shadow.jsonl"),          ("sleeps", 2)),
     ("grounded UNDERSTANDING",  lambda: _db_last("understanding"),                              ("sleeps", 6)),
-    ("chapters",                lambda: _db_last("chapter"),                                    ("sleeps", 30)),
+    # D-0867 / J-4338: formation is retired while core/chapters.py RETIRE_THEME_CHAPTERS=True; flipping it restores the cadence
+    ("chapters",                lambda: _db_last("chapter"),
+        ("event", "RETIRED (D-0867, RETIRE_THEME_CHAPTERS=True); last write expected to stay old") if _chapters_retired()
+        else ("sleeps", 30)),
     ("journal",                 lambda: _db_last("journal"),                                    ("sleeps", 8)),
     ("activity records",        lambda: _db_last("action"),                                     ("hours", 8)),
     # J-4043: RETIRED on purpose (core/self_mirror.py SELF_MIRROR_RETIRED=True; D-0434, D-0630, J-3478); quiet is expected

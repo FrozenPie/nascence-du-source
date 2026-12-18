@@ -196,7 +196,9 @@ class Plan:
     def citations(self) -> set[str]:
         cited: set[str] = set()
         docs = self.root / "docs"
-        srcs = [docs / "findings.jsonl", docs / "job_queue.jsonl"] + (list(docs.rglob("*.md")) if docs.exists() else [])
+        # Estate Phase 3 (J-5056): archived done jobs still cite lab data; a citation there keeps the data.
+        cold_jobs = sorted((docs / "archive" / "ledgers").glob("job_queue_[0-9]*.jsonl"))
+        srcs = [docs / "findings.jsonl", docs / "job_queue.jsonl"] + cold_jobs + (list(docs.rglob("*.md")) if docs.exists() else [])
         for f in srcs:
             try:
                 cited |= set(_CITE_RE.findall(f.read_text(encoding="utf-8", errors="ignore")))

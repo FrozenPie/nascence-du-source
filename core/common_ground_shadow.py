@@ -45,14 +45,33 @@ from __future__ import annotations
 
 import json
 import logging
+import random
 import re
+import threading
 import time
 import uuid
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-COMMON_GROUND_SHADOW = False      # J-2523: off. True = one row per human exchange (nothing reaches Du either way).
+COMMON_GROUND_SHADOW = True       # J-2523: off. True = one row per human exchange (nothing reaches Du either way).
+
+# J-4970 (F-5645): LLM claim-status extractor, the follow-up the docstring promised for lexical_v1's weak
+# failed_to_object (hand-agreement 1/3). SHADOW: a SECOND ledger, never read at runtime (D-0434), lexical rows unchanged.
+COMMON_GROUND_LLM = True          # J-5240: flipped 2026-12-01 (restart-gated). Shadow ledger only, dreamer hub :11442, max 6 calls/hour.
+LLM_METHOD = "llm_v1"
+LLM_RATE = 0.5                    # share of exchanges sampled
+LLM_MAX_PER_HOUR = 6              # hard rate gate across the process
+# J-5575 (F-6502): was 90 s, so every call timed out. :11442 serialises dream, letter and closure calls on yi:34b CPU; ok
+# calls there since 12-01 ran median 587 s, max 1494 s (data/llm_latency.jsonl, queue wait included). The call is off-thread
+# and single-flight, so the long budget costs no live turn; exchanges that arrive while one is in flight are not sampled.
+LLM_TIMEOUT_S = 1800
+LLM_MAX_TOKENS = 700
+LLM_URLS = ["http://127.0.0.1:11442"]   # dreamer CPU-tier hub: NOT the hot lane (:11433) and NOT the judge seat (:11440)
+LLM_LEDGER = Path(__file__).resolve().parent.parent / "data" / "common_ground_llm_shadow.jsonl"
+LLM_STATUSES = ("user_said", "failed_to_object", "both_accepted", "corrected")
+_llm_state: dict = {"inflight": False, "stamps": []}
+_llm_lock = threading.Lock()
 
 LEDGER = Path(__file__).resolve().parent.parent / "data" / "common_ground_shadow.jsonl"
 _DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -233,6 +252,90 @@ def build_row(human: str, reply: str, *, cycle_id: str = "", prev: dict | None =
     }
 
 
+LLM_SYSTEM = (
+    "You label how one party in a conversation treated each numbered claim the other party made. "
+    "Statuses: user_said = the reply did not take the claim up at all; "
+    "failed_to_object = the reply used the claim as a premise or built on it, but never said it agreed or disagreed "
+    "(paraphrase counts as taking it up; a poetic echo that does not rely on the claim does not); "
+    "both_accepted = the reply explicitly agreed with or affirmed it; "
+    "corrected = the reply explicitly disagreed, pushed back on, or corrected it, even in indirect words. "
+    "Judge only from the two turns. Reply with JSON only: "
+    '{"claims": [{"id": "c1", "status": "<one of the four>", "why": "<one short phrase>"}]}'
+)
+
+
+def _llm_user_prompt(human: str, reply: str, claims: list) -> str:
+    nl = chr(10)
+    lines = nl.join(f'{c["id"]}: {c["text"]}' for c in claims)
+    return (f"The human's turn:{nl}{human}{nl}{nl}The reply:{nl}{reply}{nl}{nl}"
+            f"Numbered claims the human made:{nl}{lines}{nl}{nl}Label every claim.")
+
+
+def _llm_rate_ok(now: float) -> bool:
+    """Rate + single-flight gate. Returns True and takes the slot, or False. Pure bookkeeping."""
+    with _llm_lock:
+        if _llm_state["inflight"]:
+            return False
+        st = [t for t in _llm_state["stamps"] if now - t < 3600]
+        _llm_state["stamps"] = st
+        if len(st) >= LLM_MAX_PER_HOUR or random.random() >= LLM_RATE:
+            return False
+        st.append(now)
+        _llm_state["inflight"] = True
+        return True
+
+
+def build_llm_row(row: dict, data: dict, *, latency_ms: int = 0) -> dict:
+    """Join the model's labels onto the lexical row's Travis claims. Unknown ids/statuses are dropped (never invented)."""
+    got = {}
+    for x in (data or {}).get("claims") or []:
+        if isinstance(x, dict) and x.get("status") in LLM_STATUSES:
+            got[str(x.get("id"))] = x
+    out = []
+    for c in row["claims"]:
+        if c["by"] != "travis":
+            continue
+        x = got.get(c["id"])
+        out.append({"id": c["id"], "text": c["text"], "lexical_status": c["status"],
+                    "llm_status": x["status"] if x else None, "why": str(x.get("why", "")) if x else ""})
+    return {"ts": row["ts"], "row_id": row["row_id"], "cycle_id": row["cycle_id"], "origin": "common_ground_shadow",
+            "method": LLM_METHOD, "witness_only": True, "claims": out, "latency_ms": int(latency_ms),
+            "agree_with_lexical": sum(1 for c in out if c["llm_status"] == c["lexical_status"]),
+            "labelled": sum(1 for c in out if c["llm_status"])}
+
+
+def _llm_extract(row: dict, human: str, reply: str) -> None:
+    """Background worker: one model call, one append to LLM_LEDGER. Fail-open; always frees the slot."""
+    try:
+        claims = [c for c in row["claims"] if c["by"] == "travis"]
+        if not claims:
+            return
+        import asyncio
+        from core.model_client import call_node_json
+        from core import shadow_log
+        t0 = time.monotonic()
+        data = asyncio.run(call_node_json(LLM_URLS, LLM_SYSTEM, _llm_user_prompt(human, reply, claims),
+                                          max_tokens=LLM_MAX_TOKENS, temperature=0.0, timeout=LLM_TIMEOUT_S, retries=0))
+        shadow_log.append(LLM_LEDGER, build_llm_row(row, data, latency_ms=int((time.monotonic() - t0) * 1000)))
+    except Exception as exc:   # noqa: BLE001 -- fail-open
+        logger.warning("[common_ground] llm extractor FAILED, no row written (fail-open): %r", exc)
+    finally:
+        with _llm_lock:
+            _llm_state["inflight"] = False
+
+
+def after_exchange_llm(row: dict, human: str, reply: str) -> None:
+    """Start the rate-gated LLM extractor off-thread so Travis's turn never waits on it. Fail-open, returns None."""
+    try:
+        if COMMON_GROUND_LLM and _llm_rate_ok(time.time()):
+            threading.Thread(target=_llm_extract, args=(row, human, reply), daemon=True,
+                             name="common_ground_llm").start()
+    except Exception as exc:   # noqa: BLE001
+        with _llm_lock:
+            _llm_state["inflight"] = False
+        logger.warning("[common_ground] llm extractor did not start (fail-open): %r", exc)
+
+
 def _remember(row: dict, mem: dict) -> None:
     mem["row_id"], mem["ts"] = row["row_id"], row["ts"]
     mem["du_claims"] = [{"id": c["id"], "text": c["text"]} for c in row["claims"] if c["by"] == "du"]
@@ -247,6 +350,7 @@ def observe_exchange(human, reply, *, cycle_id: str = "") -> None:
         from core import shadow_log
         shadow_log.append(LEDGER, row)
         _remember(row, _prev)
+        after_exchange_llm(row, str(human), str(reply))   # J-4970: flag COMMON_GROUND_LLM, default off
     except Exception as exc:   # noqa: BLE001 -- fail-open is the contract
         logger.debug("[common_ground] skipped (fail-open): %s", exc)
     return None

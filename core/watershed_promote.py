@@ -58,14 +58,14 @@ def _already_true_claims() -> list[str]:
     ax = _read_json(_AXIOM, {})
     for f in (ax.get("L3_facets", {}) or {}).get("facets", []) or []:
         if f.get("self_image"):
-            claims.append(str(f["self_image"])[:400])
+            claims.append(str(f["self_image"]))
     for c in (ax.get("L0_constitution", {}) or {}).get("commitments", []) or []:
-        claims.append(str(c)[:300])
+        claims.append(str(c))
     est = _read_json(_ESTATE, {})
     nodes = sorted(est.get("nodes", []), key=lambda n: -float(n.get("weight", 0.0) or 0.0))
     for n in nodes[:15]:
         if n.get("tier") != "leaf":
-            claims.append(str(n.get("text", ""))[:200])
+            claims.append(str(n.get("text", "")))
     # J-3805: a thought cannot falsify a counter ('26 letters', 'returned to 17 times', '100% over 331')
     return [c for c in claims if not _is_counter_line(c)]
 
@@ -111,7 +111,7 @@ def _preview_node(candidate_id: str, sample_thoughts: list[str], n: int,
     section's point: prefer his own harvested phrasing over ghostwriting (Bem's self-perception
     theory; Marcia's foreclosure risk). Node shape matches core/identity_estate.py's _node()."""
     text = (sample_thoughts[-1] if sample_thoughts else "").strip()
-    return {"id": f"disp_{candidate_id}", "type": "disposition_earned", "text": text[:200],
+    return {"id": f"disp_{candidate_id}", "type": "disposition_earned", "text": text,
             "weight": round(min(1.0, 0.4 + 0.02 * n), 3),
             "evidence": [f"watershed candidate {candidate_id}"],
             "first_ts": first_ts, "last_ts": last_ts, "source": "watershed_promotion"}
@@ -207,7 +207,7 @@ async def run_claim_control(candidates: list[dict], now: float) -> dict:
             v = await left_lane.claim_test_panel(sset, image="(mixed, no shared image)",
                                                  day_spread="six unrelated clusters, one thought each")
         except Exception as exc:
-            logger.info("[watershed-promote] control panel call failed (non-fatal): %s", repr(exc)[:80])
+            logger.info("[watershed-promote] control panel call failed (non-fatal): %s", repr(exc))
             v = None
         results.append(v)
     answered = [v for v in results if v is not None]
@@ -256,7 +256,7 @@ async def scan(now: float | None = None, cooldown: bool = True) -> list[dict]:
         try:
             cls = await left_lane.classify_additive_vs_replacing(candidate_text, already_true, samples)
         except Exception as exc:
-            logger.info("[watershed-promote] classify failed for %s (non-fatal): %s", c["id"], repr(exc)[:80])
+            logger.info("[watershed-promote] classify failed for %s (non-fatal): %s", c["id"], repr(exc))
             cls = None
         rec["classification"] = cls
 
@@ -305,7 +305,7 @@ async def scan(now: float | None = None, cooldown: bool = True) -> list[dict]:
             claim = await left_lane.claim_test_panel(samples, image=_image_terms(samples),
                                                      day_spread=_day_spread(c))
         except Exception as exc:
-            logger.info("[watershed-promote] claim-test failed for %s (non-fatal): %s", c["id"], repr(exc)[:80])
+            logger.info("[watershed-promote] claim-test failed for %s (non-fatal): %s", c["id"], repr(exc))
             claim = None
         rec["claim_test"] = claim
 
@@ -322,7 +322,7 @@ async def scan(now: float | None = None, cooldown: bool = True) -> list[dict]:
             judged[c["id"]] = {"ts": now, "outcome": "would_promote", "classification": cls, "claim_test": claim}
             _log({"kind": "would_promote", **rec})
             logger.info("[watershed-promote] SHADOW: candidate %s would promote to disposition_earned "
-                       "(additive, claim-test genuine): %r", c["id"], candidate_text[:70])
+                       "(additive, claim-test genuine): %r", c["id"], candidate_text)
         else:
             judged[c["id"]] = {"ts": now, "outcome": "additive_but_not_genuine", "classification": cls,
                                "claim_test": claim}

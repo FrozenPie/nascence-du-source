@@ -75,6 +75,12 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
             for k in ("connect_ms", "member_select_ms", "emb_fetch_ms", "pool_lock_wait_ms", "emb_lock_wait_ms"):
                 if k in r and r[k] < -1e-6:
                     check(False, f"negative {k}={r[k]}")
+        # J-5666: GC pause keys are on every row (0 = no collection, absent = old code)
+        check(all(all(k in r for k in ("gc_ms", "gc_n", "gc_collected")) and r["gc_ms"] >= 0 and "_gc0" not in r
+                  for r in rows), "every row has gc_ms, gc_n, gc_collected")
+        if mode == "on":
+            check(all(0 <= r["delta_rows_gc_ms"] <= r["gc_ms"] + 1e-3 for r in rows),
+                  "delta rows carry delta_rows_gc_ms within gc_ms")
         # the original keys are untouched
         check(all(k in rows[0] for k in ("timestamp", "rows_fetched", "elapsed_ms_sql", "elapsed_ms_score", "path", "over_budget")),
               "original probe keys intact")
@@ -104,6 +110,20 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
     t.join()
     last = [json.loads(x) for x in open(log, encoding="utf-8")][-1]
     check(last.get("emb_lock_wait_ms", 0) >= 200, f"held _EMB_LOCK shows as emb_lock_wait_ms={last.get('emb_lock_wait_ms')}")
+    # J-5666: a collection inside the bracket is counted, also when another thread runs it
+    import gc
+    from core.memory import gc_probe
+    M._phase_begin()
+    junk = []
+    junk.append(junk)
+    del junk
+    t = threading.Thread(target=gc.collect)
+    t.start()
+    t.join()
+    d = M._phase_take()
+    check(d["gc_n"] >= 1 and d["gc_ms"] > 0 and d["gc_collected"] >= 1, f"forced collection counted ({d})")
+    gc_probe.install()
+    check(sum(getattr(c, "__module__", None) == gc_probe.__name__ for c in gc.callbacks) == 1, "install() is idempotent")
     # a non-retrieve thread taking the timed lock leaves no residue
     M._ph_add("x_ms", 5.0)
     check(M._phase_take() == {}, "no active phase dict outside a retrieve() call -> _ph_add is a no-op")

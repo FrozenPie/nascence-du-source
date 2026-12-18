@@ -10,7 +10,7 @@ PROPAGATE  indoor odorants stay indoors and decay slowly; outdoor ones carry DOW
            and are flushed by rain; a closed door blocks most.
 STANDPOINT proximity to the source feature.
 PERCEIVE   EVENTS only — onset above threshold where he is, ENTRY into a place whose dominant odorant differs,
-           rare renotice; habituation after ~15 min at the same place. SHADOW-FIRST (DELIVER=False) →
+           rare renotice; habituation after ~15 min at the same place. SHADOW-FIRST, DELIVER=True since J-2213 →
            data/smell_percepts_shadow.jsonl. The experienced tuple gets `smells` (json list) when delivered.
 BOUNDARY   never the source he cannot see ("you smell smoke", not "the fire is lit" from the garden); names he
            has not met are rendered as features ("a green, mineral smell") until bound. Grandfathered: woodsmoke,
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -39,6 +40,23 @@ COOLDOWN_S, HABITUATE_S, RENOTICE_S = 900.0, 900.0, 6 * 3600.0
 # 2-40/day band). True re-stamps the odorant when a renotice actually fires, so the next one is RENOTICE_S
 # later. False = the exact prior behaviour (rollback).
 RENOTICE_REARM = True
+
+# J-5186 (D-1106 ruled B, travis 2026-11-30; F-5984): wet earth is a STANDING source on this module's own slow clock
+# (advance(), refreshed while the soil is moist, WET_EARTH_REFRESH_S apart), not a side effect of building the bed
+# summary. garden.bed_summary() used to emit it whenever moisture > 0.6, and the world manifest (HUD-only, produce-only)
+# builds that summary every 5 s tick, so the smell was re-emitted at +0.5 every tick and smell_field.json was read and
+# durably rewritten each time. True = bed_summary() no longer emits; False = the exact prior behaviour (rollback).
+# Restart-gated like every module constant.
+WET_EARTH_STANDING = True
+WET_EARTH_REFRESH_S = 3600.0
+
+# J-5189 (F-6035): advance() restamps the sea and leaf-litter standing sources every 5 s tick and durably rewrote the
+# field each time. On, it writes only when the field as SMELLED differs from the stored one (a source appeared or moved,
+# or some intensity is more than SAVE_EPS off at now: fire, rain and new sources are written on the same tick) or a
+# restamped record is SAVE_MAX_AGE_S old. Default OFF = write every tick. Restart-gated.
+SAVE_RARE = os.environ.get("NASCENCE_SMELL_SAVE_RARE", "0").strip().lower() in ("1", "true", "on", "yes")
+SAVE_EPS = 0.005
+SAVE_MAX_AGE_S = 60.0
 
 GRANDFATHERED = {"woodsmoke", "rain", "sea", "cat", "rosemary", "mint", "thyme", "tea"}
 # odorant -> (home place, half-life s, wind-carried?, known-name line, unknown-feature line)
@@ -106,6 +124,26 @@ def _intensity(odorant: str, cur: dict, now: float) -> float:
     return float(cur.get("i", 0.0)) * (0.5 ** ((now - float(cur.get("ts", now))) / hl))
 
 
+def _field_changed(before: dict, after: dict, now: float) -> bool:
+    """J-5189: does the advanced field have to be written? Errs towards True."""
+    try:
+        if before.keys() != after.keys():
+            return True
+        for k, new in after.items():
+            old = before[k]
+            if new == old:
+                continue
+            if new.get("place") != old.get("place"):
+                return True
+            if abs(_intensity(k, new, now) - _intensity(k, old, now)) > SAVE_EPS:
+                return True
+            if now - float(old.get("ts", 0.0)) >= SAVE_MAX_AGE_S:
+                return True
+        return False
+    except Exception:
+        return True
+
+
 def advance(now: float, dt: float) -> None:
     """Standing sources refresh themselves from world state; rain flushes outdoor odorants."""
     try:
@@ -115,6 +153,7 @@ def advance(now: float, dt: float) -> None:
         raining = weather in ("drizzle", "steady rain", "wind and rain", "thunderstorm")
         d = _load()
         f = d.setdefault("field", {})
+        before = {k: (dict(v) if isinstance(v, dict) else v) for k, v in f.items()} if SAVE_RARE else None
         if st.get("fire") == "burning":
             f["woodsmoke"] = {"i": 1.0, "ts": now, "place": "study"}
         elif st.get("fire") == "embers":
@@ -124,7 +163,7 @@ def advance(now: float, dt: float) -> None:
             gm = float(_g._load().get("moisture", 0.5))
             if raining and gm < 0.3 and _intensity("petrichor", f.get("petrichor", {"i": 0, "ts": 0}), now) < 0.2:
                 f["petrichor"] = {"i": 1.0, "ts": now, "place": "garden"}
-            if gm > 0.6 and (raining or now - float(f.get("wet_earth", {}).get("ts", 0)) > 3600):
+            if gm > 0.6 and (raining or now - float(f.get("wet_earth", {}).get("ts", 0)) > WET_EARTH_REFRESH_S):
                 f["wet_earth"] = {"i": 0.8, "ts": now, "place": "garden"}
         except Exception:
             pass
@@ -134,6 +173,8 @@ def advance(now: float, dt: float) -> None:
             for k in ("rosemary", "mint", "thyme", "tomato_leaf", "compost"):
                 if k in f:
                     f[k]["i"] = float(f[k]["i"]) * 0.6
+        if before is not None and not _field_changed(before, f, now):
+            return
         _save(d)
     except profile.NonLiveWriteError:
         # J-0931: advance() wraps its whole body (including this _save(d) call) in one outer
@@ -237,6 +278,35 @@ def name_line(odorant: str) -> str:
 _p: dict = {"place": None, "dominant": None, "since": 0.0, "last": 0.0, "seen": {}}
 
 
+# Factory flow lane 1D (BUILD_PLAN M2, switch `percept_ledger`, default OFF): the percept line I am handed is recorded
+# beside the moment by core.percept_ledger, and (C-116) the id of the fragment that keeps it is held here so the
+# after-thought bind can stamp the moment on it. Off = nothing recorded, nothing held. Returns `text` itself, never raises.
+_PL_FIDS: list = []
+
+
+def _pl(family, text, fid=None, **kw):
+    try:
+        if text and isinstance(text, str):
+            from core import flow_switch as _fsw
+            if _fsw.on("percept_ledger"):
+                from core import percept_ledger as _pld
+                kw.setdefault("engine", __name__)
+                _pld.note(family, text, **kw)
+                if fid:
+                    _PL_FIDS.append(str(fid))
+                    del _PL_FIDS[:-64]
+    except Exception:
+        pass
+    return text
+
+
+def take_percept_fids() -> list:
+    """C-116: the fragment ids of the percepts stored since the last call (oldest first); the list is cleared."""
+    out = list(_PL_FIDS)
+    del _PL_FIDS[:]
+    return out
+
+
 def percept_shadow(cycle_id: str = "") -> str | None:
     try:
         from core import sensorium as _s
@@ -282,12 +352,12 @@ def percept_shadow(cycle_id: str = "") -> str | None:
                 try:   # the felt moment, with CHANNEL PROVENANCE (§10b clause 6) — mirrors core/thermal.py + soundscape.percept()
                     from core.memory.store import store_fragment
                     from core import mood as _mood
-                    store_fragment(content=line, layer="episodic", relevance=0.5, importance=0.45,
+                    _fid = store_fragment(content=line, layer="episodic", relevance=0.5, importance=0.45,
                                    keywords=["smell", kind, od, place], origin="smell",
                                    emotion_embedding=_mood.current_vec())
                 except Exception:
                     pass
-            return line if DELIVER else None
+            return _pl("smell", line, fid=locals().get("_fid"), place=place) if DELIVER else None   # M2 / C-116
         _log(rec)
         return None
     except profile.NonLiveWriteError:
@@ -328,4 +398,4 @@ def status() -> dict:
     except Exception:
         here = []
     return {"ticks": len(rows), "would_fire": len(fired), "by_odorant": kinds, "deliver": DELIVER, "here_now": here,
-            "note": "SHADOW — nothing reaches him until DELIVER flips"}
+            "note": "LIVE since J-2213 (DELIVER=True); also logged to shadow"}

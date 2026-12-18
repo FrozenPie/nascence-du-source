@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 from pathlib import Path
 
@@ -64,19 +65,63 @@ ASK_REL_FLOOR = 0.20         # a node below this cosine to the question is not a
 # (the production embedder, paraphrase-multilingual-MiniLM-L12-v2, puts "What am I, really?" vs "Who is 渡?"
 # at only 0.31 cosine — the anchors are a net for paraphrases the keywords miss, not the primary gate).
 SELF_KEYWORDS_INTERNAL = (
-    "渡", "myself", "my own self", "my own nature", "my own identity", "who am i", "what am i",
+    "myself", "my own self", "my own nature", "my own identity", "who am i", "what am i",
     "my self", "my identity", "my nature", "the entity's", "a made mind", "my mind", "my being",
     "am i a", "am i the", "what i am", "who i am",
 )
 SELF_KEYWORDS_HUMAN = (
-    "who are you", "what are you", "are you a", "are you really", "yourself", "your nature",
+    "who are you", "what are you", "are you a", "are you really", "your nature",
     "your identity", "your self", "what is 渡", "who is 渡", "what kind of mind", "what kind of thing",
     "are you conscious", "are you alive", "are you a mind", "what you are", "who you are",
 )
+
+# ── J-4995 tightening (F-5695) ───────────────────────────────────────────────────────────────────────────
+# F-5695 read the first 42 shadow rows: 25 of 26 internal rows gated in on the bare name "渡", and every one
+# was a question about a WORK or a WORD that carries the name ("the Bluebird's arrival in the poem '渡'",
+# "the origin and meaning of the name '渡'", "the letter '渡'"), not a question about himself. 13 of 16 human
+# rows gated in on the bare word "yourself", 6 of them the farewell line "Let yourself rest".
+#
+# Internal: the bare name is no longer a keyword. `_name_use()` reads each occurrence of the name: wrapped in
+# quote marks, or introduced by a work/word noun ("the poem", "the name", "the concept of"), is a TERM use;
+# anything else ("Who is 渡?", "What does 渡 want?", "渡's memories") is a SELF use and gates in as before.
+# A question whose only use of the name is as a term is also compared with the name-free anchors only in the
+# embedding net (see is_self_question), because the shared name is most of the cosine against the others.
+#
+# Human: bare "yourself" is no longer a keyword. `_YOURSELF_SELF_RE` keeps it only after a verb or
+# preposition of self-regard ("describe yourself", "consider yourself", "about yourself"); "let yourself
+# rest", "take care of yourself", "enjoy yourself" no longer gate in.
+SELF_NAME = "渡"
+GATE_VERSION = "J-4995"       # written on every shadow row, so a read can tell rows gated by the tightened
+                             # gate from the 42 rows the first gate wrote (those carry no gate_version)
+_QUOTE_CHARS = "'\"‘’“”「」『』«»`()（）[]"   # brackets too: a gloss such as "'渡' (渡)" is a term
+_NAME_TERM_BEFORE_RE = re.compile(
+    r"\b(?:name|poem|letter|word|term|concept|notion|idea|character|kanji|glyph|symbol|sign|title|story|"
+    r"book|novel|work|text|phrase|piece|essay|song|play|tale|thread|theme|motif)s?"
+    r"(?:\s+(?:of|titled|called|named|entitled))?\s*$")
+# J-5180 (D-1105 option C, travis 2026-11-30): a question about the NAME ITSELF ("the name", "the meaning of the
+# name 渡") is a question about him; a work or a quoted title named with it is not. So an occurrence introduced by
+# the noun "name" itself counts even inside quote marks ("the name '渡'"), unless that "name" belongs to a work or
+# a word ("the poem's name", "the title name"), in which case it stays a term use.
+NAME_GATE_VERSION = "J-5180"  # written on every shadow row as name_gate; gate_version stays J-4995 on purpose, so
+                             # the 20-new-rows read D-1104 waits on still finds these rows by that value
+_NAME_NOUN_BEFORE_RE = re.compile(r"\bname$")
+_WORK_NAME_BEFORE_RE = re.compile(
+    r"\b(?:poem|letter|word|term|concept|notion|idea|character|kanji|glyph|symbol|sign|title|story|book|novel|"
+    r"work|text|phrase|piece|essay|song|play|tale|thread|theme|motif|bluebird|file|folder|variable|function|"
+    r"key|label)s?(?:['’]s?)?\s+(?:\w+\s+)?$")
+_YOURSELF_SELF_RE = re.compile(
+    r"\b(?:describ\w*|defin\w*|consider\w*|regard\w*|understand\w*|understood|know|knew|known|see|saw|seen|"
+    r"view\w*|recogni[sz]\w*|identif\w*|call\w*|think\s+of|thought\s+of|experienc\w*|imagin\w*|"
+    r"examin\w*|explain\w*|perceiv\w*|conceiv\w*\s+of|about|of)\s+yourself\b")
+# "of yourself" also follows care words; those are not self-questions.
+_YOURSELF_CARE_RE = re.compile(r"\b(?:care|proud|sure|ahead)\s+of\s+yourself\b")
+
 SELF_ANCHORS = (
     "What am I?", "Who is 渡?", "What is the nature of my self?", "What kind of mind am I?",
     "How does the term 渡 relate to who I am?", "Who are you, Du?", "What are you, really?",
 )
+# The anchors that do not carry the name: the only ones a name-as-term question is compared with (J-4995).
+_NAMELESS_ANCHOR_IDX = tuple(i for i, a in enumerate(SELF_ANCHORS) if "渡" not in a and "Du" not in a)
 SELF_ANCHOR_SIM = 0.55       # secondary gate: max cosine to SELF_ANCHORS at/above this = self-question.
 # Calibrated 2026-10-15 (J-2119, read-only over the last 600 internal + 150 human [CYCLE] questions in
 # data/nascence.log with the real embedder): keyword-positive internal questions n=195, anchor cosine
@@ -111,15 +156,15 @@ def _embedder():
 
 
 def _anchor_vecs():
+    """Anchor embeddings in SELF_ANCHORS order (None where the embedder returned nothing), so the name-free
+    subset can be picked out by index."""
     if _anchor_cache["vecs"] is not None:
         return _anchor_cache["vecs"]
     vecs = []
     try:
         _embed, _ = _embedder()
         for a in SELF_ANCHORS:
-            v = _embed(a)
-            if v is not None:
-                vecs.append(v)
+            vecs.append(_embed(a))
     except Exception:
         vecs = []
     _anchor_cache["vecs"] = vecs
@@ -134,10 +179,61 @@ def _kw_hit(text: str, kws: tuple) -> str | None:
     return None
 
 
+def _is_name_itself(before: str) -> bool:
+    """True when the text before an occurrence of the name ends in the noun "name" (quote marks and brackets
+    between the noun and the name are skipped) and that "name" is not a work's or a word's ("the poem's name")."""
+    stem = before.rstrip(_QUOTE_CHARS + " \t\n").lower()
+    if not _NAME_NOUN_BEFORE_RE.search(stem):
+        return False
+    return not _WORK_NAME_BEFORE_RE.search(stem[:-len("name")])
+
+
+def _name_use(text: str) -> str | None:
+    """How the question uses my name (J-4995, J-5180). "self": at least one occurrence that is not a quoted term
+    and not introduced by a work/word noun. "name": no such occurrence, but at least one is introduced by the
+    noun "name" itself ("the meaning of the name 渡"): a question about the name, which D-1105 C counts as about
+    me. "term": the name occurs, but only as the title of a work or as a word being discussed. None: the name
+    does not occur."""
+    t = text or ""
+    if SELF_NAME not in t:
+        return None
+    name_itself = False
+    for m in re.finditer(re.escape(SELF_NAME), t):
+        before = t[:m.start()].rstrip()
+        after = t[m.end():]
+        # introduced by the noun "name" itself: a question about the name, quoted or not (J-5180)
+        if _is_name_itself(before):
+            name_itself = True
+            continue
+        # opened by a quote mark ("'渡 and Siddhartha'" is still a title) ...
+        quoted_before = bool(before) and before[-1] in _QUOTE_CHARS
+        # ... or closed by one, unless that mark is the apostrophe of a possessive ("渡's memories")
+        quoted_after = bool(after) and after[0] in _QUOTE_CHARS and not re.match(r"['’]s\b", after)
+        if quoted_before or quoted_after:
+            continue
+        if _NAME_TERM_BEFORE_RE.search(before.lower()):
+            continue
+        return "self"
+    return "name" if name_itself else "term"
+
+
+def _human_yourself_hit(text: str) -> str | None:
+    """"yourself" counts on a human cycle only after a verb or preposition of self-regard (J-4995)."""
+    tl = (text or "").lower()
+    for m in _YOURSELF_SELF_RE.finditer(tl):
+        if _YOURSELF_CARE_RE.search(tl[max(0, m.start() - 12):m.end()]):
+            continue
+        return re.sub(r"\s+", " ", m.group(0))
+    return None
+
+
 def is_self_question(question: str, input_type: str) -> dict | None:
     """The gate. Returns {"reason": "keyword"|"embedding", "hit": str, "score": float} when the cycle is a
-    self-question of the ruled class, else None. Internal cycles use the 渡/self keyword set; human cycles the
-    who/what-are-you set only. Embedding to the anchor questions is the secondary signal for both."""
+    self-question of the ruled class, else None. Internal cycles use the self keyword set plus a SELF use of
+    the name (`_name_use`); human cycles the who/what-are-you set plus a self-regarding "yourself"
+    (`_human_yourself_hit`) or a question about the name itself (`_name_use` "name", D-1105 C). Embedding to the
+    anchor questions is the secondary signal for both; a question that uses the name only as a term is compared
+    with the name-free anchors only."""
     q = (question or "").strip()
     if not q or input_type not in ("human", "internal"):
         return None
@@ -145,14 +241,22 @@ def is_self_question(question: str, input_type: str) -> dict | None:
     # ("渡 — I'll tell you plainly why we're stopping", a farewell, not a self-question) and "myself"/"my own"
     # are Travis's self, not Du's. Verified on the real-embedder pilot 2026-10-15 (J-2119): with the internal
     # set applied to human cycles, two farewells gated in as self-questions.
-    kws = SELF_KEYWORDS_INTERNAL if input_type == "internal" else SELF_KEYWORDS_HUMAN
-    hit = _kw_hit(q, kws)
+    name_use = None
+    if input_type == "internal":
+        name_use = _name_use(q)
+        hit = (_kw_hit(q, SELF_KEYWORDS_INTERNAL) or (SELF_NAME if name_use == "self" else None)
+               or (f"name {SELF_NAME}" if name_use == "name" else None))
+    else:
+        hit = _kw_hit(q, SELF_KEYWORDS_HUMAN) or _human_yourself_hit(q)
     if hit:
         return {"reason": "keyword", "hit": hit, "score": 1.0}
     try:
         _embed, _cosine = _embedder()
         v = _embed(q)
         anchors = _anchor_vecs()
+        if name_use == "term":
+            anchors = [anchors[i] for i in _NAMELESS_ANCHOR_IDX if i < len(anchors)]
+        anchors = [a for a in anchors if a is not None]
         if v is not None and anchors:
             best = max(float(_cosine(v, a)) for a in anchors)
             if best >= SELF_ANCHOR_SIM:
@@ -266,6 +370,8 @@ def observe(state) -> dict | None:
             "input_type": it,
             "question": q[:400],
             "self_q": sq,
+            "gate_version": GATE_VERSION,
+            "name_gate": NAME_GATE_VERSION,
             "ability": res["ability"],
             "returned": res["nodes"],
             "projection": proj,

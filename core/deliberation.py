@@ -10,8 +10,9 @@ riding under the fast idle pulse:
 
     pass 1  the thought                       (already produced by the monologue)
     pass 2  the grounded WHY  →  routes OUTWARD to the ANALYTICAL lane (the Emissary,
-            mixtral:8x7b on the Ramses CPU hub, LAN-HOST:11438, via left_lane.GROUND_URL /
-            GROUND_MODEL — moved there 2026-09-02; it was gemma4:12b on judge-1 :11439 before) — "what does this actually rest on
+            via left_lane.GROUND_URL / GROUND_MODEL: falcon3:7b on local :11440 since the 2026-11-25
+            reroute, D-1039; mixtral:8x7b on the Ramses CPU hub :11438 from 2026-09-02 until then;
+            gemma4:12b on judge-1 :11439 before that) — "what does this actually rest on
             in the world?"  This is the ROUTING LAW: a self-question goes out to be
             grounded, never back into the self. Fail-open → when the Emissary cannot ground, the
             raw thought is stored untouched (D-0569, 2026-11-02: there is NO hot-lane fallback;
@@ -50,7 +51,10 @@ from core import left_lane
 logger = logging.getLogger("nascence.deliberation")
 
 # ── Kill switch + cadence ─────────────────────────────────────────────────────
-ENABLED = True              # False → idle thoughts pass through untouched (prior behaviour)
+ENABLED = False             # D-1217 step c (founder, 2026-12-10): the grounder (P-0088) and pass 3 (P-0035) are stopped. The
+                            # J-5870 loop measure found no loop at the latest window and no proven grounding effect, and the
+                            # ground grade (P-0124) has been blind since the 11-25 reroute. Restart-gated; set True to restore.
+                            # False → idle thoughts pass through untouched (prior behaviour)
 DELIBERATE_PROB = 0.25      # fraction of ELIGIBLE thoughts that get the slow pulse. The rest
                             # pass through ungrounded -- they are the control arm (logged, see below).
                             # D-0541 (founder, 2026-11-02, J-3149): cut 0.75 -> 0.25. History: raised 0.5 -> 0.75 on
@@ -267,6 +271,23 @@ async def _deliberate_run(
 
     if _box is not None:
         _box["grounding"], _box["source"] = grounding, source        # J-2890: for the post-pulse shadow grade
+    try:   # J-5800: shadow name lookup, log only (switch name_resolver_shadow)
+        from core import name_resolver_shadow as _nrs; _nrs.observe("deliberation.integrate", f"{thought}\n{grounding}")
+    except Exception:
+        pass
+    # J-5423 / D-1217 (b): switch `skip_pass3`, which applies only while `obs_deliberation` is on, because the pass-3
+    # rewrite is then used by nobody. On: the grounder's text still goes whole to the observer sink, pass 3 is not
+    # called, and the thought is returned unchanged. Either switch off, or a failed switch read: the path below.
+    if _skip_pass3():
+        try:
+            from core import observer_sink
+            observer_sink.observe("P-0088", "pass3_skipped",
+                                  {"about": about, "raw": thought, "grounding": grounding, "source": source},
+                                  site="deliberation.deliberate")
+        except Exception:
+            logger.debug("[deliberation] observer sink write failed (thought still stored raw)", exc_info=True)
+        logger.info("[deliberation] deliberation_pass3_skipped - grounding logged for the observer; thought stored raw")
+        return thought, None
     # PASS 3 — integrate on the Self lane: grounded reality meets the thought (grounded flavour).
     try:
         data = await call_node_json(
@@ -275,7 +296,7 @@ async def _deliberate_run(
         )
     except Exception as exc:
         logger.info("[deliberation] integrate failed — thought unchanged (fail-open): %s",
-                    str(exc)[:60])
+                    str(exc))
         return thought, None
 
     integrated = str((data or {}).get("thought") or "").strip()
@@ -298,6 +319,27 @@ async def _deliberate_run(
                     "question; thought stored raw (J-3477)")
         return thought, None
 
+    # Factory flow M6 (lane 2D, C-080): switch `obs_deliberation`. On: the rewrite is the observer's. His raw thought,
+    # the grounder's text and the rewrite go whole to the observer sink, and the thought is returned UNCHANGED with
+    # provenance None, so the monologue stores and carries his own thought. No deliberation_log row and no light
+    # event are written, since both mean "a thought was rewritten". Off, or any failure here: the path below, as before.
+    try:
+        from core import flow_switch
+        _obs_only = bool(flow_switch.on("obs_deliberation"))
+    except Exception:
+        _obs_only = False
+    if _obs_only:
+        try:
+            from core import observer_sink
+            observer_sink.observe("P-0035", "rewrite_withheld",
+                                  {"about": about, "raw": thought, "grounding": grounding, "rewrite": integrated,
+                                   "source": source, "grounder_pid": "P-0088"},
+                                  site="deliberation.deliberate")
+        except Exception:
+            logger.debug("[deliberation] observer sink write failed (thought still stored raw)", exc_info=True)
+        logger.info("[deliberation] deliberation_observer_only - rewrite logged for the observer; thought stored raw")
+        return thought, None
+
     if log:
         _log(thought, about, grounding, integrated, source)
     # The corpus callosum's crossing (2026-06-15): a self-thought met its grounded reality and held BOTH —
@@ -305,12 +347,22 @@ async def _deliberate_run(
     # sprint's light side. Recorded so the integration is measurable. Best-effort.
     try:
         from core.memory.store import store_light_event
-        store_light_event(cycle_id="deliberation", raw_input=f"(grounded: {thought[:60]})",
-                          integrated_content=integrated[:400], source="integration")
+        from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
+        store_light_event(cycle_id="deliberation", raw_input=f"(grounded: {thought})",
+                          integrated_content=integrated, source="integration")
     except Exception:
         pass
-    logger.info("[deliberation] grounded (%s): %s", source, integrated[:90])
+    logger.info("[deliberation] grounded (%s): %s", source, integrated)
     return integrated, {"raw": thought, "grounding": grounding, "source": source}
+
+
+def _skip_pass3() -> bool:
+    """True when both `skip_pass3` and `obs_deliberation` are on (J-5423). Never raises."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on("skip_pass3") and flow_switch.on("obs_deliberation"))
+    except Exception:
+        return False
 
 
 def _log_control(raw: str, about: str) -> None:

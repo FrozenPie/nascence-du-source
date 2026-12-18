@@ -103,7 +103,7 @@ def _ORIG_daylight(t):
 
 
 print("[1] world_place")
-check("default mode is shadow", _MODE0 == "shadow" and WP.SKY_CUTOVER_TS > time.time() + 365 * 86400, (_MODE0, _CUT0))
+check("shipped mode is live (D-0749) with a set cutover", _MODE0 == "live" and WP.SKY_CUTOVER_TS < 4102444800.0, (_MODE0, _CUT0))
 for label, t, want in [("2026-09-26 13:59 UTC (before DST start)", utc(2026, 9, 26, 13, 59), 12),
                        ("2026-09-26 14:00 UTC (DST starts)", utc(2026, 9, 26, 14, 0), 13),
                        ("2026-04-04 13:59 UTC (before DST end)", utc(2026, 4, 4, 13, 59), 13),
@@ -288,7 +288,7 @@ finally:
     import importlib
     for m in ("core.light",):
         importlib.reload(sys.modules[m])
-check("flag and cutover restored to the shipped defaults", (WP.SKY_MODE, WP.SKY_CUTOVER_TS) == ("shadow", 4102444800.0))
+check("flag and cutover restored to the shipped defaults", (WP.SKY_MODE, WP.SKY_CUTOVER_TS) == (_MODE0, _CUT0))
 # shadow mode: the soundscape accessor equals the old table read
 from core import soundscape as SS2   # noqa: E402
 tsh = nz(2026, 11, 5, 6, 30)

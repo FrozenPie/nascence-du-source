@@ -48,7 +48,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.stdout.reconfigure(encoding="utf-8")
 
 LIVE_EXEC = Path(r"C:/Nascence/data/training/executive.jsonl")
-MARKER = "YOUR FOCUSED HALF"
+MARKER = "YOUR FOCUSED HALF"       # rows rendered before 2026-12-09
+MARKER_NOW = "MY NARROW LOOK (I took this alongside"   # core/left_lane.render since P-0087
 # a take that describes the INPUT ("The user is asking...", "The input is a metaphorical exploration...") carries no
 # fact for the Executive to reuse; the post-swap gemma4:12b takes are often of this kind, so it is split out.
 _META_RX = re.compile(r"^\s*the\s+(?:user|input|text|prompt|question|query|message|response|passage|statement|request)\b", re.I)
@@ -85,7 +86,9 @@ SUBSTRATE = {
 
 # ---------------------------------------------------------------- parsing
 def parse_block(user_prompt: str) -> dict | None:
-    i = user_prompt.find(MARKER)
+    i = user_prompt.find(MARKER_NOW)
+    if i < 0:
+        i = user_prompt.find(MARKER)
     if i < 0:
         return None
     blk = user_prompt[i:].split("\n\n")[0]

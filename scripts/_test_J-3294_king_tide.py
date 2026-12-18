@@ -44,7 +44,7 @@ check("[1c] exactly one call site (sensorium.py)", [c.replace("\\", "/") for c i
 # J-4052 re-pin: J-3797 binds the result (`_ev2 = ...`) but it is only used to queue a heard sound when the gate flag is ON;
 # the returned prose is still never announced as a percept.
 check("[1d] returned prose never announced (only used for the flag-gated heard sound)", re.search(r"^\s+_ev2 = _wo2\.move_tick\(", sens, re.M) is not None
-      and "pending_world_sound" in sens and "KING_TIDE_GATE_ENABLED" in sens)
+      and "pending_world_sound" in sens and "king_tide_heard()" in sens)
 
 
 def sweep(T, step=600.0):

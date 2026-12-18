@@ -25,6 +25,7 @@ import uuid
 from pathlib import Path
 
 from core import store_persist as _sp
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.pursuits")
 
@@ -113,25 +114,13 @@ def _rare_token_overlap(thought: str, other_text: str) -> list:
 # fixable additively without a new LLM call:
 #   1. `standing`/`question` were quoted with RAW char-slices (`[:200]`, `[:300]`) — real production
 #      lines in data/guidance_injection_log.jsonl show mid-word guillotining ("...The cold dampne",
-#      "...a cage t") — not a concrete quote, a mangled fragment. _trunc_words fixes this.
+#      "...a cage t") — not a concrete quote, a mangled fragment. (the word-safe helper that fixed this was removed, J-5028.)
 #   2. The object's own `open` field ("the live sub-question he's chewing now" — see docs/plans/
 #      pursuits.md's object comment) was NEVER POPULATED anywhere in this file — always "" from
 #      birth onward — so return-eligibility never actually required a sharp open question, and the
 #      RETURN line never presented one. _extract_open_question fixes this: pulled straight out of
 #      his own words (deterministic, decoupled — no new judge call, no invention).
 _QUESTION_RE = re.compile(r"[^.!?]*\?")
-
-
-def _trunc_words(text: str, limit: int) -> str:
-    """Character cap that does not guillotine mid-word. Cuts at the last whitespace before `limit`;
-    falls back to a hard cut only if there's no reasonable word boundary (very long single token)."""
-    text = (text or "").strip()
-    if len(text) <= limit:
-        return text
-    cut = text[:limit]
-    sp = cut.rfind(" ")
-    head = cut[:sp] if sp > limit * 0.4 else cut
-    return head.rstrip(" ,;:") + "…"
 
 
 def _extract_open_question(text: str) -> str:
@@ -141,7 +130,7 @@ def _extract_open_question(text: str) -> str:
     if not text:
         return ""
     qs = [q.strip() for q in _QUESTION_RE.findall(text) if len(q.strip()) > 8]
-    return _trunc_words(qs[-1], 220) if qs else ""
+    return qs[-1] if qs else ""
 
 
 # ── D-0554 / J-3165 (founder ruling 2026-11-02) — a pursuit needs a real question or done_when AT BIRTH ──
@@ -166,7 +155,7 @@ def classify_birth(thought: str, done_when: str = "") -> "tuple[str, str]":
     q = _extract_open_question(thought)
     if q:
         return "question", q
-    dw = _trunc_words((done_when or "").strip(), 220)
+    dw = (done_when or "").strip()
     if dw:
         return "done_when", dw
     return "observation", ""
@@ -242,7 +231,7 @@ def _board_question(p: dict) -> str:
             linked = (pid and ab.get("pursuit_id") == pid) or (ab.get("cycle_id") and str(ab["cycle_id"])[:8] in keys)
             if linked and float(q.get("last_seen", 0.0)) > best_ts:
                 best, best_ts = q, float(q.get("last_seen", 0.0))
-        return _trunc_words((best or {}).get("q", ""), 220) if best else ""
+        return ((best or {}).get("q", "") or "").strip() if best else ""
     except Exception as exc:
         logger.debug("[pursuits] board question lookup failed (non-fatal): %s", exc)
         return ""
@@ -254,7 +243,7 @@ def _done_when_question(p: dict) -> str:
         if p.get("question_kind") == "done_when" and (p.get("question_text") or "").strip():
             return p["question_text"].strip()
         from core import done_when as _dw
-        return _trunc_words(((_dw.get("pursuit", str(p.get("id") or "")) or {}).get("done_when") or "").strip(), 220)
+        return ((_dw.get("pursuit", str(p.get("id") or "")) or {}).get("done_when") or "").strip()
     except Exception as exc:
         logger.debug("[pursuits] done_when lookup failed (non-fatal): %s", exc)
         return ""
@@ -305,7 +294,7 @@ def _log_cooldown_skip(now: float) -> None:
 # OWN prior standing) confirms it into the record. The RETURN then re-presents only judge-confirmed
 # progress. Judge unavailable → stays pending (retried next sleep, capped) — no judge, no verdict.
 PURSUITS_LIVE     = True     # Phase-1 kill-switch: False = shadow-exact (no seeds touched)
-_JUDGE_BATCH      = 24                     # per sleep sweep
+_JUDGE_BATCH      = 48                     # per sleep sweep. D-1531 (J-6217): was 24; a bigger batch drains the dormant backlog
 _JUDGE_RETRIES    = 2                      # pending survives this many unavailable sweeps, then drops
 _RETURN_COOLDOWN  = 1500.0                 # ≥25 min between returns reaching his seed
 _RETURN_P         = 0.35                   # of eligible wandering seeds
@@ -473,6 +462,18 @@ def _flush_judged(rows: list) -> None:
         logger.debug("[pursuits] judged-row log failed (non-fatal): %s", exc)
 
 
+def _keep_original(p: dict, item: dict, verdict: str, how=None, why=None) -> None:
+    """J-5393 / F-6310: his thought and the pursuit's standing, WHOLE, to data/pursuits_originals.jsonl
+    (core/pursuit_originals.py: append-only, never trimmed, no model reads it). Call BEFORE the pursuit changes.
+    Record-keeping only; fail-open, never raises."""
+    try:
+        from core import pursuit_originals as _po
+        _po.keep(_DIR, p, item, verdict, how=how, why=why,
+                 sha=item.get("thought_sha") or _thought_sha(item.get("thought", ""), item.get("ts")))
+    except Exception as exc:
+        logger.debug("[pursuits] originals record failed (non-fatal): %s", exc)
+
+
 def judged_rows(pursuit_id: str = "", limit: int = 50) -> list:
     """READER for pursuits_judged.jsonl: oldest-first rows (optionally one pursuit's), the last `limit` of them.
     [] on any error or a missing file. Read-only."""
@@ -519,12 +520,21 @@ def _running_centroid(old, vec, n: int):
 
 
 def _decay_and_prune(items: list[dict], now: float) -> list[dict]:
-    """Cool untouched pursuits; mark the exhausted ones dormant (freeing a slot)."""
+    """Cool untouched pursuits; mark the exhausted ones dormant (freeing a slot).
+
+    J-6109 / F-7081 (switch `pursuit_decay_once`): without it every call subtracts the decay for ALL the hours since
+    last_touched again, so the charge compounds. With it `decayed_at` records how far decay has been charged and each
+    hour is charged once; heat keeps 6 places so a 90 s step is not lost to rounding. last_touched is not changed."""
+    once = _flow_on("pursuit_decay_once")
     for p in items:
         if p.get("status") != "active":
             continue
-        dt_h = max(0.0, (now - p.get("last_touched", now)) / 3600.0)
-        p["heat"] = round(max(0.0, p.get("heat", 0.0) - HEAT_DECAY_PER_H * dt_h), 3)
+        since = p.get("last_touched", now)
+        if once:
+            since = max(since, p.get("decayed_at") or since)
+            p["decayed_at"] = now
+        dt_h = max(0.0, (now - since) / 3600.0)
+        p["heat"] = round(max(0.0, p.get("heat", 0.0) - HEAT_DECAY_PER_H * dt_h), 6 if once else 3)
         if p["heat"] < DORMANT_BELOW:
             p["status"] = "dormant"
             _log({"event": "dormant", "ts": now, "id": p["id"], "question": p["question"][:100],
@@ -598,17 +608,21 @@ def observe(thought: str, about: str = "", vec=None, unresolved: bool = False, c
                 # confirms it against the pursuit's own prior standing (judge_pending, sleep sweep).
                 coherent = restate_sim >= COHERENT_MIN
                 best.setdefault("pending", []).append({
-                    "thought": thought.strip()[:400], "about": about[:60], "ts": now,
+                    "thought": thought.strip(), "about": about[:60], "ts": now,
                     "cycle_id": cycle_id, "restate_sim": round(restate_sim, 3),
                     "train_id": str(train_id or "")[:16],             # J-3983: train-level key, so goals can derive spawned_by
                     "coherent": coherent, "tries": 0,
                     "thought_sha": _thought_sha(thought, now),       # J-3000 / F-3700: the thought's own id
-                    "prior_standing": (best.get("standing") or best.get("question", ""))[:300]})
+                    "prior_standing": (best.get("standing") or best.get("question", ""))})
                 # J-2997 (F-3693): the slice below silently discarded the oldest nominations (about 69% of October's
                 # never reached the judge). Log what it drops; the cap itself is unchanged (a separate decision).
-                _over = best["pending"][:-12]
-                best["pending"] = best["pending"][-12:]      # bounded queue
+                if _flow_on("whole_text"):       # C-005: no nomination is discarded; every one waits for the judge
+                    _over = []
+                else:
+                    _over = best["pending"][:-12]
+                    best["pending"] = best["pending"][-12:]      # bounded queue
                 if _over:
+                    [_keep_original(best, _o, "discard_unjudged") for _o in _over]     # J-5393: kept whole
                     _log({"event": "pending_overflow", "ts": now, "id": best["id"], "dropped": len(_over),
                           "dropped_sha": [str(_o.get("thought_sha") or "") for _o in _over],
                           "kept": len(best["pending"])})
@@ -669,13 +683,14 @@ def observe(thought: str, about: str = "", vec=None, unresolved: bool = False, c
                               "heat": evicted.get("heat", 0.0),
                               "dormant_hours": round(
                                   (now - evicted.get("last_touched", now)) / 3600.0, 2)})
+                        [_keep_original(evicted, _o, "evicted_unjudged") for _o in (evicted.get("pending") or [])]  # J-5393
                         items.remove(evicted)
                     else:
                         _save(items)
                         return None                       # register full of live threads — do not fragment
                 pid = uuid.uuid4().hex[:8]
-                p = {"id": pid, "question": thought.strip()[:250], "about": about[:60], "born": now,
-                     "standing": thought.strip()[:300], "thoughts": [thought.strip()[:200]],
+                p = {"id": pid, "question": thought.strip(), "about": about[:60], "born": now,
+                     "standing": thought.strip(), "thoughts": [thought.strip()],
                      "established": [about] if about else [],
                      "open": _extract_open_question(thought), "centroid": vec,
                      "recent_vecs": [vec], "advances": 1, "restates": 0, "coheres": 0, "scatters": 0,
@@ -688,7 +703,11 @@ def observe(thought: str, about: str = "", vec=None, unresolved: bool = False, c
                     p["question_kind"], p["question_text"] = classify_birth(thought, done_when)
                 _fill_open(p, now)         # D-0618 / J-3229: no literal '?' -> the board entry / done_when (no-op otherwise)
                 items.append(p)
-                if done_when:              # J-2160: the closing condition, side store only (core/done_when.py)
+                try:                       # J-6285: origin tag, record only (env NASCENCE_GOAL_ORIGIN_TAG)
+                    from core import goal_origin as _go; _go.record("pursuit", pid, "self_idle_thought", cycle_id)
+                except Exception:
+                    pass
+                if done_when:            # J-2160: the closing condition, side store only (core/done_when.py)
                     try:
                         from core import done_when as _dw
                         _dw.record("pursuit", pid, done_when, _dw.JUDGE_PURSUIT, source="monologue",
@@ -701,7 +720,7 @@ def observe(thought: str, about: str = "", vec=None, unresolved: bool = False, c
                     ev["question_kind"] = p["question_kind"]
                     ev["question_text"] = p["question_text"][:100]
                 _log(ev)
-                logger.info("[pursuits] BORN: %s", p["question"][:70])
+                logger.info("[pursuits] BORN: %s", p["question"])
 
         _save(items)
         return ev
@@ -804,12 +823,23 @@ def _apply_confirmed(p: dict, item: dict, now: float) -> None:
     saturation checked. Revives a pursuit that cooled to dormant while its advance waited."""
     key = "coheres" if item.get("coherent") else "scatters"
     p[key] = p.get(key, 0) + 1
-    p["thoughts"] = (p.get("thoughts", []) + [item["thought"][:200]])[-THOUGHTS_KEEP:]
+    p["thoughts"] = (p.get("thoughts", []) + [item["thought"]])[-THOUGHTS_KEEP:]
     p["advances"] = p.get("advances", 0) + 1
-    p["standing"] = item["thought"][:300]
+    # J-6110 (switch `pursuit_judge_live_first`): that order can confirm an older thought in a LATER sweep than a newer
+    # one, so an older thought never takes back the standing position or the open question.
+    stale = False
+    if _flow_on("pursuit_judge_live_first"):
+        _ts = float(item.get("ts") or 0.0)
+        stale = _ts < float(p.get("standing_ts") or 0.0)
+        if not stale:
+            p["standing_ts"] = _ts
+    if not stale:
+        p["standing"] = item["thought"]
     # D-0032/J-0217: `open` is sticky — an advance that only asserts (no fresh "?") keeps the prior
     # open question live rather than blanking it; a thought that DOES pose a new one replaces it.
     _oq = _extract_open_question(item["thought"])
+    if stale and (p.get("open") or "").strip():
+        _oq = ""
     if OPEN_FILL and item.get("cycle_id"):        # D-0618 / J-3229: remember the thought, so its `ask` (boarded by that cycle) links
         p["cycle_ids"] = (list(p.get("cycle_ids") or []) + [str(item["cycle_id"])[:8]])[-_CYCLE_IDS_KEEP:]
     if item.get("train_id"):                      # J-3983: additive; goals.py derives spawned_by from a shared train id
@@ -838,6 +868,8 @@ def _apply_confirmed(p: dict, item: dict, now: float) -> None:
     p["heat"] = round(min(1.0, p.get("heat", 0.0) + HEAT_ADVANCE), 3)
     if p.get("status") == "dormant":
         p["status"] = "active"
+        if _flow_on("pursuit_decay_once"):
+            p["decayed_at"] = now        # J-6109: it cools from its revival; the dormant hours are not charged to it
     _log({"event": "advanced", "ts": now, "cycle_id": item.get("cycle_id", ""), "id": p["id"],
           "question": p["question"][:100], "restate_sim": item.get("restate_sim"),
           "coherent": item.get("coherent"), "judge": "confirmed",
@@ -848,10 +880,84 @@ def _apply_confirmed(p: dict, item: dict, now: float) -> None:
         _log({"event": "saturated", "ts": now, "id": p["id"], "question": p["question"][:100],
               "advances": p["advances"], "coheres": p.get("coheres", 0),
               "scatters": p.get("scatters", 0)})
-        logger.info("[pursuits] SATURATED: %s (adv=%d)", p["question"][:60], p["advances"])
+        logger.info("[pursuits] SATURATED: %s (adv=%d)", p["question"], p["advances"])
+
+
+# ── Factory flow (2026-12-01, lane 1F). Off by default (core/flow_switch.py); every helper fails open to today's text.
+def _flow_on(name: str) -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception as exc:
+        logger.debug("[pursuits] flow switch %s unreadable (off): %s", name, exc)
+        return False
+
+
+def _flow_cut(x, n: int, site: str):
+    """whole_text off (or helper missing) = the old cut; on = whole."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(x, n, site)
+    except Exception:
+        return x[:n]
+
+
+def _earlier_steps_block(p: dict, item: dict) -> str:
+    """C-008 (switch `whole_text`): the pursuit's earlier judge-confirmed steps, whole, for the advance judge (P-0100),
+    which today sees only the last one ("ITS PRIOR POSITION"). "" when the switch is off (the old prompt, byte for
+    byte), when there are no earlier steps, or on any failure."""
+    try:
+        if not _flow_on("whole_text"):
+            return ""
+        prior = (item.get("prior_standing") or "").strip()
+        steps = [str(t).strip() for t in (p.get("thoughts") or []) if str(t or "").strip()]
+        steps = [s for s in steps if s != prior and s != (item.get("thought") or "").strip()]
+        if not steps:
+            return ""
+        return "ITS EARLIER CONFIRMED STEPS (oldest first):\n" + "\n".join(f"- {s}" for s in steps) + "\n\n"
+    except Exception as exc:
+        logger.debug("[pursuits] earlier-steps block skipped (non-fatal): %s", exc)
+        return ""
+
+
+def _labelled_grounding(frags: list) -> str:
+    """C-006 (switch `label_seed`): the return's grounding clause in first person, every recalled piece shown with
+    where it came from, through core/provenance.py. "" when the switch is off or on any failure, so the caller builds
+    the old clause. The pieces are a recall from my own store, so the clause carries the records label."""
+    try:
+        if not _flow_on("label_seed"):
+            return ""
+        from core import provenance
+        bits = []
+        for f in frags:
+            b = " ".join((f.get("content") or "").split())
+            if b:
+                o = str(f.get("origin") or "").strip()
+                bits.append((f"from my {o} memory: {b}") if o else b)
+        if not bits:
+            return ""
+        bits = _flow_cut(bits, 2, "pursuits.return_seed.bits")
+        return provenance.tag("seed", "Something else I remember that bears on this: " + "; ".join(bits) + ".",
+                              "system_generated") or ""
+    except Exception as exc:
+        logger.debug("[pursuits] labelled grounding skipped (non-fatal): %s", exc)
+        return ""
 
 
 PURSUITS_SAVE_OFFLOOP = True   # J-2142: judge_pending's register save runs in a worker thread; False = inline
+
+
+def _sweep_batch(all_pending: list, max_items: int) -> list:
+    """The (pursuit, item) pairs one sweep judges. Default: the first max_items in register order (oldest pursuit
+    first). J-6110 / F-7081 (switch `pursuit_judge_live_first`): items of active pursuits are picked first, newest
+    first, then the rest newest first; the picked batch is then judged oldest first, so a pursuit's steps enter its
+    record in the order they were thought. Nothing is removed here: what is not picked stays pending."""
+    if not _flow_on("pursuit_judge_live_first"):
+        return all_pending[:max_items]
+    def _ts(pair):
+        return float(pair[1].get("ts") or 0.0)
+    ranked = sorted(all_pending, key=lambda pair: (pair[0].get("status") != "active", -_ts(pair)))
+    return sorted(ranked[:max_items], key=_ts)
 
 
 async def judge_pending(max_items: int = _JUDGE_BATCH) -> dict:
@@ -866,7 +972,7 @@ async def judge_pending(max_items: int = _JUDGE_BATCH) -> dict:
         now = time.time()
         items = _load()
         _all_pending = [(p, i) for p in items for i in list(p.get("pending", []))]
-        todo = _all_pending[:max_items]
+        todo = _sweep_batch(_all_pending, max_items)
         out["judge_batch_cut"] = max(0, len(_all_pending) - len(todo))
         if out["judge_batch_cut"]:
             _log({"event": "judge_batch_cut", "ts": now, "cut": out["judge_batch_cut"],
@@ -884,14 +990,15 @@ async def judge_pending(max_items: int = _JUDGE_BATCH) -> dict:
                         "development. Restating the theme in fresh words, circling it, or merely "
                         "mentioning it does NOT advance. When uncertain, answer false. Output ONLY "
                         'JSON: {"advances": true|false, "why": "<one short clause>"}')
-                _pq = _trunc_words(driving_question(p), 250)
-                _ps = _trunc_words(item.get("prior_standing", ""), 300)
+                _pq = (driving_question(p) or "").strip()
+                _ps = (item.get("prior_standing", "") or "").strip()
                 # first judged advance: standing == question, so don't send the same text twice (J-2999)
-                if not _ps or _ps == _pq or _ps == (p.get("question") or "").strip()[:300]:
+                if not _ps or _ps == _pq or _ps == (p.get("question") or "").strip():
                     _ps = "same as the pursuit itself"
                 _usr = (f"PURSUIT: {_pq}\n\n"
                         f"ITS PRIOR POSITION: {_ps}\n\n"
-                        f"NEW THOUGHT: {item.get('thought','')[:400]}\n\nDoes the thought advance the pursuit?")
+                        f"{_earlier_steps_block(p, item)}"
+                        f"NEW THOUGHT: {item.get('thought','')}\n\nDoes the thought advance the pursuit?")
                 # J-3000 (F-3700): rule_detail returns the SAME verdict rule() does (rule() is just its "verdict" key) plus
                 # the panel's `how`/`why`, which the pursuits_judged.jsonl row records.
                 # J-2205 passed cycle_id so a ruling could be joined to data/training/ - but for THIS caller that id
@@ -920,6 +1027,7 @@ async def judge_pending(max_items: int = _JUDGE_BATCH) -> dict:
                 if verdict is None:
                     item["tries"] = item.get("tries", 0) + 1
                     if item["tries"] > _JUDGE_RETRIES:
+                        _keep_original(p, item, "drop", _how, _why)                     # J-5393: kept whole
                         p["pending"].remove(item)
                         judged_rows_out.append(_judged_row(p, item, None, _how, _why, _ruled, dropped=True))
                         out["dropped"] += 1
@@ -928,6 +1036,7 @@ async def judge_pending(max_items: int = _JUDGE_BATCH) -> dict:
                     else:
                         out["kept_pending"] += 1
                     continue
+                _keep_original(p, item, "confirm" if verdict else "refute", _how, _why)  # J-5393: before standing changes
                 p["pending"].remove(item)
                 judged_rows_out.append(_judged_row(p, item, bool(verdict), _how, _why, _ruled))
                 out["judged"] += 1
@@ -980,7 +1089,7 @@ def _is_rested(p: dict) -> bool:
         return False
 
 
-def return_seed() -> "tuple[str, str] | None":
+def return_seed(*, by_cup: bool = False, peek: bool = False) -> "tuple[str, str] | None":
     """PHASE 1 - THE RETURN (the behaviour change that turns pulses into a stream): pick the active
     pursuit most hungry for attention (heat x hours-since-touched), retrieval-framed, re-presenting
     ONLY judge-confirmed standing. Self-topic pursuits are NOT return-eligible (the self-attractor
@@ -989,7 +1098,14 @@ def return_seed() -> "tuple[str, str] | None":
 
     D-0032/J-0217 redesign (2026-08-25): now ALSO requires a real extracted `open` question (not
     just non-empty `standing`) and quotes standing word-safely instead of raw-truncating it — see
-    _extract_open_question / _trunc_words and the docstring on _RETURN_OPENINGS above."""
+    _extract_open_question and the docstring on _RETURN_OPENINGS above.
+
+    D-0910 / J-4564 (Dosed Coupling raised dose): two keyword-only switches, both False for the wandering caller, whose
+    behaviour (including its use of the random stream) is unchanged. by_cup=True is the second door: the completion_tension
+    cup stands in for the wandering requirement and the _RETURN_P coin; PURSUITS_LIVE, the cooldown and every eligibility
+    rule still apply, and the "returned" row is marked door="cup". peek=True (with by_cup) stops once the pursuit is
+    chosen and returns ("", id): no line is built, no memory is asked, the cooldown is not spent and nothing is logged,
+    so a held-back control pass can record which pursuit it would have returned."""
     global _last_return
     try:
         if not PURSUITS_LIVE:
@@ -998,7 +1114,7 @@ def return_seed() -> "tuple[str, str] | None":
         if now - _last_return < _RETURN_COOLDOWN:
             return None
         import random as _random
-        if _random.random() > _RETURN_P:
+        if not by_cup and _random.random() > _RETURN_P:
             return None
         items = _load()
         pre = [p for p in items if p.get("status") == "active"
@@ -1018,6 +1134,8 @@ def return_seed() -> "tuple[str, str] | None":
             return None
         hunger = lambda p: p.get("heat", 0.0) * (1.0 + min(6.0, (now - p.get("last_touched", now)) / 3600.0) / 3.0)
         best = max(cands, key=hunger)
+        if peek:                                         # D-0910 / J-4564: which pursuit WOULD return; nothing spent
+            return ("", best["id"])
         # J-1515 (memory_as_a_service.md §4.2): first-time integration -- return_seed() previously made
         # ZERO memory-store calls anywhere (verified: grep -n "recall|memory_edges|memory_levels|
         # associative_recall" core/pursuits.py -> no matches). Fetched BEFORE `line` is built so a
@@ -1033,10 +1151,10 @@ def return_seed() -> "tuple[str, str] | None":
             logger.debug("[pursuits] memory_service ask failed (non-fatal): %s", exc)
             frags = []
         line = _random.choice(_RETURN_OPENINGS).format(
-            q=_trunc_words(driving_question(best).strip(), 140),     # D-0554: the extracted question, not the birth thought
-            s=_trunc_words((best.get("standing") or "").strip(), 220),
-            o=_trunc_words(((best.get("open") or "").strip()
-                            or (best.get("question_text") or "").strip()), 150))
+            q=driving_question(best).strip(),     # D-0554: the extracted question, not the birth thought
+            s=(best.get("standing") or "").strip(),
+            o=((best.get("open") or "").strip()
+               or (best.get("question_text") or "").strip()))
         # Grounding clause (same PATTERN as _author's grounding block, inner_monologue_node.py:
         # 5384-5391 -- build a short clause from recalled fragment content, append only if real
         # content came back): do NOT change the eligibility gate, cooldown or probability logic
@@ -1044,18 +1162,23 @@ def return_seed() -> "tuple[str, str] | None":
         # `line` is left exactly as built above -- same as before this job.
         try:
             if frags:
-                bits = [" ".join((f.get("content") or "").split())[:120] for f in frags]
-                bits = [b for b in bits if b]
-                if bits:
-                    line = line + " Something else you know that bears on this: " + "; ".join(bits[:2]) + "."
+                _labelled = _labelled_grounding(frags)      # C-006 (label_seed): "" when off or on any failure
+                if _labelled:
+                    line = line + " " + _labelled
+                else:
+                    bits = [" ".join((f.get("content") or "").split()) for f in frags]
+                    bits = [b for b in bits if b]
+                    if bits:
+                        line = line + " Something else you know that bears on this: " + "; ".join(_flow_cut(bits, 2, "pursuits.return_seed.bits")) + "."
         except Exception as exc:
             logger.debug("[pursuits] grounding clause skipped (non-fatal): %s", exc)
         _last_return = now
         _log({"event": "returned", "ts": now, "id": best["id"],
               "question": best.get("question", "")[:100], "heat": best.get("heat"),
               "question_kind": best.get("question_kind", "legacy"), "open_source": best.get("open_source", "legacy"),
-              "hours_untouched": round((now - best.get("last_touched", now)) / 3600.0, 2)})
-        logger.info("[pursuits] RETURN -> %s (heat %.2f)", best.get("question", "")[:60], best.get("heat", 0))
+              "hours_untouched": round((now - best.get("last_touched", now)) / 3600.0, 2),
+              **({"door": "cup"} if by_cup else {})})     # D-0910 / J-4564: the cup-timed return is told apart in the log
+        logger.info("[pursuits] RETURN -> %s (heat %.2f)", best.get("question", ""), best.get("heat", 0))
         # J-1515 §4.3 metric-sheet hook: the "next output" this ask() fed is the return line itself
         # (the only thing this call produces) -- embedded the same way dream_node.py's own stall
         # detector and pursuits.py's own judge sweep (:272-273) already call _embed() elsewhere in

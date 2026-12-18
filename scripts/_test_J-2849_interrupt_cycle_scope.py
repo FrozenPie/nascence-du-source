@@ -30,6 +30,8 @@ from core import schema  # noqa: E402  (core BEFORE any lab env)
 from core.schema import CognitiveState, INTERRUPT_THRESHOLD, interrupt_warranted  # noqa: E402
 from core.orchestrator import Orchestrator  # noqa: E402
 from nodes.salience_node import SalienceNode  # noqa: E402
+from core import live_clock  # noqa: E402,F401  (imported lazily by ClimateEngine; load it so it is redirected)
+from scripts._test_isolation import redirect_data_dir  # noqa: E402
 
 fails: list[str] = []
 
@@ -41,6 +43,7 @@ def check(cond, msg):
 
 
 tmp = Path(tempfile.mkdtemp(prefix="j2849_"))
+redirect_data_dir(tmp)          # J-6144: hermetic -- Orchestrator() reads and writes under tmp/data, not data/
 
 # [1] one predicate
 check(INTERRUPT_THRESHOLD == 0.7, "threshold unchanged at 0.7")

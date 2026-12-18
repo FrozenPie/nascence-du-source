@@ -75,8 +75,12 @@ def load_ledger_ids(root: Path) -> dict[str, set[str]]:
     for prefix, (relpath, _name) in LEDGERS.items():
         s: set[str] = set()
         p = root / relpath
-        if p.exists():
-            with open(p, "r", encoding="utf-8", errors="replace") as f:
+        # Estate Phase 3 (J-5056): done jobs older than 30 days live in monthly cold files and are still real ids.
+        files = [p] + (sorted((root / "docs" / "archive" / "ledgers").glob("job_queue_[0-9]*.jsonl")) if prefix == "J" else [])
+        for fp in files:
+            if not fp.exists():
+                continue
+            with open(fp, "r", encoding="utf-8", errors="replace") as f:
                 for line in f:
                     line = line.strip()
                     if not line:

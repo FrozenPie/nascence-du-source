@@ -32,6 +32,8 @@ from typing import Literal
 from ..schema import MemoryFragment, AffectivePrior
 from core import profile
 from .content_hash import content_hash as _content_hash, has_hash_column as _has_hash_column   # J-3266 / D-0657; J-3395
+from . import tier_index_shadow as _tier_index_shadow   # J-5234 (stdlib + numpy only)
+from . import gc_probe as _gc_probe   # J-5666: GC pause totals for the latency probe row (stdlib only)
 from . import edit_log as _edit_log   # J-4410 M1: shadow before/after log of sleep importance edits (stdlib only)
 
 logger = logging.getLogger("nascence.memory")
@@ -66,7 +68,7 @@ _PHASE = threading.local()
 
 def _phase_begin() -> None:
     try:
-        _PHASE.d = {"wal_bytes": _wal_bytes()}
+        _PHASE.d = {"wal_bytes": _wal_bytes(), "_gc0": _gc_probe.snapshot()}
     except Exception:
         pass
 
@@ -95,6 +97,8 @@ def _phase_take() -> dict:
     try:
         d = getattr(_PHASE, "d", None)
         _PHASE.d = None
+        if d and "_gc0" in d:
+            d.update(_gc_probe.since(d.pop("_gc0")))   # J-5666: gc_ms, gc_n, gc_collected over the whole call
         return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in (d or {}).items()}
     except Exception:
         return {}
@@ -227,14 +231,72 @@ def prewarm_recall_pool() -> dict:
         return {"ok": False, "ms": round(ms, 1), "rows": 0, "emb_n": 0, "error": str(exc)}
 
 
+# J-6257 / F-7329 (founder 2026-12-16, "We fix that cut now"): the embedder reads only max_seq_length (128) tokens, so
+# every text longer than that was silently cut inside encode(). A long text is now split into whole consecutive parts
+# that each fit, all are embedded, and the vector is their token-weighted mean, renormalised (the method J-5868/J-6251
+# measured). A text that fits is encoded exactly as before, so its vector is unchanged.
+def _text_parts(model, text: str) -> list:
+    """[(part, n_tokens)]: whole consecutive parts of `text` inside the model's window; nothing dropped."""
+    tok = model.tokenizer
+    limit = int(model.max_seq_length)
+    n = len(tok(text, verbose=False)["input_ids"])
+    if n <= limit:
+        return [(text, n)]
+    room = limit - 2
+
+    def count(s):
+        return len(tok(s, add_special_tokens=False, verbose=False)["input_ids"])
+
+    units = []
+    for word in text.split():
+        stack = [word]
+        while stack:   # a single "word" wider than the window (a URL, unspaced script) is halved until it fits
+            w = stack.pop()
+            c = count(w)
+            if c > room and len(w) > 1:
+                stack += [w[len(w) // 2:], w[:len(w) // 2]]
+            else:
+                units.append((w, c))
+    out, cur, used = [], [], 0
+    for w, c in units:
+        if cur and used + c > room:
+            out.append((" ".join(cur), used))
+            cur, used = [], 0
+        cur.append(w)
+        used += c
+    if cur:
+        out.append((" ".join(cur), used))
+    return out or [(text, n)]
+
+
+def _encode_whole(model, texts: list) -> list:
+    """One normalised float32 vector per text, each text read in full. Caller holds _EMBED_LOCK."""
+    if getattr(model, "tokenizer", None) is None:   # test stubs
+        plans = [[(t, 1)] for t in texts]
+    else:
+        plans = [_text_parts(model, t) for t in texts]
+    flat = [p for plan in plans for p, _ in plan]
+    vecs = model.encode(flat, normalize_embeddings=True, show_progress_bar=False, batch_size=64) if flat else []
+    out, i = [], 0
+    for plan in plans:
+        k = len(plan)
+        if k == 1:
+            out.append(np.asarray(vecs[i]).astype(np.float32))
+        else:
+            w = np.array([c for _, c in plan], dtype=float)[:, None]
+            mean = (np.asarray(vecs[i:i + k]) * w).sum(0) / w.sum()
+            out.append((mean / (float(np.linalg.norm(mean)) or 1.0)).astype(np.float32))
+        i += k
+    return out
+
+
 def _embed(text: str) -> np.ndarray | None:
-    """Return a normalised float32 embedding vector, or None on failure."""
+    """Return a normalised float32 embedding vector of the whole text, or None on failure."""
     if not text or not text.strip():
         return None
     try:
         with _EMBED_LOCK:
-            vec = _get_model().encode(text, normalize_embeddings=True, show_progress_bar=False)
-        return vec.astype(np.float32)
+            return _encode_whole(_get_model(), [text])[0]
     except Exception as exc:
         logger.warning("Embedding failed: %s", exc)
         return None
@@ -250,10 +312,9 @@ def _embed_batch(texts: list) -> list:
         return out
     try:
         with _EMBED_LOCK:
-            vecs = _get_model().encode([texts[i] for i in idx], normalize_embeddings=True,
-                                       show_progress_bar=False, batch_size=64)
+            vecs = _encode_whole(_get_model(), [texts[i] for i in idx])
         for i, v in zip(idx, vecs):
-            out[i] = v.astype(np.float32)
+            out[i] = v
         return out
     except Exception as exc:
         logger.warning("Batch embedding failed (%s); falling back to per-text", exc)
@@ -285,6 +346,22 @@ def _cosine(a: np.ndarray, b: np.ndarray) -> float:
 # scripts/moment_key_validate.py scores the old text-prefix + time heuristic against this exact key.
 MOMENT_TS_STAMP = True
 _MOMENT_TS_READY: set = set()    # str(DB_PATH) values whose two tables are known to carry the column
+
+
+def _stamp_census_ts(conn, fragment_id: str, tuple_ts: float, census_ts) -> None:
+    """J-5556: save the census row's own `ts` on this fragment's two context rows -- the exact key back to its
+    geometry_tuples.jsonl row (census_ts plus the thought head). Additive nullable column, old rows NULL.
+    `tuple_ts` limits the write to the rows this call inserted. Never raises: it cannot cost a context row."""
+    if census_ts is None:
+        return
+    for tbl in ("world_context", "fragment_context"):
+        try:
+            if "census_ts" not in [r[1] for r in conn.execute(f"PRAGMA table_info({tbl})")]:
+                conn.execute(f"ALTER TABLE {tbl} ADD COLUMN census_ts REAL")
+            conn.execute(f"UPDATE {tbl} SET census_ts=? WHERE fragment_id=? AND tuple_ts=?",
+                         (census_ts, fragment_id, tuple_ts))
+        except Exception as exc:
+            logger.debug("[census-ts] %s stamp failed (non-fatal): %s", tbl, exc)
 
 
 def _ensure_moment_ts_cols(conn) -> bool:
@@ -368,6 +445,15 @@ def _ensure_own_moment_ts_cols(conn) -> bool:
             except Exception as exc:
                 if "duplicate column" not in str(exc).lower():
                     ok = False
+        # J-5345 (D-1138): own_moment_mid TEXT, the unique moment id beside own_moment_ts (additive, old rows NULL).
+        for _tbl in ("world_context", "fragment_context"):
+            try:
+                have = [r[1] for r in conn.execute(f"PRAGMA table_info({_tbl})")]
+                if have and "own_moment_mid" not in have:
+                    conn.execute(f"ALTER TABLE {_tbl} ADD COLUMN own_moment_mid TEXT")
+            except Exception as exc:
+                if "duplicate column" not in str(exc).lower():
+                    ok = False
         if ok:
             _OWN_MOMENT_READY.add(key)
         return ok
@@ -375,7 +461,7 @@ def _ensure_own_moment_ts_cols(conn) -> bool:
         return False
 
 
-def stamp_own_moment(fragment_id, moment_ts) -> bool:
+def stamp_own_moment(fragment_id, moment_ts, moment_mid=None) -> bool:
     """J-3479: record, on fragment_id's two context rows, the ts of the moment its own cycle bound (the value
     core.moment.record() returned). One UPDATE per table, only where own_moment_ts is still NULL and the row is a fresh
     one (tuple_ts within _OWN_MOMENT_WINDOW_S before the moment; skips an exact-dedup hit on an older fragment). True when at least one row was updated. Fail-open: any problem returns False and costs nothing."""
@@ -388,9 +474,10 @@ def stamp_own_moment(fragment_id, moment_ts) -> bool:
             if not _ensure_own_moment_ts_cols(conn):
                 return False
             for _tbl in ("fragment_context", "world_context"):
-                cur = conn.execute(f"UPDATE {_tbl} SET own_moment_ts=? WHERE fragment_id=? AND own_moment_ts IS NULL "
-                                   "AND tuple_ts BETWEEN ? AND ?",
-                                   (ts, str(fragment_id), ts - _OWN_MOMENT_WINDOW_S, ts + 1.0))
+                cur = conn.execute(f"UPDATE {_tbl} SET own_moment_ts=?, own_moment_mid=? WHERE fragment_id=? "
+                                   "AND own_moment_ts IS NULL AND tuple_ts BETWEEN ? AND ?",
+                                   (ts, (str(moment_mid) if moment_mid else None), str(fragment_id),
+                                    ts - _OWN_MOMENT_WINDOW_S, ts + 1.0))
                 n += cur.rowcount or 0
             conn.commit()
         return n > 0
@@ -739,7 +826,7 @@ def init_db() -> None:
             conn.execute("ALTER TABLE memory_fragments ADD COLUMN source_offset INTEGER")
         if "source_pass" not in cols:
             conn.execute("ALTER TABLE memory_fragments ADD COLUMN source_pass INTEGER DEFAULT 0")
-        # Memory Levels (2026-06-17, Phase 0 — docs/memory_levels_plan.md): the abstraction axis + the gate.
+        # Memory Levels (2026-06-17, Phase 0 — docs/plans/memory_levels_plan.md): the abstraction axis + the gate.
         # abstraction_level 0=raw transcript / 1=gist / 2=theme/chapter / 3=identity. cold=1 demotes detail
         # OUT of normal recall (reachable only by deep recall, via memory_links). Both default to current
         # behaviour (everything raw + warm) so Phase 0 changes NOTHING live — the shadow distiller only LOGS
@@ -753,7 +840,7 @@ def init_db() -> None:
         # Bear). The demotion gate honours it. Default 0.
         if "protected" not in cols:
             conn.execute("ALTER TABLE memory_fragments ADD COLUMN protected INTEGER NOT NULL DEFAULT 0")
-        # Memory Levels Phase 2 (2026-08-29, docs/memory_levels_plan.md §7/§3.7): the SIDE-BY-SIDE (kind)
+        # Memory Levels Phase 2 (2026-08-29, docs/plans/memory_levels_plan.md §7/§3.7): the SIDE-BY-SIDE (kind)
         # and TRUTH (grounding) axes. Additive, defaults preserve current behaviour (every existing row
         # gets a real value via the one-time backfill below, not a placeholder) — nothing gates on either
         # column yet; still no drift (Phase 3), no hidden temp tier (deferred — see the plan doc's Current
@@ -762,7 +849,7 @@ def init_db() -> None:
             conn.execute("ALTER TABLE memory_fragments ADD COLUMN kind TEXT NOT NULL DEFAULT 'episodic'")
         if "grounding" not in cols:
             conn.execute("ALTER TABLE memory_fragments ADD COLUMN grounding TEXT NOT NULL DEFAULT 'grounded'")
-        # Memory Levels Phase 2 remainder (2026-08-29, J-0365, docs/memory_levels_plan.md §3.7 Axis 4):
+        # Memory Levels Phase 2 remainder (2026-08-29, J-0365, docs/plans/memory_levels_plan.md §3.7 Axis 4):
         # the TEMPERATURE axis — hot | warm | cold | hidden. Additive, defaults preserve current behaviour
         # (every existing row is backfilled below from its own `cold` value, not a placeholder). This
         # column is DESIGNED to eventually supersede the boolean `cold` (the plan's own Axis-4 spec), but
@@ -975,7 +1062,8 @@ def retract_fragment(snippet: str, reason: str, since_hours: float = 24.0) -> st
                 (f"%{needle}%", time.time() - since_hours * 3600)).fetchone()
             if not row:
                 return None
-            _retracted = f"[RETRACTED — known error: {reason[:80]}] " + row["content"]
+            from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
+            _retracted = f"[RETRACTED — known error: {reason}] " + row["content"]
             # J-3395 / F-4019: the edited content gets its own content_hash (same statement, no stale hash left behind).
             if _has_hash_column(conn):
                 conn.execute(
@@ -990,8 +1078,10 @@ def retract_fragment(snippet: str, reason: str, since_hours: float = 24.0) -> st
                     "WHERE fragment_id = ?",
                     (_retracted, row["fragment_id"]))
             conn.commit()
+        from core import assessment_events as _ae     # D-1493, record only (switch, off)
+        _ae.record("fragment:" + row["fragment_id"], "retraction", "against", "correction", reason)
         logger.info("[retraction] fragment %s marked KNOWN ERROR (%s)",
-                    row["fragment_id"][:8], reason[:60])
+                    row["fragment_id"][:8], reason)
         return row["fragment_id"]
     except Exception as exc:
         logger.debug("[retraction] failed (non-fatal): %s", exc)
@@ -1016,7 +1106,7 @@ def _origin_level(origin: str) -> int:
     return _ORIGIN_LEVEL.get(origin, 0)
 
 
-# Memory Levels Phase 2 (docs/memory_levels_plan.md §3.7 Axis 2 / §7): the SIDE-BY-SIDE kind axis —
+# Memory Levels Phase 2 (docs/plans/memory_levels_plan.md §3.7 Axis 2 / §7): the SIDE-BY-SIDE kind axis —
 # what a memory is *about*, not how compressed it is. Declared by the writer, here derived from origin
 # (mirrors _ORIGIN_LEVEL's pattern). Kinds: episodic | semantic | procedural | affective | self | social
 # | symbolic (§3.7's full target list; 'symbolic' has no live writer yet so it is never stamped here).
@@ -1031,6 +1121,7 @@ _ORIGIN_KIND = {
     # self-material — inner life, identity
     "inner_thought": "self", "subconscious_synthesis": "self", "seed": "self",
     "standing_insight": "self", "chapter": "self", "journal": "self", "journal_week": "self",
+    "teacher": "social",   # J-5578: what my teacher told me, never a fact about me
     "mirror": "self", "composition": "self",   # composition/mirror: self-authored creative/reflective work
     # judgment call: 'essay' cites and works FROM world sources (Phase-1 audit, §7) but is self-authored
     # synthesis, not raw world fact — grouped with semantic since its content is about the studied material.
@@ -1062,7 +1153,75 @@ def _origin_kind(origin: str) -> str:
     """The `kind` (side-by-side axis, §3.7 Axis 2) a writer of this origin produces. Default 'episodic'
     (the plan's own schema-comment default, §3) for any origin not yet mapped — never raises on an
     unknown origin."""
-    return _ORIGIN_KIND.get(origin, "episodic")
+    return _ORIGIN_KIND.get(origin, _OWN_ORIGIN_KIND.get(origin, "episodic"))
+
+
+# Factory flow M9 `own_origins` (lane 2C, 2026-12-02; C-093, C-165). `origin` is a free string in this store: there is
+# no allow-list and no CHECK constraint, so a writer may pass 'my_letter' or 'work' with no schema change. These two
+# are only ever written by a switched-on writer. They are kept OUT of _ORIGIN_KIND on purpose: init_db() loops over
+# that dict to backfill `kind`, and this table must add no statement to a boot.
+_OWN_ORIGIN_KIND = {"my_letter": "social", "work": "self"}
+
+
+def _flow_on(name: str) -> bool:
+    """core.flow_switch.on(name), read at use time; False on any error (fail open to today's behaviour)."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _flow_fragments(frags: list) -> list:
+    """Factory flow M9, the read side of retrieve(). Both switches off: returns `frags` untouched, no query.
+    `recall_kind` (C-136, C-152): one extra read by id fills derived_n (the larger of the row's own derived_from
+    list and its distilled_from links), grounding and kind on each returned MemoryFragment.
+    `own_origins` (C-090): a letter fragment's frozen word 'unsent' is dropped from the content handed out; the
+    stored row is not touched. Never raises."""
+    try:
+        _rk, _oo = _flow_on("recall_kind"), _flow_on("own_origins")
+        if not frags or not (_rk or _oo):
+            return frags
+        if _rk:
+            try:
+                ids = [f.fragment_id for f in frags if f.fragment_id]
+                ph = ",".join("?" * len(ids))
+                extra, links = {}, {}
+                with _connect() as conn:
+                    for r in conn.execute("SELECT fragment_id, derived_from, grounding, kind FROM memory_fragments "
+                                          f"WHERE fragment_id IN ({ph})", ids).fetchall():
+                        extra[r["fragment_id"]] = r
+                    try:
+                        for r in conn.execute("SELECT parent_id, COUNT(*) AS n FROM memory_links "
+                                              f"WHERE link_type='distilled_from' AND parent_id IN ({ph}) "
+                                              "GROUP BY parent_id", ids).fetchall():
+                            links[r["parent_id"]] = int(r["n"] or 0)
+                    except sqlite3.OperationalError:
+                        pass   # a store with no links table yet
+                for f in frags:
+                    r = extra.get(f.fragment_id)
+                    if r is None:
+                        continue
+                    try:
+                        _d = json.loads(r["derived_from"] or "[]")
+                        n = len(_d) if isinstance(_d, list) else 0
+                    except Exception:
+                        n = 0
+                    f.derived_n = max(n, links.get(f.fragment_id, 0))
+                    f.grounding = r["grounding"]
+                    f.kind = r["kind"]
+            except Exception as exc:
+                logger.debug("[flow] recall_kind read skipped (non-fatal): %s", exc)
+        if _oo:
+            try:
+                from ..schema import read_content as _read_content
+                for f in frags:
+                    f.content = _read_content(f.origin, f.content)
+            except Exception as exc:
+                logger.debug("[flow] own_origins read skipped (non-fatal): %s", exc)
+    except Exception as exc:
+        logger.debug("[flow] _flow_fragments skipped (non-fatal): %s", exc)
+    return frags
 
 
 def _origin_grounding(origin: str, abstraction_level: int) -> str:
@@ -1081,7 +1240,7 @@ def mark_hidden(fragment_ids: list[str]) -> int:
     write path — nothing in prune_episodic/refinery/memory_levels calls it yet, so it changes no live
     behaviour until something does. Deciding WHICH content genuinely belongs in "our logging/
     troubleshooting tier" (the plan's own phrase, §3.7) vs Du's own cold memories is a policy call this
-    job deliberately does not make unilaterally — see docs/memory_levels_plan.md's Current State.
+    job deliberately does not make unilaterally — see docs/plans/memory_levels_plan.md's Current State.
     Returns the number of rows actually updated."""
     ids = [i for i in (fragment_ids or []) if i]
     if not ids:
@@ -1214,6 +1373,16 @@ def store_fragment(
              source_type, source_id, encounter_id, source_offset, source_pass,
              alvl, mkind, mground, 1 if cold else 0, input_type, _content_hash(content)),
         )
+    try:   # where it came from, recorded at the write (switch source_record; record only, fail-open)
+        from core import source_record as _srec
+        _srec.on_write(fragment_id, origin, derived_from, source_id, text=content)
+    except Exception:
+        pass
+    try:   # when and in which cycle it was written (switch creation_facts; record only, fail-open)
+        from core import creation_facts as _cf
+        _cf.stamp_fragment(fragment_id)
+    except Exception:
+        pass
     if not context_stamp:
         return fragment_id
     # WATERSHED Phase-0 wiring (2026-08-21, t4_watershed.md — harvester was built+retro-validated
@@ -1345,6 +1514,7 @@ def store_fragment(
                 else:
                     conn.execute(f"INSERT OR IGNORE INTO world_context ({cols}) VALUES ({ph})", truth_row)
                     conn.execute(f"INSERT OR IGNORE INTO fragment_context ({cols}) VALUES ({ph})", exp_row)
+                _stamp_census_ts(conn, fragment_id, ts, snap.get("ts"))
                 conn.commit()
     except profile.NonLiveWriteError:
         # J-0815: this is the universal memory-write choke point (per this function's own
@@ -1415,9 +1585,12 @@ def _score_tier(
 #   3. CONTENT is fetched by id only for the ~13 rows actually returned (plus the probe's 5 recent world
 #      rows), after selection.
 # The legacy full-SELECT path is kept verbatim and is used when the embedder is down (query_vec None --
-# every row then needs its content for the keyword fallback), for a farewell query (D-0442 needs every
-# row's content), or if the fast path raises. Kill switch: _RETRIEVE_FAST_PATH = False.
+# every row then needs its content for the keyword fallback), for a farewell query (D-0442 needs the rows'
+# content; see _FAREWELL_FAST_POOL below), or if the fast path raises. Kill switch: _RETRIEVE_FAST_PATH = False.
 _RETRIEVE_FAST_PATH = True
+# J-6107 (F-7073): a farewell query may take the fast path too. The D-0442 skip then works from ids found by
+# one narrow query (_farewell_answer_ids) instead of from every row's content. Default OFF.
+_FAREWELL_FAST_POOL = os.environ.get("NASCENCE_FAREWELL_FAST_POOL") == "1"
 _POOL_SQL_WHERE = ("FROM memory_fragments WHERE cold = 0 AND temp != 'hidden' "
                    "AND origin != 'system_note' "   # J-1955 (D-0368 E): system sentences are never recalled as his thought
                    "AND layer != 'dormant' "         # J-2018 (D-0400 B): night thoughts are walled by LAYER too, not only cold=1
@@ -1618,7 +1791,14 @@ _POOL_DELTA_SHADOW_LOG = Path(__file__).parent.parent.parent / "data" / "pool_de
 # follow-up read job spawned by J-2677. The retrieve latency probe rows now also carry pool_rebuilt / pool_changed (how
 # many pool rows the delta patched that call), which is the per-call "rows that changed" measurement.
 # Kill switch: _POOL_TIDY_EVERY_S = 0 (no TIDY; J-2612 behaviour exactly). Restart-gated like _POOL_DELTA_MODE.
+# J-6153 (F-7172): the check no longer runs on retrieve()'s calling path (it was most of the slow tail, max 67 s). A due
+# delta call only STARTS a daemon thread (_pool_tidy_start) that reads the full membership in its own read snapshot, with
+# no pool lock held. The cache may have moved on (or lag) relative to that snapshot, so the rows named in the change log
+# between the two positions are left out of the comparison. A difference marks the cache invalid and the next call
+# rebuilds, so the out-of-contract bound is now the period + the check's own duration + one call. The probe row's tidy_ms
+# is what the calling path still pays (the thread start); the check's duration is "ms" on the TIDY log row.
 _POOL_TIDY_EVERY_S = 1800.0
+_pool_tidy_thread: threading.Thread | None = None
 _POOL_TIDY_LOG = Path(__file__).parent.parent.parent / "data" / "pool_delta_tidy.jsonl"
 _pool_tidy_log_lock = threading.Lock()
 _POOL_LOCK = threading.Lock()     # taken BEFORE _EMB_LOCK, never the other way round
@@ -1631,16 +1811,19 @@ class _PoolState:
     """The cached pool: rids/tups/slots are parallel lists sorted by rowid (the legacy (cold, rowid) order);
     by_fid maps fragment_id -> rowid; seq is the last change-log entry applied; gen is the _EMB_GEN the slots
     were taken at; stats describe the last call (what the shadow log reports)."""
-    __slots__ = ("rids", "tups", "slots", "by_fid", "seq", "gen", "valid", "stats", "tidy_t")
+    __slots__ = ("rids", "tups", "slots", "by_fid", "seq", "gen", "valid", "stats", "tidy_t", "tindex", "epoch")
 
     def __init__(self):
+        self.epoch = 0                     # J-6153: bumped by every clear(), so a background TIDY can see a rebuild
         self.clear()
 
     def clear(self):
+        self.epoch += 1
         self.rids, self.tups, self.slots, self.by_fid = [], [], [], {}
         self.seq, self.gen, self.valid = -1, -1, False
         self.stats = {"rebuilt": False, "changed": 0}
         self.tidy_t = 0.0                  # J-2677: monotonic time of the last full membership check (rebuild or TIDY)
+        self.tindex = None                 # J-5234: cached pool_tier_index.TierIndex (shadow only)
 
 
 _POOL = _PoolState()
@@ -1789,33 +1972,85 @@ def _pool_apply_delta(cur, conn, st: _PoolState) -> bool:
     return True
 
 
-def _pool_tidy(cur, conn, st: _PoolState) -> None:
-    """J-2677: compare the delta-patched cache with a fresh full membership SELECT (same snapshot as the delta read).
-    Identical -> restart the TIDY timer. Different -> log what differed and rebuild from scratch. Always logs one row
-    (best-effort). Raises only what _pool_rebuild raises; the caller's except clears the cache and falls back."""
-    t0 = time.perf_counter()
-    fresh = cur.execute(_pool_select_sql()).fetchall()
-    fresh.sort(key=lambda r: r[0])
-    identical = fresh == st.tups
-    rec = {"timestamp": time.time(), "identical": identical, "n_cache": len(st.tups), "n_full": len(fresh)}
-    if not identical:
-        a = {r[1]: r for r in st.tups}
-        b = {r[1]: r for r in fresh}
-        rec["only_in_cache"] = len(a.keys() - b.keys())
-        rec["only_in_full"] = len(b.keys() - a.keys())
-        rec["changed_rows"] = sum(1 for k in a.keys() & b.keys() if a[k] != b[k])
-        rec["order_only"] = bool(rec["only_in_cache"] == 0 and rec["only_in_full"] == 0 and rec["changed_rows"] == 0)
-        _pool_rebuild(cur, conn, st)
-    else:
-        st.tidy_t = time.monotonic()
-    rec["ms"] = round((time.perf_counter() - t0) * 1000.0, 3)
+def _pool_tidy_start(st: _PoolState) -> None:
+    """J-6153: start one background TIDY. Caller holds _POOL_LOCK. Restarts the TIDY timer either way; while an earlier
+    check is still running no second one is started."""
+    global _pool_tidy_thread
+    st.tidy_t = time.monotonic()
+    if _pool_tidy_thread is not None and _pool_tidy_thread.is_alive():
+        return
     try:
-        with _pool_tidy_log_lock, open(_POOL_TIDY_LOG, "a", encoding="utf-8") as f:
-            f.write(json.dumps(rec) + "\n")
+        t = threading.Thread(target=_pool_tidy, args=(st, st.epoch), name="pool-tidy", daemon=True)
+        t.start()
+        _pool_tidy_thread = t
     except Exception as exc:
-        logger.debug("pool delta tidy log skipped (non-fatal): %s", exc)
-    if not identical:
-        logger.warning("[retrieve] pool delta TIDY found the cache out of step with the DB (%s); rebuilt", rec)
+        logger.warning("[retrieve] pool delta TIDY could not start (%s: %s)", type(exc).__name__, exc)
+
+
+def _pool_tidy(st: _PoolState, epoch: int) -> None:
+    """J-2677 / J-6153: compare the delta-patched cache with a fresh full membership SELECT. Runs on its own thread and
+    connection; _POOL_LOCK is held only to copy the cache and to invalidate it. The snapshot and the cache can sit at
+    different change-log positions, so fragments logged between the two are left out of both sides. Different (or the
+    change log cannot account for the gap) -> log it and mark the cache invalid, so the next delta call rebuilds. A
+    cache rebuilt or cleared since `epoch` is discarded: a rebuild is itself a full read. Never raises."""
+    try:
+        t0 = time.perf_counter()
+        conn = _connect()
+        try:
+            cur = conn.cursor()
+            cur.row_factory = None
+            cur.execute("BEGIN")                       # ONE snapshot for the change-log position and the full read
+            try:
+                snap_seq = cur.execute("SELECT COALESCE((SELECT seq FROM sqlite_sequence WHERE name = "
+                                       "'memory_pool_changes'), 0)").fetchone()[0]
+                fresh = cur.execute(_pool_select_sql()).fetchall()
+            finally:
+                conn.rollback()
+            with _POOL_LOCK:
+                if st.epoch != epoch or not st.valid:
+                    return
+                cached, cache_seq = list(st.tups), st.seq
+            lo, hi = sorted((snap_seq, cache_seq))
+            between = cur.execute("SELECT fragment_id FROM memory_pool_changes WHERE seq > ? AND seq <= ?",
+                                  (lo, hi)).fetchall()
+        finally:
+            conn.close()
+        rec = {"timestamp": time.time()}
+        if len(between) != hi - lo:                    # pruned log or a swapped DB file: nothing can be proven
+            identical = False
+            rec.update(identical=False, n_cache=len(cached), n_full=len(fresh), log_gap=True)
+        else:
+            moved = {r[0] for r in between}
+            fresh.sort(key=lambda r: r[0])
+            if moved:
+                cached = [r for r in cached if r[1] not in moved]
+                fresh = [r for r in fresh if r[1] not in moved]
+            identical = fresh == cached
+            rec.update(identical=identical, n_cache=len(cached), n_full=len(fresh), excluded=len(moved))
+            if not identical:
+                a = {r[1]: r for r in cached}
+                b = {r[1]: r for r in fresh}
+                rec["only_in_cache"] = len(a.keys() - b.keys())
+                rec["only_in_full"] = len(b.keys() - a.keys())
+                rec["changed_rows"] = sum(1 for k in a.keys() & b.keys() if a[k] != b[k])
+                rec["order_only"] = bool(rec["only_in_cache"] == 0 and rec["only_in_full"] == 0
+                                         and rec["changed_rows"] == 0)
+        with _POOL_LOCK:
+            if st.epoch != epoch:
+                return
+            if not identical:
+                st.valid = False
+        rec["ms"] = round((time.perf_counter() - t0) * 1000.0, 3)
+        try:
+            with _pool_tidy_log_lock, open(_POOL_TIDY_LOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec) + "\n")
+        except Exception as exc:
+            logger.debug("pool delta tidy log skipped (non-fatal): %s", exc)
+        if not identical:
+            logger.warning("[retrieve] pool delta TIDY found the cache out of step with the DB (%s); "
+                           "it is rebuilt on the next call", rec)
+    except Exception as exc:
+        logger.warning("[retrieve] pool delta TIDY failed (%s: %s)", type(exc).__name__, exc)
 
 
 def _pool_keyword_fallback(conn, out: list, all_keys: list[str]) -> None:
@@ -1850,7 +2085,9 @@ def _load_pool_delta(conn, query_vec, all_keys: list[str]) -> list:
                 if not ok:
                     _pool_rebuild(cur, conn, st)
                 elif _POOL_TIDY_EVERY_S > 0 and time.monotonic() - st.tidy_t >= _POOL_TIDY_EVERY_S:
-                    _pool_tidy(cur, conn, st)             # J-2677
+                    _t_td = time.perf_counter()
+                    _pool_tidy_start(st)                  # J-2677; J-6153: background thread
+                    _ph_add("tidy_ms", (time.perf_counter() - _t_td) * 1000.0)
             except Exception:
                 st.clear()
                 raise
@@ -1867,8 +2104,10 @@ def _load_pool_delta(conn, query_vec, all_keys: list[str]) -> list:
             slots_a = np.asarray(st.slots, dtype=np.int64)
             sims = np.where(slots_a >= 0, sims_all[np.maximum(slots_a, 0)], np.nan).astype(np.float64).tolist()
             _t2 = time.perf_counter()
+            _gc2 = _gc_probe.total_ms()
             out = [_PoolRow(t, sim) for t, sim in zip(st.tups, sims)]
             _t3 = time.perf_counter()
+            _ph_add("delta_rows_gc_ms", _gc_probe.total_ms() - _gc2)   # J-5666: GC pause inside the row build
             _pool_keyword_fallback(conn, out, all_keys)
             _t4 = time.perf_counter()
             _ph_add("delta_slots_ms", (_t2 - _t1) * 1000.0)       # asarray + gather + tolist
@@ -1987,6 +2226,16 @@ def _hydrate_rows(conn, rows: list) -> None:
             r._x = {"content": "", "keywords": "", "abstraction_level": 0}
 
 
+def _farewell_answer_ids(conn) -> set:
+    """J-6107: ids of the pool rows that are my own answer to a farewell (core.farewell_echo, D-0442). Only rows
+    holding the addressee character is_farewell requires have their content read by the detector."""
+    from core import farewell_echo as fe
+    cur = conn.cursor()
+    cur.row_factory = None
+    cur.execute("SELECT fragment_id, content " + _POOL_SQL_WHERE + " AND instr(content, ?) > 0", (fe.ADDRESSEE,))
+    return {fid for fid, content in cur if fe.fragment_answers_farewell(content)}
+
+
 def _score_tier_vec(rows: list, time_bias: Literal["recent", "distant", "all"],
                     apply_seed_weight: bool = True, top: int = 16) -> list[tuple[float, object]]:
     """Vectorised twin of _score_tier for _PoolRow rows (cosine already under "_sim"): the same recency
@@ -2020,9 +2269,9 @@ def _score_tier_vec(rows: list, time_bias: Literal["recent", "distant", "all"],
 # changes what retrieve() returns: LOD_RETRIEVAL_LIVE is declared but never read by retrieve() (Step 3
 # would wire it), and the shadow hook is gated by LOD_RETRIEVAL_SHADOW, default OFF.
 LOD_RETRIEVAL_LIVE = False
-LOD_RETRIEVAL_SHADOW = False
+LOD_RETRIEVAL_SHADOW = False   # D-1294 (claude, 2026-12-07): OFF. Was ON by D-0941/D-0943 (travis); their revisit conditions (100 live pairs, slower retrieve) were both met (F-6534). Keep data/lod_retrieval_shadow_live.jsonl for J-4278.
 # J-4403 / D-0862(1): valence-term rank SHADOW (observe-only, never alters retrieve() output); default OFF, restart-gated.
-VALENCE_RANK_SHADOW = False
+VALENCE_RANK_SHADOW = False   # D-1555 (travis, 2026-12-14): OFF, was ON by D-0961. Reopen once a text-tone estimator passes (r >= 0.7 against hand labels). Keep core/valence_rank_shadow.py and data/valence_rank_shadow.jsonl.
 _LOD_SHADOW_LOG = Path(__file__).parent.parent.parent / "data" / "lod_retrieval_shadow_live.jsonl"
 _LOD_SHADOW_LOCK = threading.Lock()
 
@@ -2066,20 +2315,112 @@ def _lod_staged_candidates(query_vec, n: int) -> list[tuple[float, object]]:
     return picked[:n]
 
 
+def _lod_stage_split(n: int) -> tuple[int, int, int]:
+    """(l2, l1, l0) slot counts for n slots: ~20% / ~30% / rest, same split as _lod_staged_candidates."""
+    l2_n = max(1, round(0.2 * n))
+    l1_n = max(1, round(0.3 * n))
+    return l2_n, l1_n, max(0, n - l2_n - l1_n)
+
+
+def _lod_within_tier_pick(tier_rows: list, query_vec, n_slots: int) -> list:
+    """Pure: LOD cascade inside ONE tier's slot budget. tier_rows = [(row, vec)]. Fills L2, L1, L0 slots
+    (coarsest first, unfilled slots cascade finer); the final picks are plain cosine top-n_slots when the
+    tier has no coarse rows, so a tier without gists behaves like the baseline. Returns [(cosine, row)]."""
+    if n_slots <= 0 or not tier_rows:
+        return []
+    pools: list[list] = [[], [], []]
+    for row, vec in tier_rows:
+        lvl = row["abstraction_level"] or 0
+        pools[0 if lvl >= 2 else 1 if lvl == 1 else 2].append((_cosine(query_vec, vec), row))
+    for sc in pools:
+        sc.sort(key=lambda x: x[0], reverse=True)
+    picked: list = []
+    spare = 0
+    for base_n, sc in zip(_lod_stage_split(n_slots), pools):
+        take = base_n + spare
+        chunk = sc[:take]
+        picked.extend(chunk)
+        spare = take - len(chunk)
+    return picked[:n_slots]
+
+
+def _lod_within_tier_ids(query_vec, n: int) -> list:
+    """Arm (b), observe-only (D-0943, J-4624): per-tier LOD cascade over TIER_SLOTS (archive 2 / semantic 3 /
+    episodic 4, spare slots cascading to episodic as in retrieve()), so the archive identity slots are always
+    filled from the archive tier; then the same recency guarantee (5 newest unseen episodic rows inserted at
+    position 1). Result is capped at n. Reads the DB itself; never touches retrieve()'s own lists."""
+    if query_vec is None or n <= 0:
+        return []
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT fragment_id, layer, timestamp, embedding, abstraction_level "
+            "FROM memory_fragments WHERE (cold = 0 OR cold IS NULL) "
+            "AND (chapter_id IS NULL OR chapter_id = '') AND embedding IS NOT NULL"
+        ).fetchall()
+    by_tier: dict[str, list] = {t: [] for t in TIER_SLOTS}
+    for r in rows:
+        by_tier[r["layer"] if r["layer"] in by_tier else "episodic"].append((r, _blob_to_vec(r["embedding"])))
+    out: list = []
+    spare = 0
+    for tier, slots in TIER_SLOTS.items():
+        take = slots + spare
+        got = _lod_within_tier_pick(by_tier[tier], query_vec, take)
+        out.extend(r["fragment_id"] for _, r in got)
+        spare = take - len(got) if tier != "episodic" else 0
+    seen = set(out)
+    recent = sorted((r for r, _ in by_tier["episodic"] if r["fragment_id"] not in seen),
+                    key=lambda r: r["timestamp"], reverse=True)[:5]
+    at = min(1, len(out))
+    for i, r in enumerate(recent):
+        out.insert(at + i, r["fragment_id"])
+    return out[:n]
+
+
+def _lod_within_tier_observe(query_vec, n: int, baseline_ids: list) -> dict:
+    """Arm (b) fields for the shadow row. Own try/except: a failure here never loses arm (a)'s row."""
+    try:
+        t0 = time.perf_counter()
+        ids = _lod_within_tier_ids(query_vec, n)
+        return {"within_ids": ids, "within_overlap": len(set(baseline_ids) & set(ids)),
+                "within_ms": round((time.perf_counter() - t0) * 1000.0, 2)}
+    except Exception as exc:
+        logger.debug("lod within-tier arm skipped (non-fatal): %s", exc)
+        return {}
+
+
 def _lod_shadow_observe(query_text: str, query_vec, baseline_ids: list, n: int) -> None:
-    """Observe-only: append {query, baseline ids, lod ids} to data/lod_retrieval_shadow_live.jsonl. Fail-open."""
+    """Observe-only: append {query, baseline ids, lod ids (arm a), within_ids (arm b)} to data/lod_retrieval_shadow_live.jsonl. Fail-open."""
     try:
         _log = profile.guard_path(_LOD_SHADOW_LOG)
+        _t_a = time.perf_counter()
         lod_ids = [r["fragment_id"] for _, r in _lod_staged_candidates(query_vec, n)]
+        _a_ms = round((time.perf_counter() - _t_a) * 1000.0, 2)
         row = {"ts": time.time(), "query": (query_text or "")[:300], "n": n,
                "baseline_ids": list(baseline_ids), "lod_ids": lod_ids,
-               "overlap": len(set(baseline_ids) & set(lod_ids))}
+               "overlap": len(set(baseline_ids) & set(lod_ids)), "lod_ms": _a_ms}
+        row.update(_lod_within_tier_observe(query_vec, n, baseline_ids))
         _log.parent.mkdir(parents=True, exist_ok=True)
         with _LOD_SHADOW_LOCK:
             with open(_log, "a", encoding="utf-8") as f:
                 f.write(json.dumps(row) + "\n")
     except Exception as exc:
         logger.debug("lod shadow skipped (non-fatal): %s", exc)
+
+
+def _keyword_shadow_observe(query_text, all_rows, unique) -> None:
+    """J-4412: keyword (BM25) shadow beside retrieve(). Env flag NASCENCE_KEYWORD_SHADOW=1 (default unset = a
+    dict lookup and return; core.memory.keyword_shadow is not imported). The env check, the import and the call
+    are all inside the try, so nothing here can raise into retrieve()."""
+    try:
+        if os.environ.get("NASCENCE_KEYWORD_SHADOW") != "1":
+            return
+        from . import keyword_shadow as _ks
+        _ks.observe(query_text, all_rows, unique, _connect)
+    except Exception as exc:
+        try:
+            logger.debug("keyword shadow skipped (non-fatal): %s", exc)
+        except Exception:
+            pass
 
 
 def retrieve(
@@ -2135,9 +2476,10 @@ def retrieve(
     # verbatim self-echo recalled his last farewell answer back into the next one. Detector + kill switch:
     # core/farewell_echo.py (same whitespace-normalised read of the human turn as J-1756's rotation). Applied at
     # partition time below, so the recency guarantee cannot re-insert them either. A non-farewell query is untouched.
-    # (J-2275: computed here, before the fetch, because a farewell query needs every row's content and so takes
-    # the legacy full-SELECT path.)
+    # (J-2275: computed here, before the fetch, because a farewell query needs the rows' content and so takes
+    # the legacy full-SELECT path, unless J-6107's _FAREWELL_FAST_POOL is on.)
     _fw_skip_on = False
+    _fw_ids: set | None = None   # J-6107: fast path only; None = the partition loop reads each row's content
     _fw_skipped: list = []
     try:
         from core import farewell_echo as _fe
@@ -2147,7 +2489,8 @@ def retrieve(
 
     _phase_begin()   # J-3714: phase attribution starts with the same bracket as the probe
     _t_sql0 = time.perf_counter()  # latency probe (J-0652) -- brackets connect()+execute()+fetchall(), the real per-call SQL cost
-    _path = "fast" if (_RETRIEVE_FAST_PATH and query_vec is not None and not _fw_skip_on) else "legacy"
+    _path = "fast" if (_RETRIEVE_FAST_PATH and query_vec is not None
+                       and (not _fw_skip_on or _FAREWELL_FAST_POOL)) else "legacy"
     _path_label = _path   # J-2612: the probe's path column; "fast+delta" when the pool-delta cache served the pool
     all_rows = []
     _pool_stats = None
@@ -2161,12 +2504,15 @@ def retrieve(
             with _cn as conn:
                 all_rows, _path_label = _load_pool(conn, query_vec, all_keys)
                 _pool_stats = dict(_POOL.stats) if _path_label == "fast+delta" else None   # J-2677: for the probe row
+                if _fw_skip_on:
+                    _fw_ids = _farewell_answer_ids(conn)   # J-6107; if it raises, the legacy path below serves
         except Exception as exc:
             logger.warning("[retrieve] fast pool path failed (%s: %s); using the legacy full SELECT this call",
                            type(exc).__name__, exc)
             _path = "legacy"
             _path_label = "legacy"
             all_rows = []
+            _fw_ids = None
     if _path == "legacy":
         with _connect() as conn:
             # COLD fragments (demoted by the cap-prune or the memory-levels lattice) are excluded HERE at the
@@ -2215,7 +2561,8 @@ def retrieve(
     by_tier: dict[str, list] = {"archive": [], "semantic": [], "episodic": [], "working": []}
     for row in all_rows:
         try:
-            if _fw_skip_on and _fe.fragment_answers_farewell(row["content"]):
+            if _fw_skip_on and (row["fragment_id"] in _fw_ids if _fw_ids is not None
+                                else _fe.fragment_answers_farewell(row["content"])):
                 _fw_skipped.append(row["fragment_id"])
                 continue
         except Exception:
@@ -2305,6 +2652,8 @@ def retrieve(
         for i, recent_row in enumerate(recent_episodic):
             unique.insert(insert_at + i, (0.0, recent_row))
 
+    _tier_index_shadow.observe(_path_label, all_rows, unique, time_bias)   # J-5234: env flag default OFF; cannot raise
+
     # J-2275: on the fast path the pool rows carry no content yet -- fetch it by id for the rows that are
     # actually returned (and, below, for the probe's recent world rows). Best-effort: a failure here falls
     # back to empty content rather than a failed recall.
@@ -2346,6 +2695,7 @@ def retrieve(
             _vrs.observe(query_text, unique, _connect)
         except Exception as _vrexc:
             logger.debug("valence rank shadow skipped (non-fatal): %s", _vrexc)
+    _keyword_shadow_observe(query_text, all_rows, unique)   # J-4412: keyword (BM25) shadow, observe-only, env flag default OFF; the helper cannot raise
 
     # GOLDEN SPIRAL / T-0072, Phase 3 (2026-09-28, J-1563): R (radius=age) shadow log -- observe-only,
     # logs the per-age-band budget beside what this call actually returned. Changes nothing about the
@@ -2357,7 +2707,7 @@ def retrieve(
     except Exception as _rsexc:
         logger.debug("r shadow skipped (non-fatal): %s", _rsexc)
 
-    return [
+    return _flow_fragments([   # factory flow M9: a no-op returning this same list while recall_kind / own_origins are off
         MemoryFragment(
             fragment_id = row["fragment_id"],
             content     = row["content"],
@@ -2369,7 +2719,7 @@ def retrieve(
             input_type = row["input_type"] if "input_type" in row.keys() else None,
         )
         for score, row in unique
-    ]
+    ])
 
 
 def store_from_cycle(state_summary: str, layer: str = "episodic", importance: float = 0.5,
@@ -2831,8 +3181,12 @@ SELF_ECHO_MODES = ("idle", "farewell")
 
 def _q_line(content: str | None) -> str | None:
     """The question of a cycle-summary fragment ("Q: <raw_input>\\nA: ..."), or None if `content` is not one."""
-    if not content or not content.startswith("Q: "):
+    if not content:
         return None
+    if not content.startswith("Q: "):
+        from core import cycle_shape               # the authored shape (switch cycle_authorship); never raises
+        _p = cycle_shape.authored_parts(content)
+        return (_p.question or None) if _p is not None else None
     q = content[3:].split("\nA: ", 1)[0].strip()
     return q or None
 
@@ -2880,6 +3234,22 @@ _VALENCE_HINT = {
     "fear": -0.5, "anger": -0.6, "disgust": -0.6, "sadness": -0.5, "anticipation": -0.1,
     "surprise": -0.1, "trust": 0.3, "joy": 0.4, "anxiety": -0.5, "neutral": -0.2,
 }
+
+
+def _prior_primary(raw, legacy_default: str) -> str:
+    """J-4126: the recorded primary, lower-cased; when absent, the legacy invented word unless
+    NASCENCE_EMOTION_PRIOR_CLEAN is on (then "" -- no feeling word is made up)."""
+    got = (raw or "").strip().lower()
+    if got:
+        return got
+    from core import emotion_prior_clean as _epc
+    return "" if _epc.enabled() else legacy_default
+
+
+def _prior_cue(cue: str) -> str:
+    """J-4126: flag-gated markup cleanup of the prior's cue (never cuts)."""
+    from core import emotion_prior_clean as _epc
+    return _epc.clean_cue(cue) if _epc.enabled() else cue
 
 
 def _parse_valence(content: str) -> float:
@@ -2951,10 +3321,10 @@ def emotional_prior_best(query_text: str, *, self_echo: dict | None = None
                 continue
             sim = _cosine(qv, _blob_to_vec(blob))
             if best is None or sim > best[0]:
-                primary = (r["emotion_primary"] or "fear").lower()
+                primary = _prior_primary(r["emotion_primary"], "fear")
                 val = _VALENCE_HINT.get(primary, -0.3)
-                cue = (r["raw_input"] or r["rejected_draft"] or "")[:120]
-                best = (sim, val, 0.7, primary, "shadow", cue)
+                cue = (r["raw_input"] or r["rejected_draft"] or "")
+                best = (sim, val, 0.7, primary, "shadow", _prior_cue(cue))
 
         if echo_mode is not None and best is not None:
             raw_best_sim = best[0]
@@ -2986,8 +3356,8 @@ def emotional_prior_best(query_text: str, *, self_echo: dict | None = None
             if best is None or sim > best[0]:
                 val = _parse_valence(r["content"])
                 arou = max(0.0, min(1.0, (float(r["importance"]) - 0.4) / 0.6))
-                primary = _parse_primary(r["content"]) or ("joy" if val > 0 else "fear")
-                best = (sim, val, arou, primary, "episodic", (r["content"] or "")[:120])
+                primary = _parse_primary(r["content"]) or _prior_primary("", "joy" if val > 0 else "fear")
+                best = (sim, val, arou, primary, "episodic", _prior_cue(r["content"] or ""))
 
     if echo_mode is not None:
         self_echo["raw_best_sim"] = raw_best_sim
@@ -3099,7 +3469,7 @@ def recent_lived_inputs(since_ts: float = 0.0, limit: int = 40) -> list[dict]:
     """
     with _connect() as conn:
         rows = conn.execute(
-            "SELECT content, timestamp FROM memory_fragments "
+            "SELECT content, timestamp, fragment_id FROM memory_fragments "
             "WHERE origin='lived' AND timestamp > ? ORDER BY timestamp DESC LIMIT ?",
             (since_ts, limit),
         ).fetchall()
@@ -3111,8 +3481,12 @@ def recent_lived_inputs(since_ts: float = 0.0, limit: int = 40) -> list[dict]:
             if line.startswith("Q:"):
                 q = line[2:].strip()
                 break
+        if not q:
+            from core import cycle_shape           # the authored shape (switch cycle_authorship); never raises
+            _p = cycle_shape.authored_parts(content)
+            q = _p.question if _p is not None else ""
         if q:
-            out.append({"q": q, "content": content, "ts": r["timestamp"]})
+            out.append({"q": q, "content": content, "ts": r["timestamp"], "fragment_id": r["fragment_id"]})
     return out
 
 
@@ -3172,6 +3546,7 @@ def match_procedural_skill(query_text: str, min_proficiency: float = 0.3,
     qv = _embed(query_text)
     if qv is None:
         return None
+    from core.skill_musings import MUSING_SKILLS   # D-1362: imagery is kept, but does not steer
     best = None
     with _connect() as conn:
         rows = conn.execute(
@@ -3180,7 +3555,7 @@ def match_procedural_skill(query_text: str, min_proficiency: float = 0.3,
             (min_proficiency,),
         ).fetchall()
     for r in rows:
-        if not r["embedding"]:
+        if r["skill_id"] in MUSING_SKILLS or not r["embedding"]:
             continue
         sim = _cosine(qv, _blob_to_vec(r["embedding"]))
         if sim >= min_sim and (best is None or sim > best["similarity"]):
@@ -3214,8 +3589,9 @@ def find_similar_skill(trigger_embedding, min_sim: float = 0.85) -> str | None:
     with _connect() as conn:
         rows = conn.execute(
             "SELECT skill_id, embedding FROM procedural_skills WHERE archived_ts IS NULL").fetchall()
+    from core.skill_musings import MUSING_SKILLS   # D-1362: a musing must not absorb a later real how-to
     for r in rows:
-        if not r["embedding"]:
+        if r["skill_id"] in MUSING_SKILLS or not r["embedding"]:
             continue
         sim = _cosine(trigger_embedding, _blob_to_vec(r["embedding"]))
         if sim >= best_sim:
@@ -3391,7 +3767,10 @@ async def store_cap_worker(interval: float = 300.0) -> None:
     while True:
         try:
             await asyncio.sleep(interval)
-            dedup_reading_fragments()
+            # J-4890 (F-5572): the sweep's 20,000-row fetchall froze the event loop 25-245 s when run inline.
+            # Run it on a worker thread; _connect() opens a fresh connection per call (check_same_thread=False),
+            # so nothing is shared with the loop thread. Behaviour-preserving, no flag.
+            await asyncio.to_thread(dedup_reading_fragments)
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -3660,7 +4039,7 @@ def retrieve_by_affect(emotion_vec, top_k: int = 2) -> list:
         except Exception:
             continue
     scored.sort(key=lambda x: x[0], reverse=True)
-    return [
+    return _flow_fragments([   # factory flow M9: a no-op returning this same list while recall_kind / own_origins are off
         MemoryFragment(
             fragment_id = row["fragment_id"],
             content     = row["content"],
@@ -3672,7 +4051,7 @@ def retrieve_by_affect(emotion_vec, top_k: int = 2) -> list:
             input_type = row["input_type"] if "input_type" in row.keys() else None,
         )
         for score, row in scored[:top_k] if score >= _WEAK_RETRIEVAL_FLOOR
-    ]
+    ])
 
 
 # ---------------------------------------------------------------------------
@@ -4134,6 +4513,9 @@ def get_symbol_tablets(symbol: str | None = None, limit: int = 20) -> list:
 # "Sleep does not stop the mind, it changes what the mind does." — the founder.
 # ---------------------------------------------------------------------------
 
+LAST_REPLAY_IDS: list = []   # J-6279 (audit J-6277 area 5, F-7372): fragment ids of the last replay_strengthen, parallel to its return, log-only
+
+
 def replay_strengthen(since_ts: float, k: int = 8) -> list[str]:
     """REPLAY (stratified + novelty-biased, 2026-06-11 — the critic's catch): re-activate the
     wake-block's salient experience WITHOUT becoming an attractor amplifier. Global top-K by
@@ -4151,11 +4533,17 @@ def replay_strengthen(since_ts: float, k: int = 8) -> list[str]:
         ("origin IN ('dream','action','activity')", 2),                        # 2026-08-22: what he DID and DREAMT
     ]
     out: list[str] = []
+    _ids: list = []
+    # Factory flow M8 `lineage` (C-128): when on, each returned item is a ReplaySnippet (still a str, so every caller
+    # that treats it as text keeps working) carrying .fragment_id, .origin and .whole. Off: _lin_col is "" and the
+    # query text and the returned plain strings are exactly today's.
+    _lin = _flow_on("lineage")
+    _lin_col = ", origin" if _lin else ""
     try:
         with _connect() as conn:
             for where, quota in groups:
                 rows = conn.execute(
-                    f"""SELECT fragment_id, content, importance, replay_count, cold
+                    f"""SELECT fragment_id, content, importance, replay_count, cold{_lin_col}
                         FROM memory_fragments
                         WHERE layer='episodic' AND timestamp > ? AND chapter_id IS NULL
                         AND {where}
@@ -4168,10 +4556,45 @@ def replay_strengthen(since_ts: float, k: int = 8) -> list[str]:
                     conn.execute(
                         "UPDATE memory_fragments SET importance=?, replay_count=replay_count+1 "
                         "WHERE fragment_id=?", (new_imp, r["fragment_id"]))
-                    out.append((r["content"] or "")[:90])
+                    out.append(_replay_item(r, _lin))
+                    _ids.append(r["fragment_id"])
     except Exception as exc:
         logger.debug("[sleep] replay failed (non-fatal): %s", exc)
+    try:
+        LAST_REPLAY_IDS[:] = _ids   # J-6279: log-only side channel, never read by a prompt
+    except Exception:
+        pass
     return out
+
+
+class ReplaySnippet(str):
+    """Factory flow M8 `lineage` (C-128): a replay snippet that still IS its text, and also says which memory it
+    came from. `.whole` is the memory's whole content, `.origin` its stored origin, `.fragment_id` its id."""
+    fragment_id = None
+    origin = None
+    whole = None
+
+    def __new__(cls, text, fragment_id=None, origin=None, whole=None):
+        obj = super().__new__(cls, text)
+        obj.fragment_id, obj.origin, obj.whole = fragment_id, origin, whole
+        return obj
+
+
+def _replay_item(r, lineage: bool):
+    """One replay_strengthen() return item. All switches off: `(content or "")[:90]`, a plain str, as before.
+    `whole_text` on: the 90-character cut is not applied (flow_switch.legacy_cut). `lineage` on: a ReplaySnippet."""
+    content = r["content"] or ""
+    try:
+        from core import flow_switch
+        text = flow_switch.legacy_cut(content, 90, "store.replay_strengthen")
+    except Exception:
+        text = content[:90]
+    if not lineage:
+        return text
+    try:
+        return ReplaySnippet(text, fragment_id=r["fragment_id"], origin=(r["origin"] or "lived"), whole=content)
+    except Exception:
+        return text
 
 
 def downscale_episodic(factor: float = 0.96, center: float = 0.1, since_ts: float | None = None) -> int:
@@ -4313,6 +4736,21 @@ def _norm_text(s: str) -> str:
     return " ".join((s or "").split()).strip().lower()
 
 
+def _canon_body(text: str) -> str:
+    """Factory flow M14 (C-038): what store_founder_utterance stores of Travis's words. `canon_whole` on: the whole
+    message. Otherwise flow_switch.legacy_cut, which is `[:FOUNDER_UTTERANCE_MAX_CHARS]` while `whole_text` is off
+    (today's stored row, byte for byte) and the whole message when it is on. Any error: today's cap. Rows already
+    stored cut are not touched (the backfill is the founder's to run)."""
+    body = (text or "").strip()
+    try:
+        from core import flow_switch
+        if flow_switch.on("canon_whole"):
+            return body
+        return flow_switch.legacy_cut(body, FOUNDER_UTTERANCE_MAX_CHARS, "store.store_founder_utterance")
+    except Exception:
+        return body[:FOUNDER_UTTERANCE_MAX_CHARS]
+
+
 def store_founder_utterance(
     text: str,
     timestamp: float | None = None,
@@ -4326,7 +4764,7 @@ def store_founder_utterance(
     cold-demotion path: prune_episodic, memory_levels._commit_gist, refinery). The single choke point for
     this shape — the live orchestrator path and the historical backfill both call it, so the shape can
     never drift between them. Returns the fragment_id."""
-    body = (text or "").strip()[:FOUNDER_UTTERANCE_MAX_CHARS]
+    body = _canon_body(text)   # factory flow M14 `canon_whole` (C-038); switches off = the 1400 cap, as before
     fid = store_fragment(
         content=FOUNDER_UTTERANCE_PREFIX + body,
         layer="episodic", relevance=0.85, importance=0.85,
@@ -4341,6 +4779,8 @@ def store_founder_utterance(
             conn.commit()
     except Exception as exc:
         logger.warning("[founder-memory] could not mark %s protected (stored, unprotected): %s", fid, exc)
+    from core import source_record as _srec
+    _srec.fragment(fid, [("person", "travis")], source_kind="said_to_me")
     return fid
 
 

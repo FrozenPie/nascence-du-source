@@ -1,0 +1,113 @@
+11-22 23:02:40 === overnight queue start ===
+11-22 23:08:15 OK   ollama_pa_qwen3_5_9b rc=0 334s
+11-22 23:09:18 OK   ollama_shape_qwen3_5_9b rc=0 62s
+11-22 23:15:44 OK   ollama_pa_gemma4_12b rc=0 386s
+11-22 23:17:13 OK   ollama_shape_gemma4_12b rc=0 89s
+11-22 23:20:08 OK   ollama_pa_gemma4_e4b rc=0 174s
+11-22 23:20:59 OK   ollama_shape_gemma4_e4b rc=0 50s
+11-22 23:24:09 OK   ollama_code_gemma4_e4b rc=0 189s
+11-22 23:28:09 OK   ollama_pa_qwen3_8b rc=0 240s
+11-22 23:28:57 OK   ollama_shape_qwen3_8b rc=0 48s
+11-22 23:29:45 OK   ollama_code_qwen3_8b rc=0 47s
+11-22 23:34:00 OK   ollama_pa_hermes3_8b rc=0 255s
+11-22 23:34:42 OK   ollama_shape_hermes3_8b rc=0 42s
+11-22 23:35:29 OK   ollama_code_hermes3_8b rc=0 46s
+11-22 23:38:39 OK   ollama_pa_llama3_1_8b rc=0 190s
+11-22 23:39:29 OK   ollama_shape_llama3_1_8b rc=0 50s
+11-22 23:40:30 OK   ollama_code_llama3_1_8b rc=0 60s
+11-22 23:41:54 OK   eye_bench rc=0 83s
+11-22 23:50:33 OK   gguf_pa_qwen3_6_35b_a3b_q4_k_m rc=0 397s
+11-22 23:52:19 OK   gguf_shape_qwen3_6_35b_a3b_q4_k_m rc=0 105s
+11-22 23:54:08 OK   gguf_code_qwen3_6_35b_a3b_q4_k_m rc=0 109s
+11-23 00:00:06 OK   gguf_pa_gemma_4_26b_a4b_it_ud_q4_k_m rc=0 336s
+11-23 00:01:44 OK   gguf_shape_gemma_4_26b_a4b_it_ud_q4_k_m rc=0 98s
+11-23 00:04:01 OK   gguf_code_gemma_4_26b_a4b_it_ud_q4_k_m rc=0 136s
+11-23 00:04:42 sweep Qwen3-Coder-30B-A3B-Instruct-Q4_K_M {'ncmoe': 48, 'vram_peak_mib': 2160, 'decode_tps': 27.993754, 'prefill_tps': 321.819894}
+11-23 00:05:02 sweep Qwen3-Coder-30B-A3B-Instruct-Q4_K_M {'ncmoe': 40, 'vram_peak_mib': 5098, 'decode_tps': 32.735632, 'prefill_tps': 358.029134}
+11-23 00:05:22 sweep Qwen3-Coder-30B-A3B-Instruct-Q4_K_M {'ncmoe': 34, 'vram_peak_mib': 7140, 'decode_tps': 34.792124, 'prefill_tps': 385.515524}
+11-23 00:05:41 sweep Qwen3-Coder-30B-A3B-Instruct-Q4_K_M {'ncmoe': 30, 'vram_peak_mib': 8486, 'decode_tps': 36.757898, 'prefill_tps': 414.742344}
+11-23 00:06:00 sweep Qwen3-Coder-30B-A3B-Instruct-Q4_K_M {'ncmoe': 26, 'vram_peak_mib': 9882, 'decode_tps': 39.301166, 'prefill_tps': 446.613534}
+11-23 00:06:19 sweep Qwen3-Coder-30B-A3B-Instruct-Q4_K_M {'ncmoe': 22, 'vram_peak_mib': 10943, 'decode_tps': 42.583957, 'prefill_tps': 474.977747}
+11-23 00:11:59 OK   gguf_pa_qwen3_coder_30b_a3b_instruct_q4_k_m rc=0 330s
+11-23 00:13:24 OK   gguf_shape_qwen3_coder_30b_a3b_instruct_q4_k_m rc=0 85s
+11-23 00:15:02 OK   gguf_code_qwen3_coder_30b_a3b_instruct_q4_k_m rc=0 98s
+11-23 00:15:30 sweep gpt-oss-20b-MXFP4 {'ncmoe': 24, 'vram_peak_mib': 2423, 'decode_tps': 32.70619, 'prefill_tps': 534.214859}
+11-23 00:15:44 sweep gpt-oss-20b-MXFP4 {'ncmoe': 16, 'vram_peak_mib': 5657, 'decode_tps': 40.667416, 'prefill_tps': 639.405899}
+11-23 00:15:57 sweep gpt-oss-20b-MXFP4 {'ncmoe': 12, 'vram_peak_mib': 7275, 'decode_tps': 45.445418, 'prefill_tps': 714.255936}
+11-23 00:16:10 sweep gpt-oss-20b-MXFP4 {'ncmoe': 8, 'vram_peak_mib': 8893, 'decode_tps': 50.954315, 'prefill_tps': 824.724512}
+11-23 00:16:22 sweep gpt-oss-20b-MXFP4 {'ncmoe': 4, 'vram_peak_mib': 10511, 'decode_tps': 58.065018, 'prefill_tps': 1041.060181}
+11-23 00:49:11 OK   gguf_pa_gpt_oss_20b_mxfp4 rc=0 1962s
+11-23 00:50:17 OK   gguf_shape_gpt_oss_20b_mxfp4 rc=0 66s
+11-23 00:54:44 OK   gguf_code_gpt_oss_20b_mxfp4 rc=0 267s
+11-23 01:01:51 OK   gguf_pa_ministral_3_14b_instruct_2512_q4_k_m rc=0 411s
+11-23 01:03:33 OK   gguf_shape_ministral_3_14b_instruct_2512_q4_k_m rc=0 102s
+11-23 01:05:17 OK   gguf_code_ministral_3_14b_instruct_2512_q4_k_m rc=0 103s
+11-23 01:07:53 OK   gguf_pa_gemma_4_e4b_it_q4_k_m rc=0 144s
+11-23 01:08:32 OK   gguf_shape_gemma_4_e4b_it_q4_k_m rc=0 38s
+11-23 01:10:26 OK   gguf_code_gemma_4_e4b_it_q4_k_m rc=0 114s
+11-23 01:15:53 OK   gguf_pa_ministral_3_8b_instruct_2512_q4_k_m rc=0 314s
+11-23 01:17:00 OK   gguf_shape_ministral_3_8b_instruct_2512_q4_k_m rc=0 67s
+11-23 01:18:05 OK   gguf_code_ministral_3_8b_instruct_2512_q4_k_m rc=0 64s
+11-23 01:22:26 OK   ollama_pa_glm4_9b rc=0 256s
+11-23 01:23:12 OK   ollama_shape_glm4_9b rc=0 46s
+11-23 01:23:55 OK   ollama_code_glm4_9b rc=0 43s
+11-23 01:29:46 OK   ollama_pa_granite3_3_8b rc=0 350s
+11-23 01:31:00 OK   ollama_shape_granite3_3_8b rc=0 73s
+11-23 01:32:03 OK   ollama_code_granite3_3_8b rc=0 63s
+11-23 01:35:00 OK   ollama_pa_qwen2_5_7b rc=0 176s
+11-23 01:35:46 OK   ollama_shape_qwen2_5_7b rc=0 45s
+11-23 01:36:58 OK   ollama_code_qwen2_5_7b rc=0 71s
+11-23 01:41:14 OK   ollama_pa_exaone3_5_7_8b rc=0 256s
+11-23 01:42:11 OK   ollama_shape_exaone3_5_7_8b rc=0 57s
+11-23 01:43:25 OK   ollama_code_exaone3_5_7_8b rc=0 73s
+11-23 01:48:30 OK   ollama_pa_aya_expanse_8b rc=0 305s
+11-23 01:49:33 OK   ollama_shape_aya_expanse_8b rc=0 62s
+11-23 01:50:35 OK   ollama_code_aya_expanse_8b rc=0 62s
+11-23 01:56:09 OK   ollama_pa_tulu3_8b rc=0 333s
+11-23 01:57:04 OK   ollama_shape_tulu3_8b rc=0 55s
+11-23 01:58:05 OK   ollama_code_tulu3_8b rc=0 61s
+11-23 02:03:07 OK   ollama_pa_olmo2_7b rc=0 302s
+11-23 02:03:59 OK   ollama_shape_olmo2_7b rc=0 51s
+11-23 02:04:47 OK   ollama_code_olmo2_7b rc=0 48s
+11-23 02:09:45 OK   ollama_pa_mistral_7b_instruct rc=0 298s
+11-23 02:10:52 OK   ollama_shape_mistral_7b_instruct rc=0 66s
+11-23 02:12:07 OK   ollama_code_mistral_7b_instruct rc=0 75s
+11-23 02:16:27 OK   ollama_pa_internlm2_7b rc=0 259s
+11-23 02:17:22 OK   ollama_shape_internlm2_7b rc=0 54s
+11-23 02:18:03 OK   ollama_code_internlm2_7b rc=0 41s
+11-23 03:41:05 OK   ollama_pa_deepseek_r1_8b rc=0 4981s
+11-23 03:42:16 OK   ollama_shape_deepseek_r1_8b rc=0 70s
+11-23 03:59:57 OK   ollama_code_deepseek_r1_8b rc=0 1061s
+11-23 04:02:48 OK   ollama_pa_nemotron_mini_latest rc=0 170s
+11-23 04:03:15 OK   ollama_shape_nemotron_mini_latest rc=0 26s
+11-23 04:03:47 OK   ollama_code_nemotron_mini_latest rc=0 32s
+11-23 04:10:16 OK   ollama_pa_command_r7b_latest rc=0 388s
+11-23 04:11:17 OK   ollama_shape_command_r7b_latest rc=0 61s
+11-23 04:12:35 OK   ollama_code_command_r7b_latest rc=0 78s
+11-23 04:17:20 OK   ollama_pa_falcon3_7b rc=0 283s
+11-23 04:18:18 OK   ollama_shape_falcon3_7b rc=0 58s
+11-23 04:19:28 OK   ollama_code_falcon3_7b rc=0 69s
+11-23 04:29:03 OK   ollama_pa_michelrosselli_bonsai_27b_latest rc=0 575s
+11-23 04:30:53 OK   ollama_shape_michelrosselli_bonsai_27b_latest rc=0 109s
+11-23 04:40:11 OK   ollama_pa_phi4_latest rc=0 556s
+11-23 04:42:00 OK   ollama_shape_phi4_latest rc=0 109s
+11-23 04:42:39 OK   kv_gemma_4_26b_a4b_it_ud_q4_k_m_f16 rc=0 38s
+11-23 04:43:15 OK   kv_gemma_4_26b_a4b_it_ud_q4_k_m_q8_0 rc=0 36s
+11-23 04:43:50 OK   kv_gemma_4_26b_a4b_it_ud_q4_k_m_q4_0 rc=0 35s
+11-23 04:44:33 OK   kv_qwen3_6_35b_a3b_q4_k_m_f16 rc=0 42s
+11-23 04:45:09 OK   kv_qwen3_6_35b_a3b_q4_k_m_q8_0 rc=0 36s
+11-23 04:45:46 OK   kv_qwen3_6_35b_a3b_q4_k_m_q4_0 rc=0 36s
+11-23 04:46:10 OK   kv_gpt_oss_20b_mxfp4_f16 rc=0 24s
+11-23 04:46:31 OK   kv_gpt_oss_20b_mxfp4_q8_0 rc=0 21s
+11-23 04:46:53 OK   kv_gpt_oss_20b_mxfp4_q4_0 rc=0 21s
+11-23 04:47:31 OK   kv_qwen3_coder_30b_a3b_instruct_q4_k_m_f16 rc=0 38s
+11-23 04:48:05 OK   kv_qwen3_coder_30b_a3b_instruct_q4_k_m_q8_0 rc=0 34s
+11-23 04:48:39 OK   kv_qwen3_coder_30b_a3b_instruct_q4_k_m_q4_0 rc=0 33s
+11-23 04:49:20 OK   cpu_ministral_3_8b_instruct_2512_q4_k_m rc=0 40s
+11-23 04:49:46 OK   cpu_gemma_4_e4b_it_q4_k_m rc=0 26s
+11-23 04:50:51 OK   cpu_ministral_3_14b_instruct_2512_q4_k_m rc=0 64s
+11-23 04:51:41 OK   cpu_gemma_4_26b_a4b_it_ud_q4_k_m rc=0 50s
+11-23 04:52:39 OK   cpu_qwen3_6_35b_a3b_q4_k_m rc=0 57s
+11-23 04:53:16 OK   cpu_gpt_oss_20b_mxfp4 rc=0 37s
+11-23 04:54:04 OK   cpu_qwen3_coder_30b_a3b_instruct_q4_k_m rc=0 47s
+11-23 04:54:04 === overnight queue complete ===

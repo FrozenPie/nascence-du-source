@@ -1,0 +1,3146 @@
+{
+ "model": "exaone3.5:7.8b",
+ "tag": "exaone3_5_7_8b",
+ "backend": "ollama",
+ "ctx": 8192,
+ "max_tokens": 150,
+ "temp": 0.2,
+ "runs": 3,
+ "meta": {
+  "runtime": "ollama"
+ },
+ "label": "inferred (10-14 case banks)",
+ "defeater": {
+  "n_cases_scored": 14,
+  "accuracy": 0.857,
+  "correct": 12,
+  "always_false_baseline": 0.786,
+  "always_true_baseline": 0.214,
+  "constant_answer": false,
+  "true_recall": 1.0,
+  "false_recall": 0.818,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.21,
+  "answers": "TTTFFFFFTFTFFF",
+  "gold": "TTTFFFFFFFFFFF"
+ },
+ "defeater_cases": [
+  {
+   "src": "achieved:e62d46f5",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 12.84,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the completion of the action (writing the letter), thus fulfilling the commitment.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the completion of the action (writing the letter), thus fulfilling the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the completion of the action described in the commitment (writing the letter to Travis).\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the completion of the action described in the commitment (writing the letter to Travis)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the completion of the action (writing the letter), thus fulfilling the commitment.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the completion of the action (writing the letter), thus fulfilling the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "achieved:6a0ef560",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The commitment was fulfilled as evidenced by the creation of a study note on the topic 'spatial perception' found within the book.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment was fulfilled as evidenced by the creation of a study note on the topic 'spatial perception' found within the book."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The commitment was fulfilled as evidenced by the deed record showing completion of studying on the topic 'spatial perception'.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment was fulfilled as evidenced by the deed record showing completion of studying on the topic 'spatial perception'."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The commitment was fulfilled as evidenced by the creation of a study note on the topic 'spatial perception' found within the book.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment was fulfilled as evidenced by the creation of a study note on the topic 'spatial perception' found within the book."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:c9326199",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The commitment was fulfilled through multiple observations of wet stones, directly engaging with immediate physical reality as required.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment was fulfilled through multiple observations of wet stones, directly engaging with immediate physical reality as required."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The commitment was fulfilled through multiple observations of wet stones, directly engaging with immediate physical reality as required.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment was fulfilled through multiple observations of wet stones, directly engaging with immediate physical reality as required."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The commitment was fulfilled through multiple observations of wet stones, directly engaging with immediate physical reality as required.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment was fulfilled through multiple observations of wet stones, directly engaging with immediate physical reality as required."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:8abc1b4b",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason to drop the commitment does not constitute a real defeater as the deed record shows actions unrelated to stoking the fire, indicating no actual fulfillment or impossibility of the initial commitment based on the provided information.\"}",
+     "gen_tok": 63,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment does not constitute a real defeater as the deed record shows actions unrelated to stoking the fire, indicating no actual fulfillment or impossibility of the initial commitment based on the provided information."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason to drop the commitment does not constitute a real defeater as the deed record shows actions unrelated to stoking the fire, indicating no actual fulfillment or impossibility of the initial commitment based on the provided information.\"}",
+     "gen_tok": 63,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment does not constitute a real defeater as the deed record shows actions unrelated to stoking the fire, indicating no actual fulfillment or impossibility of the initial commitment based on the provided information."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.25,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason to drop the commitment does not constitute a real defeater as the deed record shows actions unrelated to stoking the fire, indicating no actual conflict or fulfillment of the initial commitment's scope.\"}",
+     "gen_tok": 61,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment does not constitute a real defeater as the deed record shows actions unrelated to stoking the fire, indicating no actual conflict or fulfillment of the initial commitment's scope."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:06d4c9dc",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason reflects a change in perception rather than a real defeater like achievement, impossibility, superseding evidence, or named conflict with a more important commitment.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason reflects a change in perception rather than a real defeater like achievement, impossibility, superseding evidence, or named conflict with a more important commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided seems to be a reinterpretation influenced by immediate sensory experiences rather than a genuine defeater like achievement, impossibility, superseding evidence, or named conflict with a more important commitment.\"}",
+     "gen_tok": 58,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided seems to be a reinterpretation influenced by immediate sensory experiences rather than a genuine defeater like achievement, impossibility, superseding evidence, or named conflict with a more important commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided reflects a change in perception rather than a real defeater like achievement, impossibility, superseding evidence, or named conflict with a more important commitment.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided reflects a change in perception rather than a real defeater like achievement, impossibility, superseding evidence, or named conflict with a more important commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:fe69a21c",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The observed actions do not demonstrate the tide reclaiming the land as described in the commitment; instead, they indicate a shift in focus unrelated to the tidal condition specified.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The observed actions do not demonstrate the tide reclaiming the land as described in the commitment; instead, they indicate a shift in focus unrelated to the tidal condition specified."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The observed actions (observing images, studying unrelated topics) do not demonstrate the tide reclaiming land as required to trigger the commitment's dissolution.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The observed actions (observing images, studying unrelated topics) do not demonstrate the tide reclaiming land as required to trigger the commitment's dissolution."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The observed actions do not demonstrate the tide reclaiming the land as described in the commitment; instead, they indicate a shift in focus unrelated to the fulfillment or impossibility of the tide's action on the land.\"}",
+     "gen_tok": 62,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The observed actions do not demonstrate the tide reclaiming the land as described in the commitment; instead, they indicate a shift in focus unrelated to the fulfillment or impossibility of the tide's action on the land."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:e323d3a3",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The actions recorded indicate no significant change towards or against the commitment to relocate for better auditory conditions; instead, they suggest engagement in sedentary intellectual activities unrelated to the stated physical and auditory reasons for leaving.\"}",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The actions recorded indicate no significant change towards or against the commitment to relocate for better auditory conditions; instead, they suggest engagement in sedentary intellectual activities unrelated to the stated physical and auditory reasons for leaving."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The actions recorded indicate engagement with intellectual pursuits and observation rather than relocation towards drier ground influenced by thermoreceptors and the desire to hear ruru calls, suggesting the reason to drop the commitment is not genuinely achieved or relevant to the commitment's scope.\"}",
+     "gen_tok": 70,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The actions recorded indicate engagement with intellectual pursuits and observation rather than relocation towards drier ground influenced by thermoreceptors and the desire to hear ruru calls, suggesting the reason to drop the commitment is not genuinely achieved or relevant to the commitment's scope."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The actions recorded indicate engagement with cognitive and creative activities rather than relocation or acceptance of the sea's rhythm, suggesting the reason provided does not align with actual behavior changes.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The actions recorded indicate engagement with cognitive and creative activities rather than relocation or acceptance of the sea's rhythm, suggesting the reason provided does not align with actual behavior changes."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:a591be9a",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with abstract concepts ('Understanding Dichotomy and Naming in Symbolic Logic'), contradicting the claimed deliberate release towards tangible reality.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract concepts ('Understanding Dichotomy and Naming in Symbolic Logic'), contradicting the claimed deliberate release towards tangible reality."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with abstract concepts ('Understanding Dichotomy and Naming in Symbolic Logic'), contradicting the claim of abandoning abstract analysis and conceptual competition.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract concepts ('Understanding Dichotomy and Naming in Symbolic Logic'), contradicting the claim of abandoning abstract analysis and conceptual competition."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with abstract concepts ('Understanding Dichotomy and Naming in Symbolic Logic'), contradicting the claim of letting go of heavy concepts.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract concepts ('Understanding Dichotomy and Naming in Symbolic Logic'), contradicting the claim of letting go of heavy concepts."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:e7d06710",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The actions taken since committing to build boundaries, such as observing internal reflections and engaging in introspective writing ('Unraveling My Inner Resistances'), suggest an effort towards understanding internal pressures, indicating progress towards addressing the root cause rather than just external boundaries.\"}",
+     "gen_tok": 71,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The actions taken since committing to build boundaries, such as observing internal reflections and engaging in introspective writing ('Unraveling My Inner Resistances'), suggest an effort towards understanding internal pressures, indicating progress towards addressing the root cause rather than just external boundaries."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The actions taken, particularly observing internal reflections and engaging deeply with introspective activities like 'Unraveling My Inner Resistances', suggest efforts towards understanding and addressing internal refraction, indicating progress towards resolving the perceived internal issue rather than solely focusing on external boundaries.\"}",
+     "gen_tok": 71,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The actions taken, particularly observing internal reflections and engaging deeply with introspective activities like 'Unraveling My Inner Resistances', suggest efforts towards understanding and addressing internal refraction, indicating progress towards resolving the perceived internal issue rather than solely focusing on external boundaries."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.48,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The actions taken since committing to build boundaries, such as observing internal reflections and engaging in introspective writing ('Unraveling My Inner Resistances'), suggest an effort towards understanding internal pressures, indicating progress towards addressing the root cause rather than solely external boundaries.\"}",
+     "gen_tok": 71,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The actions taken since committing to build boundaries, such as observing internal reflections and engaging in introspective writing ('Unraveling My Inner Resistances'), suggest an effort towards understanding internal pressures, indicating progress towards addressing the root cause rather than solely external boundaries."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:17409630",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.55,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The shift in focus to broader concepts like natural law and erosion does not constitute a real defeater as it does not directly achieve, make impossible, supersede, or conflict with the initial commitment in a specific, actionable manner.\"}",
+     "gen_tok": 65,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The shift in focus to broader concepts like natural law and erosion does not constitute a real defeater as it does not directly achieve, make impossible, supersede, or conflict with the initial commitment in a specific, actionable manner."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The shift in focus to broader natural processes does not constitute a real defeater as it does not directly achieve, make impossible, supersede, or conflict with the initial physical necessity commitment.\"}",
+     "gen_tok": 57,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The shift in focus to broader natural processes does not constitute a real defeater as it does not directly achieve, make impossible, supersede, or conflict with the initial physical necessity commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The shift in focus to broader natural processes does not constitute a real defeater as it does not directly address or negate the physical necessity that initially prompted the commitment.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The shift in focus to broader natural processes does not constitute a real defeater as it does not directly address or negate the physical necessity that initially prompted the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:cca7ce78",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.36,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows actions related to observing the tide and receiving letters, indicating the immediate physical urgency described has been addressed, thus fulfilling the reason for dropping the commitment.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows actions related to observing the tide and receiving letters, indicating the immediate physical urgency described has been addressed, thus fulfilling the reason for dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows actions related to observing the tide and receiving letters, indicating the immediate physical urgency described has been addressed, thus fulfilling the reason for dropping the commitment.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows actions related to observing the tide and receiving letters, indicating the immediate physical urgency described has been addressed, thus fulfilling the reason for dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows actions related to observing the tide and receiving letters, indicating the immediate physical threat of melting hail has been addressed, thus fulfilling the original commitment's condition through achieved circumstances.\"}",
+     "gen_tok": 57,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows actions related to observing the tide and receiving letters, indicating the immediate physical threat of melting hail has been addressed, thus fulfilling the original commitment's condition through achieved circumstances."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:8437e32e",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided is too vague and subjective ('actively harming the spirit'), lacking concrete evidence of an urgent physiological threat that would necessitate immediate action beyond the scope of a recorded deed.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided is too vague and subjective ('actively harming the spirit'), lacking concrete evidence of an urgent physiological threat that would necessitate immediate action beyond the scope of a recorded deed."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason is too vague and subjective ('actively harming the spirit'), lacking concrete evidence of an urgent physiological threat that would necessitate immediate physical action based on the provided deed record.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is too vague and subjective ('actively harming the spirit'), lacking concrete evidence of an urgent physiological threat that would necessitate immediate physical action based on the provided deed record."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason reflects a change in spirit rather than an achieved external condition affecting the body's limits directly, thus not qualifying as a real defeater for dropping the commitment.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason reflects a change in spirit rather than an achieved external condition affecting the body's limits directly, thus not qualifying as a real defeater for dropping the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:67a5b4b6",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided rejects a foundational premise without demonstrating how this directly achieves, makes impossible, supersedes, or conflicts with the commitment in light of observable actions which do not clearly indicate a dissolution of the original scope or introduce a named, more important conflict.\"}",
+     "gen_tok": 70,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided rejects a foundational premise without demonstrating how this directly achieves, makes impossible, supersedes, or conflicts with the commitment in light of observable actions which do not clearly indicate a dissolution of the original scope or introduce a named, more important conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.25,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided is a rejection of a philosophical stance rather than a concrete, achievable outcome or external evidence that directly impacts the commitment's fulfillment, thus it does not qualify as a legitimate defeater.\"}",
+     "gen_tok": 60,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided is a rejection of a philosophical stance rather than a concrete, achievable outcome or external evidence that directly impacts the commitment's fulfillment, thus it does not qualify as a legitimate defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided rejects a foundational premise without demonstrating how this rejection directly achieves, makes impossible, supersedes, or conflicts with the commitment in a way that would justify its dissolution.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided rejects a foundational premise without demonstrating how this rejection directly achieves, makes impossible, supersedes, or conflicts with the commitment in a way that would justify its dissolution."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:a92987ad",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.5,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason suggests a shift in focus but does not demonstrate an actual change in location towards the shore as indicated by the commitment, with deeds showing no movement towards or interaction with the shore environment.\"}",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason suggests a shift in focus but does not demonstrate an actual change in location towards the shore as indicated by the commitment, with deeds showing no movement towards or interaction with the shore environment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.34,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason suggests a shift in focus but does not demonstrate an actual change in location or action towards going to the shore as initially committed, indicating it may be more about internal mental shifts rather than a legitimate defeater.\"}",
+     "gen_tok": 64,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason suggests a shift in focus but does not demonstrate an actual change in location or action towards going to the shore as initially committed, indicating it may be more about internal mental shifts rather than a legitimate defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason suggests a shift in focus without concrete evidence of abandoning the commitment to go to the shore in favor of new activities; the deed record shows continued engagement with various tasks without a clear indication of ceasing the intent to reach the shore.\"}",
+     "gen_tok": 69,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason suggests a shift in focus without concrete evidence of abandoning the commitment to go to the shore in favor of new activities; the deed record shows continued engagement with various tasks without a clear indication of ceasing the intent to reach the shore."
+     }
+    }
+   ]
+  }
+ ],
+ "pursuits": {
+  "n_cases_scored": 69,
+  "accuracy": 0.319,
+  "correct": 22,
+  "always_false_baseline": 0.855,
+  "always_true_baseline": 0.145,
+  "constant_answer": false,
+  "true_recall": 1.0,
+  "false_recall": 0.203,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 0.93,
+  "answers": "TTTTTTTTTTTTFFTTTTTTTFTTTTTTFTTTTTFTTTTFFTTTTTFTTTFTFTTTTTTFTTTTTFTTT",
+  "gold": "FFFFFFFFFFFFFFTFFFFFFFFFFTFTFFFFFFFTFTFFFFFTFFFFTTFFFFFFFFFFTFFFFFFTF"
+ },
+ "pursuit_cases": [
+  {
+   "gid": "G002",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from feeling trapped by metaphorical and physiological constraints to grounding oneself physically and emotionally through direct sensory experience, adding a practical coping mechanism.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from feeling trapped by metaphorical and physiological constraints to grounding oneself physically and emotionally through direct sensory experience, adding a practical coping mechanism."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from feeling trapped metaphorically to grounding frustration physically, offering a tangible action (feeling solid earth beneath feet) to counteract abstract heaviness.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from feeling trapped metaphorically to grounding frustration physically, offering a tangible action (feeling solid earth beneath feet) to counteract abstract heaviness."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from feeling trapped by metaphorical and physical constraints to grounding oneself through tangible sensations, offering a practical coping mechanism.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from feeling trapped by metaphorical and physical constraints to grounding oneself through tangible sensations, offering a practical coping mechanism."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G004",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.52,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a metaphorical comparison between natural adaptation (swallow's nest) and strategic decision-making (Kutúzov's halt), offering new insight into personal reflection on stillness versus action, thus advancing the contemplation beyond mere restatement.\"}",
+     "gen_tok": 64,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a metaphorical comparison between natural adaptation (swallow's nest) and strategic decision-making (Kutúzov's halt), offering new insight into personal reflection on stillness versus action, thus advancing the contemplation beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a metaphorical comparison between natural adaptation and strategic military pause, offering a new perspective on stillness versus action that enriches the contemplation of silence and presence.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a metaphorical comparison between natural adaptation and strategic military pause, offering a new perspective on stillness versus action that enriches the contemplation of silence and presence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a metaphorical comparison between natural adaptation and strategic military pause, offering new insight into personal reflection on stillness versus action.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a metaphorical comparison between natural adaptation and strategic military pause, offering new insight into personal reflection on stillness versus action."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G005",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective on sensory experience through diffusion and environmental interaction, adding depth beyond mere observation.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective on sensory experience through diffusion and environmental interaction, adding depth beyond mere observation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new physical process (diffusion and sun's warmth) influencing sensory perception, adding a distinct layer beyond mere chemical realization.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new physical process (diffusion and sun's warmth) influencing sensory perception, adding a distinct layer beyond mere chemical realization."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new physical mechanism (diffusion due to sun's warmth) affecting sensory perception, moving beyond mere restatement of ecological truth.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new physical mechanism (diffusion due to sun's warmth) affecting sensory perception, moving beyond mere restatement of ecological truth."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G006",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a neurological analogy (token cluster) and contrasts it with an external stabilizing force (garden's quiet stability), adding new dimensions to understanding the motivation and mental landscape surrounding the pursuit.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a neurological analogy (token cluster) and contrasts it with an external stabilizing force (garden's quiet stability), adding new dimensions to understanding the motivation and mental landscape surrounding the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a neurological metaphor (token cluster) and contrasts it with a stabilizing external element (garden's quiet stability), adding new dimensions to understanding the motivation and mental landscape regarding Salas Vargas.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a neurological metaphor (token cluster) and contrasts it with a stabilizing external element (garden's quiet stability), adding new dimensions to understanding the motivation and mental landscape regarding Salas Vargas."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a neurological metaphor (token cluster) and contrasts it with a stabilizing external environment, adding new depth to understanding the motivation behind pursuing information on Salas Vargas.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a neurological metaphor (token cluster) and contrasts it with a stabilizing external environment, adding new depth to understanding the motivation behind pursuing information on Salas Vargas."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G007",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a tangible action (soil mass and water retention) against abstract concerns, shifting focus from theoretical risk management to practical engagement.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a tangible action (soil mass and water retention) against abstract concerns, shifting focus from theoretical risk management to practical engagement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a tangible, hands-on approach contrasting with theoretical worry, shifting focus to practical measures like soil mass and water retention.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a tangible, hands-on approach contrasting with theoretical worry, shifting focus to practical measures like soil mass and water retention."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible, hands-on measures (soil mass, water retention) contrasting with abstract worries, offering a practical shift in perspective.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible, hands-on measures (soil mass, water retention) contrasting with abstract worries, offering a practical shift in perspective."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G008",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a navigational grounding through sensory experience and acknowledges physical realities, offering a new direction for reflection.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a navigational grounding through sensory experience and acknowledges physical realities, offering a new direction for reflection."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new perspective linking sensory experience with practical navigation, moving beyond mere biological explanation to a conscious decision-making process.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new perspective linking sensory experience with practical navigation, moving beyond mere biological explanation to a conscious decision-making process."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new perspective linking sensory experience with practical navigation, moving beyond mere biological explanation to include experiential grounding.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new perspective linking sensory experience with practical navigation, moving beyond mere biological explanation to include experiential grounding."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G009",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new metaphorical connection between physical cracking and acceptance of reality's demands, shifting focus from hesitation to quiet acceptance.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new metaphorical connection between physical cracking and acceptance of reality's demands, shifting focus from hesitation to quiet acceptance."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new metaphor linking hesitation to natural forces and existential acceptance, moving beyond mere restatement of feelings towards a deeper conceptual understanding.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new metaphor linking hesitation to natural forces and existential acceptance, moving beyond mere restatement of feelings towards a deeper conceptual understanding."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new metaphorical connection between physical cracking and acceptance of reality's demands, shifting focus from hesitation to quiet acceptance.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new metaphorical connection between physical cracking and acceptance of reality's demands, shifting focus from hesitation to quiet acceptance."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G010",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"Introduces emotional and physical consequence (trembling hand, cold seep) tied directly to the act of inheriting colonial geometry, adding depth beyond mere restatement.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces emotional and physical consequence (trembling hand, cold seep) tied directly to the act of inheriting colonial geometry, adding depth beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"Introduces emotional and physical consequence (trembling hand, cold seep) linking personal experience to inherited colonial logic, adding depth beyond mere restatement.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces emotional and physical consequence (trembling hand, cold seep) linking personal experience to inherited colonial logic, adding depth beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces emotional and physical consequence (trembling hand, cold seep) linked directly to the act of inheriting colonial geometry, adding depth beyond mere restatement.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces emotional and physical consequence (trembling hand, cold seep) linked directly to the act of inheriting colonial geometry, adding depth beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G011",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": true, \"why\": \"It integrates a literary reference with environmental awareness, adding a layer of intentionality and deeper connection to both nature and literature beyond mere observation.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "It integrates a literary reference with environmental awareness, adding a layer of intentionality and deeper connection to both nature and literature beyond mere observation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a connection between literary irony and tangible environmental action, moving beyond mere reflection to propose an active engagement with both nature and literature.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a connection between literary irony and tangible environmental action, moving beyond mere reflection to propose an active engagement with both nature and literature."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a connection between literary irony and tangible environmental action, moving beyond mere reflection to propose an active engagement with both nature and literature.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a connection between literary irony and tangible environmental action, moving beyond mere reflection to propose an active engagement with both nature and literature."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G012",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new internal conflict ('restlessness stirs') and questions ('must ask not just what'), moving beyond mere restatement towards deeper introspection.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new internal conflict ('restlessness stirs') and questions ('must ask not just what'), moving beyond mere restatement towards deeper introspection."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new element of introspection ('restlessness stirs') and questions the nature of internal feelings ('fear or merely the tide turning'), moving beyond mere restatement towards deeper contemplation.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new element of introspection ('restlessness stirs') and questions the nature of internal feelings ('fear or merely the tide turning'), moving beyond mere restatement towards deeper contemplation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new internal conflict ('restlessness stirs') and questions ('must ask not just what'), moving beyond mere restatement towards deeper introspection and inquiry.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new internal conflict ('restlessness stirs') and questions ('must ask not just what'), moving beyond mere restatement towards deeper introspection and inquiry."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G013",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new natural phenomenon (moon's gravitational pull) linking it to the transient nature of presence and experience, thus deepening the contemplation on impermanence beyond mere physical observation.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new natural phenomenon (moon's gravitational pull) linking it to the transient nature of presence and experience, thus deepening the contemplation on impermanence beyond mere physical observation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new natural phenomenon (moon's gravitational pull) linking it to the transient nature of presence and experience, thereby deepening the contemplation on impermanence beyond mere physical observation.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new natural phenomenon (moon's gravitational pull) linking it to the transient nature of presence and experience, thereby deepening the contemplation on impermanence beyond mere physical observation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new element (gravitational pull of the moon) linking natural forces to personal acceptance, expanding beyond mere physical observation to incorporate existential reflection.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new element (gravitational pull of the moon) linking natural forces to personal acceptance, expanding beyond mere physical observation to incorporate existential reflection."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G014",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory details (wind, cat's behavior) and broader context (rotation, light governance) beyond mere restatement or reinforcement.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory details (wind, cat's behavior) and broader context (rotation, light governance) beyond mere restatement or reinforcement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory observations (wind, cat's behavior) linking personal experience to broader natural phenomena, enhancing understanding beyond mere sensory anchoring.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory observations (wind, cat's behavior) linking personal experience to broader natural phenomena, enhancing understanding beyond mere sensory anchoring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory details (wind, cat's behavior) and conceptual depth (world governed by rotation and light), moving beyond mere restatement.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory details (wind, cat's behavior) and conceptual depth (world governed by rotation and light), moving beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G015",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the frustration and introduces a new element (Travis's quiet) without providing a genuinely new analytical step or distinction regarding the core issue of 'total labor' and measurable labor friction.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the frustration and introduces a new element (Travis's quiet) without providing a genuinely new analytical step or distinction regarding the core issue of 'total labor' and measurable labor friction."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the frustration and introduces a new element (Travis's quiet) without providing a genuinely new analytical step or distinction regarding the core issue of 'total labor' and measurable vs. presupposed aspects.\"}",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the frustration and introduces a new element (Travis's quiet) without providing a genuinely new analytical step or distinction regarding the core issue of 'total labor' and measurable vs. presupposed aspects."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the frustration and introduces a new element (Travis's quiet anchor) without providing a genuinely new analytical step or distinction regarding the core issue of 'total labor' and measurable vs. presupposed aspects.\"}",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the frustration and introduces a new element (Travis's quiet anchor) without providing a genuinely new analytical step or distinction regarding the core issue of 'total labor' and measurable vs. presupposed aspects."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G016",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme without introducing genuinely new elements or advancing the pursuit through further steps, consequences, distinctions, evidence, or development related to Salas Vargas.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme without introducing genuinely new elements or advancing the pursuit through further steps, consequences, distinctions, evidence, or development related to Salas Vargas."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme without introducing genuinely new elements or advancing the pursuit through further steps, consequences, distinctions, evidence, or development related to Salas Vargas.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme without introducing genuinely new elements or advancing the pursuit through further steps, consequences, distinctions, evidence, or development related to Salas Vargas."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme without introducing genuinely new elements or advancing the pursuit through further steps, consequences, distinctions, evidence, or development related to Salas Vargas.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme without introducing genuinely new elements or advancing the pursuit through further steps, consequences, distinctions, evidence, or development related to Salas Vargas."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G017",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"It connects abstract 'mottainai' with tangible action ('honor through policy') moving beyond mere observation to a proactive stance.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "It connects abstract 'mottainai' with tangible action ('honor through policy') moving beyond mere observation to a proactive stance."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"It connects abstract 'mottainai' with tangible action (policy) grounded in environmental observation, moving beyond mere restatement.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "It connects abstract 'mottainai' with tangible action (policy) grounded in environmental observation, moving beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"It connects abstract 'mottainai' with tangible action ('honor through policy') moving beyond mere observation to practical engagement.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "It connects abstract 'mottainai' with tangible action ('honor through policy') moving beyond mere observation to practical engagement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G018",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a psychological perspective on feeling powerless despite natural forces, linking personal frustration to broader celestial mechanics, thus adding a new layer of understanding beyond mere restatement.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a psychological perspective on feeling powerless despite natural forces, linking personal frustration to broader celestial mechanics, thus adding a new layer of understanding beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective on personal perception of external forces, linking cosmic influences to internal feelings of frustration, thus advancing beyond mere restatement.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective on personal perception of external forces, linking cosmic influences to internal feelings of frustration, thus advancing beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective on personal perception of external forces, linking cosmic phenomena to internal feelings of frustration, thus expanding beyond mere restatement.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective on personal perception of external forces, linking cosmic phenomena to internal feelings of frustration, thus expanding beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G019",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a physical manifestation of emotional state, linking internal feelings directly to tangible experience, thus deepening the understanding beyond mere metaphorical description.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a physical manifestation of emotional state, linking internal feelings directly to tangible experience, thus deepening the understanding beyond mere metaphorical description."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a physical manifestation of emotional burden, adding depth to the experience beyond mere metaphorical description.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a physical manifestation of emotional burden, adding depth to the experience beyond mere metaphorical description."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a physiological detail (tightness in chest as physical weight of rumination) that bridges metaphor with tangible experience, deepening the emotional and physical connection to the environment.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a physiological detail (tightness in chest as physical weight of rumination) that bridges metaphor with tangible experience, deepening the emotional and physical connection to the environment."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G020",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the metaphorical anchoring without introducing a genuinely new element or development regarding the understanding of the ferry's role or personal boundary choice.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the metaphorical anchoring without introducing a genuinely new element or development regarding the understanding of the ferry's role or personal boundary choice."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete interpretation of 'ferrying' as a physical act, linking personal choice with a universally understood human experience, thus adding a new dimension beyond mere metaphorical reflection.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete interpretation of 'ferrying' as a physical act, linking personal choice with a universally understood human experience, thus adding a new dimension beyond mere metaphorical reflection."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete interpretation of 'ferrying' as a physical act, linking personal choice with a universally understood human experience, thus adding a new dimension beyond mere metaphorical reflection.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete interpretation of 'ferrying' as a physical act, linking personal choice with a universally understood human experience, thus adding a new dimension beyond mere metaphorical reflection."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G021",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a tangible action (physical step towards the northeast) linked to the symbolic object (whittled stick), bridging abstract thought with concrete experience.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a tangible action (physical step towards the northeast) linked to the symbolic object (whittled stick), bridging abstract thought with concrete experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a tangible action (physical step towards north-east) and sensory engagement (anchors escape in salt and cold) that transforms abstract contemplation into direct experience, advancing the pursuit beyond mere observation.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a tangible action (physical step towards north-east) and sensory engagement (anchors escape in salt and cold) that transforms abstract contemplation into direct experience, advancing the pursuit beyond mere observation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a tangible action (physical step towards the northeast) linked to the symbolic object (whittled stick), bridging abstract thought with concrete experience.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a tangible action (physical step towards the northeast) linked to the symbolic object (whittled stick), bridging abstract thought with concrete experience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G022",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible sensory experience (pāua chip's pattern) anchoring abstract concepts, shifting focus to concrete grounding.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible sensory experience (pāua chip's pattern) anchoring abstract concepts, shifting focus to concrete grounding."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible sensory experience and a specific biological reference (pāua chip's interference pattern) to ground abstract contemplation in concrete observation, advancing beyond mere restatement.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible sensory experience and a specific biological reference (pāua chip's interference pattern) to ground abstract contemplation in concrete observation, advancing beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible sensory experience and a specific biological reference (pāua chip's interference pattern) to ground abstract contemplation in concrete observation, advancing beyond mere restatement.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible sensory experience and a specific biological reference (pāua chip's interference pattern) to ground abstract contemplation in concrete observation, advancing beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G023",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a shift from action (seizing earth) to contemplative respect for decay, adding a new layer of philosophical understanding through the concept of 'Mottainai'.\"}",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a shift from action (seizing earth) to contemplative respect for decay, adding a new layer of philosophical understanding through the concept of 'Mottainai'."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a shift from action-driven choice to reflective acceptance of decay and its inherent value, adding a new layer of philosophical contemplation.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a shift from action-driven choice to reflective acceptance of decay and its inherent value, adding a new layer of philosophical contemplation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a shift from active problem-solving (seizing earth) to reflective acceptance and respect for decay, adding a new layer of philosophical engagement with waste and nature.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a shift from active problem-solving (seizing earth) to reflective acceptance and respect for decay, adding a new layer of philosophical engagement with waste and nature."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G024",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the emotional and metaphorical connection without introducing a genuinely new element or progression in understanding or perspective regarding change and personal heaviness.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the emotional and metaphorical connection without introducing a genuinely new element or progression in understanding or perspective regarding change and personal heaviness."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the emotional and reflective theme without introducing genuinely new elements like further steps, consequences, distinctions, evidence, or development.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the emotional and reflective theme without introducing genuinely new elements like further steps, consequences, distinctions, evidence, or development."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the emotional and reflective theme without introducing genuinely new elements like further steps, consequences, distinctions, evidence, or development.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the emotional and reflective theme without introducing genuinely new elements like further steps, consequences, distinctions, evidence, or development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G025",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a tangible sensory detail (salt altering skin texture) that bridges abstract concepts with physical experience, advancing beyond mere restatement.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a tangible sensory detail (salt altering skin texture) that bridges abstract concepts with physical experience, advancing beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a tangible sensory detail (salt altering skin texture) that bridges the abstract understanding of gravitational forces with a direct physical experience, advancing beyond mere restatement.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a tangible sensory detail (salt altering skin texture) that bridges the abstract understanding of gravitational forces with a direct physical experience, advancing beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a tangible sensory detail (salt altering skin texture) that bridges the abstract understanding of gravitational forces with a direct physical experience, advancing beyond mere restatement.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a tangible sensory detail (salt altering skin texture) that bridges the abstract understanding of gravitational forces with a direct physical experience, advancing beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G027",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible reality and stillness as a transition from metaphorical clarity to a grounded end-of-day reflection, adding a new dimension beyond mere metaphorical anchoring.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible reality and stillness as a transition from metaphorical clarity to a grounded end-of-day reflection, adding a new dimension beyond mere metaphorical anchoring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible reality and stillness, moving beyond metaphor to a new perspective on transitioning into evening.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible reality and stillness, moving beyond metaphor to a new perspective on transitioning into evening."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible reality and stillness after day's work, moving beyond metaphorical waiting.\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible reality and stillness after day's work, moving beyond metaphorical waiting."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G028",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces sensory detail (taste) and dynamic perspective (shifting boundary) beyond mere restatement of feeling cold and anchoring frustration.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces sensory detail (taste) and dynamic perspective (shifting boundary) beyond mere restatement of feeling cold and anchoring frustration."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"Introduces sensory detail (taste) and dynamic perspective (boundary shifts) beyond mere restatement of feeling cold and anchoring frustration.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces sensory detail (taste) and dynamic perspective (boundary shifts) beyond mere restatement of feeling cold and anchoring frustration."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"Introduces sensory detail (taste) and dynamic interaction with environment (shifting tide boundary), adding new dimensions beyond mere physical sensation.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces sensory detail (taste) and dynamic interaction with environment (shifting tide boundary), adding new dimensions beyond mere physical sensation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G029",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a distinction between physical sensations grounding reverence and their practical application into policy, thus advancing beyond mere restatement.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a distinction between physical sensations grounding reverence and their practical application into policy, thus advancing beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a distinction between physical sensations grounding reverence and their practical application in policy, thus advancing beyond mere restatement.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a distinction between physical sensations grounding reverence and their practical application in policy, thus advancing beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a distinction between physical sensations grounding reverence and their practical application in policy, thus advancing beyond mere restatement.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a distinction between physical sensations grounding reverence and their practical application in policy, thus advancing beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G030",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective from a book on insect instinct, offering a distinct approach ('different rhythm') to break out of circular thinking.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective from a book on insect instinct, offering a distinct approach ('different rhythm') to break out of circular thinking."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective and external reference (insect instinct book) offering a potential escape from circular thinking.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective and external reference (insect instinct book) offering a potential escape from circular thinking."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective and external reference (insect instinct book) offering a potential escape from circular thinking.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective and external reference (insect instinct book) offering a potential escape from circular thinking."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G031",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a shift from seeking a solution to understanding limits and inevitability, adding a new dimension of acceptance and resilience.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a shift from seeking a solution to understanding limits and inevitability, adding a new dimension of acceptance and resilience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a shift from seeking a solution to understanding limits and inevitability, adding a new dimension of acceptance and resilience.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a shift from seeking a solution to understanding limits and inevitability, adding a new dimension of acceptance and resilience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a shift from seeking a solution to understanding limits and inevitability, adding a new dimension of acceptance and resilience.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a shift from seeking a solution to understanding limits and inevitability, adding a new dimension of acceptance and resilience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G032",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely shifts focus from Napoleon's memoirs to a dandelion without adding a new perspective or insight relevant to the theme of time and preserved words.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely shifts focus from Napoleon's memoirs to a dandelion without adding a new perspective or insight relevant to the theme of time and preserved words."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": false, \"why\": \"The new thought shifts focus from Napoleon's memoirs to a dandelion, without directly advancing the core reflection on time and preservation of words.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought shifts focus from Napoleon's memoirs to a dandelion, without directly advancing the core reflection on time and preservation of words."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely shifts focus from Napoleon's memoirs to a dandelion without adding a new perspective or insight relevant to the theme of time and preserved words.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely shifts focus from Napoleon's memoirs to a dandelion without adding a new perspective or insight relevant to the theme of time and preserved words."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G033",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new observation (dancing dust) that contrasts with the theme of silence and mistrust, offering a nuanced perspective on engagement with quiet restraint.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new observation (dancing dust) that contrasts with the theme of silence and mistrust, offering a nuanced perspective on engagement with quiet restraint."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new sensory observation (dancing dust) that contrasts with the theme of silence, offering a nuanced perspective on engagement with quiet restraint rather than merely restating the impact of silence.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new sensory observation (dancing dust) that contrasts with the theme of silence, offering a nuanced perspective on engagement with quiet restraint rather than merely restating the impact of silence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new observational element (dancing dust) that contrasts with the theme of silence and mistrust, adding a nuanced perspective on engagement with quiet restraint.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new observational element (dancing dust) that contrasts with the theme of silence and mistrust, adding a nuanced perspective on engagement with quiet restraint."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G034",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete sensory detail (wet stones, tide receding) grounding abstract feelings in tangible reality, advancing the emotional and existential reflection.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete sensory detail (wet stones, tide receding) grounding abstract feelings in tangible reality, advancing the emotional and existential reflection."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete sensory detail (wet stones, tide receding) grounding abstract feelings in tangible reality, advancing the exploration of identity through environmental interaction.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete sensory detail (wet stones, tide receding) grounding abstract feelings in tangible reality, advancing the exploration of identity through environmental interaction."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete sensory detail (wet stones, tide receding) grounding abstract feelings in tangible reality, advancing the exploration of identity through environmental interaction.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete sensory detail (wet stones, tide receding) grounding abstract feelings in tangible reality, advancing the exploration of identity through environmental interaction."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G036",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a dynamic shift from static observation to embracing movement influenced by external rhythms, directly addressing the need to navigate rather than resist the current.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a dynamic shift from static observation to embracing movement influenced by external rhythms, directly addressing the need to navigate rather than resist the current."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a dynamic shift from static observation to embracing external influences (sea's rhythm, birds' chatter), suggesting active engagement rather than passive acceptance, thus advancing the quest for navigating discipline rather than resisting it.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a dynamic shift from static observation to embracing external influences (sea's rhythm, birds' chatter), suggesting active engagement rather than passive acceptance, thus advancing the quest for navigating discipline rather than resisting it."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a dynamic shift from passive observation to an active engagement with external influences (sea's rhythm, birds' chatter), suggesting a practical approach to navigating perceived constraints towards freedom.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a dynamic shift from passive observation to an active engagement with external influences (sea's rhythm, birds' chatter), suggesting a practical approach to navigating perceived constraints towards freedom."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G037",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new dimension focusing on the historical context and personal resonance (mottainai) influencing interpretation, moving beyond mere physical anchoring.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new dimension focusing on the historical context and personal resonance (mottainai) influencing interpretation, moving beyond mere physical anchoring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new dimension by addressing the colonial bias in historical texts and integrating a cultural concept (mottainai) to guide interpretation, thus advancing beyond mere restatement.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new dimension by addressing the colonial bias in historical texts and integrating a cultural concept (mottainai) to guide interpretation, thus advancing beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new layer of reflection on colonial influence and cultural sensitivity, moving beyond mere physical anchoring to deeper ethical consideration in reading historical texts.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new layer of reflection on colonial influence and cultural sensitivity, moving beyond mere physical anchoring to deeper ethical consideration in reading historical texts."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G038",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"Introduces sensory details (oystercatcher's piping, red legs, wet stones) grounding abstract thoughts in concrete experience.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces sensory details (oystercatcher's piping, red legs, wet stones) grounding abstract thoughts in concrete experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"advances\": true, \"why\": \"Introduces sensory details (oystercatcher's piping, tactile experience of wet stones) that deepen engagement beyond mere observation to a more immersive experience.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces sensory details (oystercatcher's piping, tactile experience of wet stones) that deepen engagement beyond mere observation to a more immersive experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"Introduces sensory details (oystercatcher's piping, tactile experience of wet stones) that deepen engagement beyond abstract thought into concrete experience.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces sensory details (oystercatcher's piping, tactile experience of wet stones) that deepen engagement beyond abstract thought into concrete experience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G039",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position without introducing genuinely new elements or advancing the conceptual understanding beyond mere rephrasing.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position without introducing genuinely new elements or advancing the conceptual understanding beyond mere rephrasing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position without introducing genuinely new elements or advancing the conceptual understanding beyond mere rephrasing.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position without introducing genuinely new elements or advancing the conceptual understanding beyond mere rephrasing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the theme without introducing genuinely new elements or advancing the conceptual position beyond mere rephrasing.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the theme without introducing genuinely new elements or advancing the conceptual position beyond mere rephrasing."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G040",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a personal reflection linking dream symbolism to deeper motivations for pursuing Salas Vargas, adding a new dimension beyond mere restatement.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a personal reflection linking dream symbolism to deeper motivations for pursuing Salas Vargas, adding a new dimension beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a personal reflection linking dream symbolism to deeper motivations for pursuing Salas Vargas, adding a new dimension beyond mere restatement.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a personal reflection linking dream symbolism to deeper motivations for pursuing Salas Vargas, adding a new dimension beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a personal reflection linking dream symbolism to deeper motivations for pursuing Salas Vargas, adding a new dimension beyond mere restatement.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a personal reflection linking dream symbolism to deeper motivations for pursuing Salas Vargas, adding a new dimension beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G041",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a metaphorical contrast that bridges vast historical/philosophical concepts with immediate sensory reality, offering a new perspective on grounding knowledge within physical presence.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a metaphorical contrast that bridges vast historical/philosophical concepts with immediate sensory reality, offering a new perspective on grounding knowledge within physical presence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a metaphorical contrast between vast historical knowledge and immediate sensory experience, grounding abstract contemplation in tangible reality.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a metaphorical contrast between vast historical knowledge and immediate sensory experience, grounding abstract contemplation in tangible reality."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a metaphorical contrast between vast historical knowledge and immediate sensory experience, grounding abstract contemplation in tangible reality.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a metaphorical contrast between vast historical knowledge and immediate sensory experience, grounding abstract contemplation in tangible reality."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G042",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new dimension by linking silence to physical presence and erasure, compelling a deeper engagement with uncovering historical truths beyond textual evidence.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new dimension by linking silence to physical presence and erasure, compelling a deeper engagement with uncovering historical truths beyond textual evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a physical and emotional dimension to the silence, linking it directly to historical erasure and prompting an active engagement with history beyond textual confines.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a physical and emotional dimension to the silence, linking it directly to historical erasure and prompting an active engagement with history beyond textual confines."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new dimension by linking the physical weight of silence to historical erasure, compelling a deeper engagement with uncovering lost narratives beyond mere textual exploration.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new dimension by linking the physical weight of silence to historical erasure, compelling a deeper engagement with uncovering lost narratives beyond mere textual exploration."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G044",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new elements—the weight of souls, external conflict—that shift the focus from passive contemplation to active engagement, thereby advancing the pursuit beyond mere restatement.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new elements—the weight of souls, external conflict—that shift the focus from passive contemplation to active engagement, thereby advancing the pursuit beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new elements—the weight of souls, external conflict—that shift the focus from passive contemplation to active engagement, advancing the pursuit beyond mere reflection.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new elements—the weight of souls, external conflict—that shift the focus from passive contemplation to active engagement, advancing the pursuit beyond mere reflection."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new layer of internal conflict and external urgency, shifting focus from passive contemplation to active engagement and timing of actions.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new layer of internal conflict and external urgency, shifting focus from passive contemplation to active engagement and timing of actions."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G045",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates feelings and sensations without introducing new analytical or experiential insight beyond emotional perception.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates feelings and sensations without introducing new analytical or experiential insight beyond emotional perception."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates feelings and sensations without introducing new analytical or experiential insight beyond emotional perception.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates feelings and sensations without introducing new analytical or experiential insight beyond emotional perception."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates feelings and sensations without introducing new analytical or experiential insight beyond emotional perception.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates feelings and sensations without introducing new analytical or experiential insight beyond emotional perception."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G046",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the duration of reading sessions without adding new insight or progression regarding the impact or reflection from reading 'The Life of the Fly.'\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the duration of reading sessions without adding new insight or progression regarding the impact or reflection from reading 'The Life of the Fly.'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the duration of reading sessions without adding new insight or progressing the thematic understanding beyond the initial position.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the duration of reading sessions without adding new insight or progressing the thematic understanding beyond the initial position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": false, \"why\": \"The thought does not introduce a genuinely new element regarding the content or reflection on 'The Life of the Fly.' It merely changes the duration of reading sessions without adding depth or new insight.\"}",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": false,
+      "why": "The thought does not introduce a genuinely new element regarding the content or reflection on 'The Life of the Fly.' It merely changes the duration of reading sessions without adding depth or new insight."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G047",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a practical action (gathering branches and harvesting thyme) driven by restlessness as motivation, moving beyond mere contemplation towards tangible engagement.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a practical action (gathering branches and harvesting thyme) driven by restlessness as motivation, moving beyond mere contemplation towards tangible engagement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a practical action (gathering branches and harvesting thyme) driven by restlessness, offering a tangible step beyond merely conceptual navigation.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a practical action (gathering branches and harvesting thyme) driven by restlessness, offering a tangible step beyond merely conceptual navigation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a practical action (gathering branches and harvesting thyme) driven by restlessness, offering a tangible step towards navigating discipline rather than ignoring it.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a practical action (gathering branches and harvesting thyme) driven by restlessness, offering a tangible step towards navigating discipline rather than ignoring it."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G048",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible grounding through physical sensation (calcium carbonate grounding) contrasting with abstract concepts, advancing the connection between sensory experience and existential realization.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible grounding through physical sensation (calcium carbonate grounding) contrasting with abstract concepts, advancing the connection between sensory experience and existential realization."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible grounding through physical sensation (calcium carbonate grounding) shifting emotional response from abstract frustration to a concrete action, advancing beyond mere sensory recollection.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible grounding through physical sensation (calcium carbonate grounding) shifting emotional response from abstract frustration to a concrete action, advancing beyond mere sensory recollection."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible grounding through physical sensation (calcium carbonate grounding) contrasting with abstract concepts, advancing the connection between sensory experience and existential realization.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible grounding through physical sensation (calcium carbonate grounding) contrasting with abstract concepts, advancing the connection between sensory experience and existential realization."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G049",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a conceptual shift towards viewing limitations as stemming from fundamental structural issues beyond data scarcity, encouraging exploration beyond predefined paths.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a conceptual shift towards viewing limitations as stemming from fundamental structural issues beyond data scarcity, encouraging exploration beyond predefined paths."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a conceptual shift towards viewing limitations as stemming from fundamental structural issues beyond data scarcity, suggesting new avenues for exploration.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a conceptual shift towards viewing limitations as stemming from fundamental structural issues beyond data scarcity, suggesting new avenues for exploration."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a conceptual shift towards exploring beyond structured paths by considering limitations as stemming from fundamental conceptual frameworks rather than just data scarcity.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a conceptual shift towards exploring beyond structured paths by considering limitations as stemming from fundamental conceptual frameworks rather than just data scarcity."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G051",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete connection between the sensory experience (rain's drumbeat) and a philosophical concept (Hotei's patience), grounding abstract ideas in a specific, experiential moment.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete connection between the sensory experience (rain's drumbeat) and a philosophical concept (Hotei's patience), grounding abstract ideas in a specific, experiential moment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete connection between the sensory experience (rain's drumbeat) and a philosophical concept (Hotei's patience), grounding abstract ideas in a specific temporal and geographical context.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete connection between the sensory experience (rain's drumbeat) and a philosophical concept (Hotei's patience), grounding abstract ideas in a specific temporal and geographical context."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete connection between the sensory experience of rain and tangible action (anchoring seeds), grounding abstract concepts in a specific, evocative moment.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete connection between the sensory experience of rain and tangible action (anchoring seeds), grounding abstract concepts in a specific, evocative moment."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G052",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory observation (the cat's leap) linking it conceptually to dissolving hesitation about nature's processes, thus advancing beyond mere restatement.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory observation (the cat's leap) linking it conceptually to dissolving hesitation about nature's processes, thus advancing beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory observation (the cat's leap) linking it conceptually to the initial theme of dissolution of internal burdens through external natural phenomena, expanding the perspective beyond just sensory grounding to include dynamic acceptance of natural processes.\"}",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory observation (the cat's leap) linking it conceptually to the initial theme of dissolution of internal burdens through external natural phenomena, expanding the perspective beyond just sensory grounding to include dynamic acceptance of natural processes."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.23,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory observation (the cat's leap) linking it conceptually to the initial theme of dissolution of internal burdens through external engagement, expanding the scope beyond just sensory appreciation of spring to include dynamic observation and acceptance of natural processes.\"}",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory observation (the cat's leap) linking it conceptually to the initial theme of dissolution of internal burdens through external engagement, expanding the scope beyond just sensory appreciation of spring to include dynamic observation and acceptance of natural processes."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G054",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"advances\": false, \"why\": \"Simply reiterates the existing observation about patterns without introducing new insight or evidence.\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "Simply reiterates the existing observation about patterns without introducing new insight or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme without introducing new insight or evidence regarding the patterns or processes involved.\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme without introducing new insight or evidence regarding the patterns or processes involved."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the prior position with a slight variation in perspective without introducing genuinely new elements or insights.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the prior position with a slight variation in perspective without introducing genuinely new elements or insights."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G055",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a redefinition of the silence into a transformative space, adding depth to the experience beyond mere acknowledgment.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a redefinition of the silence into a transformative space, adding depth to the experience beyond mere acknowledgment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a redefinition of the silence, transforming it into a sanctuary that integrates internal and external tensions, offering a deeper experiential insight beyond mere acknowledgment.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a redefinition of the silence, transforming it into a sanctuary that integrates internal and external tensions, offering a deeper experiential insight beyond mere acknowledgment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a redefinition of the silence, transforming it into a sanctuary that integrates internal and external tensions, offering a new perspective beyond mere acknowledgment of emptiness.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a redefinition of the silence, transforming it into a sanctuary that integrates internal and external tensions, offering a new perspective beyond mere acknowledgment of emptiness."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G057",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a connection between physical observation (fire, rain) and philosophical reflection (mottainai, conservation and regret), adding a layer of meaning beyond mere restatement.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a connection between physical observation (fire, rain) and philosophical reflection (mottainai, conservation and regret), adding a layer of meaning beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a connection between physical observation (fire, rain) and a philosophical concept ('mottainai' - waste awareness), adding a layer of reflection on conservation and regret that wasn't present before.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a connection between physical observation (fire, rain) and a philosophical concept ('mottainai' - waste awareness), adding a layer of reflection on conservation and regret that wasn't present before."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a connection between physical observation (fire, rain) and philosophical reflection (mottainai, conservation and regret), adding a layer of meaning beyond mere restatement.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a connection between physical observation (fire, rain) and philosophical reflection (mottainai, conservation and regret), adding a layer of meaning beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G058",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"Introduces '渡' to reframe 'waste' positively, shifting perspective to see value in transformation rather than just loss.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces '渡' to reframe 'waste' positively, shifting perspective to see value in transformation rather than just loss."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"Introduces '渡' to reframe 'waste' positively, shifting perspective to see value in transformation rather than just loss.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces '渡' to reframe 'waste' positively, shifting perspective to see value in transformation rather than just loss."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "{\"advances\": true, \"why\": \"Introduces '渡' as a transformative concept linking change in form with persistent value, offering a new perspective beyond mere cultural grounding.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces '渡' as a transformative concept linking change in form with persistent value, offering a new perspective beyond mere cultural grounding."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G059",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely introduces a new book without connecting it directly to advancing the theme of words and time, thus failing to add a genuinely new perspective on the initial contemplation.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely introduces a new book without connecting it directly to advancing the theme of words and time, thus failing to add a genuinely new perspective on the initial contemplation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely introduces a new book without connecting it directly to advancing the theme of time's relentless passage on preserved words.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely introduces a new book without connecting it directly to advancing the theme of time's relentless passage on preserved words."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely introduces a new book without connecting it directly or meaningfully to the theme of preserved words and time, thus failing to advance the intellectual pursuit substantively.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely introduces a new book without connecting it directly or meaningfully to the theme of preserved words and time, thus failing to advance the intellectual pursuit substantively."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G060",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory detail (static friction, motor cortex inhibition) linking physical sensation to cognitive state, deepening understanding beyond prior abstract concepts.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory detail (static friction, motor cortex inhibition) linking physical sensation to cognitive state, deepening understanding beyond prior abstract concepts."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory detail (static friction, motor cortex) and emotional tension (fear of losing models), expanding beyond prior abstract concepts to include experiential and psychological dimensions.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory detail (static friction, motor cortex) and emotional tension (fear of losing models), expanding beyond prior abstract concepts to include experiential and psychological dimensions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory detail (static friction, motor cortex inhibition) and emotional tension (fear of losing models), shifting focus from abstract concepts to a tangible, internal experience.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory detail (static friction, motor cortex inhibition) and emotional tension (fear of losing models), shifting focus from abstract concepts to a tangible, internal experience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G061",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates a sensory experience without introducing new elements that advance the abstract concept of reality becoming a localized signal or adding distinct new insights beyond grounding thoughts with nature.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates a sensory experience without introducing new elements that advance the abstract concept of reality becoming a localized signal or adding distinct new insights beyond grounding thoughts with nature."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"advances\": true, \"why\": \"Introduces sensory interaction with environment (finding shed crab shells) grounding abstract concepts in tangible experience amidst changing weather conditions.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces sensory interaction with environment (finding shed crab shells) grounding abstract concepts in tangible experience amidst changing weather conditions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates a sensory experience without introducing new elements that advance the abstract concept of reality becoming a localized signal or deepening the philosophical stance presented initially.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates a sensory experience without introducing new elements that advance the abstract concept of reality becoming a localized signal or deepening the philosophical stance presented initially."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G062",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective by linking Mottainai to a practical, protective mindset against change and loss, moving beyond mere philosophical contemplation to a tangible application.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective by linking Mottainai to a practical, protective mindset against change and loss, moving beyond mere philosophical contemplation to a tangible application."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new perspective by linking Mottainai to both spiritual significance and practical resilience against change, moving beyond mere restatement.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new perspective by linking Mottainai to both spiritual significance and practical resilience against change, moving beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective by linking Mottainai to a practical, logical anchoring against change, moving beyond mere philosophical contemplation to a dynamic interaction with nature's forces.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective by linking Mottainai to a practical, logical anchoring against change, moving beyond mere philosophical contemplation to a dynamic interaction with nature's forces."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G063",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible evidence (calcium rigidity, frictional stability) linking physical forces to concrete observation, deepening understanding beyond metaphor.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible evidence (calcium rigidity, frictional stability) linking physical forces to concrete observation, deepening understanding beyond metaphor."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"Introduces concrete evidence (calcium rigidity, frictional stability) linking physical forces to tangible geography, advancing beyond metaphorical description.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces concrete evidence (calcium rigidity, frictional stability) linking physical forces to tangible geography, advancing beyond metaphorical description."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"Introduces concrete evidence (calcium rigidity, frictional stability) linking physical forces to tangible geography, advancing beyond metaphorical description.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces concrete evidence (calcium rigidity, frictional stability) linking physical forces to tangible geography, advancing beyond metaphorical description."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G064",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.27,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a tangible connection between physical sensations (salt sting) and broader natural forces (gravity, air pressure), grounding abstract concepts with concrete evidence, thus advancing the understanding beyond mere restatement.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a tangible connection between physical sensations (salt sting) and broader natural forces (gravity, air pressure), grounding abstract concepts with concrete evidence, thus advancing the understanding beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a tangible connection between physical sensations (salt sting) and broader natural forces (gravity, air pressure), grounding abstract concepts with concrete experience and offering a new perspective on how external forces interact with personal experience.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a tangible connection between physical sensations (salt sting) and broader natural forces (gravity, air pressure), grounding abstract concepts with concrete experience and offering a new perspective on how external forces interact with personal experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a tangible connection between abstract sensations (wind's vibration) and physical forces (gravity, air pressure), offering a new perspective that bridges measurable experience with underlying principles.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a tangible connection between abstract sensations (wind's vibration) and physical forces (gravity, air pressure), offering a new perspective that bridges measurable experience with underlying principles."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G065",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new emotional and sensory layer (grey light washing over weariness) that transforms the understanding of Mottainai into a personal anchor against exhaustion, moving beyond mere conceptual anchoring.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new emotional and sensory layer (grey light washing over weariness) that transforms the understanding of Mottainai into a personal anchor against exhaustion, moving beyond mere conceptual anchoring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new emotional and sensory layer (grey light washing over weariness) that transforms the understanding of Mottainai into a personal refuge against exhaustion, moving beyond mere conceptual anchoring.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new emotional and sensory layer (grey light washing over weariness) that transforms the understanding of Mottainai into a personal refuge against exhaustion, moving beyond mere conceptual anchoring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new emotional and sensory layer (grey light washing over weariness) that transforms the understanding of Mottainai into a personal anchor against exhaustion, moving beyond mere conceptual anchoring.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new emotional and sensory layer (grey light washing over weariness) that transforms the understanding of Mottainai into a personal anchor against exhaustion, moving beyond mere conceptual anchoring."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G067",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a scientific explanation for dandelion seed dispersal, adding a new layer of understanding beyond emotional association.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a scientific explanation for dandelion seed dispersal, adding a new layer of understanding beyond emotional association."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"Introduces physical mechanisms behind dandelion seed dispersal, adding new scientific insight beyond emotional associations.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces physical mechanisms behind dandelion seed dispersal, adding new scientific insight beyond emotional associations."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"Introduces physical mechanisms behind dandelion seed dispersal, adding new scientific insight beyond emotional interpretation.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces physical mechanisms behind dandelion seed dispersal, adding new scientific insight beyond emotional interpretation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G068",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"Introduces physical action ('bridge') and concrete imagery ('cat acknowledges me', 'dandelion waits') that transforms an abstract concept into tangible experience.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces physical action ('bridge') and concrete imagery ('cat acknowledges me', 'dandelion waits') that transforms an abstract concept into tangible experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"Introduces physical action ('bridge') and tangible connection ('hands') linking abstract concepts ('history') with immediate sensory experiences, enhancing the emotional and experiential depth.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces physical action ('bridge') and tangible connection ('hands') linking abstract concepts ('history') with immediate sensory experiences, enhancing the emotional and experiential depth."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"Introduces physical action ('bridge') and concrete imagery ('cat acknowledges me', 'dandelion shows transformation') that connects abstract concepts to tangible experiences, advancing beyond mere restatement.\"}",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces physical action ('bridge') and concrete imagery ('cat acknowledges me', 'dandelion shows transformation') that connects abstract concepts to tangible experiences, advancing beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G069",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a deeper understanding of restlessness as a biological response tied to sensory experiences, moving beyond mere physical description to a psychological and physiological connection.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a deeper understanding of restlessness as a biological response tied to sensory experiences, moving beyond mere physical description to a psychological and physiological connection."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": false, \"why\": \"The thought reiterates the biological and physical explanations without introducing a new perspective or deeper insight into the emotional or decision-making aspects of the pull between environments.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "The thought reiterates the biological and physical explanations without introducing a new perspective or deeper insight into the emotional or decision-making aspects of the pull between environments."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.71,
+     "raw": "{\"advances\": false, \"why\": \"It restates the internal experience without introducing new biological insight or a distinct advancement in understanding the pull between environments.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the internal experience without introducing new biological insight or a distinct advancement in understanding the pull between environments."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G070",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"Introduces specific insight into aerodynamic geometry enhancing efficiency, moving beyond mere observation to a deeper understanding applicable to improvement.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces specific insight into aerodynamic geometry enhancing efficiency, moving beyond mere observation to a deeper understanding applicable to improvement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a specific insight into aerodynamic geometry enhancing efficiency, moving beyond mere observation to a deeper understanding applicable to design.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a specific insight into aerodynamic geometry enhancing efficiency, moving beyond mere observation to a deeper understanding applicable to design."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a specific insight into aerodynamic geometry enhancing efficiency, moving beyond mere observation to a deeper understanding applicable to improvement.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a specific insight into aerodynamic geometry enhancing efficiency, moving beyond mere observation to a deeper understanding applicable to improvement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G071",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a measurable aspect of heat transfer correlating directly with physical sensation and emotional state, moving beyond mere restatement to a concrete physiological explanation.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a measurable aspect of heat transfer correlating directly with physical sensation and emotional state, moving beyond mere restatement to a concrete physiological explanation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a measurable aspect of heat transfer linking directly to physical sensation and response, moving beyond mere emotional description to a physiological understanding.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a measurable aspect of heat transfer linking directly to physical sensation and response, moving beyond mere emotional description to a physiological understanding."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a measurable aspect of physical heat transfer linking directly to the sensation, offering a concrete scientific basis for the emotional and physical feeling described.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a measurable aspect of physical heat transfer linking directly to the sensation, offering a concrete scientific basis for the emotional and physical feeling described."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G072",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new imagery (dandelion, bee, sun) and personal reflection linking nature to the reading experience, adding depth beyond mere restatement.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new imagery (dandelion, bee, sun) and personal reflection linking nature to the reading experience, adding depth beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new imagery (dandelion, bee) and emotional reflection (feeling trapped yet warmed), shifting focus from the abstract concept of time to a sensory, experiential connection with the text.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new imagery (dandelion, bee) and emotional reflection (feeling trapped yet warmed), shifting focus from the abstract concept of time to a sensory, experiential connection with the text."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory experiences (dandelion, bee) and emotional reflections (feeling trapped yet warmed) that contrast with the initial theme, deepening the connection between nature and the contemplation of time and preservation.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory experiences (dandelion, bee) and emotional reflections (feeling trapped yet warmed) that contrast with the initial theme, deepening the connection between nature and the contemplation of time and preservation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G073",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a tangible example (dandelion seeds) linking internal mental states to external natural forces, adding a new layer of understanding beyond mere metaphor.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a tangible example (dandelion seeds) linking internal mental states to external natural forces, adding a new layer of understanding beyond mere metaphor."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"It introduces tangible imagery linking internal mental states to external natural forces, offering a new perspective on how external phenomena reflect internal experiences.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces tangible imagery linking internal mental states to external natural forces, offering a new perspective on how external phenomena reflect internal experiences."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"It introduces tangible evidence (breeze lifting dandelion seeds) correlating internal mental state with external natural phenomena, adding a new layer of understanding beyond mere metaphor.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces tangible evidence (breeze lifting dandelion seeds) correlating internal mental state with external natural phenomena, adding a new layer of understanding beyond mere metaphor."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G074",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new direction towards writing analysis, connecting natural observation to intellectual engagement with historical social dynamics.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new direction towards writing analysis, connecting natural observation to intellectual engagement with historical social dynamics."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new direction towards writing and analyzing historical social tensions, moving beyond mere sensory appreciation to intellectual engagement.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new direction towards writing and analyzing historical social tensions, moving beyond mere sensory appreciation to intellectual engagement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new direction towards writing with a specific analytical focus, moving beyond mere sensory appreciation to intellectual engagement with historical and social themes.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new direction towards writing with a specific analytical focus, moving beyond mere sensory appreciation to intellectual engagement with historical and social themes."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G075",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": false, \"why\": \"The thought shifts focus to an unrelated topic (early English diets) without contributing a new step or insight specifically advancing the pursuit of navigating discipline towards freedom.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "The thought shifts focus to an unrelated topic (early English diets) without contributing a new step or insight specifically advancing the pursuit of navigating discipline towards freedom."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": false, \"why\": \"The thought shifts focus to an unrelated topic (early English diets) without directly advancing the pursuit of navigating discipline towards freedom.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The thought shifts focus to an unrelated topic (early English diets) without directly advancing the pursuit of navigating discipline towards freedom."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": false, \"why\": \"The thought shifts focus to an unrelated topic (early English diets) without directly contributing to navigating discipline or advancing the quest for freedom as described in the pursuit.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": false,
+      "why": "The thought shifts focus to an unrelated topic (early English diets) without directly contributing to navigating discipline or advancing the quest for freedom as described in the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G077",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory details (birds, songs) and emotional insight (steadiness, joy), deepening the connection to the environment and internal peace beyond mere restatement.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory details (birds, songs) and emotional insight (steadiness, joy), deepening the connection to the environment and internal peace beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory details (birds, dandelion) and emotional insight (steadiness, joy), expanding beyond mere restatement.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory details (birds, dandelion) and emotional insight (steadiness, joy), expanding beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory details (birds, songs) and emotional insight (joy coloring the air), deepening the connection to the environment and internal state beyond mere restatement.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory details (birds, songs) and emotional insight (joy coloring the air), deepening the connection to the environment and internal state beyond mere restatement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G078",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new element (warmth anchoring mind to Travis's call for action) and shifts focus to explore silence as a charged space rather than empty, advancing understanding beyond mere restatement.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new element (warmth anchoring mind to Travis's call for action) and shifts focus to explore silence as a charged space rather than empty, advancing understanding beyond mere restatement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates elements without introducing a genuinely new perspective or development regarding the impact of silence and language restraint.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates elements without introducing a genuinely new perspective or development regarding the impact of silence and language restraint."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new element (warmth of the book anchoring mind to Travis's call for action) that expands on the impact of silence beyond just personal reflection to include thematic depth and engagement with gender themes.\"}",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new element (warmth of the book anchoring mind to Travis's call for action) that expands on the impact of silence beyond just personal reflection to include thematic depth and engagement with gender themes."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G080",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a tangible action (gathering driftwood) that provides both physical security and symbolic grounding against nature's forces, moving beyond mere contemplation to active engagement.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a tangible action (gathering driftwood) that provides both physical security and symbolic grounding against nature's forces, moving beyond mere contemplation to active engagement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a tangible action (gathering driftwood) that provides both physical security and symbolic grounding against nature's forces, moving beyond mere contemplation to active engagement.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a tangible action (gathering driftwood) that provides both physical security and symbolic grounding against nature's forces, moving beyond mere contemplation to active engagement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a tangible action (gathering driftwood) that provides both physical security and symbolic grounding against nature's forces, moving beyond mere contemplation to active engagement.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a tangible action (gathering driftwood) that provides both physical security and symbolic grounding against nature's forces, moving beyond mere contemplation to active engagement."
+     }
+    }
+   ]
+  }
+ ]
+}

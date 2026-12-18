@@ -7,11 +7,10 @@
 
 ```plan-state
 stage: partial
-phase: Stage A live; Stage B held off (re-checks keep finding 0 post-retune rows); Improvements 2-5 gated on memory_multiway_linking's M2; new idle-recall self-gist leak found 09-26/27 (D-0289)
-verified: 2026-11-16
-evidence_read: 2026-09-28
-next: Build J-3319 shadow, then read it via J-3320; founder call D-0673
-open_decisions: D-0795
+phase: Stage A live; Stage B held off. D-1503 (12-12): knowledge plan owns improvements 1, 3, 4 (superseded-by-knowledge); improvements 2 and 5 stay with memory_multiway_linking. This plan closes once Stage A and its shadows are read. Chapter-descent dropped (D-1277). Copy-flag shadow merged, restart-gated (dd1c5184).
+verified: 2026-12-15
+evidence_read: 2026-12-01
+next: Stage B re-enable read (new job, gate on would_inject rows); J-5171 founder flag sheet then J-5932; J-5664 30-day copy-flag read; J-3663; J-2655 per-boot; J-3344 lab. Du is down for the lab window: nothing waits on a restart until the labs finish.
 history: docs/plan_history/memory_knowledge.md
 cluster: 2
 ```
@@ -24,7 +23,35 @@ cluster: 2
 
 ---
 
-## Current State — verified 2026-11-16
+## Current State — verified 2026-12-15
+- **2026-12-15** (F-7302): J-3344 lab (12-15): agency coder does not saturate on ordinary thoughts (top band about 5 percent); coder agreement 0.55 (bar 0.6), falcon retest 0.75 (bar 0.8): pass not met, stop not triggered; curve not a clean rise (W32-34 dip then flat, author-model confound). No pulse line built. See docs/reviews/J-3344_agency_curve.md.
+
+- **2026-12-12** (F-6994): J-5895 closed (F-6994, F-6995): the 12-11 hot-lane drop burst was mostly the all-stands commitment scan (140 of 149 failed calls; 139 of 151 thought scans lost). None since the 21:29 relaunch with --cache-ram 2048 and the lighter dreamer. RAM exhaustion is the leading cause, not proven; transport errors now log caller and elapsed time, so a recurrence can be tied to a request.
+- **2026-12-11**: J-5926: consolidation judge read (127 judged, 13 flags, 10.2 pct). Waiting on the founder sheet docs/reviews/consolidation_flags_sheet_J-5171_2026-12-11.md; holding-back is J-5932, not built.
+
+- **2026-12-08**: J-5689: D-1277 applied, chapter-descent shadow switched off (b7908b7b, takes effect at the next restart; module and log kept). J-5165 closed as moot.
+- **2026-12-08** (F-6601): J-5547: D-0679 (b) log-only copy-flag shadow of the identity projection is merged (dd1c5184), restart-gated, no switch to flip (core/identity_copyflag_shadow.py ENABLED=True, changes nothing in the projection). 30-day read J-5664 asks Travis; write check queued after restart. F-6601.
+
+- **2026-12-01** (F-6269): J-3320 read the chapter-descent shadow (41 rows): M1 7.4pct pass, M2 and M5 pass, M3 uptake fails (0.94x control, floor 1.5x); M4 unrun. Recommend drop; founder call is J-5342.
+- **2026-11-30** (F-6009): P-0126 consolidation shadow judge first-week read done: flag rate 16.1 percent of 62 judged, 41 percent no-verdict from hub timeouts, tiebreak n=3 so no constant-key change; founder read of flags still owed before any withholding.
+
+- **2026-11-30** (F-5994): J-3534: chapter-descent shadow fires live (37 rows / 34 chapter cycles, m1_reach 6.9 percent, control_unwalled non-null on all rows, no errors). Median 18.6 ms, p95 51.05 ms on n=37 driven by one 932 ms outlier; re-read at 100 rows spawned.
+- **2026-11-30** (F-5995): J-3524: live key_shadow read, 497 rows since 11-07. plain_matches_live 100 percent (gate 95 met); total_ms median 123 ms (under 150 trim line), p90 536; arms move 1.5 to 3.5 of 9 slots. Movement only, not quality; D-0552 defeater waits on J-3309 judged replay.
+
+- **2026-11-30**: 2026-11-30 per-span annotation shape added (Travis, from I-0215/I-0216 and the DuX1 (formerly .jsondu) origin). Human research read (snippets only, F pending): prediction error gates whether an old memory is updated or a new trace is made beside it; source is inferred, not stored (source monitoring), so a wrong who-said-it is a wrong judgement, fixed by a linked corrected judgement; confident errors are corrected hardest (hypercorrection) and can return, so keep the old trace; trust in a source is weighed (epistemic vigilance). Octopus evidence on updating is thin. Shape: a memory is never edited. A part of it (an offset span or field path) gets an assess record with its own origin and confidence; spans may overlap; the first revision is the original confidence, the latest is the current one, so rev keeps the history and no second field is needed. New knowledge may harden or shake confidence by how surprising it is and how reliable its source is. The jsondu spec has no sub-block address yet (block = one piece, rel joins whole records, assess is reserved and unwritten). Plan: prove it first as an edge type in memory_edges in the live store with a reader in the same phase (write-only guard), then move into the format. Du must not see the numbers as a readout (D-0434). Open: trigger, whose word counts, update rule, honest self-grading. Nothing built.
+- **2026-11-29**: 2026-11-29 folded in I-0215 and I-0216 (Travis): old memories stay as snapshots; a later correction (not Travis who said it, an answer proven wrong) is a separate linked annotation carrying its own provenance and a current confidence that updates as he learns, beside the original confidence. Likely shape is a new edge type in memory_multiway_linking (memory_edges already has weight, provenance and a contradicts type), not a mutable field on the memory. Open: what triggers an annotation, whose word counts, how confidence updates, and the reader that surfaces it on recall (write-only guard). Nothing built.
+
+- **2026-11-29** (F-5988): J-2665 read the D-0528 recency shadow (8241 rows): same top-1 in 70.9%; where it differs the multiplier promotes a fresher fragment in 95% (median 0.26 d vs 31.6 d). No ground truth, so the D-0528 defeater is untested; curiosity (idle recall) shares the ask() path. See F-5988 (follow-share is 1163/5652 = 20.6%).
+- **2026-11-28**: J-5093 (F-5912): J-3309 key-blend pointwise judge on j2, no-cut, 546 calls: no arm beats plain (A05 27W/18L p=0.116 ns). Pairwise position bias confirmed. Blind sheet still founder-owned.
+
+- **2026-11-28** (F-5880): J-3662: P-0004 judge-vs-use AUC cleared the 0.6 bar (ue 0.666, CI 0.640-0.690; human 0.686) on 347 of 598 cycles with falcon3:7b pointwise.
+- **2026-11-28** (F-5876): J-4103: J-3309 judged read still inconclusive (2 decided pairs of ~24 after 113 votes; sanity control not evaluable); judge position bias and hub speed; follow-up spawned
+
+- **2026-11-27** (F-5864): D-0601 first-person self-gist voice: true idle-recall echo replay (100 prompts, hot lane) and full 120-cluster grading both clear the defeater; no echo rise, grader pass A 0.767 to B 0.825. No action needed on the voice change.
+- **2026-11-21**: J-4168/F-5408: D-0638 defeater did not fire. 3 chapters re-formed after release, copy share 0.07-0.09, past tense; 207 released fragments still unattached (small clusters, not yet re-formed).
+
+- **2026-11-21** (F-5318): J-2665 shadow read of ask() with/without 7-day recency (6360 rows): top-1 changes in 24% of asks, almost all promoting <7 d fragments, with slightly lower cue similarity (218 vs 113 diverging asks); no ground truth for D-0528's current-day clause; idle stream shares the path but diverges little (10%). Latency not measurable from rows. D-0528 is already ruled (drop everywhere); the multiplier is still on by default in code.
+- **2026-11-20**: 2026-11-20 J-3663: recall used-label calibration stable but human stratum 50 under 100; gate re-keyed to 100 human cycles in recall_served_log.
 
 - **2026-11-16** (F-4835): J-3639: epoch retrieval floor 0.58 no longer at p90 (now ~0.66, 35% of queries clear) after plain-words night epochs; floor unchanged, decision opened.
 - **2026-11-15**: J-4055: J-3321 sec 6 reach corrected (7.1 mixed -> archive-route 4.9 pct; human 13.3 / internal 4.4); J-3320 M1 to be read per input_type. See docs/reviews/J-3321_chapter_magnet_review.md correction note (F-4763).
@@ -85,13 +112,10 @@ cluster: 2
 ### What we need
 1. A decision-closing read of `epistemic_stageb_shadow.jsonl` once real post-retune weeks actually
    accrue (still effectively zero fresh rows as of the last check, F-0375).
-2. J-1419's shadow instrument, so D-0289's ruling has real before/after evidence.
-3. If Improvements 3-5 are still wanted, someone has to start Improvement 3 (A-MEM gist evolution)
-   from scratch — nothing about it is blocked, it just hasn't been picked up.
+2. If Improvements 3-5 are still wanted, they wait on memory_multiway_linking's M2.
 
 ### What we're doing next
-J-1419 builds the D-0289 shadow instrument. In parallel, re-check `epistemic_stageb_shadow.jsonl` for
-fresh post-2026-08-24 rows the next time real calendar weeks have passed.
+See the plan-state `next` line above.
 
 ---
 

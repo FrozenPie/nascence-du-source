@@ -103,11 +103,11 @@ try:
         st4 = S.status(prompt_v=S.PROMPT_V4)
         check("status(prompt_v=4) reads v4 rows", st4["scored"] == 3 and st4["prompt_v"] == 4)
         st3 = S.status()
-        check("status() default reads only PROMPT_V rows (none here)", st3["scored"] == 0 and st3["prompt_v"] == S.PROMPT_V == 5)
-        # default path is PROMPT_V (5, J-3112): a default sweep scores the same turns again with the v3 criterion-3 prompts
+        check("status() default reads only PROMPT_V rows (none here)", st3["scored"] == 0 and st3["prompt_v"] == S.PROMPT_V == 7)
+        # default path is PROMPT_V (7, J-5141): a default sweep scores the same turns again with the v3 criterion-3 prompts
         calls.clear()
         r3 = asyncio.run(S.sweep(conv_path=conv, max_items=10))
-        check("default sweep = PROMPT_V (old :attr prompt asked, rows prompt_v 5)", r3["scored"] == 3 and any(c[1].endswith(":attr") for c in calls)
+        check("default sweep = PROMPT_V (old :attr prompt asked, rows prompt_v 7)", r3["scored"] == 3 and any(c[1].endswith(":attr") for c in calls)
               and all(x["prompt_v"] == S.PROMPT_V for x in shadow_log.read_rows(S._LOG)[-3:]))
         # judges down under v4 -> skip row
         async def down(*a, **k): return {"verdict": None, "how": "unavailable"}

@@ -40,6 +40,9 @@ has no informative spike/drought shape, judging it against its own baseline is n
 
 NOT done in this pass (left for a follow-up job, per the job briefing's explicit permission to
 leave the courier swap for later if risky in one sitting):
+  - (CURRENT STATE 2026-11-21: core/orchestrator.py now calls _transport.dispatch_tick() about once
+    a minute (every 12th ~5s substrate tick, J-0473); the dispatcher still only logs, no delivery.
+    The sentence below is the original build-pass note, kept as history.)
   - Nothing yet calls dispatch_tick() periodically. The plan's own Build order Steps 3-4 (a day
     of real shadow-log accumulation, then Courier D replacing the context_echo()/sound_echo()
     one-slot interim wiring at core/orchestrator.py:2671) require a periodic caller and a shadow-
@@ -141,6 +144,33 @@ WINDOW_GAP_MULTIPLE = 3.0          # spike window = this many of the line's own 
 MIN_WINDOW_HOURS    = 1.0 / 12.0   # floor (5 min) so a very-frequent line's window still spans
                                     # several dispatch ticks rather than collapsing to ~one
 _RECENT_TS_CAP = 64                # bounded per-line ring buffer for the windowed count (state-size guard)
+
+# ── Spike window calibration (J-4496, D-0879, 2026-11-20; restart-gated) ──────────────────────
+# D-0879: keep the three surprise measures separate; calibrate this one. Measured on the live logs
+# (read-only): after J-0584 + D-0294 the spike measure went from pinned high (F-0812: 721/721 ticks)
+# to pinned LOW: 10 spike fires in 36,571 edge-era ticks, 1 in the last 14 days, and 64 of 164
+# established lines could never reach the dispatch ratio at all. Cause: the window was sized from
+# gap_ema, which is a TIME-weighted mean gap (alpha grows with the gap), so it is length-biased:
+# gap_ema * rate_ema is 1 only for a perfectly regular line and was 4.1 at the median, 99 at p90.
+# A 3-gap window therefore expected 12 (median) to 300 (p90) baseline events, and reaching 2.5x
+# that needs more timestamps than the 64-entry ring holds. No value of WINDOW_GAP_MULTIPLE or the
+# ring cap unpins every line (replay: 9 lines still pinned at 0.5 gaps with a 256 ring).
+# Calibrated basis "rate": window = SPIKE_WINDOW_EXPECTED_N / rate_ema, so EVERY line's window holds
+# the same expected number of baseline events (rate_ema is the unbiased time-weighted rate). With
+# N=4 a dispatch-level spike needs 10 occurrences in the window (2.5x), reachable for every line
+# (ceiling 64/4 = 16x). Replay of the logged ring timestamps: 0 of 164 lines pinned, about 80 spike
+# fires in 14 days (0.76% of ticks) spread over 43 lines, no line above 5% of them.
+# Kill-switch: SPIKE_WINDOW_BASIS = "gap" restores the J-0584 window exactly, byte-for-byte.
+# No D-0064 parameter and neither trigger ratio changes.
+SPIKE_WINDOW_BASIS = "rate"        # "rate" (calibrated) | "gap" (pre-J-4496 behaviour, exact)
+SPIKE_WINDOW_EXPECTED_N = 4.0      # expected baseline occurrences inside the spike window ("rate" basis)
+
+
+def _spike_window_hours(rate_ema: float, gap_ema) -> float:
+    """Length of the spike window in hours. Callers guarantee rate_ema > 0."""
+    if SPIKE_WINDOW_BASIS == "rate":
+        return max(SPIKE_WINDOW_EXPECTED_N / rate_ema, MIN_WINDOW_HOURS)
+    return max((gap_ema or 0.0) * WINDOW_GAP_MULTIPLE, MIN_WINDOW_HOURS)
 
 # ── Edge-trigger kill-switch (D-0294, 2026-09-26/27; J-1432, 2026-09-28) ──────────────────────
 # F-1989/F-1990: LEVEL polling (the behaviour below when this is False) means a line whose ratio
@@ -326,6 +356,12 @@ def observe(line_id: str, ts: float, n: float = 1.0) -> None:
         _tcs.observe(line_id, ts, n)
     except Exception:
         pass
+    # J-6155 (F-7175 b): live-clock stamp for the live-time drought shadow; observe-only, own state, fail-open.
+    try:
+        from core import transport_livetime_shadow as _tlt
+        _tlt.observe(line_id, ts)
+    except Exception:
+        pass
 
 
 @_locked
@@ -361,7 +397,8 @@ def evaluate(line_id: str) -> list:
             # Windowed-rate fix (J-0584): judge the CURRENT rate over a window sized to this
             # line's own established gap_ema, not the single most-recent gap (see constants above
             # for why). window_hours falls back to MIN_WINDOW_HOURS if gap_ema isn't set yet.
-            window_hours = max((gap_ema or 0.0) * WINDOW_GAP_MULTIPLE, MIN_WINDOW_HOURS)
+            # J-4496: the window's basis is switchable; "gap" is the exact J-0584 expression.
+            window_hours = _spike_window_hours(rate_ema, gap_ema)
             window_start = now - window_hours * 3600.0
             recent = line.get("recent_ts") or []
             window_n = sum(1 for t in recent if t >= window_start)
@@ -482,14 +519,16 @@ def dispatch_tick() -> Optional[Candidate]:
         for lid in line_ids:
             for cand in evaluate(lid):
                 all_candidates.append(cand)
+                # Novelty is exempt from DISPATCH_THRESHOLD (plan's own taxonomy: "maximal salience
+                # by definition; no baseline needed to judge it") — only spike/drought, which ARE
+                # baseline-relative ratios, are gated by the conservative dispatch bar. J-6154
+                # (F-7175a): the gate runs BEFORE the max, so a sub-threshold spike/drought (weight
+                # 1.0-1.5) cannot outrank a pending novelty (1.0) and then leave the tick empty.
+                if cand.kind != "novelty" and cand.weight < DISPATCH_THRESHOLD:
+                    continue
                 if cand.weight > best_weight:
                     best_weight = cand.weight
                     winner = cand
-        if winner is not None and winner.kind != "novelty" and winner.weight < DISPATCH_THRESHOLD:
-            # Novelty is exempt from DISPATCH_THRESHOLD (plan's own taxonomy: "maximal salience
-            # by definition; no baseline needed to judge it") — only spike/drought, which ARE
-            # baseline-relative ratios, are gated by the conservative dispatch bar.
-            winner = None
         if winner is not None and (winner.kind == "novelty" or EDGE_TRIGGER):
             # J-1432: reload fresh here rather than reusing `state` from before the evaluate()
             # loop above — under EDGE_TRIGGER, evaluate() may itself have written a spike re-arm
@@ -526,6 +565,18 @@ def dispatch_tick() -> Optional[Candidate]:
         try:
             from core import transport_cause_shadow as _tcs
             _tcs.tick(all_candidates, DISPATCH_THRESHOLD)
+        except Exception:
+            pass
+        # Surprise-nudge reader shadow (J-4524, F-5110): logs the filtered, capped line it WOULD say; delivers nothing.
+        try:
+            from core import transport_nudge_shadow as _tns
+            _tns.tick(all_candidates)
+        except Exception:
+            pass
+        # Live-time drought shadow (J-6155, F-7175 b): measures silence in ticker-live time; observe-only, own log.
+        try:
+            from core import transport_livetime_shadow as _tlt
+            _tlt.tick(winner, all_candidates)
         except Exception:
             pass
     except Exception:

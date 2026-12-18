@@ -14,6 +14,7 @@ import os
 import sqlite3
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -71,6 +72,11 @@ def main() -> int:
         with M._connect() as conn:
             return M._load_pool_delta(conn, qv, keys)
 
+    def tidy_wait():
+        t = M._pool_tidy_thread
+        if t is not None:
+            t.join(30)
+
     def fast():
         with M._connect() as conn:
             return M._load_pool_fast(conn, qv, keys)
@@ -87,6 +93,7 @@ def main() -> int:
     check(not (tmp / "tidy.jsonl").exists(), "kill switch 0 -> no TIDY row, no log file")
     M._POOL_TIDY_EVERY_S = 1e-6                      # due on every call
     load()
+    tidy_wait()
     r = rows_of(tmp / "tidy.jsonl")
     check(len(r) == 1 and r[0]["identical"] is True and r[0]["n_cache"] == 300 == r[0]["n_full"], f"TIDY due -> one identical row: {r}")
 
@@ -104,6 +111,9 @@ def main() -> int:
     stale = load()
     check("f0011" in {x["fragment_id"] for x in stale}, "TIDY off: the demoted row is still served (the hazard the TIDY bounds)")
     M._POOL_TIDY_EVERY_S = 1e-6
+    load()                       # due: starts the background check, which invalidates the cache
+    tidy_wait()
+    M._POOL_TIDY_EVERY_S = 3600.0
     healed = load()
     ids = {x["fragment_id"] for x in healed}
     r = rows_of(tmp / "tidy.jsonl")
@@ -119,6 +129,59 @@ def main() -> int:
     M._POOL_TIDY_EVERY_S = 3600.0
     load(); load()
     check(len(rows_of(tmp / "tidy.jsonl")) == n0, "no TIDY row while the timer has not elapsed")
+
+    print("== 4b. J-6153: the check runs off the calling path; writes between its snapshot and the cache are not a difference ==")
+    M.init_db()                    # section 3 dropped the update trigger: put it back, then start from a fresh cache
+    M._pool_invalidate()
+    load()
+    real_select, real_log_n = M._pool_select_sql, len(rows_of(tmp / "tidy.jsonl"))
+    gate, entered = threading.Event(), threading.Event()
+
+    def held_select(extra: str = "", by_key: bool = False) -> str:
+        if threading.current_thread().name == "pool-tidy":
+            entered.set()
+            gate.wait(20)          # snapshot already open (change-log position read); cache moves on meanwhile
+        return real_select(extra, by_key)
+
+    M._pool_select_sql = held_select
+    M._POOL_TIDY_EVERY_S = 1e-6
+    load()
+    check(entered.wait(10) and M._pool_tidy_thread.is_alive(), "due call returns while the check is still running")
+    M._POOL_TIDY_EVERY_S = 3600.0
+    with sqlite3.connect(tmp / "a.db") as c:
+        c.execute("UPDATE memory_fragments SET cold=1 WHERE fragment_id='f0020'")
+        c.execute("INSERT INTO memory_fragments (fragment_id,content,layer,timestamp,embedding,origin,cold,temp) VALUES (?,?,?,?,?,?,?,?)",
+                  ("mid1", "mid river", "episodic", now + 50, emb("mid river").tobytes(), "lived", 0, "warm"))
+    load()                         # patches the cache past the check's snapshot (lock is free)
+    gate.set()
+    tidy_wait()
+    M._pool_select_sql = real_select
+    r = rows_of(tmp / "tidy.jsonl")
+    check(len(r) == real_log_n + 1 and r[-1]["identical"] is True and r[-1]["excluded"] == 2 and M._POOL.valid,
+          f"cache ahead of snapshot -> identical, 2 excluded: {r[-1]}")
+
+    # cache BEHIND the snapshot: a write lands after the last delta call, before the check reads
+    with sqlite3.connect(tmp / "a.db") as c:
+        c.execute("UPDATE memory_fragments SET cold=1 WHERE fragment_id='f0021'")
+    with M._POOL_LOCK:
+        M._pool_tidy_start(M._POOL)
+    tidy_wait()
+    r = rows_of(tmp / "tidy.jsonl")[-1]
+    check(r["identical"] is True and r["excluded"] == 1, f"cache behind snapshot -> identical, 1 excluded: {r}")
+
+    # a rebuild while the check is in flight discards it
+    n0 = len(rows_of(tmp / "tidy.jsonl"))
+    gate.clear(); entered.clear()
+    M._pool_select_sql = held_select
+    with M._POOL_LOCK:
+        M._pool_tidy_start(M._POOL)
+    entered.wait(10)
+    M._pool_invalidate()
+    gate.set()
+    tidy_wait()
+    M._pool_select_sql = real_select
+    check(len(rows_of(tmp / "tidy.jsonl")) == n0, "rebuild/clear during a check -> check discarded, no row")
+    load()
 
     print("== 5. probe row carries pool_rebuilt / pool_changed on the delta path ==")
     from core import retrieval_probe as rp, r_shadow as rs     # silence the other observe-only channels, keep the REAL latency probe
@@ -137,6 +200,12 @@ def main() -> int:
     check(len(d) == 3 and d[0].get("pool_rebuilt") is True and d[1].get("pool_rebuilt") is False
           and d[1].get("pool_changed") == 1 and d[2].get("pool_changed") == 0,
           f"probe pool fields rebuilt/changed = {[(x.get('pool_rebuilt'), x.get('pool_changed')) for x in d]}")
+    check(all("tidy_ms" not in x for x in d), "no check due -> no tidy_ms on the probe row")
+    M._POOL_TIDY_EVERY_S = 1e-6
+    M.retrieve(["river", "garden"], ["sleep"], time_bias="all", limit=5, query_text="river garden")
+    M._POOL_TIDY_EVERY_S = 3600.0
+    tidy_wait()
+    check("tidy_ms" in rows_of(tmp / "probe.jsonl")[-1], f"due call -> tidy_ms on the probe row ({rows_of(tmp / 'probe.jsonl')[-1].get('tidy_ms')})")
     M._POOL_DELTA_MODE = "off"
     M.retrieve(["river", "garden"], ["sleep"], time_bias="all", limit=5, query_text="river garden")
     last = rows_of(tmp / "probe.jsonl")[-1]

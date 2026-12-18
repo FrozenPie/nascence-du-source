@@ -9,9 +9,9 @@
 ```plan-state
 stage: partial
 phase: Sections 1-5 built and merged (D-0500, F-3209); 94-key sidecar in place (J-2571); never-percepted-key read pending
-verified: 2026-11-20
+verified: 2026-12-12
 evidence_read: 2026-11-14
-next: J-4250 reads the never-percepted keys after the next live window
+next: J-4250 reads the never-percepted keys once its gate fills (151.8 of 168 live hours on 12-08)
 cluster: 6
 ```
 
@@ -21,7 +21,10 @@ cluster: 6
 > authored world), each with its trigger, place, rarity, and **epistemic status** under the new
 > audition system. Nothing here is built; this is the thinking, for the discussion when you're back.
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-12
+
+- **2026-12-12** (F-6963): J-5969 (F-6963): exposure of hail_on_roof, hail_on_leaves, rain_down_chimney, paradise_duck_flyover over the mix shadow (11-23..12-12) is zero ticks; causes are season (hail, all severe weather fell in summer), rarity (4 duck passes in 25 days, none while Du was outside) and co-state (fire lit on 1 of 18 study days, never with rain). No percept-rail fix needed. needle_crackle and runout_hiss still wait for an armed listening session.
+- **2026-11-30** (F-6153): 2026-11-30 audit PA-1: J-3978 and J-3891 are on master and booted; the restart-gated notes are stale.
 
 - **2026-11-14**: J-3978 built D-0760: look_binding bind_targets now whole-word (_binds_target), up/out/far dropped from 7 entries; commit on jobrun/sound_world_expansion; restart-gated.
 - **2026-11-14** (F-4590): J-3891: F-4494 confirmed on full note bodies; four read-channel namings were false positives. Word-boundary + 160-char proximity matcher committed in worktree (restart-gated, merge pending); already-learned entries remain in the live ledger.

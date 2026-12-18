@@ -157,6 +157,21 @@ class NodeBase(ABC):
         return max(0.1, min(0.95, t))
 
     async def run_best_of(self, state: CognitiveState, n: int = 2) -> bool:
+        """J-4489 (F-5270): same containment as run(). An exception in _build_prompt / system_prompt_for /
+        _write_output is logged as a failure row and returns False, instead of propagating out of
+        orchestrator.run_cycle (no caller catches it on the console path) and aborting the human cycle."""
+        _stage = ["build"]
+        try:
+            return await self._run_best_of_inner(state, n, _stage)
+        except profile.NonLiveWriteError:
+            raise   # as in run(): a non-live write guard must not be swallowed
+        except Exception as exc:
+            self.logger.error("[%s] best-of FAILED: %s", self.node_id, exc)
+            log_failure(self.node_id, exc, stage=_stage[0], cycle_id=getattr(state, "cycle_id", ""),
+                        input_type=getattr(state, "input_type", ""), hedged=True)
+            return False
+
+    async def _run_best_of_inner(self, state: CognitiveState, n: int, _stage: list) -> bool:
         prompt = self._build_prompt(state)
         system = self.system_prompt_for(state)
         # Spread temperatures to maximise draft diversity — 0.2 and 0.5 were both too
@@ -177,6 +192,7 @@ class NodeBase(ABC):
                 max_tokens=self.max_tokens, temperature=temp, think=_think,
             )
 
+        _stage[0] = "call"
         results = await asyncio.gather(*(one(t) for t in temps), return_exceptions=True)
         valid   = [r for r in results if isinstance(r, dict)]
         if not valid:
@@ -196,6 +212,7 @@ class NodeBase(ABC):
         # thread, so the embedding costs this cycle nothing; fail-open; changes nothing about which draft is kept).
         log_hedge_agreement(self.node_id, results=results, best=best, scorer=self._score_candidate,
                             cycle_id=getattr(state, "cycle_id", ""), input_type=getattr(state, "input_type", ""))
+        _stage[0] = "write"
         _wo = self._write_output(state, best)
         if inspect.isawaitable(_wo):   # J-1918: see run()
             await _wo

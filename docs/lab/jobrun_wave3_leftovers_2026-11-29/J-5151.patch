@@ -1,0 +1,97 @@
+diff --git a/core/wrist_interview.py b/core/wrist_interview.py
+index 9194f8c6..858f407f 100644
+--- a/core/wrist_interview.py
++++ b/core/wrist_interview.py
+@@ -260,6 +260,8 @@ def address(text: str):
+         return None
+     rest = m.group("rest").strip()
+     q = _QUOTED.search(" " + rest[:140])
++    if _to_himself(flat, m.start(), rest, bool(q)):
++        return None                     # J-5151: "Do I answer the device now, or ...?" is a question to himself
+     if q:
+         rest = q.group(1).strip()
+     else:
+@@ -267,6 +269,36 @@ def address(text: str):
+     return m.group("dev").lower(), rest[:240]
+ 
+ 
++# J-5151 (F-5977): on 2026-11-27 he thought "Do I answer the device now, or do I watch the light on the shutters first?" and
++# the interview stored "or watch light" as the device's name. A speech verb inside a question to himself, a negation, or a
++# sentence about wanting / maybe doing it is not him saying something to the device.
++_ADV = r"(?:\s+(?:just|now|then|simply|really|even|still|first|ever|actually|perhaps|maybe|finally|quietly|softly))?"
++_ASKS_HIMSELF = re.compile(r"(?:(?:do|does|did|should|shall|will|would|can|could|may|might|must|ought)\s+I|"
++                           r"(?:whether|if)\s+(?:or\s+not\s+)?(?:to|I(?:\s+(?:should|shall|will|would|can|could|may|might|must))?)|"
++                           r"(?:how|what|when|why)\s+(?:to|(?:do|should|shall|will|would|can|could|might)\s+I))"
++                           + _ADV + r"\s*$", re.I)
++_NEGATED = re.compile(r"(?:(?:not|never|cannot|without|nor|neither)|n['’]t|(?:refuse|decline|hesitate|fail|forget)s?\s+to|"
++                      r"instead\s+of|rather\s+than)" + _ADV + r"\s*$", re.I)
++_DELIBERATES = re.compile(r"I(?:\s+(?:want|wish|need|ought|mean|intend|hope|plan|long|would\s+like|am\s+tempted|feel\s+a\s+pull)\s+to|"
++                          r"['’]d\s+like\s+to|\s+(?:might|could|may|should|would)|['’]d)" + _ADV + r"\s*$", re.I)
++_ENDS_ASKING = re.compile(r"\?[\"”’')\]]*$")
++
++
++def _to_himself(flat: str, verb_at: int, rest: str, quoted: bool) -> bool:
++    """True when the matched speech sits in a frame that is him thinking, not him speaking to the device. `flat` is the whole
++    text, `verb_at` where the speech verb starts, `rest` what follows the device noun, `quoted` whether he quoted his words."""
++    lead = re.split(r"[.!?;]\s+", flat[:verb_at])[-1]
++    if _ASKS_HIMSELF.search(lead) or _NEGATED.search(lead):
++        return True
++    if quoted:
++        return False                    # he quoted the words he says: the deed is real whatever leads into it
++    if _DELIBERATES.search(lead):
++        return True
++    sentence = re.split(r"(?<=[.!?])\s+", flat[verb_at:], maxsplit=1)[0].rstrip()
++    # a sentence that is itself a question, unless the question is put TO the device ("I say to the device, how do I draw?")
++    return bool(_ENDS_ASKING.search(sentence)) and not _QUESTION_START.match(rest or "")
++
++
+ # 2026-11-25 (D-1040, founder: option 1): he names the device in his own words, "I will call this device 'Echo'", which is a
+ # commitment-shaped sentence, not "tell/say to the device". Accepted as the answer to the NAME question only, and only while that
+ # question is open, with the device noun directly after call/name. "I will not call it yet" has "not" in the way and never matches.
+@@ -284,6 +316,8 @@ def naming_address(text: str):
+         return None
+     rest = m.group("rest").strip()
+     q = _QUOTED.search(" " + rest)
++    if _to_himself(flat, m.start(), rest, bool(q)):
++        return None                     # J-5151: "Should I call the band Echo?" is him wondering, not him naming it
+     if q:
+         rest = q.group(1).strip()
+     else:
+@@ -297,13 +331,19 @@ def naming_address(text: str):
+ _NOT_A_NAME_START = frozenset("to back up out on off in for about at over down away again here there now soon later yet".split())
+ 
+ 
++# J-5151: a reply that opens with one of these is the rest of a sentence ("now, or do I watch the light"), not a name.
++_NOT_A_NAME_LEAD = frozenset("""or and but nor so yet now then first later before after soon again still if when while because
++                                though although unless until since maybe perhaps not never""".split())
++
++
+ def _content_tokens(s: str) -> list:
+     return [t for t in re.findall(r"[A-Za-z][A-Za-z'-]+", s or "") if t.lower() not in _FILLER and len(t) >= 2]
+ 
+ 
+ def parse_name(rest: str) -> str:
+-    """A name from what he said: a called/named phrase, else a quoted word, else a capitalised word, else his first content
+-    words. '' = nothing that could be a name (an empty reply, only filler)."""
++    """A name from what he said: a called/named phrase, else a quoted word, else a capitalised word, else a reply that is
++    itself short enough to be a name. '' = nothing that could be a name (an empty reply, only filler, or a longer run of
++    ordinary words: J-5151, a name is never made up from the leftover words of a sentence)."""
+     s = (rest or "").strip()
+     inner = _QUOTED.search(" " + s)
+     cand = ""
+@@ -314,11 +354,12 @@ def parse_name(rest: str) -> str:
+         cand = inner.group(1)
+     else:
+         mc = _CAPS.search(" " + s) if len(s.split()) > 1 else None
+-        if mc and mc.group(1).lower() not in _FILLER:
++        if mc and mc.group(1).lower() not in _FILLER and mc.group(1).split()[0].lower() not in _NOT_A_NAME_LEAD:
+             cand = mc.group(1)
+         else:
+-            toks = _content_tokens(s)
+-            cand = " ".join(toks[:3])
++            words = re.findall(r"[A-Za-z][A-Za-z'-]*", s)
++            if words and len(words) <= 3 and words[0].lower() not in _NOT_A_NAME_LEAD:
++                cand = " ".join(_content_tokens(s)[:3])
+     cand = re.sub(r"[^\w' -]", "", cand).strip(" -'")
+     return cand[:ANSWER_CAP].strip()
+ 

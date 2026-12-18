@@ -42,9 +42,12 @@ if hasattr(sys.stdout, "reconfigure"):
 DATA = ROOT / "docs" / "lab" / "J-2996_data"
 SCRATCH = Path(os.environ.get("J2996_SCRATCH") or (ROOT.parent / "J-2996_scratch"))
 
-LOCAL_J1 = "http://127.0.0.1:11439"     # gemma4:12b
-LOCAL_J2 = "http://127.0.0.1:11440"     # falcon3:7b (same as live JUDGE_2)
-LOCAL_TB = "http://127.0.0.1:11442"     # yi:34b-v1.5
+# Seats (defaults = the 2026-11 composition). J-5101 (2026-12-16): :11439 gemma4:12b and the :11442 yi tiebreak no longer exist
+# (:11442 now serves gemma-4-26b-a4b), so J2996_J1 / J2996_J2 / J2996_TB override the URLs, and J2996_TAG adds a suffix to the
+# output file name so a different composition never mixes with the 2026-11 rows.
+LOCAL_J1 = os.environ.get("J2996_J1", "http://127.0.0.1:11439")     # gemma4:12b
+LOCAL_J2 = os.environ.get("J2996_J2", "http://127.0.0.1:11440")     # falcon3:7b (same as live JUDGE_2)
+LOCAL_TB = os.environ.get("J2996_TB", "http://127.0.0.1:11442")     # yi:34b-v1.5
 LAB_TIMEOUT = 240
 BACKOFF = (15, 45)
 INFRA = ("timeout", "http", "exception")
@@ -167,7 +170,7 @@ async def single_one(jp, system: str, user: str) -> dict:
 async def main_async(args) -> int:
     SCRATCH.mkdir(parents=True, exist_ok=True)
     shard_i, shard_n = args.shard
-    prefix = "replay_single" if args.mode == "single" else "replay_results"
+    prefix = ("replay_single" if args.mode == "single" else "replay_results") + os.environ.get("J2996_TAG", "")
     out_path = DATA / (f"{prefix}.jsonl" if shard_n == 1 else f"{prefix}.shard{shard_i}.jsonl")
     gold = load_gold()
     rows = list(gold)
@@ -175,7 +178,9 @@ async def main_async(args) -> int:
         rows += load_extra(args.extra, {(r["pursuit"], r["idx"]) for r in gold if r["source"] == "confirmed"})
     rows = rows[shard_i::shard_n]                       # pair-parity shards: hubs serialise per request, a second
     done = set()                                         # process only claims a fairer share of each hub's queue
-    for pth in sorted(DATA.glob(f"{prefix}*.jsonl")):
+    base = "replay_single" if args.mode == "single" else "replay_results"
+    pats = [f"{prefix}*.jsonl"] + ([f"{base}*.jsonl"] if os.environ.get("J2996_SKIP_DONE_BASE") else [])
+    for pth in sorted(p for pat in pats for p in DATA.glob(pat)):
         for l in open(pth, encoding="utf-8"):
             try:
                 d = json.loads(l)
@@ -183,7 +188,7 @@ async def main_async(args) -> int:
                     done.add((d["gid"], d["variant"]))
             except Exception:
                 pass
-    order = ("V0", "V3", "V1", "V2")                    # variant-major: a partial run still has whole variants
+    order = tuple(args.variants.split(","))                    # variant-major: a partial run still has whole variants
     todo = [(r, v) for v in order for r in rows if (r["gid"], v) not in done]
     print(f"pairs {len(rows)} variants {len(VARIANTS)} -> {len(todo)} rulings to run ({len(done)} already done)")
     if args.dry:
@@ -193,6 +198,9 @@ async def main_async(args) -> int:
     jp = _redirect(SCRATCH)
     t0 = time.time()
     for k, (r, v) in enumerate(todo, 1):
+        if args.max_seconds and time.time() - t0 > args.max_seconds:
+            print("max-seconds reached, stopping", flush=True)
+            break
         if args.mode == "single":
             res = await single_one(jp, sys_for(v), user_for(v, r))
         else:
@@ -211,6 +219,8 @@ async def main_async(args) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--variants", default="V0,V3,V1,V2", help="comma list, run order")
+    ap.add_argument("--max-seconds", type=int, default=0, help="stop starting new rulings after this wall time")
     ap.add_argument("--extra", type=int, default=0)
     ap.add_argument("--mode", choices=("single", "panel"), default="single",
                     help="single = gemma4:12b alone (default, what the saturated hubs allow); panel = full rule_detail (gemma+falcon3+yi)")

@@ -34,7 +34,7 @@ def run(input_type):
 for it in ("human", "internal"):
     assert run(it).entities == ["lamp"], it
 # 3. event_type untouched while the flag is OFF (default)
-assert pn.PERCEPTION_INTERNAL_EVENT_TYPE_ON is False
+pn.PERCEPTION_INTERNAL_EVENT_TYPE_ON = False   # J-5614: the shipped default is now True; test the OFF path explicitly
 assert run("internal").event_type == "input"
 # 4. flag ON: internal 'input' -> 'internal'; human unchanged; other values unchanged
 pn.PERCEPTION_INTERNAL_EVENT_TYPE_ON = True

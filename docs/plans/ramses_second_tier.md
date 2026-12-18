@@ -2,10 +2,10 @@
 
 ```plan-state
 stage: live
-phase: Tier layout FROZEN live (D-0101); a third recurring Judge1 (:11438) outage under live investigation, blocked on Travis pulling Ramses-side hub logs
-verified: 2026-11-14
-evidence_read: 2026-10-15
-next: founder starts a fresh supervisor (Du down or via Control Panel) so J-2113 takes effect; J-2116 reads 72 h after that; the sitting-judge same-input A/B lab job (from F-2737) decides D-0354's revisit
+phase: Tier layout FROZEN live (D-0101); grounder rerouted to local falcon :11440 since 11-25 (temporary, founder; F-6251), Ramses mixtral :11438 hub not shown fixed; Witness on Ramses :11444
+verified: 2026-12-08
+evidence_read: 2026-11-30
+next: Only J-4928 (Ramses side, needs input) is open; the grounder stays on :11440 until a re-measure of :11438 is wanted (sitting-judge A/B done, F-2871, D-0419 ruled)
 cluster: 2
 ```
 
@@ -79,7 +79,7 @@ HTTP endpoint that either answers `/api/tags` or does not.
 **Getting the files there** — three options, cheapest first:
 1. Ramses Claude writes them from the spec (they are ~200 and ~20 lines).
 2. Serve them briefly from the Nascence box: `python -m http.server 8123` in `C:\Nascence`, then
-   `curl http://10.1.1.47:8123/scripts/nascence_cpu_server.py -o ...` on Ramses. Stop the server after.
+   `curl http://LAN-HOST:8123/scripts/nascence_cpu_server.py -o ...` on Ramses. Stop the server after.
 3. Manual copy.
 Option 2 is exact and reversible; option 1 risks drift from the real file.
 
@@ -464,7 +464,10 @@ exactly — check that file directly if this ever needs re-verifying):
 | `:11441` | `command-r7b` | background lane, sole 3070 tenant (`core/schema.py`) + Lane2/Witness (D-0058 stopgap) |
 | `:11444` | `deepseek-r1:7b` | **not live** — D-0057's planned seat, standup never happened, not being pursued (D-0101) |
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-11-30
+- **2026-11-30**: J-4881 closed (F-6251): grounder timeouts ended 11-25 because core/left_lane.py was rerouted to falcon :11440 (91284ee8, temporary, founder); 475 calls since: 3.4% transport, median 36 s. Ramses :11438 hub itself not shown fixed; no RAMSES_REPLY file in tree. Restoring the grounder to :11438 needs a founder call and a fresh re-measure.
+
+- **2026-11-30** (F-6137): PA-3 audit 11-30: Judge/grounder :11438 transport failures fell from ~70 pct to ~1 pct since 11-26 (F-6137); J-5259 closes J-4881.
 - **2026-11-14** (F-4684): J-3979 (D-0761 B) built in worktree commit 03d601ee: supervisor excuses read-phase timeouts under 2 GB free RAM; restart-gated. Part C is J-3980.
 
 - **2026-11-14** (F-4615): J-2116 72h read of D-0420 B+D (463 supervised hours, 10-16 to 11-14): defeater clauses 1, 2, 3 fired; 4 and 5 clear. Snapshots identified free-RAM exhaustion (23 of 43 hot snapshots ram_avail<2GB; correction to F-4616: 9 of the 12 hot probes at or above 5 s fall in that set, not 8 of 9) as the cause of slowdowns. 11-07 08:09 hot_ollama restart was a false alarm (killed_pids=[], relaunch bind error). Decision D-0761 opened, RAM-consumer job spawned. supervisor.py untouched.
@@ -502,14 +505,8 @@ exactly — check that file directly if this ever needs re-verifying):
   rulings since 09-15 sitting inside those runs, 100% `err1` timeouts — recurrent, not a one-off.
 
 ### What we need
-The hub-side evidence only Ramses holds: the :11438 server's own `--log` file for the 3 outage
-windows, plus Ramses process/Task-Scheduler/Event-Viewer history for the same times (was the hub
-restarted, by what). `\\ramses\D\Du\` is unreachable from this machine, so this is a founder/Antigravity
-pull, not something this session can fetch.
+J-4928 (needs Travis): why :11444 stops near 1,075 tokens, Mixtral's real quant, the DIMM layout. The grounder
+runs on local falcon :11440 as a temporary reroute (F-6251); the Ramses :11438 hub is not shown fixed.
 
 ### What we're doing next
-J-1150 stays open (`needs_input`), blocked on Travis pulling those logs to
-`C:\Users\USER\ramses_hub_logs\`. Once they arrive: identify what's holding the hub's one-per-hub
-asyncio lock in each window, then check D-0121's defeater (real contention → move Judge1 to its own
-hub) before opening a `/decide` with J-1150's four named options (own hub, request deadline, watchdog,
-shorter timeout) — D-0101's freeze means any re-homing still needs an explicit founder call.
+Nothing else is queued. Moving the grounder back to :11438 needs Travis and a fresh transport re-measure.

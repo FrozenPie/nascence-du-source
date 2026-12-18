@@ -284,7 +284,7 @@ def backfill_correspondence() -> dict:
         conn = _connect()
         rows = conn.execute(
             "SELECT fragment_id, content, timestamp FROM memory_fragments "
-            "WHERE origin IN ('letter','peer')").fetchall()
+            "WHERE origin IN ('letter','peer','my_letter')").fetchall()   # my_letter: `own_origins` name for my letters
         out["fragments"] = len(rows)
         edges = []
         for r in rows:                                  # read phase — lock-free
@@ -394,7 +394,8 @@ def backfill_directed_correspondence() -> dict:
         out["wrote_to"] += len(letter_rows)
 
         peer_rows = conn.execute(
-            "SELECT fragment_id, content, timestamp FROM memory_fragments WHERE origin='peer'").fetchall()
+            "SELECT fragment_id, content, timestamp FROM memory_fragments "
+            "WHERE origin IN ('peer','my_letter')").fetchall()   # my_letter (`own_origins`) keeps the '(my letter to' prefix
         out["fragments"] += len(peer_rows)
         for r in peer_rows:                              # read phase — lock-free
             content = r["content"] or ""
@@ -491,7 +492,7 @@ def _tail_seek_enabled() -> bool:
     """J-4009 (F-4689): flag-gated tail-seek for sync_fragment_context. Default OFF (legacy full-file parse)
     until scripts/_test_tail_seek_J4009.py's equivalence result is logged; env NASCENCE_FRAGCTX_TAIL_SEEK=1 enables."""
     import os
-    return os.environ.get("NASCENCE_FRAGCTX_TAIL_SEEK", "0").strip().lower() in ("1", "true", "on", "yes")
+    return os.environ.get("NASCENCE_FRAGCTX_TAIL_SEEK", "1").strip().lower() in ("1", "true", "on", "yes")
 
 
 def _tuple_tail_offset(path, floor: float, slack: float = 21600.0, block: int = 4 * 1024 * 1024) -> int:
@@ -833,6 +834,24 @@ def _log_co_recall(fragment_ids: list, restate_sim: float | None, step: int = 0,
         logger.debug("[memory_edges] spring_ledger activation hook failed (non-fatal): %s", exc)
 
 
+def _read_jsonl_tolerant(path) -> list:
+    """J-5047 (F-5796): read a .jsonl, skipping any line that does not parse (a NUL-overwritten row
+    from a crash) instead of failing the whole read. Logs once per call with the skipped count.
+    Never writes the file."""
+    rows, bad = [], 0
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except Exception:
+                bad += 1
+    if bad:
+        logger.warning("[memory_edges] %s: skipped %d unparseable line(s) (NUL damage?)", path, bad)
+    return rows
+
+
 def co_recall_status(days: float = 7.0) -> dict:
     """The M1 read-out: coverage, developed share, and the gated-vs-ungated pair structure — the
     question the week of data answers (does the progress gate produce DIFFERENT structure, or does
@@ -851,7 +870,7 @@ def co_recall_status(days: float = 7.0) -> dict:
     row count. Without this their pairs inflated `pairs_ungated` (their developed is always None, so
     `pairs_gated` could not move) and made the gate look more selective than it is."""
     try:
-        rows_all = [json.loads(l) for l in open(_CO_LEDGER, encoding="utf-8") if l.strip()]
+        rows_all = _read_jsonl_tolerant(_CO_LEDGER)
         if not rows_all:
             return {"rows": 0}
         cutoff = time.time() - days * 86400
@@ -1004,7 +1023,28 @@ MODE_EDGE_WEIGHTS = {
 }
 _DEFAULT_EDGE_WEIGHT = 0.25   # an edge type not named for the active mode still counts, just quietly
 
-_DIRECT_FRAGMENT_TYPES = ("transformed_into", "co_recalled_developing", "contradicts")
+# part_of: a fragment->fragment row is an essay chapter in its box (essay_chapters.store); dream part_of rows point at
+# a dream and go through _PROJECT_THROUGH below.
+_DIRECT_FRAGMENT_TYPES = ("transformed_into", "co_recalled_developing", "contradicts", "part_of")
+
+# J-4728 / D-0817 / F-5505: direct fragment edges recorded in the side table `memory_edge_flags` (flagged
+# unverified_foreign / unverified_untagged by scripts/flag_unverified_transformed_into.py) are skipped by
+# edge_aware_neighbors, in every mode. Kill switch: set False to follow flagged edges again. Table missing or
+# unreadable -> nothing is skipped (fail open). Measured offline on the live DB 2026-11-21: of 5,724 direct edges
+# 2,280 are flagged; on 500 random seeds the neighbour count falls 1613 -> 1065 (-34%), 138 seeds lose all.
+EDGE_FLAGS_SKIP = True
+
+
+def _flagged_edge_ids(conn) -> set:
+    """edge_ids in memory_edge_flags; empty set if the table is absent or the read fails."""
+    if not EDGE_FLAGS_SKIP:
+        return set()
+    try:
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='memory_edge_flags'").fetchone():
+            return set()
+        return {r[0] for r in conn.execute("SELECT edge_id FROM memory_edge_flags")}
+    except Exception:
+        return set()
 
 # edge_type -> (which column holds the fragment id, the OTHER endpoint's kind to project through)
 _PROJECT_THROUGH = {
@@ -1015,6 +1055,7 @@ _PROJECT_THROUGH = {
     "received_from":         ("src", "person"),
     "dreamt_from":           ("dst", "dream"),
     "part_of":               ("src", "dream"),
+    "about":                 ("src", "subject"),   # essay chapters on the same subject
 }
 
 
@@ -1037,10 +1078,13 @@ def edge_aware_neighbors(fragment_ids: list[str], mode: str = "task", limit: int
         ph = ",".join("?" * len(ids))
         dph = ",".join("?" * len(_DIRECT_FRAGMENT_TYPES))
         rows = conn.execute(
-            f"SELECT src_id, dst_id, edge_type, weight FROM memory_edges WHERE edge_type IN ({dph}) "
+            f"SELECT edge_id, src_id, dst_id, edge_type, weight FROM memory_edges WHERE edge_type IN ({dph}) "
             f"AND src_kind='fragment' AND dst_kind='fragment' AND (src_id IN ({ph}) OR dst_id IN ({ph}))",
             (*_DIRECT_FRAGMENT_TYPES, *ids, *ids)).fetchall()
+        flagged = _flagged_edge_ids(conn)
         for r in rows:
+            if r["edge_id"] in flagged:
+                continue
             if r["src_id"] in ids_set:
                 other = r["dst_id"]
             elif r["dst_id"] in ids_set:

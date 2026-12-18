@@ -20,6 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import core  # noqa: E402  BEFORE lab_env (F-2423)
 from core import math_drill as md, music_drill as mu  # noqa: E402
+from core import activity_memory as _am  # noqa: E402
+ACTIVITY_RECORDS = []                                   # J-4745 / F-5527: the exec'd _math_drill and _music_lesson call
+_am.record = lambda *a, **k: ACTIVITY_RECORDS.append((a, k))   # activity_memory.record(); stubbed so nothing reaches the live DB
+from core import competence as _comp  # noqa: E402
+_comp.record_drill_accuracy = lambda *a, **k: None    # J-4745: would write data/capability_beliefs.json (path guard refused it)
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")
 import lab_env  # noqa: E402,F401
 
@@ -102,7 +107,8 @@ async def fake_call_node_json(urls, sys_prompt, user_prompt, max_tokens=500, tem
 
 
 fake_call_node_json.queue = []
-NS = {"asyncio": asyncio, "time": __import__("time"), "logger": _Log(), "store_fragment": lambda **k: None,
+NS = {"after_thought_marked_work": lambda *a, **k: None, "after_thought_marked_tune": lambda *a, **k: None,
+      "asyncio": asyncio, "time": __import__("time"), "logger": _Log(), "store_fragment": lambda **k: None,
       "JOY_CROSSING": 0.0, "CognitiveState": object, "InnerMonologueNode": object,
       "call_node_json": fake_call_node_json}
 for nm in ("_solve_attempt", "_math_drill", "_music_lesson"):
@@ -111,6 +117,7 @@ for nm in ("_solve_attempt", "_math_drill", "_music_lesson"):
 
 class Node:
     conscious_urls = ["stub"]
+    _flow_lesson_text = lambda self, kind, payload, legacy: legacy
     _solve_attempt = NS["_solve_attempt"]
     _math_drill = NS["_math_drill"]
     _music_lesson = NS["_music_lesson"]
@@ -150,7 +157,7 @@ async def session(mod, name, prob, queue):
         return calls["n"] <= 1
     mod.due = due
     mod.generate = lambda: prob
-    mod.record = lambda lvl, ok: rec.append((lvl, ok))
+    mod.record = lambda lvl, ok, **_k: rec.append((lvl, ok))
     mod.log = lambda *a, **k: logged.append(a)   # J-4052: J-3830 passes item_id=
     mod.BATCH = 1
     mod.method_hint = lambda lvl: "HINT"
@@ -204,6 +211,8 @@ def base_consts(path):
 for mod, rel in ((mu, "core/music_drill.py"), (md, "core/math_drill.py")):
     base = base_consts(rel)
     cur = {k: getattr(mod, k) for k in base}
+    if mod is md:
+        base["MAX_LEVEL"] = "40"          # D-1379 raised the maths ceiling
     check(all(float(cur[k]) == float(base[k]) for k in base), f"{rel}: ladder constants untouched {base}")
 
 after = {p: h(p) for p in CANARY}

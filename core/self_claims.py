@@ -32,6 +32,12 @@ def _capabilities() -> list[str]:
     """His confident capability beliefs, rendered as 'I am / am not capable at X' self-claims. Only the
     settled ones (high or low confidence) — a mid belief is not a held claim about himself."""
     out: list[str] = []
+    try:   # D-1574: with claims_from_deeds on, only deeds with a right or wrong answer make a claim
+        from core import deed_claims
+        if deed_claims.on():
+            return list(deed_claims.claims(_DATA).values())
+    except Exception as exc:
+        logger.debug("[self_claims] deed claims skipped: %r", exc)
     try:
         d = json.loads((_DATA / "capability_beliefs.json").read_text(encoding="utf-8"))
         for domain, b in (d.items() if isinstance(d, dict) else []):
@@ -152,6 +158,11 @@ def _shadow_log_claims(live: list[str], now: float | None = None) -> None:
                "flip": {k: [per[k]["live"], per[k]["would_be"], per[k]["accuracy"], per[k]["n"]] for k in delta["flip"]},
                "drop": {k: [per[k]["live"], per[k]["accuracy"], per[k]["n"]] for k in delta["drop"]},
                "appear": {k: [per[k]["would_be"], per[k]["accuracy"], per[k]["n"]] for k in delta["appear"]}}
+        try:   # J-6312: the second axis, from deeds with a right or wrong answer only; logged beside, never read back
+            from core import tested_competence
+            row["tested_axis"] = tested_competence.read(_DATA, domains=per)
+        except Exception as exc:
+            logger.debug("[self_claims] tested axis skipped (non-fatal): %r", exc)
         SHADOW_LOG.parent.mkdir(parents=True, exist_ok=True)
         with SHADOW_LOG.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")

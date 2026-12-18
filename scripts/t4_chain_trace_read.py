@@ -20,6 +20,8 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from core.gauge_tension import apply_marks  # noqa: E402
 DEFAULT_PATH = ROOT / "data" / "logs" / "t4_chain_trace.jsonl"
 
 
@@ -35,7 +37,7 @@ def load(path: Path) -> list[dict]:
             rows.append(json.loads(ln))
         except Exception:
             continue
-    return rows
+    return apply_marks(rows)
 
 
 def _pct(xs: list[float], q: float) -> float | None:
@@ -76,6 +78,8 @@ def show_run(r: dict) -> str:
     when = _dt.datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S") if isinstance(ts, (int, float)) else "?"
     lines = [f"--- {when}  keystone={r.get('keystone')}  outcome={r.get('abort_reason') or 'AUTHORED'}  total_s={r.get('total_s')}",
              f"tension: {r.get('tension')}"]
+    if r.get("gauge_fault"):
+        lines.append(f"GAUGE FAULT MARK: {r['gauge_fault']}")
     for c in r.get("crossings") or []:
         lines.append(f"  crossing {c.get('id')} cos={c.get('cosine')} ({c.get('word')}): {c.get('text')}")
     if "has_movement" in r:

@@ -45,6 +45,8 @@ import json
 import time
 from pathlib import Path
 
+from core import profile
+
 _DATA = Path(__file__).parent.parent / "data"
 _STATE_F = _DATA / "companion_state.json"
 _LOG_F = _DATA / "companion_actions_log.jsonl"
@@ -64,23 +66,33 @@ def _load() -> None:
 
 
 def _save() -> None:
+    # J-6384 (F-7495): the write fence (D-0179). Only live Du, a lab sandbox or a redirected path may write; any
+    # other importer (a test or lab reaching is_present()'s lapse through the sensorium) is refused and logged.
     try:
-        _DATA.mkdir(parents=True, exist_ok=True)
-        _STATE_F.write_text(json.dumps(_state, ensure_ascii=False), encoding="utf-8")
+        path = profile.guard_path(_STATE_F)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(_state, ensure_ascii=False), encoding="utf-8")
     except Exception:
         pass
 
 
 def _log(row: dict) -> None:
     try:
-        _DATA.mkdir(parents=True, exist_ok=True)
-        with _LOG_F.open("a", encoding="utf-8") as f:
+        path = profile.guard_path(_LOG_F)   # J-6384: same fence as _save()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"ts": round(time.time(), 1), **row}, ensure_ascii=False) + "\n")
     except Exception:
         pass
 
 
-def _emit(narration: str, kind: str = "action", outdoor: str | None = None, **extra) -> None:
+def _body_on() -> bool:
+    """NASCENCE_TRAVIS_BODY (J-5970, default off): Travis has a place and a fading strength; deeds are body events."""
+    from core import companion_body as _cb
+    return _cb.enabled()
+
+
+def _emit(narration: str, kind: str = "action", outdoor: str | None = None, body: str | None = None, **extra) -> None:
     """Queue a witnessed event for Du's next idle tick and record it as Travis's own deed.
 
     J-2939 (F-3629, P-0031): `outdoor` is the same event worded so it is TRUE where Du is when he is not in the
@@ -89,6 +101,12 @@ def _emit(narration: str, kind: str = "action", outdoor: str | None = None, **ex
     guessed at emit time, so the words always match the place they land in. The log keeps the indoor
     narration (what Travis did) and records the outdoor wording beside it."""
     if not narration:
+        return
+    if _body_on():   # J-5970: a body event, worded at delivery for what reaches Du from where he is
+        from core import companion_body as _cb
+        _pending_events.append(_cb.event(_state, body or "", narration))
+        _state["last_narration"] = narration
+        _log({"event": kind, "narration": narration, "body": body or "", "at": _cb.place(_state)})
         return
     _pending_events.append((narration, outdoor) if outdoor else narration)
     _state["last_narration"] = narration
@@ -137,6 +155,12 @@ def _tick_presence(now: float | None = None) -> None:
     if not _state.get("present"):
         return
     now = time.time() if now is None else now
+    if _body_on():   # J-5970: no 30 minute lapse and no leave event; strength fades to nothing
+        from core import companion_body as _cb
+        if _state.get("errand"):
+            _state["last_activity_ts"] = now
+        _cb.tick(_state, now)
+        return
     if _state.get("errand"):
         _state["last_activity_ts"] = now   # he is out on an errand FOR the room -- that is not "stepped out"
         return
@@ -158,6 +182,11 @@ def note_activity(kind: str = "exchange") -> None:
     now = time.time()
     _tick_presence(now)
     _state["last_activity_ts"] = now
+    if _body_on():   # J-5970: activity restores his strength; nobody arrives through a door
+        _state["present"] = True
+        _state["since_ts"] = _state.get("since_ts") or now
+        _save()
+        return
     if not _state.get("present"):
         _state["present"] = True
         _state["since_ts"] = now
@@ -182,6 +211,11 @@ def set_present(present: bool) -> dict:
     if _state.get("errand") and not present:
         return {"ok": False, "present": True, "narration": "Travis is " + _out_phrase() + " — he can't step out of a room he isn't in. Wait for him back."}
     _tick_presence()
+    if _body_on():   # J-5970: silent toggle (an activity stamp, or a fade to nothing)
+        from core import companion_body as _cb
+        res = _cb.toggle(_state, present, time.time())
+        _save()
+        return res
     was = bool(_state.get("present"))
     if present:
         _state["last_activity_ts"] = time.time()   # a forced-on toggle is an activity stamp, not a latch
@@ -216,6 +250,9 @@ def presence_line(location: str | None = None) -> str | None:
     if not is_present():
         return None
     _advance()
+    if _body_on():   # J-5970: only someone in his place sees him; the errand line would be a readout
+        from core import companion_body as _cb
+        return _cb.presence_line(_state, location if location is not None else _here_outdoors())
     if _state.get("errand"):
         return "Travis is out — " + _out_phrase() + "; he'll be back."
     loc = location if location is not None else _here_outdoors()
@@ -226,6 +263,9 @@ def presence_line(location: str | None = None) -> str | None:
 
 def _render_event(ev, loc: str) -> str:
     """A queued event is a plain string, or (indoor, outdoor) for the arrive/leave door events (J-2939)."""
+    if isinstance(ev, dict):   # J-5970 body event
+        from core import companion_body as _cb
+        return _cb.render(ev, loc)
     if isinstance(ev, tuple):
         return ev[0] if loc == "study" else ev[1]
     return ev
@@ -239,9 +279,9 @@ def consume_witnessed_event(location: str | None = None) -> str | None:
     if not _pending_events:
         return None
     loc = location if location is not None else _here_outdoors()
-    ev = " ".join(_render_event(e, loc) for e in _pending_events)
+    ev = " ".join(r for r in (_render_event(e, loc) for e in _pending_events) if r)
     _pending_events.clear()
-    return ev
+    return ev or None
 
 
 # ── the shared world, read the way Du's own hands read it ──────────────────────────────────────────
@@ -406,6 +446,8 @@ def _advance(now: float | None = None) -> None:
     completes whichever of Du's ticks or Travis's buttons reaches it first."""
     if not _state:
         _load()
+    if _state.get("walk"):
+        _advance_walk(time.time() if now is None else now)
     er = _state.get("errand")
     if not er:
         return
@@ -431,6 +473,8 @@ def _do_stage(er: dict, stage: dict) -> None:
         _stage_gather_driftwood(er, stage["at"])
     elif do == "split":
         _stage_split(er, stage["at"])
+    elif do == "draw_water":
+        _stage_draw_water(er, stage["at"])
     elif do == "home":
         _finish_errand(er)
 
@@ -442,7 +486,7 @@ def _stage_gather_wood(er: dict, t: float) -> None:
     d = _wl._load()
     df = float(d.get("deadfall", 0))
     if df < 1.0:
-        er["notes"].append("the wood has been picked clean — twigs and rot; it wants a gale before there is more to take")
+        er["notes"].append("the wood has been picked clean — only twigs and rot")
         if er["need"]["wood"]:
             # Du's other source: driftwood along the tideline (wet). Kindling does not come from the shore.
             t2 = _walk(er, "shore", t)
@@ -510,6 +554,7 @@ def _stage_split(er: dict, t: float) -> None:
         room["kindling"] = min(1.0, float(room.get("kindling", 0)) + 0.15)
         s._save_now()
         er["need"]["wood"] = False
+        _emit("Travis stands a log on the block and splits it, the halves falling away onto the pile.", "stage", body="split")
         er["notes"].append(f"he stood {n} dry log{'s' if n != 1 else ''} on the block and split them, the halves onto the pile, the chips into the kindling box")
     else:
         er["notes"].append("the dry stack at the lean-to was gone, or the axe not fit for it")
@@ -521,13 +566,48 @@ def _stage_split(er: dict, t: float) -> None:
     er["stages"].append({"at": t2, "do": "home"})
 
 
+def _start_water_errand(then: str | None) -> str:
+    """J-5970: the water is fetched outside (the barrel by the lean-to) and carried in, on Travis's own legs."""
+    now = time.time()
+    er = {"started": now, "then": then, "where": "study", "plan_at": "study", "stages": [], "need": {"wood": False, "kindling": False},
+          "haul": {"loads": 0, "wet": 0.0, "kindling": 0.0, "water": 0}, "notes": [], "for": "water"}
+    t = _walk(er, "garden", now)
+    er["stages"].append({"at": t, "do": "draw_water"})
+    t2 = _walk(er, "study", t)
+    er["stages"].append({"at": t2, "do": "home"})
+    er["eta"] = t2
+    _state["errand"] = er
+    _save()
+    return "Travis takes the pail and goes out to the barrel by the lean-to."
+
+
+def _stage_draw_water(er: dict, t: float) -> None:
+    """The barrel's own stock (garden.json barrel, 0.1 a pail); a dry barrel means he comes back with an empty pail."""
+    try:
+        from core import garden as _g
+        g = _g._load()
+        barrel = float(g.get("barrel", 0))
+        if barrel < 0.1:
+            er["notes"].append("the barrel had run dry — a trickle, then nothing")
+            return
+        g["barrel"] = round(max(0.0, barrel - 0.1), 3)
+        _g._save(force=True)
+        er["haul"]["water"] = 1
+        _emit("Travis fills the pail at the barrel.", "stage", body="water")
+    except Exception:
+        er["haul"]["water"] = 1
+
+
 def _finish_errand(er: dict) -> None:
     """Home: the haul lands (locomotion :299-307 does the same for Du), then the carried-through intent."""
     s = _sens()
     room = _room()
     haul = er["haul"]
     parts = []
-    if haul["loads"] > 0:
+    if haul.get("water"):   # J-5970: the pail carried in from the barrel
+        room["water"] = 1.0
+        parts.append("Travis comes back in with the pail, water slopping over the lip, and sets it down by the hearth.")
+    elif haul["loads"] > 0:
         s.state["woodpile"] = int(s.state.get("woodpile", 0)) + int(haul["loads"])
         s.state["wood_haul_ts"] = time.time()
         parts.append(f"Travis comes back up with an armful of wood and tips it onto the woodpile by the door — "
@@ -548,9 +628,11 @@ def _finish_errand(er: dict) -> None:
     _log({"event": "errand_done", "for": er.get("for"), "haul": haul, "notes": er["notes"], "secs": round(time.time() - float(er["started"]), 1)})
     then = er.get("then")
     _state["errand"] = None
-    _emit(" ".join(parts), "errand")
+    _emit(" ".join(parts), "errand", body="return")
     if then == "light_fire":
-        _emit(_light_fire(allow_errand=False))
+        _emit(_light_fire(allow_errand=False), body="fire")
+    elif then == "brew_tea":
+        _emit(_brew_tea(room, s.state), body="kettle")
     _save()
 
 
@@ -763,8 +845,99 @@ def _sweep_finds_matches(room: dict) -> str | None:
         return None
 
 
+def _brew_tea(room: dict, st: dict) -> str:
+    parts = []
+    if room.get("dirty_pot"):
+        room["dirty_pot"] = False
+        parts.append("Travis tips the old leaves out and washes the pot first.")
+    if room.get("water", 0) < 0.15:
+        parts.append("The pail is too low to fill the kettle.")
+    elif st.get("fire") != "burning":
+        parts.append("Travis sets the kettle on, but the grate is cold under it.")
+    else:
+        herb_or_tea = None
+        picked = (st.get("garden") or {}).get("picked", {})
+        for name, n in list(picked.items()):
+            if n > 0:
+                herb_or_tea = name.replace("_", " ")
+                picked[name] = n - 1
+                break
+        if not herb_or_tea and room.get("tea_leaves", 0) > 0:
+            room["tea_leaves"] -= 1
+            herb_or_tea = "tea"
+        if not herb_or_tea:
+            parts.append("The kettle boils, but the caddy is empty — nothing to put in it.")
+        else:
+            room["water"] = max(0.0, room.get("water", 0) - 0.2)
+            room["pot"] = {"what": herb_or_tea, "cups": 3, "temp": 1.0}
+            room["dirty_pot"] = True
+            parts.append(f"Travis fills the kettle, sets it on the fire, and once it "
+                         f"sings, brews a pot of {herb_or_tea}. The steam smells of it.")
+    return " ".join(parts)
+
+
 # ── the buttons ────────────────────────────────────────────────────────────────────────────────────
 _ACTIONS = ("light_fire", "sweep_floor", "clean_windows", "brew_tea", "fetch_wood", "fetch_water")
+
+
+def _deed_kind(kind: str, st: dict, out_now: bool, said: str = "") -> str:
+    """J-5970: which body event a button's narration is (what reaches Du depends on it)."""
+    if out_now:
+        return "leave"
+    if kind == "light_fire":   # only a fire that was really started gives smoke
+        return "fire" if st.get("fire") == "burning" and any(w in said for w in ("strike", "catches", "stands up again")) else ""
+    # a look that found nothing to do makes no sound
+    return {"sweep_floor": "sweep" if "sweeps" in said else "", "clean_windows": "windows" if "wipes" in said else "",
+            "brew_tea": "kettle"}.get(kind, "")
+
+
+def _advance_walk(now: float) -> None:
+    """J-5971: arrivals of a map-ordered walk. Door events only where the cottage door is crossed."""
+    from core import companion_body as _cb
+    for frm, to in _cb.walk_advance(_state, now):
+        if to == "study":
+            _emit("Travis comes up the path and goes in at the cottage door.", "walk", body="walk_in")
+    _save()
+
+
+def walk_to(to: str) -> dict:
+    """J-5971 slice C: the composer map walks Travis to a place at Du's own pace (weather-stretched legs).
+    Flag off: refused. A deed or errand under way: refused (he never cuts into one). Reply goes to the composer only."""
+    if not _state:
+        _load()
+    if not _body_on():
+        return {"ok": False, "narration": "Walking is off: NASCENCE_TRAVIS_BODY is not on in Du's process."}
+    from core import companion_body as _cb
+    now = time.time()
+    _advance(now)
+    if not is_present():
+        return {"ok": False, "narration": "Travis is not here (faded); press “I'm here” first."}
+    if _state.get("errand"):
+        return {"ok": False, "narration": f"Travis is {_out_phrase()}; wait until he is back."}
+    leaving_study = _cb.place(_state) == "study"
+    res = _cb.walk_start(_state, to, now, _leg_secs_walk)
+    if res.get("ok") and leaving_study:
+        _emit("The cottage door opens and Travis comes out and goes off down the path.", "walk", body="walk_out")
+    _save()
+    return res
+
+
+def _leg_secs_walk(a: str, b: str) -> float:
+    return _leg_secs(a, b, False)
+
+
+def message_reach() -> dict:
+    """J-5970: can a composer message be heard where Du is? Returns {delivered, note}. Flag off: always delivered.
+    A message is activity (he is at the keyboard); a voice too far to carry words may still be a call he hears."""
+    if not _body_on():
+        return {"delivered": True}
+    from core import companion_body as _cb
+    note_activity("message")
+    r = _cb.message_reach(_state, _here_outdoors())
+    if r.get("call"):
+        _pending_events.append(_cb.event(_state, "call", "a voice calling"))
+        _log({"event": "call", "at": _cb.place(_state)})
+    return r
 
 
 def perform_action(kind: str) -> dict:
@@ -777,6 +950,8 @@ def perform_action(kind: str) -> dict:
         return {"ok": False, "narration": "Travis has stepped out — press “I'm here” first."}
     _state["last_activity_ts"] = time.time()   # a composer action is activity (D-0366)
     _advance()
+    if _state.get("walk"):   # J-5971: a map walk is under way; he does one thing at a time
+        return {"ok": False, "narration": "Travis is walking; wait until he arrives."}
     if _state.get("errand"):
         eta = _eta_s()
         return {"ok": False, "errand": True, "eta_s": eta,
@@ -810,34 +985,12 @@ def perform_action(kind: str) -> dict:
             narration = "Travis wipes the window down with the cloth until the glass is clear again."
 
     elif kind == "brew_tea":
-        parts = []
-        if room.get("dirty_pot"):
-            room["dirty_pot"] = False
-            parts.append("Travis tips the old leaves out and washes the pot first.")
-        if room.get("water", 0) < 0.15:
-            parts.append("The pail is too low to fill the kettle.")
-        elif st.get("fire") != "burning":
-            parts.append("Travis sets the kettle on, but the grate is cold under it.")
+        if _body_on() and st.get("fire") != "burning":
+            return {"ok": False, "narration": "The grate is cold: Travis will not set the kettle until there is a fire. Light the fire first."}
+        if _body_on() and room.get("water", 0) < 0.15:
+            narration = _start_water_errand(then="brew_tea")
         else:
-            herb_or_tea = None
-            picked = (st.get("garden") or {}).get("picked", {})
-            for name, n in list(picked.items()):
-                if n > 0:
-                    herb_or_tea = name.replace("_", " ")
-                    picked[name] = n - 1
-                    break
-            if not herb_or_tea and room.get("tea_leaves", 0) > 0:
-                room["tea_leaves"] -= 1
-                herb_or_tea = "tea"
-            if not herb_or_tea:
-                parts.append("The kettle boils, but the caddy is empty — nothing to put in it.")
-            else:
-                room["water"] = max(0.0, room.get("water", 0) - 0.2)
-                room["pot"] = {"what": herb_or_tea, "cups": 3, "temp": 1.0}
-                room["dirty_pot"] = True
-                parts.append(f"Travis fills the kettle, sets it on the fire, and once it "
-                             f"sings, brews a pot of {herb_or_tea}. The steam smells of it.")
-        narration = " ".join(parts)
+            narration = _brew_tea(room, st)
 
     elif kind == "fetch_wood":
         # THE SAME MECHANISMS (2026-09-05, T-0049): this used to conjure four loads from nowhere. Now it is
@@ -850,6 +1003,8 @@ def perform_action(kind: str) -> dict:
     elif kind == "fetch_water":
         if room.get("water", 0) >= 0.7:
             narration = "Travis checks the pail — full enough already."
+        elif _body_on():   # J-5970: fetched outside, carried in
+            narration = _start_water_errand(then=None)
         else:
             try:
                 from core import garden as _g
@@ -871,7 +1026,7 @@ def perform_action(kind: str) -> dict:
     except Exception:
         pass
 
-    _emit(narration)
+    _emit(narration, body=_deed_kind(kind, st, bool(_state.get("errand")), narration or ""))
     _save()
     out = {"ok": True, "narration": narration}
     if _state.get("errand"):
@@ -889,5 +1044,6 @@ def status() -> dict:
             "last_activity_ts": _last_activity() or None, "window_s": PRESENCE_WINDOW_S,
             "pending_event": bool(_pending_events),
             "errand": bool(er), "eta_s": _eta_s(),
+            "body": _body_on(),   # J-5971: the composer map only (reply goes to the founder's window)
             "errand_line": (f"Travis is {_out_phrase()} — back in about {max(1, -(-_eta_s() // 60))} min." if er else None),
             "last_narration": _state.get("last_narration")}

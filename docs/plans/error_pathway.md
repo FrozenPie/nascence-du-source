@@ -10,10 +10,10 @@
 
 ```plan-state
 stage: live
-phase: Six-module fourth pathway fully LIVE, non-flag-gated; 2026-09-26 retraction-gate bugfix shipped and verified live 2026-10-03 (wrong-about label share 100 percent to 0 percent after the 2026-09-28 restart)
-verified: 2026-10-30
+phase: Six-module pathway LIVE; refusal-kind docking (D-0804) and served-id logs built; reply-discharge shadow on, D-1162 fix committed (J-5353, 77abe413)
+verified: 2026-12-08
 evidence_read: 2026-10-03
-next: J-2608 reads the shadow after 30 rows and opens the founder decision on skill-only docking
+next: J-5692 reads reply_discharge_shadow at 15 non-stale rows (D-1162; about 4 on 12-08). J-2577's 40-row gate is superseded.
 cluster: 5
 ```
 
@@ -55,7 +55,12 @@ Core Engine Register") with the descriptions above, confirmed by direct grep 202
 System_Overview.html doc itself was never the missing piece; it already knew these files existed.
 What was missing was `docs/plans/` / ROADMAP coverage, which this doc now provides.
 
-## Current State — verified 2026-10-30
+## Current State — verified 2026-11-30
+
+- **2026-11-30**: J-5263: reply_discharge 40-row gate unreachable (F-6178, about 4 months at 2 human turns/day); gate change asked in D-1162.
+- **2026-11-23**: 2026-11-23: restart check done. data/logs/reply_discharge_shadow.jsonl now exists (written 2026-11-22 09:44, pred_ts to resolve gap 16 h so the one row is stale=True). 1 of the 40 rows J-2577 needs; Du has been shut down since 2026-11-22 18:34, so the read is waiting on live time, not on code.
+
+- **2026-11-21**: 2026-11-21: found why reply_discharge_shadow.jsonl never existed (flag False by design, no owner for the flip, F-5524); flipped REPLY_DISCHARGE_SHADOW True, test updated and PASS; restart-gated. State sections refreshed from 09-27.
 - **2026-10-30** (F-3334): J-2576 built recall_served_log: one observe-only row per voiced cycle with served fragment ids and origins keyed by cycle_id; source_monitoring_audit now id-joins voice units; restart-gated, branch e2730ad4; monologue half not built
 
 - **2026-10-30** (F-3333): J-2578 built the procedures refusal-kind shadow (already/precond/skill/unknown, skill-only dock counterfactual per refusal), live dock unchanged, branch commit c33b7c3f, restart-gated
@@ -81,13 +86,10 @@ What was missing was `docs/plans/` / ROADMAP coverage, which this doc now provid
   `retire()` — `count()` now reads 0.
 
 ### What we need
-- Live confirmation that the fix actually drops the "Things you have been wrong about" label toward
-  ~0% — needs a real Du restart, which had not happened as of the 2026-09-27 check (F-1980).
+- Checked 2026-11-21. The retraction-gate fix is confirmed live (F-2276/F-2277). D-0804 (skill-only docking) is built (J-4181); D-0833/D-0848 (served-id logging) are ruled and built; D-0171 and D-0258 are ruled (manual-CLI cadence; regex left as is). Open: J-2577 reads `data/logs/reply_discharge_shadow.jsonl` once 40 rows exist since boot. That file never existed because `REPLY_DISCHARGE_SHADOW` was False and nothing owned flipping it (F-5524). **Flipped True 2026-11-21 (restart-gated, shadow-only, fail-open)**, so rows start at Du's next boot. Not verified live: no restart has happened since the flip.
 
 ### What we're doing next
-- J-1405 (in_progress, deferred to 2026-09-29): re-run once `nascence.log` shows a real restart
-  after the 2026-09-26 merge. D-0171 (Pattern-Reflection cadence) and D-0258 (widen the correction
-  regex) stay open for the founder.
+- Restart Du, confirm `data/logs/reply_discharge_shadow.jsonl` appears and grows, then J-2577 reads it at 40 rows (is `self_surprise` a constant or does it vary with outcome). Nothing else is open on this plan.
 
 ## 3. The firewall discipline (why these six modules are one cluster, not six unrelated files)
 

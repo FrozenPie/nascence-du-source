@@ -259,10 +259,29 @@ def _ledger() -> dict:
 
 # ── the world's clocks (pure functions of time where possible) ──────────────────────────────────
 
+# J-5157 (F-5984): one life tick asks for the day phase and for each row's "today" factor hundreds of times with
+# the SAME `now`. Both are pure functions of their arguments, so each is worked out once and reused. _MEMO_ON is
+# a test switch only (scripts/_test_J-5157_phase_memo.py compares on against off); nothing in Du turns it off.
+_MEMO_ON = True
+_PHASE_MEMO: tuple | None = None          # (key, word): ONE entry, the last distinct `now` asked for
+_DAY_FACTOR_MEMO: dict = {}               # (key, place, year, day_id, days_about) -> factor
+
+
 def _phase(now: float) -> str:
+    global _PHASE_MEMO
     try:
         from core import world_clock as _wc
-        return _wc.daylight(now)
+        if not _MEMO_ON:
+            return _wc.daylight(now)
+        from core import world_place as _wp
+        # the key carries everything daylight() reads besides `now`: the function itself and the sky mode switch
+        k = (now, _wc.daylight, _wp.SKY_MODE, _wp.SKY_CUTOVER_TS, time.localtime(now).tm_gmtoff)
+        hit = _PHASE_MEMO
+        if hit is not None and hit[0] == k:
+            return hit[1]
+        word = _wc.daylight(now)
+        _PHASE_MEMO = (k, word)
+        return word
     except Exception:
         h = time.localtime(now).tm_hour
         return "night" if (h < 6 or h > 19) else "day"
@@ -320,7 +339,19 @@ def _day_factor(key: str, place: str, now: float, days_about: float = 1.0) -> fl
     comes to the garden's kōwhai some days, the kingfisher sits the post some days; a resident is 1.0."""
     lt = time.localtime(now)
     day_id = lt.tm_yday - (1 if lt.tm_hour < 12 else 0)
-    rng = random.Random(f"life:{key}:{place}:{lt.tm_year}:{day_id}")
+    if not _MEMO_ON:
+        return _day_factor_calc(key, place, lt.tm_year, day_id, days_about)
+    k = (key, place, lt.tm_year, day_id, days_about)   # J-5157: the seed and days_about fix the answer for the day
+    hit = _DAY_FACTOR_MEMO.get(k)
+    if hit is None:
+        if len(_DAY_FACTOR_MEMO) > 4096:              # a few days of rows and places; never grows without bound
+            _DAY_FACTOR_MEMO.clear()
+        hit = _DAY_FACTOR_MEMO[k] = _day_factor_calc(key, place, lt.tm_year, day_id, days_about)
+    return hit
+
+
+def _day_factor_calc(key: str, place: str, year: int, day_id: int, days_about: float) -> float:
+    rng = random.Random(f"life:{key}:{place}:{year}:{day_id}")
     if days_about < 1.0 and rng.random() >= days_about:
         return 0.0
     return 0.55 + 0.7 * rng.random()        # 0.55 .. 1.25
@@ -873,7 +904,7 @@ def look_answer(target: str, place: str, now: float | None = None, raw: str = ""
                 elif not cl:
                     cl = _no_body_line(_match(target, place))
                     outcome = "no_body"
-                _log(_EVENTS, {"kind": "would_answer" if not render_on() else "answer", "key": "carcass", "place": place, "target": target[:60], "outcome": outcome, "line": cl[:160]})
+                _log(_EVENTS, {"kind": "would_answer" if not render_on() else "answer", "key": "carcass", "place": place, "target": target[:60], "outcome": outcome, "line": cl})
                 return cl if render_on() else ""
         except profile.NonLiveWriteError:
             raise  # J-0751: this function's own outer try (below) needs to see this, not swallow it here
@@ -898,7 +929,7 @@ def look_answer(target: str, place: str, now: float | None = None, raw: str = ""
                     if not _ls.render_live(r.get("bestiary_place", "shore")):
                         _log(_EVENTS, {"kind": "would_answer", "key": r["key"], "place": place, "target": target[:60], "raw": (raw or "")[:100],
                                        "outcome": "described_shadow", "resolved": "described", "tier": desc["pv"]["tier"],
-                                       "dist": desc["pv"].get("dist"), "attrs": desc["attrs"], "line": desc["pv"]["line"][:160]})
+                                       "dist": desc["pv"].get("dist"), "attrs": desc["attrs"], "line": desc["pv"]["line"]})
                         return ""
             except profile.NonLiveWriteError:
                 raise
@@ -924,7 +955,7 @@ def look_answer(target: str, place: str, now: float | None = None, raw: str = ""
                     cl = _no_trace_line(noun)
                     outcome = "no_trace_object"
                 _log(_EVENTS, {"kind": "would_answer" if not render_on() else "answer", "key": "trace", "creature": r["key"], "place": place,
-                               "target": target[:60], "outcome": outcome, "noun": noun, "line": cl[:160]})
+                               "target": target[:60], "outcome": outcome, "noun": noun, "line": cl})
                 return cl if render_on() else ""
         except profile.NonLiveWriteError:
             raise  # J-0751: same re-raise as the carcass block above
@@ -987,7 +1018,7 @@ def look_answer(target: str, place: str, now: float | None = None, raw: str = ""
             kind, line = "miss", (miss_by_place or h.get("miss") or f"Nothing shows itself; whatever is there keeps still.")
         rec = {"kind": "would_answer" if not rendering else "answer", "key": r["key"], "place": place, "target": target[:60],
                "outcome": kind, "activity": act, "visibility": vis, "phase": ph, "light": light_at(place, now=now)["value"],
-               "adapt": dark_adaptation(), "learned": learned, "line": line[:160]}
+               "adapt": dark_adaptation(), "learned": learned, "line": line}
         if heard:
             rec["resolved"] = "heard_bird"          # J-1357: auditable -- matched by what he heard, not by a name
         if desc:
@@ -1075,7 +1106,7 @@ def discover_look(target: str, place: str, now: float | None = None) -> str:
             tier = pv["tier"]
             outcome = "discover_shadow" if not live else ("glimpse" if tier == "form" else "sighting")
             _log(_EVENTS, {"kind": "answer" if live else "would_answer", "key": r["key"], "place": place, "target": target[:60], "outcome": outcome,
-                           "resolved": "discovered", "tier": tier, "dist": pv.get("dist"), "line": pv["line"][:160]})
+                           "resolved": "discovered", "tier": tier, "dist": pv.get("dist"), "line": pv["line"]})
             if not live:
                 continue
             line = pv["line"]
@@ -1112,7 +1143,7 @@ def credit_find(key: str, place: str, now: float | None = None, line: str = "") 
         if not r:
             return False
         _log(_EVENTS, {"kind": "answer", "key": key, "place": place, "target": "dig", "outcome": "sighting", "resolved": "dug",
-                       "tier": "detail", "line": (line or "")[:160]})
+                       "tier": "detail", "line": line or ""})
         _log(_LEDGER, {"kind": "sighting", "key": key, "place": place, "weight": 1.0})
         _maybe_learn(key, "sight")
         try:

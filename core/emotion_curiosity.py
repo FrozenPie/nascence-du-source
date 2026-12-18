@@ -213,3 +213,26 @@ def shadow_row(shadow: dict, live, cycle_id: str = "", input_type: str = "") -> 
                    "label_agrees_seven": label_agrees(shadow, CHANNELS7)},
         "live": live_d,
     }
+
+
+def attempt_emotion_curiosity_shadow(orch) -> bool:
+    """J-3824 / D-0730: cycle-stage helper. Fire-and-forget the curiosity shadow arm for THIS cycle, tracked on the
+    orchestrator so stop_background() can cancel it. Kill switch: schema.EMOTION_CURIOSITY_SHADOW (default False).
+    Shadow only: the task reads a shallow copy of the cycle state and writes only data/emotion_curiosity_shadow.jsonl;
+    nothing it produces reaches state.emotion / affect / felt text / retrieval. Returns True when a task was spawned.
+    Own try/except: never raises into the cycle."""
+    try:
+        from core import schema as _sch
+        if not getattr(_sch, "EMOTION_CURIOSITY_SHADOW", False):
+            return False
+        import asyncio
+        import copy
+        node = orch.nodes.get("emotion")
+        if node is None or not hasattr(node, "run_curiosity_shadow") or orch.state.emotion is None:
+            return False
+        snap = copy.copy(orch.state)
+        orch._track_task(asyncio.create_task(node.run_curiosity_shadow(snap)))
+        return True
+    except Exception as exc:
+        logger.debug("[emotion_curiosity] shadow spawn failed (non-fatal): %s", exc)
+        return False

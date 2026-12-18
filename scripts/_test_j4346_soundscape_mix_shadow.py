@@ -21,7 +21,8 @@ def check(n, c):
 tmp = Path(tempfile.mkdtemp(prefix="j4346_"))
 sc._MIX_LOG = tmp / "soundscape_mix_shadow.jsonl"
 
-check("flag default OFF", sc.MIX_SHADOW is False)
+check("flag default ON (D-0870, flipped 2026-11-23)", sc.MIX_SHADOW is True)
+sc.MIX_SHADOW = False          # the off-path check below needs it off; restored True->False by the finally block as before
 check("off -> no row", sc._mix_shadow_record("study", 1000.0) == 0 and not sc._MIX_LOG.exists())
 
 keys = [k for k in ("waves_crashing", "tide_pool_trickle", "kingfisher_call", "gull_cries") if k in sc._SOUNDS]
@@ -34,6 +35,17 @@ check("a lone sound is never masked", solo["masked"] == [] and solo["n_audible"]
 check("mix of nothing -> None, never raises", sc.mix([], now=1.0) is None and sc.mix(["no_such_key"], now=1.0) is None)
 aud = m["audibility"]
 check("audibility never exceeds own energy", all(a <= sc.coords(k)["energy"] + 1.0 for k, a in aud.items()))
+
+# J-5254: foreground capacity
+many = sorted(sc._SOUNDS)[:20]
+big = sc.mix(many, now=5000.0)
+heard = [k for k in big["audibility"] if k not in big["masked"]]
+check("never more than MIX_MAX_AUDIBLE heard", big["n_audible"] == len(heard) <= sc.MIX_MAX_AUDIBLE)
+check("crowded is a subset of masked", set(big["crowded"]) <= set(big["masked"]))
+check("the capacity limit bites on a 20-key mix", len(big["crowded"]) > 0)
+check("every crowded key is no louder than every heard one",
+      max(big["audibility"][k] for k in big["crowded"]) <= min(big["audibility"][k] for k in heard))
+check("row says which capacity wrote it", big["max_audible"] == sc.MIX_MAX_AUDIBLE)
 
 sc.MIX_SHADOW = True
 orig = sc.active_sounds

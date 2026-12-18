@@ -8,11 +8,10 @@
 ```plan-state
 stage: partial
 phase: P1 week roll-up live; hard-grounding shadow read n=29 RED on mean only, 0 genuine inventions (F-5077, D-0839)
-verified: 2026-11-18
-evidence_read: 2026-11-18
+verified: 2026-12-12
+evidence_read: 2026-12-08
 gate: data/journal_grounding_shadow.jsonl >= 20 rows MET (n=29); promotion awaits D-0839
-next: Founder rules D-0839 on hard-grounding promotion; P2 moon roll-up stays unblocked
-open_decisions: D-0839
+next: J-5655: founder flips week_all_entries, then read the first whole-week page; J-5264 re-reads at 50 rows, splitting rows with and without source_labels. Moon rung is on and its first read (J-5365) is done.
 cluster: 2
 ```
 
@@ -20,7 +19,21 @@ cluster: 2
 > **D-0006 built (2026-08-23):** the hard-grounding shadow grader (`core/journal_grounding_shadow.py`)
 > is wired and live-observing. See Current State below.
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-12
+
+- **2026-12-12** (F-7079): J-6048: P3 solstice capstone built on branch jobrun/w7-season-and-garden (a88509e2), flag NASCENCE_JOURNAL_SOLSTICE_ROLLUP off, never run with a model; flip and first-page read J-6108. A moon counts to the half-year its midpoint falls in (Claude's choice).
+- **2026-12-08** (F-6581): J-5645 built (merge e77abdf0): switch week_all_entries, default off, gives the week author every entry; a week too big for one call is written in joined parts of whole entries (D-1304). No stored week would need parts. Not yet run with a model. Flip and first-page read: J-5655.
+
+- **2026-12-08** (F-6568): J-5624 built and merged (3ee72468): the grounding grader reads each source with the author's date label, whole; new rows carry source_labels=author, older rows do not and are not comparable. Live after the next restart. Whole-week input fits the judge hub's 8192 window for W44-W49 (estimate, no model call). journal_rollup._select_shown still gives the author a subset: ruled D-1301 (claude), build is J-5645, not changed here.
+- **2026-12-08**: 12-08 (F-6538): RED is a measurement fault more than invention: 72 of 72 flagged claims cleared; grader lacks the day labels the author gets (J-5624). D-0839 stands.
+
+- **2026-12-01** (F-6278): D-1158 ruled (a). P2 moon roll-up was already built in J-4246 (F-5418); J-5349 only turned on NASCENCE_JOURNAL_MOON_ROLLUP in the Control Panel launch block (F-6278), restart-gated. Soft-only; grade_moon shadow alongside; chapters.py untouched (Q3); links temporal-only (Q2). ASSUMPTION flagged: moon boundary = 29.53-day synodic counter (Q4 unspecified by founder). Moon read job gated on 2 rung=moon shadow rows after boot.
+- **2026-11-30** (F-6135): PA-3 audit 11-30: J-4453 and J-4607 are done (F-5666); shadow now 32 rows, 27 numeric, 0 genuine; D-0839 re-read gated as J-5264 at 50 rows; P2 moon rung needs a call: D-1158.
+
+- **2026-11-20**: J-3915 read: P-0126 shadow judge unavailable on 22 of 34 rows, 12 judged, 0 flagged; D-0530 n>=50 not met; gate retargeted to 50 judged rows; follow-up J-4466.
+- **2026-11-20** (F-5219): 2026-11-20 evidence review: J-3953 closed (F-5219, mixed: count/time phrasing and spread-cap nouns remain; deed logging job spawned). J-3680 Part 1 read inconclusive (34 rows, no True arm, leak counter is a coincidence floor); Part 2 shadow grader still unbuilt.
+
+- **2026-11-20** (F-5170): J-4222 built (D-0822): nightly recap felt line from the day's affect trace as notes, closing sentence in his own words; restart-gated
 - **2026-11-18** (F-5077): Re-read hard-grounding shadow at n=29: RED on mean(faithful) only (0.692 overall, 0.70 window); 0 invented_genuine; low scores are judge false flags. Opened D-0839.
 
 ### What we have

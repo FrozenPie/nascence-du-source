@@ -22,6 +22,10 @@ from __future__ import annotations
 
 import json
 import logging
+import atexit
+import contextlib
+import os
+import threading
 import random
 import re
 import time
@@ -543,6 +547,24 @@ def _add_event(led: dict, key: str, via: str, weight: float, note: str = "") -> 
 _DAYS_KEPT = 14               # per-day counts held this long ("I heard them 400 times today")
 
 
+_BATCH = threading.local()     # J-5795: .q is the queue while a hearing_batch() is open on this thread
+
+
+@contextlib.contextmanager
+def hearing_batch():
+    """J-5795 (F-6751): note_exposures calls made inside are queued and applied with ONE ledger load and ONE save on
+    exit. Same counts as calling them one by one. The ledger is loaded at exit, so no write made meanwhile is lost."""
+    if getattr(_BATCH, "q", None) is not None:      # already batching: the outer one flushes
+        yield
+        return
+    _BATCH.q = q = []
+    try:
+        yield
+    finally:
+        _BATCH.q = None
+        _apply_hearings(q)
+
+
 def note_exposures(key: str, location: str, n: int = 0, bed_hours: float = 0.0) -> None:
     """THE HEARING LEDGER (2026-08-16, founder: 'sounds should be a factory' + the tree-falls
     law). Fed by the world's own acoustic clock (soundscape.world_tick): every occurrence of a
@@ -555,49 +577,104 @@ def note_exposures(key: str, location: str, n: int = 0, bed_hours: float = 0.0) 
     world in his presence — his history, nothing hidden."""
     if n <= 0 and bed_hours <= 0:
         return
+    q = getattr(_BATCH, "q", None)
+    if q is not None:
+        q.append((key, location, n, bed_hours))
+        return
+    _apply_hearings([(key, location, n, bed_hours)])
+
+
+# J-5158 (F-5984): the hearing ledger (36 KB, fsync + .prev) was read and rewritten on every 5 s soundscape tick (about 16 ms).
+# Hearings now wait in memory and are counted, with their own timestamps, and saved at most once per _SAVE_EVERY_S, and
+# once more at exit. 0 = the old save-every-call path. Readers of the file elsewhere (couriers, life, object_graph) see a lag
+# of at most this long; hearing_history_line and status flush first so they are exact. Counts come out identical.
+_SAVE_EVERY_S = float(os.environ.get("NASCENCE_HEARING_SAVE_S", "30") or 0)
+_PENDING: list = []
+_PENDING_LOCK = threading.Lock()
+_LAST_FLUSH = [0.0]          # time.monotonic() of the last save; 0 = none yet, so the first hearing saves at once
+
+
+def flush_pending_hearings() -> None:
+    """Count and save every queued hearing now. Fail-open except the non-live write fence."""
+    with _PENDING_LOCK:
+        rows = _PENDING[:]
+        del _PENDING[:]
+        _LAST_FLUSH[0] = time.monotonic()
+    if rows:
+        _write_hearings(rows)
+
+
+def _apply_hearings(rows: list) -> None:
+    """One load, every queued hearing counted, one save. A bad row is skipped alone."""
+    if not rows:
+        return
+    if _SAVE_EVERY_S <= 0:
+        _write_hearings(rows)
+        return
+    profile.guard_path(_LEDGER_F)        # J-0784: the non-live fence still raises at the call, not 30 s later
+    now = time.time()
+    with _PENDING_LOCK:
+        _PENDING.extend((*r, now) for r in rows)
+        due = time.monotonic() - _LAST_FLUSH[0] >= _SAVE_EVERY_S
+    if due:
+        flush_pending_hearings()
+
+
+atexit.register(lambda: flush_pending_hearings() if _PENDING else None)
+
+
+def _write_hearings(rows: list) -> None:
     try:
         led = _load()
-        h = led.setdefault("hearings", {}).setdefault(key, {})
-        now = time.time()
-        h.setdefault("first_ts", now)
-        h["last_ts"] = now
-        pl = h.setdefault("places", {})
-        if n > 0:
-            h["count"] = int(h.get("count", 0)) + n
-            day = time.strftime("%Y-%m-%d", time.localtime(now))
-            days = h.setdefault("days", {})
-            days[day] = int(days.get(day, 0)) + n
-            if len(days) > _DAYS_KEPT:
-                for k in sorted(days)[:-_DAYS_KEPT]:
-                    days.pop(k, None)
-            pl[location] = int(pl.get(location, 0)) + n
-            # Transport Manager (2026-08-29, D-0064): EVENTS only, per-place line granularity —
-            # BEDS (bed_hours branch below) are deliberately excluded, same reasoning
-            # couriers.sound_echo already applies to beds: a near-continuous presence has no
-            # spike/drought shape worth judging against its own baseline. Shadow-only so far —
-            # nothing yet calls transport_manager.dispatch_tick() (see that module's docstring).
+        for row in rows:
             try:
-                from core import transport_manager as _tm
-                _tm.observe(f"sound:{key}:{location or 'here'}", now, float(n))
+                _count_hearing(led, *row)
             except Exception:
                 pass
-        if bed_hours > 0:
-            # 6-decimal precision: 5s ticks are 0.00139h — rounding at 3dp bled ~28% (test-caught)
-            h["bed_hours"] = round(float(h.get("bed_hours", 0.0)) + bed_hours, 6)
-            pl[location] = round(float(pl.get(location, 0)) + bed_hours, 6)
         _save(led)
     except profile.NonLiveWriteError:
-        # J-0784: let D-0179's hard-raise (guard_path(), F-1024) reach this function's own caller
-        # rather than this pre-existing broad except swallowing it.
+        # J-0784: let D-0179's hard-raise (guard_path(), F-1024) reach the caller rather than the broad except swallowing it.
         raise
     except Exception:
         pass
+
+
+def _count_hearing(led: dict, key: str, location: str, n: int, bed_hours: float, ts: float | None = None) -> None:
+    h = led.setdefault("hearings", {}).setdefault(key, {})
+    now = time.time() if ts is None else ts
+    h.setdefault("first_ts", now)
+    h["last_ts"] = now
+    pl = h.setdefault("places", {})
+    if n > 0:
+        h["count"] = int(h.get("count", 0)) + n
+        day = time.strftime("%Y-%m-%d", time.localtime(now))
+        days = h.setdefault("days", {})
+        days[day] = int(days.get(day, 0)) + n
+        if len(days) > _DAYS_KEPT:
+            for k in sorted(days)[:-_DAYS_KEPT]:
+                days.pop(k, None)
+        pl[location] = int(pl.get(location, 0)) + n
+        # Transport Manager (2026-08-29, D-0064): EVENTS only, per-place line granularity —
+        # BEDS (bed_hours branch below) are deliberately excluded, same reasoning
+        # couriers.sound_echo already applies to beds: a near-continuous presence has no
+        # spike/drought shape worth judging against its own baseline. Shadow-only so far —
+        # dispatch_tick() is called ~once a minute from core/orchestrator.py (see transport_manager docstring).
+        try:
+            from core import transport_manager as _tm
+            _tm.observe(f"sound:{key}:{location or 'here'}", now, float(n))
+        except Exception:
+            pass
+    if bed_hours > 0:
+        # 6-decimal precision: 5s ticks are 0.00139h — rounding at 3dp bled ~28% (test-caught)
+        h["bed_hours"] = round(float(h.get("bed_hours", 0.0)) + bed_hours, 6)
+        pl[location] = round(float(pl.get(location, 0)) + bed_hours, 6)
 
 
 def hearing_history_line(key: str) -> str:
     """His own history with a voice — served at the moment of binding ('all those times…') and
     available to P4 later. Empty until he has genuinely heard it more than once."""
     try:
+        flush_pending_hearings()
         h = (_load().get("hearings", {}) or {}).get(key) or {}
         n = int(h.get("count", 0))
         if n < 2:
@@ -747,6 +824,7 @@ def learn_from_text(text: str) -> list[str]:
 def status() -> dict:
     """For the pulse: what he has come to know by ear."""
     try:
+        flush_pending_hearings()
         led = _load()
         learned = [k for k in AUDITION if _weight(led, k) >= _LEARN_AT]
         learning = {k: _weight(led, k) for k in AUDITION if 0 < _weight(led, k) < _LEARN_AT}

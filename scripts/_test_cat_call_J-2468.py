@@ -78,6 +78,11 @@ from core import world_substrate, world_objects, cat_referent, fieldcraft, bored
 
 TMP = Path(tempfile.mkdtemp(prefix="cat_call_J2468_"))
 print("isolated store dir:", TMP)
+# J-6102 (as J-6020): the live data/flow_switches.json and NASCENCE_FLOW_* env must not decide what this harness tests.
+from core import flow_switch  # noqa: E402
+flow_switch._SWITCH_F = TMP / "flow_switches.json"
+for _k in [k for k in __import__("os").environ if k.startswith(flow_switch.ENV_PREFIX)]:
+    del __import__("os").environ[_k]
 cat._STATE_F = TMP / "cat_state.json"
 cat._HUNT_LEDGER_F = TMP / "cat_hunt_ledger.jsonl"
 cat._FOUND_LEDGER_F = TMP / "cat_found_ledger.jsonl"

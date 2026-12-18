@@ -53,8 +53,9 @@ _LOG = _DATA / "ignition_promotion_shadow.jsonl"
 PROMOTION_LIVE = False
 # Candidate threshold grid for the SHADOW row (ignition_level in [0,1]); no value is chosen live here.
 THRESHOLD_GRID = (0.6, 0.7, 0.8)
-# Used ONLY when PROMOTION_LIVE is True. A placeholder to be set from the shadow read, not a ruling.
-LIVE_THRESHOLD = 0.7
+# Used ONLY when PROMOTION_LIVE is True. 0.8 per D-1043 (founder, 2026-11-25; from F-5662: raw promotion about 7/hr
+# against the accumulator's 2.35/hr; 0.6/0.7 would give 12/10 per hr). PROMOTION_LIVE stays a separate flip.
+LIVE_THRESHOLD = 0.8
 PROMOTION_MAX_PER_HOUR = 2          # per-hour cap on promoted cycles (rumination guard, like D-0148's)
 _HOUR = 3600.0
 
@@ -140,11 +141,13 @@ def observe(signals: dict, thought: str = "", scan_saw: bool | None = None) -> N
         logger.debug("[ignition_promotion] observe skipped: %s", exc)
 
 
-async def maybe_promote(signals: dict, thought: str) -> bool:
+async def maybe_promote(signals: dict, thought: str, scan_saw: bool | None = None) -> bool:
     """LIVE PATH. No-op (returns False) unless PROMOTION_LIVE. Promote the train's current thought into a
     deliberate internal cycle: reset only the licensing reservoir, log trigger=promoted, run the cycle.
-    Returns True only when a cycle was actually handed off."""
-    if not PROMOTION_LIVE:
+    Returns True only when a cycle was actually handed off.
+    D-1327 (founder, 2026-12-08): a thought the commitment-ledger scan already saw (scan_saw True) is not
+    promoted; nothing is discharged and no cap slot is used."""
+    if not PROMOTION_LIVE or scan_saw:
         return False
     try:
         orch = _runner
@@ -167,4 +170,45 @@ async def maybe_promote(signals: dict, thought: str) -> bool:
         return True
     except Exception as exc:
         logger.warning("[ignition_promotion] promote failed (non-fatal): %s", exc)
+        return False
+
+
+async def attempt_promotion(signals: dict, thought: str = "", scan_saw: bool | None = None) -> bool:
+    """J-4979 (ignition_promotion_build Phase 0). The ONE awaited hook beside observe() in the monologue's run_forever.
+
+    PROMOTION_LIVE False (shipped): evaluates exactly as maybe_promote would (eligibility, LIVE_THRESHOLD, refractory,
+    cap, _cycle_active single-flight) but discharges nothing and runs no cycle; writes one row with
+    would_have_awaited=true to the shadow log. No sleep, no LLM, no lock, so the stream loop is never delayed.
+    PROMOTION_LIVE True: delegates to maybe_promote. Fail-open: never raises."""
+    try:
+        if PROMOTION_LIVE:
+            return await maybe_promote(signals, thought, scan_saw=scan_saw)
+        row = evaluate(signals)
+        if row is None:
+            return False
+        orch = _runner
+        cycle_active = bool(getattr(orch, "_cycle_active", False)) if orch is not None else None
+        blocked = list(row["blocked_by"])
+        if row["ignition_level"] < LIVE_THRESHOLD:
+            blocked.append("below_live_threshold")
+        if cycle_active:
+            blocked.append("cycle_active")
+        if not (thought or "").strip():
+            blocked.append("no_thought")
+        if scan_saw:
+            blocked.append("ledger_scan_saw")               # D-1327: same skip as the live path
+        row.update({
+            "would_have_awaited": True,
+            "live_threshold": LIVE_THRESHOLD,
+            "ledger_scan_saw_thought": scan_saw,
+            "cycle_active": cycle_active,
+            "would_promote": not blocked,
+            "would_have_awaited_blocked_by": blocked,
+            "live": False,
+        })
+        from core import shadow_log
+        shadow_log.append(_LOG, row)
+        return False
+    except Exception as exc:
+        logger.debug("[ignition_promotion] attempt skipped: %s", exc)
         return False

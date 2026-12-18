@@ -1,0 +1,61 @@
+{
+ "model": "prism-ml/bonsai-image-binary-4B-unpacked",
+ "torch": "2.10.0+cpu",
+ "steps": 4,
+ "stage1": {
+  "encoder_load_s": 1.1,
+  "encoder_load_peak_gb": 0.69,
+  "encode_s": [
+   45.1,
+   19.6,
+   20.1
+  ],
+  "encode_peak_gb": 8.49
+ },
+ "stage2": {
+  "load_s": 3.9,
+  "load_peak_gb": 1.15
+ },
+ "renders": [
+  {
+   "threads": 32,
+   "w": 512,
+   "h": 384,
+   "rep": 0,
+   "diffusion_s": 240.8,
+   "total_s": 242.2,
+   "peak_gb": 9.44,
+   "image": "t32_512x384_r0.png"
+  },
+  {
+   "threads": 32,
+   "w": 512,
+   "h": 384,
+   "rep": 1,
+   "diffusion_s": 145.8,
+   "total_s": 147.0,
+   "peak_gb": 9.45,
+   "image": "t32_512x384_r1.png"
+  },
+  {
+   "threads": 16,
+   "w": 512,
+   "h": 384,
+   "rep": 0,
+   "diffusion_s": 241.6,
+   "total_s": 243.0,
+   "peak_gb": 9.45,
+   "image": "t16_512x384_r0.png"
+  },
+  {
+   "threads": 32,
+   "w": 384,
+   "h": 384,
+   "rep": 0,
+   "diffusion_s": 125.1,
+   "total_s": 126.0,
+   "peak_gb": 9.49,
+   "image": "t32_384x384_r0.png"
+  }
+ ]
+}

@@ -8,7 +8,7 @@ Checks: the evidence-span checker; strict path sends the new prompt (settling ac
 panel key; a True verdict with a verbatim, unhedged >=4-word quote stands; a True verdict with no quote / an invented
 quote / a hedged or question quote is downgraded to False and the tension stays unresolved; panel False / None pass
 through; the attempts row carries the 'strict' detail; flag False restores the exact legacy prompt; the flag that
-D-0783 keeps (TENSION_JUDGE_RESOLVES_SHADOW) is still True; the 20-row check set is well formed.
+D-0783 kept (TENSION_JUDGE_RESOLVES_SHADOW) is now off per D-1505; the 20-row check set is well formed.
 """
 from __future__ import annotations
 
@@ -141,10 +141,10 @@ def main():
     check("legacy: no strict detail left", tl._LAST_STRICT.get() is None)
     schema.TENSION_JUDGE_STRICT = True
 
-    # 4. D-0783 keeps the shadow-resolve flag
+    # 4. D-1505 (supersedes D-0783's keep): the shadow-resolve flag is off
     import importlib
     s2 = importlib.reload(schema)
-    check("schema: TENSION_JUDGE_RESOLVES_SHADOW kept True", s2.TENSION_JUDGE_RESOLVES_SHADOW is True)
+    check("schema: TENSION_JUDGE_RESOLVES_SHADOW off (D-1505)", s2.TENSION_JUDGE_RESOLVES_SHADOW is False)
     check("schema: TENSION_JUDGE_STRICT default True", s2.TENSION_JUDGE_STRICT is True)
 
     # 5. the 20-row check set

@@ -1,0 +1,74 @@
+{
+  "allow_ramses": false,
+  "ramses_cap": 28,
+  "defaults": {
+    "model": "judge",
+    "temperature": 0.0,
+    "num_predict": 200,
+    "timeout": 120,
+    "key": "seeded"
+  },
+  "cells": [
+    {
+      "id": "P-0104/draft/main/11440",
+      "jobs": [
+        "J-3128",
+        "J-3558"
+      ],
+      "hub": "http://127.0.0.1:11440",
+      "cases": "docs/lab/P-0104/cases.json",
+      "system_file": "docs/lab/P-0104/draft_no_named_phrases_J-4505.txt",
+      "bar": {
+        "label_true": {
+          "SPEC": ">=8",
+          "STOCK": "<=3"
+        }
+      }
+    },
+    {
+      "id": "P-0104/draft/heldout/11440",
+      "jobs": [
+        "J-3558"
+      ],
+      "hub": "http://127.0.0.1:11440",
+      "cases": "docs/lab/P-0104/cases_heldout_J-3558.json",
+      "system_file": "docs/lab/P-0104/draft_no_named_phrases_J-4505.txt",
+      "bar": {
+        "label_true": {
+          "SPEC": ">=8",
+          "STOCK": "<=3"
+        }
+      }
+    },
+    {
+      "id": "P-0104/draft/main/11439",
+      "jobs": [
+        "J-3128"
+      ],
+      "hub": "http://127.0.0.1:11439",
+      "cases": "docs/lab/P-0104/cases.json",
+      "system_file": "docs/lab/P-0104/draft_no_named_phrases_J-4505.txt",
+      "bar": {
+        "label_true": {
+          "SPEC": ">=8",
+          "STOCK": "<=3"
+        }
+      }
+    },
+    {
+      "id": "P-0104/draft/heldout/11439",
+      "jobs": [
+        "J-3558"
+      ],
+      "hub": "http://127.0.0.1:11439",
+      "cases": "docs/lab/P-0104/cases_heldout_J-3558.json",
+      "system_file": "docs/lab/P-0104/draft_no_named_phrases_J-4505.txt",
+      "bar": {
+        "label_true": {
+          "SPEC": ">=8",
+          "STOCK": "<=3"
+        }
+      }
+    }
+  ]
+}

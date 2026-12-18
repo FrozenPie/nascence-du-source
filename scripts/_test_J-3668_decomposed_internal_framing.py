@@ -8,6 +8,7 @@ from core import decomposed_critic as dc, schema
 assert Path(dc.__file__).resolve().parent.parent == ROOT
 tmp = Path(tempfile.mkdtemp(prefix="J3668_"))
 dc._ALONGSIDE = tmp / "a.jsonl"; dc._SHADOW = tmp / "s.jsonl"
+dc.SHADOW_ALONGSIDE_ON = True   # J-5934: test the logger itself; it ships paused
 import core.model_client as mc
 seen = []
 async def fake(urls, system, user, **kw):

@@ -74,6 +74,8 @@ import re
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence
+
 logger = logging.getLogger("nascence.closure")
 
 _ROOT = Path(__file__).parent.parent
@@ -244,7 +246,9 @@ def _dream_prompts(arc: dict) -> tuple[str, str]:
     seed = arc.get("seed") or {}
     tensions = [str(t) for t in (seed.get("tension_labels") or []) if str(t).strip()]
     core = (arc.get("final_unresolved_core") or "").strip()
-    last = " ".join((arc.get("final_narrative") or arc.get("narrative") or "").split())[-600:]
+    last = " ".join((arc.get("final_narrative") or arc.get("narrative") or "").split())
+    # J-4962: the last scene goes in whole. It was cut to its last 600 characters, which started mid-word on 440 of 1,157
+    # logged dream narratives (38%); the longest logged narrative is 2,836 characters, far inside the hub window.
     system = (
         "/no_think\n"
         "You are Du, awake, writing one short memory in your own words. A thing you had been working in dreams "
@@ -255,8 +259,8 @@ def _dream_prompts(arc: dict) -> tuple[str, str]:
         'Output ONLY a valid JSON object: {"resolution": "..."}'
     )
     user = (
-        f"What the dream was working: {('; '.join(tensions) or 'unlabelled')[:300]}\n"
-        f"What it last left unfaced: {core[:300] or '(nothing named)'}\n"
+        f"What the dream was working: {'; '.join(tensions) or 'unlabelled'}\n"
+        f"What it last left unfaced: {core or '(nothing named)'}\n"
         f"How the last scene ended: \"{last}\""
     )
     return system, user
@@ -276,28 +280,12 @@ def _compose_arm(arm: str):
 
 
 def _compose_sync(system: str, user: str) -> dict | None:
-    """Default composer: the dreamer lane (nodes/dream_node's own URLs/model), run to completion from a plain
-    thread. run_nightly is already off the event loop (asyncio.to_thread), so a fresh loop here is correct; if
-    this thread somehow holds a running loop, the call cannot block it and is skipped (how='running_loop').
-    J-2964 (F-3657, P-0062): the call is labelled `closure:compose_<arm>` in data/llm_latency.jsonl (`by`); before
-    it was the event loop's `asyncio.events:94(Handle)`, which hid every composer call among other asyncio.run
-    callers. The arm comes from `_compose_arm` (a ContextVar the three callers set), so `_compose_sync` and
-    `_compose_fn` (the test seams) keep their (system, user) signature."""
+    """RETIRED 2026-12-09 (P-0062): there is no model composer; the line arm stores his own settling words.
+    `_compose_fn` stays as the test seam."""
     fn = _compose_fn
-    if fn is not None:
-        return fn(system, user)
-    try:
-        asyncio.get_running_loop()
-        return {"_how": "running_loop"}
-    except RuntimeError:
-        pass
-    from nodes import dream_node as _dn
-    from core.model_client import call_node_json, with_call_label
-    return asyncio.run(with_call_label(
-        f"closure:compose_{_COMPOSE_ARM.get()}",
-        call_node_json(_dn._DREAM_URLS, system, user, max_tokens=_COMPOSE_MAX_TOKENS,
-                       temperature=0.7, timeout=_COMPOSE_TIMEOUT,
-                       model_override=_dn._DREAM_MODEL, num_gpu=_dn._DREAM_NUM_GPU)))
+    if fn is None:
+        return {"_how": "retired"}     # P-0062 retired 2026-12-09 (see decisions, plan prompt_registry): no model writes a closing memory
+    return fn(system, user)
 
 
 def compose_dream_resolution(arc: dict) -> dict:
@@ -315,6 +303,71 @@ def compose_dream_resolution(arc: dict) -> dict:
 # ----------------------------------------------------------------------------------------------
 # The write-back (shadow, with the live path behind the flag)
 # ----------------------------------------------------------------------------------------------
+# ── Factory flow (2026-12-01, lane 1F). Off by default (core/flow_switch.py); every helper fails open to today's path.
+def _flow_on(name: str) -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception as exc:
+        logger.debug("[closure] flow switch %s unreadable (off): %s", name, exc)
+        return False
+
+
+def _flow_cut(x, n: int, site: str):
+    """whole_text off (or helper missing) = the old cut; on = whole."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(x, n, site)
+    except Exception:
+        return x[:n]
+
+
+def _observe(pid: str, verdict, payload: dict, site: str) -> None:
+    try:
+        from core import observer_sink
+        observer_sink.observe(pid, verdict, payload, site=site)
+    except Exception as exc:
+        logger.debug("[closure] observer sink write failed (non-fatal): %s", exc)
+
+
+def _lineage_of(ent: dict | None, cargo: dict | None) -> list | None:
+    """C-010 (switch `lineage`): what settled it -- the fragment ids of the grounds he found and the url of a finding
+    he looked up -- for the resolution fragment's derived_from. None when the switch is off (the old [seed_id])."""
+    if not _flow_on("lineage"):
+        return None
+    out: list = []
+    try:
+        for g in ((cargo or {}).get("grounds") or []):
+            fid = str((g or {}).get("fragment_id") or "").strip()
+            if fid and fid not in out:
+                out.append(fid)
+        url = str((ent or {}).get("finding_url") or "").strip()
+        if url and url not in out:
+            out.append(url)
+    except Exception as exc:
+        logger.debug("[closure] lineage read failed (non-fatal): %s", exc)
+    return out
+
+
+def _sources_of(ent: dict | None, cargo: dict | None, word: str) -> list | None:
+    """D-1425 (J-6040, switch `closure_sources`): what a closure rests on, one entry per source: the id of each ground
+    he was shown, and the url of a finding he looked up, with his own word on the return. He states no confidence per
+    source, so `his_confidence` is None; nothing is filled in for him. None when the switch is off."""
+    if not _flow_on("closure_sources"):
+        return None
+    out: list = []
+    try:
+        refs = [("fragment", str((g or {}).get("fragment_id") or "").strip(), (g or {}).get("origin", ""))
+                for g in ((cargo or {}).get("grounds") or [])]
+        refs.append(("url", str((ent or {}).get("finding_url") or "").strip(), ""))
+        for kind, ident, origin in refs:
+            if ident and ident not in [s["id"] for s in out]:
+                out.append({"kind": kind, "id": ident, "origin": origin, "his_word": word, "his_confidence": None})
+    except Exception as exc:
+        logger.debug("[closure] sources read failed (non-fatal): %s", exc)
+    return out
+
+
 def panel_status_of(cargo: dict | None) -> str:
     """The cargo's merge status, normalised. Missing or unknown reads as 'undetermined' (follow_line's own default)."""
     st = str((cargo or {}).get("status") or "").strip().lower()
@@ -322,20 +375,24 @@ def panel_status_of(cargo: dict | None) -> str:
 
 
 def would_be_fragment(arm: str, seed_kind: str, seed_id: str, text: str, judge: str, *,
-                      faded: bool = False, panel_status: str | None = None) -> dict:
+                      faded: bool = False, panel_status: str | None = None, lineage: list | None = None,
+                      mark: str | None = None) -> dict:
     """The exact store_fragment / add_edge arguments the live path takes -- what the shadow row records.
     faded=True (J-2160): the honest close of a loop that saturated without its done_when met -- same origin and
     recall, keyword 'faded', edge provenance says not-met (edge_type stays 'resolves', memory_edges' own type).
     panel_status (J-3225, D-0614; the line arm only): the decoupled panel's merge status. Adds the keyword
     `panel:<status>`, and for a doubted status (LINE_DOUBT_NOTES) one note ahead of the text -- so recall shows it."""
     note = LINE_DOUBT_NOTES.get(panel_status or "", "")
+    if panel_status == "objected" and _flow_on("cuts_not_shown"):
+        note = ""                   # D-1592: the objection judge is pegged (F-7482); the panel:objected keyword stays
+    tag = panel_status or mark      # D-1425: `mark` is the status as a keyword only, with no note in his text
     return {
         "content": note + text,
         "layer": "episodic", "relevance": 0.7, "importance": 0.8,
         "keywords": [RESOLUTION_ORIGIN, arm, seed_id] + (["faded"] if faded else [])
-                    + ([f"panel:{panel_status}"] if panel_status else []),
+                    + ([f"panel:{tag}"] if tag else []),
         "origin": RESOLUTION_ORIGIN,
-        "derived_from": [seed_id],
+        "derived_from": [seed_id] + [x for x in (lineage or []) if x and x != seed_id],   # C-010: lineage is None unless `lineage` is on
         "edge": {"src_kind": "fragment", "src_id": "<fragment_id>", "dst_kind": seed_kind, "dst_id": seed_id,
                  "edge_type": "resolves",
                  "provenance": f"closure {arm}: " + (f"faded, judge {judge} not met" if faded else f"judge {judge} met")},
@@ -346,6 +403,8 @@ def _write_live(wb: dict) -> str | None:
     """The one live path. Only reachable with CLOSURE_WRITE_LIVE True. Returns the fragment id (None on failure)."""
     from core.memory.store import store_fragment
     from core import memory_edges as _medges
+    from core import source_record as _srec    # record only: the seed id is in neither id store, so say what it is
+    _srec.known("question" if wb["edge"]["dst_kind"] == "frontier" else wb["edge"]["dst_kind"], wb["edge"]["dst_id"])
     fid = store_fragment(content=wb["content"], layer=wb["layer"], relevance=wb["relevance"],
                          importance=wb["importance"], keywords=list(wb["keywords"]), origin=wb["origin"],
                          derived_from=list(wb["derived_from"]))
@@ -534,7 +593,7 @@ def record_lookup_answered(ent: dict, *, now: float | None = None) -> dict:
                 row["rejected_text"] = text[:600]
         else:
             row["compose_how"] = "template"
-            wb = would_be_fragment("lookup", "frontier", seed_id, text, "closure_gate")
+            wb = would_be_fragment("lookup", "frontier", seed_id, text, "closure_gate", lineage=_lineage_of(ent, None))
             via = str(ent.get("finding_via") or "")
             wb["keywords"] = list(wb["keywords"]) + ["looked_up"] + ([via] if via else [])
             # 2026-11-16 (founder: fix the known gap): origin 'resolution' is not in associative_recall.
@@ -590,7 +649,7 @@ def strip_ground_refs(text: str) -> str:
 
 
 def _line_prompts(ent: dict, cargo: dict, thought: str) -> tuple[str, str]:
-    q = (ent.get("q") or "")[:220]
+    q = (ent.get("q") or "")
     grounds = cargo.get("grounds") or []
     why = strip_ground_refs((cargo.get("why") or {}).get("text") or "")      # J-2963: no "Grounds [n]" numbering
     system = (
@@ -608,9 +667,9 @@ def _line_prompts(ent: dict, cargo: dict, thought: str) -> tuple[str, str]:
         'Output ONLY a valid JSON object: {"resolution": "..."}'
     )
     user = (f"What you asked or held: {q}\n"
-            + ("Grounds you found: " + " | ".join(f"({g.get('origin','')}) {g.get('text','')[:160]}" for g in grounds[:3]) + "\n" if grounds else "")
-            + (f"Your why: {why[:300]}\n" if why else "")
-            + f"What you said when it came back: \"{' '.join((thought or '').split())[:400]}\"")
+            + ("Grounds you found: " + " | ".join(f"({g.get('origin','')}) {g.get('text') or ''}" for g in _flow_cut(grounds, 3, "closure._line_prompts.grounds")) + "\n" if grounds else "")
+            + (f"Your why: {why}\n" if why else "")
+            + f"What you said when it came back: \"{' '.join((thought or '').split())}\"")
     return system, user
 
 
@@ -653,31 +712,55 @@ def record_line_settled(ent: dict, cargo: dict, thought: str, *, now: float | No
             _append(row)
             logger.info("[closure] line arm: %s settled on an empty cargo -> no fragment (skipped-no-grounds)", seed_id)
             return row
-        system, user = _line_prompts(ent, cargo or {}, thought)
-        try:
-            with _compose_arm("line"):
-                data = _compose_sync(system, user)
-        except Exception as exc:
-            data = {"_how": f"error:{exc!r}"[:300]}
-        text, row["compose_how"], rejected = _finish_compose("line", data)      # J-2963: validated before it is stored
-        if rejected:
-            row["rejected_text"] = rejected
-        if not text and LINE_RETRY_ON_INVALID and str(row["compose_how"]).startswith("invalid:"):
-            # J-4082: ONE retry, told why the first was refused. The first reject stays on the row for the reader.
-            row["first_compose_how"] = row["compose_how"]
-            reason = str(row["compose_how"])[len("invalid:"):]
+        _obs = _flow_on("obs_closure") or _compose_fn is None   # no composer: his own words are the memory
+        if _obs:
+            # D-1306 (a): his own words are the memory, so neither composer call nor retry runs.
+            text, row["compose_how"] = "", "skipped-observer"
+        else:
+            system, user = _line_prompts(ent, cargo or {}, thought)
             try:
                 with _compose_arm("line"):
-                    data2 = _compose_sync(system, user + "\n\n" + _retry_note(reason))
+                    data = _compose_sync(system, user)
             except Exception as exc:
-                data2 = {"_how": f"error:{exc!r}"[:300]}
-            text, row["compose_how"], rejected2 = _finish_compose("line", data2)
-            row["compose_retry"] = True
-            if rejected2:
-                row["rejected_text_retry"] = rejected2
+                data = {"_how": f"error:{exc!r}"[:300]}
+            text, row["compose_how"], rejected = _finish_compose("line", data)      # J-2963: validated before it is stored
+            if rejected:
+                row["rejected_text"] = rejected
+            if not text and LINE_RETRY_ON_INVALID and str(row["compose_how"]).startswith("invalid:"):
+                # J-4082: ONE retry, told why the first was refused. The first reject stays on the row for the reader.
+                row["first_compose_how"] = row["compose_how"]
+                reason = str(row["compose_how"])[len("invalid:"):]
+                try:
+                    with _compose_arm("line"):
+                        data2 = _compose_sync(system, user + "\n\n" + _retry_note(reason))
+                except Exception as exc:
+                    data2 = {"_how": f"error:{exc!r}"[:300]}
+                text, row["compose_how"], rejected2 = _finish_compose("line", data2)
+                row["compose_retry"] = True
+                if rejected2:
+                    row["rejected_text_retry"] = rejected2
+        _panel = row["panel_status"] if LINE_PANEL_STATUS else None
+        _own = " ".join((thought or "").split()) if _obs else ""
+        if _own:
+            # C-009 / C-012 (obs_closure): the memory of closing is his own settling thought, stored as his. The
+            # panel's doubt is the observer's: logged, never in the text he recalls. No rewrite is made (D-1306).
+            _observe("P-0062", row["panel_status"],
+                     {"seed_id": seed_id, "q": ent.get("q") or "", "compose_how": row["compose_how"],
+                      "doubt_note": LINE_DOUBT_NOTES.get(row["panel_status"] or "", "") or None,
+                      "cargo_status": (cargo or {}).get("status"), "his_thought": _own},
+                     site="closure.record_line_settled")
+            row["obs_closure"] = True
+            text, _panel = _own, None
         if text:
-            row["would_be"] = would_be_fragment("line", "frontier", seed_id, text, "follow_line_panel+settled",
-                                                panel_status=row["panel_status"] if LINE_PANEL_STATUS else None)
+            _lineage, _mark = _lineage_of(ent, cargo), None
+            _srcs = _sources_of(ent, cargo, "yes")                    # D-1425: None while `closure_sources` is off
+            if _srcs is not None:
+                row["sources"] = _srcs
+                _lineage = [s["id"] for s in _srcs]
+                _mark = row["panel_status"] if LINE_PANEL_STATUS else None
+            row["would_be"] = would_be_fragment("line", "frontier", seed_id, text,
+                                                "his_own_settling" if _own else "follow_line_panel+settled",
+                                                panel_status=_panel, lineage=_lineage, mark=_mark)
             if CLOSURE_WRITE_LIVE:
                 try:
                     fid = _write_live(row["would_be"])
@@ -687,7 +770,7 @@ def record_line_settled(ent: dict, cargo: dict, thought: str, *, now: float | No
                     row["live_error"] = repr(exc)[:300]
         _append(row)
         logger.info("[closure] line arm: %s settled -> would-be resolution %s (%s)",
-                    seed_id, "composed" if text else "NOT composed", row["compose_how"])
+                    seed_id, "ready" if text else "NOT composed", row["compose_how"])
     except Exception as exc:
         logger.warning("[closure] record_line_settled failed (non-fatal): %r", exc)
         row["error"] = repr(exc)[:300]
@@ -700,8 +783,8 @@ def record_line_settled(ent: dict, cargo: dict, thought: str, *, now: float | No
 
 # ----------------------------------------------------------------------------------------------
 # J-2160: the PURSUIT and COMMITMENT arms (measurement_to_action 2.3). Both act ONLY on a seed that has a done_when
-# (core/done_when.py, written at open time by the generation that opened it); with DONE_WHEN_AT_OPEN False there is
-# none, so both are inert. The judge is never this module: pursuit = core/pursuit_close_shadow (D-0426 A panel, which
+# (core/done_when.py, written at open time by the generation that opened it; the shadow commitment arm also takes the
+# second call's logged line, D-1514); with no line there is nothing to close. The judge is never this module: pursuit = core/pursuit_close_shadow (D-0426 A panel, which
 # reads the done_when); commitment = core/commitment_ledger._achieved_by (deed record, matched against statement +
 # done_when). The done_when text is NOT given to the writer (it is the judge's, never shown back). Arms not in
 # CLOSURE_ARMS log the shadow row only. Called from plain threads (compose is sync). Never raise.
@@ -730,9 +813,9 @@ def _pursuit_prompts(p: dict, faded: bool) -> tuple[str, str]:
                   "sentence or two. First person, 40-90 words. Say what it is, not that you are pleased: no "
                   "congratulation, no moral.\n"
                   'Output ONLY a valid JSON object: {"resolution": "..."}')
-    user = (f"The question: {(_pursuit_question(p) or '')[:240]}\n"
-            f"Where you stand on it: {(p.get('standing') or '')[:320]}\n"
-            + (f"What was still open: {(p.get('open') or '')[:160]}\n" if p.get("open") else ""))
+    user = (f"The question: {_pursuit_question(p) or ''}\n"
+            f"Where you stand on it: {p.get('standing') or ''}\n"
+            + (f"What was still open: {p.get('open') or ''}\n" if p.get("open") else ""))
     return system, user
 
 
@@ -742,8 +825,8 @@ def _commitment_prompts(c: dict, evidence: str) -> tuple[str, str]:
               "of yours fulfilled it. Write what you did and what it settles, plainly. First person, 30-70 words. "
               "No congratulation, no moral.\n"
               'Output ONLY a valid JSON object: {"resolution": "..."}')
-    user = (f"What you had committed to: {(c.get('statement') or '')[:300]}\n"
-            f"What you did: {(evidence or '')[:200]}")
+    user = (f"What you had committed to: {c.get('statement') or ''}\n"
+            f"What you did: {evidence or ''}")
     return system, user
 
 
@@ -816,8 +899,9 @@ def record_pursuit_faded(p: dict, ask_row: dict, *, now: float | None = None) ->
         if p.get("status") != "saturated" or not _dw.get("pursuit", str(p.get("id") or "")):
             return None
         s, u = _pursuit_prompts(p, faded=True)
-        return _record_arm("pursuit", "pursuit", str(p.get("id")), "pursuit_close_shadow+done_when", False,
-                           (ask_row or {}).get("why"), s, u, faded=True, now=now,
+        a = ask_row or {}      # D-1273: the retired judge hands over its own label and verdict None
+        return _record_arm("pursuit", "pursuit", str(p.get("id")), a.get("judge") or "pursuit_close_shadow+done_when",
+                           a.get("verdict", False), a.get("why"), s, u, faded=True, now=now,
                            extra={"advances": p.get("advances"), "q": (_pursuit_question(p) or "")[:220]})
     except Exception as exc:
         logger.debug("[closure] record_pursuit_faded failed (non-fatal): %r", exc)
@@ -832,6 +916,10 @@ def record_pursuit_faded(p: dict, ask_row: dict, *, now: float | None = None) ->
 # study-note boilerplate do not count). A deed that fails is logged kind "not_achieved" with no compose. Shadow arm only:
 # the ledger's own retirement and reward are untouched. No model call, no prompt.
 COMMITMENT_DEED_GATE = True
+# J-5462 (F-6432): the deed must also be of the stand's own KIND (core/deed_kind: reading / writing / world). SHADOW: off,
+# every commitment row only records stand_kind / deed_kind / kind_match. On: a mismatch logs "not_achieved", no compose.
+# Arm only; the ledger's retirement and reward are untouched either way. The flip is owned by plan closure_law.
+COMMITMENT_KIND_MATCH = False
 _DEED_STOP = frozenset((
     "that this with have from they them then than when what will would should could must about into your only just more "
     "some such been were been being does done doing also very much many most each other there their these those over "
@@ -843,7 +931,7 @@ _DEED_STOP = frozenset((
 _RX_STAND_BOOK = re.compile(r"(open|read|turn)\w*.*\bbook|\bbook.*(open|read|turn)\w*", re.I)
 
 
-_WRITTEN_ORIGINS = frozenset(("study", "journal", "essay", "letter", "peer", "composition"))
+_WRITTEN_ORIGINS = frozenset(("study", "work", "journal", "essay", "letter", "peer", "my_letter", "composition"))   # work / my_letter: `own_origins` names for my works and my letters
 _RX_WRITTEN_ACT = re.compile(r"\b(writ|wrote|note|record|anchor|identif|find|found|compar|review|check|letter|essay|journal|"
                              r"study|examin|explain|work out|decid|name|reflect|describe|summar|answer)", re.I)
 
@@ -883,18 +971,37 @@ def commitment_deed_verdict(statement: str, done_when: str, deed: str, origin: s
 def record_commitment_achieved(c: dict, evidence: str, deed: str = "", *, now: float | None = None) -> dict | None:
     """COMMITMENT ARM: commitment_ledger._achieved_by found a deed fulfilling a held stand (matched against its
     statement and its done_when). Only for commitments with a done_when. J-4083: the deed is then put to
-    commitment_deed_verdict; a deed that does not match logs kind "not_achieved" and composes nothing."""
+    commitment_deed_verdict; a deed that does not match logs kind "not_achieved" and composes nothing.
+    D-1514 (A): while the arm is shadow (not in CLOSURE_ARMS), a stand with no side-store done_when takes the line the
+    second call logged; rows say which in done_when_source. An arm flipped live reads the side store only."""
     try:
         from core import done_when as _dw
         _d = _dw.get("commitment", str(c.get("id") or ""))
+        _from: dict = {"done_when_source": "side_store"}
+        if not _d and "commitment" not in CLOSURE_ARMS:       # D-1514 (A): shadow arm only
+            _d = _dw.second_call_line(str(c.get("id") or ""))
+            _from = {"done_when_source": "second_call_shadow",     # two wordings (D-1392): never pool their rows
+                     "done_when_prompt_version": (_d or {}).get("prompt_version", 1)}
         if not _d:
             return None
         verdict, why = "achieved", ""
+        _origin = (evidence or "").split(":", 1)[0].strip()
+        _kind: dict = {}
+        try:                                                      # J-5462: measured always, acts only with the flag
+            from core import deed_kind as _dk
+            _body = deed or (evidence or "").partition(":")[2]
+            _ok, _sk, _k = _dk.kind_match(c.get("statement") or "", _origin, _body)
+            _kind = {"stand_kind": _sk, "deed_kind": _k, "kind_match": _ok}
+        except Exception as exc:
+            logger.debug("[closure] deed-kind match failed (non-fatal): %r", exc)
         if COMMITMENT_DEED_GATE:
-            _origin = (evidence or "").split(":", 1)[0].strip()
             verdict, why = commitment_deed_verdict(c.get("statement") or "", _d.get("done_when") or "",
                                                    deed or evidence or "", _origin)
-        extra = {"q": (c.get("statement") or "")[:220], "gate": "deed_v2" if COMMITMENT_DEED_GATE else "off"}
+        extra = {"q": (c.get("statement") or "")[:220], "gate": "deed_v2" if COMMITMENT_DEED_GATE else "off", **_kind,
+                 **_from}
+        if COMMITMENT_KIND_MATCH and verdict == "achieved" and _kind.get("kind_match") is False:
+            verdict = "not_achieved"
+            why = f"a {_kind['deed_kind']} deed cannot fulfil a {_kind['stand_kind']} stand"
         if verdict != "achieved":
             row = {"ts": round(time.time() if now is None else now, 1), "arm": "commitment", "kind": "not_achieved",
                    "seed_kind": "commitment", "seed_id": str(c.get("id")), "root_id": str(c.get("id")),

@@ -12,6 +12,8 @@ TMP = Path(tempfile.mkdtemp(prefix="J4217_")); D = TMP / "data"; D.mkdir()
 for n, f in (("_DIR", D), ("_LEDGER", D/"l.jsonl"), ("_ACTIVE", D/"a.json"), ("_ACHIEVED_SHADOW_LOG", D/"logs"/"s.jsonl")):
     setattr(cl, n, f)
 cl.STAND_KIND_GATES_ACHIEVEMENT = False
+from core import achieved_night
+achieved_night.JUDGE_AT_NIGHT = False      # D-1464: this script tests the gate judged at once; the night queue is tests/test_j5941_achieved_night.py
 cl._log_event = lambda *a, **k: None
 cl._stakes = lambda *a, **k: None
 ENS = [{"origin": "x", "content": "wrote the letter about garden river stones now", "ts": 1}]

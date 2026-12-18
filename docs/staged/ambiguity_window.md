@@ -1,6 +1,6 @@
 # Ambiguity Window — a short lookback that settles what an ambiguous clause actually is
 
-> **Status:** 🔵 DESIGNED 2026-10-19, not built. Nothing in this plan has been coded.
+> **Status:** 🟡 PARTIAL (corrected 2026-11-30, PA-4/F-6162): designed 2026-10-19; Stage A shadow code and the precision filter (flag AMBIGUITY_PRECISION_FILTER_LIVE, off) are built and merged; the live flip waits on J-5281.
 > **Origin:** I-0099 / T-0101 (2026-10-19). Du told Travis "I plant them now" in a live reply; no deed fired. Two
 > separate causes, both of them *missing context*, not missing judgment: (1) "them" is an anaphor — the deed
 > classifier has no memory of the previous sentence ("the seeds"); (2) "I step out into the damp air" is a literal step
@@ -19,11 +19,11 @@
 > phenomenon as "them", found from the other side; reuse its corpus rather than rebuild one.
 
 ```plan-state
-stage: designed
-phase: design only
-verified: 2026-11-18
-gate: Stage A replay over the real corpus shows more answered willed deeds than the guard alone, with false fires no higher than the 12 percent autonomous baseline (F-2303)
-next: restart, then flip flag and read
+stage: partial
+phase: Stage A shadow built; precision filter widened (0b7d6813) and left OFF pending D-1320
+verified: 2026-12-08
+gate: none: founder ruled filter-only 2026-11-18; flip follows a clean replay read
+next: Filter ON in source, live from the next restart; watch the D-1320 defeater. Stage B not started.
 ```
 
 ## 1. The problem, concretely
@@ -96,7 +96,12 @@ comfort_call rule ("the world having spoken cannot push a gray thought across th
    (`feedback_no_readout_error_through_consequence`).
 3. Does Stage B justify its cost? Decide after Stage A's residue is measured.
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-08
+
+- **2026-12-08** (F-6740): J-5778: precision filter turned ON per D-1320 (merge 3be0f33a); takes effect at the next Du restart. Watch for clear intentions not firing a deed because of a dropped pronoun (D-1320 defeater).
+- **2026-12-08** (F-6592): J-5281: precision filter had literal backspaces for word boundaries and resolved nothing; fixed (139e36ae). Corrected replay: 46 of 230 resolutions kept, 184 dropped, no new fires, but about 22 drops were right resolutions, so the flag stays OFF (F-6592, D-1308). Next J-5661.
+
+- **2026-11-21** (F-5385): J-4263 (worktree jobrun/J-4263, commit 97c5bdec, merge pending): regression tests for i=57702/45590/45667 added; appositive, body-part and sentence-adverb guards. Replay: 0 lost, metaphor misfire removed, i=45667 recovered.
 - **2026-11-18**: J-4336: precision filter built flag-OFF (AMBIGUITY_PRECISION_FILTER_LIVE in core/ambiguity_window.py; resolve_pronoun_objects_filtered; wired in conversational_action.resolve_pronoun_objects). Tests scripts/_test_ambiguity_filter.py 13/13. Restart-gated; flip flag after read.
 
 - **2026-10-28**: 2026-10-28 (D-0495 batch): J-2437's Stage A code (core/ambiguity_window.py, the conversational_action delegation, scripts/_test_ambiguity_window.py, scripts/ambiguity_window_replay_j2437.py) brought into master from branch j2437-ambiguity-window-stage-a verbatim (the branch itself could not merge: its doc edit collided with this doc's uncommitted edits). Shadow only: annotate + log to data/ambiguity_window_shadow.jsonl, dispatches nothing; legacy resolve_pronoun_objects still drives live behaviour. From the branch's own note (J-2437, F-3147, F-3148): replay 8 newly answered deeds, 0 wrongly, 0 lost; window default 6 sentences; the live legacy resolver mis-resolves most 'I watch it <verb>' shapes. Test fixed to find the 10-19 reply by content, not by last line.

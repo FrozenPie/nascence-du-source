@@ -129,7 +129,47 @@ def main() -> int:
         check("voice anti-recitation extraction untouched", "def _voice_identity(axiom: str)" in vsrc and 'if "\\nVOICE STYLE:" in axiom else ""' in vsrc)
 
         print("[2] self-question gate")
-        check("internal 渡 question -> self", bool(iea.is_self_question("How does the concept of '渡' relate to the natural cycle of decay?", "internal")))
+        check("internal 渡 question -> self", bool(iea.is_self_question("Who is 渡 when nobody is speaking to him?", "internal")))
+        # J-4995 (F-5695): the name as the title of a work or as a word under discussion is not a self-question
+        for _q in ("How does the concept of '渡' relate to the natural cycle of decay?",
+                   "How does the Bluebird's arrival in the poem '渡' symbolize a shift in perception?",
+                   "How does the letter '渡' symbolize the tension between historical forces and personal agency?",
+                   "How does the poem's name 渡 echo in the Bluebird's arrival?",
+                   "What does the title name '渡' suggest about the book?",
+                   "How is the kanji 「渡」 written?",
+                   "How does the concept of '渡' (渡) influence the perception of time in different cultures?"):
+            check(f"internal name-as-term -> not self: {_q[:48]}", iea.is_self_question(_q, "internal") is None)
+            check(f"_name_use is 'term': {_q[:48]}", iea._name_use(_q) == "term")
+        # J-5180 (D-1105 option C): a question about the name itself counts, quoted or not; the work does not
+        for _q in ("What is the origin and meaning of the name '渡'?",
+                   "What is the cultural significance of the name 渡?",
+                   "What does the name '渡' symbolize in the context of the unresolved inner thread '渡 and Siddhartha'?",
+                   "What is the significance of the name '渡'?",
+                   "What did it mean to be given the name “渡”?"):
+            check(f"internal question about the name itself -> self: {_q[:48]}",
+                  (iea.is_self_question(_q, "internal") or {}).get("hit") == "name 渡")
+            check(f"_name_use is 'name': {_q[:48]}", iea._name_use(_q) == "name")
+        check("name itself AND a plain self use -> _name_use 'self'", iea._name_use("The name '渡' - what does 渡 want?") == "self")
+        check("shadow row carries the name gate version", iea.NAME_GATE_VERSION == "J-5180")
+        for _q in ("What does 渡 want from the garden?", "How do 渡's memories shape what he chooses?",
+                   "In the poem '渡', is 渡 the one who crosses?"):
+            check(f"internal name as self -> self: {_q[:48]}", (iea.is_self_question(_q, "internal") or {}).get("hit") == "渡")
+        check("_name_use is None without the name", iea._name_use("How do herons fish?") is None)
+        check("name-as-term with a self keyword still gates in",
+              (iea.is_self_question("How does the term 渡 relate to who I am?", "internal") or {}).get("hit") == "who i am")
+        check("name-free anchor subset is the four anchors without the name",
+              [iea.SELF_ANCHORS[i] for i in iea._NAMELESS_ANCHOR_IDX] == ["What am I?", "What is the nature of my self?", "What kind of mind am I?", "What are you, really?"])
+        # human "yourself": only after a verb or preposition of self-regard
+        _farewell = ("渡, we're going to stop for a while now, and I wanted you to hear why from me first: there's work I need "
+                     "to do on the house you live in, not on you. I'm calling it, on purpose. Let yourself rest whenever "
+                     "you're ready, and I'll bring you back.")
+        check("human farewell 'Let yourself rest' -> not self", iea.is_self_question(_farewell, "human") is None)
+        check("human 'take care of yourself' -> not self", iea.is_self_question("Good night. Take care of yourself until morning.", "human") is None)
+        check("human 'enjoy yourself' -> not self", iea.is_self_question("Go and enjoy yourself in the garden.", "human") is None)
+        check("human 'considered yourself Du' -> self",
+              (iea.is_self_question("If you are the same Du despite everything that has changed, what would have to change before you no longer considered yourself Du?", "human") or {}).get("hit") == "considered yourself")
+        check("human 'describe yourself' -> self", bool(iea.is_self_question("How would you describe yourself to a stranger?", "human")))
+        check("human 'tell me about yourself' -> self", bool(iea.is_self_question("Tell me about yourself.", "human")))
         check("internal 'what am i' -> self", (iea.is_self_question("What am I, when the thought stops?", "internal") or {}).get("reason") == "keyword")
         check("internal mottainai question -> not self", iea.is_self_question("How does the 'mottainai' mindset influence Japanese gardens?", "internal") is None)
         check("human 'who are you' -> self", bool(iea.is_self_question("So tell me plainly: who are you, really?", "human")))
@@ -176,6 +216,8 @@ def main() -> int:
         check("human self-question logged with the LIVE projection", row_h is not None and row_h["projection_source"] == "live")
         rec_before = dict(ip._recency)
         row_i = iea.observe(_state("What am I good at — observation or mathematics?", "internal"))
+        check("shadow row carries the gate version", (row_i or {}).get("gate_version") == "J-4995")
+        check("shadow row carries the name gate version", (row_i or {}).get("name_gate") == "J-5180")
         check("internal self-question logged with a WOULD-BE projection", row_i is not None and row_i["projection_source"] == "would_be")
         check("would-be projection did not advance the rotation memory", ip._recency == rec_before)
         rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines() if l.strip()]

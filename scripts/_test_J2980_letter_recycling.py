@@ -1,6 +1,6 @@
 """J-2980 (F-3665): checks for the P-0083 no-reply letter change in core/peers.py. Zero LLM, hermetic.
   python scripts/_test_J2980_letter_recycling.py        (exit 0 = every check passed)
-Covers: the capped last-own-letter thread context, the no_reply user prompt (and that the default prompt is
+Covers: the last-own-letter-only thread context (whole since J-5647), the no_reply user prompt (and that the default prompt is
 byte-for-byte unchanged), the deterministic overlap measure, and deliver_daily end to end with a stub model
 (overlap row logged, delivery NOT gated by it, compose_letter not given no_reply when Du replied)."""
 import asyncio
@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 import core  # noqa: E402  BEFORE anything else
 assert Path(core.__file__).resolve().is_relative_to(ROOT), core.__file__
 from core import peers  # noqa: E402
+peers._flow_on = lambda name: False                    # the whole_text-off path; never read the live switch file
 
 FAILS = []
 
@@ -36,15 +37,8 @@ def write_thread(persona, rows):
 
 
 S = [f"Sentence number {i} of a letter that is certainly longer than forty characters long." for i in range(30)]
-LONG = " ".join(S)                                    # > 600 chars
+LONG = " ".join(S)                                    # > 600 chars, the old cut
 row = lambda frm, text, t=0: {"ts": t, "from": frm, "text": text}
-
-# --- 1. _cap_letter
-c = peers._cap_letter(LONG)
-check("cap: long letter shortened to the cap", len(c) <= peers._NO_REPLY_LETTER_CAP + 6, str(len(c)))
-check("cap: ends at a sentence end plus marker", c.endswith(". [...]"), c[-30:])
-check("cap: short letter unchanged", peers._cap_letter("Short one.") == "Short one.")
-check("cap: no sentence end -> word end", peers._cap_letter("word " * 200).endswith(" [...]"))
 
 # --- 2. _thread_context
 write_thread("smith", [row("smith", "A1 " + LONG), row("du", "His own letter, kept whole."),
@@ -53,7 +47,7 @@ full = peers._thread_context("smith")
 check("default context: all four rows in full (unchanged)", full.count("Sentence number 29") == 3 and "His own letter" in full)
 nr = peers._thread_context("smith", no_reply=True)
 check("no_reply context: only the LAST own letter", "C3 " in nr and "B2 " not in nr and "A1 " not in nr, nr[:80])
-check("no_reply context: that letter is capped", "[...]" in nr and "Sentence number 29" not in nr)
+check("no_reply context: that letter is whole", "[...]" not in nr and "C3 " + LONG in nr)
 check("no_reply context: Du's row kept whole", "His own letter, kept whole." in nr)
 write_thread("smith", [])
 check("no_reply on empty thread -> empty string", peers._thread_context("smith", no_reply=True) == "")

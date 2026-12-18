@@ -68,17 +68,18 @@ import core.prediction_error as _pe  # noqa: E402
 _orig_obs = getattr(_pe, "observe", None)
 _pe.observe = lambda *a, **k: observed.append((a, k))
 
-with isolate(db="empty", also=[(rds, ["_SHADOW"])]) as lab:
+with isolate(db="empty", also=[(rds, ["_SHADOW", "_PENDING_FILE"])]) as lab:
     shadow = Path(rds._SHADOW).resolve()
     check(shadow.is_relative_to(Path(lab).resolve()), "shadow log redirected into the lab dir")
     builtins.open = io.open = _spy
     try:
         # [1]
-        check(rds.REPLY_DISCHARGE_SHADOW is False, "[1] flag is OFF by default")
+        check(rds.REPLY_DISCHARGE_SHADOW is True, "[1] flag is ON (flipped 2026-11-21 so J-2577 has rows)")
+        rds.REPLY_DISCHARGE_SHADOW = False   # the rest of [1]-[2] test the flag-off path explicitly
         r1 = rds.predict(mkstate("The garden needs water today."), mkassess("SUSPECT", 0.5, 0.9))
         r2 = rds.resolve("no, that's wrong", social_spike=0.75, cycle_id="c2", background=False)
         check(r1 is None and r2 is None and rds._PENDING is None and not WRITES and not shadow.exists(),
-              "[1] flag off: returns None, holds nothing, opens nothing for write")
+              "[1] flag off (set explicitly): returns None, holds nothing, opens nothing for write")
 
         # [2]
         lo = rds.prediction(rds.signals(mkstate("x", approved=True, cconf=1.0), mkassess("KNOW", 1.0, 0.9)))
@@ -105,7 +106,7 @@ with isolate(db="empty", also=[(rds, ["_SHADOW"])]) as lab:
               "[3] non-human cycle or empty reply predicts nothing")
         p = rds.predict(mkstate("Paris is the capital of Spain, I believe.", approved=False, content=True, cid="c1"),
                         mkassess("SUSPECT", 0.5, 0.92))
-        check(p is not None and rds._PENDING is p and not WRITES, "[3] predict holds a pending discharge, writes nothing")
+        check(p is not None and rds._PENDING is p and not shadow.exists(), "[3] predict holds a pending discharge, writes no shadow row")
 
         # [4]
         row = rds.resolve("No, that's wrong. Paris is in France.", social_spike=0.75, cycle_id="c2", background=False)
@@ -134,8 +135,30 @@ with isolate(db="empty", also=[(rds, ["_SHADOW"])]) as lab:
         # [6]
         n = sum(1 for _ in _real_open(shadow, encoding="utf-8"))
         check(n == 4, f"[6] 4 resolved rows in the sandbox shadow log ({n})")
-        check(set(WRITES) == {str(shadow)}, f"[6] the only write target is the sandbox shadow log ({len(WRITES)} opens)")
+        pend_f = str(Path(rds._PENDING_FILE).resolve())
+        check(set(WRITES) <= {str(shadow), pend_f, pend_f + ".tmp"[-0:] if False else str(Path(pend_f).with_suffix(".json.tmp"))}, f"[6] write targets are the sandbox shadow log and sandbox pending file only ({len(WRITES)} opens)")
         check(not observed, "[6] prediction_error.observe never called (no cost wired)")
+
+        # [8] D-1162 (J-5353): a stop message is never a resolution; the pending prediction survives a restart
+        rds.REPLY_DISCHARGE_SHADOW = True
+        FAREWELL = "渡 — I'm going to stop things here for a while. Rest now; I'll carry on from here when I'm back."
+        st = mkstate("The kettle is on the left shelf.", cid="d1"); st.raw_input = "where is the kettle"
+        pd = rds.predict(st, mkassess("THINK", .75, .8))
+        check(Path(rds._PENDING_FILE).exists(), "[8] pending prediction persisted to the sandbox file")
+        n0 = sum(1 for _ in _real_open(shadow, encoding="utf-8"))
+        check(rds.resolve(FAREWELL, cycle_id="d2", background=False) is None and rds._PENDING is pd
+              and Path(rds._PENDING_FILE).exists(), "[8] stop message: no row, pending kept in memory and on disk")
+        fst = mkstate("Rest well.", cid="d2"); fst.raw_input = FAREWELL
+        check(rds.predict(fst, mkassess("THINK", .75, .8)) is None and rds._PENDING is pd,
+              "[8] the reply to the stop message does not replace the pending prediction")
+        check(sum(1 for _ in _real_open(shadow, encoding="utf-8")) == n0, "[8] no row written for the stop message")
+        rds._PENDING = None; rds._PENDING_LOADED = False          # simulate a restart
+        rr = rds.resolve("It is the kettle on the left, thanks", cycle_id="d3", background=False)
+        check(rr is not None and rr["pred_cycle_id"] == "d1" and not Path(rds._PENDING_FILE).exists(),
+              "[8] after restart the persisted prediction resolves on the next ordinary human turn; file cleared")
+        rds._PENDING = None; rds._PENDING_LOADED = False
+        check(rds.resolve("anything", cycle_id="d4", background=False) is None, "[8] cleared: nothing to resolve")
+        rds.REPLY_DISCHARGE_SHADOW = False
     finally:
         builtins.open, io.open = _real_open, _real_io_open
         if _orig_obs is not None:

@@ -65,8 +65,12 @@ with isolate(db="empty", also=[(rw, ["_SHADOW"]), (comp, ["_BELIEFS_FILE"]), (pe
         check(Path(getattr(mod, attr)).resolve().is_relative_to(lab.resolve()), f"{mod.__name__}.{attr} redirected into the lab dir")
 
     # ---------------- arm 2: the wager ----------------
-    print("[arm 2] recall-confidence wager, flag OFF (shipped default)")
-    check(rw.RECALL_CONFIDENCE_WAGER is False, "RECALL_CONFIDENCE_WAGER ships False")
+    print("[arm 2] recall-confidence wager, flag forced OFF (kill-switch path)")
+    # J-4172 refresh: D-0495 (travis, 2026-10-28) flipped this flag LIVE, so the shipped default is now True. The OFF path
+    # (the kill-switch and the original shadow behaviour) is still worth pinning, so force the flag False for this arm.
+    check(rw.RECALL_CONFIDENCE_WAGER is True, "RECALL_CONFIDENCE_WAGER ships True (D-0495 live)")
+    _wager_shipped = rw.RECALL_CONFIDENCE_WAGER
+    rw.RECALL_CONFIDENCE_WAGER = False
     check(rw.place(None) is None, "no assessment -> None")
     check(rw.place(assessment("KNOW", 0.95)) is None, "KNOW at 0.95 is not a wager")
     check(rw.place(assessment("SUSPECT", 0.75)) is None, "SUSPECT below the 0.85 bar is not a wager")
@@ -85,7 +89,8 @@ with isolate(db="empty", also=[(rw, ["_SHADOW"]), (comp, ["_BELIEFS_FILE"]), (pe
         b = json.loads(Path(comp._BELIEFS_FILE).read_text(encoding="utf-8"))["factual_recall"]
         check(b["calib_pairs"][-1] == [0.85, 0.5] and b["accuracy"] == 0.5, "factual_recall belief: pair appended, accuracy seeded at 0.50")
         raw = rows(pe._RAW)
-        check(len(raw) == 1 and raw[0]["domain"] == "factual_recall" and raw[0]["large"] is False, "prediction_error raw row, gap 0.35 < 0.40 not large")
+        check(len(raw) == 1 and raw[0]["domain"] == "factual_recall" and raw[0]["large"] is True,
+              "prediction_error raw row, gap 0.35 is large under the graded-loss bar WAGER_LOSS_GAP 0.30 (J-4180 / D-0803; it was 0.40 when written)")
         r = rw.place(assessment("SUSPECT", 0.95), cycle_id="c3", input_type="internal")
         raw = rows(pe._RAW)
         check(len(raw) == 2 and raw[-1]["large"] is True and raw[-1]["gap"] == 0.45, "SUSPECT@0.95: gap 0.45 is large -> contradiction gate path")
@@ -97,7 +102,7 @@ with isolate(db="empty", also=[(rw, ["_SHADOW"]), (comp, ["_BELIEFS_FILE"]), (pe
         st = rw.status()
         check(st["wagers"] == 4 and st["fed"] == 3 and st["large_gap"] == 2, f"status counts wagers/fed/large = {st['wagers']}/{st['fed']}/{st['large_gap']}")
     finally:
-        rw.RECALL_CONFIDENCE_WAGER = False
+        rw.RECALL_CONFIDENCE_WAGER = _wager_shipped
 
     # ---------------- arm 4: the doubt seed ----------------
     print("[arm 4] doubt seed, flag OFF (shipped default)")

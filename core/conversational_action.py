@@ -368,7 +368,7 @@ def resolve_pronoun_objects(text: str) -> str:
     when nothing resolves or on any failure."""
     try:
         from core import ambiguity_window as _aw
-        if getattr(_aw, "AMBIGUITY_PRECISION_FILTER_LIVE", False):   # J-4336: precision filter only, flag-OFF default
+        if getattr(_aw, "AMBIGUITY_PRECISION_FILTER_LIVE", False):   # J-4336: precision filter only, ON per D-1320
             return _aw.resolve_pronoun_objects_filtered(text)
         return _aw.resolve_pronoun_objects_legacy(text)
     except Exception:
@@ -387,6 +387,16 @@ def after_reply(reply_text: str, cycle_id: str = "") -> Optional[list[tuple[str,
         if len(text) < 8:
             return None
         raw_text = text
+        try:   # factory flow M10 (switch `reply_stand_scan`, OFF by default = no-op): queue my reply, whole, for a later shadow stand scan
+            from core import reply_commitment_scan as _rcs
+            _rcs.enqueue(raw_text, cycle_id)
+        except Exception:
+            pass
+        try:   # J-5192 promised-deed SHADOW (D-1098 B): log-only regex pass, no model call, dispatches nothing
+            from core import promised_deed_shadow as _pds
+            _pds.shadow_after_reply(raw_text, cycle_id, _real_location())
+        except Exception:
+            pass
         text = resolve_pronoun_objects(text)
         from core import literal_will as _lw
         loc = _real_location()

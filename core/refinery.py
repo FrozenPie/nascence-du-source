@@ -43,6 +43,7 @@ import logging
 import time
 import uuid
 from pathlib import Path
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.refinery")
 
@@ -66,9 +67,9 @@ MAX_MEMBERS_COOLED_PER_RUN = 200   # 2026-08-19 fix: MAX_CLUSTERS_PER_RUN bounds
                                     # cooled per run (soft: a cluster that crosses the cap still finishes,
                                     # so one legitimately large coherent theme is never truncated mid-cluster).
 FIDELITY_MIN = 0.55             # memory_levels.source_fidelity floor — below = no write, no demote
-MAX_MEMBERS_IN_PROMPT = 8       # newest members shown to the distiller (all get linked/cooled)
+MAX_MEMBERS_IN_PROMPT = 8       # J-5975: refine() no longer cuts to this; kept only for the lab and replay scripts that name it
 
-# Memory Levels Phase 2 (D-0116/J-0410 design, docs/memory_levels_plan.md ~line 565-582) — explicit
+# Memory Levels Phase 2 (D-0116/J-0410 design, docs/plans/memory_levels_plan.md ~line 565-582) — explicit
 # kind-allowlist for the cooling UPDATE below, defense-in-depth rather than a live bug fix. Today the
 # cooling UPDATE relies ENTIRELY on _active_syntheses()'s own source query (origin='subconscious_synthesis'
 # only), which _ORIGIN_KIND (core/memory/store.py) maps unconditionally to kind='self' — so in practice
@@ -130,9 +131,43 @@ SHOWN_GRADE_BUCKETS = ((4, 8), (9, 20), (21, 100), (101, None))   # F-3773's siz
 _HISTORY_LOG = _ROOT / "data" / "refinery_history.jsonl"
 
 
+# Factory flow M18 `first_person` (C-138): the same distil prompt in I / my. Used only while the switch is on.
+_SYSTEM_FIRST_PERSON = (
+    "This is my own consolidating memory. Below are several of my own recurring "
+    "self-observations on one theme, and possibly the standing insight I already hold there. "
+    "Distil them into ONE first-person standing insight (40-90 words): what I keep "
+    "discovering about myself here — the durable shape, not a list. Preserve what is genuinely "
+    "IN the observations; invent nothing; if they disagree, the disagreement IS the insight. "
+    "Output ONLY JSON: {\"insight\": \"...\"}"
+)
+
+
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read at use time; any failure answers False (today's behaviour)."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception as exc:
+        logger.debug("[refinery] flow switch %s unreadable (off): %s", name, exc)
+        return False
+
+
 def _shown_line(text) -> str:
     """The member text exactly as the distil prompt shows it (whitespace collapsed, cut)."""
-    return " ".join(str(text or "").split())[:SHOWN_MEMBER_CHARS]
+    return " ".join(str(text or "").split())
+
+
+def _members_fit(base_urls, member_texts: list, prior_text: str) -> bool:
+    """J-5804: True when every member goes whole into both the writer's window and the 8192-token judge's."""
+    try:
+        from core.model_client import _num_ctx_for
+        urls = [base_urls] if isinstance(base_urls, str) else list(base_urls)
+        ctx = min(_num_ctx_for(urls[0]), 8192)
+        size = len(_SYSTEM) + len(prior_text) + sum(len(_shown_line(t)) + 5 for t in member_texts) + 200
+        return size <= (ctx - 300) * 3
+    except Exception as exc:
+        logger.warning("[refinery] window size unreadable: %s", exc)
+        return False
 
 
 def _fidelity_vs_shown(insight: str, shown: list, prior_text=None):
@@ -149,7 +184,7 @@ def _fidelity_vs_shown(insight: str, shown: list, prior_text=None):
         from core.memory_levels import _norm, _STOP
         pool = [_shown_line(t) for t in (shown or [])]
         if prior_text:
-            pool.append(" ".join(str(prior_text).split())[:SHOWN_PRIOR_CHARS])
+            pool.append(" ".join(str(prior_text).split()))   # J-4961: the prompt shows the standing insight whole
         have = {w for w in re.split(r"[^a-z0-9]+", _norm(" \n ".join(pool))) if w}
         words = {w for w in re.split(r"[^a-z0-9]+", _norm(insight)) if len(w) > 4 and w not in _STOP}
         if not words:
@@ -231,9 +266,9 @@ async def _judge_faithfulness(insight: str, shown: list, prior_text, members_tot
         user = ""
         if prior_text:
             user += ("EARLIER STANDING INSIGHT (the text may build on it):\n  "
-                     f"{' '.join(str(prior_text).split())[:FAITH_PRIOR_CHARS]}\n\n")
+                     f"{' '.join(str(prior_text).split())}\n\n")
         user += "NOTES:\n" + "\n".join(
-            f"  {i}. {' '.join(t.split())[:FAITH_MEMBER_CHARS]}" for i, t in enumerate(shown, 1))
+            f"  {i}. {' '.join(t.split())}" for i, t in enumerate(shown, 1))
         user += f"\n\nTEXT:\n  {' '.join(insight.split())}\n\nIs the TEXT faithful to the NOTES?"
         async with aiohttp.ClientSession() as session:
             v, why, err, el = await _jp._ask(session, url, _FAITH_SYSTEM, user, "supported",
@@ -355,6 +390,10 @@ async def refine(call_json, base_urls) -> dict:
             members_budget += len(members)
         stats["clusters"] = len(clusters)
         stats["skipped_clusters"] = len(all_clusters) - len(clusters)   # honest count of what's left for later runs
+        if _flow_on("refinery_partition"):          # J-5975 (D-1489 part 2): oversize clusters split by relationship
+            from core import refinery_partition as _rp
+            clusters = _rp.expand(clusters, lambda rs: _members_fit(base_urls, [r["content"] or "" for r in rs], ""),
+                                  CLUSTER_SIM, MIN_CLUSTER)
 
         for members in clusters:
             rows = [m[0] for m in members]
@@ -366,18 +405,37 @@ async def refine(call_json, base_urls) -> dict:
                     match = (fid, content)
                     break
             member_texts = [r["content"] or "" for r in rows]
-            shown = member_texts[:MAX_MEMBERS_IN_PROMPT]   # J-3821/D-0725: members are newest-first, so [:N] IS the newest N
+            shown = member_texts
+            batch = None
+            fits = _members_fit(base_urls, member_texts, match[1] if match else "")
+            in_batches = not fits and _flow_on("refinery_batches")   # several calls of whole members
+            if not fits and not in_batches:
+                # J-5975 (D-1489 part 2): never cut to 8. Nothing is written, linked or cooled; the members stay warm.
+                logger.warning("[refinery] cluster of %d members (%d chars) does not fit one window and neither "
+                               "refinery_partition nor refinery_batches splits it; skipped, members stay warm",
+                               len(member_texts), sum(map(len, member_texts)))
+                continue
             user = ""
+            _fp = _flow_on("first_person")      # factory flow M18 (C-138): off = today's wording, unchanged
+            _lin = _flow_on("lineage")          # factory flow M8 (C-137, C-139)
             if match:
-                user += f"THE STANDING INSIGHT HE ALREADY HOLDS HERE:\n  {match[1][:400]}\n\n"
-            user += ("HIS RECURRING SELF-OBSERVATIONS ON THIS THEME"
-                     f" ({len(member_texts)} total, newest shown):\n"
-                     + "\n".join(f"  - {' '.join(t.split())[:220]}" for t in shown)
+                user += (f"THE STANDING INSIGHT I ALREADY HOLD HERE:\n  {match[1]}\n\n" if _fp
+                         else f"THE STANDING INSIGHT HE ALREADY HOLDS HERE:\n  {match[1]}\n\n")
+            user += (("MY RECURRING SELF-OBSERVATIONS ON THIS THEME" if _fp
+                      else "HIS RECURRING SELF-OBSERVATIONS ON THIS THEME")
+                     + f" ({len(member_texts)} total, {'all' if len(shown) == len(member_texts) else 'newest'} shown):\n"
+                     + "\n".join(f"  - {_shown_line(t)}" for t in shown)
                      + "\n\nDistil the standing insight now.")
             try:
-                data = await call_json(base_urls, _SYSTEM, user,
-                                       max_tokens=220, temperature=0.4)
-                insight = str(data.get("insight", "")).strip()
+                if in_batches:
+                    from core import refinery_batches as _rb
+                    batch = await _rb.distil(call_json, base_urls, rows, _SYSTEM_FIRST_PERSON if _fp else _SYSTEM,
+                                             match[1] if match else "", _fp)
+                    insight = batch["insight"] if batch else ""     # None: nothing written, linked or cooled
+                else:
+                    data = await call_json(base_urls, _SYSTEM_FIRST_PERSON if _fp else _SYSTEM, user,
+                                           max_tokens=220, temperature=0.4)
+                    insight = str(data.get("insight", "")).strip()
             except Exception as exc:
                 logger.debug("[refinery] distill call failed: %s", exc)
                 continue
@@ -390,7 +448,8 @@ async def refine(call_json, base_urls) -> dict:
             # below is unchanged whatever it says. After a timeout/http failure no more judge calls this run.
             faith = None
             if verdict and FAITHFULNESS_JUDGE_ON and not _judge_down:
-                faith = await _judge_faithfulness(insight, shown, match[1] if match else None, len(member_texts))
+                faith = (await _rb.judge(batch, len(member_texts)) if batch else
+                         await _judge_faithfulness(insight, shown, match[1] if match else None, len(member_texts)))
                 if faith.get("err") in ("timeout", "http"):
                     _judge_down = True
             # J-3066 phase 0 (SHADOW): the same insight graded against exactly the lines the writer was shown.
@@ -423,12 +482,18 @@ async def refine(call_json, base_urls) -> dict:
             from core.memory.store import _connect, _vec_to_blob
             from core.memory.content_hash import content_hash as _content_hash, has_hash_column as _has_hash_column  # J-3395
             member_ids = [r["fragment_id"] for r in rows]
+            if _lin:
+                # C-137: link, credit and cool only the members the writer was shown; the rest stay warm and
+                # unlinked, so _active_syntheses() offers them again on a later run.
+                member_ids = [r["fragment_id"] for r in rows[:len(shown)]]
             history_row = None
             ivec = _embed(insight)
             with _connect() as conn:
                 if match:
                     prior = conn.execute("SELECT derived_from, content FROM memory_fragments "
                                          "WHERE fragment_id=?", (match[0],)).fetchone()
+                    # R2 #3 (C-139 not built): no separate row is kept for the superseded text. It needed a raw insert
+                    # and an origin no label table knows; the old text stays recoverable from refinery_history.jsonl.
                     # J-3066: the text about to be overwritten (read from the DB, not the run-start copy, so a second
                     # evolve of the same insight in one run still records the true previous text).
                     history_row = {"ts": round(time.time(), 1), "fragment_id": match[0],
@@ -500,6 +565,9 @@ async def refine(call_json, base_urls) -> dict:
                 conn.commit()
             if history_row:
                 _log_history(history_row)       # after the commit: only a write that landed leaves a history row
+            from core import source_record as _srec
+            _srec.fragment(parent_id, member_ids, writer="core.refinery.refine", source_kind="retelling",
+                           confidence=_srec.SURE_GIVEN, text=insight)
             stats["cooled"] += len(member_ids)
             if faith:
                 _log_faithfulness(faith, parent_id, insight, rec, True)

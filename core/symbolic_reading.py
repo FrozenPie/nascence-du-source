@@ -17,11 +17,17 @@ A 2-step TRAIN: the factual gist grounds the symbolic reach (the lens builds on 
 does not free-float). One extra LLM call per chapter-integration; short and cheap.
 """
 from __future__ import annotations
+
 import hashlib
 import json
 import re
 import time
 from pathlib import Path
+from core.text_clip import clip_sentence
+
+# D-1037 (travis, 2026-11-24): lens paused; defeater = a reader beats the 0.15 gap, or a repaired passage-window log
+# reverses the F-3916 null. If neither shows up the lens is archived.
+PAUSED = True
 
 _LOG = Path(__file__).parent.parent / "data" / "symbolic_reading_log.jsonl"
 
@@ -78,7 +84,10 @@ async def read_symbolically(call_json, base_urls, title: str, passage: str, fact
                             note_fragment_id: str = "") -> dict | None:
     """Generate + LOG a symbolic reading of a just-read passage (observe-only; stores nothing, feeds nothing).
     A 2-step train: the factual gist grounds the symbolic reach. Best-effort; never raises into the caller.
-    J-3326: note_fragment_id (optional) links the row to the study note it was read alongside."""
+    J-3326: note_fragment_id (optional) links the row to the study note it was read alongside.
+    D-1037 (travis, 2026-11-24): PAUSED. No model call is made. Set PAUSED = False to resume."""
+    if PAUSED:
+        return None
     _t60 = (title or "")[:60]
     try:
         _now = time.time()
@@ -97,8 +106,8 @@ async def read_symbolically(call_json, base_urls, title: str, passage: str, fact
             "abstract concept — then say in 2-3 sentences what it means here. Find the symbol the PASSAGE "
             "ITSELF suggests; let the material surprise you. "
             "Output ONLY JSON: {\"symbol\": \"a word or two\", \"reading\": \"2-3 sentences\"}")
-    user = (f"What you read ('{title}'):\n{(passage or '')[:2500]}\n\n"
-            f"What you grasped (the factual reading):\n{(factual_gist or '')[:600]}\n\nNow the symbolic reading:")
+    user = (f"What you read ('{title}'):\n{(passage or "")}\n\n" # J-4961: whole units, never a cut
+            f"What you grasped (the factual reading):\n{factual_gist or ''}\n\nNow the symbolic reading:")
     try:
         data = await call_json(base_urls, _sys, user, max_tokens=220, temperature=0.7)
     except Exception:

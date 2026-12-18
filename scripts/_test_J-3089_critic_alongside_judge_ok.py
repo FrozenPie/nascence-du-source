@@ -30,6 +30,7 @@ def check(name, cond):
 tmp = Path(tempfile.mkdtemp(prefix="J3089_"))
 dc._ALONGSIDE = tmp / "critic_shadow_alongside.jsonl"
 dc._SHADOW = tmp / "shadow_integrity.jsonl"
+dc.SHADOW_ALONGSIDE_ON = True   # J-5934: test the logger itself; it ships paused
 
 
 def run_with(call_json_result):

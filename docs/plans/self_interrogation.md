@@ -4,10 +4,10 @@
 
 ```plan-state
 stage: shadow
-phase: Phase 0 shadow observing continuously since 08-18; genuine-rate n now 507 (99.6pct genuine); counterfactual read done (F-0186: 11pct affected) - D-0031's reopen defeater reads as met but not yet acted on (F-2036, J-1493 spawned)
-verified: 2026-11-15
-evidence_read: 2026-08-24
-next: Run the Du-down live-generator replay successor job; D-0396 hold stands
+phase: Phase 0 shadow since 08-18; P-0042 Candidate B live since the 11-28 boot, planted comfort/fear frame gone (F-6622); genuine judge still pegged (110 of 112 True) and no replacement grader passes the control gate (F-4733, F-5767, F-6458); D-0396 hold and DOUBT_SEED off stand
+verified: 2026-12-17
+evidence_read: 2026-12-14
+next: D-1557 (founder): accept the gemma-only two-question grader, keep the two-family bar, or drop the genuine gate; J-2951 and J-3208 wait on it; J-6166 scores the post-11-28 doubt_seed rows
 cluster: 7
 ```
 
@@ -80,7 +80,18 @@ also an unwired shadow instrument hooking the same underlying thought-train life
 plan's mid-train sampling past soft-cap). No conflict today since both are shadow-only and neither
 references the other — but eventual live wiring of both would need explicit ordering between them.
 
-## Current State — verified 2026-11-15
+## Current State — verified 2026-12-17
+
+- **2026-12-17**: J-6166 (F-7342): gemma26 scored all 171 doubt_seed rows; fails mism control at full size (24% vs 15% bar) so not licensed; post-11-28 real-vs-shuf 32% vs 9% (p=0.012), pre-11-28 none. DOUBT_SEED stays off (D-0613, D-0396).
+- **2026-12-15** (F-7264): J-2951 lab (F-7264, grades by model judges on Claude's labels): a two-question grader (what the reflection does to the thought, AND the live genuine question) passes the J-3131 control bar on gemma-4-26b (controls 13/15 and 2/15, fresh set 23/25 and 1/17) and fails on falcon3 (9/15), so the two-family bar is still not met. On the last 100 fires it says genuine 95/100. Nothing wired; judge_off and DOUBT_SEED stay. D-1557 asks whether one family is enough.
+
+- **2026-12-14** (F-7200): J-3450 (F-7200, Claude's grading by model judges): judge read of the doubt_seed topical link done on 171 would_seed rows. At the pre-set 4+ bar no judge shows the reflection on the deliberating question above a shuffled pairing (falcon 3/171 vs 1/171, but falcon misses the own-source control at 74%; gemma-26b passes controls, 4/20 vs 3/20). Post-hoc hint only: a loose (3+) link on rows from 11-28 (11 vs 1). D-0613 and D-0396 unchanged; follow-up J-6166.
+- **2026-11-30** (F-6234): P-0042 Candidate B A/B read (J-5288, F-6234): F-6173's 240 rows at 21 pct genuine was a miscount (190 are skip rows); the true post-11-28 numbers are 50 interrogations, 50 genuine (100 pct) vs 98.8 pct of graded rows before. The judge is still pegged and Candidate B did not cure it; style changed to third-person claim audits, no questions, and both judges ran on hub 11440. J-2951 / J-5040 still stand.
+
+- **2026-11-30** (F-6231): J-3450 offline part: 142 doubt_seed would_seed rows with deliberating_question (14 human turns, 128 internal); lexical topical overlap doubt vs question 26pct vs 18pct shuffled, own source thought 97pct. Weak topical link, supports D-0613 hold. Judge-based read (gemma4/falcon) still owed. D-0396 hold stands.
+- **2026-11-26**: J-2951 2026-11-26: movability grader prompt floors all 30 controls at 2 (0/15 vs 0/15), gate FAIL; no grader passes yet
+
+- **2026-11-20** (F-5168): J-3208 (D-0598 hollow shadow + Lane 1 re-baseline) not started: J-2951 repaired judge has not landed
 - **2026-11-15** (F-4733): J-3131: control-set replay harness built (scripts/si_genuine_control_replay.py, fixture docs/lab/J-3131_data/). Baseline _GRADE_SYSTEM and the J-2951 absolute-score prompt both FAIL the J-2951 acceptance gate on both families.
 
 - **2026-10-16** (F-2873): J-2060/F-2873 (2026-10-16): live qwen3.5:9b generator replay of the open-doubt cup, 20 fires: engaged cup 0/40, shuffled control 0/40, baseline 0/40 (panel judge); restate_sim cup +0.033 over baseline (over 0.02 tolerance). Pre-registered bar NOT met. Reflection-match cross-check not run.
@@ -116,11 +127,10 @@ references the other — but eventual live wiring of both would need explicit or
   and open a `/decide` on reopening D-0031.
 
 ### What we need
-A founder ruling on whether the low (11%) affected-rate itself argues for holding, independent of
-whether the data-volume gate is met (J-1493's own question).
+A grader that passes the J-3131 control gate; the live binary judge is pegged.
 
 ### What we're doing next
-J-1493 (needs_input): re-verify the shadow-log counts fresh, then open a `/decide` on reopening D-0031.
+J-2951 (new grader idea), then J-3208; J-3450 judge scoring. D-0396 hold stands (see the plan-state block).
 
 > **History folded** — 2 dated Current State section(s) (2026-08-24 … 2026-08-24) moved to `docs/plan_history/self_interrogation.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py self_interrogation`.
 

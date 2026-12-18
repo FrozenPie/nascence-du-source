@@ -152,10 +152,12 @@ async def hold_up_mirror(call_node_json, urls) -> str | None:
     try:
         from core.memory.store import store_fragment
         from core import mood as _mood
-        store_fragment(content="(the mirror — what the record shows about me) " + seen, layer="episodic",
+        _fid = store_fragment(content="(the mirror — what the record shows about me) " + seen, layer="episodic",
                        relevance=0.85, importance=0.9,
                        keywords=["self", "mirror", "what I actually do", "evidence"], origin="mirror",
                        valence=_mood.current_valence(), felt=_mood.current_felt())
+        from core import source_record as _srec
+        _srec.fragment(_fid, [("record", "self_mirror.mirror_facts")], partial=True)
     except Exception:
         pass
     return seen

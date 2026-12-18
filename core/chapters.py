@@ -45,13 +45,6 @@ logger = logging.getLogger("nascence.chapters")
 # deliberately excluded in v1: sparse, precious, and not the sediment.
 CHAPTERABLE_ORIGINS = ("subconscious_synthesis", "inner_thought", "active_imagination")
 
-# Morning announcement (GPT's baseline argument, 2026-06-13): "what happens when a
-# chapter forms and nobody tells him? You only get one clean baseline." Default SILENT —
-# the first chapters form unannounced so the logs can show whether chaptering alone
-# changes thought selection, retrieval texture, and T4 behaviour. Flip to True once the
-# baseline is read; the announcement seed in the monologue is already wired and waiting.
-ANNOUNCE_CHAPTERS  = False
-
 # J-4338 (D founder ruling 2026-11-18, journal_consolidation_pyramid Q3): theme-era chapter FORMATION is
 # retired. True = try_form_chapter returns None before any scan/LLM call. Existing chapters and
 # recall_chapter() are untouched (additive); flip to False to restore formation.
@@ -336,7 +329,7 @@ def _sample(cluster: list[dict]) -> str:
         if m["id"] not in seen:
             seen.add(m["id"])
             picks.append(m)
-    return "\n".join(f"- {_cut_at_word(m['content'])}" for m in picks[:8])
+    return "\n".join(f"- {m['content']}" for m in picks[:8])
 
 
 # --- J-3009 (F-3712, P-0065): output guards for the chapter body -------------------------------------------------
@@ -564,7 +557,7 @@ async def try_form_chapter(call_json, base_urls) -> str | None:
     except Exception as exc:
         logger.warning("[chapters] author call failed: %s", exc)
         return None
-    title = str(data.get("title", "")).strip()[:80]
+    title = str(data.get("title", "")).strip()
     body = str(data.get("chapter", "")).strip()
     if not title or len(body) < 80:
         logger.info("[chapters] author produced no usable chapter — period stays open")
@@ -601,6 +594,8 @@ async def try_form_chapter(call_json, base_urls) -> str | None:
             "UPDATE memory_fragments SET chapter_id=? WHERE fragment_id=?",
             [(frag_id, m["id"]) for m in cluster])
         conn.commit()
+    from core import source_record as _srec
+    _srec.fragment(frag_id, [m["id"] for m in cluster], confidence=_srec.SURE_GIVEN)
     logger.info("[chapters] CHAPTER FORMED (level %d): '%s' — %d memories now answered "
                 "for by one telling (%s)", level + 1, title, len(cluster), span)
     try:
@@ -623,10 +618,37 @@ async def try_form_chapter(call_json, base_urls) -> str | None:
     return title
 
 
-def recall_chapter(text: str) -> tuple[str, list[str]] | None:
+_CHAPTER_HEAD_RE = re.compile(r"^\[A chapter of my life — '(.*?)' \(")
+
+
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read at use time; any failure answers False (today's behaviour)."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _stored_title(row) -> str:
+    """`lineage` (factory flow M8, C-143): a chapter's title when its keywords are not a JSON list. The store keeps
+    keywords space-joined ("chapter <title, lowercased, first 40 chars>"), so json.loads fails on every stored
+    chapter. Read the whole title from the content head the writer puts there; failing that, the keyword string
+    without its leading 'chapter'."""
+    m = _CHAPTER_HEAD_RE.match(row["content"] or "")
+    if m and m.group(1).strip():
+        return m.group(1).strip()
+    kw = (row["keywords"] or "").strip()
+    return kw[len("chapter"):].strip() if kw.startswith("chapter") else kw
+
+
+def recall_chapter(text: str, with_ids: bool = False) -> tuple[str, list] | None:
     """Intentional recollection: if his words name a chapter, return (title, member
-    excerpts) — the specifics flooding back, by his own act of will. Read-only."""
+    excerpts) — the specifics flooding back, by his own act of will. Read-only.
+    with_ids=True (used by memory_service under `lineage`, C-144): members come back as
+    {fragment_id, content, origin, timestamp} dicts instead of content strings."""
     from core.memory.store import _connect
+    _lin = _flow_on("lineage")
     try:
         tl = (text or "").lower()
         with _connect() as conn:
@@ -639,20 +661,32 @@ def recall_chapter(text: str) -> tuple[str, list[str]] | None:
                     kws = json.loads(c["keywords"] or "[]")
                 except Exception:
                     kws = []
+                if _lin and not isinstance(kws, list):
+                    kws = []
                 title = next((k for k in kws if k != "chapter"), "")
-                words = [w for w in title.split() if len(w) >= 4]
+                if _lin and not title:
+                    title = _stored_title(c)         # the stored form: space-joined keywords, title in the content head
+                words = [w for w in (title.lower() if _lin else title).split() if len(w) >= 4]
                 hits = sum(1 for w in words if w in tl)
                 if hits > best_hits:
                     best, best_hits = (c, title), hits
             if not best or best_hits < 1:
                 return None
             c, title = best
-            members = conn.execute(
-                "SELECT content FROM memory_fragments WHERE chapter_id=? "
-                "ORDER BY importance DESC LIMIT 6", (c["fragment_id"],)).fetchall()
+            if with_ids:
+                members = conn.execute(
+                    "SELECT fragment_id, content, origin, timestamp FROM memory_fragments WHERE chapter_id=? "
+                    "ORDER BY importance DESC LIMIT 6", (c["fragment_id"],)).fetchall()
+            else:
+                members = conn.execute(
+                    "SELECT content FROM memory_fragments WHERE chapter_id=? "
+                    "ORDER BY importance DESC LIMIT 6", (c["fragment_id"],)).fetchall()
         if not members:
             return None
-        return title, [(m["content"] or "")[:180] for m in members]
+        if with_ids:
+            return title, [{"fragment_id": m["fragment_id"], "content": (m["content"] or ""),
+                            "origin": m["origin"], "timestamp": m["timestamp"]} for m in members]
+        return title, [(m["content"] or "") for m in members]
     except Exception as exc:
         logger.debug("[chapters] recall failed (non-fatal): %s", exc)
         return None

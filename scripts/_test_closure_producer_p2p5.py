@@ -21,9 +21,14 @@ except Exception:
 import numpy as np  # noqa: E402
 
 import core  # noqa: E402
+# 2026-12-09: written for switches-off behaviour; the live data/flow_switches.json must not change the answer.
+from core import flow_switch as _fs  # noqa: E402
+_fs._SWITCH_F = __import__('pathlib').Path(__import__('tempfile').gettempdir()) / 'no_flow_switches.json'
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 from core import profile, frontier, lookup_attach, closure_gate, satisfaction  # noqa: E402
 from core import closure as cl, follow_line as fl, coupling_rides as cr, goal_offer, curiosity_progress  # noqa: E402
+fl.FOLLOW_LINE_OFFLOAD = False   # J-4891: this script reads line state straight after each write, so it runs the inline
+                                 # path; the off-thread path (the live default since J-4891) is tests/test_j4654_frontier_lock.py
 from core.memory import store as mem_store  # noqa: E402
 
 _tmp = Path(tempfile.mkdtemp(prefix="closure_producer_p2p5_"))
@@ -189,7 +194,7 @@ check("enforce + gate yes (line): resolved, how=line, gate stamped yes, finding 
 check("the judge was asked once and saw the whole question and the whole return",
       len(judge_calls) == n_j + 1 and "Where do swifts sleep at night?" in judge_calls[-1][1]
       and "swifts sleep on the wing, high up." in judge_calls[-1][1])
-check("line arm wrote its memory as before", (out["closure"] or {}).get("compose_how") == "ok" and len(live_writes) == 1)
+check("line arm wrote its memory as before", (out["closure"] or {}).get("compose_how") == "skipped-observer" and len(live_writes) == 1)
 g = jl(closure_gate._LOG)
 check("gate row logged (trigger settled, action resolved)",
       len(g) == 1 and g[0]["trigger"] == "settled" and g[0]["verdict"] == "yes" and g[0]["action"] == "resolved" and g[0]["how"] == "line")
@@ -437,13 +442,13 @@ goal_offer.set_down_path = lambda: _tmp / "goal_set_down.json"
 goal_offer.set_down_log_path = lambda: _tmp / "logs" / "goal_set_down.jsonl"
 JUDGE["d"] = {"verdict": True, "how": "agreed", "why": "genuine"}
 row = asyncio.run(goal_offer._set_down({"id": "question:d2", "text": Q_W},
-                                       "I got as far as the colour of the patch and what it is for is still open to me.", "t", "c"))
+                                       "I got as far as the colour of the warbler patch and what it is for is still open to me.", "t", "c"))
 check("the live Layered Goals set-down of a question marks the frontier entry set_down",
       row["accepted"] is True and row.get("frontier_set_down") is True and load()["d2"]["status"] == "set_down")
 goal_offer.SET_DOWN_MARKS_FRONTIER = False
 write_store([q("d3", Q_W)])
 row = asyncio.run(goal_offer._set_down({"id": "question:d3", "text": Q_W},
-                                       "I got as far as the colour of the patch and what it is for is still open to me.", "t", "c"))
+                                       "I got as far as the colour of the warbler patch and what it is for is still open to me.", "t", "c"))
 goal_offer.SET_DOWN_MARKS_FRONTIER = True
 check("SET_DOWN_MARKS_FRONTIER=False: the frontier entry stays open", row["accepted"] is True and load()["d3"]["status"] == "open")
 

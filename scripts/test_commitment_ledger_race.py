@@ -78,6 +78,22 @@ _orig = dict(_DIR=cl._DIR, _LEDGER=cl._LEDGER, _ACTIVE=cl._ACTIVE, _OBSERVED=cl.
 _orig_embed = _store._embed
 _store._embed = lambda text: None   # deterministic "embedding unavailable" -> real Jaccard fallback
 
+# 2026-11-23 (J-4957): scan_shadow also runs the done_when second call (writes core.done_when.SHADOW_LOG) and
+# the commitment second look (a REAL mixtral call via core.model_client.call_node_json, logged to llm_calls.jsonl
+# and thought_station_log.jsonl). Before this the test leaked 3 fixture rows into the live shadow log and spent a
+# real judge call per run. Both are now sandboxed; restored in the final `finally`.
+import core.done_when as _dw
+import core.model_client as _mc
+_orig_dw_log, _orig_cnj = _dw.SHADOW_LOG, _mc.call_node_json
+_dw.SHADOW_LOG = Path(tempfile.mkdtemp(prefix="j1203_dw_")) / "done_when_second_call_shadow.jsonl"
+
+
+async def _no_model(*args, **kwargs):
+    return None
+
+
+_mc.call_node_json = _no_model
+
 
 def _fake_call_json(statement: str, delay: float):
     async def _call(base_urls, system_prompt, user_prompt, **kwargs):
@@ -181,6 +197,9 @@ finally:
     cl._DIR, cl._LEDGER, cl._ACTIVE = _orig["_DIR"], _orig["_LEDGER"], _orig["_ACTIVE"]
     cl._OBSERVED, cl._HOLDRATE_LOG = _orig["_OBSERVED"], _orig["_HOLDRATE_LOG"]
     _store._embed = _orig_embed
+    _mc.call_node_json = _orig_cnj
+    shutil.rmtree(_dw.SHADOW_LOG.parent, ignore_errors=True)
+    _dw.SHADOW_LOG = _orig_dw_log
 
 print()
 if fails:

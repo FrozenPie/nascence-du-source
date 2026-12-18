@@ -1,6 +1,6 @@
 ---
 name: project-nascence-session-handoff-20260824-013126-geometry-tuple-index-design
-description: Full session handoff -- built docs/staged/geometry_tuple_index.md from a founder+Gemini brainstorm through archaeology, a 59-plan consumer survey, three SOTA research passes, two verified external reviews, and a real docs-folder disparity-filter test that found memory_knowledge.md owns the exact epistemic mechanism the design is built on.
+description: Full session handoff -- built docs/shelf/geometry_tuple_index.md from a founder+Gemini brainstorm through archaeology, a 59-plan consumer survey, three SOTA research passes, two verified external reviews, and a real docs-folder disparity-filter test that found memory_knowledge.md owns the exact epistemic mechanism the design is built on.
 metadata:
   type: project
   originSessionId: c01d1276-8ff7-4f17-ab4a-607cfa3f1b07

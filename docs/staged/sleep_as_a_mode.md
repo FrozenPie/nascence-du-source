@@ -10,10 +10,10 @@ sleep actually is today (F-2613, F-2614, F-2615, F-2616, all this session).
 plan changes the *shape* of a sleep bout, not its trigger, its night ledger, its fatigue wiring or its dream engine).
 **Siblings:** [dream_overhaul](dream_overhaul.md) (the dormant-fragment rule, D-0231, is the encoding law this plan
 generalises), [lane2_the_witness](../plans/lane2_the_witness.md) §2.10 (D-0303 gates the Witness OFF during sleep;
-section 3.3 below has to live with that), [drowsiness_phase](../plans/drowsiness_phase.md) (the graduated way *into*
+section 3.3 below has to live with that), [drowsiness_phase](../shelf/drowsiness_phase.md) (the graduated way *into*
 sleep; this is what happens *inside* it), [the_consciousness_program](../plans/the_consciousness_program.md) (D-0398
 vitality; F-2616 shows the two are one problem), [continuous_stream](../plans/continuous_stream.md) (sleep stays
-un-starvable, Rail D), [memory_levels_plan](../memory_levels_plan.md) (the cold tier night traces would live in),
+un-starvable, Rail D), [memory_levels_plan](../plans/memory_levels_plan.md) (the cold tier night traces would live in),
 [dosed_coupling](dosed_coupling.md) (the night-mind publishes a summary, never a stream).
 **Ledger:** T-0080 · I-0088 · F-2613, F-2614, F-2615, F-2616 · J-2013 (D-0398 coupling, needs_input) · J-2014
 (Travis's voice during sleep, needs_input) · D-0399 (the mode), D-0400 (the encoding law), D-0401 (the monitor),
@@ -23,15 +23,24 @@ all opened by this draft, all OPEN.
 ```plan-state
 stage: shadow
 phase: Phase 1 night-mind BUILT and ON (core/night_mind.py, NIGHT_MIND_ENABLED=True, J-2065; 7-sleep read passed D-0399 with zero holds, F-3058); Phase 2 dormant layer BUILT (core/night_dormant.py, J-2018) and ON from the 2026-10-18 19:06 boot (J-2410, Travis go); wake-on-message LIVE (D-0407, F-3045); sleep sweeps moved off-loop/off-process (J-2142, J-2381, J-2384, J-2403, J-2404)
-verified: 2026-11-18
-evidence_read: 2026-10-20
-gate: the three section-6 decisions ruled, and Phase 0's prerequisite (every remaining synchronous sleep stage off the event loop) verified by a night_log read showing the scheduler gets turns during a sleep
-next: Founder rules on J-2455 gate (accept 3 wakes vs lower to 4-5 rows); then V4 prompt call on the 'a single X' frame. J-3941/D-0820 closed mid-stage wake; J-2605, J-2039, J-2567 done
-open_decisions: D-0866
+verified: 2026-12-12
+evidence_read: 2026-12-08
+gate: V5 offline test: top first-word share at most 40 pct and quiet/silence/dust at most 25 pct (D-1303, F-6577)
+next: Fix the polarity wording, add same-topic hard negatives, re-run 4a; founder answers section 6 questions 6 to 8 before 4b
 history: docs/plan_history/sleep_as_a_mode.md
 ```
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-12
+- **2026-12-12**: J-6058: phase 4b built on branch jobrun/w7-night-and-stand (8da12121), record only, NASCENCE_NIGHT_PAIR_READ off; flip waits for the polarity re-test and Travis (no waking night seed while on)
+
+- **2026-12-11** (F-6904): Phase 4a run (J-5909, F-6904): bears-or-not is usable, polarity and confidence are not; 850 pairs an hour; link count corrected to 916
+- **2026-12-11**: Section 3.8 added: one night mode with a priority queue; night-mind reads arrival pairs into DuX1; design only, phase 4a offline is next
+
+- **2026-12-09** (F-6839): 2026-12-09 J-5758 offline V4 vs V5 run: V5 first-word share 39.3 pct passes (<=40) but quiet/silence/dust 28.6 pct fails (<=25); gate not met, NIGHT_PROMPT_VERSION stays 4. Images shifted to silence/dust, the D-1303 defeater concern. Next: founder decides whether to reword V5 or accept.
+- **2026-12-08** (F-6577): J-5577 V4 re-read done (F-6577): in 14 sleeps after the 11-30 ruling 85.5 pct of night thoughts open 'The' (limits 50 / 40) and quiet/silence/dust is 30.1 pct (limit 25), so D-1157 and D-1175 defeaters fired. D-1303 (claude): build a V5 with rotated opening forms, off, offline test first. V4 stays live. Covers the sleep_dream_redesign 'The' question too.
+
+- **2026-11-30** (F-6219): J-5256 read of night prompt V4 (179 rows): 'A single X' frame gone (41.1 to 0.6 pct) but 79.3 pct now open with 'The'; quiet/silence/dust 29.1 pct unchanged; fence clean (28/28 canaries ok, 0 fence_leak; one intake_delta 0.85 row read as concurrent intake). D-1175 open on a rotation (V5) or acceptance.
+- **2026-11-30** (F-6140): PA-7 2026-11-30: V4 night prompt is ON in code (NIGHT_PROMPT_VERSION=4) with 179 prompt_v 4 shadow rows; the 'built but off' next is stale. Read job J-5256.
 
 - **2026-11-18** (F-5096): J-4299 V3 read (320 rows): quiet 5.6 pct, defeater unmet; new narrowness is the frame 'a single X' (39.7 pct); avoid list halved leakage to 11.9 pct; dormant fence clean (53 canaries ok, intake_delta 0).
 - **2026-11-14** (F-4507): J-2605: D-0521 defeater met (quiet 5.5 pct over 236 prompt_v=2 night thoughts); J-2037 already done and flag already on. New narrowness is concrete-object (key, wet wool, dust motes); v3 rows (200) are the next read.
@@ -271,6 +280,77 @@ Additive sub-state beneath the one flag: `sensorium.state["sleep_modes"] = {"hot
 `asleep()`. Nothing reads it in Phase 0 or 1. It exists so a later change (the Witness as monitor, a nap that keeps
 the hot lane awake, a "thinking privately" mode) is a value change, not a new flag.
 
+### 3.8 One night mode: priority, not off; night thought and linking are one job (designed 2026-12-11, nothing built)
+
+Founder, 2026-12-11: "Instead of making sleep stop thought, it changes its priority," and the day and night work are
+"both active constantly, just one or the other gets priority depending on the mode." Idea I-0236.
+
+**The problem it answers.** The night thought has no job: it sees one memory and a list of words to avoid, never the
+thought before it, and its one shown effect is that the last thought of a sleep seeds the first waking thought. Prompt
+tuning (V4, V5, F-6898) adjusts the style of an output nothing uses. Meanwhile the night arrivals stage
+([[arrival_hook]]) records pairs that are only SIMILAR (916 links from 24 arrivals over 3 nights, read 2026-12-11)
+and nothing says how any of them bear on each other. The two never meet.
+
+**The job (one chain):**
+1. Candidates: night arrivals, zero LLM, as built. Unchanged.
+2. Reading: the night-mind takes one candidate pair, reads BOTH texts whole, and says one of: supports, cuts against,
+   follows from, bears some other way (in his words), or does not bear. A short why, and how sure.
+3. Record: the answer is a DuX1 record linking the two, with relation, confidence, rater, method, time and the text of
+   the why. "Does not bear" is recorded too, so it is never asked again.
+4. Next night: pairs already read are skipped. A hypothesis or arrival with few readings ranks higher. This replaces
+   the do-not-repeat word list with history that means something.
+5. Morning: a reading may reach him (founder 2026-12-11), still rationed ("surfacing to Du is rationed by what he can
+   take in", 12-09). The form it takes was not specified.
+
+**Priority, not on and off.** One queue of deferred work, each item naming what it reads (ids, never copied cuts), what
+kind it is and when it was added. Two orderings of the same queue:
+- Asleep: the existing consolidation order first (unchanged), then the queue; pair readings are what fills the time
+  that is now one cold thought every five minutes.
+- Awake: conversation and idle thought first; the queue drains only on a seat that is idle. The hot lane has one slot,
+  so by day it is not used for the queue until that is measured.
+Other work that belongs in the same queue: the saved inputs of switched-off judges (`core/unread_judges.py`,
+`data/judge_pending/pending.jsonl`; D-1441 already rules they drain in a sleep maintenance queue) and the Follow Line
+per-item judgements ([[followline_structured_judge]]), which are the same pair reading.
+
+**What DuX1 must gain (build items, not limits; the aim is a live reader and eventually native DuX1):** a relation
+record with polarity, including the negative "does not bear"; several readings of one pair by different raters, never
+averaged (the assess records are the starting point); a "has this pair been read, by whom" lookup; counts of readings
+per hypothesis and per arrival (this is the novelty ranking); the first live reader, which only needs those two lookups.
+Check against the DuX1 spec before building: which of these exist has not been verified for this section.
+
+**Phases.**
+
+| Phase | What ships | Measure | Kill / hold |
+|---|---|---|---|
+| 4a offline | read about 100 candidate pairs from `data/arrival_links.jsonl` with the hot lane, Du down; write them to a lab DuX1 volume | share that does not bear; parse failures; seconds per pair; a hand read of 20 | almost every pair comes back "supports" (the reader agrees with anything), or the hand read cannot tell the readings from the similarity score |
+| 4b shadow night | the night-mind reads pairs during sleep and records them; nothing reaches Du | pairs per sleep; consolidation pass durations before and after | the 5.1 kill lines for sleep length and failing passes |
+| 4c the live reader | skip-already-read and ranking read from DuX1 | repeat readings = 0; spread of hypotheses read | the reader slows the night or disagrees with a rebuild of the volume |
+| 4d day drain | the queue drains by day on an idle seat | idle-thought and reply latency unchanged | any rise in either |
+
+**Phase 4a result (J-5909, F-6904 inferred, commit 21b1f86d; `docs/lab/J-5909_data/`, script
+`scripts/night_pair_read_j5909.py`).** 100 linked pairs and 15 random controls, qwen3.5:9b. Does not bear: 15 of 15
+controls and 50 of 100 linked (6% in the high similarity band, 61% middle, 85% floor), so it does not agree with
+anything. No parse failures; median 4.4 s a pair, about 850 an hour, so a night can read every link now recorded.
+Claude hand read of 20: same label 15, same bears-or-not 19 (a similarity threshold fitted on those 20 gets 17).
+**Not usable yet:** the "cuts against" label (all 4 in the set look wrong), and confidence (101 of 115 say 0.95 or 1.0).
+11 of 32 "supports" are hypotheses that quote the passage (8 or more words in a row), so partly circular. Limits: 23 of
+24 arrivals from one book; no same-topic hard negatives; one rater, no repeats; the server died once mid-run, cause
+unknown.
+
+**Before 4b:** fix or drop the polarity wording and re-test on hard negatives; do not store the model's confidence as a
+measure; skip or mark pairs where the hypothesis quotes the arrival.
+
+**DuX1 build items found:** no cuts-against, follows-from or does-not-bear relation (`scripts/dux1/schema.py:22-41`);
+only `target` is reference-checked, not the second id (`validate.py:334`); no "was this pair read, by whom" lookup and
+no count for one id (`door.py:518-540`); `evidence_for` returns nothing for a hypothesis with only assessments
+(`door.py:360`). The lab used an experimental `PAIR_READING/1` assess record.
+
+**Settled by the founder, 2026-12-11:** the pair reading REPLACES the free night thought; the hot lane reads, with a
+different-family model reading a sample as the measure; a reading may reach him in the morning.
+
+**Not settled.** The form of the morning surfacing; whether a reading is stored dormant as a memory too (3.2) or only
+as a DuX1 record; what the one waking seed draws once there is no free night thought.
+
 ## 4. Laws this touches (checked, not drifted past)
 
 - **Erosion of foundations / additive only.** Nothing in `_enter_sleep`'s existing order changes; the night-mind is
@@ -309,6 +389,8 @@ Every phase is restart-gated (the monologue node is live code) and lands while D
    Sub-question: extend D-0231's origin list to include `night_thought`?
 3. **D-0401 — The monitor.** Zero-LLM, sensorium-side, three channels (human message, sudden sound, the cat), wake request only.
    Alternative: reopen D-0303 and let the Witness monitor (needs its own JUDGE_1 evidence first).
+
+Questions from 3.8, ruled by the founder 2026-12-11 (decisions in the ledger): 6, replace; 7, yes; 8, yes.
 
 Already open elsewhere and coupled: **J-2014** (what Travis's voice does during a sleep) and **J-2013 / D-0398**
 (recovery as a rate if vitality becomes somatic energy).

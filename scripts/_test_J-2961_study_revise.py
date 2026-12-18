@@ -180,11 +180,11 @@ for needle in ("NEWTHOUGHT", "NEWCONNECT", "NEWQUESTION"):
     check(needle in user, f"new reading's {needle} is sent")
 check("Connects to: Old link to Locke." in user and "Still wondering: Old question?" in user,
       "the existing note's connects_to / question (from its file) are sent")
-# a body above the cap is cut at a boundary, not mid-word
+# a long body is never cut
 big = ("alpha beta gamma. " * 800)
 p = sn._revise_prompt(big, new_reading)
 body_part = p.split("\n\nWHAT I JUST READ")[0] if "\n\nWHAT I JUST READ" in p else p
-check(len(body_part) < len(big) and body_part.rstrip().endswith("."), "an over-cap body is cut at a sentence end")
+check(big in body_part, "a long existing body is sent whole (D-1367)")
 
 # store_note revise branch, cross-session (known_ids empty): old 1 sitting / 2000 chars + new 2 sittings / 900 chars
 r2 = sn.store_note(d, BOOK, revise_target=target, session=[sess("b1", 400), sess("b2", 500)],

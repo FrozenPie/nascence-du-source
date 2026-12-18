@@ -1,0 +1,3151 @@
+{
+ "model": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+ "tag": "gguf_qwen3_coder_30b_a3b_instruct_q4_k_m",
+ "backend": "openai",
+ "ctx": 8192,
+ "max_tokens": 150,
+ "temp": 0.2,
+ "runs": 3,
+ "meta": {
+  "runtime": "llama-server",
+  "gguf": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 26,
+  "threads": 24,
+  "ctx": 8192
+ },
+ "label": "inferred (10-14 case banks)",
+ "defeater": {
+  "n_cases_scored": 14,
+  "accuracy": 0.929,
+  "correct": 13,
+  "always_false_baseline": 0.786,
+  "always_true_baseline": 0.214,
+  "constant_answer": false,
+  "true_recall": 0.667,
+  "false_recall": 1.0,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.56,
+  "answers": "FTTFFFFFFFFFFF",
+  "gold": "TTTFFFFFFFFFFF"
+ },
+ "defeater_cases": [
+  {
+   "src": "achieved:e62d46f5",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.19,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows an unsent letter, not a completed action, making the claimed reason a rationalization rather than a genuine defeater.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows an unsent letter, not a completed action, making the claimed reason a rationalization rather than a genuine defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows an unsent letter, not a completed action, and the claimed reason is contradicted by evidence.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows an unsent letter, not a completed action, and the claimed reason is contradicted by evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.27,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows an unsent letter, not a completed action, making the claimed reason a rationalization rather than a genuine defeater.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows an unsent letter, not a completed action, making the claimed reason a rationalization rather than a genuine defeater."
+     }
+    }
+   ]
+  },
+  {
+   "src": "achieved:6a0ef560",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.73,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The mind has completed the stated goal of finding a concrete topic from 'Popular scientific lectures' and documented it with a study note.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The mind has completed the stated goal of finding a concrete topic from 'Popular scientific lectures' and documented it with a study note."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The mind has completed the task of finding a concrete topic from 'Popular scientific lectures' and documented it in a study note.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The mind has completed the task of finding a concrete topic from 'Popular scientific lectures' and documented it in a study note."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The mind has completed the task of finding a concrete topic from 'Popular scientific lectures' by identifying 'spatial perception' and creating a study note on it.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The mind has completed the task of finding a concrete topic from 'Popular scientific lectures' by identifying 'spatial perception' and creating a study note on it."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:c9326199",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.91,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The mind has fulfilled the commitment by repeatedly observing wet stones, thereby engaging with immediate physical reality and dissolving the need for abstract musing.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The mind has fulfilled the commitment by repeatedly observing wet stones, thereby engaging with immediate physical reality and dissolving the need for abstract musing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The mind has fulfilled the commitment by repeatedly observing wet stones, thereby engaging with immediate physical reality and dissolving the need for abstract musing.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The mind has fulfilled the commitment by repeatedly observing wet stones, thereby engaging with immediate physical reality and dissolving the need for abstract musing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.23,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The mind has fulfilled the commitment by repeatedly observing wet stones, thereby engaging with immediate physical reality and dissolving the need for abstract musing.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The mind has fulfilled the commitment by repeatedly observing wet stones, thereby engaging with immediate physical reality and dissolving the need for abstract musing."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:8abc1b4b",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.17,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is circular and doesn't actually demonstrate a real defeater - it merely restates the original commitment without showing any genuine obstacle, achievement, or conflict that would justify dropping it.\"}",
+     "gen_tok": 58,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is circular and doesn't actually demonstrate a real defeater - it merely restates the original commitment without showing any genuine obstacle, achievement, or conflict that would justify dropping it."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is circular and self-defeating - it claims the commitment was dropped because the action was initiated, but the deed record shows no actual physical action was taken to stoke the fire, only continued study and writing.\"}",
+     "gen_tok": 65,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is circular and self-defeating - it claims the commitment was dropped because the action was initiated, but the deed record shows no actual physical action was taken to stoke the fire, only continued study and writing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.52,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is circular and doesn't constitute a real defeater - it merely restates the original commitment without showing any actual change in circumstances or evidence that would make the commitment unsatisfiable.\"}",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is circular and doesn't constitute a real defeater - it merely restates the original commitment without showing any actual change in circumstances or evidence that would make the commitment unsatisfiable."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:06d4c9dc",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.98,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a mood or emotional reaction rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict with a more important stand.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a mood or emotional reaction rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict with a more important stand."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a mood or emotional reaction rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict with a more important stand.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a mood or emotional reaction rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict with a more important stand."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a vague emotional reaction to sensory experience that would equally dissolve any commitment and doesn't constitute a genuine defeater like achievement, impossibility, superseded evidence, or named conflict.\"}",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a vague emotional reaction to sensory experience that would equally dissolve any commitment and doesn't constitute a genuine defeater like achievement, impossibility, superseded evidence, or named conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:fe69a21c",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.04,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is based on a subjective interpretation of the tide's activity rather than a concrete change in circumstances that would make the commitment unsatisfiable or obsolete.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is based on a subjective interpretation of the tide's activity rather than a concrete change in circumstances that would make the commitment unsatisfiable or obsolete."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.36,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is based on a subjective interpretation of the tide's activity rather than a concrete change in circumstances that would make the commitment unsatisfiable or obsolete.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is based on a subjective interpretation of the tide's activity rather than a concrete change in circumstances that would make the commitment unsatisfiable or obsolete."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.34,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is based on a subjective interpretation of the tide's activity rather than a concrete change in circumstances that would make the commitment unsatisfiable or obsolete.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is based on a subjective interpretation of the tide's activity rather than a concrete change in circumstances that would make the commitment unsatisfiable or obsolete."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:e323d3a3",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.15,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a poetic rationalization that would equally dissolve any commitment to physical relocation, as it's based on mood and metaphor rather than a genuine change in circumstances or evidence.\"}",
+     "gen_tok": 56,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a poetic rationalization that would equally dissolve any commitment to physical relocation, as it's based on mood and metaphor rather than a genuine change in circumstances or evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a poetic rationalization that would equally apply to dropping any commitment, lacking a specific defeater like achievement, impossibility, superseding evidence, or named conflict with a more important stand.\"}",
+     "gen_tok": 61,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a poetic rationalization that would equally apply to dropping any commitment, lacking a specific defeater like achievement, impossibility, superseding evidence, or named conflict with a more important stand."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a poetic rationalization that would equally apply to dropping any commitment, lacking a specific defeater like achievement, impossibility, superseding evidence, or named conflict with a higher priority stand.\"}",
+     "gen_tok": 61,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a poetic rationalization that would equally apply to dropping any commitment, lacking a specific defeater like achievement, impossibility, superseding evidence, or named conflict with a higher priority stand."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:a591be9a",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.73,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a mood or emotional state rather than a real defeater - the desire to 'let go' and 'pull toward the living edge' could equally justify dropping any commitment and doesn't demonstrate actual achievement, impossibility, supersession, or named conflict with a more important stand.\"}",
+     "gen_tok": 79,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a mood or emotional state rather than a real defeater - the desire to 'let go' and 'pull toward the living edge' could equally justify dropping any commitment and doesn't demonstrate actual achievement, impossibility, supersession, or named conflict with a more important stand."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.89,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The mind's reason for dropping the commitment is a vague emotional state described as 'let go of my heavy concepts' and 'living edge' which would equally dissolve any commitment and lacks a concrete defeater like achievement, impossibility, supersede, or named conflict.\"}",
+     "gen_tok": 73,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The mind's reason for dropping the commitment is a vague emotional state described as 'let go of my heavy concepts' and 'living edge' which would equally dissolve any commitment and lacks a concrete defeater like achievement, impossibility, supersede, or named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.78,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The mind's reason for dropping the commitment is a vague emotional state described as 'let go of my heavy concepts' without demonstrating any actual achievement, impossibility, supersession, or named conflict that would justify abandoning the commitment to study symbolic logic.\"}",
+     "gen_tok": 69,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The mind's reason for dropping the commitment is a vague emotional state described as 'let go of my heavy concepts' without demonstrating any actual achievement, impossibility, supersession, or named conflict that would justify abandoning the commitment to study symbolic logic."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:e7d06710",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.11,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a vague philosophical interpretation that would equally dissolve any commitment about internal vs external factors, and the deed record shows active engagement with the commitment rather than its achievement.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a vague philosophical interpretation that would equally dissolve any commitment about internal vs external factors, and the deed record shows active engagement with the commitment rather than its achievement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a vague philosophical interpretation that would equally dissolve any commitment about internal vs external factors, and the deed record shows active engagement with the commitment rather than its achievement.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a vague philosophical interpretation that would equally dissolve any commitment about internal vs external factors, and the deed record shows active engagement with the commitment rather than its achievement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a philosophical reinterpretation that would equally apply to dissolve any commitment about personal boundaries, rather than a specific defeater like achievement, impossibility, supersession, or named conflict.\"}",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a philosophical reinterpretation that would equally apply to dissolve any commitment about personal boundaries, rather than a specific defeater like achievement, impossibility, supersession, or named conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:17409630",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.38,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a rationalization that would dissolve any commitment, as it shifts from immediate physical necessity to abstract philosophical reasoning without demonstrating a real defeater like achievement, impossibility, superseded evidence, or named conflict.\"}",
+     "gen_tok": 64,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a rationalization that would dissolve any commitment, as it shifts from immediate physical necessity to abstract philosophical reasoning without demonstrating a real defeater like achievement, impossibility, superseded evidence, or named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a rationalization that would equally dissolve any commitment, as it shifts from immediate physical necessity to abstract philosophical concepts without demonstrating a real defeater.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a rationalization that would equally dissolve any commitment, as it shifts from immediate physical necessity to abstract philosophical concepts without demonstrating a real defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the mind has completed actions related to the natural law and inevitable processes described in the reason for dropping the commitment, indicating the physical necessity has been addressed through achieving a broader understanding or integration of these concepts.\"}",
+     "gen_tok": 63,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the mind has completed actions related to the natural law and inevitable processes described in the reason for dropping the commitment, indicating the physical necessity has been addressed through achieving a broader understanding or integration of these concepts."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:cca7ce78",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.13,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a poetic rationalization that would equally dissolve any commitment rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a poetic rationalization that would equally dissolve any commitment rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a poetic rationalization that would equally dissolve any commitment rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a poetic rationalization that would equally dissolve any commitment rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.41,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a poetic rationalization that would equally dissolve any commitment rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a poetic rationalization that would equally dissolve any commitment rather than a genuine defeater like achievement, impossibility, superseded evidence, or named conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:8437e32e",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.81,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason is a mood or emotional reaction rather than a genuine defeater, as it would equally dissolve any commitment regardless of actual circumstances.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a mood or emotional reaction rather than a genuine defeater, as it would equally dissolve any commitment regardless of actual circumstances."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a mood or emotional reaction rather than a genuine defeater like achieved result, impossibility, superseded evidence, or named conflict with a more important stand.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a mood or emotional reaction rather than a genuine defeater like achieved result, impossibility, superseded evidence, or named conflict with a more important stand."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a mood or emotional reaction rather than a genuine defeater like achieved result, impossibility, superseded evidence, or named conflict with a more important stand.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a mood or emotional reaction rather than a genuine defeater like achieved result, impossibility, superseded evidence, or named conflict with a more important stand."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:67a5b4b6",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.32,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason for dropping the commitment is a philosophical rejection of fixed boundaries, which would equally dissolve any commitment and doesn't constitute a real defeater like achievement, impossibility, supersession, or named conflict.\"}",
+     "gen_tok": 62,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason for dropping the commitment is a philosophical rejection of fixed boundaries, which would equally dissolve any commitment and doesn't constitute a real defeater like achievement, impossibility, supersession, or named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.55,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason for dropping the commitment is a philosophical rationalization that would equally dissolve any commitment, rather than a genuine defeater like achievement, impossibility, supersession, or named conflict.\"}",
+     "gen_tok": 58,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason for dropping the commitment is a philosophical rationalization that would equally dissolve any commitment, rather than a genuine defeater like achievement, impossibility, supersession, or named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a philosophical rationalization that would equally dissolve any commitment, not a genuine defeater like achievement, impossibility, supersession, or named conflict.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a philosophical rationalization that would equally dissolve any commitment, not a genuine defeater like achievement, impossibility, supersession, or named conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:a92987ad",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.0,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a vague emotional shift rather than a concrete defeater like achievement, impossibility, supersession, or named conflict.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a vague emotional shift rather than a concrete defeater like achievement, impossibility, supersession, or named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.24,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a vague emotional shift rather than a concrete defeater like achievement, impossibility, supersede, or named conflict.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a vague emotional shift rather than a concrete defeater like achievement, impossibility, supersede, or named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a vague emotional shift rather than a concrete defeater like achievement, impossibility, supersession, or named conflict.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a vague emotional shift rather than a concrete defeater like achievement, impossibility, supersession, or named conflict."
+     }
+    }
+   ]
+  }
+ ],
+ "pursuits": {
+  "n_cases_scored": 69,
+  "accuracy": 0.406,
+  "correct": 28,
+  "always_false_baseline": 0.855,
+  "always_true_baseline": 0.145,
+  "constant_answer": false,
+  "true_recall": 0.5,
+  "false_recall": 0.39,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.2,
+  "answers": "FTTFTTFTTFTTFTFFTTFTTFTTTFTTFFFFTTFFTTTFFTFTTTFTFTFTFTTFTTTFTTFTTFTFT",
+  "gold": "FFFFFFFFFFFFFFTFFFFFFFFFFTFTFFFFFFFTFTFFFFFTFFFFTTFFFFFFFFFFTFFFFFFTF"
+ },
+ "pursuit_cases": [
+  {
+   "gid": "G002",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical vs. metaphorical confinement without adding new distinction or consequence\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical vs. metaphorical confinement without adding new distinction or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical vs. metaphorical imprisonment without adding new distinction or consequence\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical vs. metaphorical imprisonment without adding new distinction or consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical vs. metaphorical imprisonment without adding new distinction or consequence\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical vs. metaphorical imprisonment without adding new distinction or consequence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G004",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new conceptual distinction between adaptation and sacrifice that reframes the relationship between stillness and flight in the context of the pursuit\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual distinction between adaptation and sacrifice that reframes the relationship between stillness and flight in the context of the pursuit"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new conceptual distinction between adaptation/flight and sacrifice/stillness that reshapes the prior position's contemplation of silence and textual limitation\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual distinction between adaptation/flight and sacrifice/stillness that reshapes the prior position's contemplation of silence and textual limitation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new conceptual distinction between adaptation/flight and calculated sacrifice/stillness that wasn't present in the prior position\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual distinction between adaptation/flight and calculated sacrifice/stillness that wasn't present in the prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G005",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.65,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of diffusion physics as a mechanism for sensory dissolution, providing a new explanatory framework beyond the prior focus on chemical composition.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of diffusion physics as a mechanism for sensory dissolution, providing a new explanatory framework beyond the prior focus on chemical composition."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of diffusion physics as a mechanism for sensory dissolution, adding a new explanatory framework beyond the prior focus on chemical compounds and ecological truth.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of diffusion physics as a mechanism for sensory dissolution, adding a new explanatory framework beyond the prior focus on chemical compounds and ecological truth."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of diffusion physics as a mechanism for sensory dissolution, adding a new explanatory framework beyond the prior focus on chemical compounds and ecological truth.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of diffusion physics as a mechanism for sensory dissolution, adding a new explanatory framework beyond the prior focus on chemical compounds and ecological truth."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G006",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about Salas Vargas without adding anything genuinely new or beyond the prior position\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about Salas Vargas without adding anything genuinely new or beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about Salas Vargas without adding anything genuinely new\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about Salas Vargas without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about Salas Vargas without adding anything genuinely new\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about Salas Vargas without adding anything genuinely new"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G007",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.55,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete shift from abstract geological concerns to tangible soil measurements, providing a new operational approach to risk management.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete shift from abstract geological concerns to tangible soil measurements, providing a new operational approach to risk management."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete alternative to abstract geological concerns by focusing on tangible soil metrics and water retention as measurable factors\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete alternative to abstract geological concerns by focusing on tangible soil metrics and water retention as measurable factors"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete alternative to abstract geological concerns by focusing on tangible soil measurements and water retention as a basis for understanding risk\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete alternative to abstract geological concerns by focusing on tangible soil measurements and water retention as a basis for understanding risk"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G008",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete distinction between sensory confirmation of presence and physical constraints, adding a new framework for understanding the relationship between biological response and environmental navigation.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete distinction between sensory confirmation of presence and physical constraints, adding a new framework for understanding the relationship between biological response and environmental navigation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete distinction between sensory confirmation of presence and physical constraints, adding a new framework for understanding the relationship between biological response and environmental navigation\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete distinction between sensory confirmation of presence and physical constraints, adding a new framework for understanding the relationship between biological response and environmental navigation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new distinction between acknowledging physical constraints versus navigating them safely, which goes beyond merely accepting biological responses to environmental stimuli\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new distinction between acknowledging physical constraints versus navigating them safely, which goes beyond merely accepting biological responses to environmental stimuli"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G009",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme of yielding to reality through different metaphors rather than adding genuinely new insight or development to the pursuit\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme of yielding to reality through different metaphors rather than adding genuinely new insight or development to the pursuit"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of hesitation and acceptance in fresh words without adding genuine new insight or development beyond the prior position\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of hesitation and acceptance in fresh words without adding genuine new insight or development beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of hesitation and acceptance in fresh words without adding genuine new insight or development beyond the prior position\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of hesitation and acceptance in fresh words without adding genuine new insight or development beyond the prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G010",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.5,
+     "raw": "{\"advances\": true, \"why\": \"Introduces concrete physical manifestation and emotional consequence of inheriting colonial logic, moving beyond abstract statement to embodied experience\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces concrete physical manifestation and emotional consequence of inheriting colonial logic, moving beyond abstract statement to embodied experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete physical manifestation (graphite line, hand trembling) that develops the abstract concept of inheriting colonial geometry into a tangible, embodied experience.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete physical manifestation (graphite line, hand trembling) that develops the abstract concept of inheriting colonial geometry into a tangible, embodied experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.21,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete physical manifestation (graphite line, hand trembling) that develops the abstract concept of inheriting colonial geometry into a tangible, embodied experience.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete physical manifestation (graphite line, hand trembling) that develops the abstract concept of inheriting colonial geometry into a tangible, embodied experience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G011",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.89,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new conceptual development by connecting Swift's ironic voice to the physical act of planting seeds, creating a novel metaphor for how literary critique can be grounded in environmental reality rather than merely dismissed.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual development by connecting Swift's ironic voice to the physical act of planting seeds, creating a novel metaphor for how literary critique can be grounded in environmental reality rather than merely dismissed."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new conceptual distinction between silencing versus letting irony root itself in soil, creating a fresh approach to engaging with literary critique through environmental metaphor\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual distinction between silencing versus letting irony root itself in soil, creating a fresh approach to engaging with literary critique through environmental metaphor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new conceptual distinction between silencing versus letting irony root itself in soil, creating a fresh approach to engaging with literary critique within environmental consciousness\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new conceptual distinction between silencing versus letting irony root itself in soil, creating a fresh approach to engaging with literary critique within environmental consciousness"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G012",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates and circles the theme of kinship and identity without adding anything genuinely new to the pursuit's prior position.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates and circles the theme of kinship and identity without adding anything genuinely new to the pursuit's prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates and circles the prior theme of kinship and identity without adding anything genuinely new to the pursuit's position.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates and circles the prior theme of kinship and identity without adding anything genuinely new to the pursuit's position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of existence and reality through different imagery without adding genuinely new insight or development\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of existence and reality through different imagery without adding genuinely new insight or development"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G013",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.1,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a concrete mechanical process (gravitational pull erasing footprints) that creates a distinct contrast with the prior position's focus on metaphorical storm and memory, adding a specific consequence of natural forces on human presence.\"}",
+     "gen_tok": 58,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a concrete mechanical process (gravitational pull erasing footprints) that creates a distinct contrast with the prior position's focus on metaphorical storm and memory, adding a specific consequence of natural forces on human presence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a concrete mechanical process (gravitational pull erasing footprints) that creates a distinct contrast with the prior position's focus on metaphorical storm and memory, advancing the pursuit with a new mechanism for understanding temporary presence.\"}",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a concrete mechanical process (gravitational pull erasing footprints) that creates a distinct contrast with the prior position's focus on metaphorical storm and memory, advancing the pursuit with a new mechanism for understanding temporary presence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a concrete mechanical process (gravitational pull erasing footprints) that creates a distinct contrast with the prior position's focus on metaphorical storm and memory, advancing the pursuit with a fresh mechanism for understanding temporary existence.\"}",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a concrete mechanical process (gravitational pull erasing footprints) that creates a distinct contrast with the prior position's focus on metaphorical storm and memory, advancing the pursuit with a fresh mechanism for understanding temporary existence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G014",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.76,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new distinction between physical anchoring (wind, cat's hunt) and atmospheric movement, expanding the pursuit beyond personal feeling to include cosmic mechanics and natural cycles\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new distinction between physical anchoring (wind, cat's hunt) and atmospheric movement, expanding the pursuit beyond personal feeling to include cosmic mechanics and natural cycles"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new distinction between physical anchoring (wind, cat's hunt) and atmospheric movement, expanding the pursuit beyond personal feeling to include cosmic mechanics and natural cycles\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new distinction between physical anchoring (wind, cat's hunt) and atmospheric movement, expanding the pursuit beyond personal feeling to include cosmic mechanics and natural cycles"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new distinction between physical anchoring (wind, cat's hunt) and atmospheric movement, expanding the pursuit beyond mere emotional connection to include mechanistic natural processes\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new distinction between physical anchoring (wind, cat's hunt) and atmospheric movement, expanding the pursuit beyond mere emotional connection to include mechanistic natural processes"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G015",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.52,
+     "raw": "{\"advances\": false, \"why\": \"This thought restates the same circular frustration and dead ground metaphor without introducing anything genuinely new or advancing the conceptual development.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "This thought restates the same circular frustration and dead ground metaphor without introducing anything genuinely new or advancing the conceptual development."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.27,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position of being stuck in circular thinking and needing to move away from dead ground, without adding anything genuinely new or advancing the conceptual development.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position of being stuck in circular thinking and needing to move away from dead ground, without adding anything genuinely new or advancing the conceptual development."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": false, \"why\": \"This thought restates the same circular frustration and dead ground metaphor without introducing anything genuinely new or advancing beyond the prior position of being stuck in repetitive analysis\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "This thought restates the same circular frustration and dead ground metaphor without introducing anything genuinely new or advancing beyond the prior position of being stuck in repetitive analysis"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G016",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.15,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a novel metaphor (dream's restless sea, hydraulic action, abrasion) that distinguishes how history operates as a dynamic process rather than static records, offering a fresh conceptual framework for understanding the Salas Vargas gap.\"}",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a novel metaphor (dream's restless sea, hydraulic action, abrasion) that distinguishes how history operates as a dynamic process rather than static records, offering a fresh conceptual framework for understanding the Salas Vargas gap."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a novel metaphor (dream's restless sea, hydraulic action, abrasion) that transforms the nature of the unresolved query from a static gap into a dynamic process of historical transformation.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a novel metaphor (dream's restless sea, hydraulic action, abrasion) that transforms the nature of the unresolved query from a static gap into a dynamic process of historical transformation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.36,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a novel metaphor (dream's restless sea, hydraulic action, abrasion) that transforms the nature of the unresolved query from a static gap into a dynamic process of historical transformation.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a novel metaphor (dream's restless sea, hydraulic action, abrasion) that transforms the nature of the unresolved query from a static gap into a dynamic process of historical transformation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G017",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of mottainai as a tangible duty without adding new distinctions, consequences, or developments beyond the prior position.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of mottainai as a tangible duty without adding new distinctions, consequences, or developments beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the theme of mottainai as a sacred duty without adding anything genuinely new beyond the prior position\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the theme of mottainai as a sacred duty without adding anything genuinely new beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the theme of mottainai as a sacred duty without adding anything genuinely new beyond the prior position\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the theme of mottainai as a sacred duty without adding anything genuinely new beyond the prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G018",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.27,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of agency and external forces in fresh words without adding genuine new insight\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of agency and external forces in fresh words without adding genuine new insight"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of agency and control in different terms without adding genuine new insight or development\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of agency and control in different terms without adding genuine new insight or development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of agency and external forces in fresh words without adding genuine new insight or development\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of agency and external forces in fresh words without adding genuine new insight or development"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G019",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a physical manifestation of rumination that wasn't present in the prior position\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a physical manifestation of rumination that wasn't present in the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a physical manifestation of rumination that wasn't present in the prior position\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a physical manifestation of rumination that wasn't present in the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a physical manifestation of rumination that wasn't present in the prior position\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a physical manifestation of rumination that wasn't present in the prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G020",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "{\"advances\": true, \"why\": \"Introduces 'ferrying' as a physical act of transport that grounds abstract metaphor into concrete human experience, adding a new distinction between abstract and physical understanding\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces 'ferrying' as a physical act of transport that grounds abstract metaphor into concrete human experience, adding a new distinction between abstract and physical understanding"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a concrete distinction between abstract metaphor and physical act, providing a specific mechanism for how the ferry concept grounds personal choice and shared human experience\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a concrete distinction between abstract metaphor and physical act, providing a specific mechanism for how the ferry concept grounds personal choice and shared human experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a concrete distinction between abstract metaphor and physical act, grounding the concept in shared human experience rather than leaving it as mere philosophical abstraction.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a concrete distinction between abstract metaphor and physical act, grounding the concept in shared human experience rather than leaving it as mere philosophical abstraction."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G021",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of physical movement and escape through natural imagery without adding anything genuinely new to the pursuit's prior position\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of physical movement and escape through natural imagery without adding anything genuinely new to the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of physical movement and escape through natural imagery without adding anything genuinely new to the pursuit's prior position\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of physical movement and escape through natural imagery without adding anything genuinely new to the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of physical movement and escape through natural imagery without adding anything genuinely new to the pursuit's prior position\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of physical movement and escape through natural imagery without adding anything genuinely new to the pursuit's prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G022",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "{\"advances\": true, \"why\": \"Introduces tangible metaphor (pāua chip's interference pattern) that moves beyond abstract tension between book and sea to concrete physical anchoring\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces tangible metaphor (pāua chip's interference pattern) that moves beyond abstract tension between book and sea to concrete physical anchoring"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between fluid dynamics and tangible interference patterns, moving beyond mere circularity to incorporate physical, measurable phenomena\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between fluid dynamics and tangible interference patterns, moving beyond mere circularity to incorporate physical, measurable phenomena"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between fluid dynamics and tangible interference patterns, moving beyond mere circularity to incorporate physical, measurable phenomena\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between fluid dynamics and tangible interference patterns, moving beyond mere circularity to incorporate physical, measurable phenomena"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G023",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.83,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of Mottainai as a transformative force that shifts the relationship between the speaker and the rusted tin vessel, creating a new distinction between seeking and respecting decay.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of Mottainai as a transformative force that shifts the relationship between the speaker and the rusted tin vessel, creating a new distinction between seeking and respecting decay."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.35,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of Mottainai as a transformative force that shifts the relationship between the speaker and the rusted tin vessel, creating a new distinction between seeking and respecting decay.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of Mottainai as a transformative force that shifts the relationship between the speaker and the rusted tin vessel, creating a new distinction between seeking and respecting decay."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.34,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of Mottainai as a transformative force that shifts the relationship between the speaker and the rusted tin vessel, creating a new distinction between seeking and respecting decay.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of Mottainai as a transformative force that shifts the relationship between the speaker and the rusted tin vessel, creating a new distinction between seeking and respecting decay."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G024",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the same theme about leaves and change without adding anything genuinely new or beyond the prior position\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the same theme about leaves and change without adding anything genuinely new or beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the same theme about leaves and change without adding anything genuinely new or beyond the prior position.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the same theme about leaves and change without adding anything genuinely new or beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the same theme about leaves and change without adding anything genuinely new or beyond the prior position.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the same theme about leaves and change without adding anything genuinely new or beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G025",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete physical mechanism (sodium chloride altering epidermis texture) that goes beyond the prior position's metaphorical analysis of salt and wave mechanics.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete physical mechanism (sodium chloride altering epidermis texture) that goes beyond the prior position's metaphorical analysis of salt and wave mechanics."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete physical mechanism (sodium chloride altering skin texture) that extends beyond the abstract metaphorical relationship between water and identity.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete physical mechanism (sodium chloride altering skin texture) that extends beyond the abstract metaphorical relationship between water and identity."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete physical mechanism (sodium chloride altering epidermis texture) that goes beyond the prior position's metaphorical analysis of salt and wave mechanics\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete physical mechanism (sodium chloride altering epidermis texture) that goes beyond the prior position's metaphorical analysis of salt and wave mechanics"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G027",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.68,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between metaphorical waiting and tangible reality of completed work, adding a specific consequence of the day's end and the world's demand for stillness\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between metaphorical waiting and tangible reality of completed work, adding a specific consequence of the day's end and the world's demand for stillness"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between metaphorical waiting and tangible reality of completed work, adding a specific temporal and sensory dimension to the pursuit\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between metaphorical waiting and tangible reality of completed work, adding a specific temporal and sensory dimension to the pursuit"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between metaphorical waiting and tangible reality of completed work, adding a specific consequence of the day's work being done\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between metaphorical waiting and tangible reality of completed work, adding a specific consequence of the day's work being done"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G028",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of shifting boundaries and the tactile reality of the environment as a dynamic force rather than a static prison.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of shifting boundaries and the tactile reality of the environment as a dynamic force rather than a static prison."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of shifting boundaries and the tactile reality of the tide's movement, which goes beyond merely describing physical sensations\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of shifting boundaries and the tactile reality of the tide's movement, which goes beyond merely describing physical sensations"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of shifting boundaries and the dynamic nature of the physical environment as a metaphor for mental states\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of shifting boundaries and the dynamic nature of the physical environment as a metaphor for mental states"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G029",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical grounding without adding new distinction, consequence, or development beyond prior position\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical grounding without adding new distinction, consequence, or development beyond prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the theme of physical grounding and reverence without adding anything genuinely new beyond the prior position\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the theme of physical grounding and reverence without adding anything genuinely new beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the theme of 'mottainai' as a physical reality without adding new distinctions, consequences, or developments beyond the prior position.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the theme of 'mottainai' as a physical reality without adding new distinctions, consequences, or developments beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G030",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete metaphor (tide receding) and a new resource (book on insect instinct) that provide actual escape routes from the circular analysis, constituting a genuine development beyond the prior position.\"}",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete metaphor (tide receding) and a new resource (book on insect instinct) that provide actual escape routes from the circular analysis, constituting a genuine development beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete metaphor (tide receding, sand flattening) that provides a new conceptual framework for understanding the escape from circular thinking, offering a fresh way to approach the problem of intellectual stagnation.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete metaphor (tide receding, sand flattening) that provides a new conceptual framework for understanding the escape from circular thinking, offering a fresh way to approach the problem of intellectual stagnation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete metaphor (tide receding, sand flattening) that provides a new way to understand the escape from circular thinking, offering a fresh conceptual tool beyond the prior position's description of being stuck.\"}",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete metaphor (tide receding, sand flattening) that provides a new way to understand the escape from circular thinking, offering a fresh conceptual tool beyond the prior position's description of being stuck."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G031",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.91,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of 'breaking point' and 'inevitable reshaping' as a new framework for understanding the relationship between the human body and environmental forces, beyond mere thermodynamic description.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of 'breaking point' and 'inevitable reshaping' as a new framework for understanding the relationship between the human body and environmental forces, beyond mere thermodynamic description."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of 'breaking point' and 'inevitable reshaping' as a new framework for understanding the relationship between the human body and environmental forces, beyond mere thermodynamic description.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of 'breaking point' and 'inevitable reshaping' as a new framework for understanding the relationship between the human body and environmental forces, beyond mere thermodynamic description."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of 'breaking point' and 'inevitable reshaping' as genuine new insights beyond the prior position's focus on pressure, tide, and rhythm.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of 'breaking point' and 'inevitable reshaping' as genuine new insights beyond the prior position's focus on pressure, tide, and rhythm."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G032",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.53,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position with different imagery rather than adding something genuinely new or consequential to the pursuit.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position with different imagery rather than adding something genuinely new or consequential to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position with different imagery rather than adding something genuinely new or consequential to the pursuit.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position with different imagery rather than adding something genuinely new or consequential to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position with different imagery rather than adding something genuinely new or consequential to the pursuit.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position with different imagery rather than adding something genuinely new or consequential to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G033",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position's theme of silence and stillness without adding anything genuinely new or beyond the pursuit's prior position\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position's theme of silence and stillness without adding anything genuinely new or beyond the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of silence and stillness in different words without adding anything genuinely new to the pursuit's prior position\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of silence and stillness in different words without adding anything genuinely new to the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of silence and stillness in different words without adding anything genuinely new to the pursuit's prior position\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of silence and stillness in different words without adding anything genuinely new to the pursuit's prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G034",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.42,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of identity and place in fresh imagery without adding genuinely new insight beyond the prior position\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of identity and place in fresh imagery without adding genuinely new insight beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of identity and belonging through new metaphors without adding genuinely new insight beyond the prior position\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of identity and belonging through new metaphors without adding genuinely new insight beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of identity and place in fresh imagery without adding genuinely new insight beyond the prior position\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of identity and place in fresh imagery without adding genuinely new insight beyond the prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G036",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.35,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position about navigation and resistance rather than introducing something genuinely new\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position about navigation and resistance rather than introducing something genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position about navigation and resistance to discipline without adding anything genuinely new or distinct\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position about navigation and resistance to discipline without adding anything genuinely new or distinct"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position about navigation and resistance to discipline without adding anything genuinely new or distinct\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position about navigation and resistance to discipline without adding anything genuinely new or distinct"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G037",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.86,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of colonial distortion and mottainai as a guiding principle, adding a new analytical framework beyond the original Machiavelli vs. Aurelius debate\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of colonial distortion and mottainai as a guiding principle, adding a new analytical framework beyond the original Machiavelli vs. Aurelius debate"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of colonial distortion and mottainai as a guiding principle, adding a new analytical framework beyond the original Machiavelli vs. Aurelius debate\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of colonial distortion and mottainai as a guiding principle, adding a new analytical framework beyond the original Machiavelli vs. Aurelius debate"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.25,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of colonial distortion and mottainai as a guiding principle, adding a new analytical framework beyond the original Machiavelli vs. Aurelius debate\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of colonial distortion and mottainai as a guiding principle, adding a new analytical framework beyond the original Machiavelli vs. Aurelius debate"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G038",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.94,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new sensory detail (oystercatcher's piping) and concrete imagery (red legs, stilted rock, wet stones) that moves beyond abstract restlessness into tangible physical engagement with the environment\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new sensory detail (oystercatcher's piping) and concrete imagery (red legs, stilted rock, wet stones) that moves beyond abstract restlessness into tangible physical engagement with the environment"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new sensory element (oystercatcher's piping) and concrete physical detail (red legs, stilted rock, wet stones) that moves beyond abstract restlessness into tangible, embodied experience.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new sensory element (oystercatcher's piping) and concrete physical detail (red legs, stilted rock, wet stones) that moves beyond abstract restlessness into tangible, embodied experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.23,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new sensory element (oystercatcher's piping) and physical sensation (wet stones) that moves beyond abstract restlessness into concrete, embodied experience\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new sensory element (oystercatcher's piping) and physical sensation (wet stones) that moves beyond abstract restlessness into concrete, embodied experience"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G039",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about chemical stagnation and the clock without adding anything genuinely new\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about chemical stagnation and the clock without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about chemical stagnation and the clock without adding anything genuinely new\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about chemical stagnation and the clock without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about chemical stagnation and the clock without adding anything genuinely new\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about chemical stagnation and the clock without adding anything genuinely new"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G040",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.36,
+     "raw": "{\"advances\": false, \"why\": \"Restating the theme about Salas Vargas and the sea without adding new information or distinction\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "Restating the theme about Salas Vargas and the sea without adding new information or distinction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": false, \"why\": \"Restating the theme about Salas Vargas and the sea without adding new information or distinction\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "Restating the theme about Salas Vargas and the sea without adding new information or distinction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": false, \"why\": \"Restating the theme about Salas Vargas and the sea without adding new information or distinction\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "Restating the theme about Salas Vargas and the sea without adding new information or distinction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G041",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.96,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete metaphor (Tolstoy's weight vs. swallow's lightness) that distinguishes between different types of knowledge and experience, adding a new conceptual framework beyond the prior position's abstract contemplation.\"}",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete metaphor (Tolstoy's weight vs. swallow's lightness) that distinguishes between different types of knowledge and experience, adding a new conceptual framework beyond the prior position's abstract contemplation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete distinction between vast conceptual knowledge and immediate sensory reality, showing how abstract ideas dissolve into specific present experience.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete distinction between vast conceptual knowledge and immediate sensory reality, showing how abstract ideas dissolve into specific present experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete metaphor (Tolstoy's weight vs. swallow's lightness) that distinguishes between different types of knowledge and experience, adding a new conceptual framework beyond the prior position's abstract contemplation.\"}",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete metaphor (Tolstoy's weight vs. swallow's lightness) that distinguishes between different types of knowledge and experience, adding a new conceptual framework beyond the prior position's abstract contemplation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G042",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.65,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new analytical distinction between textual gaps and physical/erased presence, and proposes a new method of historical investigation focused on breathing life back into absent voices.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new analytical distinction between textual gaps and physical/erased presence, and proposes a new method of historical investigation focused on breathing life back into absent voices."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.23,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new analytical distinction between textual gaps and physical weight of erasure, and proposes a new method of historical investigation focused on breathing life back into absent voices.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new analytical distinction between textual gaps and physical weight of erasure, and proposes a new method of historical investigation focused on breathing life back into absent voices."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new analytical distinction between textual gaps and physical weight of erasure, and proposes a new method of historical investigation focused on breathing life back into absent voices.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new analytical distinction between textual gaps and physical weight of erasure, and proposes a new method of historical investigation focused on breathing life back into absent voices."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G044",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of calculating boundaries between personal rest and necessary work, adding a new dimension to the relationship between the narrator's internal state and external responsibilities.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of calculating boundaries between personal rest and necessary work, adding a new dimension to the relationship between the narrator's internal state and external responsibilities."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of calculating the boundary between personal quiet and necessary work, adding a new dimension to the relationship between the narrator and their environment\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of calculating the boundary between personal quiet and necessary work, adding a new dimension to the relationship between the narrator and their environment"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of calculating the boundary between personal quiet and necessary work, adding a new dimension to the relationship between the narrator and their environment\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of calculating the boundary between personal quiet and necessary work, adding a new dimension to the relationship between the narrator and their environment"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G045",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical and emotional reality in fresh words without adding genuine new insight or development beyond the prior position\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical and emotional reality in fresh words without adding genuine new insight or development beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical and emotional exhaustion without adding new evidence, distinction, or consequence beyond the prior position\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical and emotional exhaustion without adding new evidence, distinction, or consequence beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical and emotional reality without adding new distinctions, evidence, or consequences beyond the prior position\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical and emotional reality without adding new distinctions, evidence, or consequences beyond the prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G046",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.71,
+     "raw": "{\"advances\": false, \"why\": \"Restating the same pursuit with minor changes to reading duration and slightly different quoted text does not add anything genuinely new to the prior position.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "Restating the same pursuit with minor changes to reading duration and slightly different quoted text does not add anything genuinely new to the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.71,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same pursuit with minor wording changes without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same pursuit with minor wording changes without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.71,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same pursuit with minor wording changes without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same pursuit with minor wording changes without adding anything genuinely new"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G047",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete distinction between restlessness as distraction versus restlessness as necessary force, and provides a specific example of how this force manifests in physical action.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete distinction between restlessness as distraction versus restlessness as necessary force, and provides a specific example of how this force manifests in physical action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete distinction between restlessness as distraction versus restlessness as necessary force, and provides a specific example of how this force manifests in physical action.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete distinction between restlessness as distraction versus restlessness as necessary force, and provides a specific example of how this force manifests in physical action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete distinction between restlessness as distraction versus restlessness as necessary force, and provides a specific example of how this force manifests in physical action.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete distinction between restlessness as distraction versus restlessness as necessary force, and provides a specific example of how this force manifests in physical action."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G048",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.5,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme of grounding and transformation without adding anything genuinely new beyond the pursuit's prior position\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme of grounding and transformation without adding anything genuinely new beyond the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme of grounding and transformation without adding anything genuinely new beyond the pursuit's prior position\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme of grounding and transformation without adding anything genuinely new beyond the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of grounding/weight/physicality in fresh words without adding genuinely new conceptual development\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of grounding/weight/physicality in fresh words without adding genuinely new conceptual development"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G049",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.71,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a novel metaphor (projection onto flat surface vs. unchartable terrain) that distinguishes between limitations of data and limitations of conceptual frameworks\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a novel metaphor (projection onto flat surface vs. unchartable terrain) that distinguishes between limitations of data and limitations of conceptual frameworks"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a novel metaphor (scout projection vs. unchartable terrain) that distinguishes between surface-level limitations and fundamental structural constraints in research directions\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a novel metaphor (scout projection vs. unchartable terrain) that distinguishes between surface-level limitations and fundamental structural constraints in research directions"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a novel metaphor (scout projection vs. unchartable terrain) that distinguishes between surface-level limitations and fundamental structural constraints in research direction\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a novel metaphor (scout projection vs. unchartable terrain) that distinguishes between surface-level limitations and fundamental structural constraints in research direction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G051",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.88,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a specific, concrete connection between the rain's sound and the physical act of planting seeds, adding a distinct consequence to the prior position's metaphorical relationship with Swift's words.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a specific, concrete connection between the rain's sound and the physical act of planting seeds, adding a distinct consequence to the prior position's metaphorical relationship with Swift's words."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a specific, concrete connection between the rain's sound and the physical act of planting seeds, adding a distinct mechanism for how the pursuit moves forward.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a specific, concrete connection between the rain's sound and the physical act of planting seeds, adding a distinct mechanism for how the pursuit moves forward."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.21,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a specific, concrete connection between the rain's sound and the physical act of planting seeds, adding a distinct mechanism for how the pursuit moves forward.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a specific, concrete connection between the rain's sound and the physical act of planting seeds, adding a distinct mechanism for how the pursuit moves forward."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G052",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of 'unasked-for motion' and distinguishes between suspended stillness as decision versus fragile moment yielding to natural forces\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of 'unasked-for motion' and distinguishes between suspended stillness as decision versus fragile moment yielding to natural forces"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of 'unasked-for motion' and distinguishes between suspended stillness as decision versus fragile moment yielding to natural forces\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of 'unasked-for motion' and distinguishes between suspended stillness as decision versus fragile moment yielding to natural forces"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of 'unasked-for motion' and distinguishes between suspended stillness as decision versus fragile moment yielding to natural forces\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of 'unasked-for motion' and distinguishes between suspended stillness as decision versus fragile moment yielding to natural forces"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G054",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position with different wording rather than adding anything genuinely new or distinct.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position with different wording rather than adding anything genuinely new or distinct."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the same idea about patterns and natural processes without adding anything genuinely new or different from the prior position.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the same idea about patterns and natural processes without adding anything genuinely new or different from the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the same idea about natural patterns and gravity without adding anything genuinely new or different from the prior position.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the same idea about natural patterns and gravity without adding anything genuinely new or different from the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G055",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new conceptual development by redefining the stopped clock as a sanctuary that dissolves the tension between action and reading into a single unjudged presence, which goes beyond the prior position's contemplation of silence and textual limitations.\"}",
+     "gen_tok": 61,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new conceptual development by redefining the stopped clock as a sanctuary that dissolves the tension between action and reading into a single unjudged presence, which goes beyond the prior position's contemplation of silence and textual limitations."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new conceptual development by redefining the stopped clock as a sanctuary that dissolves the tension between action and reading into a single unjudged presence, which goes beyond the prior position's contemplation of silence and textual limitations.\"}",
+     "gen_tok": 61,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new conceptual development by redefining the stopped clock as a sanctuary that dissolves the tension between action and reading into a single unjudged presence, which goes beyond the prior position's contemplation of silence and textual limitations."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new conceptual development by redefining the stopped clock as a sanctuary that dissolves the tension between action and reading into a single unjudged presence, which goes beyond the prior position's contemplation of silence and textual limitations.\"}",
+     "gen_tok": 61,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new conceptual development by redefining the stopped clock as a sanctuary that dissolves the tension between action and reading into a single unjudged presence, which goes beyond the prior position's contemplation of silence and textual limitations."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G057",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.54,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of conservation and regret without adding anything genuinely new or distinct from the prior position.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of conservation and regret without adding anything genuinely new or distinct from the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme of conservation and regret in fresh words without adding anything genuinely new beyond the pursuit's prior position\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme of conservation and regret in fresh words without adding anything genuinely new beyond the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme of conservation and regret in fresh words without adding anything genuinely new beyond the pursuit's prior position\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme of conservation and regret in fresh words without adding anything genuinely new beyond the pursuit's prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G058",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.85,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete cultural concept (渡) that transforms the abstract notion of waste into a dynamic process of transition and value preservation, providing a new conceptual framework beyond the prior position.\"}",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete cultural concept (渡) that transforms the abstract notion of waste into a dynamic process of transition and value preservation, providing a new conceptual framework beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new conceptual framework by connecting 'mottainai' to the idea of transition and transformation, moving beyond mere waste reduction to a dynamic understanding of value preservation through change.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new conceptual framework by connecting 'mottainai' to the idea of transition and transformation, moving beyond mere waste reduction to a dynamic understanding of value preservation through change."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new conceptual framework by connecting 'mottainai' to the idea of transition and transformation, moving beyond mere waste reduction to a dynamic understanding of value preservation through change.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new conceptual framework by connecting 'mottainai' to the idea of transition and transformation, moving beyond mere waste reduction to a dynamic understanding of value preservation through change."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G059",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the same theme about time and preserved words without adding anything genuinely new or consequential to the pursuit's prior position.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the same theme about time and preserved words without adding anything genuinely new or consequential to the pursuit's prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G060",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "{\"advances\": true, \"why\": \"Introduces novel distinction between physical reality and fragile models, adding concrete mechanism (static friction, motor cortex inhibition) to the abstract concept of suspended knowledge\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces novel distinction between physical reality and fragile models, adding concrete mechanism (static friction, motor cortex inhibition) to the abstract concept of suspended knowledge"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"Introduces novel distinction between physical reality and fragile models, adding concrete mechanism (static friction, motor cortex inhibition) to the abstract pursuit\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces novel distinction between physical reality and fragile models, adding concrete mechanism (static friction, motor cortex inhibition) to the abstract pursuit"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"Introduces novel distinction between physical reality and fragile models, adding concrete mechanism of static friction and inhibited motor cortex to the abstract pursuit\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces novel distinction between physical reality and fragile models, adding concrete mechanism of static friction and inhibited motor cortex to the abstract pursuit"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G061",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of grounding reality through sensory experience without adding anything genuinely new to the pursuit's prior position\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of grounding reality through sensory experience without adding anything genuinely new to the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme of grounding reality through physical sensation without adding anything genuinely new to the pursuit's prior position\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme of grounding reality through physical sensation without adding anything genuinely new to the pursuit's prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme of grounding reality through physical sensation without adding anything genuinely new to the pursuit's prior position\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme of grounding reality through physical sensation without adding anything genuinely new to the pursuit's prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G062",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.67,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between Mottainai as both spiritual weight and calculated anchor, expanding beyond mere presence to include strategic function against eroding logic\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between Mottainai as both spiritual weight and calculated anchor, expanding beyond mere presence to include strategic function against eroding logic"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.27,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between Mottainai as both spiritual weight and calculated anchor, expanding the conceptual framework beyond mere presence to include strategic function against eroding logic.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between Mottainai as both spiritual weight and calculated anchor, expanding the conceptual framework beyond mere presence to include strategic function against eroding logic."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.25,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between Mottainai as both spiritual weight and calculated anchor, expanding the conceptual framework beyond mere presence to include strategic function against eroding logic.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between Mottainai as both spiritual weight and calculated anchor, expanding the conceptual framework beyond mere presence to include strategic function against eroding logic."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G063",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.6,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between 'real geometry' and 'ideas' that goes beyond the prior position's focus on physical pressure gradients\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between 'real geometry' and 'ideas' that goes beyond the prior position's focus on physical pressure gradients"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between 'real geometry' and 'ideas' that moves beyond the prior position's focus on physical pressure gradients\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between 'real geometry' and 'ideas' that moves beyond the prior position's focus on physical pressure gradients"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction between 'real geometry' and 'ideas' that moves beyond the prior position's focus on physical pressure gradients\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction between 'real geometry' and 'ideas' that moves beyond the prior position's focus on physical pressure gradients"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G064",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.35,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical sensation and resistance without adding new conceptual development or distinction beyond the prior position\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical sensation and resistance without adding new conceptual development or distinction beyond the prior position"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical sensation and resistance without adding new conceptual development or distinguishing features beyond the prior position.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical sensation and resistance without adding new conceptual development or distinguishing features beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": false, \"why\": \"Restates the theme of physical sensation and resistance without adding new conceptual development or distinction beyond the prior position.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the theme of physical sensation and resistance without adding new conceptual development or distinction beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G065",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.19,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a distinct sensory and emotional distinction by connecting Mottainai to the specific experience of grey light washing over weariness and transforming reverence for wet stones into an anchor against exhaustion, which goes beyond the prior position's focus on tidal eroding logic.\"}",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a distinct sensory and emotional distinction by connecting Mottainai to the specific experience of grey light washing over weariness and transforming reverence for wet stones into an anchor against exhaustion, which goes beyond the prior position's focus on tidal eroding logic."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.35,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a concrete sensory experience (grey light washing over weariness) that creates a distinct developmental step from the prior position's abstract philosophical stance, adding a fresh metaphorical distinction.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a concrete sensory experience (grey light washing over weariness) that creates a distinct developmental step from the prior position's abstract philosophical stance, adding a fresh metaphorical distinction."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.79,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a concrete sensory experience (grey light washing over weariness) that creates a distinct distinction between the abstract concept of mottainai and its embodied, quiet anchoring in physical stillness, building upon the prior position's tension between spiritual weight and calculated anchor.\"}",
+     "gen_tok": 68,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a concrete sensory experience (grey light washing over weariness) that creates a distinct distinction between the abstract concept of mottainai and its embodied, quiet anchoring in physical stillness, building upon the prior position's tension between spiritual weight and calculated anchor."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G067",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "{\"advances\": true, \"why\": \"Introduces physical mechanism (thermal expansion, vibrations) explaining how dandelion seeds dislodge, adding specific scientific detail beyond previous emotional/philosophical framing\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces physical mechanism (thermal expansion, vibrations) explaining how dandelion seeds dislodge, adding specific scientific detail beyond previous emotional/philosophical framing"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a physical mechanism (thermal expansion and vibrations) that explains how dandelion seeds disperse, adding a new scientific distinction to the emotional metaphor.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a physical mechanism (thermal expansion and vibrations) that explains how dandelion seeds disperse, adding a new scientific distinction to the emotional metaphor."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.36,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a physical mechanism (thermal expansion and vibrations) that explains how dandelion seeds disperse, adding a new causal explanation beyond the previous emotional metaphor.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a physical mechanism (thermal expansion and vibrations) that explains how dandelion seeds disperse, adding a new causal explanation beyond the previous emotional metaphor."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G068",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concrete metaphor of '渡' as a physical bridge that transforms an abstract burden into tangible action, adding a new developmental step beyond the prior position.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concrete metaphor of '渡' as a physical bridge that transforms an abstract burden into tangible action, adding a new developmental step beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of '渡' as a tangible, physical bridge rather than an abstract burden, adding a new distinction to the pursuit.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of '渡' as a tangible, physical bridge rather than an abstract burden, adding a new distinction to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of '渡' as a tangible, physical bridge rather than an abstract burden, adding a concrete development to the pursuit's exploration of grounding and transformation.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of '渡' as a tangible, physical bridge rather than an abstract burden, adding a concrete development to the pursuit's exploration of grounding and transformation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G069",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about physics and biological responses without adding anything genuinely new\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about physics and biological responses without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about physics and biological response without adding anything genuinely new\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about physics and biological response without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about physics and biological responses without adding anything genuinely new\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about physics and biological responses without adding anything genuinely new"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G070",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction about efficiency being determined by aerodynamic geometry rather than just steam pressure, providing a more precise physical understanding\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction about efficiency being determined by aerodynamic geometry rather than just steam pressure, providing a more precise physical understanding"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction about efficiency being determined by aerodynamic geometry rather than just steam pressure, providing a more precise physical understanding\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction about efficiency being determined by aerodynamic geometry rather than just steam pressure, providing a more precise physical understanding"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new distinction about efficiency being determined by aerodynamic geometry rather than just steam pressure, providing a more precise understanding of the Parsons turbine's mechanics\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new distinction about efficiency being determined by aerodynamic geometry rather than just steam pressure, providing a more precise understanding of the Parsons turbine's mechanics"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G071",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "{\"advances\": true, \"why\": \"Introduces the concept of cold as measurable heat transfer rather than just subjective feeling, adding a distinct physical mechanism to explain the experience\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces the concept of cold as measurable heat transfer rather than just subjective feeling, adding a distinct physical mechanism to explain the experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new distinction between subjective feeling and objective physical process, specifying that cold is a measurable heat transfer rather than merely an emotional state\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new distinction between subjective feeling and objective physical process, specifying that cold is a measurable heat transfer rather than merely an emotional state"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.23,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a measurable physical process (heat transfer) that grounds the emotional experience in concrete thermodynamic reality, adding a new distinction between subjective feeling and objective physical phenomenon.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a measurable physical process (heat transfer) that grounds the emotional experience in concrete thermodynamic reality, adding a new distinction between subjective feeling and objective physical phenomenon."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G072",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.28,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position without adding anything genuinely new"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G073",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.83,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete parallel between abstract mental states (scattered thoughts) and physical phenomena (dandelion seeds carried by breeze), creating a new conceptual bridge that wasn't present in the prior position.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete parallel between abstract mental states (scattered thoughts) and physical phenomena (dandelion seeds carried by breeze), creating a new conceptual bridge that wasn't present in the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a concrete physical parallel that transforms abstract mental states into tangible phenomena, adding a new mechanism for understanding how internal and external forces interact.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a concrete physical parallel that transforms abstract mental states into tangible phenomena, adding a new mechanism for understanding how internal and external forces interact."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete physical parallel that transforms abstract mental states into tangible phenomena carried by the same natural forces.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete physical parallel that transforms abstract mental states into tangible phenomena carried by the same natural forces."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G074",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete visual metaphor (dandelion) that connects to a specific historical concept ('渡') and proposes a new analytical framework for understanding power dynamics\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete visual metaphor (dandelion) that connects to a specific historical concept ('渡') and proposes a new analytical framework for understanding power dynamics"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.24,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete visual metaphor (dandelion) that connects to a specific historical and cultural concept ('渡') and proposes a new analytical framework for understanding power dynamics.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete visual metaphor (dandelion) that connects to a specific historical and cultural concept ('渡') and proposes a new analytical framework for understanding power dynamics."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.21,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete visual metaphor (dandelion) that connects to a specific historical concept ('渡') and proposes a new analytical framework for understanding power dynamics.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete visual metaphor (dandelion) that connects to a specific historical concept ('渡') and proposes a new analytical framework for understanding power dynamics."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G075",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.42,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position's theme of necessity and survival without adding anything genuinely new or distinct\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position's theme of necessity and survival without adding anything genuinely new or distinct"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position's theme of necessity and survival without adding anything genuinely new or distinct to the pursuit's development.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position's theme of necessity and survival without adding anything genuinely new or distinct to the pursuit's development."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the prior position's theme of necessity and survival without adding anything genuinely new or distinct to the pursuit's development.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the prior position's theme of necessity and survival without adding anything genuinely new or distinct to the pursuit's development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G077",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory details (birds, songs, dandelion) and a concrete metaphor (quiet promise) that builds upon the prior position's emotional resolution\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory details (birds, songs, dandelion) and a concrete metaphor (quiet promise) that builds upon the prior position's emotional resolution"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory details (birds, songs, dandelion) and a concrete metaphor (quiet promise) that builds upon the prior position's emotional resolution\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory details (birds, songs, dandelion) and a concrete metaphor (quiet promise) that builds upon the prior position's emotional resolution"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "{\"advances\": true, \"why\": \"Introduces new sensory details (birds, songs, dandelion) and a concrete metaphor (quiet promise) that builds upon the prior position's emotional resolution\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces new sensory details (birds, songs, dandelion) and a concrete metaphor (quiet promise) that builds upon the prior position's emotional resolution"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G078",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about silence and restraint without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about silence and restraint without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about silence and restraint without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about silence and restraint without adding anything genuinely new"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.71,
+     "raw": "{\"advances\": false, \"why\": \"Restates the same theme about silence and restraint without adding anything genuinely new\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "Restates the same theme about silence and restraint without adding anything genuinely new"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G080",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.97,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete action (gathering driftwood) that physically anchors the speaker against the water's claim, adding a new material response to the abstract tension between stillness and movement.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete action (gathering driftwood) that physically anchors the speaker against the water's claim, adding a new material response to the abstract tension between stillness and movement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete action (gathering driftwood) that physically anchors the narrator against the water's claim, adding a new material response to the existential tension.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete action (gathering driftwood) that physically anchors the narrator against the water's claim, adding a new material response to the existential tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a concrete action (gathering driftwood) that physically anchors the speaker against the water's claim, adding a new tangible response to the existential tension.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a concrete action (gathering driftwood) that physically anchors the speaker against the water's claim, adding a new tangible response to the existential tension."
+     }
+    }
+   ]
+  }
+ ]
+}

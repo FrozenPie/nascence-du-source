@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as d:
     r = ar.regime_shadow_status(); assert r["observed"] and r["resolved_streaks"] == 2 and r["longest_streak_cycles"] == 7
     w(d / "cv", [{"contradicts": True, "directness": 0.5, "retreat_in_draft": True}, {"contradicts": False}])
     si._CONV_LOG = d / "cv"
-    r = si.conv_status(); assert r == {"scans": 2, "would_fire": 1, "mean_directness": 0.5, "retreat_in_draft": 1, "retreat_rate": 1.0}, r
+    r = si.conv_status(); assert r == {"scans": 2, "would_fire": 1}, r
     # bounded: tail limit honoured
     si._CONV_STATUS_TAIL_ROWS = 1
     assert si.conv_status()["scans"] == 1

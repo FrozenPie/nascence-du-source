@@ -30,8 +30,7 @@ class SalienceNode(NodeBase):
             "Schema: {\"urgency\": 0.0, \"focus\": [\"term1\", \"term2\"], "
             "\"interrupt\": false, \"reasoning\": \"one sentence\"}\n"
             "urgency: 0.0 = routine, 1.0 = critical. "
-            "Set interrupt=true only when the matter is critical (pre-empts all background processing); "
-            "most cycles are not. "
+            "Set interrupt=true only when the matter is critical (pre-empts all background processing). "
             "focus: 2–4 key terms that should receive the most attention this cycle."
         )
 

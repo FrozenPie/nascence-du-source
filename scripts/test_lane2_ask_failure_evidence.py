@@ -175,7 +175,8 @@ lane2.read_weather = lambda: {"valence": None, "arousal": None, "unresolved": No
 # retry keys are always present on a no-output row now (retried False, rest None).
 lane2.RETRY_ON_EMPTY = False
 RETRY_KEYS = {"retried", "retry_variant", "retry_cause", "retry_gen_s"}
-OLD_SKIP_KEYS = {"ts", "kind", "skip", "model", "seat", "cause", "elapsed_s", "had_percepts"} | RETRY_KEYS
+OLD_SKIP_KEYS = {"ts", "kind", "skip", "model", "seat", "cause", "elapsed_s", "had_percepts",
+                 "tick_ts", "hint"} | RETRY_KEYS   # tick_ts, hint: J-6131
 REPLY_KEYS = {"reply_head", "reply_chars", "eval_count", "prompt_eval_count"}
 PAYLOAD_KEYS = {"payload", "payload_chars"}
 PAYLOAD_CAP = getattr(lane2, "FAILURE_PAYLOAD_CHARS", 600)

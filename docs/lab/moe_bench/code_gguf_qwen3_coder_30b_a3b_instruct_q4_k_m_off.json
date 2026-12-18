@@ -1,0 +1,182 @@
+{
+ "meta": {
+  "runtime": "llama-server",
+  "gguf": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 26,
+  "threads": 24,
+  "ctx": 8192
+ },
+ "model": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+ "think": "off",
+ "passed": 13,
+ "n": 15,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "py_parse_duration",
+   "pass": true,
+   "wall_s": 8.1,
+   "prompt_tokens": 117,
+   "completion_tokens": 273,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def parse_duration(s):\n    if not s:\n        raise ValueError(\"Empty input\")\n    \n    units = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}\n    seen_units = set()\n    total_seconds = 0\n    i = 0\n    \n    while i < len(s):\n        # Parse number\n        if not s[i].isdigit():\n            raise ValueError(\"Invalid format\")\n        num_str = \"\"\n        while i < len(s) and s[i].isdigit():\n            num_str += s[i]\n            i += 1\n        if not num_str:\n            raise ValueError(\"Number with no unit\")\n        num = int(num_str)\n        \n        # Parse unit\n        if i >= len(s) or s[i] not in units:\n            raise ValueError(\"Unknown unit or invalid format\")\n        unit = s[i]\n        if unit in seen_units:\n            raise ValueError(\"Repeated unit\")\n        seen_units.add(unit)\n        total_seconds += num * units[unit]\n        i += 1\n    \n    return total_seconds\n"
+  },
+  {
+   "id": "py_lru",
+   "pass": false,
+   "wall_s": 7.16,
+   "prompt_tokens": 102,
+   "completion_tokens": 254,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_0zbq23fg\\sol.py\", line 32, in <module>\n    c=LRU(2); c.put('a',1); c.put('b',2); assert c.get('a')==1; c.put('c',3)\n      ^^^\nNameError: name 'LRU' is not defined\n",
+   "code": "class LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n    \n    def get(self, key):\n        if key not in self.cache:\n            return None\n        # Move to end (most recently used)\n        self.order.remove(key)\n        self.order.append(key)\n        return self.cache[key]\n    \n    def put(self, key, value):\n        if self.capacity == 0:\n            return\n            \n        if key in self.cache:\n            # Update existing key\n            self.order.remove(key)\n        elif len(self.cache) >= self.capacity:\n            # Remove least recently used\n            lru_key = self.order.pop(0)\n            del self.cache[lru_key]\n        \n        # Add new key\n        self.cache[key] = value\n        self.order.append(key)\n"
+  },
+  {
+   "id": "py_merge_intervals",
+   "pass": true,
+   "wall_s": 6.33,
+   "prompt_tokens": 119,
+   "completion_tokens": 222,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def merge_intervals(iv):\n    if not iv:\n        return []\n    \n    # Sort by start time\n    sorted_iv = sorted(iv, key=lambda x: x[0])\n    \n    merged = [sorted_iv[0]]\n    \n    for current_start, current_end in sorted_iv[1:]:\n        last_start, last_end = merged[-1]\n        \n        # If current interval overlaps or touches the last merged interval\n        if current_start <= last_end:\n            # Merge them by extending the end time\n            merged[-1] = [last_start, max(last_end, current_end)]\n        else:\n            # No overlap, add the current interval\n            merged.append([current_start, current_end])\n    \n    return merged\n"
+  },
+  {
+   "id": "py_fix_bug",
+   "pass": true,
+   "wall_s": 4.71,
+   "prompt_tokens": 101,
+   "completion_tokens": 157,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def median(xs):\n    if not xs:\n        raise ValueError(\"Cannot compute median of empty list\")\n    sorted_xs = sorted(xs)\n    n = len(sorted_xs)\n    if n % 2 == 1:\n        return sorted_xs[n//2]\n    else:\n        return (sorted_xs[n//2 - 1] + sorted_xs[n//2]) / 2\n"
+  },
+  {
+   "id": "py_topo",
+   "pass": true,
+   "wall_s": 9.0,
+   "prompt_tokens": 102,
+   "completion_tokens": 324,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def topo_order(deps):\n    # Build reverse dependency map and in-degree count\n    reverse_deps = {}\n    in_degree = {}\n    \n    # Initialize all nodes\n    all_nodes = set(deps.keys())\n    for node, dependencies in deps.items():\n        all_nodes.update(dependencies)\n    \n    # Build reverse dependencies and in-degrees\n    for node in all_nodes:\n        reverse_deps[node] = []\n        in_degree[node] = 0\n    \n    for node, dependencies in deps.items():\n        for dep in dependencies:\n            reverse_deps[dep].append(node)\n            in_degree[node] += 1\n    \n    # Find nodes with no dependencies\n    queue = []\n    for node, degree in in_degree.items():\n        if degree == 0:\n            queue.append(node)\n    \n    # Sort alphabetically to handle ties\n    queue.sort()\n    \n    result = []\n    \n    while queue:\n        # Get node with smallest alphabetical order\n        node = queue.pop(0)\n        result.append(node)\n        \n        # Remove node and update dependencies\n        for neighbor in reverse_deps[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # Check for cycles\n    if len(result) != len(all_nodes):\n        raise ValueError('cycle')\n    \n    return result\n"
+  },
+  {
+   "id": "py_wordfreq_script",
+   "pass": true,
+   "wall_s": 5.57,
+   "prompt_tokens": 95,
+   "completion_tokens": 191,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import sys\nimport re\nfrom collections import Counter\n\n# Read all input\ntext = sys.stdin.read()\n\n# Find all words (sequences of letters and apostrophes)\nwords = re.findall(r\"[a-zA-Z']+\", text)\n\n# Convert to lowercase and filter out empty strings\nwords = [word.lower() for word in words if word]\n\n# Count frequencies\nword_counts = Counter(words)\n\n# Get top 3 words, sorted by count (descending) then alphabetically\ntop_words = word_counts.most_common(3)\n\n# Print results\nfor word, count in top_words:\n    print(f\"{word} {count}\")\n"
+  },
+  {
+   "id": "py_json_path",
+   "pass": true,
+   "wall_s": 4.19,
+   "prompt_tokens": 98,
+   "completion_tokens": 138,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def get_path(obj, path, default=None):\n    if not path:\n        return obj\n    \n    keys = path.split('.')\n    current = obj\n    \n    for key in keys:\n        if isinstance(current, dict) and key in current:\n            current = current[key]\n        elif isinstance(current, list) and key.isdigit() and 0 <= int(key) < len(current):\n            current = current[int(key)]\n        else:\n            return default\n    \n    return current\n"
+  },
+  {
+   "id": "py_rate_limiter",
+   "pass": true,
+   "wall_s": 7.05,
+   "prompt_tokens": 101,
+   "completion_tokens": 251,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import time\nfrom typing import Callable, Optional\n\nclass TokenBucket:\n    def __init__(self, rate: float, capacity: float, now: Optional[Callable[[], float]] = None):\n        self.rate = rate\n        self.capacity = capacity\n        self.now = now or time.monotonic\n        self.tokens = capacity\n        self.last_refill = self.now()\n    \n    def allow(self, n: int = 1) -> bool:\n        # Refill tokens based on elapsed time\n        current_time = self.now()\n        elapsed = current_time - self.last_refill\n        self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)\n        self.last_refill = current_time\n        \n        # Check if we have enough tokens\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        return False\n"
+  },
+  {
+   "id": "py_regex_email",
+   "pass": true,
+   "wall_s": 6.84,
+   "prompt_tokens": 99,
+   "completion_tokens": 244,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import re\n\ndef extract_emails(text):\n    # Find all potential email addresses using regex\n    pattern = r'[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}'\n    potential_emails = re.findall(pattern, text)\n    \n    # Process each email to remove trailing punctuation and lowercase it\n    emails = []\n    seen = set()\n    \n    for email in potential_emails:\n        # Remove trailing punctuation that's not part of the email\n        while email and email[-1] in '.:,;!?()[]{}\"\\'':\n            email = email[:-1]\n        \n        if not email:  # Skip empty emails\n            continue\n            \n        # Lowercase the email\n        email_lower = email.lower()\n        \n        # Add to result if not seen before\n        if email_lower not in seen:\n            emails.append(email_lower)\n            seen.add(email_lower)\n    \n    return emails\n"
+  },
+  {
+   "id": "js_inventory",
+   "pass": true,
+   "wall_s": 5.4,
+   "prompt_tokens": 121,
+   "completion_tokens": 182,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "module.exports = {\n  craftable: function(inventory, recipes) {\n    const result = [];\n    \n    for (const [product, recipe] of Object.entries(recipes)) {\n      const { needs, yields } = recipe;\n      let canCraft = true;\n      \n      for (const [item, count] of Object.entries(needs)) {\n        if ((inventory[item] || 0) < count) {\n          canCraft = false;\n          break;\n        }\n      }\n      \n      if (canCraft) {\n        result.push(product);\n      }\n    }\n    \n    return result.sort();\n  }\n};\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": true,
+   "wall_s": 13.24,
+   "prompt_tokens": 111,
+   "completion_tokens": 488,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "function shortestPath(grid, start, goal) {\n    if (!grid || grid.length === 0 || grid[0].length === 0) return -1;\n    \n    const rows = grid.length;\n    const cols = grid[0].length;\n    \n    // Check if start or goal positions are walls\n    if (grid[start[0]][start[1]] === '#' || grid[goal[0]][goal[1]] === '#') {\n        return -1;\n    }\n    \n    // BFS setup\n    const queue = [[start[0], start[1], 0]]; // [row, col, steps]\n    const visited = new Set();\n    visited.add(`${start[0]},${start[1]}`);\n    \n    // 4 directions: up, down, left, right\n    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    \n    while (queue.length > 0) {\n        const [row, col, steps] = queue.shift();\n        \n        // Check if we reached the goal\n        if (row === goal[0] && col === goal[1]) {\n            return steps;\n        }\n        \n        // Explore all 4 directions\n        for (const [dr, dc] of directions) {\n            const newRow = row + dr;\n            const newCol = col + dc;\n            const key = `${newRow},${newCol}`;\n            \n            // Check bounds\n            if (newRow < 0 || newRow >= rows || newCol < 0 || newCol >= cols) {\n                continue;\n            }\n            \n            // Check if it's a wall or already visited\n            if (grid[newRow][newCol] === '#' || visited.has(key)) {\n                continue;\n            }\n            \n            visited.add(key);\n            queue.push([newRow, newCol, steps + 1]);\n        }\n    }\n    \n    return -1; // Goal unreachable\n}\n\nmodule.exports = { shortestPath };\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": true,
+   "wall_s": 5.3,
+   "prompt_tokens": 110,
+   "completion_tokens": 181,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "module.exports = function debounce(fn, ms, timers) {\n  let timeoutId = null;\n  let lastArgs = null;\n  \n  function debounced(...args) {\n    lastArgs = args;\n    if (timeoutId) {\n      timers.clearTimeout(timeoutId);\n    }\n    timeoutId = timers.setTimeout(() => {\n      fn.apply(null, lastArgs);\n      timeoutId = null;\n    }, ms);\n  }\n  \n  debounced.cancel = function() {\n    if (timeoutId) {\n      timers.clearTimeout(timeoutId);\n      timeoutId = null;\n    }\n  };\n  \n  return debounced;\n};\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": true,
+   "wall_s": 4.99,
+   "prompt_tokens": 140,
+   "completion_tokens": 166,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "async function mapLimit(items, limit, worker) {\n  const out = [];\n  const executing = [];\n  \n  for (const it of items) {\n    const promise = worker(it).then(result => {\n      executing.splice(executing.indexOf(promise), 1);\n      return result;\n    });\n    \n    executing.push(promise);\n    out.push(promise);\n    \n    if (executing.length >= limit) {\n      await Promise.race(executing);\n    }\n  }\n  \n  return Promise.all(out);\n}\n\nmodule.exports = { mapLimit };\n"
+  },
+  {
+   "id": "py_dataclass_state",
+   "pass": true,
+   "wall_s": 7.29,
+   "prompt_tokens": 105,
+   "completion_tokens": 257,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "class Inventory:\n    def __init__(self):\n        self._items = {}\n    \n    def add(self, item, n):\n        if n <= 0:\n            raise ValueError(\"n must be positive\")\n        self._items[item] = self._items.get(item, 0) + n\n    \n    def remove(self, item, n):\n        if n <= 0:\n            raise ValueError(\"n must be positive\")\n        if item not in self._items:\n            raise ValueError(\"Not enough items\")\n        if self._items[item] < n:\n            raise ValueError(\"Not enough items\")\n        self._items[item] -= n\n        if self._items[item] == 0:\n            del self._items[item]\n    \n    def count(self, item):\n        return self._items.get(item, 0)\n    \n    def snapshot(self):\n        return self._items.copy()\n"
+  },
+  {
+   "id": "py_trace_output",
+   "pass": false,
+   "wall_s": 1.85,
+   "prompt_tokens": 122,
+   "completion_tokens": 44,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_r6xmhzf2\\sol.py\", line 7, in <module>\n    print(f([1,2,3]))\n          ^\nNameError: name 'f' is not defined\n",
+   "code": "def answer():\n    return \"\"\"[1, 3]\n[5]\n[9]\"\"\"\n\nprint(f([1,2,3]))\nprint(f([5]))\nprint(f([], [9]))\n"
+  }
+ ]
+}

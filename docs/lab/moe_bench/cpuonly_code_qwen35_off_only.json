@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "gguf": "Qwen3.6-35B-A3B-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 99,
+  "threads": 24,
+  "ctx": 8192,
+  "hubs": "stopped"
+ },
+ "model": "qwen35",
+ "think": "off",
+ "passed": 4,
+ "n": 4,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "js_inventory",
+   "pass": true,
+   "wall_s": 9.53,
+   "prompt_tokens": 125,
+   "completion_tokens": 132,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "function craftable(inventory, recipes) {\n  const result = [];\n  for (const [product, recipe] of Object.entries(recipes)) {\n    let canCraft = true;\n    for (const [item, needed] of Object.entries(recipe.needs)) {\n      if ((inventory[item] || 0) < needed) {\n        canCraft = false;\n        break;\n      }\n    }\n    if (canCraft) {\n      result.push(product);\n    }\n  }\n  return result.sort();\n}\n\nmodule.exports = { craftable };\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": true,
+   "wall_s": 22.96,
+   "prompt_tokens": 115,
+   "completion_tokens": 337,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "function shortestPath(grid, start, goal) {\n    if (grid[start[0]][start[1]] === '#' || grid[goal[0]][goal[1]] === '#') {\n        return -1;\n    }\n\n    const rows = grid.length;\n    const cols = grid[0].length;\n    const visited = Array.from({ length: rows }, () => Array(cols).fill(false));\n    const queue = [[start[0], start[1], 0]];\n    visited[start[0]][start[1]] = true;\n\n    const directions = [[0, 1], [0, -1], [1, 0], [-1, 0]];\n\n    while (queue.length > 0) {\n        const [row, col, steps] = queue.shift();\n\n        if (row === goal[0] && col === goal[1]) {\n            return steps;\n        }\n\n        for (const [dr, dc] of directions) {\n            const newRow = row + dr;\n            const newCol = col + dc;\n\n            if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols &&\n                !visited[newRow][newCol] && grid[newRow][newCol] !== '#') {\n                visited[newRow][newCol] = true;\n                queue.push([newRow, newCol, steps + 1]);\n            }\n        }\n    }\n\n    return -1;\n}\n\nmodule.exports = shortestPath;\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": true,
+   "wall_s": 12.37,
+   "prompt_tokens": 114,
+   "completion_tokens": 176,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "function debounce(fn, ms, timers) {\n  const { setTimeout: _setTimeout, clearTimeout: _clearTimeout } = timers;\n  let timerId = null;\n  let lastArgs = null;\n\n  const debounced = function (...args) {\n    lastArgs = args;\n    if (timerId !== null) {\n      _clearTimeout(timerId);\n    }\n    timerId = _setTimeout(() => {\n      timerId = null;\n      fn.apply(this, lastArgs);\n    }, ms);\n  };\n\n  debounced.cancel = function () {\n    if (timerId !== null) {\n      _clearTimeout(timerId);\n      timerId = null;\n    }\n  };\n\n  return debounced;\n}\n\nmodule.exports = debounce;\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": true,
+   "wall_s": 14.99,
+   "prompt_tokens": 153,
+   "completion_tokens": 210,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "async function mapLimit(items, limit, worker) {\n  const results = new Array(items.length);\n  let index = 0;\n  let active = 0;\n  let completed = 0;\n\n  return new Promise((resolve, reject) => {\n    if (items.length === 0) {\n      resolve(results);\n      return;\n    }\n\n    function run() {\n      while (active < limit && index < items.length) {\n        const i = index++;\n        active++;\n        Promise.resolve(worker(items[i]))\n          .then((result) => {\n            results[i] = result;\n            active--;\n            completed++;\n            if (completed === items.length) {\n              resolve(results);\n            } else {\n              run();\n            }\n          })\n          .catch(reject);\n      }\n    }\n\n    run();\n  });\n}\n\nmodule.exports = { mapLimit };\n"
+  }
+ ]
+}

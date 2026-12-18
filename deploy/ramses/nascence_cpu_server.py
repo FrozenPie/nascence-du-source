@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import math
 import os
 import sys
 import time
@@ -86,7 +87,8 @@ else:
     except ValueError:
         _cpu_only = False
     if _cpu_only:
-        os.environ["CUDA_VISIBLE_DEVICES"] = ""
+        # "-1", not "": merged back from the Ramses copy (J-4657) - "" did not hide the GPU there
+        os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
 
 import threading
 
@@ -351,6 +353,44 @@ async def ps():
                         "digest": ALIAS, "expires_at": "never"}]}
 
 
+_PENALTY_OPTIONS = ("repeat_penalty", "frequency_penalty", "presence_penalty")
+
+
+def _finite(name: str, value) -> float:
+    x = float(value)
+    if not math.isfinite(x):
+        raise ValueError(f"{name} must be finite")
+    return x
+
+
+def _sampler_kwargs(options: dict) -> dict:
+    """J-4657 (F-5464): opt-in sampler controls, forwarded only when the caller sends them, so a
+    request without them reaches llama.cpp exactly as before. A malformed value is refused (400)
+    rather than dropped: a lab arm must not run silently without the bias it asked for."""
+    kw: dict = {}
+    try:
+        for name in _PENALTY_OPTIONS:
+            if options.get(name) is not None:
+                kw[name] = _finite(name, options[name])
+        bias = options.get("logit_bias")
+        if bias is not None:
+            # JSON object keys arrive as token-id strings; llama-cpp-python wants ints
+            out = {int(k): _finite("logit_bias", v) for k, v in bias.items()}
+            if any(k < 0 for k in out):
+                raise ValueError("logit_bias token ids must be >= 0")
+            kw["logit_bias"] = out
+        schema = options.get("json_schema")
+        if schema is not None:
+            if not isinstance(schema, dict):
+                raise ValueError("json_schema must be an object")
+            # NOTE: llama-cpp-python falls back to the generic JSON grammar if it cannot compile
+            # the schema, so a caller has to check the reply's shape, not assume it.
+            kw["response_format"] = {"type": "json_object", "schema": schema}
+    except (TypeError, ValueError, AttributeError, OverflowError) as exc:
+        raise HTTPException(status_code=400, detail=f"bad sampler option: {exc}")
+    return kw
+
+
 def _gen_kwargs(options: dict, fmt: Optional[str]) -> dict:
     kw = {
         "temperature": float(options.get("temperature", 0.7)),
@@ -359,6 +399,7 @@ def _gen_kwargs(options: dict, fmt: Optional[str]) -> dict:
     }
     if fmt == "json":
         kw["response_format"] = {"type": "json_object"}
+    kw.update(_sampler_kwargs(options))    # json_schema, when sent, replaces the plain json_object
     return kw
 
 
@@ -405,6 +446,8 @@ async def chat(req: ChatRequest, request: Request):
 @app.post("/api/generate")
 async def generate(req: GenerateRequest, request: Request):
     options = req.options or {}
+    if options.get("json_schema") is not None:
+        raise HTTPException(status_code=400, detail="json_schema is supported on /api/chat only")
     kw = _gen_kwargs(options, req.format)
     kw.pop("response_format", None)        # completion path: JSON grammar unsupported, honest refusal
     prompt = req.prompt
@@ -430,6 +473,34 @@ _last_used = 0.0
 _load_lock = None
 
 
+def _ram_guard_before_load() -> None:
+    """J-4350 / D-0761: defer a cold load while the box is RAM-starved (yi:34b is ~20 GB; loading it at 0.5-1.1 GB
+    ram_avail pushes hot_ollama/judges into the read timeouts the supervisor logged). --min-ram-load-gb 0 = off
+    (default); --ram-guard-shadow = log only, never defer. Polls up to --ram-wait-s, then raises so the caller's
+    existing fail-open path runs. Fail-open: no psutil / any error -> load as before."""
+    gb = getattr(_ARGS, "min_ram_load_gb", 0.0) or 0.0
+    if gb <= 0:
+        return
+    try:
+        import psutil
+        deadline = time.time() + float(getattr(_ARGS, "ram_wait_s", 30.0))
+        while True:
+            avail = psutil.virtual_memory().available / 2**30
+            if avail >= gb:
+                return
+            if getattr(_ARGS, "ram_guard_shadow", False):
+                print(f"[{_ts()}] [cpu-tier] {ALIAS} RAM-GUARD(shadow): ram_avail={avail:.1f}GB < {gb}GB, loading anyway")
+                return
+            if time.time() >= deadline:
+                print(f"[{_ts()}] [cpu-tier] {ALIAS} RAM-GUARD: load deferred, ram_avail={avail:.1f}GB < {gb}GB")
+                raise RuntimeError(f"load deferred: ram_avail={avail:.1f}GB < {gb}GB")
+            time.sleep(2.0)
+    except RuntimeError:
+        raise
+    except Exception:
+        return
+
+
 def _ensure_loaded() -> None:
     """Load the model if absent. RAM RULE (founder, 2026-08-15): 64GB total — the dreamer must not
     co-reside with everything at all times, so hubs support --lazy (load on first request) and
@@ -437,6 +508,7 @@ def _ensure_loaded() -> None:
     is natural). Synchronous — called under get_gen_lock()'s protection via the loading path."""
     global llm, _last_used
     if llm is None:
+        _ram_guard_before_load()
         _gl = getattr(_ARGS, "gpu_layers", 0)
         _cd = getattr(_ARGS, "cuda_device", None)
         print(f"[{_ts()}] [cpu-tier] loading {ALIAS} from {_ARGS.model} "
@@ -500,6 +572,11 @@ def main() -> None:
     ap.add_argument("--gpu-layers", type=int, default=0, dest="gpu_layers",
                     help="layers to offload to GPU (0 = CPU-only, the default; 99 = all)")
     ap.add_argument("--ctx", type=int, default=8192)
+    ap.add_argument("--min-ram-load-gb", type=float, default=0.0, dest="min_ram_load_gb",
+                    help="J-4350: defer a cold model load while available RAM is below this (0 = off)")
+    ap.add_argument("--ram-wait-s", type=float, default=30.0, dest="ram_wait_s")
+    ap.add_argument("--ram-guard-shadow", action="store_true", dest="ram_guard_shadow",
+                    help="log what the guard would do, never defer")
     ap.add_argument("--lazy", action="store_true", help="load on first request instead of at startup")
     ap.add_argument("--idle-unload", type=int, default=0, dest="idle_unload",
                     help="seconds of quiet after which the model is unloaded (0 = resident)")

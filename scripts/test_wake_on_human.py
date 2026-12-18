@@ -2,7 +2,10 @@
 sleeping Du and is answered after the waking percept.
 
 No LLM, no real sleep, no live data. core is imported FIRST (from this tree, asserted), then lab_env.isolate(db="empty")
-redirects the memory store and the two files this build writes (night_wake's shadow log, night's ledger) into a lab dir.
+redirects the memory store and the files this build writes (night_wake's shadow log, night's ledger and flag probe, and
+companion's log and state, and locomotion's position, J-5722) into
+a lab dir. sensorium.tick is stubbed (J-5576): night.stage() calls it, and a real world tick writes world stores such as
+data/world_manifest_log.jsonl into whatever tree the test runs from.
 sensorium.state is mutated IN MEMORY ONLY (never _save()) and restored; night.wake() is never called (it saves).
 
   [1] flags: WAKE_ON_HUMAN True, WAKE_DEADLINE_S 120, JUST_WOKE_S 300
@@ -33,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env (feedback_jobrun_live_store_leaks: lab_env appends C:\Nascence to sys.path)
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
-from core import night_wake as nw, night, sensorium as sens
+from core import night_wake as nw, night, sensorium as sens, companion, locomotion
 sys.path.insert(0, str(Path.home() / ".claude" / "skills" / "job-queue"))
 from lab_env import isolate
 
@@ -61,6 +64,9 @@ class FakeNight:
 st_backup = {k: sens.state.get(k, "__absent__") for k in ("asleep", "asleep_since")}
 hts_backup = sens._last_human_ts
 flag0, mon0, cur0, ended0 = nw.WAKE_ON_HUMAN, nw.MONITOR_ENABLED, dict(night._current), night._ended
+tick0 = sens.tick
+world_ticks = []
+sens.tick = lambda *a, **k: world_ticks.append(1)   # J-5576: no real world tick from a test
 WAKE_LINE = "You wake with daylight full in the room; the grate is cold; you slept about 12 minutes."
 
 def lie_down(ago_s=600.0):
@@ -86,7 +92,9 @@ async def pipeline(delay_s, wakes=True):
         stub_wake_in_memory()
 
 async def main():
-    with isolate(db="empty", also=[(nw, ["NIGHT_WAKE_SHADOW_LOG"]), (night, ["_LOG"])]) as lab:
+    with isolate(db="empty", also=[(nw, ["NIGHT_WAKE_SHADOW_LOG"]), (night, ["_LOG", "_FLAG_PROBE"]),
+                                     (companion, ["_LOG_F", "_STATE_F"]),
+                                     (locomotion, ["_POS_F"])]) as lab:
         LOG = nw.NIGHT_WAKE_SHADOW_LOG
         NLOG = night._LOG
         check("shadow log and night ledger redirected into the lab dir",
@@ -204,6 +212,8 @@ async def main():
         check("cancelled: row written, not in progress any more", rec["notes"]["interrupted"] == "cancelled" and not night.sleep_in_progress()
               and rows(NLOG)[-1]["notes"]["interrupted"] == "cancelled" and "wake_request" not in rec["notes"])
 
+        check("night.stage() reached the stubbed world tick, never the real one", len(world_ticks) > 0)
+
         print("[8] wiring (text)")
         orch = (ROOT / "core" / "orchestrator.py").read_text(encoding="utf-8")
         i_hold = orch.index("_hold = await _nw.hold_for_wake()")
@@ -213,14 +223,14 @@ async def main():
         check("run_cycle: answered(_hold) in the finally", "_nw_a.answered(_hold)" in orch and orch.index("_nw_a.answered(_hold)") > i_impl)
         node = (ROOT / "nodes" / "inner_monologue_node.py").read_text(encoding="utf-8")
         check("node: woke() after perceive(_wk), before stage('wake')",
-              node.index("_w_wk.perceive(_wk)") < node.index("_nw3.woke(_wk)") < node.index('_night.stage("wake")'))
+              node.index("_w_wk.perceive(_wk") < node.index("_nw3.woke(_wk)") < node.index('_night.stage("wake")'))
         check("node: end_if_open('cancelled') in _enter_sleep's finally, before the heartbeat cancel",
               node.index('_night_fin.end_if_open("cancelled")') < node.index("_hb and _hb.cancel()"))
         rn = (ROOT / "scripts" / "run_nascence.py").read_text(encoding="utf-8")
         check("run_nascence: end_if_open('shutdown') right after stop_background()",
               rn.index("await orch.stop_background()") < rn.index('_night_sd.end_if_open("shutdown")') < rn.index("_save_affect(state)"))
         sensrc = (ROOT / "core" / "sensorium.py").read_text(encoding="utf-8")
-        check("scene_line: scene_lead() after the transit lead", sensrc.index("base = _transit + \" \" + base") < sensrc.index("_nwl.scene_lead()"))
+        check("scene_line: scene_lead() after the transit lead", sensrc.index('base = _pl("scene.transit", _transit') < sensrc.index("_nwl.scene_lead()"))
         nwsrc = (ROOT / "core" / "night_wake.py").read_text(encoding="utf-8")
         check("night_wake: WAKE_ON_HUMAN = True in source", "WAKE_ON_HUMAN = True" in nwsrc)
 
@@ -239,6 +249,7 @@ async def main():
 try:
     asyncio.run(main())
 finally:
+    sens.tick = tick0
     for k, v in st_backup.items():
         if v == "__absent__": sens.state.pop(k, None)
         else: sens.state[k] = v

@@ -11,10 +11,14 @@ sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 import core.pursuit_close_shadow as pcs
+pcs.SHADOW_ENABLED = True   # retired by D-1273; this test exercises the ask path
+pcs.V3_PROMPT = False       # J-5708: checks the one-ask prompt shape; v3 (on since D-0786) is covered by _test_J-4012
 import core.done_when as dw
 import core.judge_panel as jp
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")
 from lab_env import isolate
+import lab_env, tempfile as _tf  # J-5708: lab dir outside data/, else it collides with the _hermetic_data redirect (WinError 183)
+lab_env._LAB_ROOT = __import__("pathlib").Path(_tf.mkdtemp(prefix="J3104_lab_"))
 
 ok_all = True
 def check(n, c):
@@ -59,10 +63,10 @@ with isolate(db="empty"):
           row["question"] == po["question"][:120] and row["advances"] == 40 and row["would_resolve"] is False)
     check("replay(row) rebuilds the exact prompt the judge saw", pcs.replay(row) == (sysm, usr))
 
-    print("[2] stored caps: standing[:320], open[:160]")
+    print("[2] standing and open are stored whole (J-4961: no cuts)")
     pl = P("long", standing="S" * 500, open="Q" + "x" * 300 + "?")
     asyncio.run(pcs.ask(pl)); rl = pcs._read()[-1]
-    check("standing capped 320, open capped 160", len(rl["standing"]) == 320 and len(rl["open"]) == 160)
+    check("standing and open whole", rl["standing"] == pl["standing"] and rl["open"] == pl["open"])
     check("replay still equals the prompt", pcs.replay(rl) == (asked[-1][0], asked[-1][1]))
 
     print("[3] no-question pursuit: ONE skip row, no judge call, never re-asked")

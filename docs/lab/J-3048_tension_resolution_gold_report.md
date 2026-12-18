@@ -45,3 +45,7 @@ Cost: the system prompt is fixed; the user block grows from about 214 to about 3
 
 ## Recommendation (nothing applied)
 Do not change core/tension_ledger.py on this evidence: neither the prefix strip nor the event block clears noise. If the closure rate matters (each False closure drains contradiction pressure and marks member shadow events resolved), the cheaper lever is upstream of the judge, e.g. a template-thought guard (the same grounding paragraph closing unrelated tensions) or exempting reading-event labels. Both are spawned as follow-up jobs; the second labelling of this blind sheet and the full-panel/V3 completion are lab jobs.
+
+## v2 gold set (J-5465, F-6438)
+docs/lab/J-3048_data/v2/ (scripts/j3048_tension_gold_rebuild_v2.py, test scripts/_test_J5465_gold_v2.py). 180 pairs: the 60 v1 closures (labels carried), the 60 v1 refuted pairs marked tension_id_reliable=false with no member events (relabelled from label and thought only), and 60 new refused pairs from data/tension_judge_attempts.jsonl (id and label from the log; 2 per tension at most). Not replayed: every table above is v1, and its V2 (+events) rows used refuted-side events whose tension id is unreliable.
+Refuted labels, one Claude reader: pre-window S 30 / R 30 / U 0; in-window S 9 / R 38 / U 13. 90 of 180 labels are flagged unsure (closure flags carried from v1 included). The two refuted groups differ in what the reader saw and in period, so the gap is not a finding about either.

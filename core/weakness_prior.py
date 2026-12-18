@@ -127,11 +127,33 @@ def apply_to_weighted(weighted: list, beliefs: dict | None = None) -> tuple[list
         return weighted, None
 
 
-def log_book_pick(slot: dict | None, picks: list, beliefs: dict | None = None) -> None:
-    """Shadow row: what the slot would have been and whether Du's (weighted-draw) pick matched it."""
+def slot_share(weighted: list | None, slot: dict | None) -> float | None:
+    """J-4462: the slot candidate's share of total candidate weight (the single-draw chance baseline).
+    `weighted` must be the PRE-bump list. None when unknowable. Fail-open."""
+    try:
+        if not weighted or slot is None:
+            return None
+        total = sum(w for _, w in weighted)
+        if total <= 0:
+            return None
+        for r, w in weighted:
+            if r is slot:
+                return round(w / total, 6)
+        return None
+    except Exception:
+        return None
+
+
+def log_book_pick(slot: dict | None, picks: list, beliefs: dict | None = None,
+                  weighted: list | None = None) -> None:
+    """Shadow row: what the slot would have been and whether Du's (weighted-draw) pick matched it.
+    J-4462: when `weighted` (pre-bump) is given, also logs slot_share (single-draw chance), n_pool, k."""
     try:
         wk = weakest_domain(beliefs)
-        _log({"ts": time.time(), "arm": "book", "prior": _prior(), "domain": wk[0] if wk else None,
+        extra = {}
+        if weighted is not None:
+            extra = {"slot_share": slot_share(weighted, slot), "n_pool": len(weighted), "k": len(picks)}
+        _log({**extra, "ts": time.time(), "arm": "book", "prior": _prior(), "domain": wk[0] if wk else None,
               "score": wk[1] if wk else None, "slot_title": ((slot or {}).get("title") or "")[:80] or None,
               "picked": [(p.get("title") or "")[:80] for p in picks],
               "matched": bool(slot is not None and any(p is slot for p in picks))})

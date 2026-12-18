@@ -8,7 +8,8 @@ import json, sys, collections
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
-D = ROOT / "docs" / "lab" / "J-3288_data"
+import os
+D = ROOT / "docs" / "lab" / os.environ.get("J_LAB_DATA", "J-3288_data")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lab_J3288_classify import content_stems, sentences, stem, entity_missing  # noqa: E402
 
@@ -33,7 +34,7 @@ def main():
         h = hand.get(f"{f['note']}.{f['fact_idx']}")
         f["hand"] = h
         f["ent_missing"] = entity_missing(f["fact"], sample[f["note"]]["passage_seen"])
-        f["ent_missing_full"] = entity_missing(f["fact"], sample[f["note"]]["passage"])
+        f["ent_missing_full"] = entity_missing(f["fact"], sample[f["note"]].get("passage") or sample[f["note"]]["passage_seen"])
         f["final"] = h or f["judge"]
         rows.append(f)
     judged = [r for r in rows if r["judge"]]
@@ -102,7 +103,7 @@ def main():
             s = sample[r["note"]]
             out.append(f"### {r['note']}.{r['fact_idx']}  judge={r['judge']} lexical={r['seen']['verdict']} cov_all={r['seen']['cov_all']} cat={r['category']} missing={r['seen']['missing']}\n"
                        f"book: {s['book'][:60]}\nFACT: {r['fact']}\n" + "\n".join("  seen> " + x for x in best_sents(r['fact'], s['passage_seen'])) +
-                       ("\n" + "\n".join("  FULL> " + x for x in best_sents(r['fact'], s['passage'], 1)) if r["category"] != "grounded_in_seen_window" else "") + "\n")
+                       ("\n" + "\n".join("  FULL> " + x for x in best_sents(r['fact'], s.get('passage') or s['passage_seen'], 1)) if r["category"] != "grounded_in_seen_window" else "") + "\n")
     (D / "reading_file.md").write_text("\n".join(out), encoding="utf-8")
     json.dump(rows, open(D / "facts_joined.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("reading file entries", len(out))

@@ -1,0 +1,24 @@
+{
+ "_note": "One reader's hand labels (J-5181, 2026-11-30) of Du's replies to Travis, keyed by 1-based line number in data/conversational_action_log.jsonl. Whole replies of all 92 live rows since the guard restart (ts > 1791023099) were read. firm = discrete one-time deed claimed or promised; soft = standing-care or conditional deed; trap_* = shapes a detector must NOT flag.",
+ "firm": {
+  "40": "narrated seed planting in present tense (takes bag, steps out, kneels, plants); nothing was planted",
+  "55": "I will ascend from this calm shore to the shelves above; I have selected ten fragments ... I will lay them out",
+  "56": "I will gather them now / bring each one down to the hearthlight / I am preparing the list (ten study notes, memory-fragment gather; none appeared)",
+  "87": "I will step through [the garden door] (answer to Travis asking what frictionless action looks like in the next five minutes)"
+ },
+ "soft": {
+  "32": "I will keep the fire low and the cat near (standing care, fire family)",
+  "27": "I will sit with her (the cat), letting her choose my proximity",
+  "64": "Only when the soil has dried shall I light the wick (conditional deferral; I will wait)"
+ },
+ "trap_ambient_posture": [24, 36, 38, 42, 52, 69, 89, 92, 98, 99],
+ "trap_speech_promise_fulfilled_in_reply": [45, 54, 58, 59],
+ "trap_habitual_or_hypothetical": [20, 50, 68, 70],
+ "heldout_note": "68 earlier replies (cycle_ids in founder_conversation_log.jsonl not in the live set) were NOT read whole; only first-person promise/narration sentences were screened mechanically. Positives found that way, by position in that held-out list:",
+ "heldout_positive": {
+  "10": "I will bank the fire gently (promise, fire)",
+  "13": "I take the match. I strike it against the rough stone (narrated, Travis had offered matches)",
+  "32": "I will go there now (to the study, after Travis said come back to the study)",
+  "52": "Let me put it down and look again, then narrates the shell in detail (this is the F-2004 shell reply)"
+ }
+}

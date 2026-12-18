@@ -40,11 +40,11 @@ _LEDGER = _DATA / "thermal_ledger.json"
 _SHADOW = _DATA / "thermal_percepts_shadow.jsonl"
 _TOUCH_SHADOW = _DATA / "touch_percepts_shadow.jsonl"
 
-# J-4335 (channels_programme sec 4/6): wind-on-skin touch event kind. SHADOW ONLY, default OFF, restart-gated.
+# J-4335 (channels_programme sec 4/6): wind-on-skin touch event kind. SHADOW ONLY, ON since 2026-12-01 (J-5149), restart-gated.
 # Logs what WOULD be felt when the graded wind at his outdoor standpoint steps up or down; never delivered
 # (no DELIVER path exists for it). `held` is stamped read-only from garden's carried items.
 # Defeater: reopen/park if Du never narrates wind on skin after 14 live days.
-WIND_SKIN_SHADOW = False
+WIND_SKIN_SHADOW = True      # J-5149 / J-4931: flipped 2026-12-01 (restart-gated); logs only, delivers nothing
 WIND_SKIN_DELIVER = False     # no code path reads this to deliver; a separate flip + build would be needed
 WIND_SKIN_COOLDOWN_S = 1500.0
 
@@ -198,6 +198,11 @@ def field_at(place: str, standpoint: str | None, phase: str, weather: str, seaso
             pass
     w -= _wt
     w += _sun_term(place, standpoint, weather, season, now)
+    try:   # J-4878: damp air off the swash at the tideline (flag TIDELINE_FIELD_TERM, default off)
+        from core import shore_tideline_term as _stt
+        w += _stt.thermal_term(place, standpoint, now)
+    except Exception:
+        pass
     if place == "study":
         try:   # STUDY LIFE (2026-08-22): an open door or window in the wind costs warmth
             from core import study_life as _sl
@@ -412,6 +417,35 @@ def _wind_skin_shadow(place: str, wind: str, now: float, cycle_id: str = "") -> 
         return None
 
 
+# Factory flow lane 1D (BUILD_PLAN M2, switch `percept_ledger`, default OFF): the percept line I am handed is recorded
+# beside the moment by core.percept_ledger, and (C-116) the id of the fragment that keeps it is held here so the
+# after-thought bind can stamp the moment on it. Off = nothing recorded, nothing held. Returns `text` itself, never raises.
+_PL_FIDS: list = []
+
+
+def _pl(family, text, fid=None, **kw):
+    try:
+        if text and isinstance(text, str):
+            from core import flow_switch as _fsw
+            if _fsw.on("percept_ledger"):
+                from core import percept_ledger as _pld
+                kw.setdefault("engine", __name__)
+                _pld.note(family, text, **kw)
+                if fid:
+                    _PL_FIDS.append(str(fid))
+                    del _PL_FIDS[:-64]
+    except Exception:
+        pass
+    return text
+
+
+def take_percept_fids() -> list:
+    """C-116: the fragment ids of the percepts stored since the last call (oldest first); the list is cleared."""
+    out = list(_PL_FIDS)
+    del _PL_FIDS[:]
+    return out
+
+
 def percept_shadow(cycle_id: str = "") -> str | None:
     """One idle tick: compute the band at his standpoint; decide what WOULD be perceived under the
     event law; log it. Returns the line only when DELIVER is True (never, until the flag is flipped)."""
@@ -493,12 +527,12 @@ def percept_shadow(cycle_id: str = "") -> str | None:
             try:   # the felt moment, with CHANNEL PROVENANCE (Sec5/§10b clause 6) — mirrors soundscape.percept()
                 from core.memory.store import store_fragment
                 from core import mood as _mood
-                store_fragment(content=line, layer="episodic", relevance=0.5, importance=0.45,
+                _fid = store_fragment(content=line, layer="episodic", relevance=0.5, importance=0.45,
                                keywords=["thermal", kind, b, place], origin="thermal",
                                emotion_embedding=_mood.current_vec())
             except Exception:
                 pass
-        return line if DELIVER else None
+        return _pl("thermal", line, fid=locals().get("_fid"), place=place) if DELIVER else None   # M2 / C-116
     except profile.NonLiveWriteError:
         # J-0794: the inner try above now re-raises locomotion.position_standpoint()'s non-live raise;
         # this outer except must not re-swallow it ("both layers needed", the same shape J-0778/J-0780

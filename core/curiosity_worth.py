@@ -36,6 +36,8 @@ import json
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence
+
 _LOG = Path(__file__).parent.parent / "data" / "curiosity_worth_log.jsonl"
 _SCORES = Path(__file__).parent.parent / "data" / "curiosity_worth_scores.json"
 _TOP_K = 5                 # questions graded per pass (J-3001: pursuit-eligible, not the LP top-5)
@@ -67,12 +69,45 @@ _SYS = ("/no_think\nYou judge whether a question is genuinely WORTH PURSUING for
 _JUDGE_URLS = ["http://LAN-HOST:11437"]
 
 
+def _obs_worth_on() -> bool:
+    """Factory flow (lane 2F): the `obs_worth` switch, read at use time. Off on any error. Never raises."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on("obs_worth"))
+    except Exception:
+        return False
+
+
+def _flow_cut_list(items: list, n: int, site: str) -> list:
+    """The first n items while `whole_text` is off (and on any error); every item when it is on."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(items, n, site)
+    except Exception:
+        return items[:n]
+
+
+def _observe_grade(question: str, interest: float, reason: str, q: dict) -> None:
+    """obs_worth: one grade to the observer log instead of the score store my pursuit order reads. Never raises."""
+    try:
+        from core import observer_sink
+        observer_sink.observe("P-0049", interest,
+                              {"q": question, "reason": reason, "source": (q or {}).get("source", ""),
+                               "born": (q or {}).get("born")}, site="curiosity_worth.shadow_pass")
+    except Exception:
+        pass
+
+
+def build_user(question: str, recent: list) -> str:
+    return (f"Question: {question or ''}\n\nRecently on the agenda (judge redundancy / aimlessness):\n"
+            + "\n".join(f"- {q or ''}" for q in _flow_cut_list(recent or [], 6, "curiosity_worth.grade.recent")))
+
+
 async def grade(question: str, recent: list, call_json, base_urls):
     """The decoupled worthwhileness grade for one question (0..1, reason). None on failure (fail-open).
     `base_urls` is accepted for signature compatibility but the grade runs on _JUDGE_URLS (see above)."""
     base_urls = _JUDGE_URLS
-    user = (f"Question: {(question or '')[:200]}\n\nRecently on the agenda (judge redundancy / aimlessness):\n"
-            + "\n".join(f"- {(q or '')[:80]}" for q in (recent or [])[:6]))
+    user = build_user(question, recent)
     try:
         data = await call_json(base_urls, _SYS, user, max_tokens=80, temperature=0.2)
         _raw = (data or {}).get("interesting", 0.5)
@@ -119,6 +154,8 @@ def interest_for(question: str) -> float:
     frontier.pending_pursuit to GATE pursuit (demote the aimless-novelty trap). Decoupled-judge law: this is
     the OMNI interestingness half, structurally distinct from the LP estimator that scores the same questions."""
     try:
+        if _obs_worth_on():   # factory flow C-187: a judge's grade does not order what I pursue; every question is neutral
+            return DEFAULT_INTEREST
         rec = _load_scores().get(_norm(question))
         return float(rec["interest"]) if rec and rec.get("interest") is not None else DEFAULT_INTEREST
     except Exception:
@@ -133,7 +170,7 @@ def _gate_key(q: dict) -> tuple:
     then oldest-born. Reads frontier's own constant so the two cannot drift; falls back to the same literal."""
     try:
         from core import frontier as _fr
-        grounded = _fr._GROUNDED_SOURCES
+        grounded = _fr.grounded_sources()
     except Exception:
         grounded = ("study", "reading", "curiosity")
     return (0 if q.get("source") in grounded else 1, float(q.get("born", 0) or 0))
@@ -218,11 +255,21 @@ async def shadow_pass(call_json, base_urls) -> dict:
             # 'recently on the agenda' is the REST of this batch, not the question itself (F-3695: it used to
             # include the question, so the redundancy check compared a question with its own copy)
             recent = [o.get("q", "") for o in chosen if o is not q]
+            from core import unread_judges
+            if _obs_worth_on() and unread_judges.off("curiosity_worth"):   # only while the grade orders nothing
+                unread_judges.save("curiosity_worth", {"interesting": _SYS}, build_user(text, recent),
+                                   {"q": text, "source": q.get("source", ""), "born": q.get("born")})
+                out["saved"] = out.get("saved", 0) + 1
+                continue
             interest, reason = await grade(text, recent, call_json, base_urls)
             if interest is None:
                 _FAILED_AT[_norm(text)] = time.time()
                 continue
-            _save_score(text, interest)                    # PERSIST -- this is what gates pursuit
+            if _obs_worth_on():   # factory flow C-148: the grade goes to the observer; the score store is not written
+                _observe_grade(text, interest, reason, q)
+                out["observed"] = out.get("observed", 0) + 1
+            else:
+                _save_score(text, interest)                # PERSIST -- this is what gates pursuit
             rows.append({"q": text[:80], "lp": round(_cp.score(q), 3), "interesting": interest, "reason": reason,
                          "born": round(float(q.get("born", 0) or 0)), "src": q.get("source", "")})
         if rows:

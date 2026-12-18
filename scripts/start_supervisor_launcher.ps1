@@ -61,7 +61,12 @@ try {
 }
 $proc.BeginOutputReadLine()
 $proc.BeginErrorReadLine()
-$proc.WaitForExit()
+# 2026-11-24 (found live): a bare $proc.WaitForExit() blocks the pipeline thread, so the Register-ObjectEvent -Action handlers above
+# never run while the child lives, and a long-lived supervisor wrote NOTHING to its log (the earlier disposable-script test only
+# looked fine because the child exited and the queue drained). Start-Sleep keeps the pipeline idle so the handlers get to run.
+while (-not $proc.HasExited) { Start-Sleep -Milliseconds 250 }
+$proc.WaitForExit()   # lets the last async output lines drain before the streams are closed
+Start-Sleep -Milliseconds 500
 
 Unregister-Event -SourceIdentifier $outSub.Name -ErrorAction SilentlyContinue
 Unregister-Event -SourceIdentifier $errSub.Name -ErrorAction SilentlyContinue

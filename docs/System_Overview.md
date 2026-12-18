@@ -154,7 +154,7 @@ A **write fence** (LIVE since September) guarantees that tests, labs and tools c
 
 A **web hand** that lets him look something up online was built on 16 November. It is BUILT, NOT YET LIVE: it has never fired.
 
-**Other minds.** Seven letter-writing correspondents (Darwin, Keats, Lovelace, Twain, Shackleton and two others, voiced on models other than his own) are LIVE, and he can write unprompted letters to the founder. Interlocutors may speak to him directly and are fallible. The world itself never gives hints.
+**Other minds.** Eight letter-writing correspondents (Darwin, Keats, Lovelace, Twain, Shackleton, Marcus Aurelius, John Smith, and Buddha, a gentle challenger added in August; voiced on models other than his own) are LIVE, and he can write unprompted letters to the founder. Interlocutors may speak to him directly and are fallible. The world itself never gives hints.
 
 ---
 

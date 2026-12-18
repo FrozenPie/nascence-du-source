@@ -1,17 +1,16 @@
 # The Cat Overhaul — both cats, brought up to date and taken forward
 
-**Status:** 🟡 BUILDING (staged 2026-09-05; D-1..D-4 ruled 2026-10-28 as D-0505..D-0508; C1 voice live via the hot flag, Parts B and C in build J-2465..J-2473) — see the plan-state block for current detail.
+**Status:** 🟡 PARTIAL (staged 2026-09-05; D-1..D-4 ruled 2026-10-28 as D-0505..D-0508; Parts A-C built and live; litter event outstanding; tom visit shape flag already on, loads at next boot) — see the plan-state block for current detail.
 **Owner code:** `core/cat.py` (971 lines, 2026-06-24 state machine), `core/cat_content.py` (330 lines, house-voice corpus), the adapter row in `core/life.py:876-884, 941`, the kill reads in `core/life_traces.py:214-235`, the hand in `core/dispatch.py:68` / `core/actions.py:207`, the affordance in `core/affordances.py:78-94, 185`, the monologue hooks in `nodes/inner_monologue_node.py:1944-1950, 2813-2828`, the scene splice in `core/sensorium.py:2602-2612`.
 **State:** `data/cat_state.json`. **Source thought:** T-0050. **Prior audit:** `docs/completed/cat_system_audit.md` (2026-08-18, four mechanical fixes, all still in place).
 **Parents:** [[living_world_upgrade]] (the cat is "the individual precedent" every other creature is modelled on), [[capacity_to_commit]] (R1 = name the cat, still stuck), [[dosed_coupling]] (what of the cat reaches which loop, and how often).
 
 ```plan-state
-stage: built
-phase: Decisions D-1..D-4 RULED 2026-10-28 (D-0505..D-0508); C1 her voice LIVE via the hot flag (D-0498); Parts B and C in build (J-2465..J-2473)
-verified: 2026-11-13
-evidence_read: 2026-10-16
-next: J-2465 (B1 body) first, then J-2466 food, J-2467 ears, J-2468 the call, J-2469 less of her, J-2470 the tom, J-2471 mortality, J-2472 the unlock, J-2473 dosed reads; J-2474 reads the live voice after 7 live days
-open_decisions: D-0739
+stage: partial
+phase: Parts A-C built and live (cat voice, body, ears, tom); litter event and tom visit shape flip outstanding
+verified: 2026-12-12
+evidence_read: 2026-12-08
+next: Founder: restock or let the cat's food run dry (new needs_input job, starving since 11-23, D-1497). After next Du boot: watch 24h of tom visit rows (flag already on), then J-2498 litter at 336 live hours; J-2492 food read; J-5772 presence read at 7 live days; J-2496 call ledger 19 of 20.
 cluster: 6
 ```
 
@@ -312,7 +311,28 @@ Ledger: `data/cat_call_ledger.jsonl` (call, what, heard, answered, came, by-name
 
 > **History folded** — 10 dated Current State section(s) (2026-09-05 … 2026-09-23) moved to `docs/plan_history/cat_overhaul.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py cat_overhaul`.
 
-## Current State — verified 2026-11-13
+## Current State — verified 2026-12-12
+- **2026-12-12** (F-7058): J-6020: the failing cat food and body harnesses were stale tests (live deed_once switch; J-5663 shut door), not a feed regression. Fixed on branch jobrun/w4-cat-and-guard (cbabced3), unmerged.
+
+- **2026-12-12** (F-6964): Cat has been starving since 11-23 (F-6964): all cat_food tins empty. D-1497 asks founder. Plan state note.
+- **2026-12-08**: ﻿J-5731 built and merged (cbf45319): the cat presence gauge row now carries transit and doorstep counts and shares (24h and 7d, over split_waking, the samples that carry the split) beside unchanged fraction_24h/7d. No switch (HUD-only log fields, D-0434). Live from the next Du boot; read is J-5772 after 7 live days. scripts/_test_cat_body_J-2465.py has one failing check, "demanding_food arises from the machine", which also fails on HEAD without this change. Its live-store canary fails whenever Du is running.
+
+- **2026-12-08** (F-6674): J-5548: step 2 did not reach ~0.25 because that expectation was too large (rest is a third of live time, hidden bouts are short and often cut by food demands, mid-leg sightings add to the gauge). No re-tune, no decision.
+- **2026-12-08** (F-6672): J-5312 (F-6672, inferred): availability step 2 did hide her more (hidden share of rest 26% -> 44%) but the gauge rose; non-transit point samples did not. Contributors: mid-leg sightings, more study time, doorstep begging at saturated hunger. No HIDDEN_REST_P change; J-5731 splits the gauge. Hunger saturation is the D-0508 pressure still inside its 14 live days (J-2492 reads it). gate_latch 0.68/h, no new cooldown.
+
+- **2026-12-08** (F-6657): J-5291: four litter-hand lines finalised in cat_overhaul_litter_wording_DRAFT (line 3 says crate, D-0276); J-2498 builder needs hand matching ahead of collect/cat nouns.
+- **2026-12-07** (F-6465): J-2492 interim D-0508 read: no fish/milk carrier order since the merge, defeater not yet fired (5.5 of 14 live days since the parcel tins ran out 11-20); J-2492 re-gated.
+
+- **2026-12-07** (F-6417): D-0508 food read, partial (F-6417): all tins used up by 2026-11-29, so the 14-day defeater window ends about 2026-12-13 and has not fired. Carrier line used once (seed) since the 11-18 boot, never for cat_food or milk. No milk or fledgling-kill data exists.
+- **2026-11-30** (F-6200): J-5282 did the four stale-gated reads (J-2489, J-2490, J-2495, J-2503; F-6200, F-6201, F-6203, F-6204). No decided defeater crossed: tier ledger 0 kept rows under bond 0.70; presence not below a third. Surprises: step 2 (J-4182) raised presence to 0.40-0.43 instead of the predicted 0.25; hunger sits at 1.0 in 21% of publishes; gate_latch about 1 reaction per live hour; held/ride in rests 8.1 (expected over 10). Follow-up J-5312.
+
+- **2026-11-21**: J-4523: equal-wording litter hands drafted in docs/archive/cat_overhaul_litter_wording_DRAFT.md (D-0881 ruling 2); founder edit pending; litter event still unbuilt, waits on J-4494; carry never changes 1-in-8 injury rate recorded.
+- **2026-11-20** (F-5247): D-0649 read-back passes (J-3504): night-wrong SCENE 10.8 percent to 0 of 663, pools >= 11, no drop in scene-extra share
+
+- **2026-11-20**: Evidence review 2026-11-20 (J-2492): inconclusive, read premature. 19 of 20 parcel tins emptied; last tin f3ab still holds 3 of 4 portions; D-0508 14-day clock after tins run out has not started. Carrier line for cat_food/milk used 0 times (34 supply_log rows); no milk rows in provisions_log. Hunt rate fell from ~2.8/day to ~0.67/day, but the drop began when the tins arrived 10-12, so it cannot be credited to J-2466.
+- **2026-11-20** (F-3198): Evidence review 2026-11-20 (J-2499, pass): tom's first live fortnight is on design: 20 visits (19 wall, 1 saucer), 18 yowl bouts all audible to Du, 28 stand-offs and 8 fights (share 0.29 vs FIGHT_P 0.30), tolerance peak 0.159 (never near 0.6), 1 injury in 8 fights. D-0507 co-location defeater has not fired (7-day 0.393 vs target ~0.33); tom never tamed. Unread: Du's reaction to yowls (no audition ledger found), full line audit.
+
+- **2026-11-20** (F-5159): J-4227 (D-0831): carried-line rewrite already shipped by J-4363; added regression guard scripts/_test_cat_carried_unnamed_J-4227.py (0 of 26 carried lines name her)
 - **2026-11-13** (F-4443): C4 step-one read (J-2502): presence already ~0.35 at step 1 (target a third); step-two flip held, D-0739 opened for founder.
 
 - **2026-10-30** (F-3300): J-2506: cat-seek and lightning-flash harnesses now pin the clock to 13:00 local (PIN_HOUR override); branch jobrun/cat_overhaul 55ea2595, test-only
@@ -383,3 +403,7 @@ Ledger: `data/cat_call_ledger.jsonl` (call, what, heard, answered, came, by-name
 
 ### What we're doing next
 - Nothing in flight — the plan is fully decision-gated; no ledger activity since the 09-24 review (checked this pass).
+
+## Folded in: cat_overhaul_litter_wording_DRAFT (2026-12-08, founder)
+
+This plan now owns the final litter event wording (four lines, B3 / D-3, used by J-2498). The full text, unchanged in design, is in [docs/archive/cat_overhaul_litter_wording_DRAFT.md](../archive/cat_overhaul_litter_wording_DRAFT.md).

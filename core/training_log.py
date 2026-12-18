@@ -79,6 +79,13 @@ def log_example(
         }
         if think:
             record["think"] = True   # J-2860: System-2 licensed call; absent = think off (licensed vs plain comparable)
+        try:      # D-1467: the model that answered this very prompt; key absent = unknown
+            from . import source_record
+            who = source_record.who_answered(user_prompt)
+            if who:
+                record["written_by"] = who
+        except Exception:
+            pass
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
     except Exception as exc:  # never break a cycle over logging

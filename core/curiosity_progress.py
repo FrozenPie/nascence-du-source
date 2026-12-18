@@ -114,7 +114,8 @@ def mech_progress(q: dict, citations: int = 0) -> dict:
     line = q.get("line") if isinstance(q.get("line"), dict) else {}
     line_part = LINE_STATE_W.get(str(line.get("state") or ""), 0.0)
     slots = q.get("slots") if isinstance(q.get("slots"), dict) else {}
-    filled = sum(1 for v in slots.values() if isinstance(v, dict) and (v.get("text") or "").strip())
+    filled = sum(1 for v in slots.values()
+                 if isinstance(v, dict) and ((v.get("text") or "").strip() or v.get("matched_ts")))   # D-1424
     slot_part = W_SLOTS * min(filled, SLOT_COUNT) / SLOT_COUNT
     cit = max(0, min(int(citations or 0), CITATION_CAP))
     reasks = max(0, int(q.get("encounters", 1) or 1) - 1)

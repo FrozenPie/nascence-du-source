@@ -26,17 +26,17 @@ evidence (confidence + evidence_count) so no single cycle is ever treated as pro
       number (read straight from its JSON, default 0.5; 0.85 in 49 percent of 3,629 rows, five
       values cover 85 percent), and it tracks the buffer's own dissonance list (r = -0.57), not the
       input conflict (r = -0.09 with Recall's tensions). Only introspective_passes is structural.
-      A decoupled shadow judge now samples the buffer (core/episodic_buffer_judge.py); until its
-      comparison is read (100 rows), treat A as the buffer's opinion of itself, not as evidence.
+      READ 2026-12-11 (J-3557, 221 judged rows): among scenes that named a contradiction, the number
+      did not differ between entries an outside judge found supported and unsupported, and it mostly
+      restates whether anything was listed. A is the buffer's opinion of itself, not evidence.
   C — user uptake (sparse, one cycle later): did the human CORRECT the prior response? A
       reliable negative cue; positive uptake is too ambiguous to detect cheaply, so Phase 0
       uses C only as a negative correction. Sharpens A when present.
 
-PHASE 0 IS INERT BY DESIGN. It writes data/capability_beliefs.json and logs, and feeds
-NOTHING into world_model_strain / identity_pressure / T4 (that is Phase 2-3). The point is to
-validate — over days of real logs — whether the coherence-based outcome tracks anything real
-before any of it is allowed to change behaviour. Build the measurement, prove it is not noise,
-THEN connect it. (The antidote to this project's write-only-cognitive-system failure mode.)
+NOT INERT (corrected 2026-12-11, J-3557; this paragraph used to say Phase 0 fed nothing).
+The A surprise is saved to data/capability_surprise.json and core/climate_engine.py reads it
+through recent_capability_surprise() into world_model_strain and novelty_hunger. `confidence`
+is also read by core/self_claims.py ("I am capable at X"). Both therefore rest on the self-rating.
 """
 from __future__ import annotations
 
@@ -64,6 +64,17 @@ def effective_accuracy(b) -> "tuple[float | None, int]":
         if b.get(k) is not None:
             return b.get(k), int(b.get(k + "_count", 0) or 0)
     return b.get("accuracy"), int(b.get("accuracy_count", 0) or 0)
+
+
+def effective_calib_pairs(b) -> list:
+    """J-4228 / D-0832: calib_pairs for a belief dict -- drill pairs where present, else verdict pairs, else the
+    legacy mixed `calib_pairs` (old files, no split fields). Mirror of effective_accuracy."""
+    if not isinstance(b, dict):
+        return []
+    for k in ("calib_pairs_drill", "calib_pairs_verdict"):
+        if b.get(k):
+            return list(b.get(k))
+    return list(b.get("calib_pairs") or [])
 
 
 def record_drill_accuracy(domain: str, measured: float, lr: float = 0.20,
@@ -102,6 +113,9 @@ def record_drill_accuracy(domain: str, measured: float, lr: float = 0.20,
         if calibrate:
             b.setdefault("calib_pairs", []).append([round(conf, 3), round(float(measured), 3)])
             b["calib_pairs"] = b["calib_pairs"][-20:]
+            # J-4228 / D-0832: drill pairs ALSO feed their own list (legacy mixed calib_pairs unchanged).
+            b.setdefault("calib_pairs_drill", []).append([round(conf, 3), round(float(measured), 3)])
+            b["calib_pairs_drill"] = b["calib_pairs_drill"][-20:]
         old = b.get("accuracy")
         b["accuracy"] = round(measured if old is None else old + lr * (measured - old), 4)
         b["accuracy_count"] = int(b.get("accuracy_count", 0)) + 1
@@ -377,6 +391,9 @@ class CapabilityBelief:
     # --- Calibration: rolling (predicted, measured) pairs. calibration_error is DERIVED from these
     #     — the real endgame: does 渡 know how reliable his own knowledge is?
     calib_pairs:      list  = field(default_factory=list)
+    # J-4228 / D-0832: the calib_pairs equivalent of the accuracy split (legacy calib_pairs stays, mixed).
+    calib_pairs_drill:   list = field(default_factory=list)
+    calib_pairs_verdict: list = field(default_factory=list)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -386,9 +403,10 @@ class CapabilityBelief:
         there is external evidence. LOW = 渡 understands the reliability of his own knowledge —
         the true endgame (well-calibrated > merely accurate). Before any accuracy evidence the
         prediction is his FLUENCY, so early calibration_error measures the fluency-trap directly."""
-        if not self.calib_pairs:
+        _pairs = effective_calib_pairs(self.__dict__)   # J-4228: drill where present, else verdict, else legacy
+        if not _pairs:
             return None
-        return round(sum(abs(p - m) for p, m in self.calib_pairs) / len(self.calib_pairs), 4)
+        return round(sum(abs(p - m) for p, m in _pairs) / len(_pairs), 4)
 
     def record_accuracy(self, measured: float, lr: float = 0.20) -> tuple[float, float]:
         """Fold one EXTERNAL accuracy observation in [0,1] (Tier 1/3/4 only). Records the
@@ -397,6 +415,8 @@ class CapabilityBelief:
         predicted = self.accuracy if self.accuracy is not None else self.confidence  # fluency is the naive prior
         self.calib_pairs.append([round(predicted, 3), round(float(measured), 3)])
         self.calib_pairs = self.calib_pairs[-_CALIB_WINDOW:]
+        self.calib_pairs_verdict.append([round(predicted, 3), round(float(measured), 3)])   # J-4228 / D-0832
+        self.calib_pairs_verdict = self.calib_pairs_verdict[-_CALIB_WINDOW:]
         if self.accuracy is None:
             self.accuracy = float(measured)
         else:
@@ -476,6 +496,24 @@ def _append_stability_observation(entry: dict) -> None:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
     except Exception as exc:
         logger.debug("[competence] _append_stability_observation failed (non-fatal): %s", exc)
+
+
+def _obs_tier3(item: dict, sim, measured) -> bool:
+    """Factory flow C-184 (lane 2F; switch `obs_grades`, off by default). The Tier-3 probe (P-0041) scores one of
+    my answers by another model's answer. With the switch on that score goes to the observer log and True comes
+    back, so the caller writes nothing into my capability beliefs. Off, or on any error: False. Never raises."""
+    try:
+        from core import flow_switch
+        if not flow_switch.on("obs_grades"):
+            return False
+        from core import observer_sink
+        observer_sink.observe("P-0041", measured,
+                              {"question": item.get("question", ""), "domains": list(item.get("domains") or []),
+                               "witness_sim": sim, "cycle_id": item.get("cycle_id", "")},
+                              site="competence.tier3_probe")
+        return True
+    except Exception:
+        return False
 
 
 def _is_abstention(answer: str) -> bool:
@@ -828,7 +866,7 @@ class CompetenceTracker:
                                       "cycle_id": cycle_id, "ts": time.time()})
         self._stability_queue = self._stability_queue[-_STABILITY_QUEUE_MAX:]
         logger.info("[stability] ENQUEUED q=%r domains=%s (queue_size=%d)",
-                    question[:50], domains, len(self._stability_queue))
+                    question, domains, len(self._stability_queue))
 
     def enqueue_tier3_probe(self, question: str, domains: list[str], cycle_id: str,
                             answer: str = "") -> None:
@@ -840,7 +878,7 @@ class CompetenceTracker:
                                   "answer": answer, "ts": time.time()})
         self._tier3_queue = self._tier3_queue[-_TIER3_QUEUE_MAX:]
         logger.info("[tier3] ENQUEUED q=%r domains=%s (queue_size=%d)",
-                    question[:50], domains, len(self._tier3_queue))
+                    question, domains, len(self._tier3_queue))
 
     def _stability_score(self, answers: list[str]) -> "float | None":
         """Mean pairwise cosine of the resampled answers' embeddings → [0,1]. High = the model
@@ -883,7 +921,7 @@ class CompetenceTracker:
                     continue
                 item = self._stability_queue.pop(0)
                 logger.info("[stability] dequeued q=%r (domains=%s) — starting %d probes",
-                            item["question"][:50], item["domains"], _STABILITY_K)
+                            item["question"], item["domains"], _STABILITY_K)
                 answers = []
                 probes_started = probes_ok = 0
                 for _ in range(_STABILITY_K):
@@ -915,7 +953,7 @@ class CompetenceTracker:
                     obs["stability"] = None
                     _append_stability_observation(obs)
                     logger.info("[stability] q=%r ABSTAINED (n_assert=%d) — persisted=1, no axis update",
-                                item["question"][:50], len(assertions))
+                                item["question"], len(assertions))
                 else:
                     for dom in item["domains"]:
                         self._belief(dom).record_stability(score, lr=_STABILITY_LR)
@@ -923,7 +961,7 @@ class CompetenceTracker:
                     obs["stability"] = round(score, 3)
                     _append_stability_observation(obs)
                     logger.info("[stability] q=%r domains=%s stability=%.2f (assert=%d/%d) persisted=1",
-                                item["question"][:50], item["domains"], score, len(assertions), len(answers))
+                                item["question"], item["domains"], score, len(assertions), len(answers))
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
@@ -966,10 +1004,10 @@ class CompetenceTracker:
                     continue
                 item = self._tier3_queue.pop(0)
                 logger.info("[tier3] dequeued q=%r (domains=%s) — probing witness",
-                            item["question"][:50], item["domains"])
+                            item["question"], item["domains"])
                 original = (item.get("answer") or "").strip()
                 if not original:
-                    logger.info("[tier3] q=%r no original answer captured — skipped", item["question"][:50])
+                    logger.info("[tier3] q=%r no original answer captured — skipped", item["question"])
                     continue
                 # J-1880 / F-2503: single-endpoint witness -- while the J-1832 breaker has this lane tripped
                 # (Ramses stall), take the existing fail-open path at once instead of waiting a full call
@@ -977,7 +1015,7 @@ class CompetenceTracker:
                 try:
                     if model_client.lane_is_tripped(_TIER3_WITNESS_URL, note_skip=True):
                         logger.info("[tier3] witness lane breaker open (fail-open, skipped): q=%r",
-                                    item["question"][:50])
+                                    item["question"])
                         continue
                 except Exception:
                     pass
@@ -991,29 +1029,31 @@ class CompetenceTracker:
                     logger.info("[tier3] witness call FAILED (fail-open, skipped): %s", exc)
                     continue
                 if not witness_answer or not witness_answer.strip():
-                    logger.info("[tier3] q=%r witness returned empty — skipped", item["question"][:50])
+                    logger.info("[tier3] q=%r witness returned empty — skipped", item["question"])
                     continue
                 if _is_abstention(witness_answer):
                     # Same abstention guard as Phase B: an honest "I don't know" from the witness is
                     # not a verdict on the original claim either way — no accuracy evidence either way.
                     logger.info("[tier3] q=%r witness ABSTAINED — no accuracy verdict, skipped",
-                                item["question"][:50])
+                                item["question"])
                     continue
                 # Reuse _stability_score's cosine machinery: for exactly two answers, its mean-
                 # pairwise-cosine IS the plain agreement score between them — same _embed/_cosine
                 # path Phase B already uses, no new embedding logic needed.
                 sim = self._stability_score([original, witness_answer.strip()])
                 if sim is None:
-                    logger.info("[tier3] q=%r embedding failed — skipped", item["question"][:50])
+                    logger.info("[tier3] q=%r embedding failed — skipped", item["question"])
                     continue
                 measured = 1.0 if sim >= _TIER3_AGREEMENT_SIM else 0.0
+                if _obs_tier3(item, sim, measured):   # factory flow C-184 (obs_grades): logged for the observer, not written into my capability beliefs
+                    continue
                 for dom in item["domains"]:
                     self._record_external_accuracy(dom, measured, source="tier3_model",
                                                     cycle_id=item.get("cycle_id", ""),
                                                     question=item.get("question", ""))
                 self._save()
                 logger.info("[tier3] q=%r domains=%s witness_sim=%.2f -> measured=%.1f persisted=%d",
-                            item["question"][:50], item["domains"], sim, measured, len(item["domains"]))
+                            item["question"], item["domains"], sim, measured, len(item["domains"]))
             except asyncio.CancelledError:
                 raise
             except Exception as exc:

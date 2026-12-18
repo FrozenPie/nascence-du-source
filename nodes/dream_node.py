@@ -36,6 +36,9 @@ import re
 from core.schema import CognitiveState, SERVE_CHAINS
 from core.model_client import call_node_json
 from core.memory.store import store_fragment
+from core.text_clip import clip_sentence
+from core import dreamer_engine as _dreamer
+from core.count_limits import first as _cl_first   # J-5816 (switch count_limits_off)
 # J-2893 / F-3568: stored dream fragments read "[Dream dream_N, scene K/M] <narrative>"; readers that show the text
 # to a model strip that bookkeeping prefix (what _store_episode WRITES is unchanged: scene grouping relies on it).
 _DREAM_PREFIX_RE = re.compile(r"^\s*\[Dream\s+dream_\d+,\s*scene\s+\d+\s*/\s*\d+\]\s*")
@@ -135,8 +138,11 @@ _DREAM_STATE_LOG = Path(__file__).parent.parent / "data" / "logs" / "dream_state
 # contract: 52.9s, all keys populated, valid movement, real use of the material — vs yi's 184s mean.
 # yi @ :11442 stays the explicit failover. NOTE model_client.py fix same session: :11438 was missing
 # from the ollama-style port list, so calls fell to /v1 (HTTP 404 on the hub) — required for this route.
-_DREAM_URLS    = ["http://LAN-HOST:11438", "http://127.0.0.1:11442"]
-_DREAM_MODEL   = "mixtral:8x7b"  # truthful for the primary; the failover hub serves yi:34b-v1.5 regardless
+# 2026-11-25 TEMPORARY REROUTE (founder): was ["http://LAN-HOST:11438", yi] / "mixtral:8x7b" (hub timeouts).
+# Same day, later: gemma :11439 (CPU, ~7 tok/s) overloaded, so dreams go to yi :11442 alone. yi is the model that
+# serves, so the label below is yi's; a single-URL list has no failover.
+_DREAM_URLS    = ["http://127.0.0.1:11442"]
+_DREAM_MODEL   = _dreamer.model_tag()  # D-1462: Gemma-4-26B-A4B on llama-server, or yi (core/dreamer_engine.py)
 _DREAM_NUM_GPU = None    # let each hub use its own config (both are CPU-hosted single-model servers now;
                          # the old num_gpu=0 CPU-forcing only applied to the local offload hub)
 # RESILIENCE (2026-06-23): the 24B/CPU dreamer is evicted between sleeps (keep_alive lapses if dreams are >2h
@@ -145,6 +151,20 @@ _DREAM_NUM_GPU = None    # let each hub use its own config (both are CPU-hosted 
 # finish loading. And a generous timeout, since 24B CPU generation is slow and sleep isn't latency-critical.
 _DREAM_TIMEOUT = 300     # seconds — 24B on CPU generates slowly; never time out a real generation
 _DREAM_BACKOFF = [15, 40]  # seconds to wait before retry 2 and retry 3 (covers a cold 20GB CPU load)
+
+# Per-hub timeout budget (2026-11-22, J-4481; same pattern as core/peers.py _COMPOSE_TIMEOUT_BY_HUB, J-2981). The flat
+# 300 s above is right for the primary (:11438 mixtral: 298 of 331 calls ok since the 11-07 boot, ok max 291 s) but
+# not for the :11442 yi failover: 17 of 25 dream calls failed there since 11-07, 15 of the 17 at 300-304 s, while
+# the ok calls took 187-274 s (data/llm_latency.jsonl, nodes.dream_node). The hub's own log (data/logs/cpu_tier_11442.log)
+# shows the hub finishing json=True chats the client had already abandoned (11-21 03:03 760.5 s, 03:05 570.7 s, 03:14
+# 748.3 s): the hub unloads after 60 s idle, so nearly every call pays a cold load (60-1197 s) plus generation, and a
+# client that leaves at 300 s only queues its own retry behind the orphaned generation. Of 1,103 json=True two-message
+# hub chats, 208 ran over 300 s, 18 over 600 s, 7 over 900 s, max 1,554.6 s. 1500 s is the same budget peers gave the
+# same hub. Only the yi hub is widened: the primary keeps _DREAM_TIMEOUT, so a dead Ramses still fails over after
+# 300 s. Restart-gated (read at call time, but Du's process holds the old module). Kill switch: False = every hub gets
+# _DREAM_TIMEOUT exactly as before. The retry/backoff policy above is unchanged.
+DREAM_HUB_TIMEOUT_BUDGET = True
+_DREAM_TIMEOUT_BY_HUB = {"http://127.0.0.1:11442": 1500}
 
 # A dream is an arc of scenes. EARNED LENGTH (2026-06-18, the same rule as thought-trains): the first
 # MIN_EPISODES are the "free" arc (the old fixed length); past that, a dream EARNS each further scene only
@@ -180,6 +200,11 @@ MET_STATE_COMPUTE = True           # nightly append-only state rows + per-tensio
 # CARRY_MAX_NIGHTS. The computed definition stays the record. False = the exact pre-J-2118 check (computed met only).
 PROVISIONAL_MET_ENDS_CARRY = True
 _MET_CARRY_SHADOW_LOG = Path(__file__).parent.parent / "data" / "logs" / "dream_met_carry_shadow.jsonl"  # module-level so a test can temp-path it
+# J-4980 (docs/staged/dream_redesign_collision.md, founder-agreed shape 2026-11-26): the collision dream. True = each
+# scene is built by nodes/dream_episode/ (two tensions as poles + a hybrid pool of loose thoughts, four fixed plain-prose
+# scenes, the whole previous scene carried, a separate after-dream extraction) instead of the JSON scene below. Default
+# OFF, restart-gated, founder flips it (D-0232 hold on the overhaul needs a re-ruling first). False = the old path exactly.
+DREAM_COLLISION_ON = True
 EPISODES = 3            # back-compat default / the free arc length
 MIN_EPISODES = 3        # the free zone — a dream always gets at least this (resolution may arise from here)
 _RESOLUTION_JUDGE_ARC_CHARS = 5000   # J-3019 (F-3727): a six-scene arc is ~4000 chars; was [:3000], which cut the ENDING of 7/347 arcs
@@ -236,6 +261,17 @@ async def _pre_probe_call(fn, *args, **kw):
     return fn(*args, **kw)
 
 
+def _dream_timeout_by_hub() -> dict | None:
+    """J-4481: the per-hub client-timeout dict for the dream call chain, or None (every hub gets _DREAM_TIMEOUT) when
+    the kill switch is off. Fail-open: any error returns None, the pre-J-4481 behaviour."""
+    try:
+        if DREAM_HUB_TIMEOUT_BUDGET:
+            return dict(_DREAM_TIMEOUT_BY_HUB)
+    except Exception:
+        pass
+    return None
+
+
 def _sp0_submark(label: str) -> None:
     """J-2141 (F-2825): stall-attribution sub-mark; no-op outside a sleep, fail-open."""
     try:
@@ -243,6 +279,91 @@ def _sp0_submark(label: str) -> None:
         _sp0.submark(label)
     except Exception:
         pass
+
+
+# ── factory flow, lane 2F (2026-12-02). Each wrapper is a no-op while its switch is off and falls back to the old
+#    behaviour on any error; the logic lives in nodes/dream_episode/after_dream_flow.py. ──────────────────────────
+def _dream_flow_skip_recall() -> bool:
+    """C-124 (`lineage`): True = the collision dreamer is on, so the unused recall is not asked for."""
+    try:
+        from nodes.dream_episode import after_dream_flow as _flow
+        return bool(_flow.lineage_skips_recall())
+    except Exception:
+        return False
+
+
+def _dream_flow_real_sources(node, dream_id: str) -> bool:
+    """C-123 (`lineage`): True = the dream's real sources were recorded, the caller skips the legacy record."""
+    try:
+        from nodes.dream_episode import after_dream_flow as _flow
+        return bool(_flow.record_real_sources(node, dream_id))
+    except Exception:
+        return False
+
+
+def _dream_flow_bridge_observed(last: dict, close_reason) -> bool:
+    """C-125 / C-230 (`obs_dream`): True = the ending went to the observer; write no light or shadow event."""
+    try:
+        from nodes.dream_episode import after_dream_flow as _flow
+        return bool(_flow.bridge_observed(last, close_reason))
+    except Exception:
+        return False
+
+
+def _dream_flow_label(last: dict) -> str:
+    """C-126 (`label_sleep`): the unfaced phrase, marked as a reading when a reader model wrote it (a collision
+    ending carries `poles_met`). Otherwise last['unresolved_core'] itself."""
+    core = last["unresolved_core"]
+    try:
+        if "poles_met" in last:
+            from nodes.dream_episode import after_dream_flow as _flow
+            return _flow.label_reading(core)
+    except Exception:
+        pass
+    return core
+
+
+def _dream_flow_arc_tail(arc_text: str) -> str:
+    """The arc as the P-0107 judge reads it: its last _RESOLUTION_JUDGE_ARC_CHARS characters, or whole with
+    `whole_text` on. (legacy_cut cuts from the front, this cut keeps the tail, so the switch is read here.)"""
+    try:
+        from core import flow_switch
+        if flow_switch.on("whole_text"):
+            return arc_text
+    except Exception:
+        pass
+    return arc_text[-_RESOLUTION_JUDGE_ARC_CHARS:]
+
+
+def _dream_flow_judge_off(system: str, user: str, meta: dict) -> bool:
+    """J-5934 (D-1457): with `judge_off_dream_resolution` on (and obs_dream on, so the verdict set nothing), the panel
+    is not asked and its whole input is saved (core/unread_judges.py). False (the panel runs) otherwise or on error."""
+    try:
+        from core import unread_judges
+        from nodes.dream_episode import after_dream_flow as _flow
+        if not (unread_judges.off("dream_resolution") and _flow.switch_on("obs_dream")):
+            return False
+        unread_judges.save("dream_resolution", {"resolved": system}, user, meta)
+        return True
+    except Exception as exc:
+        logger.debug("[dream] judge_off_dream_resolution failed, the panel runs: %s", exc)
+        return False
+
+
+def _dream_flow_close_observed(dream_id, close_reason, final_close_reason, judge_verdict, result) -> bool:
+    """`obs_dream`: P-0107's verdict goes to the observer and True comes back, so the caller keeps the close
+    reason it was given. False (switch off, or any error) = the verdict sets the label as before."""
+    try:
+        from nodes.dream_episode import after_dream_flow as _flow
+        if not _flow.switch_on("obs_dream"):
+            return False
+        _flow.observe(_flow.PID_CLOSE, judge_verdict,
+                      {"dream": dream_id, "close_reason": close_reason, "would_set": final_close_reason,
+                       "how": (result or {}).get("how"), "v1": (result or {}).get("v1"), "v2": (result or {}).get("v2")},
+                      site="dream_node._judge_resolution_shadow")
+        return True
+    except Exception:
+        return False
 
 
 class DreamNode:
@@ -275,7 +396,7 @@ class DreamNode:
             logger.info("[dream] no material available — skipping synthesis")
             return None
 
-        dream_id = f"dream_{int(time.time())}"
+        dream_id = self._dream_id = f"dream_{int(time.time())}"   # J-5080: on the node so the judge row names the dream
         scenes: list[dict] = []
         # A recurring dream RETURNS until it is met: if the last arc ended unfaced, scene 0 continues it
         # (its imagery + the unfaced thread) instead of opening fresh. Cleared automatically once an arc resolves.
@@ -315,7 +436,7 @@ class DreamNode:
             self._t_mark("met_end")
         if carried:
             logger.info("[dream] recurring — tonight takes up last night's unfaced: %s",
-                        (carried.get("unresolved_core") or ", ".join(carried.get("symbols", [])))[:60])
+                        (carried.get("unresolved_core") or ", ".join(carried.get("symbols", []))))
         prev: dict | None = carried
         close_reason = "ceiling"
         i = 0
@@ -336,6 +457,8 @@ class DreamNode:
             # J-2894 / F-3566: bullets only -- the fixed 112-char header was 47% of the cue
             from core import night as _night_cue
             _mkey = (_night_cue.recall_cue(materials[0]) if materials else "") or (carried.get("unresolved_core") if carried else "")
+            if _mkey and _dream_flow_skip_recall():   # factory flow C-124 (lineage): the collision dreamer never reads the recall
+                _mkey = ""
             if _mkey:
                 # J-1515 (memory_as_a_service.md §4.2): re-homed onto the facade -- identical fragments
                 # (grounded_only=False, unchanged: dreams may recombine self-syntheses too), identical
@@ -352,7 +475,7 @@ class DreamNode:
                 if _mf:
                     dream_memories = ("\n\nRemembered things from his life that may surface — TRANSFORMED, never "
                                       "narrated literally — as the dream's images (recombine them):\n"
-                                      + "\n".join(f"  - {' '.join(strip_dream_prefix(m['content'] or '').split())[:140]}" for m in _mf))
+                                      + "\n".join(f"  - {' '.join(strip_dream_prefix(m['content'] or '').split())}" for m in _mf))
         except Exception:
             dream_memories = ""
         self._t_mark("ask_end")
@@ -429,7 +552,7 @@ class DreamNode:
             if earned and mv == "arrived":                  # the dream arrived on its own, mid-development
                 close_reason = "resolved" if not data["unresolved_core"] else "ended-unfaced"
                 break
-            if earned and self._scene_stalled(data, prev):  # DECOUPLED backstop: re-rendering ends it, claim aside
+            if earned and not DREAM_COLLISION_ON and self._scene_stalled(data, prev):  # J-4980: collision dream is always 4 scenes; DECOUPLED backstop: re-rendering ends it, claim aside
                 close_reason = "stalled"
                 break
             # choose the next phase from the dream's STATE, not its index
@@ -466,7 +589,8 @@ class DreamNode:
             # self-reported tension_source is NOT used (self-report is not provenance). Fail-open.
             try:
                 from core import memory_edges as _medges
-                _medges.record_dream_sources(dream_id, materials, _mf_ids)
+                if not _dream_flow_real_sources(self, dream_id):   # factory flow C-123 (lineage): False = record as before
+                    _medges.record_dream_sources(dream_id, materials, _mf_ids)
             except Exception as _me_exc:
                 logger.debug("[dream] memory_edges hook skipped (non-fatal): %s", _me_exc)
             # DECOUPLED RESOLUTION JUDGE (2026-08-29, J-0375, decision:D-0071) — began SHADOW/OBSERVE-FIRST; since J-1847 it
@@ -514,6 +638,9 @@ class DreamNode:
     async def _gen_episode(self, state: CognitiveState, material: str,
                            prev: dict | None, idx: int, phase: str,
                            carried_over: bool = False, memories: str = "") -> dict | None:
+        if DREAM_COLLISION_ON:   # J-4980: four plain-prose scenes from tension poles + loose thoughts (nodes/dream_episode/)
+            from nodes.dream_episode.attempt_collision_scene import attempt_collision_scene as _collide
+            return await _collide(self, state, material, prev, idx, phase, carried_over, memories)
         # The shared dream frame.
         frame = (
             "/no_think\n"
@@ -586,7 +713,7 @@ class DreamNode:
             continuity = (
                 f"\n\n{lead}:\n"
                 f"  it had just become: \"…{_tail}\"\n"
-                f"  its living images: {', '.join((prev.get('symbols') or [])[:3]) or '—'}\n"
+                f"  its living images: {', '.join(_cl_first(prev.get('symbols') or [], 3, 'dream.symbols')) or '—'}\n"
                 f"  still unfaced: \"{prev.get('unresolved_core') or '—'}\"\n"
                 f"  THE MORPH: do not cut to a new scene. Let what was there TRANSFORM — \"{_sym}\" dissolves, "
                 "gives way, or turns into something else, and the dream follows it there. Begin already inside "
@@ -595,7 +722,7 @@ class DreamNode:
 
         user_prompt = (
             f"Entity: {state.spirit_name}\n"
-            f"Core axiom (abbreviated): {state.axiom[:300]}\n\n"
+            f"Core axiom: {state.axiom}\n\n"
             f"{material}{continuity}{memories}"
         )
 
@@ -606,14 +733,18 @@ class DreamNode:
                 # the dreamer answered, so the blocking call belongs to another task. Observe-only.
                 _sp0_submark(f"dream_scene_{idx}_llm")
                 data = await call_node_json(_DREAM_URLS, system_prompt, user_prompt,
-                                            max_tokens=512, temperature=0.85, timeout=_DREAM_TIMEOUT,
-                                            model_override=_DREAM_MODEL, num_gpu=_DREAM_NUM_GPU)
+                                            # 2026-11-28 (F-5913): 512 -> 1024. 18 of 487 scenes ran long, hit 512 and
+                                            # were SAVED cut mid-sentence (median 1702 chars vs 549 finished). A scene that
+                                            # stops on its own costs nothing extra; the yi hub's client timeout is 1500 s.
+                                            max_tokens=1024, temperature=0.85, timeout=_DREAM_TIMEOUT,
+                                            model_override=_DREAM_MODEL, num_gpu=_DREAM_NUM_GPU,
+                                            timeout_by_url=_dream_timeout_by_hub())   # J-4481
                 break
             except Exception as exc:
                 if _attempt < len(_DREAM_BACKOFF):
                     _wait = _DREAM_BACKOFF[_attempt]
                     logger.info("[dream] scene %d call dropped (%s) — retry %d/%d in %ds (cold model load?)",
-                                idx + 1, str(exc)[:50] or "transport drop", _attempt + 1,
+                                idx + 1, str(exc) or "transport drop", _attempt + 1,
                                 len(_DREAM_BACKOFF), _wait)
                     _sp0_submark(f"dream_scene_{idx}_backoff")   # J-2557 (F-3258)
                     await asyncio.sleep(_wait)
@@ -627,6 +758,10 @@ class DreamNode:
 
         narrative = str(data.get("narrative", "")).strip()
         if not narrative:
+            return None
+        from core.ingress_narrative import admit_dream_narrative as _adm_dn   # J-5005 (F-5713 item 4): flag-gated, default off
+        if not _adm_dn(narrative):
+            logger.info("[dream] scene %d narrative is JSON, not a dream; dropped (J-5005)", idx + 1)
             return None
         raw_symbols = data.get("symbols", [])
         symbols = [str(s).strip() for s in raw_symbols if s] if isinstance(raw_symbols, list) else []
@@ -686,6 +821,8 @@ class DreamNode:
             emotion_embedding = _mood.current_vec(),
             valence    = _mood.current_valence(), felt = _mood.current_felt(),
         )
+        from core import source_record as _srec
+        _srec.fragment(fid, [("dream", dream_id)])
         try:   # MEMORY EDGES M0 (2026-08-15): (fragment)-[part_of]->(dream) — fail-open
             from core import memory_edges as _medges
             if fid:
@@ -697,6 +834,11 @@ class DreamNode:
         """The night's end-state: unresolved → shadow (returns tomorrow); resolved → light (a completed
         crossing). Driven by the LAST scene — the arc's culmination, not each scene, so one night = one
         carry-forward, keeping the recurring-figure-until-met arc working at the night level."""
+        if last.get("core_placeholder"):   # J-5081 (F-5834): a stock phrase from a failed read is not his unfaced thought
+            logger.info("[dream] arc end could not be read; no shadow event written, nothing carried")
+            return
+        if _dream_flow_bridge_observed(last, close_reason):   # factory flow C-125 / C-230 (obs_dream): no light, no shadow
+            return
         if last["unresolved_core"]:
             try:
                 from core.memory.store import store_shadow_event
@@ -708,22 +850,25 @@ class DreamNode:
                     _src = _dr.rest_event_source(close_reason, last["unresolved_core"])
                 except Exception:
                     pass
-                shadow_text = (f"{last['unresolved_core']}. Unfaced at the dream's end: "
+                # factory flow C-126 (label_sleep): on a collision ending the phrase is a reader model's, so it is
+                # marked as a reading. Off, or a legacy ending: _core is last['unresolved_core'] itself.
+                _core = _dream_flow_label(last)
+                shadow_text = (f"{_core}. Unfaced at the dream's end: "
                                f"{', '.join(last['symbols'][:3])}.")
                 store_shadow_event(
-                    cycle_id="dream", raw_input=f"(unresolved dream: {last['tension_source'][:80]})",
+                    cycle_id="dream", raw_input=f"(unresolved dream: {last['tension_source']})",
                     rejected_draft=shadow_text,
-                    corrections=[f"unresolved dream: {last['unresolved_core'][:100]}"],
+                    corrections=[f"unresolved dream: {_core}"],
                     emotion_primary=None, source=_src,
                 )
-                logger.info("[dream] arc ends unresolved → shadow (%s): %s", _src, last["unresolved_core"][:60])
+                logger.info("[dream] arc ends unresolved → shadow (%s): %s", _src, last["unresolved_core"])
             except Exception as exc:
                 logger.debug("[dream] shadow write failed: %s", exc)
         else:
             try:
                 from core.memory.store import store_light_event
                 store_light_event(
-                    cycle_id="dream", raw_input=f"(resolved dream: {last['tension_source'][:80]})",
+                    cycle_id="dream", raw_input=f"(resolved dream: {last['tension_source']})",
                     integrated_content=last["narrative"], source="resolved_dream",
                 )
                 logger.debug("[dream] arc reached resolution → light event")
@@ -780,10 +925,13 @@ class DreamNode:
             'Schema: {"resolved": true, "why": "one sentence citing what in the text is or is not resolved"}'
         )
         user = (
-            f"The full dream arc, scene by scene:\n{arc_text[-_RESOLUTION_JUDGE_ARC_CHARS:]}\n\n"
+            f"The full dream arc, scene by scene:\n{_dream_flow_arc_tail(arc_text)}\n\n"
             "(The dream's own self-report below is NOT evidence — judge the text above independently: "
-            f"unresolved_core = \"{(last.get('unresolved_core') or '')[:200]}\")"
+            f"unresolved_core = \"{last.get('unresolved_core') or ''}\")"
         )
+        if _dream_flow_judge_off(system, user, {"dream_id": dream_id, "close_reason": close_reason,
+                                                "self_reported_resolved": self_resolved}):
+            return close_reason   # paused: no model call, no verdict row; the self-report's reason stands
         try:
             from core import judge_panel
             result = await judge_panel.rule_detail(system, user, key="resolved", context=f"dream:{dream_id}")
@@ -793,6 +941,8 @@ class DreamNode:
         judge_verdict = result.get("verdict")
         agree = (judge_verdict == self_resolved) if judge_verdict is not None else None
         final_close_reason = self._judge_close_reason(close_reason, judge_verdict)
+        if _dream_flow_close_observed(dream_id, close_reason, final_close_reason, judge_verdict, result):
+            final_close_reason = close_reason   # factory flow (obs_dream): P-0107's label is logged, it sets nothing
         try:
             _log_path = _RESOLUTION_SHADOW_LOG
             _log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -857,10 +1007,11 @@ class DreamNode:
         blocks = day + tensions
         if blocks:
             return [blocks[min(i, len(blocks) - 1)] for i in range(episodes)]
-        themes = state.background_curiosities[:6]
+        from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+        themes = _cl.first(state.background_curiosities, 6, "dream.preoccupations")
         if themes:
             block = ("No unresolved tensions recorded yet. Use the entity's waking preoccupations as dream "
-                     "material:\n" + "\n".join(f"  - {t[:100]}" for t in themes) +
+                     "material:\n" + "\n".join(f"  - {t}" for t in themes) +
                      "\n\nGenerate a dream arising from these — what does the unconscious make of them when "
                      "the conscious guard is down?")
             return [block for _ in range(episodes)]
@@ -901,6 +1052,8 @@ class DreamNode:
                 tensions = [t for t in tensions if sum(1 for m in t.get("member_event_ids", []) if _src.get(m) in ("unresolved_dream", "unresolved_dream_rest")) * 2 < max(1, len(t.get("member_event_ids", [])))]
             except Exception:
                 pass
+            from core import gauge_tension as _gt   # D-0434: a gauge reading is not dream material
+            tensions = _gt.eligible(tensions)
             def _rank(t):
                 rec = 0.5 ** ((_now - float(t.get("last_ts", 0) or 0)) / (2 * 86400))
                 return float(t.get("chronic_mass", 0) or 0) + 0.2 * len(t.get("member_event_ids") or []) * rec
@@ -914,7 +1067,7 @@ class DreamNode:
                 label = top.get("label", "unspecified")
                 spread = (top.get("last_ts", 0) - top.get("first_ts", 0)) / 3600
                 block = (f"Unresolved psychic tension to process in dream:\n"
-                         f"  Pattern:    {label[:120]}\n"
+                         f"  Pattern:    {label}\n"
                          f"  Recurrence: {count} times over {spread:.1f} hours\n")
                 counterpart = self._find_counterpart(label, patterns)
                 if counterpart:
@@ -985,12 +1138,14 @@ class DreamNode:
             lv = _embed(label)
             if lv is None:
                 return None
-            ph = ",".join("?" * len(_WORLD_GROUND_ORIGINS))
+            from core.follow_own_material import outside_origins   # D-1399: his own notes do not ground a dream
+            _wgo = outside_origins(_WORLD_GROUND_ORIGINS)
+            ph = ",".join("?" * len(_wgo))
             with _connect() as conn:
                 rows = conn.execute(
                     f"SELECT content, embedding FROM memory_fragments WHERE origin IN ({ph}) "
                     f"AND embedding IS NOT NULL ORDER BY timestamp DESC LIMIT 400",
-                    _WORLD_GROUND_ORIGINS).fetchall()
+                    _wgo).fetchall()
             best, best_sim = None, 0.0
             for r in rows:
                 try:
@@ -999,7 +1154,7 @@ class DreamNode:
                         best, best_sim = r["content"], sim
                 except Exception:
                     continue
-            return " ".join((best or "").split())[:220] if (best and best_sim >= _WORLD_GROUND_MIN_SIM) else None
+            return " ".join((best or "").split()) if (best and best_sim >= _WORLD_GROUND_MIN_SIM) else None
         except Exception:
             return None
 
@@ -1027,7 +1182,7 @@ class DreamNode:
                 sim = _cosine(tv, pv)
                 if sim > best_sim:
                     best, best_sim = lbl, sim
-            return best[:120] if (best and best_sim >= 0.30) else None
+            return best if (best and best_sim >= 0.30) else None
         except Exception:
             return None
 
@@ -1096,6 +1251,9 @@ class DreamNode:
             rec = json.loads(lines[-1])
             if not rec.get("ended_unresolved"):
                 return None                      # last dream resolved — the thread is met; start fresh
+            from nodes.dream_episode.after_dream_record import carry_is_real as _real   # J-5081 (F-5834)
+            if not _real(rec):
+                return None                      # the 'unfaced' text is a stock phrase from a failed read: open fresh
             # J-3177 (D-0565, founder 2026-11-02): resting is a legitimate ending. An arc that ARRIVED at its own
             # end (close_reason resolved / ended-unfaced) and still names a core is a rest, not unfinished business.
             # core/dream_rest.py's RESTING_ENDING decides: 'off' = this block does nothing, 'shadow' (default) logs
@@ -1133,8 +1291,14 @@ class DreamNode:
                 # ("…river work" vs "…door work") collide above the frontier's 0.55 dedup threshold
                 # and all symbol-questions collapse into one.
                 q = f"how does a {word} work"
-                if _fr.is_world_question(q) and _fr.note_question(q, "dream"):
+                ent = _fr.note_question_ex(q, "dream") if _fr.is_world_question(q) else None
+                if ent is not None:
                     grounded += 1
+                    # J-6388, record only: a question this dream gave birth to keeps the dream id (a re-met one does not)
+                    if ent.get("encounters") == 1 and time.time() - float(ent.get("born") or 0) < 60:
+                        from core import source_record as _srec
+                        _srec.record("question", ent.get("id"), [("dream", getattr(self, "_dream_id", "") or "")],
+                                     writer="nodes.dream_node", source_kind="dream")
                 if grounded >= 2:                            # at most two per night — don't flood the frontier
                     break
             if grounded:
@@ -1215,6 +1379,9 @@ class DreamNode:
                           for idx, s in enumerate(scenes)
                       ],
                       "engine": "legacy"}
+            from nodes.dream_episode.after_dream_record import stamp_collision_row as _stamp   # J-5080 (F-5832)
+            _stamp(self, record)
+            from core import source_record as _srec; record.update(_srec.dream(dream_id, scenes))   # D-1467: who wrote the scenes
             if DREAM_STAGE_TIMING:   # J-2296: additive key; no existing reader touches it
                 try:
                     record["stage_timing"] = self._stage_timing_record()

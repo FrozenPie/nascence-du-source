@@ -57,8 +57,9 @@ _SAMPLES = _DATA / "idle_prompt_samples.jsonl"
 # idle assembly (the samples above are 1-in-N and the shadow log rolls). It identifies the complete rendered request and
 # the pool picks made since the previous assembly; it stores no prompt text beyond the 48-char part labels already kept
 # in the shadow log, so it is not a second copy of memory material. OBSERVE-ONLY, founder-side, never read by a prompt.
-# Gap, closed by P1: model digest and sampling parameters are set at the call site, not here, so the fingerprint is
-# assembly + lane for now. 0 turns it off.
+# The row names the Table line revisions in the prompt and the voice switches (J-6198). Model and sampling parameters are
+# set at the call, so the execution fingerprint is on the prompt_call_provenance row, which carries the same cycle and
+# assembly hash. 0 turns it off.
 PROVENANCE_ON = True
 _PROV = _DATA / "prompt_provenance.jsonl"
 _PROV_MAX_BYTES = 10 * 1024 * 1024      # rotate to .1 (one backup) past this
@@ -77,7 +78,7 @@ _sample_appends = 0        # sample rows appended by this process since the last
 WATCH_GAP_S = 1800
 _WATCH_HEAD = 200
 _SAMPLE_MAX_BYTES = 20 * 1024 * 1024    # rotate to .1 (one backup) past this, on top of the row cap
-_WATCH_SKIP = re.compile(r"^\s*(Where you are:|What you were just thinking|A recent dream|A different memory|"
+_WATCH_SKIP = re.compile(r"^\s*(Where you are:|Where I am:|What you were just thinking|What I was just thinking|A musing of my own|A recent dream|A different memory|"
                          r"WHAT TRAVIS|The last thing discussed|A question|There is a question|One of your own|"
                          r"What I am ultimately|A MEMORY|The dream is still)", re.I)
 _WATCH = (
@@ -139,6 +140,12 @@ def observe_assembly(parts, system_prompt: str = "", base_url: str = "",
     `user_prompt`, `mid_thread`, `wandering` (J-2933) feed ONLY the sampled full-text log
     (`data/idle_prompt_samples.jsonl`, 1 assembly in SAMPLE_EVERY); omitted, nothing is sampled.
     """
+    try:
+        from core.idle_prompt_capture import capture as _capture_whole   # J-5745 (flag, default OFF)
+        _capture_whole(system_prompt, user_prompt, source=source, cycle_id=cycle_id, parts=parts,
+                       mid_thread=mid_thread, wandering=wandering)
+    except Exception:
+        pass
     try:
         if parts is None:
             return _skip("parts is None", cycle=cycle_id)
@@ -229,6 +236,7 @@ def _provenance(texts: list, *, system_prompt: str, user_prompt: str, source: st
         except Exception:
             picks = []
         sysb, usrb = (system_prompt or "").encode("utf-8", "replace"), user_prompt.encode("utf-8", "replace")
+        lines, voice = _table_lines(texts, system_prompt, user_prompt, cycle_id, picks)
         rec = {"ts": round(time.time(), 1), "cycle": cycle_id, "source": source or "?",
                "assembly_sha256": hashlib.sha256(sysb + b"\x1f" + usrb).hexdigest()[:16],
                "system_sha256": hashlib.sha256(sysb).hexdigest()[:16] if sysb else None,
@@ -237,7 +245,8 @@ def _provenance(texts: list, *, system_prompt: str, user_prompt: str, source: st
                "n_parts": len(texts), "labels": [t[:_LABEL_CHARS].replace("\n", " ") for t in texts],
                "lane": base_url or None, "num_ctx": num_ctx,
                "over_cap": bool(cap and delivered > cap),      # assembled vs submitted: _cap_prompt cuts from the middle
-               "mid_thread": mid_thread, "wandering": wandering, "pool_picks": picks}
+               "mid_thread": mid_thread, "wandering": wandering, "pool_picks": picks,
+               "lines": lines, "voice": voice}
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -252,6 +261,23 @@ def _provenance(texts: list, *, system_prompt: str, user_prompt: str, source: st
                 pass
     except Exception as e:
         _skip("provenance failed", err=repr(e)[:120], cycle=cycle_id)
+
+
+def _table_lines(texts: list, system_prompt: str, user_prompt: str, cycle_id: str, picks: list):
+    """(Table revision ids in this prompt, the voice switches that reword it), and the same ids left with
+    core.prompt_call_provenance for the call row (J-6198). Record only; (None, None) on any fault."""
+    try:
+        from core import flow_switch, gauge_lines, prompt_call_provenance, prompt_lines
+        from nodes.idle_thought.seed_part_voice import seed_part_voice
+        voice = {n: bool(flow_switch.on(n)) for n in ("idle_noticing", "idle_first_person")}
+        lines = prompt_lines.lines_in(user_prompt, texts, seed_part_voice, picks)
+        # call_node hides gauge numbers before it hashes, so the note is filed under the text as it will be sent
+        prompt_call_provenance.note_assembly(gauge_lines.hide(system_prompt), gauge_lines.hide(user_prompt),
+                                             {"cycle": cycle_id, "lines": lines, "voice": voice})
+        return lines, voice
+    except Exception as e:
+        _skip("table lines failed", err=repr(e)[:120], cycle=cycle_id)
+        return None, None
 
 
 def _sample(texts: list, *, source: str, cycle_id: str, chars_total: int, user_prompt: str,
@@ -278,6 +304,10 @@ def _sample(texts: list, *, source: str, cycle_id: str, chars_total: int, user_p
                "user_prompt_chars": len(user_prompt) if user_prompt else None,
                "system_prompt_sha1": (hashlib.sha1(system_prompt.encode("utf-8", "replace")).hexdigest()
                                       if system_prompt else None),
+               # J-5185 (D-1101 ruling C): the system prompt TEXT beside the hash, so a later model-swap replay (J-4533)
+               # can use exactly what Du was given (F-5979: 535 samples carried 166 different system prompts, none
+               # rebuildable). Observe-only, founder-side: never read by a prompt. ~5 KB/row, ~2.6 MB over 500 rows.
+               "system_prompt": system_prompt if system_prompt else None,
                "labels": [t[:_LABEL_CHARS].replace("\n", " ") for t in texts],
                "parts": texts}
         # The wrapper (the "No one is speaking to you" preamble and the closing question) is NOT in `parts`; store it
@@ -323,7 +353,7 @@ def _trim_samples(path: Path, keep: int = None) -> None:
         tmp = path.with_suffix(".jsonl.tmp")
         with open(tmp, "w", encoding="utf-8") as f:
             f.writelines(lines[-keep:])
-        os.replace(tmp, path)
+        from core.store_persist import fsync_replace; fsync_replace(tmp, path)
     except Exception:
         pass
 

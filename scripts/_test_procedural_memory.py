@@ -23,6 +23,8 @@ import core.memory.store as store
 _tmp = Path(tempfile.mkdtemp())
 store.DB_PATH = _tmp / "test.db"
 
+from core import skill_musings
+skill_musings.T5_CONVERSATIONAL_COMPILE = True   # sections 1-7 test the kept code; section 8 tests the retired state
 import nodes.subconscious_node as scn
 scn._STATE_FILE  = _tmp / "sc_state.json"
 scn._SC_LOG_FILE = _tmp / "sc_log.jsonl"
@@ -157,7 +159,7 @@ store.store_fragment("Q: Tell me about alchemy and its symbols.\nA: It is projec
 
 _mock = {"calls": 0,
          "resp": {"trigger_summary": "being asked about my inner state",
-                  "approach": "I turn inward and report the felt texture before I analyse it."}}
+                  "how_to": True, "approach": "I turn inward and report the felt texture before I analyse it."}}
 async def _fake_call(base_urls, system, user, max_tokens=300, temperature=0.5):
     _mock["calls"] += 1
     return _mock["resp"]
@@ -239,6 +241,35 @@ rp = ReflectionNode()._build_prompt(rst)
 check("Reflection injects the approach", "LEARNED WAY YOU HANDLE THIS" in rp and "felt texture" in rp)
 ep = ExecutiveNode()._build_prompt(rst)
 check("Executive injects the approach", "LEARNED WAY YOU HANDLE THIS" in ep and "felt texture" in ep)
+
+# --- 8. retired (D-0676 / D-1554): the shipped state ---
+print("\n8. Conversational T5 retired behind the switch")
+skill_musings.T5_CONVERSATIONAL_COMPILE = False
+_before = store.get_procedural_skills()
+orch.state.raw_input = kind
+orch.state.active_procedure = None
+orch._procedural_recognition()
+check("switch off: a matching input leaves active_procedure None", orch.state.active_procedure is None)
+_compiled: list = []
+
+
+async def _spy_compile(*a, **kw):
+    _compiled.append(1)
+
+
+node._t5_compile = _spy_compile
+node._state["last_procedural_compile"] = 0
+_rlv, scn.recent_lived_inputs = scn.recent_lived_inputs, lambda **kw: list(material) * scn.T5_MIN_NEW_LIVED
+asyncio.run(node._t5_check(state))
+check("switch off: _t5_check never reaches the compile (nor its reinforce pass)", not _compiled)
+skill_musings.T5_CONVERSATIONAL_COMPILE = True
+asyncio.run(node._t5_check(state))
+check("switch on: the same call does reach the compile", bool(_compiled))
+scn.recent_lived_inputs = _rlv
+skill_musings.T5_CONVERSATIONAL_COMPILE = False
+check("rows are kept", len(store.get_procedural_skills()) == len(_before) and len(_before) >= 1)
+check("the four 12-11..13 skills are named as musings",
+      {k[:8] for k in skill_musings.MUSING_SKILLS} >= {"34cbd23b", "c84284c3", "af0bc37f", "c03f3295"})
 
 n_fail = sum(1 for _, c in results if not c)
 print(f"\n=== {len(results)-n_fail}/{len(results)} passed ===")

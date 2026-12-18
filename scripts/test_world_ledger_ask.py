@@ -26,7 +26,7 @@ except Exception:
     pass
 import core
 assert str(pathlib.Path(core.__file__).resolve()).startswith(str(HERE)), core.__file__
-from core import object_graph as og, world_ledger_ask as wla, memory_service, associative_recall
+from core import object_graph as og, world_ledger_ask as wla, memory_service, associative_recall, memory_edges
 sys.path.append(str(pathlib.Path.home() / ".claude" / "skills" / "job-queue"))
 import lab_env
 
@@ -153,6 +153,12 @@ FAKE = [{"fragment_id": "frag_a", "content": "the driftwood was wet and pale on 
         {"fragment_id": "frag_b", "content": "a letter about tides", "origin": "letter", "activation": 0.5}]
 real_rf = associative_recall.recall_fragments
 associative_recall.recall_fragments = lambda *a, **k: [dict(x) for x in FAKE]
+# J-5921 / F-6913: ask() logs co-recall, and lab_env.isolate() does not redirect that ledger or the two sibling ticks it
+# fires (opponent_process, spring_ledger), so the fake ids reached the live data/. Point the ledger at the temp dir and
+# stop the logger for this section (it never changes what ask() returns).
+real_log_co, real_co_path = memory_edges.log_co_recall, memory_edges._CO_LEDGER
+memory_edges._CO_LEDGER = TMP / "co_recall_ledger.jsonl"
+memory_edges.log_co_recall = lambda *a, **k: None
 try:
     with lab_env.isolate(db="empty", also=[(wla, ["_SHADOW_LOG"])]) as lab:
         wla.WORLD_LEDGER_ASK_SHADOW = False
@@ -178,6 +184,7 @@ try:
             print(f"  info  shadow row {len(json.dumps(r0))} bytes, match_ms {r0['match_ms']}")
 finally:
     associative_recall.recall_fragments = real_rf
+    memory_edges.log_co_recall, memory_edges._CO_LEDGER = real_log_co, real_co_path
     wla.WORLD_LEDGER_ASK_SHADOW = True
 
 # 7 -- fence: non-live, non-isolated, LIVE path
@@ -188,6 +195,65 @@ wla.shadow_from_ask("pursuits", cue="the driftwood on the shore", actual=[])
 check("non-live process pointed at the LIVE shadow path writes nothing",
       wla._SHADOW_LOG.exists() == existed)
 wla._SHADOW_LOG = saved
+
+# 7b -- J-4239: per_property rollup from nested instances + generic single-token alias filter
+if dw:
+    nested_pp = any(i.get("knowledge") == "per_property" for i in (dw.get("instances") or []))
+    if nested_pp:
+        check("J-4239 class label rolls up to per_property from a nested instance",
+              dw["knowledge"] == "per_property" and dw.get("knowledge_via") == "nested_instance"
+              and dw.get("knowledge_own") in ("presence_only", "named_only"), str({k: dw.get(k) for k in
+              ("knowledge", "knowledge_own", "knowledge_via")}))
+    check("J-4239 rolled-up class still carries no properties of its own (whitelist unchanged)",
+          not dw.get("properties"))
+st = {}
+gres = wla.what_do_i_know("napoleon in the world with a new fear of silence in nature", snap, st)
+check("J-4239 generic single-token aliases are suppressed and counted",
+      st.get("generic_suppressed", 0) >= 3 and not any(r["referent"] in ("napoleon", "world", "fear")
+                                                      for r in gres), str((st, [r["referent"] for r in gres])))
+wla.WORLD_LEDGER_GENERIC_FILTER = False
+st_off = {}
+goff = wla.what_do_i_know("napoleon in the world", snap, st_off)
+wla.WORLD_LEDGER_GENERIC_FILTER = True
+check("J-4239 kill switch restores the old match set", any(r["referent"] == "napoleon" for r in goff)
+      and not st_off.get("generic_suppressed"))
+check("J-4239 driftwood (specific, earned) is not filtered", dw is not None)
+
+# 7c -- J-4239 replay over the LIVE shadow log's cues (read-only): label distribution + generic share
+import collections
+live_sp = LIVE / "world_ledger_ask_shadow.jsonl"
+if live_sp.exists():
+    cues, n_rows = [], 0
+    with open(live_sp, encoding="utf-8") as f:
+        for ln in f:
+            try:
+                cues.append(json.loads(ln).get("cue") or "")
+            except Exception:
+                pass
+    n_rows = len(cues)
+    uniq = list(dict.fromkeys(cues))
+    old_lab, new_lab = collections.Counter(), collections.Counter()
+    old_m = new_m = old_generic = rows_gone = 0
+    for cue in uniq:
+        wla.WORLD_LEDGER_GENERIC_FILTER = False
+        o = wla.what_do_i_know(cue, snap)
+        wla.WORLD_LEDGER_GENERIC_FILTER = True
+        stt = {}
+        n = wla.what_do_i_know(cue, snap, stt)
+        for r in o:
+            old_lab[r.get("knowledge_own") or r["knowledge"]] += 1
+        for r in n:
+            new_lab[r["knowledge"]] += 1
+        old_m += len(o); new_m += len(n)
+        old_generic += stt.get("generic_suppressed", 0)
+        rows_gone += 1 if (o and not n) else 0
+    print(f"  info  replay: {n_rows} live rows, {len(uniq)} distinct cues")
+    print(f"  info  OLD (filter off, own label): {dict(old_lab)}  matches={old_m}")
+    print(f"  info  NEW (filter on, rolled-up):  {dict(new_lab)}  matches={new_m}")
+    print(f"  info  generic suppressed share of old matches: {old_generic}/{old_m} = "
+          f"{(old_generic / old_m * 100 if old_m else 0):.1f}%  ; cues left with no match: {rows_gone}")
+    check("J-4239 replay: the rollup yields some per_property labels", new_lab.get("per_property", 0) > 0)
+    check("J-4239 replay: filter never adds matches", new_m <= old_m)
 
 # 8 -- the sleep refresh, live stores read-only, output redirected
 if "--skip-refresh" not in sys.argv:

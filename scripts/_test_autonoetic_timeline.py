@@ -214,7 +214,9 @@ em = read_emergent()
 # core.narrative_quality.observe() reuses this SAME call_node_json for self_concept + arc_entry,
 # unconditionally on 'changed', independent of admission) -- confirmed by instrumented count, not
 # assumed; not the "1" a pre-Narrative-Quality-Witness test once expected.
-check("LLM called for authoring + 2 narrative-quality scoring passes", _mock["calls"] == 3)
+# J-6364: the two witness calls are switched (scn.T4_NARRATIVE_WITNESS, off since 12-18, D-0672), so expect what the switch says.
+check("LLM called for authoring, plus 2 narrative-quality passes only when that witness is on",
+      _mock["calls"] == (3 if scn.T4_NARRATIVE_WITNESS else 1))
 check("candidate NOT admitted — axiom.json self_concept untouched", em["self_concept"].startswith("OLD:"))
 check("no history/revision/arc written for a refused candidate",
      len(em["history"]) == 0 and em["revision_count"] == 0 and len(em["self_narrative_arc"]) == 0)

@@ -36,7 +36,7 @@ def _rows(path: Path, since: float):
                 r = json.loads(line)
             except Exception:
                 continue
-            if r.get("ts", 0) >= since:
+            if r.get("ts", 0) >= since and not r.get("event"):
                 yield r
 
 

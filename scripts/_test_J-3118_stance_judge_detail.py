@@ -13,6 +13,9 @@ Nothing under C:\\Nascence\\data is opened for write (a stat canary proves it).
   5. a stale detail from an earlier delivery never rides onto a later row
   6. call_node_json(served=None) and a plain call are unchanged (no served arg needed)
   7. stance_distribution: honoured_n / honoured / honoured_rate; n=1 reads honoured_n=1; no verdicts -> rate None
+The "transport error on http://... TimeoutError() - failing over" lines in the output are model_client logging the
+SCRIPTED timeouts of the stub (checks 2, 3 and 5: five lines), not real calls (J-5797). aiohttp.ClientSession is also
+replaced for the run, so a seam that bypasses call_node fails the last check instead of reaching a hub.
 Run: python scripts/_test_J-3118_stance_judge_detail.py      (exit 0 = every check passed)
 """
 from __future__ import annotations
@@ -25,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+import aiohttp  # noqa: E402
 import core  # noqa: E402  (BEFORE lab_env)
 from core import peers, peer_metrics, sensorium, model_client  # noqa: E402
 from core.judge_panel import JUDGE_1, TIEBREAK  # noqa: E402
@@ -85,11 +89,23 @@ class Hubs:
 
 
 hubs = Hubs()
+NET = []
+
+
+class NoSession:
+    """J-5797 backstop: records any attempt to open an HTTP session (callers' fail-open handlers swallow the raise)."""
+
+    def __init__(self, *a, **k):
+        NET.append(1)
+        raise RuntimeError("unstubbed HTTP path in a hermetic test")
+
+
 LONG_WHY = "x" * 300
 
 
 def main():
-    orig_call_node = model_client.call_node
+    orig_call_node, orig_session = model_client.call_node, aiohttp.ClientSession
+    aiohttp.ClientSession = NoSession
     orig_compose, orig_choose = peers.compose_letter, peers._choose_stance
     orig_ctx, orig_buf = peers._du_world_context, peers._self_affirmation_buffer
     orig_deliver, orig_freeze = sensorium.deliver_letter, peer_metrics.freeze_baseline_if_absent
@@ -181,10 +197,11 @@ def main():
             peers._append_thread("smith", "du", "reply")
             check("7 reply rows ignored", peer_metrics.stance_distribution()["smith"]["n"] == 1)
     finally:
-        model_client.call_node = orig_call_node
+        model_client.call_node, aiohttp.ClientSession = orig_call_node, orig_session
         peers.compose_letter, peers._choose_stance = orig_compose, orig_choose
         peers._du_world_context, peers._self_affirmation_buffer = orig_ctx, orig_buf
         sensorium.deliver_letter, peer_metrics.freeze_baseline_if_absent = orig_deliver, orig_freeze
+    check("no unstubbed HTTP session opened", not NET, str(len(NET)))
     check("live thread files untouched", _snap() == LIVE_BEFORE)
     print(f"\n{len(FAILS)} failed")
     return 1 if FAILS else 0

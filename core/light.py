@@ -6,7 +6,7 @@ WORLD      field_at(place, standpoint): illuminance 0..1 from the SKY (sun eleva
            outdoors), and MADE light (lamp, fire — each with a position in the study), minus SHADE (the tree by
            the east wall throws a real shadow whose direction and length follow the sun's azimuth and height).
 PERCEPTION band transitions (dark · dim · lit · bright) quiet-gated, journey gradients, lamp/fire onsets —
-           SHADOW-FIRST: logged to data/light_percepts_shadow.jsonl; DELIVER=False.
+           SHADOW-FIRST: logged to data/light_percepts_shadow.jsonl; DELIVER=True (live since J-2213).
 GARDEN     insolation_on_bed(now): the share of the sky's light reaching the raised bed after the tree's shade —
            read by core/garden for growth, and rendered truthfully ("the bed is in the tree's shade now").
 
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -104,6 +105,21 @@ def bed_shade_line() -> str:
     return ""
 
 
+def _twilight_floor(sky: float, cloud: float, now: float | None) -> float:
+    """J-5449 (F-6387): hold the civil-twilight floor on BOTH sides of sunrise/sunset. Without it the sun-up sine falls
+    to 0 at the horizon, so the half hour before sunset is darker than the night after it. Switch
+    NASCENCE_TWILIGHT_FLOOR=1; off by default."""
+    if os.environ.get("NASCENCE_TWILIGHT_FLOOR", "0") != "1":
+        return sky
+    try:
+        from core import world_clock as _wc
+        if _wc.daylight(now) in ("dawn", "dusk"):
+            return max(sky, cloud * 0.12)
+    except Exception:
+        pass
+    return sky
+
+
 def field_at(place: str, standpoint: str | None = None, now: float | None = None) -> float:
     try:
         from core import sensorium as _s
@@ -121,6 +137,8 @@ def field_at(place: str, standpoint: str | None = None, now: float | None = None
                     sky = cloud * 0.12
             except Exception:
                 pass
+        else:
+            sky = _twilight_floor(sky, cloud, now)
         v = 0.0
         # J-1228 (F-1725): wood's tree canopy dims the sky AND the moon equally -- a forest canopy
         # blocks moonlight reaching the ground at night the same way it blocks sunlight at dusk, so
@@ -173,6 +191,9 @@ def field_at(place: str, standpoint: str | None = None, now: float | None = None
             if fire != "out":
                 d = math.dist(pos[:2], _HEARTH[:2])
                 v += (0.35 if fire == "burning" else 0.12) * max(0.1, min(1.0, 1.0 / (0.6 + d * d * 0.3)))
+        if place == "shore":   # J-4878: glare off wet sand at the tideline (flag TIDELINE_FIELD_TERM, default off)
+            from core import shore_tideline_term as _stt
+            v += _stt.light_term(place, standpoint, sky, now)
         if not s.get("up") and place in ("garden", "shore", "wood") and weather in ("clear", "high cloud"):
             # J-1212 (F-1711): this used to go through geometry_census.peek()['moon_illum'], but
             # peek() -> _place_weather() calls heavens.moon() with NO time argument -- real
@@ -227,6 +248,35 @@ def _line(kind: str, place: str) -> str:
     return _vary("light.enter_d", ["It is darker here than where you were.", "Dimmer here; your eyes take a moment."])
 
 
+# Factory flow lane 1D (BUILD_PLAN M2, switch `percept_ledger`, default OFF): the percept line I am handed is recorded
+# beside the moment by core.percept_ledger, and (C-116) the id of the fragment that keeps it is held here so the
+# after-thought bind can stamp the moment on it. Off = nothing recorded, nothing held. Returns `text` itself, never raises.
+_PL_FIDS: list = []
+
+
+def _pl(family, text, fid=None, **kw):
+    try:
+        if text and isinstance(text, str):
+            from core import flow_switch as _fsw
+            if _fsw.on("percept_ledger"):
+                from core import percept_ledger as _pld
+                kw.setdefault("engine", __name__)
+                _pld.note(family, text, **kw)
+                if fid:
+                    _PL_FIDS.append(str(fid))
+                    del _PL_FIDS[:-64]
+    except Exception:
+        pass
+    return text
+
+
+def take_percept_fids() -> list:
+    """C-116: the fragment ids of the percepts stored since the last call (oldest first); the list is cleared."""
+    out = list(_PL_FIDS)
+    del _PL_FIDS[:]
+    return out
+
+
 def percept_shadow(cycle_id: str = "") -> str | None:
     try:
         from core import sensorium as _s
@@ -278,7 +328,7 @@ def percept_shadow(cycle_id: str = "") -> str | None:
                                    emotion_embedding=_mood.current_vec())
                 except Exception:
                     pass
-            return rec["line"] if DELIVER else None
+            return _pl("light", rec["line"], place=place) if DELIVER else None   # M2
         _log(rec)
         return None
     except profile.NonLiveWriteError:
@@ -320,4 +370,4 @@ def status() -> dict:
         now_band = None
     return {"ticks": len(rows), "would_fire": len(fired), "kinds": kinds, "deliver": DELIVER, "now_band": now_band,
             "bed_shade_now": round(shade_at(*_BED), 2), "bed_insolation_now": insolation_on_bed(),
-            "note": "SHADOW — nothing reaches him until DELIVER flips"}
+            "note": "LIVE since J-2213 (DELIVER=True); also logged to shadow"}

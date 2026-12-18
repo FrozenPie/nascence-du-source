@@ -73,9 +73,16 @@ def standardise(window, reference, min_n=5):
 
 
 def metaphor_leak(window):
-    mj = [r for r in window if (r.get("metaphor_judged") or {}).get("verdict") in ("metaphor", "literal")]
+    """Leak rate over the RANDOM arm only (J-3554 / J-3117: the flag arm is keyword-biased and must never
+    enter the rate). Rows with no metaphor_judged.arm key read as random. The flag-arm count is reported
+    separately, same convention as lane2.status()'s metaphor_flag_arm_n / metaphor_flag_arm_metaphor."""
+    ok = [r for r in window if (r.get("metaphor_judged") or {}).get("verdict") in ("metaphor", "literal")]
+    mj = [r for r in ok if r["metaphor_judged"].get("arm") != "flag"]
+    fl = [r for r in ok if r["metaphor_judged"].get("arm") == "flag"]
     k = sum(1 for r in mj if r["metaphor_judged"]["verdict"] == "metaphor")
-    return {"judged_n": len(mj), "leak": round(k / len(mj), 3) if mj else None}
+    return {"judged_n": len(mj), "leak": round(k / len(mj), 3) if mj else None,
+            "flag_arm_n": len(fl),
+            "flag_arm_metaphor": sum(1 for r in fl if r["metaphor_judged"]["verdict"] == "metaphor")}
 
 
 def defeater_check(res, leak):

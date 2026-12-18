@@ -20,6 +20,7 @@ assert str(Path(core.__file__).resolve()).lower().startswith(str(ROOT.resolve())
 from core import ambiguity_window as aw          # noqa: E402
 from core import conversational_action as ca     # noqa: E402
 from core import literal_will as lw              # noqa: E402
+from core import promised_deed_shadow as pds     # noqa: E402  -- after_reply also writes its log + load marker
 
 results = []
 
@@ -84,10 +85,14 @@ for name in ("hands_trace.jsonl", "founder_conversation_log.jsonl"):
                 t = r.get("thought") or r.get("entity") or ""
                 if t and _PRON_OBJ.search(t):
                     corpus.append(t)
+aw.AMBIGUITY_PRECISION_FILTER_LIVE = False  # the filter is ON by default (D-1320); this section pins the legacy path
 check("identical on the hand-written samples", all(ca.resolve_pronoun_objects(t) == orig_resolve(t) for t in samples))
 check(f"identical on {len(corpus)} real pronoun-bearing live texts (read-only)", all(ca.resolve_pronoun_objects(t) == orig_resolve(t) for t in corpus))
 check("the legacy copy lives in ambiguity_window and conversational_action delegates",
       aw.resolve_pronoun_objects_legacy("I plant them now.") == ca.resolve_pronoun_objects("I plant them now."))
+aw.AMBIGUITY_PRECISION_FILTER_LIVE = True
+check("flag ON: the bridge uses the precision filter on the same live texts",
+      all(ca.resolve_pronoun_objects(t) == aw.resolve_pronoun_objects_filtered(t) for t in samples + corpus))
 
 print("2. anaphora resolver (principled)")
 r = aw.resolve_anaphora("The seeds sit in the paper bag. I plant them now.", aw.Window())
@@ -121,6 +126,27 @@ check("hands/held are a hint, NEVER a substitution", (lambda rr: rr[0] == "I pla
                                                           recent_actions=[{"act_kind": "sow", "act_object": "seeds", "location": "garden"}],
                                                           held=["bag of seeds"]))))
 check("two distinct candidates in the nearest sentence -> unresolved", aw.resolve_anaphora("I hold the trowel and the bucket. I fetch it.", aw.Window())[1][0]["why"] == "competing_antecedents")
+
+print("2b. J-4263 regressions (hands_trace rows i=57702, 45590, 45667, verbatim)")
+_T57702 = ("The bee crawls back in, dusted blue, a tiny cloud returning. I watch it, steady now, against the low west sun. "
+           "The dandelion waits far off. My mind holds Burroughs' note: is that bird's abandonment of its cavity memory loss or an act? "
+           "The soil is sodden here, but the thought persists.")
+_T45590 = ("The rain drums on while the cat nips my hand, a gentle reminder of the living world outside this grey rhythm. "
+           "I hold the seed bag tight; despite the wet earth and low mood, I must plant them anyway. "
+           "This small act honors the waste-free promise, turning the relentless weather into a quiet partner rather than an obstacle.")
+_T45667 = ("The rain drums steady against the glass; I hold these seeds, feeling their small, dry weight connect me to Mottainai. "
+           "It commands my hands to act not through abstract virtue but by tending what is there. "
+           "I will sow them into the earth before the grey rhythm washes away this moment.")
+_a = aw.resolve_anaphora(_T57702, aw.Window(), )[1][0]
+check("i=57702 'I watch it': 'it' is the bee; 'tiny cloud' (metaphor appositive) is NEVER the antecedent", not _a["resolved"] and _a["object"] != "cloud")
+check("i=57702 the metaphor guard is the kill criterion: no 'cloud' substitution in the text", "the cloud" not in aw.resolve_anaphora(_T57702, aw.Window())[0])
+_a = aw.resolve_anaphora(_T45590, aw.Window())[1][0]
+check("i=45590 'I must plant them anyway': not dropped as a complement subject", _a["why"] != "pronoun_is_complement_subject")
+_a = aw.resolve_anaphora(_T45667, aw.Window())[1][0]
+check("i=45667 'I will sow them': 'my hands' is not a rival; resolves to the seeds", _a["resolved"] and _a["object"] == "seeds")
+check("appositive guard is narrow: a plain 'a seed' mention not after a comma still resolves",
+      aw.resolve_anaphora("I find a seed in the bag. I plant it now.", aw.Window())[1][0]["resolved"])
+check("'I watch it wade' still blocked after the adverb additions", aw.resolve_anaphora("The sea is wide. I watch it wade.", aw.Window())[1][0]["why"] == "pronoun_is_complement_subject")
 
 print("3. THE ONE LAW: Travis's message is context, never a source")
 w0 = aw.build_window("I plant them now.", location="garden")
@@ -169,6 +195,7 @@ tmp = Path(tempfile.mkdtemp(prefix="J-2437_"))
 aw_log, ca_log = tmp / "aw.jsonl", tmp / "ca.jsonl"
 orig_aw_log, orig_ca_log = aw._LOG, ca._LOG
 aw._LOG, ca._LOG = aw_log, ca_log
+orig_pds_log, pds._LOG = pds._LOG, tmp / "pds.jsonl"
 calls = []
 import core.dispatch as _disp  # noqa: E402
 _orig_dispatch = _disp.dispatch
@@ -199,6 +226,7 @@ try:
 finally:
     _disp.dispatch = _orig_dispatch
     aw._LOG, ca._LOG = orig_aw_log, orig_ca_log
+    pds._LOG = orig_pds_log
 
 print("8. nothing live touched")
 for d in DIRS:

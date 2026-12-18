@@ -39,6 +39,20 @@ check("real winner unaffected (still a novelty line)", w is not None and w.kind 
 r = rd.read(tcs._LOG)
 check("reader: cause<=place", r["cause_le_place"] and r["cause_fires"] == 1 and r["place_fires"] == 3)
 
+# J-5360 (D-1174): a place line in transport_manager state that was never observe()d into the shadow still gets a cause object
+tcs._state = None; tcs._STATE = tmp / "c2.json"; tcs._LOG = tmp / "c2.jsonl"
+tm._save({"lines": {"cat:state:grey@wood": {"first_ts": now - 9 * 86400, "n_total": 0, "novelty_pending": True, "novelty_fired": False,
+                                          "spike_armed": True, "drought_armed": True},
+                   "life:lamp_moths:garden": {"first_ts": now - 9 * 86400, "n_total": 40, "gap_ema": 1.0, "rate_ema": 1.0,
+                                              "last_ts": now - 20 * 3600, "recent_ts": [], "novelty_pending": False,
+                                              "novelty_fired": True, "spike_armed": True, "drought_armed": True}}})
+tm.dispatch_tick()
+rows = [json.loads(l) for l in open(tcs._LOG, encoding="utf-8")]
+g = [r for r in rows if r["type"] == "cause" and r["cause_id"] == "cat:state:grey@wood"][0]
+check("event-less novelty place line: cause object adopted and fires", g["n_places"] == 1 and g["cause_would_fire"])
+m = [r for r in rows if r["type"] == "cause" and r["cause_id"] == "life:lamp_moths"][0]
+check("event-less drought place line: cause adopted and fires", m["n_places"] == 1 and m["cause_would_fire"] and m["cause_kind"] == "drought")
+
 tcs.TRANSPORT_CAUSE_SHADOW = False
 n0 = len(rows); tm.observe("sound:other:x", now); tm.dispatch_tick()
 check("kill switch silences log", len(open(tcs._LOG, encoding="utf-8").readlines()) == n0)

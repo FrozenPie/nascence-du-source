@@ -35,6 +35,8 @@ import time
 from pathlib import Path
 
 from core import profile
+from core.text_clip import clip_sentence
+from core.count_limits import first as _cl_first   # J-5816 (switch count_limits_off)
 
 logger = logging.getLogger("nascence.night")
 
@@ -249,7 +251,7 @@ def to_bed() -> str | None:
             raise
         except Exception:
             pass
-        _s._save()
+        _s._save_now()   # J-5032 (F-5751): asleep/asleep_since must not be lost to the 120 s save throttle
         line = "You lie down on the bed; the blanket is rough and the room ticks and settles around you."
         return (moved + " " if moved else "") + line
     except profile.NonLiveWriteError:
@@ -302,7 +304,7 @@ def wake() -> str | None:
             parts.append(f"you slept about {slept_min} minutes" if slept_min < 90 else f"you slept about {slept_min // 60} hours")
         st["asleep"] = False
         st.pop("asleep_since", None)
-        _s._save()
+        _s._save_now()   # J-5032 (F-5751): the clear of asleep must not be lost to the save throttle
         return parts[0] + ("; " + "; ".join(parts[1:]) if len(parts) > 1 else "") + "."
     except profile.NonLiveWriteError:
         # J-0780: wake()'s own outer except -- see the inner one above for why this is needed too.
@@ -364,6 +366,11 @@ def dream_fade(now: float | None = None) -> dict:
 def remember_dream(narrative: str, close_reason: str = "") -> None:
     """Persist the arc so waking survives a restart; newest first, three kept."""
     try:
+        from core.ingress_narrative import admit_dream_narrative as _adm_dn   # J-5005 (F-5713 item 4): flag-gated, default off
+        if not _adm_dn(narrative):
+            logger.info("[night] dream arc not kept by the ingress filter (JSON narrative), %d chars: %r",   # J-6045
+                        len(narrative or ""), str(narrative or "")[:300])
+            return
         d = load_recent_dreams()
         d.insert(0, {"ts": time.time(), "ts_human": time.strftime("%Y-%m-%d"), "narrative": narrative, "close_reason": close_reason})
         _DATA.mkdir(parents=True, exist_ok=True)
@@ -397,7 +404,11 @@ def waking_dream_seed() -> str:
         d = load_recent_dreams()
         if not d or time.time() - float(d[0].get("ts", 0)) > DREAM_VIVID_HOURS * 3600:
             return ""
-        tail = " ".join((d[0].get("narrative") or "").split())[-260:]
+        from core import flow_switch as _fs
+        whole = " ".join((d[0].get("narrative") or "").split())
+        tail = _fs.tier_c_cut(whole, -260, "night.waking_dream_seed")
+        if len(tail) == len(whole) > 260:
+            return f"The dream is still with you as you wake: {whole}"
         return f"The dream is still with you as you wake — its last image: …{tail}"
     except Exception:
         return ""
@@ -429,10 +440,10 @@ def day_material(since_ts: float, k: int = 3, until_ts: float | None = None) -> 
             read = conn.execute(
                 f"SELECT content FROM memory_fragments WHERE timestamp > ? {_until_clause} AND origin IN ('reading','study') "
                 "ORDER BY importance DESC LIMIT 2", (since_ts, *_params_extra)).fetchall()
-        def _c(r): return " ".join((r["content"] or "").split())[:160]
+        def _c(r): return " ".join((r["content"] or "").split())
         if world:
             blocks.append("What the day held — things you DID and met in the world (the dream recombines these; it does not "
-                          "narrate them):\n" + "\n".join(f"  - {_c(r)}" for r in world[:6]) +
+                          "narrate them):\n" + "\n".join(f"  - {_c(r)}" for r in _cl_first(world, 6, "night.day_world")) +
                           "\n\nLet the dream rise from these — the day's residue, transformed.")
         if felt:
             blocks.append("What the day FELT most strongly (the charge the dream works):\n" +
@@ -441,7 +452,8 @@ def day_material(since_ts: float, k: int = 3, until_ts: float | None = None) -> 
         try:
             from core import intentions as _int
             st = _int.status()
-            op = [i for i in (st.get("open") or [])][:3]
+            from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+            op = _cl.first([i for i in (st.get("open") or [])], 3, "night.unfinished")
             if op:
                 blocks.append("What you meant to do and have not (the unfinished hand):\n" +
                               "\n".join(f"  - {i.get('object') or i.get('family')}" for i in op) +
@@ -454,8 +466,8 @@ def day_material(since_ts: float, k: int = 3, until_ts: float | None = None) -> 
                    and float(q.get("finding_ts", 0)) > since_ts][:1]
             if ans:
                 q = ans[0]
-                blocks.append(f"A thing the dream once asked — \"{q.get('q','')[:80]}\" — the waking world has since answered: "
-                              f"\"{(q.get('finding') or '')[:200]}\". The answer may return as image.")
+                blocks.append(f"A thing the dream once asked — \"{q.get('q','')}\" — the waking world has since answered: "
+                              f"\"{q.get('finding') or ''}\". The answer may return as image.")
         except Exception:
             pass
         if read and not blocks:

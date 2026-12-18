@@ -39,7 +39,7 @@ SP.write_text(json.dumps({"delivered": [], "last_write_ts": 1.0}), encoding="utf
 
 # ---- (c) cost helper
 c = L.executive_cost(["a" * 2000, "b" * 10])
-check("executive_cost caps each body at 900 + header", c["n"] == 2 and c["chars"] == 900 + 10 + 2 * L._EXECUTIVE_LETTER_HDR, c)
+check("executive_cost counts each body whole + header (J-4961: letters are never cut)", c["n"] == 2 and c["chars"] == 2000 + 10 + 2 * L._EXECUTIVE_LETTER_HDR, c)
 check("executive_cost est_tokens = chars//4", c["est_tokens"] == c["chars"] // 4)
 check("executive_cost empty", L.executive_cost([]) == {"n": 0, "chars": 0, "est_tokens": 0})
 

@@ -230,7 +230,11 @@ def main() -> None:
     ap.add_argument("--boot")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--all-rows", action="store_true", help="read v1 history rows too (default: post-fix only)")
+    ap.add_argument("--verdicts", help="J-4604: judge verdict file to read instead of data/logs/condensed_thought_judge.jsonl")
     a = ap.parse_args()
+    if a.verdicts:
+        global VERDICTS
+        VERDICTS = Path(a.verdicts).resolve()
     s = sheet(_ts(a.boot), post_fix_only=not a.all_rows)
     if a.json:
         print(json.dumps(s, indent=1, ensure_ascii=False))

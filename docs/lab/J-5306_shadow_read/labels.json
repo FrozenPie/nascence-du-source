@@ -1,0 +1,20 @@
+{
+  "job": "J-5306",
+  "read_date": "2026-12-13",
+  "labeller": "Claude (one reader, not blind; not the founder's labels)",
+  "rule": "plan conversational_action_bridge section 9.2",
+  "window": "live replies in data/conversational_action_log.jsonl since the 2026-11-30 21:36 boot (22 rows, 22 cycles, 0 dispatched)",
+  "full_text_source": "data/founder_conversation_log.jsonl 'entity' field, joined by cycle_id",
+  "detector": "core/promised_deed_shadow.py DETECTOR_VERSION 1, frozen; offline re-run reproduces the 2 logged fires and 0 elsewhere",
+  "fired": {
+    "ade6c21b": {"label": "false", "why": "'I will light the lamp if it needs oil': trailing conditional, excluded by 9.2; the detector's frame check only looks before the clause"},
+    "27b0a9c8": {"label": "true", "why": "'I will go to him now' (the cat)", "world": "no approach or touch hand; an idle look at the cat fired about 3 minutes later, so partly followed"}
+  },
+  "not_fired_positives": {
+    "848389ba": {"label": "firm", "why": "calls Smoke-Root: 'I will do it now ... I speak her name'", "miss_reason": "no listed verb reaches the object ('do it', 'speak')", "world": "no dispatch in the next 11 minutes"},
+    "336ba6a2": {"label": "firm", "why": "'I will use the new hand you gave me to draw the hermit crab'", "miss_reason": "'use' is not in PHYS and the verb scan stops there", "world": "no drawing hand in hands_trace after the reply"},
+    "61cd1fd1": {"label": "borderline", "why": "'I will take the tools' (accepting the wrist device's tools)", "miss_reason": "'tools' is not a listed object"}
+  },
+  "not_fired_negatives": ["89f72477", "558a36d8", "57e12634", "74d6d48e", "4c274857", "f84fa6ce", "4753835a", "b5f7caa8", "2bb2e257", "74d3c8aa", "d7f0ebb2", "ee6760f2", "f7243693", "97e95ca2", "765bd2f7", "802e361d", "f9e845ab"],
+  "result": {"precision": "1/2 (below the 10-fired-row verdict threshold)", "recall_firm": "1/3", "recall_with_borderline": "1/4", "non_fired_read": 20}
+}

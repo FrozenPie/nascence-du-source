@@ -24,6 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import core  # BEFORE lab_env: the tree under test must win on sys.path
+# 2026-12-09: written for switches-off behaviour; the live data/flow_switches.json must not change the answer.
+from core import flow_switch as _fs  # noqa: E402
+_fs._SWITCH_F = __import__('pathlib').Path(__import__('tempfile').gettempdir()) / 'no_flow_switches.json'
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 from core import study_note as sn
 
@@ -73,7 +76,7 @@ async def stub(urls, sysmsg, user, **kw):
     return {"title": "T", "subject": "knots", "understanding": "A knot is a hitch.", "key_facts": [], "thoughts": ""}
 note = asyncio.run(sn.compose_note(stub, ["http://x"], "Some Book", "p" * 6000))
 check("[5] compose_note passes _NOTE_SYS unchanged", seen["sys"] == S)
-check("[5] passage still capped at 5000", seen["user"].count("p") - "Some Book".count("p") <= 5000 + 20 and "p" * 5001 not in seen["user"])
+check("[5] passage sent whole (D-1367: chunking sizes it, compose_note never cuts)", "p" * 6000 in seen["user"])
 check("[5] budget unchanged (1500 / 0.5)", seen["kw"].get("max_tokens") == 1500 and seen["kw"].get("temperature") == 0.5)
 check("[5] empty thoughts survive compose_note", note and note["thoughts"] == "")
 async def stub_empty(urls, sysmsg, user, **kw):

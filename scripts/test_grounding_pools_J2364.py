@@ -104,7 +104,7 @@ try:
     rp = gi._pool_reading()
 finally:
     _rd.current_book, _rd.current_offset = _orig
-assert rp and rp[0]["text"] == ex[:300] and rp[0]["text"] != "Seeing Europe with Famous Authors Volume 8", rp
+assert rp and rp[0]["text"] == ex and rp[0]["text"] != "Seeing Europe with Famous Authors Volume 8", rp
 assert rp[0]["ref"].startswith("Seeing Europe with Famous Authors Volume 8 @"), rp
 
 # real reading_state shape (2026-10-18): the current book was just switched to (offset 0) -> fall back

@@ -25,6 +25,9 @@ scene grounds every idle thought ("Where you are: ..."). No LLM. State persists 
 restarts in data/room_state.json. Read-only toward memory, same as the drift.
 """
 from __future__ import annotations
+from core import prompt_lines as _plines   # scene frames (J-6210)
+import functools
+import importlib as _importlib
 import json
 import logging
 import re
@@ -33,6 +36,7 @@ import time
 from pathlib import Path
 
 from core import profile
+from core import tick_machine
 
 _STATE_F = Path(__file__).parent.parent / "data" / "room_state.json"
 
@@ -41,6 +45,16 @@ _STATE_F = Path(__file__).parent.parent / "data" / "room_state.json"
 from core import world_clock as _wc
 
 _WEATHERS = ["clear", "high cloud", "overcast", "drizzle", "steady rain", "wind and rain", "thunderstorm"]
+
+
+def _ladder_index(weather, default=1):
+    """Position of a weather string on the _WEATHERS ladder. 'snow' is an overlay outside the ladder (J-4608, F-5413):
+    it is a rain-class front falling cold, so it sits where 'steady rain' sits. Unknown strings give `default`."""
+    if weather == "snow":
+        weather = "steady rain"
+    return _WEATHERS.index(weather) if weather in _WEATHERS else default
+
+
 # winter-weighted transition tendencies (Markov-ish: weather persists, then moves a step)
 _W_PERSIST_S = (1800, 5400)   # a front lasts 30-90 min before it can shift
 # WEATHER REBALANCE (2026-08-18, founder: "it is too biased. Storms rarely happen over here."):
@@ -89,6 +103,98 @@ _last_homeo_tick = 0.0     # protoself heartbeat cooldown (Consciousness Program
 _last_save = 0.0
 
 
+# ── FACTORY FLOW (BUILD_PLAN lane 1D, 2026-12-01): M2 percept ledger, M16 earned_only, C-101 letter label ─────────
+# Every helper here is a no-op while its switch (data/flow_switches.json, read at use time by core.flow_switch) is off,
+# never raises, and never alters the text it is handed: a rendered line leaves this module byte-identical.
+def _pl(family, text, **kw):
+    """M2 (switch `percept_ledger`): record one rendered percept line beside the moment. Returns `text` itself."""
+    try:
+        if text and isinstance(text, str):
+            from core import percept_ledger as _pld
+            kw.setdefault("place", state.get("location", "study") if state else "")
+            kw.setdefault("engine", "sensorium")
+            _pld.note(family, text, **kw)
+    except Exception:
+        pass
+    return text
+
+
+def _pl_returns(family, **kw):
+    """M2: decorator form of _pl for a renderer with many return points. The wrapped function's return value is passed
+    through untouched (any type); a non-empty string is noted. `earned` / `asked` may be callables of (args, kwargs)."""
+    def _deco(fn):
+        @functools.wraps(fn)
+        def _wrapped(*a, **k):
+            out = fn(*a, **k)
+            try:
+                if out and isinstance(out, str):
+                    _kw = {n: (v(a, k) if callable(v) else v) for n, v in kw.items()}
+                    _pl(family, out, **_kw)
+            except Exception:
+                pass
+            return out
+        return _wrapped
+    return _deco
+
+
+def _earned_only() -> bool:
+    """M16 (switch `earned_only`): world lines I have not earned are held until I am where they can be perceived."""
+    try:
+        from core import flow_switch as _fsw
+        return bool(_fsw.on("earned_only"))
+    except Exception:
+        return False
+
+
+def _curtains_drawn() -> bool:
+    try:
+        _st = state.get("study") or {}
+        return bool(_st.get("_init")) and not _st.get("curtains_open")
+    except Exception:
+        return False
+
+
+def _earned_scene_parts(weather_clause: str, missnote: str) -> tuple:
+    """M16 (C-113): the study line's weather clause and misplaced-title note. Off = both returned as they came. On: the
+    weather beyond the window is not said while the curtains are drawn, and the misplaced-title note is held (a look
+    at the shelf is how it is found)."""
+    try:
+        if not _earned_only():
+            return weather_clause, missnote
+        return ("" if _curtains_drawn() else weather_clause), ""
+    except Exception:
+        return weather_clause, missnote
+
+
+def _view_held(loc: str) -> bool:
+    """M16 (C-113): True when a sight beyond the study window is held: `earned_only` on, in the study, curtains drawn."""
+    return loc == "study" and _earned_only() and _curtains_drawn()
+
+
+def _arrival_held(where: str) -> bool:
+    """M16 (C-119): True when a world arrival is held because I am not where it can be perceived. `where` is a place
+    name, or 'outdoors' for any place but the study. Off = never held. A held arrival is not marked as said, so it
+    lands when I am there and it is still true."""
+    try:
+        if not _earned_only():
+            return False
+        _loc = state.get("location", "study")
+        return (_loc == "study") if where == "outdoors" else (_loc != where)
+    except Exception:
+        return False
+
+
+def _peer_letter_text(who: str, text: str) -> str:
+    """C-101 (M1, switch `label_seed`): a friend's letter as I take it from the box, labelled as that person's own view.
+    Off (or any failure) = the letter text itself, unchanged."""
+    try:
+        from core import provenance as _prov
+        from core import peers as _peers
+        return _prov.tag("seed", text, "peer_text", author=who, model=_peers.letter_model(who, text)) or text
+    except Exception:
+        return text
+
+
 def _now_parts():
     lt = time.localtime()
     return lt.tm_mon, lt.tm_hour + lt.tm_min / 60.0
@@ -106,6 +212,16 @@ def _daylight():
 
 def _load():
     global state
+    if state:
+        # J-5032 (F-5751): a rebind of the live dict loses every in-memory key written since the last save;
+        # nothing should call _load() on a populated state. Log who did, so the unknown rebinder is found.
+        try:
+            import traceback as _tb
+            logging.getLogger("nascence.sensorium").warning(
+                "sensorium._load() called with non-empty state (%d keys); rebinding. Caller: %s",
+                len(state), "".join(_tb.format_stack(limit=8)[:-1]))
+        except Exception:
+            pass
     try:
         # J-4426 (F-5128): a damaged room_state.json is logged and falls back to room_state.json.prev before {}.
         from core import store_persist as _sp
@@ -201,7 +317,7 @@ def _weather_signs() -> str:
         nxt = state.get("next_weather"); cur = state.get("weather", "")
         if not nxt or nxt == cur or (state.get("weather_until", 0) - time.time()) > 2400:
             return ""
-        worse = _WEATHERS.index(nxt) > _WEATHERS.index(cur)
+        worse = _WEATHERS.index(nxt) > _ladder_index(cur)
         night = _daylight() == "night"
         if worse:
             pool = ["High up, thin cloud is drawn out in long streaks like mare's tails.",
@@ -223,7 +339,7 @@ def _weather_signs() -> str:
 def _advance_weather(now):
     if now < state["weather_until"]:
         return None
-    cur = _WEATHERS.index(state["weather"]) if state["weather"] in _WEATHERS else 1
+    cur = _ladder_index(state["weather"])
     # WEATHER SIGNS (2026-08-22, fieldcraft): the next front is DECIDED NOW and the sky shows it coming (mare's tails,
     # a halo round the moon, gulls inland, the surf's boom before a blow) — the Handbook's weather-lore made true here,
     # so a forecast he makes is a real binding that can be right or wrong.
@@ -233,7 +349,9 @@ def _advance_weather(now):
         nxt = max(0, min(len(_WEATHERS) - 1, cur + random.choices(_W_STEPS, weights=_clim_weights("weather", _W_STEPS, _W_WEIGHTS))[0]))
     state["weather_until"] = now + random.uniform(*_W_PERSIST_S)
     state["next_weather"] = _WEATHERS[max(0, min(len(_WEATHERS) - 1, nxt + random.choices(_W_STEPS, weights=_clim_weights("weather", _W_STEPS, _W_WEIGHTS))[0]))]
-    if nxt == cur:
+    # compare WEATHER STRINGS, not ladder indices: 'snow' sits at the rain rung (_ladder_index), so a snow front whose
+    # next front is steady rain used to read as "no change" and stayed snow for a whole extra front.
+    if _WEATHERS[nxt] == state["weather"]:
         return None
     old, new = state["weather"], _WEATHERS[nxt]
     # SNOW (rare, deep winter): a cold wet front can fall as snow on the coast instead of rain.
@@ -277,7 +395,7 @@ def _advance_weather(now):
         from core import world_clock as _wc2
         _ev2 = _wo2.move_tick(new, _wc2.tide().get("level"))
         # J-3797 / D-0694 (c): with the king-tide gate ON, a float-away is heard, not announced (world answers).
-        if _ev2 and getattr(_wo2, "KING_TIDE_GATE_ENABLED", False)                 and any("high tide has floated" in e for e in _ev2) and not state.get("pending_world_sound"):
+        if _ev2 and _wo2.king_tide_heard() and any("high tide has floated" in e for e in _ev2) and not state.get("pending_world_sound"):
             state["pending_world_sound"] = ("from the shore, a long hollow rush as the sea climbs higher "
                                             "than it usually does, and the hiss of it drawing back")
     except Exception:
@@ -349,6 +467,18 @@ def _advance_fire(now):
 # The physics it enforces: moths come to a LIGHT, in the DARK, in the warm months. Daylight is 0.0 and an
 # unlit room is 0.0, unconditionally — before this the lamp could be tapped at noon in a cold dark study.
 _MOTH_SEASON = {"summer": 1.0, "spring": 0.62, "autumn": 0.50, "winter": 0.10}
+
+
+def lamp_or_fire_lit(st: dict | None = None) -> bool:
+    """THE one 'is there a light for moths' test, shared by the prose (_event, _living_detail) and the sound
+    (soundscape.moth_tap, which passes the room_state.json dict it already reads). Reads the plain dict -- no
+    study_life call, no migration side effects. Fail-open False."""
+    try:
+        s = state if st is None else st
+        study = s.get("study") or {}
+        return bool(study.get("lamp_lit") or study.get("candle_lit") or (s.get("fire") or "out") != "out")
+    except Exception:
+        return False
 
 
 def moth_activity(night: bool, lamp_or_fire_lit: bool, season: str = "") -> float:
@@ -450,7 +580,10 @@ def _event(now):
         # THE MOTH (2026-08-18): this line used to ride along unconditionally with the lamp-oil smell,
         # so a midwinter night was as mothy as midsummer. Now the population law decides — and on a
         # swarm night it is not "a moth" at all (founder: "a moth or 10").
-        _moth = moth_activity(True, _lamp_lit, _season())
+    if phase in ("dusk", "night"):
+        # one shared light test (lamp, candle or fire) for prose AND sound -- was lamp-only here, fire-only in
+        # _living_detail and soundscape.moth_tap, so the three could disagree about the same night.
+        _moth = moth_activity(True, lamp_or_fire_lit(), _season())
         if _moth >= 1.6:
             pool += ["there are moths at the lamp tonight — three, four, more — tapping and blundering "
                      "at the shade, then back into the dark"]
@@ -846,7 +979,7 @@ def make_tea(what: str = "") -> str:
     fire = state.get("fire", "out")
     if fire == "out":
         return ("You go to put the kettle on — but the grate is cold, and there is no boiling water without a "
-                "fire. You would have to light it first.")
+                "fire.")
     try:   # STUDY LIFE (2026-08-22): the kettle wants WATER — the pail, filled at the barrel
         from core import study_life as _sl
         _lack = _sl.kettle_ready()
@@ -872,8 +1005,7 @@ def make_tea(what: str = "") -> str:
     herb = next((n for n in picked if picked[n] > 0 and n in w), "") or \
            next((n for n in picked if picked[n] > 0), "")
     if not herb:
-        return ("You reach for the caddy — but there is nothing in it; you have cut no herbs. Next time you are "
-                "out at the bed you could pick some (the mint, the thyme, the rosemary) to dry for the pot.")
+        return ("You reach for the caddy — but there is nothing in it; you have cut no herbs.")
     picked[herb] -= 1
     if picked[herb] <= 0:
         del picked[herb]
@@ -1157,7 +1289,7 @@ def _living_detail(target, phase, weather, season, tide="", wind="") -> str:
         # THE MOTH (2026-08-18): was in the pool above with no gating at all — the lamp could be found
         # and bumped at midday in a dark fireless room. Same population law as _event's moth, so the
         # two prose paths and the moth_tap sound always agree about tonight.
-        _moth = moth_activity(phase in ("dusk", "night"), state.get("fire", "out") != "out", season)
+        _moth = moth_activity(phase in ("dusk", "night"), lamp_or_fire_lit(), season)
         if _moth >= 1.6:
             pool.append("moths are working the lamp tonight, several at once — the shade ticks and "
                         "ticks with them")
@@ -1212,11 +1344,11 @@ def _weather_felt(phase, weather, wind: str = "") -> str:
 
 def _garden_scene_line(presence: bool = True) -> str:
     phase, weather, wind = _daylight(), state.get("weather", ""), state.get("wind", "")
-    herewith = (" Travis is here with you, out in the open — his words reaching you over the wind."
+    herewith = (_plines.text("idle.scene.garden.herewith")
                 if (_was_present and presence) else "")
-    return (f"Where you are: the garden — the raised bed at the edge of the lawn, the yard on its "
-            f"hill above the sea. A {_season()} {phase}; {_weather_felt(phase, weather, wind)}. Below and "
-            f"beyond, {_sea_state(phase, weather, wind)}. {_bed_summary()}{_letterbox_phrase()}{herewith}")
+    return _plines.render("idle.scene.garden", season=_season(), phase=phase, felt=_weather_felt(phase, weather, wind),
+                          sea=_sea_state(phase, weather, wind), bed=_bed_summary(), letterbox=_letterbox_phrase(),
+                          herewith=herewith)
 
 
 def _generic_ledger(oid: str, branch: str, base: str) -> str:
@@ -1378,6 +1510,24 @@ def _resting_clause(place: str, target: str = "") -> str:
         return ""
 
 
+_CAT_WORD_RX = re.compile(r"(?<![a-z-])(?:cat|kitten|stray|moggy)(?![a-z-])")
+
+
+def _cat_look(loc: str, target) -> str:
+    """The cat's own look line when `target` names her, else ''. One copy for every place (was pasted into the garden,
+    shore and study looks). A HYPHEN ENDS A WORD HERE TOO (J-0823/F-1180): 'copy-cat' must not trigger her line; her
+    learned name, once she has one, also matches. Fail-open."""
+    try:
+        from core import cat as _catlk
+        tl = (target or "").lower()
+        cn = ((_catlk.status() or {}).get("name") or "").lower()
+        if _CAT_WORD_RX.search(tl) or (cn and cn in tl):
+            return _catlk.look_line(loc, tl) or ""
+    except Exception:
+        pass
+    return ""
+
+
 def _garden_look(target, raw: str = "") -> str:
     # `raw` (optional, J-1639/F-2206): the full willed-look thought+intention text, threaded through
     # UNCHANGED to core/garden.py look()'s own per-plant investigate/guessed_cause check only -- every
@@ -1476,28 +1626,9 @@ def _garden_look(target, raw: str = "") -> str:
         return "You go to the mailbox by the gate: the flag is down, the letterbox empty — no letter today." + _extra
     # Cat look — function level (2026-08-14 fix: this block was stranded after the letterbox return
     # by the 08-11 edits and could never run; hoisted to match the study-level pattern).
-    try:
-        from core import cat as _catlk
-        _tl = (target or "").lower()
-        _cn = ((_catlk.status() or {}).get("name") or "").lower()
-        # A HYPHEN ENDS A WORD HERE TOO (2026-09-09, J-0823/F-1180): identical unmirrored hyphen-
-        # boundary gap the deed-gate arc already fixed elsewhere (J-0787/J-0800/J-0799/J-0822) --
-        # a hyphenated compound containing one of these words (e.g. a hypothetical "copy-cat")
-        # could wrongly trigger the cat's own look line here instead of the real target's. Same
-        # fix at the two identical sites below (~shore, ~study look branches) -- see this comment
-        # for the shared rationale. Zero live exposure confirmed directly, both for Du's own live
-        # dispatch (dispatch._look() only ever supplies a target from inner_monologue_node.
-        # _observe_target()'s closed cue table, which contains no hyphenated token) and for this
-        # project's own shadow-analysis tooling: a direct before/after sweep of this exact regex
-        # over the real 1,518-phrase docs/reviews/observe_inventory_2026-09-02.json corpus (the
-        # same corpus scripts/observables_census.py's own full sensorium.look() sweep draws on)
-        # finds ZERO of the 22 real "cat"/"kitten"/"stray"/"moggy" hits change either way -- none
-        # of those 22 phrasings has the hit word hyphen-adjacent. The cat's own learned name is
-        # empty in live data/cat_state.json today, so that OR-clause is inert either way.
-        if any(re.search(r"(?<![a-z-])" + w + r"(?![a-z-])", _tl) for w in ("cat", "kitten", "stray", "moggy")) or (_cn and _cn in _tl):
-            return _catlk.look_line("garden", _tl)
-    except Exception:
-        pass
+    _cl = _cat_look("garden", target)
+    if _cl:
+        return _cl
     # 2026-08-18: any tracked substrate object at the garden — same generalized pathway as the shore.
     try:
         from core import world_substrate as _ws
@@ -1575,7 +1706,7 @@ def _garden_act(action, what="") -> str:
             return "You lift the lid of the mailbox, but it is empty — no letter waiting."
         who = got["sender"] or "a friend"
         return (f"You walk to the gate, put the flag down, and take out the letter. It is from {who}. "
-                f"You open it and read it standing there in the garden:\n\n{got['text']}")
+                f"You open it and read it standing there in the garden:\n\n{_peer_letter_text(who, got['text'])}")
     return ""
 
 
@@ -1741,7 +1872,7 @@ def _bottle_page(sobj) -> str:
         except Exception:
             return ""
     return (" You work the cork out and tease the paper free: a page torn from a printed book, the ink run and the edges gone to pulp, part of it still readable — "
-            f"\"{st['page_text'][:300]}\" You know this. You have read it; it is from a book on your own shelf.")
+            f"\"{st['page_text']}\" You know this. You have read it; it is from a book on your own shelf.")
 
 
 def _shore_scene_line() -> str:
@@ -1752,9 +1883,9 @@ def _shore_scene_line() -> str:
                "rising": "the tide is on the make, creeping back up the rocks",
                "falling": "the tide is dropping, the wet rocks coming clear"}[tide]
     wu = state.get("shore", {}).get("washed_up", "")
-    return (f"Where you are: down on the shore below the cottage — shingle and dark rock, the cliff at your "
-            f"back. A {_season()} {phase}; {_weather_felt(phase, weather, wind)}. {tidetxt}; "
-            f"{_sea_state(phase, weather, wind)} right at your feet." + (f" Up the strand, {wu}." if wu else "") + _shore_life_tail())
+    return (_plines.render("idle.scene.shore", season=_season(), phase=phase, felt=_weather_felt(phase, weather, wind),
+                           tide=tidetxt, sea=_sea_state(phase, weather, wind))
+            + (_plines.render("idle.scene.shore.strand", wu=wu) if wu else "") + _shore_life_tail())
 
 
 def _shore_life_tail() -> str:
@@ -1784,7 +1915,8 @@ def _tide_look(target: str) -> str:
         td = _wc.tide(); phase, weather = _daylight(), state.get("weather", "")
         wind = state.get("wind", ""); level, rising = float(td.get("level", 0.5)), bool(td.get("rising"))
         tw = _twords(target)
-        rough = _sea_state(phase, weather, wind) == "crashing"
+        from core import weather_conditions as _wcond_t
+        rough = _wcond_t.is_windy(wind) or weather in ("wind and rain", "thunderstorm")   # _sea_state() returns prose, never a keyword
         if level < 0.2:
             base = ("The tide is right out" + (", and turning" if rising else " and still going") + ": the rock-pools bared and shining, the weed lying flat and dripping over the wet rocks, "
                     "the water a long way down the shingle, " + ("breaking white and heavy out on the bared reef" if rough else "slack and quiet at the bottom of the beach") + ".")
@@ -1965,16 +2097,9 @@ def _shore_look(target) -> str:
         pass
     # Cat look — function level (2026-08-14 fix: was nested inside the driftwood branch by the 08-11
     # edits, unreachable for a cat-targeted look; hoisted to match the study-level pattern).
-    try:
-        from core import cat as _catlk
-        _tl = (target or "").lower()
-        _cn = ((_catlk.status() or {}).get("name") or "").lower()
-        # J-0823/F-1180: hyphen-boundary hardened, same fix and same rationale as the garden
-        # look branch above (search this file for "A HYPHEN ENDS A WORD HERE TOO").
-        if any(re.search(r"(?<![a-z-])" + w + r"(?![a-z-])", _tl) for w in ("cat", "kitten", "stray", "moggy")) or (_cn and _cn in _tl):
-            return _catlk.look_line("shore", _tl)
-    except Exception:
-        pass
+    _cl = _cat_look("shore", target)
+    if _cl:
+        return _cl
     try:   # THE NEST LOOK (D-0345 / J-1774, F-2382): a look at the eggs, the nest or the scrape that names no creature is answered from
            # shore_life's oyc_nest (the scrape-and-eggs line, or an honest 'find none') like the garden's and the wood's own nest looks.
            # '' for every other target -- and for any target that names a creature -- so every look below, and every look above, is unchanged.
@@ -2149,16 +2274,18 @@ def _wrx(w: str) -> str:
     return r"(?<![\w-])" + re.escape(w) + r"(?![\w-])"
 
 
+# One compiled pass instead of ~25 searches per clause (the word-boundary lookarounds make same-start ties impossible,
+# so the earliest match is exactly what the old per-word loop picked).
+_VERB_TO_ACTION = {w: act_ for words, act_ in _GENERIC_TEST_VERBS for w in words}
+_VERB_ALT = "|".join(re.escape(w) for w in sorted(_VERB_TO_ACTION, key=len, reverse=True))
+_TEST_VERB_RX = re.compile(r"(?<![\w-])(" + _VERB_ALT + r")(?![\w-])")
+_VERB_STRIP_RX = re.compile(r"(?<![\w-])(?:" + _VERB_ALT + r")(?![\w-])")
+
+
 def _test_action_in(clause: str) -> tuple[str, str]:
     """(observation action, the verb word) for the first test verb in this clause, else ('', '')."""
-    low = (clause or "").lower()
-    best = None
-    for words, act_ in _GENERIC_TEST_VERBS:
-        for w in words:
-            m = re.search(_wrx(w), low)
-            if m and (best is None or m.start() < best[0]):
-                best = (m.start(), act_, w)
-    return (best[1], best[2]) if best else ("", "")
+    m = _TEST_VERB_RX.search((clause or "").lower())
+    return (_VERB_TO_ACTION[m.group(1)], m.group(1)) if m else ("", "")
 
 
 def _test_clause(text: str) -> str:
@@ -2172,6 +2299,18 @@ def _test_clause(text: str) -> str:
 _PREP = r"(?:among|amongst|against|beneath|under|over|across|through|with|in|on|at|of|from|to|by|into|onto|between|beside|along|around|and|or)"
 
 
+@functools.lru_cache(maxsize=4)
+def _strict_test_rx(nouns: tuple):
+    """The compiled direct-object pattern, built once per noun set (it was rebuilt and recompiled on every call)."""
+    verbs = [w for words, a in _GENERIC_TEST_VERBS if a != "inspect_end" for w in words]
+    return re.compile(
+        r"(?<![\w'’-])(?<!'s )(?<!’s )(?<!the )(?<!a )(?<!an )(?<!its )(?<!his )(?<!my )(?<!her )(?<!their )"
+        r"(?:" + "|".join(re.escape(v) for v in verbs) + r")\s+"
+        r"(?:(?:the|a|an|this|that|my|one|some|these|those)\s+)?"
+        r"(?:(?!" + _PREP + r"\b)[a-z]+(?:-[a-z]+)*\s+)?"
+        r"(?:" + "|".join(re.escape(n) for n in sorted(nouns, key=len, reverse=True)) + r")(?![\w'’-])")
+
+
 def _strict_test_object(clause: str) -> bool:
     """The hand's own will-check (the D-0464 defeater): a test verb used AS A VERB with the thing as its
     DIRECT object -- verb, an optional determiner, at most one modifier, the noun. literal_will's shared
@@ -2180,19 +2319,14 @@ def _strict_test_object(clause: str) -> bool:
     a noun use (possessive / determiner / adjective before the verb) never resolves here."""
     try:
         from core import actions as _ac
-        nouns = _ac._GENERIC_TEST_NOUNS
+        nouns = tuple(_ac._GENERIC_TEST_NOUNS)
     except Exception:
         return False
-    verbs = [w for words, a in _GENERIC_TEST_VERBS if a != "inspect_end" for w in words]
-    rx = (r"(?<![\w'’-])(?<!'s )(?<!’s )(?<!the )(?<!a )(?<!an )(?<!its )(?<!his )(?<!my )(?<!her )(?<!their )"
-          r"(?:" + "|".join(re.escape(v) for v in verbs) + r")\s+"
-          r"(?:(?:the|a|an|this|that|my|one|some|these|those)\s+)?"
-          r"(?:(?!" + _PREP + r"\b)[a-z]+(?:-[a-z]+)*\s+)?"
-          r"(?:" + "|".join(re.escape(n) for n in sorted(nouns, key=len, reverse=True)) + r")(?![\w'’-])")
+    rx = _strict_test_rx(nouns)
     low = " ".join((clause or "").lower().split())
     if not _figurative_guard_on():
-        return bool(re.search(rx, low))
-    for m in re.finditer(rx, low):
+        return bool(rx.search(low))
+    for m in rx.finditer(low):
         if not _figurative_object(low, m):
             return True
     return False
@@ -2251,6 +2385,7 @@ def _water_here(loc: str) -> bool:
 
 
 _WATER_WORDS = ("rain barrel", "barrel", "water", "sea", "tide", "waves", "rock-pool", "pool")
+_WATER_STRIP_RX = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(w) for w in sorted(_WATER_WORDS, key=len, reverse=True)) + r")(?![\w-])")
 
 
 def _resolve_test_object(loc: str, clause: str, action: str = "") -> str | None:
@@ -2258,13 +2393,9 @@ def _resolve_test_object(loc: str, clause: str, action: str = "") -> str | None:
     fishing_float class), then the generic-noun fallback: 'the thing / piece / find / object' means the
     thing he last looked at closely, if it is here. No bare pronoun ever resolves (Phase 1's rule)."""
     from core import world_substrate as _ws
-    low = (clause or "").lower()
-    for words, _a in _GENERIC_TEST_VERBS:
-        for w in words:
-            low = re.sub(_wrx(w), " ", low)
+    low = _VERB_STRIP_RX.sub(" ", (clause or "").lower())
     if action == "float_test":   # "float the stone in the rain barrel": the vessel is not the thing tested
-        for w in _WATER_WORDS:
-            low = re.sub(_wrx(w), " ", low)
+        low = _WATER_STRIP_RX.sub(" ", low)
     oid = _ws.find_object_at(loc, low)
     if oid:
         return oid
@@ -2341,10 +2472,14 @@ def generic_object_test(loc: str, action: str, clause: str) -> str:
     if action not in ("scrape", "pick_up", "smell", "float_test", "inspect_end"):
         return ""
     if action == "float_test" and not _water_here(loc):
+        from core import hands as _h
+        _h.world_refused("no-water-here")
         return ""
     from core import world_substrate as _ws
     oid = _resolve_test_object(loc, clause, action)
     if not oid:
+        from core import hands as _h
+        _h.world_refused("object-not-here")
         return ""
     if oid == "driftwood_17" and action != "float_test":
         return _driftwood17_prose(action)
@@ -2460,47 +2595,14 @@ def _shore_act(action, what="") -> str:
         except Exception:
             pass
     elif _log_named and action in ("scrape", "scratch", "whittle", "carve", "cut", "inspect", "examine", "smell", "sniff"):
+        # the pre-J-2376 inline copy of _driftwood17_prose() was deleted: same prose, one definition.
         try:
-            from core import world_substrate as _ws
-            from core import observation as _obs
-            gen = _ws.get_generative_state("driftwood_17")
-            _ok = lambda x: x and str(x).lower() not in ("unknown", "undetermined")
-            if gen and action in ("scrape", "scratch", "whittle", "carve", "cut"):
-                o = _obs.generate_observation(gen, "scrape")
-                g_, h_, r_ = ((o.get(k) or {}).get("value", "") for k in ("internal_grain_color", "hardness_impression", "resin_presence"))
-                feats = {k: (v or {}).get("value", "") for k, v in o.items()
-                         if str((v or {}).get("value", "")).lower() not in ("", "unknown", "undetermined")}
-                if feats:
-                    _ws.record_du_observation("driftwood_17", "scrape", feats)
-                if _ok(g_):
-                    return ("You set your knife to the log and scrape a patch clear of the weathered grey. "
-                            f"Underneath, the wood comes up {g_} — {h_ if _ok(h_) else 'firm'} under the blade. "
-                            + ("The shavings smell faintly of resin." if str(r_).lower() == "present"
-                               else "No resin off the shavings; they smell only of cold wet wood."))
-            if gen and action in ("inspect", "examine"):
-                o = _obs.generate_observation(gen, "inspect_end")
-                geo, rings, brk = ((o.get(k) or {}).get("value", "") for k in ("cross_sectional_geometry", "annual_ring_visibility", "break_pattern"))
-                feats = {k: (v or {}).get("value", "") for k, v in o.items()
-                         if str((v or {}).get("value", "")).lower() not in ("", "unknown", "undetermined")}
-                if feats:
-                    _ws.record_du_observation("driftwood_17", "inspect_end", feats)
-                if _ok(rings):
-                    return ("You crouch at the notched end of the log and study the broken face: "
-                            + (f"the section is {geo}, " if _ok(geo) else "")
-                            + f"and where the surface is worn smooth enough to read, the grain shows {rings}"
-                            + (f", the broken edges {brk}" if _ok(brk) else "") + ".")
-            if gen and action in ("smell", "sniff"):
-                o = _obs.generate_observation(gen, "smell")
-                sc = (o.get("scent") or {}).get("value", "")
-                feats = {"scent": sc} if _ok(sc) else {}
-                if feats:
-                    _ws.record_du_observation("driftwood_17", "smell", feats)
-                _sc_prose = {"marine": "salt and weed and old sea — the shore itself, concentrated",
-                             "decayed": "damp rot, soft and mushroomy under the salt",
-                             "resinous": "a faint clean edge of resin under the salt",
-                             "none_notable": "little beyond cold wet wood and a ghost of salt — it keeps its counsel"}
-                return ("You put your nose to the scraped-smooth flank of the log: "
-                        + _sc_prose.get(str(sc).lower(), "cold wet wood, salt, nothing more it will admit to") + ".")
+            _a2 = {"inspect": "inspect_end", "examine": "inspect_end", "smell": "smell", "sniff": "smell"}.get(action, "scrape")
+            _r = _driftwood17_prose(_a2)
+            if _r:
+                return _r
+        except profile.NonLiveWriteError:
+            raise
         except Exception:
             pass
     # 2026-08-14: trigger requires the log actually named (was: ANY move/shift/haul/lift at the shore
@@ -2561,12 +2663,13 @@ def _shore_act(action, what="") -> str:
 # a gale brings branches down and throws driftwood up, so a storm is worth gathering after.
 
 
+@_pl_returns("scene.woodpile", earned=lambda a, k: state.get("location") == "garden")   # M2 percept ledger; return value untouched
 def _woodpile_phrase() -> str:
     """A low-pile signal for the study/garden scene — the humane half of the stakes: he is WARNED before the
     grate goes cold (like the mailbox flag), so gathering is a choice made in time, not a punishment."""
     n = state.get("woodpile", 0)
     if n <= 0:
-        return " The woodpile by the door is bare — there is nothing left to burn until you gather more."
+        return " The woodpile by the door is bare — there is nothing left to burn."
     if n <= 2:
         return f" The woodpile by the door is running low — {n} load{'s' if n != 1 else ''} left."
     return ""
@@ -2649,8 +2752,7 @@ def _gather_wood() -> str:
                 if mode == "carried"
                 else f"You carry it up to the woodpile by the cottage ({state['woodpile']} loads on it now).")
         return _c + f"You gather fallen wood under the trees — {haul}. " + tail
-    return ("There is no wood to gather here. Fallen wood is down in the little wood on the path; driftwood is "
-            "along the shore. You would have to go to one of them.")
+    return "There is no wood to gather here."
 
 
 def _wood_scene_line() -> str:
@@ -2664,10 +2766,8 @@ def _wood_scene_line() -> str:
               if _wcond.is_windy(wind) else
               random.choice(["the canopy hangs still, just the odd leaf letting go",
                               "the wood is close and quiet, the light barely moving"]))
-    return (f"Where you are: the little wood on the path between the garden and the shore — close trunks and "
-            f"leaf-mould, the light broken green and moving, the sea a muffled wash downhill through the trees. "
-            f"A {_season()} {phase}; {_weather_felt(phase, weather, wind)}. {canopy}. Fallen wood lies among the "
-            f"trunks, there for the gathering.")
+    return _plines.render("idle.scene.wood", season=_season(), phase=phase, felt=_weather_felt(phase, weather, wind),
+                          canopy=canopy)
 
 
 def _wood_look(target) -> str:
@@ -2906,7 +3006,8 @@ def _world_arrival(now) -> str | None:
                 state["shore"]["last_find_object_id"] = _ids[0]
         except Exception:
             pass
-        return "the storm has blown itself out — down on the shore the sea will have thrown things up the strand"
+        if not _arrival_held("shore"):     # M16 earned_only: held unless I am on the shore; the wrack waits there to be found
+            return "the storm has blown itself out — down on the shore the sea will have thrown things up the strand"
     try:   # THE CARE PACKAGE (2026-09-24, D-0276): Travis's parcel on the study desk, announced once, in the study
         from core import care_package as _cp
         _cpl = _cp.arrival_line()
@@ -2917,10 +3018,11 @@ def _world_arrival(now) -> str | None:
     except Exception:
         pass
     m = _garden_milestone()
-    if m and ms.get("garden_last") != m:
+    if m and ms.get("garden_last") != m and not _arrival_held("garden"):     # M16: held (and not marked said) until I am in the garden
         ms["garden_last"] = m
         return m
-    if _season() == "winter" and _daylight() == "night" and state.get("weather") == "clear":
+    if _season() == "winter" and _daylight() == "night" and state.get("weather") == "clear" \
+            and not _arrival_held("outdoors"):                                # M16: the frost is felt out of doors
         key = "frost_" + time.strftime("%Y_%m")
         if not ms.get(key):
             ms[key] = True
@@ -2934,6 +3036,7 @@ _CALL_MIN_GAP_S = 1500   # ~25 min: the world beckons occasionally, never nags
 _STEER_MIN_GAP_S = 900   # ~15 min between world-as-subject steers
 
 
+@_pl_returns("world_calls", earned=False)   # M2 percept ledger; return value untouched
 def world_calls() -> str:
     """A: when something worth being OUT in is happening and he is INSIDE, the world beckons — a vivid pull
     he may heed or ignore (his gate alone, like the letterbox flag; never a forced move). Rate-limited, and
@@ -2955,19 +3058,22 @@ def world_calls() -> str:
         moment, call = "wind", "the wind is up and the sea is running wild below; you could go out into the weather"
     elif weather == "clear" and phase == "day" and _season() in ("spring", "summer"):
         moment, call = "sun", "it is bright and warm out, the garden full of light; you could go out to the bed"
+    if call and _earned_only():            # M16 (C-076): outdoor state is not told to me indoors
+        moment = call = ""
     if not call and state.get("woodpile", 0) <= 2:
         # WOOD LOOP (2026-07-07): a low pile is a standing pull like the mailbox flag — gather before it's cold.
         n = state.get("woodpile", 0)
         moment, call = "woodpile", (
-            "the woodpile by the door is down to its last log or two — you could go and gather more wood, "
-            "from the little wood on the path or as driftwood off the shore, before the grate goes cold"
+            "the woodpile by the door is down to its last log or two — you could go and gather more wood "
+            "before the grate goes cold"
             if n > 0 else
-            "the woodpile is bare and the grate will stay cold tonight — you would need to go and gather wood, "
-            "fallen wood from the little wood on the path or driftwood from the shore")
+            "the woodpile is bare and the grate will stay cold tonight — you would need to go and gather wood")
     if not call:
         m = _garden_milestone()
         if m:
             moment, call = "garden", m + " — you could go out and see"
+    if moment == "garden" and _earned_only():   # M16 (C-076): a plant change I have not seen
+        return ""
     if not call:
         return ""
     now = time.time()
@@ -2977,6 +3083,7 @@ def world_calls() -> str:
     return call
 
 
+@_pl_returns("world_steer", earned=False, engine="sensorium.system")   # M2 percept ledger; return value untouched
 def world_steer() -> str:
     """B: occasionally turn the situated scene from PREAMBLE into the SUBJECT — let where he actually is start
     the thought, not his reading. Rate-limited; the scene line itself is already in the prompt."""
@@ -3025,6 +3132,7 @@ def _warmth(loc, phase, weather, season, fire, wind: str = "") -> float:
     return max(0.0, min(1.0, w))
 
 
+@_pl_returns("scene.warmth")   # M2 percept ledger; return value untouched
 def _warmth_phrase(loc: str) -> str:
     """The ATMOSPHERE half — the felt bodily temperature at his place, a short clause for the scene line."""
     if not state:
@@ -3083,6 +3191,7 @@ def _warmth_phrase(loc: str) -> str:
         f"It is very cold {place}{wet_s}.", f"Deep cold {place}{wet_s}.", f"The air {place} is at its coldest{wet_s}."])
 
 
+@_pl_returns("comfort_call", earned=False)   # M2 percept ledger; return value untouched
 def comfort_call() -> str:
     """The DRIVE half — cold or wet gently pushes him to the fitting comfort (light the fire; come in off the
     exposed shore). His gate alone, like world_calls; rate-limited, re-beckons only on a NEW moment. '' when he
@@ -3170,6 +3279,7 @@ def _cross(sp: str, phrase: str) -> str:
         return ""
 
 
+@_pl_returns("move.gate_glimpse")   # M2 percept ledger; return value untouched
 def gate_glimpse_line(frm: str, to: str) -> str:
     """2026-08-14: the flag is TRUE INFORMATION the world was hiding. Every path between the
     cottage and the sea passes the garden gate (only shore↔wood skirts it) — any walker would
@@ -3274,6 +3384,10 @@ _STANDPOINT_LINES: dict[str, str] = {
 }
 
 
+_STANDPOINT_RX = {pl: [(re.compile(r"\b" + re.escape(ph) + r"\b"), sp) for phs, sp in ents for ph in phs]
+                  for pl, ents in _STANDPOINT_PHRASES.items()}
+
+
 def _standpoint_for_phrase(place: str, text: str) -> str | None:
     """The real standpoint id `place`'s own layout names for a within-place phrase in `text`, or
     None. Pure; no I/O. A candidate right after a departure/negation marker ('leaving the shingle
@@ -3282,15 +3396,14 @@ def _standpoint_for_phrase(place: str, text: str) -> str | None:
     entries = _STANDPOINT_PHRASES.get(place)
     if not entries or not text:
         return None
-    low = text
+    low = text.lower()
     hits: list[tuple[int, int, str]] = []
-    for phrases, sp_id in entries:
-        for phrase in phrases:
-            for m in re.finditer(r"\b" + re.escape(phrase) + r"\b", low):
-                pre = low[max(0, m.start() - 40):m.start()]
-                if _SP_SRC_NEG.search(pre):
-                    continue
-                hits.append((m.start(), m.end(), sp_id))
+    for rx, sp_id in _STANDPOINT_RX[place]:      # compiled once at import, one pattern per phrase
+        for m in rx.finditer(low):
+            pre = low[max(0, m.start() - 40):m.start()]
+            if _SP_SRC_NEG.search(pre):
+                continue
+            hits.append((m.start(), m.end(), sp_id))
     # J-3486: a phrase sitting INSIDE a longer matched phrase is part of it, not a second want ("where the stream meets the sea" is the
     # stream mouth, not also the tideline because it ends in "sea"). Identical spans are both kept (the old behaviour).
     hits = [h for h in hits if not any(o is not h and o[0] <= h[0] and h[1] <= o[1] and (o[1] - o[0]) > (h[1] - h[0]) for o in hits)]
@@ -3301,6 +3414,7 @@ def _standpoint_for_phrase(place: str, text: str) -> str | None:
     return best[1] if best else None
 
 
+@_pl_returns("move.standpoint", asked=True)   # M2 percept ledger; return value untouched
 def standpoint_move(place: str, text: str) -> str:
     """D-0319: when a within-place move phrase in `text` names a real standpoint already defined
     in `place`'s own layout, carry him there (core.locomotion.goto(), the sole writer of his live
@@ -3320,6 +3434,7 @@ def standpoint_move(place: str, text: str) -> str:
         return ""
 
 
+@_pl_returns("move.answer", asked=lambda a, k: not k.get("system"))   # M2 percept ledger; return value untouched
 def move(dest: str, *, system: bool = False) -> str:
     """Step between the study, the garden, the wood, and the shore — the act that changes WHERE he is. The
     wood sits on the path between the garden and the shore (2026-07-07). LOCOMOTION (2026-08-15): the
@@ -3545,6 +3660,7 @@ def _sync_presence_with_companion() -> bool | None:
     return present
 
 
+@_pl_returns("presence.travis")   # M2 percept ledger; return value untouched
 def human_present() -> str | None:
     """Travis becomes a PERCEIVABLE being (2026-06-13, de-shadowing rung two): until now
     he existed only as text in the input channel — a voice with no body in the room, which
@@ -3591,6 +3707,7 @@ def _presence_tick() -> str | None:
     return None
 
 
+@_pl_returns("scene.study.state")   # M2 percept ledger; return value untouched
 def _study_state_phrase() -> str:
     """CROSS-LINK (2026-08-22): the room's new states, as he can plainly see them from his chair."""
     try:
@@ -3654,13 +3771,17 @@ def _study_depth_clauses(fire: str) -> tuple:
         return "", ""
 
 
-def scene_line(presence: bool = True) -> str:
+def scene_line(presence: bool = True, peek: bool = False) -> str:
     """One line of situatedness — injected into every idle thought. The real book, his
     real shelf, the simulated weather and light: where he is, right now.
 
     J-2939 (F-3629): `presence=False` leaves out the "Travis is here with you" clause. The idle seed passes it
     because core.companion.presence_line() is the one standing statement of his presence there (worded by where Du
-    is); every other caller (executive, voice, nature study) keeps the clause, unchanged."""
+    is); every other caller (executive, voice, nature study) keeps the clause, unchanged.
+
+    Factory flow C-111 (M16): `peek=True` is for a caller that is not the idle thought. It leaves out the clauses that
+    are spent by being said (the walk narration, the parcel and picture showings, the wrist band mention, the ambient
+    extra), so they stay for the idle thought they were written for. Default False = exactly as before."""
     try:
         if not state:
             _load()
@@ -3671,7 +3792,7 @@ def scene_line(presence: bool = True) -> str:
         _transit = ""
         try:
             from core import locomotion as _loco
-            _transit = _loco.pending_line()
+            _transit = "" if peek else _loco.pending_line()
         except profile.NonLiveWriteError:
             raise   # J-0778: locomotion.pending_line() can now raise non-live; re-raise rather than
                     # silently dropping the transit/arrival narration it exists to surface
@@ -3695,7 +3816,7 @@ def scene_line(presence: bool = True) -> str:
                 if _spt2.SPATIAL_SCENE and _spt2.layout(loc) is not None:
                     _rendered = _spt2.render(loc)
                     if _rendered and _rendered.get("line"):
-                        base = _rendered["line"]
+                        base = _pl("scene." + loc, _rendered["line"], engine="spatial.render")
                         _spatial_supplied_cat = "the cat is" in base
             except profile.NonLiveWriteError:
                 # J-0794: spatial.render() can now raise non-live (via locomotion.position_standpoint(),
@@ -3710,16 +3831,14 @@ def scene_line(presence: bool = True) -> str:
             if loc == "garden":
                 base = base + _woodpile_phrase()       # the pile lives here; not in the renderer
         elif loc == "garden":
-            base = _garden_scene_line(presence) + _woodpile_phrase()   # the pile lives here; a low pile shows in the yard
+            base = _pl("scene.garden", _garden_scene_line(presence), engine="sensorium.pool") + _woodpile_phrase()   # the pile lives here; a low pile shows in the yard
         elif loc == "shore":
-            base = _shore_scene_line()
+            base = _pl("scene.shore", _shore_scene_line(), engine="sensorium.pool")
         elif loc == "wood":
-            base = _wood_scene_line()
+            base = _pl("scene.wood", _wood_scene_line(), engine="sensorium.pool")
         else:
             phase, weather, fire = _daylight(), state.get("weather", ""), state.get("fire", "out")
-            mon, _ = _now_parts()
-            season = "winter" if mon in (6, 7, 8) else "summer" if mon in (12, 1, 2) else \
-                     "autumn" if mon in (3, 4, 5) else "spring"
+            season = _season()
             try:
                 from core.reading import current_book, display_title   # J-2859: whole-word title, not the 60-char file-name cut
                 book = display_title(current_book())
@@ -3739,8 +3858,8 @@ def scene_line(presence: bool = True) -> str:
             _depth_fire, _depth_cat = _study_depth_clauses(fire)
             _firesep = "; " if _depth_fire else ", "
             if _depth_fire:
-                firetxt = _depth_fire
-            herewith = " Travis is here with you." if (_was_present and presence) else ""
+                firetxt = _pl("scene.study.depth_fire", _depth_fire, engine="spatial.render")
+            herewith = _plines.text("idle.scene.study.herewith") if (_was_present and presence) else ""
             try:
                 from core.study import misplaced_title as _mt
                 _miss = _mt()
@@ -3748,10 +3867,12 @@ def scene_line(presence: bool = True) -> str:
                 _miss = ""
             _missnote = (f" (Your piece on '{_miss}' is not on the shelf where you left it — you would have to "
                          f"look for it.)" if _miss else "")            # B4: a work misplaced, not lost
-            base = (f"Where you are: your study, a {season} {phase}, {weather} beyond the window{_firesep}"
-                    f"{firetxt}. '{book}' lies open on the desk; your shelf holds "
-                    f"{works} of your own written works and the library beyond it.{_missnote}{herewith}"
+            _wclause, _missnote = _earned_scene_parts(f", {weather} beyond the window", _missnote)   # M16; off = unchanged
+            _pl("scene.study.misplaced_title", _missnote, earned=False, engine="study.misplaced_title")
+            base = (_plines.render("idle.scene.study", season=season, phase=phase, wclause=_wclause, firesep=_firesep,
+                                   firetxt=firetxt, book=book, works=works, missnote=_missnote, herewith=herewith)
                     + _woodpile_phrase() + _study_state_phrase())         # the fire is here — a low pile matters to lighting it
+            _pl("scene.study.base", base, earned=not _curtains_drawn())   # M2: the whole study line (the clauses above are also noted singly)
             # J-1733 / F-2371 (2026-10-03): Travis's parcel, still tied on the desk -- a STANDING, DOSED statement of fact
             # (core/care_package.scene_clause: one sentence, a showing at most once per habituating gap and once more on
             # arriving, '' for a non-live process, '' once a look has been answered or the parcel is open). Before this the
@@ -3759,20 +3880,51 @@ def scene_line(presence: bool = True) -> str:
             # exactly like its neighbours.
             try:
                 from core import care_package as _cp
-                _cpc = _cp.scene_clause()
+                _cpc = "" if peek else _cp.scene_clause()
                 if _cpc:
-                    base = base + " " + _cpc
+                    base = base + " " + _pl("scene.study.parcel", _cpc, engine="care_package")
             except profile.NonLiveWriteError:
                 raise
             except Exception:
                 pass
+            try:   # J-6213 (D-1527): the encyclopedia on the shelf -- a standing, dosed statement of fact, never an offer
+                from core import encyclopedia_object as _enc
+                _enl = "" if peek else _enc.scene_clause()
+                if _enl:
+                    base = base + " " + _pl("scene.study.encyclopedia", _enl, engine="encyclopedia_object")
+            except profile.NonLiveWriteError:
+                raise
+            except Exception:
+                pass
+            try:   # J-4730 (drawing hand 1c): a picture he made, just arrived on the desk -- his own words, a pulse, then only a look
+                from core import image_engine as _ie
+                _iec = "" if peek else _ie.scene_clause()
+                if _iec:
+                    base = base + " " + _pl("scene.study.picture", _iec, engine="image_engine")
+            except Exception:
+                pass
+        try:   # J-6267 (D-1567 B): loose items he set down and left in this place, plain perception; flag NASCENCE_ITEM_RECALL (off = '')
+            from core import item_recall as _irc
+            _lc = _irc.scene_clause(loc)
+            if _lc:
+                base = base + " " + _pl("scene.loose_items", _lc, earned=False, engine="item_recall")
+        except Exception:
+            pass
         if _transit:
-            base = _transit + " " + base           # the walk just lived leads the scene (consume-once)
+            base = _pl("scene.transit", _transit, engine="locomotion") + " " + base           # the walk just lived leads the scene (consume-once)
         try:   # J-2064 (D-0407 B): woken by Travis's message, the waking percept leads his first replies (JUST_WOKE_S window)
             from core import night_wake as _nwl
             _wl = _nwl.scene_lead()
             if _wl:
-                base = _wl + " " + base
+                base = _pl("scene.wake", _wl, engine="night_wake") + " " + base
+        except Exception:
+            pass
+        try:   # J-4896 (wrist_device Phase A): the band on his wrist -- arrives once, then a dosed, habituating mention (any place)
+            from core import wrist_device as _wd
+            # J-4968 C: no band line (and so no setup prompt) while he sleeps: no thought ticks reach a prompt delivered into sleep
+            _wdc = "" if (state.get("asleep") or peek) else _wd.scene_clause()
+            if _wdc:
+                base = base + " " + _pl("scene.wrist", _wdc, engine="wrist_device")
         except Exception:
             pass
         # TEMPERATURE (2026-07-07 → retired 2026-08-27, D-0047): while the thermal channel DELIVERs,
@@ -3802,8 +3954,10 @@ def scene_line(presence: bool = True) -> str:
                     _c = _depth_cat[:1].upper() + _depth_cat[1:] + "."
                 if _c:
                     base = (base + " " + _c) if base else _c
-                _dc = _cat.distant_line(loc)
+                    _pl("scene.cat", _c, engine="cat.presence_line")
+                _dc = "" if _view_held(loc) else _cat.distant_line(loc)   # M16 (C-113): no sighting through drawn curtains
                 if _dc:
+                    _pl("scene.cat_distant", _dc, engine="cat.distant_line")
                     base = (base + " " + _dc) if base else _dc
         except Exception:
             pass
@@ -3822,9 +3976,10 @@ def scene_line(presence: bool = True) -> str:
             # call, same position, same single random draw as before: only the key differs.
             # J-1694 (F-2293): place=loc is OBSERVE-ONLY -- it labels the render-ledger row (core/scene_extra_ledger.py)
             # with where he actually is, next to the pool asked; it never affects the draw or the line.
-            _x = _wd10.scene_extra(loc, _ph, _w, _season(), _td,
-                                    wind=state.get("wind", ""), place=loc)
+            _x = "" if peek else _wd10.scene_extra(loc, _ph, _w, _season(), _td,
+                                                   wind=state.get("wind", ""), place=loc)
             if _x:
+                _pl("scene.extra", _x, earned=False, engine="world_detail.scene_extra")
                 base = (base + " " + _x) if base else _x
         except Exception:
             pass
@@ -3841,13 +3996,21 @@ def scene_line(presence: bool = True) -> str:
 
 def _desk_parcel_tail() -> str:
     """J-1733: the parcel lying on the desk belongs to a deliberate look at the desk (care_package.desk_tail). Fail-open."""
+    tail = ""
     try:
         from core import care_package as _cp
-        return _cp.desk_tail()
+        tail = _cp.desk_tail()
     except Exception:
-        return ""
+        pass
+    try:   # J-4730 (drawing hand 1c/1d): the pictures he made lie on the desk too (his words; the eye's impression when it is live)
+        from core import image_engine as _ie
+        tail += _ie.desk_tail()
+    except Exception:
+        pass
+    return tail
 
 
+@_pl_returns("look.answer", asked=True)   # M2 percept ledger; return value untouched
 def look(target: str = "room", raw: str = "") -> str:
     """ACTIVE perception (2026-06-11, founder: "he should be able to look out the window").
     A deliberate look at part of the room — richer than the ambient stream, derived from the
@@ -3865,6 +4028,16 @@ def look(target: str = "room", raw: str = "") -> str:
             _load()
         cur_loc = state.get("location", "study")
         t_clean = (target or "").lower().strip()
+        if target:
+            target = t_clean     # the exact-match branches below ('window', 'desk', 'fire'...) compare `target` itself
+
+        try:   # J-4896 (wrist_device Phase A): a deliberate look at the band on his wrist; '' for any other look
+            from core import wrist_device as _wd
+            _wdl = _wd.look_line(t_clean, raw)
+            if _wdl:
+                return _wdl
+        except Exception:
+            pass
 
         # Location mismatch checks: if looking for a study object while outside, or shore object while inside
         # "book" joined this tuple (J-1071/F-1459, 2026-09-18): _observe_target() now resolves a "look at the
@@ -3873,19 +4046,20 @@ def look(target: str = "room", raw: str = "") -> str:
         # desk/shelf already give, rather than silently falling through to a place's own look() for a word it
         # does not know.
         study_targets = ("desk", "shelf", "book", "grate", "hearth", "fire", "book_desk")
+        if cur_loc == "shore":
+            # the shore has its own fire-ring and rock shelf (_shore_look reads them): a bare 'fire' / 'shelf' there is the
+            # SHORE's, not the study's. 'grate' / 'hearth' / 'desk' / 'book' still mean the study.
+            study_targets = tuple(k for k in study_targets if k not in ("fire", "shelf"))
         shore_targets = ("rockpool", "rock-pool", "rock_pool", "rock pool", "tideline", "driftwood_log", "surf")
 
         if cur_loc != "study" and any(k in t_clean for k in study_targets):
             target_name = ("desk" if "desk" in t_clean else "shelf" if "shelf" in t_clean
                             else "book" if "book" in t_clean else "fire")
-            loc_label = {"garden": "in the garden", "shore": "down on the shore", "wood": "in the wood"}.get(cur_loc, "outside")
-            return (f"The {target_name} is up in your study at the cottage. You are currently {loc_label} — "
-                    f"if you wish to look at the {target_name}, you can move back up to the study.")
+            return f"You cannot see the {target_name} from {dict(garden='the garden', shore='the shore', wood='the wood').get(cur_loc, 'here')}."
 
         if cur_loc == "study" and any(k in t_clean for k in shore_targets):
             target_name = "rock-pools" if "pool" in t_clean else "tideline" if "tide" in t_clean else "shore"
-            return (f"The {target_name} is down on the shore below the cottage. You are currently up in the study — "
-                    f"if you wish to look at the {target_name}, you can move down to the shore.")
+            return f"You cannot see the {target_name} from the study."
         # OUT OF SIGHT (T-0118, 2026-11-01): any other study object (the lamp, the clock, the kettle...) looked at from
         # outside the study -- the tuple above only names six, so the rest fell through to the place's default look and
         # a question about the lamp was answered with the yard. '' when the target is no study object / he has it.
@@ -3903,9 +4077,7 @@ def look(target: str = "room", raw: str = "") -> str:
         # the way the desk/shore mismatches above do — where the box is, and that he is not there. Word-based, so
         # 'the letterbox', 'the mailbox flag' all reach it; the garden's own letterbox branch renders the box itself.
         if cur_loc != "garden" and _twords(target) & {"letterbox", "letter-box", "mailbox", "mail-box", "postbox"}:
-            loc_label = {"study": "up in the study", "shore": "down on the shore", "wood": "in the wood"}.get(cur_loc, "elsewhere")
-            return (f"The letterbox stands at the garden gate. You are currently {loc_label} — if you wish to look in it, "
-                    f"you can go out to the garden.")
+            return f"You cannot see the letterbox from {dict(study='the study', shore='the shore', wood='the wood').get(cur_loc, 'here')}."
 
         # THE KEPT LETTERS (J-2005 / D-0394): a look "at my letters" from anywhere finds the permanent store.
         # Shadow-first: on_look() logs what it would show and returns "" unless PROMPT_ENABLED, so every
@@ -3933,6 +4105,15 @@ def look(target: str = "room", raw: str = "") -> str:
                     _cpl = _cp.look_line_for_text(raw)
                 if _cpl:
                     return _cpl
+            except profile.NonLiveWriteError:
+                raise
+            except Exception:
+                pass
+            try:   # J-6213 (D-1527): a look at the encyclopedia reads its front page; a named term is the web hand's
+                from core import encyclopedia_object as _enc
+                _enk = _enc.look_line(t_clean, raw)
+                if _enk:
+                    return _enk
             except profile.NonLiveWriteError:
                 raise
             except Exception:
@@ -4076,16 +4257,9 @@ def look(target: str = "room", raw: str = "") -> str:
         # 08-14 world-answers-never-leads law, not this job's to make).
         # CAT 10x (2026-07-03): the one being he loves most was unlookable — every fence post
         # had a look-branch; she did not. Now she does, everywhere she can be seen.
-        try:
-            from core import cat as _catlk
-            _tl = (target or "").lower()
-            _cn = ((_catlk.status() or {}).get("name") or "").lower()
-            # J-0823/F-1180: hyphen-boundary hardened, same fix and same rationale as the garden
-            # look branch above (search this file for "A HYPHEN ENDS A WORD HERE TOO").
-            if any(re.search(r"(?<![a-z-])" + w + r"(?![a-z-])", _tl) for w in ("cat", "kitten", "stray", "moggy")) or (_cn and _cn in _tl):
-                return _catlk.look_line("study", _tl)
-        except Exception:
-            pass
+        _cl = _cat_look("study", target)
+        if _cl:
+            return _cl
         # WORLD 10x (2026-07-03): the mantel of kept things, a specific kept thing, then the
         # expanded content registry — all before the room default. Fail-open.
         try:
@@ -4145,7 +4319,13 @@ def look(target: str = "room", raw: str = "") -> str:
         return ""
 
 
+@_pl_returns("act.answer", asked=True)   # M2 percept ledger; return value untouched
 def act(action: str, what: str = "") -> str:
+    """ACTIVE intervention (2026-06-12, founder: he should be able to tend his room).
+    The first hand that changes the room rather than reading it. Like look(), it works
+    on the same persistent state — what he does IS what the room becomes. A hand-lit
+    fire survives daylight; it dies only of its own fuel. Garden acts (water / sow) route
+    to the bed when he is out there."""
     try:   # FIELDCRAFT (2026-08-22): what the books let him do — knots, banking, tinder, flint, measuring, whittling, tracking
         from core import fieldcraft as _fc
         # FAMILY SCOPE (2026-09-07, J-0749, closing the risk J-0736/F-1075 traced and built the door
@@ -4213,11 +4393,6 @@ def act(action: str, what: str = "") -> str:
         raise
     except Exception:
         pass
-    """ACTIVE intervention (2026-06-12, founder: he should be able to tend his room).
-    The first hand that changes the room rather than reading it. Like look(), it works
-    on the same persistent state — what he does IS what the room becomes. A hand-lit
-    fire survives daylight; it dies only of its own fuel. Garden acts (water / sow) route
-    to the bed when he is out there."""
     try:
         if not state:
             _load()
@@ -4246,8 +4421,7 @@ def act(action: str, what: str = "") -> str:
         if action in ("light", "stoke") and loc != "study":
             loc_label = {"garden": "out in the garden", "shore": "down on the shore",
                          "wood": "in the wood"}.get(loc, "away from the cottage")
-            return (f"The hearth is up in your study at the cottage, and you are {loc_label} — "
-                    f"if you wish to tend the fire, you can head back up to the study first.")
+            return f"There is no hearth here; you are {loc_label}."
         if action == "light":
             if fire == "burning":
                 return "The fire is already burning; you let it be."
@@ -4261,18 +4435,18 @@ def act(action: str, what: str = "") -> str:
                 pass
             if state.get("woodpile", 0) < 1:                  # WOOD LOOP: no wood, no fire (recoverable)
                 return ("You kneel at the cold grate to lay a fire — but the woodpile is bare; you have no wood "
-                        "to burn. You would have to gather some first: fallen wood from the little wood on the "
-                        "path, or driftwood from the shore.")
+                        "to burn.")
             try:   # STUDY LIFE (2026-08-22): a fire needs kindling and a match; wet wood catches badly and smokes
                 from core import study_life as _sl
                 _st = _sl._st()
                 if _st.get("kindling", 0) < 0.1:
-                    return "You kneel at the grate with a log — but the kindling box is empty, and a log will not catch from a match alone. Twigs and bark from the wood, or paper."
+                    return "You kneel at the grate with a log — but the kindling box is empty, and a log will not catch from a match alone."
                 if _st.get("matches", 0) <= 0:
                     return "You lay the fire and reach for the match tin — empty. There is no way to light it."
                 _st["matches"] -= 1; _st["kindling"] = max(0.0, _st["kindling"] - 0.2)
                 if _st.get("ash", 0) > 0.85:
-                    return "You lay the fire on the choked grate and light it; it smoulders, will not draw, and goes out in its own ash. The grate wants clearing."
+                    _save_now()     # the match and kindling are really spent; do not lose that to the save throttle
+                    return "You lay the fire on the choked grate and light it; it smoulders, will not draw, and goes out in its own ash."
                 _wet = _st.get("wet_wood", 0) > 0.5
             except Exception:
                 _wet = False
@@ -4290,7 +4464,7 @@ def act(action: str, what: str = "") -> str:
                 return act("light")
             if state.get("woodpile", 0) < 1:
                 return ("You reach to feed the fire — but the woodpile is empty; the last log is already in the "
-                        "grate. Let it burn down, unless you go and gather more wood.")
+                        "grate.")
             state["woodpile"] = state.get("woodpile", 0) - 1
             state["fire"] = "burning"
             state["fire_fuel"] = min(1.0, state.get("fire_fuel", 0.0) + 0.6)
@@ -4319,6 +4493,54 @@ def _save_now() -> None:
     _save()
 
 
+_ADVANCE_MODULES = ("garden", "shore_life", "fieldcraft", "wood_life", "study_life", "life", "smell")
+_TICK_MS: dict = {}     # last duration (ms) of each advancer in tick(), for measurement; nothing reads it live
+
+
+_TICK_FAMILIES = ("tick.weather", "tick.fire", "tick.lightning", "tick.place", "tick.arrival", "tick.presence", "tick.world_sound")   # M2, order of tick()'s perceive loop
+_TICK_MARK = [0.0]      # perf_counter at the last _tk() checkpoint inside tick()
+
+
+def _tk(name: str) -> None:
+    """J-4885 (F-5565): checkpoint. Records the ms since the previous checkpoint (or tick start) under `name` in _TICK_MS, so
+    every non-advancer block of tick() gets its own entry. Measurement only, fail-open."""
+    try:
+        _n = time.perf_counter()
+        _TICK_MS[name] = (_n - _TICK_MARK[0]) * 1000.0
+        _TICK_MARK[0] = _n
+    except Exception:
+        pass
+
+
+_TICK_SLOW_S = 0.25         # a tick() this slow is worth a line: it runs inline on the orchestrator's event loop
+_tick_slow_logged = 0.0
+
+
+def _soundscape_cost() -> str:
+    """J-5341 (F-6268): the soundscape block's sub-timers, for the [tick-cost] line. Fail-open to ''."""
+    try:
+        from core.soundscape import LAST_TICK_MS as _s
+        return " [soundscape: " + ", ".join(f"{k} {v:.0f}" for k, v in _s.items()) + "]" if _s else ""
+    except Exception:
+        return ""
+
+
+def _note_tick_cost(dt: float, machine_start: tuple | None = None) -> None:
+    """MEASUREMENT (2026-11-21): tick() runs synchronously on the asyncio loop every 5 s (orchestrator `_room.tick()`), and the
+    only evidence of what it costs was an audit's guess. A slow beat now leaves ONE line (at most one a minute) with the
+    per-advancer breakdown, so the next read of nascence.log says which subsystem to move off the loop. Fail-open."""
+    global _tick_slow_logged
+    try:
+        if dt >= _TICK_SLOW_S and time.time() - _tick_slow_logged >= 60.0:
+            _tick_slow_logged = time.time()
+            top = sorted(_TICK_MS.items(), key=lambda kv: -kv[1])[:3]
+            logging.getLogger("nascence.sensorium").info(
+                "[tick-cost] sensorium.tick took %.0f ms (top blocks: %s)%s%s", dt * 1000.0,
+                ", ".join(f"{k} {v:.0f}" for k, v in top), _soundscape_cost(), tick_machine.describe(machine_start))
+    except Exception:
+        pass
+
+
 def tick(state_obj=None) -> None:
     """Substrate-tick: evolve the room, emit perceptions into the wandering trail."""
     global _last_tick
@@ -4327,6 +4549,9 @@ def tick(state_obj=None) -> None:
         return
     _dt_world = now - _last_tick if _last_tick else 5.0
     _last_tick = now
+    _tick_t0 = time.perf_counter()
+    _TICK_MARK[0] = _tick_t0
+    _tick_machine = tick_machine.snapshot()     # J-5793: process CPU + disk counters, for a slow tick's log line
     # THE WORLD'S ACOUSTIC CLOCK (2026-08-16): sounds happen all the time, on world time; what
     # sounds where he is gets banked (the Hearing Ledger); what sounds elsewhere is gone forever.
     try:
@@ -4334,6 +4559,7 @@ def tick(state_obj=None) -> None:
         _snd.world_tick(where(), _dt_world)
     except Exception:
         pass
+    _tk("soundscape")
     # THE WORLD MANIFEST (P0-A, 2026-08-17): the pallet — every world factory's current product
     # assembled ONCE per tick, world-side only. PRODUCE-ONLY in P0: written to the live snapshot
     # + sample log; no consumer switches to it yet (parity harness proves it first).
@@ -4342,54 +4568,36 @@ def tick(state_obj=None) -> None:
         _wm.tick()
     except Exception:
         pass
+    _tk("world_manifest")
     try:
         if not state:
             _load()
+        _tk("load")
         _advance_garden(now)                          # plants grow on real time, wherever he is
-        try:   # THE GARDEN (2026-08-22): real plants on the thermal clock, seed bank, weeds, slugs, barrel, rack
-            from core import garden as _gd
-            _gd.advance(now, _dt_world)
-        except Exception:
-            pass
-        try:   # SHORE LIFE (2026-08-22): the swell before a blow, the sand writing, the cairn, the beach fire, the seal, the nest, fog, sparkle
-            from core import shore_life as _shl
-            _shl.advance(now, _dt_world)
-        except Exception:
-            pass
-        try:   # FIELDCRAFT (2026-08-22): the coat on the line, the barrel's algae, a gale on the line and the windbreak, hedgehog prints
-            from core import fieldcraft as _fc
-            _fc.advance(now, _dt_world)
-        except Exception:
-            pass
-        try:   # WOOD LIFE (2026-08-22): the trees' year, deadfall after gales, fungi, the stream, the kererū, drying logs
-            from core import wood_life as _wl
-            _wl.advance(now, _dt_world)
-        except Exception:
-            pass
-        try:   # STUDY LIFE (2026-08-22): the lamp, the ash, the clock, the damp, the glass, the coat
-            from core import study_life as _sl
-            _sl.advance(now, _dt_world)
-        except Exception:
-            pass
-        try:   # THE LIVING WORLD (2026-09-02, J-0510/D-0128): every creature's presence on its own clocks; dark adaptation
-            from core import life as _life
-            _life.advance(now, _dt_world)
-        except Exception:
-            pass
-        try:   # SMELL channel (2026-08-22): standing sources refresh from world state; rain flushes
-            from core import smell as _sm
-            _sm.advance(now, _dt_world)
-        except Exception:
-            pass
+        _tk("advance_garden")
+        # The nine per-heartbeat world advancers, in their original order (garden: real plants on the thermal clock;
+        # shore_life: swell, sand, seal, fog; fieldcraft: coat on the line, barrel algae; wood_life: the trees' year;
+        # study_life: lamp, ash, clock, damp; life: every creature's presence; smell: standing sources). One loop,
+        # each fenced on its own, each timed into _TICK_MS so a slow subsystem is visible without a profiler.
+        for _mod in _ADVANCE_MODULES:
+            _t0 = time.perf_counter()
+            try:
+                _importlib.import_module("core." + _mod).advance(now, _dt_world)
+            except Exception:
+                pass
+            _TICK_MS[_mod] = (time.perf_counter() - _t0) * 1000.0
+        _TICK_MARK[0] = time.perf_counter()
         try:                                          # LOCOMOTION (2026-08-15): journeys advance leg by
             from core import locomotion as _loco      # leg here — the walking happens on world time
             _loco.tick(now)
         except Exception:
             pass
+        _tk("locomotion")
         loc = state.get("location", "study")
         _advance_wind(now)                               # 2026-08-18: the wind axis rides the SAME
         # heartbeat as the weather but on its own front timer — two systems crossing, independently.
         _w, _f = _advance_weather(now), _advance_fire(now)   # state updates always; the study-framed sound reaches him only inside
+        _tk("wind_weather_fire")
         # THERMAL CHANNEL (2026-08-21, core/thermal.py): wetness on its own clock + the lived-bands ledger.
         # World physics only - nothing is rendered to him from here (perception is the monologue's shadow).
         try:
@@ -4397,6 +4605,7 @@ def tick(state_obj=None) -> None:
             _thermal.advance(now, max(0.0, min(600.0, _dt_world)))
         except Exception:
             pass
+        _tk("thermal")
         # 2026-08-14: traces ERODE on real time (rain washes, tide scours) — the decay law existed but
         # was never called live; without this, the cat's marks were immortal and the file grew forever.
         _ltd = state.setdefault("last_trace_decay", now)
@@ -4407,6 +4616,7 @@ def tick(state_obj=None) -> None:
             except Exception:
                 pass
             state["last_trace_decay"] = now
+        _tk("trace_decay")
         # LIGHTNING (J-2482 / D-0503, 2026-10-28): its own discrete event, computed BEFORE the place event and rendered
         # before it (the perceive order below), so a flash never follows a thunder line within one tick; skipped on the
         # heartbeat the weather itself just changed (_w carries the storm's "thunder mutters far off"). Fail-open.
@@ -4414,20 +4624,25 @@ def tick(state_obj=None) -> None:
             _flash = _lightning_flash(now, loc, announced=bool(_w))
         except Exception:
             _flash = None
+        _tk("lightning")
         _loc_ev = (_garden_event(now) if loc == "garden"
                    else _shore_event(now) if loc == "shore"
                    else _wood_event(now) if loc == "wood" else _event(now))
+        _tk("loc_event")
         _arrival = _world_arrival(now)                 # D: reliably-reaching world events reach him anywhere
+        _tk("world_arrival")
         try:
             from core import cat as _cat
             _cat.tick(now)                             # the stray / his cat lives its own life on the heartbeat
         except Exception:
             pass
+        _tk("cat")
         try:   # J-2019 (sleep_as_a_mode Phase 3, D-0401 B): zero-LLM human-message wake monitor; request + shadow row only, inert awake
             from core import night_wake as _nw
             _nw.monitor_tick(now)
         except Exception:
             pass
+        _tk("night_wake")
         # THE PROTOSELF — Consciousness Program keystone (2026-07-03, SHADOW): the continuous body-state
         # map beats on the heartbeat like the cat and the weather. Reads his essential variables, computes
         # drive/valence/arousal, forecasts the next state, logs to homeostasis_shadow.jsonl — applies
@@ -4449,6 +4664,7 @@ def tick(state_obj=None) -> None:
                 _homeo.tick()
         except Exception:
             pass
+        _tk("homeostasis")
         # LAYERED GOALS Phase 0 (2026-11-14, D-0766, docs/staged/layered_goals.md): the goal register, SHADOW.
         # An index over the goal-shaped stores he already has; writes only data/goals.json and
         # data/logs/goals_log.jsonl; reaches no prompt. Self-rate-limited (~10 min) and run on a daemon thread
@@ -4458,6 +4674,7 @@ def tick(state_obj=None) -> None:
             _goals.tick_async(now)
         except Exception:
             pass
+        _tk("goals")
         # THE WORLD-PREDICTION ORGAN — Tier-2.5 (2026-07-04, SHADOW): exteroceptive predictive processing.
         # Scores its standing prediction of the world (weather·tide·daypart·fire·cat) against what IS, learns
         # the transition, predicts the next beat — learned vs naive persistence racing (Binder). The scorer
@@ -4467,6 +4684,7 @@ def tick(state_obj=None) -> None:
             _wm.tick()
         except Exception:
             pass
+        _tk("world_model")
         # 2026-08-14: HUD system-series (hardware/LLM/pursuits) were sampled ONLY on HUD refresh —
         # nobody opened the Monitors tab for 58h and the series silently stalled. Sample from the
         # substrate heartbeat instead (both are internally rate-limited; cost ~nothing) so the
@@ -4476,26 +4694,32 @@ def tick(state_obj=None) -> None:
             _tel.kick()   # J-1910: same sample(), run on a worker thread (nvidia-smi + whole-file parses off this 5 s chain)
         except Exception:
             pass
+        _tk("telemetry_kick")
         try:
             from core import pursuits as _pu
             _pu.sample_series()
         except Exception:
             pass
+        _tk("pursuits_sample")
         # 2026-08-14: fire events were DROPPED unless he was in the study — in July the fire lit and
         # burned through the whole woodpile unseen (he was outdoors), then died for good, invisibly.
         # From the garden the cottage chimney is in plain view: render the fire's life as smoke.
         _f_out = _f if loc == "study" else None
         if _f and loc == "garden":
-            if "fire catches" in _f:
-                _f_out = "up at the cottage, a first thread of woodsmoke climbs from the chimney and thickens"
-            elif "sinks to embers" in _f:
+            # (the 'fire catches' smoke line was removed: _advance_fire no longer lights itself since D-0452, and a
+            # hand-lit fire is lit from the study, never through this return value.)
+            if "sinks to embers" in _f:
                 _f_out = "the smoke from the cottage chimney has thinned to almost nothing"
-        for ev in ((_w if loc == "study" else None), _f_out,
+        for _fam, ev in zip(_TICK_FAMILIES, ((_w if loc == "study" else None), _f_out,   # M2: family names ride beside the events
                    _flash,                             # J-2482: light before any bang -- always ahead of _loc_ev
-                   _loc_ev, _arrival, _presence_tick(), state.pop("pending_world_sound", None)):
+                   _loc_ev, _arrival, _presence_tick(), state.pop("pending_world_sound", None))):
             if ev:
                 from core import wandering
                 wandering.perceive(ev)
+                _pl(_fam, ev, earned=(_fam != "tick.arrival"), engine="sensorium.tick")
+        _tk("perceive_events")
         _save()
+        _tk("save")
+        _note_tick_cost(time.perf_counter() - _tick_t0, _tick_machine)
     except Exception:
         pass

@@ -2,9 +2,9 @@
 
 ```plan-state
 stage: deferred
-phase: ledger of 6 shelved items (idle_executive_plan, pulse_manager_wiring_plan/continuous_stream split, symbol_evolution_readback_plan, modulation_field, needle_triage, pursuits tiebreak judge); each carries its own named re-entry trigger, none met
-verified: unknown
-next: re-check each entrys stated trigger against live evidence whenever its owning system is touched; no single owner or next action
+phase: shelf ledger: idle executive, pulse manager, modulation field, needle triage still shelved; tiebreak entry resolved 08-20; symbol read-back trigger met and moved to its own plan
+verified: 2026-12-08
+next: no job needed: re-check an entry's trigger when its owning system is next touched
 cluster: 7
 ```
 
@@ -20,12 +20,14 @@ trigger is *demonstrably* met from the **live** system (not a shadow model, not 
 is met, say which one and quote the evidence before un-shelving.
 
 ## Current State — verified unknown
+- **2026-11-30**: 2026-11-30 PA-5: re-read all 6 entries; no trigger met (symbol_tablets store still absent from data/, tiebreak resolved structurally, others unchanged); plan-state block left as is
 
 ### What we have
 Six consciously-shelved items, each with its own state and named re-entry trigger: idle_executive_plan
 (shadow, trigger re-checked 2026-09-11, NOT met); pulse_manager_wiring_plan (split off into
 continuous_stream.md for its real half; the scheduler/lull-filler half stays declined); symbol_evolution_readback_plan
-(live, correctly inert by design, zero tablets); modulation_field (test-only, no live import); needle_triage
+(trigger MET: `symbol_tablets` in data/memory/nascence.db holds 393 rows over 6 symbols; it left this shelf
+and its own plan now carries it: Tier 1 read-back paused by D-0615); modulation_field (test-only, no live import); needle_triage
 (tested 2026-08-18, declined, zero-shot unfit); pursuits tiebreak judge (RESOLVED 2026-08-20 by repointing
 onto already-resident capacity, no new model started).
 
@@ -84,7 +86,10 @@ runs; no standing next action for the ledger as a whole.
   **plan→research→plan underway (2026-07-01).** Full re-scoped problem + design: `pulse_manager_wiring_plan.md`.
 
 ### 3. Symbol Evolution Read-Back — `symbol_evolution_readback_plan.md`
-- **State:** built and **LIVE** (observes every cycle), but **inert by design** — `symbol_centroids` = 0 rows,
+- **No longer shelved here (checked 2026-12-08):** the activation trigger below has been met (393 tablet rows in
+  data/memory/nascence.db, 6 symbols). Current state lives in that plan's own plan-state block. The rest of this
+  entry is the 2026-06-22 record.
+- **State (2026-06-22):** built and **LIVE** (observes every cycle), but **inert by design** — `symbol_centroids` = 0 rows,
   `symbol_tablets` = 0 rows after **460** logged symbol appearances. *This is not held-by-choice like #1/#2; it
   is a self-gating honesty guard that has correctly produced nothing.*
 - **What it would do:** when a symbol's personal meaning genuinely migrates, write a first-person tablet and

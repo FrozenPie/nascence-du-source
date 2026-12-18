@@ -167,7 +167,7 @@ print("-- [4] the dark line no longer says 'box'")
 st = fresh_study()
 d1 = SL.can_read()
 print("     can_read:", d1)
-check("too dark, lamp dry, candles present -> the reworded line", d1 and "candles" in d1 and "east shelf" in d1 and "match tin" in d1, repr(d1))
+check("too dark, lamp dry, candles present -> states the lack, names no place (J-6321)", d1 and "lamp is dry" in d1 and "shelf" not in d1 and "mantel" not in d1, repr(d1))
 check("'box' is gone from the line", d1 and "box" not in d1, repr(d1))
 check("can_write mirrors it", "write" in SL.can_write() and "box" not in SL.can_write(), repr(SL.can_write()))
 

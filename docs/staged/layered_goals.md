@@ -1,17 +1,35 @@
 # Layered Goals — many goals, weighted by needs, that can be carried and finished
 
-> **Status: 🟡 DRAFT — staged 2026-11-14 from I-0150 / I-0151 (founder) after the goal census (F-4633) and the
+> **Status: 🟡 SHADOW (built; goal offers live and logged) — staged 2026-11-14 from I-0150 / I-0151 (founder) after the goal census (F-4633) and the
 > research comparison (F-4634). Phases 0-6 are built in code and restart-gated or LIVE since the 2026-11-14 boot (commits 66d1e551..8299cea5). Founder intent: push this plan to completion on 2026-11-14.**
 
 ```plan-state
 stage: shadow
-phase: Draft v4 after auditor round 3 and follow-up tests 2026-11-14; maths positions settled in section 12; no code; founder calls in section 9 open
-verified: 2026-11-15
-next: Du boot on 94eb4bd0; J-3989 first live read at about 24 h
+phase: Phases 0-6 built, goal offers LIVE and shadow-logged; Phase 1 softmax gate READ 12-19 (F-7545): softmax arm retired (goal_offer.SOFTMAX_ARM off), live offer unchanged; two-week defeaters gated on live hours
+verified: 2026-12-19
+evidence_read: 2026-12-19
+next: J-5542 set_down null remainder needs judge hubs; J-4432 at 336 live hours
 cluster: 6
 ```
 
-## Current State — verified 2026-11-15
+## Current State — verified 2026-12-17
+
+- **2026-12-17**: J-6244 (Claude): V3 set-down prompt on gemma-26B: own notes rejected 3/28 (11%; falcon 32%), wrong-goal accepted 8/83 (10%; 2/83 with word check). F-7345. Prompt in core/goal_offer.py unchanged; seat choice is a founder/judge-seat call.
+- **2026-12-16**: J-6224 (D-1546 b): set-down judge question rewritten subject-first plus shared-word precheck, on branch jobrun/J-6224 (53b20bbb, not merged). Null test: wrong goal 41% -> 0/83, unrelated 24% -> 1/114, but ~20% of genuine own notes rejected (F-7307) vs defeater 10%; follow-up job spawned for a stronger judge seat.
+
+- **2026-12-14** (F-7209): J-5542: set_down judge null test finished (all 57 rows, plus unrelated-goal control and 28 new-rule notes). The judge does not test aboutness: own 61%, wrong goal from his log 50%, unrelated goal 24%; new-rule notes own 100%, wrong 40% (F-7209). Founder call D-1546 open (guard: word-share check, reworded judge, or no judge). Data docs/lab/J-5542_data. Nothing changed in code.
+- **2026-12-08** (F-6688): J-5550 (D-1337, F-6688, merge f9a35968): the Phase 1 gate is read only on non-degenerate passes (goal_offer.stats()['nondegenerate']), after a Du restart and 300 pool=no_stand rows (J-5313). Pre-registered: retire the softmax arm unless the lower 90 percent bound of softmax minus uniform is above zero. Pre-pool read: n=180, difference 0.0007. No flag or live behaviour changed.
+
+- **2026-12-07** (F-6470): J-5313 (ruling FQ-03 option A, by claude): shadow pick pool leaves stand goals out (rows carry pool=no_stand; live offer unchanged; takes effect at the next Du restart). Defeater: the design gives stand goals a number. A replay shows this alone does not cure the degenerate softmax.
+- **2026-11-30** (F-6214): J-5238 read 652 schema-2 shadow rows (F-6214): Phase 1 gate not answerable; softmax degenerate on 84% of rows, softmax 13.6% vs uniform 12.7% resolved hits, inseparable. Coverage fix is J-5313 (needs founder input).
+
+- **2026-11-21**: J-4430 (branch jobrun/J-4430, restart-gated): goal_offer shadow rows are now schema 2, additive. Window fixed before reading outcomes: a pick is scored against progress/ended events on its own goal in the next 6 passes (OUTCOME_WINDOW_PASSES). New row fields outcome_v2 (resolved picks per policy, acted split by previous eligibility), coverage (per-quantity defined share, softmax_degenerate) and policies.oldest (age_h, full coverage). Old fields kept. Fresh gate: 300 schema-2 rows before the Phase 1 gate is read; stats()['outcome_v2'] reads it. If coverage stays low the gate is unanswerable for softmax vs uniform.
+- **2026-11-20** (F-5137): J-4186 (F-5137): set_down re-read done on 57 rows. Accepted 27 of 57 (19 of 36 new, 53 pct); first-day note share 18 of 129 goals (14 pct, under D-0768's one third); hand read of 19 new accepted notes: 5 weak (26 pct), boilerplate defeater not clearly tripped; per-goal cooldown of 30 min would suppress 7 of 57 attempts. The two-week D-0763/D-0768 defeater checks are not due (about 71 awake h of 336); split to J-4432 gated on live hours.
+
+- **2026-11-20** (F-5136): J-4163 second read, 2026-11-20 (57 set_down rows): first-day note share 14 percent attempted and 8.5 percent accepted (D-0768 threshold one third not crossed); judge accepted 27 of 28 judged rows, hand read finds about 8 of 19 new accepted notes weak; 2 to 3 of 27 would go under a per-goal cooldown; goal fate is readable only on the 6.5 percent living over 6 h or by next-thought overlap; no goal at the scale of days has ended done (longest 4.9 h); two-week defeaters not due (about 2.8 awake days). Open: judge null test (spawned), J-4186 keeps the two-week re-run.
+- **2026-11-20** (F-5133): J-3986 read the Phase 1 gate (428 rows, 11-14 to 11-20). The gate is unanswerable as built, not failed: acted_on holds ids that ended or progressed, 99.2% of which were never in the eligible set, so every policy scores about 0 (softmax 1/427, uniform 0, most-recent 1/427). Eligibility, challenger rule (64 vs 61 switches) and anchor match (59% of 1621 offers) are readable and recorded in F-5134. A fix to the outcome definition is spawned; a fresh 300-row gate follows it.
+
+- **2026-11-20** (F-5130): J-3982 Phase 0 gate read: met (428 ticks, 10-min cadence while awake, register bounded 38-64, 2975 ended rows all with an end state; 59 gone, of which 56 are questions that left the open list and 3 are book projects). Register runs about 50, not about 25. One source-read glitch at the 11-20 09:36 tick emptied the question kind (25 to 0) and needs a guard (F-5131).
 - **2026-11-15** (F-4640): J-3983 built: pursuits record train_ids (additive); goals derives spawned_by from shared train id, co_born otherwise. Hermetic test 7/7. Restart-gated; live match of train ids vs frontier asked_by.train_id unverified until after restart.
 
 - **2026-11-14** (F-4685): J-3990 Phase 6 remainder built in shadow (branch commit 77c58a31 in the job-run worktree): goal_change.py what-changed record (P-0130, data/logs/goal_what_changed.jsonl), pursuit stalled by restates or standing off the driving question (one stalled row per transition), set_down on the pursuit RETURN, rested pursuits not returned. Live at next boot after merge. Hand read of first what-changed rows and calibration of the off-question threshold still to do.

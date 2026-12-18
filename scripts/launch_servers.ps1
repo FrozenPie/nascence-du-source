@@ -65,7 +65,37 @@ function Test-Api($url) {
     catch { return $false }
 }
 
-# --- 1. The GPU instance: gemma ALONE ---------------------------------------------------------
+# --- 1. The GPU instance: Self ALONE ----------------------------------------------------------
+# D-1422: the hot lane engine is read from data\hot_lane_engine.txt (first word "llama" = llama.cpp llama-server, anything
+# else or no file = ollama). Same file core/hot_lane_engine.py gives model_client and scripts/supervisor.py: ONE switch.
+$HOT_ENGINE = "ollama"
+try {
+    $ef = Join-Path $ROOT "data\hot_lane_engine.txt"
+    if (Test-Path $ef) { $w = (Get-Content $ef -Raw).Trim() -split '\s+' | Select-Object -First 1; if ($w -and $w.ToLower() -eq "llama") { $HOT_ENGINE = "llama" } }
+} catch { }
+if ($HOT_ENGINE -eq "llama") {
+    Write-Host "[NASCENCE] Self llama-server (GPU-only) on $OLLAMA ..." -ForegroundColor Cyan
+    $healthy = $false
+    try { $null = Invoke-WebRequest -Uri "$OLLAMA/health" -UseBasicParsing -TimeoutSec 4; $healthy = $true } catch { }
+    if (-not $healthy) {
+        $lib = Join-Path $env:LOCALAPPDATA "Programs\Ollama\lib\ollama"
+        $blob = (& $PYTHON $RESOLVE qwen3.5 9b).Trim()
+        if (-not $blob) { Write-Host "[NASCENCE] WARN: no blob for qwen3.5:9b - hot lane not started" -ForegroundColor Red }
+        else {
+            $env:GGML_BACKEND_PATH = Join-Path $lib "cuda_v12\ggml-cuda.dll"
+            # -c 24576 = core/model_client.py _NUM_CTX_BY_BASE hot lane window. Keep in lockstep with scripts/supervisor.py _hot_llama_spec.
+            Start-Process -FilePath (Join-Path $lib "llama-server.exe") -WorkingDirectory (Join-Path $lib "cuda_v12") -WindowStyle Hidden `
+                -RedirectStandardOutput (Join-Path $ROOT "data\server_hot_llama.log") -RedirectStandardError (Join-Path $ROOT "data\server_hot_llama.err.log") `
+                -ArgumentList @("-m", $blob, "-ngl", "99", "-c", "24576", "-np", "1", "--jinja", "--flash-attn", "auto", "--no-webui", "--port", "11433", "--host", "127.0.0.1", "--cache-ram", "2048")
+            for ($i = 0; $i -lt 40 -and -not $healthy; $i++) {
+                Start-Sleep -Seconds 3
+                try { $null = Invoke-WebRequest -Uri "$OLLAMA/health" -UseBasicParsing -TimeoutSec 4; $healthy = $true } catch { }
+            }
+        }
+    }
+    if ($healthy) { Write-Host "[NASCENCE] Self llama-server healthy on 11433." -ForegroundColor Green }
+    else { Write-Host "[NASCENCE] WARN: llama-server on 11433 not healthy" -ForegroundColor Red }
+} else {
 Write-Host "[NASCENCE] Self ollama (GPU-only) on $OLLAMA ..." -ForegroundColor Cyan
 if (-not (Test-Api $OLLAMA)) {
     # GPU-only discipline: one loaded model max, pinned warm. These env vars bind to THIS serve.
@@ -82,6 +112,28 @@ try {
     $null = Invoke-WebRequest -Uri "$OLLAMA/api/generate" -Method POST -Body $b -ContentType "application/json" -UseBasicParsing -TimeoutSec 180
     Write-Host "[NASCENCE] Self ($SELF_MODEL) warmed + pinned on the 1080 Ti." -ForegroundColor Green
 } catch { Write-Host "[NASCENCE] WARN: could not warm $SELF_MODEL - $($_.Exception.Message)" -ForegroundColor Red }
+}
+
+# --- 1b. The eye's seat: a CPU-only ollama on :11446 (J-5924) ---------------------------------
+# core/image_eye.py needs a vision-capable lane; the llama hot lane has no projector. Keep in lockstep with scripts/supervisor.py
+# SERVERS["eye_ollama"]. All three GPU switches are needed: CUDA_VISIBLE_DEVICES alone left ollama on the 1080 Ti through Vulkan.
+# The variables are restored afterwards: the Control Panel runs this script in its own process and Du would inherit them.
+$EYE = "http://127.0.0.1:11446"
+# 2026-12-11 (founder): the 26B on :11442 does the looking unless data\eye_engine.txt says "qwen".
+if ((& $PYTHON (Join-Path $ROOT "core\dreamer_engine.py") --eye) -eq "moe") {
+    Write-Host "[NASCENCE] Eye = the 26B on :11442 (no eye ollama)." -ForegroundColor Green
+} elseif (-not (Test-Api $EYE)) {
+    $eyeEnv = @{ OLLAMA_HOST="127.0.0.1:11446"; CUDA_VISIBLE_DEVICES="-1"; GGML_VK_VISIBLE_DEVICES="-1"; OLLAMA_VULKAN="0"
+                 OLLAMA_MAX_LOADED_MODELS="1"; OLLAMA_KEEP_ALIVE="0"; GGML_BACKEND_PATH=$null }
+    $saved = @{}
+    foreach ($k in $eyeEnv.Keys) { $saved[$k] = [Environment]::GetEnvironmentVariable($k); [Environment]::SetEnvironmentVariable($k, $eyeEnv[$k]) }
+    try {
+        Start-Process -FilePath "ollama" -ArgumentList @("serve") -WindowStyle Hidden `
+            -RedirectStandardOutput (Join-Path $ROOT "data\server_eye_ollama.log") -RedirectStandardError (Join-Path $ROOT "data\server_eye_ollama.err.log")
+        Write-Host "[NASCENCE] Eye ollama (CPU-only) starting on :11446." -ForegroundColor Cyan
+    } catch { Write-Host "[NASCENCE] WARN: eye ollama not started - $($_.Exception.Message)" -ForegroundColor Yellow }
+    finally { foreach ($k in $saved.Keys) { [Environment]::SetEnvironmentVariable($k, $saved[$k]) } }
+} else { Write-Host "[NASCENCE] Eye ollama already up on :11446." -ForegroundColor Green }
 
 # --- 2. The CPU tier: one llama.cpp hub per model ---------------------------------------------
 $tier = @(
@@ -90,7 +142,7 @@ $tier = @(
     # (1.000 - eligible because the hot lane is qwen3.5:9b now) + mistral:7b-instruct (0.812). Both
     # blobs load-verified in llama-cpp-python 2026-08-20 (17s / 7s). Resident RAM ~12GB vs old ~9.6GB,
     # inside the RAM RULE. To REVERT: llama3.1/8b and qwen2.5/7b here + model_client _MODEL_BY_BASE.
-    @{ Name="Judge1 gemma4:12b"; Model="gemma4"; Tag="12b"; Alias="gemma4:12b"; Port=11439; Threads=14; Extra=@("--lazy", "--idle-unload", "300") },
+    @{ Name="Judge1 gemma4:12b"; Model="gemma4"; Tag="12b"; Alias="gemma4:12b"; Port=11439; Threads=14; Extra=@() },   # D-0925/J-4706: RESIDENT (no --lazy, ~7.4 GB); was --lazy --idle-unload 300
     # JUDGE-2 RE-SEATED mistral -> falcon3 (2026-08-21, overnight evidence): the panel was 100%
     # unavailable all night (114/114 rulings v1=answered v2=None). Root cause: hub-mistral does NOT
     # hold JSON key contracts on THIS platform - it wraps verdicts in {"assistant":...}/{"function":...}
@@ -111,12 +163,31 @@ $tier = @(
     # restart, with Du actively calling it. 60s is the idle-unloader's own check granularity
     # (_idle_unloader polls every 60s), so this is close to the fastest release the code supports.
     @{ Name="Dreamer yi34b (lazy)"; Model="yi"; Tag="34b-v1.5"; Alias="yi:34b-v1.5";
-       Port=11442; Threads=20; Extra=@("--lazy", "--idle-unload", "60") },
+       Port=11442; Threads=20; Ctx=8192; Extra=@("--lazy", "--idle-unload", "60") },
     # TAKE HUB (2026-11-06, D-0539 / J-3147): the Emissary's per-turn take gets its own RESIDENT falcon3:7b hub (no
     # --lazy: loaded at startup, never idle-unloaded) so a take never pays a cold load or queues behind judge calls;
     # ~5GB resident. Keep in lockstep with scripts/supervisor.py _CPU_TIER; core/left_lane.py TAKE_URL points here.
     @{ Name="Take falcon3:7b (resident)"; Model="falcon3"; Tag="7b"; Alias="falcon3:7b"; Port=11445; Threads=16; Extra=@() }
 )
+# D-1462 (2026-12-11): :11442 is llama-server with Gemma-4-26B-A4B unless data\dreamer_engine.txt says "yi".
+# core\dreamer_engine.py is the one place that decides (exit 3 = yi: the tier entry above runs as before).
+$DREAMER_ENGINE = Join-Path $ROOT "core\dreamer_engine.py"
+$dreamerIs = & $PYTHON $DREAMER_ENGINE
+# D-1463: the judge-1 calls go to :11442 and the 12B hub is not started, unless data\judge1_engine.txt says "12b".
+if ((& $PYTHON $DREAMER_ENGINE --judge1) -eq "moe") { $tier = @($tier | Where-Object { $_.Port -ne 11439 }) }
+if ($dreamerIs -eq "gemma") {
+    $tier = @($tier | Where-Object { $_.Port -ne 11442 })
+    if (Get-NetTCPConnection -LocalPort 11442 -State Listen -ErrorAction SilentlyContinue) {
+        Write-Host "[NASCENCE] Dreamer Gemma-4-26B already up on :11442." -ForegroundColor Green
+    } elseif (Get-WmiObject Win32_Process -Filter "Name='llama-server.exe'" | Where-Object { $_.CommandLine -match "--port 11442" }) {
+        Write-Host "[NASCENCE] Dreamer Gemma-4-26B already starting." -ForegroundColor Yellow
+    } else {
+        $null = & $PYTHON $DREAMER_ENGINE --launch
+        Write-Host "[NASCENCE] Dreamer Gemma-4-26B (llama-server, CPU) starting on :11442." -ForegroundColor Cyan
+    }
+}
+# Founder 2026-12-11: the live take is paused, so :11445 is not started. Restore: python scripts\flow_switch.py on live_take
+if ((& $PYTHON (Join-Path $ROOT "core\flow_switch.py")) -eq "no") { $tier = @($tier | Where-Object { $_.Port -ne 11445 }) }
 foreach ($t in $tier) {
     $url = "http://127.0.0.1:$($t.Port)"
     if (Test-Api $url) { Write-Host "[NASCENCE] $($t.Name) already up on :$($t.Port)." -ForegroundColor Green; continue }
@@ -128,7 +199,7 @@ foreach ($t in $tier) {
     $blob = & $PYTHON $RESOLVE $t.Model $t.Tag 2>$null
     if (-not $blob) { Write-Host "[NASCENCE] WARN: no blob for $($t.Name) - is it pulled in ollama?" -ForegroundColor Red; continue }
     $log = Join-Path $LOGDIR ("cpu_tier_" + $t.Port + ".log")
-    $pyLauncher = "import subprocess, sys; cmd = [sys.executable, r'$HUB', '--model', r'$blob', '--alias', '$($t.Alias)', '--port', '$($t.Port)', '--threads', '$($t.Threads)', '--ctx', '8192', '--log', r'$log'] + '$([string]::Join(' ', $t.Extra))'.split(); subprocess.Popen(cmd, creationflags=0x00000008 | 0x00000200)"
+    $pyLauncher = "import subprocess, sys; cmd = [sys.executable, r'$HUB', '--model', r'$blob', '--alias', '$($t.Alias)', '--port', '$($t.Port)', '--threads', '$($t.Threads)', '--ctx', '$(if ($t.Ctx) { $t.Ctx } else { 8192 })', '--log', r'$log'] + '$([string]::Join(' ', $t.Extra))'.split(); subprocess.Popen(cmd, creationflags=0x00000008 | 0x00000200)"
     & $PYTHON -c $pyLauncher
 }
 # Ports bind IMMEDIATELY now (models load behind them) - short wait, honest report
@@ -145,4 +216,4 @@ Write-Host "[NASCENCE] Subconscious (command-r7b) on Ramses $RAMSES (3070) - che
 if (Test-Api $RAMSES) { Write-Host "[NASCENCE] Ramses reachable - subconscious lane up." -ForegroundColor Green }
 else { Write-Host "[NASCENCE] Ramses asleep - subconscious falls back to the local lane (documented SPOF)." -ForegroundColor Yellow }
 
-Write-Host "[NASCENCE] Serving split complete: GPU=gemma alone - judges 11439/11440 lazy (idle-unload 300s), dreamer 11442 lazy (RAM rule: ~10GB idle)." -ForegroundColor Cyan
+Write-Host "[NASCENCE] Serving split complete: GPU lane alone; falcon3 judge :11440 (take :11445 only with switch live_take); :11442 dreamer (judge-1 and eye too, D-1463)." -ForegroundColor Cyan

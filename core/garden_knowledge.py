@@ -190,7 +190,8 @@ def habit_line(species: str) -> str:
         seen = [k.split(":", 1)[1].replace("_", " ") for k, n in w.items() if k.startswith(species + ":") and n >= 1]
         if not seen:
             return ""
-        return " You have seen it " + ", ".join(seen[:3]) + " before."
+        from core import count_limits as _cl   # D-1389..D-1391 (switch count_limits_off)
+        return " You have seen it " + ", ".join(_cl.first(seen, 3, "garden.witnessed")) + " before."
     except Exception:
         return ""
 

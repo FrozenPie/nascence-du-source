@@ -61,7 +61,10 @@ def read_world() -> dict | None:
     out = {}
     try:
         from core import sensorium as sn
-        sn._load()
+        # J-5075 (F-5827, F-5751): load only when the room state is empty. An unguarded _load() here replaced
+        # the live state dict from disk on every beat and dropped every key written since the last save.
+        if not getattr(sn, "state", None):
+            sn._load()
         st = getattr(sn, "_state", None) or getattr(sn, "state", None) or {}
         out["weather"] = st.get("weather")
         out["fire"] = st.get("fire")

@@ -1,0 +1,405 @@
+# Plan truth check, 2026-12-08 (evening)
+
+157 plan documents checked in 14 batches against code and ledgers. Nothing was retired, moved or merged.
+
+## Could be closed (your call) (54)
+
+- evidence_gate_hygiene: all three phases done (F-6187, F-6264, F-6270), no open jobs.
+- du_pulse_spec_deeds_per_24h: built (J-5356), wired into du_pulse.py, first read done, no open jobs.
+- symbol_evolution_readback_plan: nothing left to build after D-1168; only J-2220 (not before 12-12). Candidate to park.
+- du_pulse_spec_conversation_block_and_flag_age: both parts built, nothing left.
+- prompt_flow_map: finished reference map; factory_flow_plan owns the follow-up work.
+- antigravity_ecosystem_proposals: dormant inbox; only items 5, 7 and 8 are unrun or held, and none has a job.
+- J-4252 (t5_procedural): only a runner note duplicating J-3328.
+- J-3558 (decoupled_judge_pattern): its own addendum says the mixtral half is moot while both judge seats are falcon; deferred to 12-26.
+- drowsiness_phase: everything authorised is built, live and read; only section 5(a) is left and it was never authorised
+- follow_line_stricter_settle: could fold into follow_line once J-4983 and the live-gate ruling are done
+- J-3910 (within_cycle_reentry): J-4520 is the same blind-pair check with the second-reader answer; J-3910 looks superseded
+- geometry_tuple_index: nothing authorised beyond P1 and its one job is deferred to 2027-03-01; a candidate to park as deferred
+- regulatory_loop_closure: its own phases are complete; retire once J-5255 and J-5590 have read the child shadows (or now, since the child plans carry the work)
+- maths_method_hints_levels_10_17_DRAFT: shipped; held open only for J-5148's first wrong answer at level 10+, which may never come
+- fragment_carries_the_string: built and live, dormant on strings_and_sheets Object A (D-0999); could move to completed with that defeater as the reopen condition
+- continuous_stream job J-2386 (not the plan): it reads pools_v=2 rows, superseded by pools_v 4 and J-4601; J-4601's briefing also still says pools_v=2 and should use 4
+- channels_programme: its Status line already says SHIPPED; only the J-4931 touch read (336 live hours) remains, so it could move to completed after that read
+- conversation_actions: the plan itself says to fold into conversational_action_bridge if redundant; D-1189 took the precision option, leaving one comparison job
+- J-4023 (pursuits): moot once J-5536 retires the close judge (D-1273)
+- J-5165 (memory_knowledge): moot if J-5689 turns the descent shadow off
+- cat_overhaul_litter_wording_DRAFT: can fold into cat_overhaul once J-5291 finalises the wording
+- DEFERRED_PLANS: entry 5 (tiebreak, resolved 08-20) and entry 3 (symbol read-back, trigger met) can be removed from the shelf ledger
+- judgement_docket: not a close, but nothing beyond the J-5580 lab experiment is planned; park it if that is not wanted
+- teaching_to_synthesis_study: Parts 1-3 are reported; could close as single-judge and unconfirmed if J-5130/J-5131 are not wanted
+- J-5548 duplicates question 1 of J-5312 (why step 2 raised cat presence): merge or run as one
+- J-5457: its read work is recorded in F-6440; only a re-read once a sighting overlaps a tom visit is left, so it should be gated, not left ready
+- living_substrate: all Phase 1 labs run, no open job, Phase 2 judged not justified (F-5855, F-5856); could be parked
+- shore_creatures: shipped; only the gated read J-3920 remains
+- J-3613 (the_consciousness_program): its gate key never exists; replaced by J-5248
+- J-2577 (error_pathway): replaced by J-5692
+- du_pulse_spec_judge_panel_cause_log: built and wired, no open jobs, nothing left
+- factory_candidates_from_history: lightning built and its first storm read; no open jobs. The design links in it were never meant to be built now
+- golden_spiral_recall: could be marked deferred; Phase 3 is parked (D-1167) and the only job is a date-deferred audit
+- du_pulse_spec_essay_selfgrade_series: built and wired (J-5357, commit 17e84bff); nothing left to do
+- cut_everywhere: superseded by the no-cut rule; its three open jobs can live without this doc
+- thought_grounding: built and live; only J-2615 (waiting on rows) and J-4131 (lab window) remain
+- layered_goals: J-4431 duplicates J-5542 (F-6450, 115 of 228 calls done, remainder in J-5542). Not closed: job_queue start refused while Du is up and I did not use the override
+- factory_census: finished census document with no jobs of its own; follow-ups are in factory_flow_plan
+- reading_piece_repair: applied (F-5924); the rest is parked by D-1154 with a defeater
+- J-4587 (capacity_to_commit): part (a) is done (a4ff494c); the part (b) replay looks moot because the reworded judge has been live with thousands of logged rows (F-6152). Not closed, as the replay itself was never run
+- component_swap_identity: already folded into the shelf model_swap_aba_test plan; could sit with it once J-5361 is done
+- identity_estate: P2 is live and only the gated J-5155 read remains; P3/P4 are unbuilt and have no job, so it could be closed with those two parked
+- practical_school: all rungs are built; only the gated J-2491 read remains
+- investigation_deepening: a park candidate, since no beachcomb since 2026-11-21 (F-6623); D-1155 currently says keep waiting, so no action without the founder
+- lod_staged_retrieval: shadow is switched off and only the deferred J-4278 judging remains; could be shelved until that deferral lifts
+- pending_restart_manifest: built and in routine use; could be closed as shipped once J-5621 lands
+- wood_upgrade: if J-4934 still finds no chop rows, its briefing says to ask Travis whether the plan closes as live-unused
+- judge_seat_reliability: Phase 0 may close as moot if J-5286 passes; Phase 1 would remain
+- udms_du_capability_trials: all 8 trials have verdicts; what is left is UDMS tool upkeep
+- idle_thought_ask: J-5120 (job) duplicates J-5167; its reads are in F-6437 and F-6449, the sheet is docs/reviews/J-5120_founder_read_20.md. Not closed, see problems
+- ignition_pressure_and_time: no open job; the remaining promotion work lives in ignition_promotion_build
+- letters_to_travis: closable once J-2355 reads (540 of 720 live hours)
+- estate_method: built; closable once J-5060 reads (from 2026-12-11)
+- relation_vocabulary: paper draft with no queued step; candidate to park
+
+## Questions for you (47)
+
+- real_hearing: bring the single microphone forward, or leave it parked? Nothing is built and no job exists until you say.
+- journal_consolidation_pyramid: J-5655 needs you to flip week_all_entries (python scripts/flow_switch.py, then restart).
+- lane2_the_witness: the path for the second voice's noticing (D-1314) is built record-only under shm_spine; it needs your flip of second_look_record plus a restart before J-5677 can read anything.
+- decoupled_judge_pattern D-1317: the 'seeded' judge failed its bar after revision (F-5506). Retire it, try a stronger model, or add a mechanical check?
+- stand_kinds_and_accumulation D-1318: D-0864 (scan sees only relevant stands) predates the no-cut ruling. Does it still stand?
+- closure_law: once J-5536 retires the pursuit close judge (D-1273), the pursuit closure arm has no trigger. Leave it dormant or design a new one? No decision opened.
+- decoupled_judge_pattern: J-4001 reads as ready, but you deferred its hand labels.
+- guidance_learning: D-1279 (aligns judge still counts restatements as aligns) is open
+- drowsiness_phase: go or drop on section 5(a), per-turn cost discounting
+- curiosity_ignition_question: blind labels on the flow replay sheet (J-5020)
+- dream_redesign_collision: blind hand labels for collision vs older dream scenes (J-5216)
+- guidance_learning: J-5111, judge volume too low to quote a rate (marked deferred to second_voice_judge)
+- continuous_stream: J-4721 / J-4601 need a re-judge of 15 pools_v 4 picks by you or a benchmarked non-Claude seat (D-0985)
+- judgement_visitor: J-5582 answers persona Q1-Q5 itself under the 12-07 policy; say so now if you want to pick the visitor's name yourself
+- transport_manager: D-1161's defeater has tripped (F-6410: one drought line offered, no big spike); no follow-up decision is open, and promoting the nudge would need your go
+- second_voice_paths: flip take_reads_state and second_look_record on? No rows can accrue until you do (J-5676, J-5677)
+- question_cargo: the follow line review questions that FQ-01 did not answer are still yours (J-5132)
+- question_cargo: FOLLOW_LINE is queued to go back to shadow at the next restart (J-5685); later follow-line builds have reads that may need it live, so confirm before the flip
+- emissary_lane2: blind-label about 60 cues (J-5566)
+- wrist_device: J-5555 flips the misheard-name line on with Du down; replace the line first if you want your own wording
+- learning_from_the_past Q3: will you blind-score the monthly probes, and how many items per sitting?
+- learning_from_the_past Q4: plan the weight-training pilot now or park it? (Q2, follow-up questions, is held by D-1258)
+- train_split_merge J-5673: restart and switch train_fork_shadow on (adds model calls)
+- dosed_coupling / learning_from_the_past: launcher flips wait on your hand at a restart (COUPLING_RAISED_DOSE after J-5239's test; J-5687)
+- closure_producer: J-5284, hand-grade the closure yes rows (sheet at docs/reviews/closure_grading_sheet_2026-12-08.md); kill date about 12-16
+- hands_friction: D-1030 is not really ruled. Should the drawing hand win 'sketch X' when live? The recommendation is yes
+- cat_overhaul: J-5291, edit the four litter wording lines (needed before the J-2498 litter event)
+- prompt_manager (J-5693): widen prompt provenance by (1) one hook covering most stations, (2) deliberation and node calls only, or (3) stay idle-only?
+- living_substrate: park it, or give a go for a real-graph scar replay?
+- J-4666: the memory benchmark half needs your per-download permission for any third-party system
+- affect_drives_item_c_somatic_note: keep or turn off the somatic note, once J-5379 is read (34 of 48 live hours)
+- deed_reading: J-5433, label the T0 sheet; J-5372 and the J-5434 agreement report wait on it
+- own_act_grounding: J-5557 and J-5560 are switch flips (skip_pass3, own_act_link) that need a restart carrying the code, then someone to flip them
+- condensed_thought: return_sittings is built and OFF. Flip it at the next restart (python scripts/flow_switch.py on return_sittings)?
+- idle_prompt_first_person, condensed_thought, layered_goals, tiny_bonsai: J-5117, J-4604, J-5542 and J-5695 need Du down or free judge hubs. Is there a window for them?
+- capacity_to_commit: the switches stand_check, noted_match and not_done_record are off, and J-5610, J-5611 and J-5609 cannot get rows until they are on. Flip them at the next restart? (J-5610 and J-5611 name no owner for the flip.)
+- second_voice_paths (outside my list, linked from shm_spine): take_reads_state and second_look_record are off and waiting for your flip (J-5676, J-5677)
+- moe_seat_benchmark: is the benchmark still wanted now that the Mixtral seats have moved to falcon3 and yi? J-5033 needs Du down and your hands
+- study_note_purpose: the remaining section 6 design questions (J-5023)
+- curiosity_goals_dreams: flip essay_groups after measurement (J-5652); blind labels for J-4875
+- judge_seat_reliability: v1 and v2 judges now share one hub (:11440), so is that tiebreak acceptable (Phase 1)
+- curiosity_goals_dreams: J-4089 needs MODEL_TERMS_LEDGER turned on (shadow only) and a restart; its live-hours clock is already counting with the flag off
+- memory_multiway_linking: NASCENCE_ASSOC_VERIFY=shadow needs a launcher line at the next restart (J-5589)
+- idle_thought_ask: read the 20 thoughts in docs/reviews/J-5120_founder_read_20.md and say which feel forced, empty or false (J-5167)
+- ramses_second_tier: J-4928 needs the Ramses-side facts; and do you want the grounder moved back from local falcon :11440 to Ramses :11438 after a re-measure?
+- living_world_upgrade: J-4599's ruling says rerun without the tideline clause first, but the clause is already on in code. Rerun with it on, or turn it off for a baseline?
+- estate_method: docs/map/handoffs.md is over its 25,000-byte cap, so the estate check is RED. Raise the cap or restructure the map?
+
+## Problems found (81)
+
+- spatial_perception: J-4617 will meet a conflict. D-1260 allows the 0.99 king-tide line, but on T1b it fires only 0.01 percent of the year (the ruling's own 'too rare' defeater); 0.95 gives 0.45 percent.
+- spatial_perception: J-5271 and J-5308 flips take effect only at Du's next restart.
+- lane2_the_witness: J-3567 needs 300 rows since the current boot, so every restart resets it (0/300 now); it may never fire as gated.
+- social_world_school: J-3704 cannot fire while no peer reply happens; the FQ-03 ruling keeps the wide latch in shadow, so the starvation stays.
+- jsondu: J-4742's remaining part (interval sampling) could be done now that Du is up, but takes elapsed time, so it is not listed as runnable.
+- jsondu: docs/lab/dux1_alias_data/volumes/manifest.json is still modified and uncommitted (J-5428 covers it).
+- General: plan doc and ledger edits are uncommitted. data/nascence.log was being written at 18:31, so Du appears to be running. No model calls, restarts, flag edits or data/ writes were made.
+- Order-replay and T5 judge jobs (J-5103, J-5104, J-3328/J-4252) need hub or hot-lane calls, so they are left out of runnable_now while Du may be up.
+- J-4449, J-4514, J-4250 and J-4595 are about 16 live hours short of their 168-hour gates.
+- prompt_flow_map is 138 KB, over the 40,000-byte lint cap; it needs a size exception or a trim.
+- plan_state.py calls were run without --session, so those edits will not appear in the AUD-02 handoff rollup. Job, decision and card writes carry AUD-02.
+- J-5536 belongs to the pursuits plan, not this batch; it is listed as runnable because closure_law depends on it.
+- within_cycle_reentry: no [broadcast] posted line in data/nascence.log since 11-22 04:33, although 29 later cycles logged a guidance injection with a real cycle id. The posting block ends in a bare except, so a silent error is my inference, not verified (J-5690).
+- within_cycle_reentry: J-5327's retirement ruling exists only as a note on the job (by Claude), not as a decision record
+- guidance_learning: guidance_pole_gate_log holds 2 rows against a 30-row gate, so J-3551 and J-4458 will not fill at the current rate
+- J-5017-era flip J-5128: data/logs/curiosity_writeahead.jsonl does not exist yet; the ruled flip of WRITE_AHEAD_LIVE still needs doing at a restart
+- plan_state.py sync --all dry run shows deed_reading has a stale open_decisions D-1259 (not in batch 03, left alone)
+- self_interrogation: no grader passes the control gate, so J-2951 and J-3208 stay stuck; J-3450 needs hub model calls, which this audit was not allowed to make
+- spark_and_loops: still over the 40,000-byte cap (70,887 B); J-5152 needs Du down
+- judgement_visitor: lint still flags cluster='peers' (not an int); left as is because I could not establish the right number
+- J-5158 mentions transport and was released after a wave died on the usage limit; it carries no plan field and I did not assess it
+- Estate cards for sleep_dream_redesign, continuous_stream and maths hints still carry their 11-26 FLAG lines; the underlying text is now fixed for sleep_dream and maths
+- A few early plan_state set calls were logged without --session; each plan was touched again with --session AUD-04 (continuous_stream and transport_manager via their second set)
+- data_store_hygiene: plan doc is 62 KB, over the 40,000-byte lint cap; not compacted
+- teacher_grade: J-5660 includes a lab read of the teacher prompt that needs Du down; only the check script and refer-back design can be done today
+- test_coverage_characterisation: J-5576 has one part that needs Du down (running test_wake_on_human); only the Step 3 decision can be done today
+- wrist_device: its open jobs (J-5555, J-5649, J-5650) are filed under hands_friction, so the wrist card shows 0 open jobs; not re-pointed
+- Early plan-state writes were logged without --session AUD-05, so they will not show in that session's rollup
+- No tests were run and no code was changed; checks were by reading code, ledgers, logs and git history
+- J-4996 shows due (78 of 48 live hours) but cannot be read while COUPLING_RAISED_DOSE is off
+- job_gate live_hours with after_commit counts from commit time, not from a boot (filed S-0363)
+- D-1277 says 'shadow stays off' while the chapter-descent shadow is on; the wording could mean only the injection (J-5689 settles it)
+- J-5319 and J-5101 need judge hubs and J-3344 needs local coder models, so they are not runnable while Du is up
+- J-5380's only remainder is adding the search-first step to skill files (S-0355 to S-0358), which are outside the repo
+- Most plan_state.py calls were logged without --session AUD-06, so they will not appear in the session rollup
+- J-5290 (cat_tom_visit_shape flip) is ruled but needs a data/life_flags.json write, which this audit may not do
+- J-5290 and J-5239 carry Claude's 12-07 rulings, not the founder's. J-5290 is a hot flag in data/life_flags.json that changes the running Du at once; J-5239 needs its offline test first and the flip only takes effect at a restart. Their titles and briefings still say 'founder'
+- hands_friction: NASCENCE_DRAWING_HAND is set in the launcher, but D-1030 (sketch versus draw) was never ruled
+- closure_producer: the 12-16 kill-date reading is confounded because the gate stopped enforcing on 12-06
+- cat_overhaul: doc is 50 KB, over the 40 KB lint cap; judgement_docket has a non-numeric cluster value (left as is)
+- drawing_hand J-5089, teaching J-5130/J-5131 and docket J-5580 need local model hubs that the running Du is using, so they are left out of runnable_now
+- F-6625 and the three plan_state notes: the notes and plan_state edits were logged without --session, so they will not show in the AUD-07 session rollup
+- world_shelf_gap: librarian zero-hit rate since the fill is 16 of 85 (19 percent) against 12 percent before (F-6626). D-0963 names about 10 percent as a revisit point; the sample is still below J-4738's 200
+- object_epistemic_loop: J-4451 needs 20 post-gate inferences and only 2 exist
+- Some early plan_state.py calls ran without --session, so they will not show in the AUD-08 session rollup
+- J-4666 scoring needs web reading, and J-5529 or J-5582 may turn out to need a model call; with Du running, that part would have to wait
+- measurement_to_action and memory_levels_plan are over the 40,000-byte plan size cap (48.9k and 41.0k); not compacted
+- measurement_to_action: older header ledger lines and design sections still describe the original shadow state; only the Status line and plan-state block were corrected
+- J-5374, J-5422, J-5115 and J-4598 are listed ready but need model lanes while Du is up, so they are left out of runnable_now
+- J-5425's queue gate counts 30 rows only and does not check the 24/30 hand-read score its briefing requires
+- plan_state.py set/sync logged without --session, so these edits will not show in the AUD-09 session rollup
+- Estate card for own_act_grounding is marked stale; no cards were rewritten
+- dream_overhaul (48 KB) and layered_goals (42 KB) are over the 40,000-byte plan cap; I did not compact them
+- condensed_thought and conversational_action_bridge estate cards are marked STALE; not re-carded
+- Most of my plan_state.py calls, and one job_queue set-plan, ran without --session, so they will not appear in the AUD-10 handoff rollup
+- A final job_queue list check ran past 120 s and I stopped it; the J-3360 and J-5313 gate changes rest on the tool's own confirmation lines
+- Du is running (booted 2026-12-07 21:15), so none of the 12-08 commits are live yet; J-5608, J-5634 and the other record-only reads wait on a restart
+- capacity_to_commit (48 KB) and garden_upgrade (42 KB) are still over the 40,000-byte plan size cap; this was not compacted
+- J-5668 is runnable only for its first step (a launcher line, which I was barred from editing); its hand-read waits for rows
+- J-3605 lists as READY in job_queue although its not_before is 2027-02-04
+- Most other prompt_registry jobs wait on row or live-hour gates, or need model calls or Du down; J-2829's prompt trim could be coded now but its temperature test needs a model, so it is not in runnable_now
+- My plan_state.py calls passed no --session (the tool warned), so those edits will not show under AUD-11 in the session rollup
+- peer_correspondence_plan: Du has sent no letter since 2026-11-05, so J-3376 (D-0620 read) cannot fill its gate (F-6624)
+- investigation_deepening: no beachcomb dispatched since 2026-11-21, so J-3923 is starved at 2 of 10 rows (F-6623)
+- lod_staged_retrieval, practical_school: the running Du (booted 12-07 21:15) predates J-5622 and J-5623, so both take effect only at the next restart
+- pre_speech_pipeline_latency: J-5143 left out of runnable_now; it is lab-only and I did not confirm it can run with Du up
+- cognitive_geometry: J-5106 needs the judge hubs free, so it is not runnable while Du is up
+- cognitive_geometry and peer_correspondence_plan: both are over the 40,000-byte plan size cap (lint)
+- identity_estate: its estate card is marked stale and was not rewritten
+- t4_watershed: J-3659 is marked done but no writer for data/logs/t4_hearing_evidence.jsonl exists (F-4908), so J-3661 could never run
+- common_ground: J-5586's gate names data/common_ground_shadow.jsonl but llm rows go to common_ground_llm_shadow.jsonl; the job tool cannot edit gates
+- curiosity_goals_dreams: J-3689's gate match is not in key=value form and shows 0/40 while 103 matching rows exist; J-4121's gate may have the same form fault, though by my own count it is genuinely unmet (5 of 30)
+- curiosity_goals_dreams: J-4089's clock runs although MODEL_TERMS_LEDGER is False, so it will show ready with no data
+- t4_watershed and curiosity_goals_dreams: both docs are over the 40,000-byte lint cap (not compacted)
+- udms_du_capability_trials: the doc's own Status line disagrees with the state block stage (lint warning, prose not edited)
+- Two set-plan calls (J-5621, J-5533) were logged without a session id; set-plan was run without --session
+- idle_thought_ask: the auto mode classifier refused (Undermining Oversight) a call that closed J-5120 with --allow-contention, after the tool had refused a plain start because Du is up. I did not retry or work around it; J-5120 is still open
+- ramses_second_tier and memory_as_a_service: lint SIZE_CAP, both docs are over 40,000 bytes (they were before this pass)
+- relation_vocabulary: lint warns that next names D-0022, a ruled decision; the mention is deliberate (it is D-0114's revisit condition)
+- AUD-14: plan_state.py calls were run without --session, so they will not show in this session's handoff rollup
+- memory_as_a_service: J-5646 cannot run until Du restarts on ac7651ea (last boot 12-07 21:16, commit 12-08 15:25)
+
+## Jobs closed as already done (10)
+
+- lane2_the_witness: J-5671 (restate after D-1197). Done in this session: header and plan-state rewritten, backed by coupling_rides.py and climate_engine.py gating on obs_lane2, which is true in data/flow_switches.json.
+- J-5217 (dream_redesign_collision): fixed by commit dbda3f4d (stamp_collision_row, called at nodes/dream_node.py:1354); all 26 dream_log rows from 11-29 tag collision; the 6 older legacy rows were not relabelled. Started with the contention override as a pure read.
+- self_interrogation J-4522: build merged (6b272019 / 6595552b) and live since the 11-28 boot; the owed 60+ fire read is done on 116 fires (F-6622)
+- J-5438 (learning_from_the_past): F-6388 and D-1267 done; the only allowed removal, ANNOUNCE_CHAPTERS, was done by J-5535 and Grep of core/nodes finds none; the two other flags are held by D-1267
+- J-5226 (cat_overhaul/cat_observations): shadow writer exists and runs. core/activity_sighting.py, commit 3baa4311, called at core/activity_memory.py:48-50, flag on, 300 rows; read by J-5305 (F-6416) and F-6440. Promotion stays with J-5457.
+- factory_flow_plan: J-5389 closed. Proof: docs/staged/teacher_grade.md (written for J-5389), F-6318, D-1220..D-1225 ruled, build job J-5578 done
+- J-5161 (memory_levels_plan): work exists, F-6120, core/memory/pool_tier_index.py, commit f15143be; wiring is J-5234, the WAL question was answered by J-5235 / F-6602. Started with --allow-contention for bookkeeping only; no compute run
+- J-5318 (measurement_to_action): its ruled shadow investigation was done by J-5447 / F-6578; REAL_OUTCOME stays off (D-1262)
+- investigation_deepening: J-2603 closed. 11 post-fix rows with episodic would-inject text exist, the flip question was ruled as D-0711 (travis, 2026-11-09), narrowing built (F-4546). Started with --allow-contention as a pure read because Du is up
+- letters_to_travis: J-3595 closed as obsolete. J-4961 (451dd687) renders letters whole (nodes/executive_node.py and reflection_node.py append the letter uncut), so there is no clipped greeting to read; the budget half is F-6598 and D-1309
+
+## Jobs filed (26)
+
+- prompt_seat_routing: J-5699, P1 seat resolver behind a default-off flag (do J-5659 first; J-5659 is now linked to the plan).
+- stand_kinds_and_accumulation: J-5700, P2 slice 1 (core/stand_view.py, shadow rows, flags off).
+- t5_procedural: J-5701 (needs_hands), set NASCENCE_KNOWN_TEXT_ARM at the last restart stage. Nothing owned that flip, so J-3675 could never fill.
+- J-5690 (within_cycle_reentry): find why no broadcast has posted since 11-22 04:33
+- J-5331 (perceptual_identity): not new; appended a warning that its gate counts all rows and will open before 100 natural re-encounters are scored
+- continuous_stream J-5682: name and size the llama-server capability behind D-1087's lean go (no job covered it)
+- question_cargo: J-5685 flip FOLLOW_LINE live to shadow at the next planned restart (needs_hands)
+- conversation_actions: J-5686 shadow comparison of the deed translator with the live bridge (needs_input, waits on J-5372 and J-5433)
+- J-5687 learning_from_the_past: flip NASCENCE_DEEPMEM_FIRST_ASK at the next restart (needs_hands; no job owned it)
+- J-5688 cat_hole: check follow/mid-leg movement against a shut door and write the replay read for the founder
+- J-5689 memory_knowledge: apply D-1277 to the descent shadow, which is still writing (CHAPTER_DESCENT_SHADOW=True)
+- J-5678 hands_friction: D-1029, wrist device stops asking after N unanswered wakes
+- J-5679 hands_friction: D-1031, widen the code row from census phrases only
+- J-5680 drawing_hand: discard verb (D-0958) and school lesson (D-0955), flag off
+- J-5681 closure_producer: check whether the resolution memory is still excluded from idle recall
+- error_pathway: J-5692, reply_discharge first read at 15 non-stale rows (J-2577's 40-row gate cannot be edited)
+- prompt_manager: J-5693 (needs_input), pick and build the provenance widening option
+- J-5697 (memory_review_adoption): read the unread AST bandwidth and skill-recipe shadow logs
+- J-5698 (friction_and_self_evidence_plan): design the one conceptual struggle-first lesson (B3)
+- technical_positioning_audit: J-5694 Phase 4 level 1, read-only reconstruction of the dosed-coupling log
+- tiny_bonsai_tricks_benchmark: J-5695 targeted control vector and answer-quality follow-ups (Du down)
+- shm_spine: J-5696, offline design for one identity per drop (D-1272); no open job covered it
+- cognitive_geometry: J-5691, create the hot-model swap baseline; without it J-4614's gate can never fill
+- t4_watershed: J-5683 write the per-hearing evidence record (J-3659 was closed unbuilt)
+- du_prompt_model_benchmark: J-5684 widen the Defeater and Critic gold banks
+- living_world_upgrade: J-5702, read the first carrier-box matches collection (gated on a new box_collected row)
+
+## Plan text fixed (166)
+
+- lane2_the_witness: header, plan-state, note and estate card now say observer only since D-1197; cup gate marked moot.
+- social_world_school: phase and next now name the F-6242 reply gate and J-5325 step 1.
+- jsondu: next lists what is runnable and what blocks the rest; J-5531 linked to the plan.
+- spatial_perception: next now points at J-4617 part 3 and J-5308.
+- journal_consolidation_pyramid: next updated (moon first read J-5365 is done).
+- executive_world_grounding: next carries the current row count.
+- code_hand: phase and next rewritten.
+- real_hearing: next states it waits on the founder; verified stamped.
+- affect_drives_item_e_labeling_accessibility: stage set to designed; phase and next updated.
+- evidence_gate_hygiene: stage shipped, Status line corrected.
+- du_pulse_spec_deeds_per_24h: stage shipped, Status line corrected.
+- spatial_perception: J-4617 moved from needs_input to ready (J-5446 and D-1260 cleared); J-5308 retitled to the flip that FQ-05 already ruled.
+- lane2_the_witness: J-3522 briefing notes that JUDGE_RETRY_ON_TIMEOUT is already True.
+- affect_drives_item_e_labeling_accessibility: J-5271 briefing notes the merge precondition is met.
+- prompt_flow_map: plan-state block added.
+- antigravity_ecosystem_proposals: next and verified date updated.
+- decoupled_judge_pattern: next rewritten to the remaining order arms (J-5103, J-5104) and D-1317.
+- sound_world_expansion: gate progress and verified date updated.
+- stand_kinds_and_accumulation: phase and next updated.
+- closure_law: stale gate (J-2004, already done) and ruled D-1306 removed from open decisions; next now covers J-5536.
+- t5_procedural: stale phase, gate (listed done J-3530) and next replaced.
+- prompt_seat_routing: stage draft to partial; Status line and 'Not done: any code' corrected by hand.
+- ambiguity_window: phase no longer says the flip waits on done job J-5281.
+- mineness_self_voice_centroid: next and verified date updated.
+- du_pulse_spec_conversation_block_and_flag_age: stage designed to shipped; 'SPEC ONLY, nothing built' Status line corrected.
+- perceptual_identity: stage designed to shadow; phase, next and Status line now say built and logging (47 rows, 11 natural scored)
+- cat_dux1_subject: Status line said IDEA, no code, no live change; now PARTIAL; card rewritten
+- curiosity_ignition_question: Status line said nothing had run live; now LIVE; done J-5162 removed from next
+- dream_redesign_collision: Status line said flag on at next restart and nothing built; now LIVE; phase and next updated
+- drowsiness_phase: next asked for reads already done; now says no work owed
+- music_learning: next named two done jobs and phase said audio for one piece only; now points at J-5670
+- within_cycle_reentry: next now names J-5327 (ruled retirement in the job note) and J-5690
+- guidance_learning: next refreshed
+- geometry_tuple_index: next refreshed
+- literal_will: next now includes J-5091
+- follow_line: phase and next refreshed
+- follow_line_stricter_settle: row count and verified date refreshed
+- self_interrogation: plan-state phase/next/evidence_read and stale Current State need/next text
+- transport_manager: plan-state phase/next and need/next text
+- continuous_stream: plan-state next and need/next text
+- sleep_dream_redesign: plan-state next, Status line 'not yet run', need/next text
+- emotion_rethink: plan-state phase/next, need/next and 'not yet merged' text
+- epistemics_phase_c: need/next text and 'never run against live Du'
+- fragment_carries_the_string: Status line tail and need/next text
+- judgement_visitor: next, need/next text, stage 'staged' changed to 'designed' (lint vocabulary)
+- spark_and_loops: next, stage 'staged' changed to 'designed'
+- regulatory_loop_closure: next names the child read jobs; Status line STAGED changed to PARTIAL
+- maths_method_hints_levels_10_17_DRAFT: answer count refreshed, 'Not authored, not live' removed from Status line
+- data_store_hygiene: plan-state phase and next (sweeper is live; only boot-length gates remain)
+- emissary_lane2: next is now J-5566 founder labels
+- question_cargo: stage live, phase, next and Status line
+- wrist_device: phase, next and Status line
+- teacher_grade: stage built, phase, next, Status block and card
+- channels_programme: phase and next
+- second_voice_paths: stage shadow, phase, gate, next, header line and card
+- web_hand: stage live, phase, next and Status line
+- conversation_actions: phase, next and card
+- affect_drives_item_d_satisfaction_normalisation: phase and next
+- test_coverage_characterisation: stage partial, phase and next
+- J-5132 (question_cargo): set to needs_input with a note; the review is done and only founder questions remain. Left open, not closed
+- memory_knowledge: removed finished J-3320/J-3702/J-1419 as next steps; recorded D-1277 and the copy-flag shadow
+- train_split_merge: phase/next/gate now say built-but-off and point to J-5673
+- cat_hole: phase/next/gate and Status line updated
+- dosed_coupling: J-4548/J-4496 no longer shown as in progress
+- pursuits: removed done J-3718/J-3664 from open reads; set J-5536's plan to pursuits
+- DEFERRED_PLANS: entry 3 marked no longer shelved; block updated
+- learning_from_the_past: phase/next updated
+- ignition_promotion_build: block and Status line updated
+- affect_drives_item_g_va_steering: Status line, block and subsections updated
+- cat_overhaul_litter_wording_DRAFT and maths_of_mind_atlas: next lines updated
+- J-5665 and J-5648 gates re-set to first boot after their commits (J-5665 was showing due with no boot since the code merged)
+- cat_overhaul: stage built to partial, phase/next/Status line rewritten
+- affect_drives: phase said nothing had graduated; now says the somatic note is live since 12-01
+- strings_and_sheets: next no longer names the finished J-5257
+- dosed_coupling_raised_dose: next updated; added a note that it is built, correcting the old 'Not built' bullet
+- hands_friction: stage staged to partial, phase/next/Status line rewritten; noted that the drawing hand IS set in the launcher, against section 10
+- drawing_hand: next rewritten around open jobs
+- closure_producer: recorded F-6625, added a plan note and appended it to J-5285
+- teaching_to_synthesis_study: next fixed; stage 'staged' (not a valid word) set to designed
+- judgement_docket: phase, gate and next updated
+- pec1_entity_world: next updated
+- cat_observations: next, Status line and design item 2 corrected
+- the_consciousness_program: next now says D-1076 is ruled and J-4666 can run; J-5248 is at 97 of 100
+- prompt_manager: removed the settled D-0368 metric question; next now names J-5693, J-4604 and J-5231; status line corrected
+- error_pathway: phase no longer says awaiting restart; next points to J-5692 (15-row read per D-1162)
+- factory_flow_plan: next names J-5639 and the teacher_grade doc
+- object_epistemic_loop: stage designed to partial; removed the done J-2382 and next-boot wording; status line corrected
+- world_shelf_gap: stage designed to partial; removed done J-5266 from next; status line no longer says nothing downloaded
+- affect_drives_item_c_somatic_note: stage shadow to live; status line, next and the stale Current State lines corrected
+- arousal_carried_affect_build: removed 'takes effect at next restart'
+- living_substrate, judgement_visitor_persona, shore_creatures: verified date stamped
+- measurement_to_action: stage set to partial; phase, next, gate and Status line rewritten to the real flags
+- memory_levels_plan: next rewritten with current gate counts
+- deed_reading: open_decisions synced; phase and next updated for D-1259 and F-6389
+- golden_spiral_recall: next, Status line and What we need/next now say Phase 3 is parked
+- friction_and_self_evidence_plan: phase, next, Status line and stale subsections updated
+- own_act_grounding: next and Status line updated for D-1251; stage 'staged' (not a valid word) set to designed
+- nature_observation_outside_the_study_design_J-3483: next now names J-4283 and its gate
+- memory_review_adoption: next added
+- reasoning_battery: stage designed; ruled decision removed from next and Status
+- du_pulse_spec_judge_panel_cause_log: stage shipped, Status line corrected
+- factory_candidates_from_history: removed the 'waiting for first storm' text
+- job J-3931: gate match 'wal_bytes' could never match any row (read 0/2000); changed to wal_bytes!=None, now 1786/2000
+- dream_overhaul: plan-state phase, gate, next and evidence_read updated; Status line no longer says nothing is live
+- layered_goals: next updated; Status line DRAFT changed to SHADOW
+- conversational_action_bridge: phase, gate and next updated
+- condensed_thought: next updated (return_sittings OFF, J-4604)
+- god_function_split: next carries the 12-08 ratchet read
+- tiny_bonsai_tricks_benchmark: phase and next updated
+- thought_grounding: next updated, J-4702 dropped
+- idle_prompt_first_person: verified date stamped
+- du_recall_lens_upgrades: verified date stamped
+- technical_positioning_audit: phase and next updated; stage staged to partial and cluster 'positioning' to 0 (lint errors); Status line updated
+- cut_everywhere: phase and next point at J-5600, J-5573, J-5153
+- du_pulse_spec_essay_selfgrade_series: stage designed to shipped; Status line fixed
+- dream_overhaul: J-3360 evidence gate cleared (the 12-06 addendum says it is met; the since-boot gate kept resetting)
+- dream_overhaul: J-4454 gate match was malformed and read 0/5; now path=archive reads 19/5
+- layered_goals: J-5313 given a gate (300 pool=no_stand rows) so it no longer shows as ready
+- condensed_thought: J-5604 set to needs_hands until return_sittings is flipped
+- cut_everywhere: J-5153 linked to the plan
+- capacity_to_commit: plan-state next
+- garden_upgrade: phase and next
+- moe_seat_benchmark: phase, next, Status line
+- factory_census: added plan-state block (shipped), Status line, new card
+- component_swap_identity: next, Status line, card
+- conversational_redirect: stage live, phase, next, gate cleared, Status header, stale what-we-need subsections
+- shm_spine: phase, next, gate cleared, card
+- second_voice_judge: next, Status line, card
+- item_and_population_factories: next and stale prose
+- reading_piece_repair: stage deferred, phase, next, Status line, founder-questions section, card
+- prompt_registry: phase and next
+- peer_correspondence_plan: phase and next rewritten (gate 2 of 3, peer_notes off, jobs that need Du stopped); stale J-1223 sentence in the header replaced
+- cognitive_geometry: next updated; stale 'need D-0290 / J-0949 in progress / J-1423 open' text replaced
+- sleep_as_a_mode: gate replaced (the old one waited on decisions already ruled); next names J-5653
+- identity_estate: node count corrected to 669 (symbol 2, not 104); next shows J-5155 at 6 of 20 rows
+- practical_school: stale prose saying rung 2-3 was not started replaced; gate and issued-row count corrected
+- lod_staged_retrieval: status line no longer says only 'designed'; gate now says 1300 pairs are held
+- pre_speech_pipeline_latency: next no longer says J-5134/J-5135 are in progress (J-5135 done, J-5134 open, not built)
+- investigation_deepening: next no longer asks the founder to rule D-1155 (already ruled: keep waiting); F-6623 recorded
+- witness_wonder_repetition_redesign: status line said nothing was built (it is built, off); next no longer waits on a go that was given
+- prompt_program: ownership table and blocker corrected (seat table, MoE script and writer harness all exist)
+- J-4350_dreamer_ram_guard: verified date stamped; content was already correct
+- t4_watershed: next now says the promotion scan is parked, so J-3864 cannot fill, and that J-3661's evidence file was never written
+- curiosity_goals_dreams: removed 'D-1170 flip decision open' (ruled B, flag set in launcher, read done F-6542)
+- study_note_purpose: removed 'founder rules D-1172' (already ruled; J-5359 is the work)
+- memory_multiway_linking: removed 'awaits founder go D-1163' (ruled and J-5229 merged); next is J-5589
+- udms_du_capability_trials: removed J-3781 as next and J-4484 as deferred (both done); next is J-5667
+- wood_upgrade: replaced the '2026-12-05' estimate with the live-hours gate (105 of 336)
+- object_permanence: removed 'next Du restart' (booted, ledger has 5 rows)
+- du_prompt_model_benchmark: removed 'founder review pending' (J-5296 closed); filed J-5684
+- common_ground: removed 'COMMON_GROUND_LLM=False' (it is True; no llm rows yet)
+- judge_seat_reliability: next names J-5286 and F-6421
+- pending_restart_manifest: next names J-5621; set that job's plan field
+- J-3864, J-5586, J-3689: appended notes about their gates; J-5533 linked to t4_watershed
+- ramses_second_tier: state no longer points at the closed J-5259 or a pending A/B lab (done, F-2871); stale J-1150 need/next prose replaced
+- memory_as_a_service: next names the three open jobs; stale need/next prose replaced; card rewritten
+- living_world_upgrade: J-1676 and J-2644 no longer shown as pending; gate counts added (J-2087 66/168 live hours, J-4599 4/40 arrivals); stale need/next prose replaced
+- tuples_in_a_new_light: removed done J-5297 and ruled D-1165 as pending; next is the read-only R1 census in J-5298
+- estate_method: the RED item is now handoffs.md over its size cap, not the review card; status line corrected
+- ignition_pressure_and_time: D-0332 was shown as open but is ruled; D-1043 and PROMOTION_LIVE False recorded; status line corrected
+- prompt_writer_llm: status line said nothing built, but the Phase 0 harness exists; next names J-5033 then J-5326
+- lane2_curiosity: J-5105 was shown as waiting on a founder go but is closed; row count and status line updated
+- relation_vocabulary: next now says P3 is deferred by the D-0114 ruling, not waiting on Travis
+- idle_thought_ask: live reads are done (F-6437, F-6449); next is Travis's read of 20; card rewritten
+- letters_to_travis: J-2354 done and the clip gone (letters shown whole); status line no longer says restart-gated
+- J-4599 and J-5167: briefings updated with current facts; J-5167 set to needs_input

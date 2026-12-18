@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import shutil
 import sys
 import tempfile
 import time
@@ -97,6 +98,22 @@ with tempfile.TemporaryDirectory(prefix="j4427_") as td:
     check("crash boot: missing file recorded", "cat_state.json" in man2["missing"], man2["missing"])
     check("crash boot: count excludes skipped + missing", n2 == len(bm.STATE_FILES) - 3, n2)
     check("crash boot: partly-NUL file with real content still copied", "supply.json" in man2["copied"])
+    # J-4884: a never-seen name is a config error, a vanished one stays 'missing'; identity.json no longer listed
+    check("J-4884: identity.json not in STATE_FILES", "identity.json" not in bm.STATE_FILES)
+    check("J-4884: vanished file is missing, not config_error", "cat_state.json" not in man2["config_error"], man2)
+    _orig = list(bm.STATE_FILES)
+    _nrecs = len(cap.recs)
+    bm.STATE_FILES.append("typo_never_existed.json")
+    try:
+        dest_ce = dest.parent / (dest.name + "_ce")  # own dest so the later carry-forward checks are unaffected
+        shutil.copytree(s1, dest_ce / s1.name)
+        bm.backup_state("20261120_115000", data=data, dest=dest_ce)
+        man2b = json.loads((dest_ce / "state_20261120_115000" / bm.MANIFEST).read_text(encoding="utf-8"))
+        check("J-4884: never-seen absent entry -> config_error", man2b["config_error"] == ["typo_never_existed.json"]
+              and "typo_never_existed.json" not in man2b["missing"], man2b)
+    finally:
+        bm.STATE_FILES[:] = _orig
+        del cap.recs[_nrecs:]  # the config-error boot's warnings must not count in the crash-boot warning check
     sp2 = (s2 / "spring_ledger_state.json").read_bytes()
     check("crash boot: NUL source never copied; last good copy carried forward",
           json.loads(sp2)["v"] == 1 and man2["carried"].get("spring_ledger_state.json") == s1.name, man2["carried"])

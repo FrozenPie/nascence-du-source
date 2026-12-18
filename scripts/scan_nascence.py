@@ -540,6 +540,8 @@ def scan_ledgers(root: Path) -> dict:
     f = _rows(d / "findings.jsonl")
     out["findings"] = {"total": len(f), "by": dict(Counter(r.get("confidence", "?") for r in f))}
     j = _rows(d / "job_queue.jsonl")
+    for _cold in sorted((d / "archive" / "ledgers").glob("job_queue_[0-9]*.jsonl")):   # Estate Phase 3 (J-5056): archived done jobs
+        j += _rows(_cold)
     out["job_queue"] = {"total": len(j), "by": dict(Counter(r.get("status", "?") for r in j))}
     dec = _rows(d / "decisions.jsonl")
     ruled = [r for r in dec if r.get("ruling")]

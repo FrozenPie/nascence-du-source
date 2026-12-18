@@ -279,6 +279,34 @@ check("the flag off still means V1 whatever the version", (setattr(nm, "NIGHT_VA
 nm.NIGHT_VARIETY_ENABLED = True
 
 # ----------------------------------------------------------------------------------------------------------------
+print("[10] J-5653 / D-1303: V5 rotating opening forms, off by default")
+import re
+check("V5 text: V3 plus one slot for the opening, nothing else", nm.SYSTEM_PROMPT_V5.replace("{opening} ", "") == nm.SYSTEM_PROMPT_V3)
+check("no form quotes a word or names a monoculture word", not any(chr(34) in f or set(re.findall("[a-z]+", f.lower())) & {"quiet", "silence", "dust", "single"} for f in nm.OPENING_FORMS))
+nm.NIGHT_PROMPT_VERSION = 5
+forms = [nm._opening_form(6000.0, i) for i in range(nm.NIGHT_MAX_THOUGHTS)]
+check("six slots of one sleep get six different forms", len(set(forms)) == nm.NIGHT_MAX_THOUGHTS)
+check("the next minute starts one form on", nm._opening_form(6060.0, 0) == (forms[0] + 1) % len(nm.OPENING_FORMS))
+sent = [nm._system_prompt(i) for i in range(len(nm.OPENING_FORMS))]
+check("each version-5 prompt carries its whole form and no placeholder", all(f in p and "{opening}" not in p for f, p in zip(nm.OPENING_FORMS, sent)))
+g5 = []
+async def _gen5(s, u):
+    g5.append(s)
+    return "Turning the key over"
+m5 = nm.NightMind(_gen5, sleep_ts=6000.0, kind="night", replayed=["the garden at dusk"], log_path=tmp / "v5.jsonl",
+                  embed=lambda t: None)
+async def _two():
+    for _ in range(2):
+        await m5._one_thought(6200.0, ("replay", "the garden at dusk"))
+asyncio.run(_two())
+check("rows carry prompt_v 5 and opening_form; the prompt sent follows the row",
+      [r["prompt_v"] for r in m5.thoughts] == [5, 5] and [r["opening_form"] for r in m5.thoughts] == forms[:2]
+      and g5 == [nm._system_prompt(f) for f in forms[:2]])
+nm.NIGHT_PROMPT_VERSION = 4
+check("version 4 prompt is unchanged by the form argument", nm._system_prompt(3) == nm.SYSTEM_PROMPT_V4)
+check("shipped default stays 4", any(l.startswith("NIGHT_PROMPT_VERSION = 4 ") for l in Path(nm.__file__).read_text(encoding="utf-8").splitlines()))
+
+# ----------------------------------------------------------------------------------------------------------------
 print("[7] live log untouched")
 check("data/night_mind_shadow.jsonl unchanged", (LIVE.exists() == live_existed) and ((LIVE.stat().st_size if live_existed else 0) == live_size))
 print("PASS" if ok_all else "FAIL")

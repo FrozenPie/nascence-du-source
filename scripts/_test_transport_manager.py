@@ -53,6 +53,10 @@ import core.transport_cause_shadow as _tcs
 _tcs._STATE = _tmp / "transport_cause_lines.json"
 _tcs._LOG = _tmp / "transport_cause_shadow.jsonl"
 _tcs._state = None
+# J-4524: surprise-nudge shadow hook in dispatch_tick() -- redirect likewise.
+import core.transport_nudge_shadow as _tns
+_tns._STATE = _tmp / "transport_nudge_shadow_state.json"
+_tns._LOG = _tmp / "transport_nudge_shadow.jsonl"
 
 # J-1432 (D-0294): sections 1-6 below assume today's LEVEL-polling behaviour (a candidate stays a
 # candidate every tick while its ratio is over the bar) -- pin that explicitly. The module's own
@@ -247,8 +251,11 @@ check("7b. spike does not re-appear from evaluate() immediately after firing (st
 # SPIKE_TRIGGER_RATIO" -- no fresh observe() needed, unlike drought. Fake a future "now" comfortably
 # past the spike window so evaluate() sees the windowed rate itself (not the armed flag) go to
 # zero, purely by faking elapsed wall time -- the only re-arm path the spec gives spike.
-gap_ema_b = json.loads(tm._STATE.read_text(encoding="utf-8"))["lines"][line_b]["gap_ema"]
-window_hours_b = max(gap_ema_b * tm.WINDOW_GAP_MULTIPLE, tm.MIN_WINDOW_HOURS)
+_line_b_rec = json.loads(tm._STATE.read_text(encoding="utf-8"))["lines"][line_b]
+gap_ema_b = _line_b_rec["gap_ema"]
+# J-4496: both window bases, so the fake "now" is past the window whichever one is active
+window_hours_b = max(gap_ema_b * tm.WINDOW_GAP_MULTIPLE, tm.MIN_WINDOW_HOURS,
+                     tm._spike_window_hours(_line_b_rec["rate_ema"], gap_ema_b))
 _real_time_fn = time.time
 try:
     future_now_b = ts_burst + (window_hours_b * 3600.0) * 2.0
@@ -401,6 +408,131 @@ tm.EDGE_TRIGGER = False
 v_edge_false = tm.verdict(line_v4)
 check("8e. same spike still visible under EDGE_TRIGGER=False (level polling)", v_edge_false["verdict"] == "spike")
 tm.EDGE_TRIGGER = True
+
+# --- 9. spike window calibration (J-4496, D-0879) ---
+print("9. Spike window basis: 'gap' is the exact old window; 'rate' unpins a clustered line")
+check("9. module default is the calibrated basis", tm.SPIKE_WINDOW_BASIS == "rate")
+_basis_default = tm.SPIKE_WINDOW_BASIS
+try:
+    # 9a. kill-switch: "gap" reproduces the pre-J-4496 expression exactly, for any inputs
+    tm.SPIKE_WINDOW_BASIS = "gap"
+    _same = all(
+        tm._spike_window_hours(r, g) == max((g or 0.0) * tm.WINDOW_GAP_MULTIPLE, tm.MIN_WINDOW_HOURS)
+        for r in (0.0003, 0.02, 0.4, 7.0, 900.0) for g in (None, 0.0, 0.001, 0.5, 12.0, 73.2, 400.0))
+    check("9a. 'gap' basis equals the old window expression for every input pair", _same)
+    _fresh_verdict_env(False)
+    line_k = "bird:kill_switch"
+    birth_k = time.time() - 10 * 86400.0
+    step_k = (time.time() - birth_k) / 21.0
+    ts_k = birth_k
+    tm.observe(line_k, ts_k, 1.0)
+    for _ in range(19):
+        ts_k += step_k
+        tm.observe(line_k, ts_k, 1.0)
+    for _ in range(15):
+        ts_k += 15.0
+        tm.observe(line_k, ts_k, 1.0)
+    rec_k = json.loads(tm._STATE.read_text(encoding="utf-8"))["lines"][line_k]
+    old_window_k = max((rec_k["gap_ema"] or 0.0) * tm.WINDOW_GAP_MULTIPLE, tm.MIN_WINDOW_HOURS)
+    sp_k = [c for c in tm.evaluate(line_k) if c.kind == "spike"]
+    check("9a. under 'gap' evaluate() reports the old window length",
+          len(sp_k) == 1 and sp_k[0].detail["window_hours"] == round(old_window_k, 4))
+    tm.SPIKE_WINDOW_BASIS = "rate"
+    sp_k2 = [c for c in tm.evaluate(line_k) if c.kind == "spike"]
+    new_window_k = max(tm.SPIKE_WINDOW_EXPECTED_N / rec_k["rate_ema"], tm.MIN_WINDOW_HOURS)
+    check("9a. under 'rate' the window is EXPECTED_N mean gaps",
+          len(sp_k2) == 1 and sp_k2[0].detail["window_hours"] == round(new_window_k, 4))
+
+    # 9b. a clustered line (9 occurrences 10 min apart, then 48 h of nothing, 20 times over):
+    # its time-weighted gap_ema is far above its mean gap, so the old 3-gap window expects more
+    # baseline events than the ring can ever show at 2.5x. That line could never fire a spike.
+    _fresh_verdict_env(False)
+    line_c = "sound:clustered:garden"
+    now_c = time.time()
+    # One 20-day silence (Du offline) sits 10 days back, as on the real lines.
+    offs_c = [0.0]                              # lone first occurrence, so the EMAs start from a long gap
+    for _cyc in range(18):
+        offs_c.append(offs_c[-1] + (480 if _cyc == 12 else 48) * 3600.0)
+        for _ in range(8):
+            offs_c.append(offs_c[-1] + 600.0)
+    start_c = now_c - 24 * 3600.0 - offs_c[-1]
+    for _o in offs_c:
+        tm.observe(line_c, start_c + _o, 1.0)
+    last_cluster_end = start_c + offs_c[-1]
+    rec_c = json.loads(tm._STATE.read_text(encoding="utf-8"))["lines"][line_c]
+    bar_c = tm.DISPATCH_THRESHOLD + 1.0
+    tm.SPIKE_WINDOW_BASIS = "gap"
+    ceil_gap = (tm._RECENT_TS_CAP / tm._spike_window_hours(rec_c["rate_ema"], rec_c["gap_ema"])) / rec_c["rate_ema"]
+    tm.SPIKE_WINDOW_BASIS = "rate"
+    ceil_rate = (tm._RECENT_TS_CAP / tm._spike_window_hours(rec_c["rate_ema"], rec_c["gap_ema"])) / rec_c["rate_ema"]
+    check("9b. old window: a full ring still reads under the dispatch ratio (line pinned at no-spike)", ceil_gap < bar_c)
+    check("9b. calibrated window: the dispatch ratio is reachable", ceil_rate >= bar_c)
+    # an ordinary cluster is not a dispatch-level spike under the calibrated window
+    _real_time_fn9 = time.time
+    try:
+        time.time = lambda: last_cluster_end + 1.0
+        w_usual = max([c.weight for c in tm.evaluate(line_c) if c.kind == "spike"] or [0.0])
+    finally:
+        time.time = _real_time_fn9
+    check("9b. the line's usual cluster stays under the dispatch bar", w_usual < tm.DISPATCH_THRESHOLD)
+    # a burst three times the usual cluster, ending now
+    ts_c = time.time() - 30 * 60.0
+    for _ in range(30):
+        ts_c += 60.0
+        tm.observe(line_c, ts_c, 1.0)
+    tm.SPIKE_WINDOW_BASIS = "gap"
+    w_gap = max([c.weight for c in tm.evaluate(line_c) if c.kind == "spike"] or [0.0])
+    check("9b. old window: the burst does not reach the dispatch bar", w_gap < tm.DISPATCH_THRESHOLD)
+    tm.SPIKE_WINDOW_BASIS = "rate"
+    w_rate = max([c.weight for c in tm.evaluate(line_c) if c.kind == "spike"] or [0.0])
+    check("9b. calibrated window: the same burst is a dispatch-level spike", w_rate >= tm.DISPATCH_THRESHOLD)
+    check("9b. calibrated spike weight is bounded by the ring (no runaway weights)",
+          w_rate <= tm._RECENT_TS_CAP / tm.SPIKE_WINDOW_EXPECTED_N)
+
+    # 9c. a steady line with one short gap is still not a spike (J-0584's property is kept)
+    _fresh_verdict_env(False)
+    line_s = "sound:steady:wood"
+    birth_s = time.time() - 10 * 86400.0
+    step_s = (time.time() - 60.0 - birth_s) / 29.0
+    ts_s = birth_s
+    tm.observe(line_s, ts_s, 1.0)
+    for _ in range(29):
+        ts_s += step_s
+        tm.observe(line_s, ts_s, 1.0)
+    tm.observe(line_s, ts_s + 30.0, 1.0)
+    check("9c. steady line plus one short gap: no spike candidate under the calibrated window",
+          not any(c.kind == "spike" for c in tm.evaluate(line_s)))
+finally:
+    tm.SPIKE_WINDOW_BASIS = _basis_default
+
+# --- 10. J-6154 (F-7175a): a sub-threshold spike/drought does not shadow a pending novelty ---
+print("10. Sub-threshold candidate vs pending novelty")
+_fresh_verdict_env(False)
+tm.observe("bird:old", time.time() - 40 * 86400.0, 1.0)
+tm.observe("bird:new", time.time(), 1.0)
+_real_evaluate = tm.evaluate
+_real_thab_log = thab._log
+_rows10 = []
+try:
+    _pool = {"bird:old": [tm.Candidate("drought", 1.2, "bird:old")],
+             "bird:new": [tm.Candidate("novelty", 1.0, "bird:new")]}
+    tm.evaluate = lambda lid: _pool.get(lid, [])
+    thab._log = _rows10.append
+    thab._STATE = _tmp / "transport_habituation_state_10.json"
+    w10 = tm.dispatch_tick()
+    check("10a. novelty wins over a heavier sub-threshold drought",
+          w10 is not None and w10.kind == "novelty" and w10.line_id == "bird:new")
+    check("10b. habituation shadow applies the same order",
+          bool(_rows10) and (_rows10[-1]["would_winner"] or {}).get("line_id") == "bird:new")
+    _pool = {"bird:old": [tm.Candidate("drought", 1.2, "bird:old")]}
+    check("10c. a sub-threshold drought alone still wins nothing", tm.dispatch_tick() is None)
+    _pool["bird:new"] = [tm.Candidate("novelty", 1.0, "bird:new")]
+    _pool["bird:old"] = [tm.Candidate("drought", 1.6, "bird:old")]
+    w10d = tm.dispatch_tick()
+    check("10d. a dispatch-level drought still outranks novelty", w10d is not None and w10d.kind == "drought")
+finally:
+    tm.evaluate = _real_evaluate
+    thab._log = _real_thab_log
 
 # --- summary ---
 n_pass = sum(1 for _, c in results if c)

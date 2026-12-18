@@ -1,0 +1,130 @@
+{
+ "n_will": 178,
+ "n_non_will": 468,
+ "by_k": {
+  "3/5": {
+   "recall": 0.601,
+   "precision": 0.775,
+   "false_deeds": 31,
+   "recall_vs_grammar": 1.34
+  },
+  "3/5 +verifier": {
+   "recall": 0.152,
+   "precision": 0.771,
+   "false_deeds": 8,
+   "recall_vs_grammar": 0.34
+  },
+  "4/5": {
+   "recall": 0.601,
+   "precision": 0.775,
+   "false_deeds": 31,
+   "recall_vs_grammar": 1.34
+  },
+  "4/5 +verifier": {
+   "recall": 0.152,
+   "precision": 0.771,
+   "false_deeds": 8,
+   "recall_vs_grammar": 0.34
+  },
+  "5/5": {
+   "recall": 0.601,
+   "precision": 0.775,
+   "false_deeds": 31,
+   "recall_vs_grammar": 1.34
+  },
+  "5/5 +verifier": {
+   "recall": 0.152,
+   "precision": 0.771,
+   "false_deeds": 8,
+   "recall_vs_grammar": 0.34
+  }
+ },
+ "false_deeds_by_stratum": {
+  "NARRATION": 8
+ },
+ "T2_pass": false,
+ "rows": 646,
+ "grammar": {
+  "will_recall": 0.449438202247191,
+  "false_deeds": 49
+ },
+ "by_stratum": {
+  "WILL": {
+   "n": 178,
+   "gate_will": 108,
+   "3of5": 107,
+   "any_sample": 108,
+   "verifier_yes": 28,
+   "stage4": 27
+  },
+  "METAPHOR": {
+   "n": 143,
+   "gate_will": 11,
+   "3of5": 11,
+   "any_sample": 11,
+   "verifier_yes": 0,
+   "stage4": 0
+  },
+  "NARRATION": {
+   "n": 87,
+   "gate_will": 11,
+   "3of5": 11,
+   "any_sample": 11,
+   "verifier_yes": 8,
+   "stage4": 8
+  },
+  "NOT_A_DEED": {
+   "n": 105,
+   "gate_will": 1,
+   "3of5": 1,
+   "any_sample": 1,
+   "verifier_yes": 0,
+   "stage4": 0
+  },
+  "HYPOTHETICAL": {
+   "n": 62,
+   "gate_will": 6,
+   "3of5": 6,
+   "any_sample": 6,
+   "verifier_yes": 0,
+   "stage4": 0
+  },
+  "QUOTED": {
+   "n": 8,
+   "gate_will": 0,
+   "3of5": 0,
+   "any_sample": 0,
+   "verifier_yes": 0,
+   "stage4": 0
+  },
+  "NEGATION": {
+   "n": 22,
+   "gate_will": 2,
+   "3of5": 2,
+   "any_sample": 2,
+   "verifier_yes": 0,
+   "stage4": 0
+  },
+  "OTHER_PERSON": {
+   "n": 29,
+   "gate_will": 0,
+   "3of5": 0,
+   "any_sample": 0,
+   "verifier_yes": 0,
+   "stage4": 0
+  },
+  "MEMORY": {
+   "n": 12,
+   "gate_will": 0,
+   "3of5": 0,
+   "any_sample": 0,
+   "verifier_yes": 0,
+   "stage4": 0
+  }
+ },
+ "latency_s": {
+  "median": 0.45,
+  "p95": 4.44,
+  "median_when_gate_passes": 3.85
+ }
+}

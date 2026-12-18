@@ -57,7 +57,8 @@ assert not missing, f"could not extract {missing} from {SCRIPT}"
 
 
 def build(disprove_src: str | None = None) -> dict:
-    ns: dict = {"__name__": "j1198_extracted"}
+    # J-4633: these scenarios cover the rollback setting ("granite"); the gemma seat is tested in _test_j1311.
+    ns: dict = {"__name__": "j1198_extracted", "SCOPE_TIEBREAK_SEAT": "granite"}
     for name in ("_DISPROVE_SYSTEM", "_SCOPE_SYSTEM", "_TIEBREAK_WHY_CAVEAT", "_tiebreak_why_caveat"):
         exec(SEG[name], ns)
     exec(disprove_src or SEG["_disprove"], ns)

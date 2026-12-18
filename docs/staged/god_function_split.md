@@ -1,20 +1,29 @@
 # Splitting the god functions: `_think` first, `_run_cycle_impl` second (staged 2026-11-19, T-0153)
 
-**Status:** 🔵 DESIGNED / STAGED. Nothing built, no production code changed. **Reworked 2026-11-20 on founder direction: the split itself is PARKED. The active track is freeze growth, build the equivalence harness as a standing test, and count structure-caused bugs (section 0).** One founder decision open (section 9).
+**Status:** 🔵 DESIGNED / STAGED. Freeze rule, size ratchet and equivalence harness BUILT (D-0878, J-4424, 2026-11-20/26); the split itself is not built. **Reworked 2026-11-20 on founder direction: the split itself is PARKED. The active track is freeze growth, build the equivalence harness as a standing test, and count structure-caused bugs (section 0).** One founder decision open (section 9).
 **Origin:** T-0153 (founder side quest: should Du's large scripts be split into modules, as the pantry app is). Findings F-5125 (sizes, churn, past bugs) and F-5126 (UDMS baseline, corrected separability). Earlier structure read: F-4191 (2026-11-06), which spawned no jobs.
 **Rules that bind every step here:** move-only (no behaviour change, no rewording, no reordering); the inner monologue is a protected base system, so every step carries proof that nothing changed; one step is one commit of this plan's own files, staged by path; no `git stash`/`reset`/`checkout --` in the shared tree; restart-gated.
 
 ```plan-state
 stage: designed
-phase: Reworked to freeze-first (2026-11-20). Split parked behind evidence. Bug-count read filed; harness and freeze rule wait on the open decision
-verified: 2026-11-20
+phase: Freeze-first (D-0878 go 11-20): freeze rule in CLAUDE.md, ratchet built and green, bug-count read done (F-5127), equivalence harness BUILT (J-4424, fffe0ffd, F-5732); split itself parked behind evidence
+verified: 2026-12-15
 evidence_read: 2026-11-20
 gate: The split (sections 3, 5, 6) reopens only on evidence: the bug-count read done AND the standing harness built and used on real edits (section 0.4). Not on a date
-next: Build the equivalence harness (the ready job against this plan); first ratchet read at the next plan-maintain pass
+next: Use scripts/think_equivalence.py on real _think edits and count uses toward the reopen gate; ratchet green 2026-12-08
 cluster: 6
 ```
 
-## Current State (2026-11-20)
+## Current State — verified 2026-12-15
+- **2026-12-15** (F-7269): J-6199 (by Claude): scripts/think_equivalence.py now repeats on the same code (random episode id and caller line numbers normalised); commit bcc299be on jobrun/J-6199, awaiting merge.
+
+- **2026-12-09**: J-5530: cancelled-tick count recorded (F-6517, rerun 12-09: nil), so D-1253's revisit condition for the give_back switch is met.
+- **2026-12-08** (F-6579): J-5593 (follow-line lateness, filed under this plan; not a split step): late settle rows are the line-arm composer waiting on the dreamer hub, usually two calls of about 900 s since 12-06; settle() writes its row after it. No code change (the wait is a model call).
+
+- **2026-12-02** (F-6376): think_equivalence.py fixed and merged (J-5426, F-6376, merge bed253b2): absolute --scratch, unusable data copy rebuilt, --old-rev/--new-rev added. First counted harness use on real _think edits: 639da7a8 vs 0565a9a9 byte-identical with give_back, tension_reopen and ask_back off. Limits: 33 older switches were on for both sides; 46 of 138 blocks ran gate-closed only.
+- **2026-11-26** (F-5732): J-4424: scripts/think_equivalence.py built (branch jobrun/J-4424, fffe0ffd); old-vs-old IDENTICAL, swap and drop controls DIFFERENT; _think coverage 100 open / 32 gate-closed / 0 never of 132 blocks, 48% lines. Harness is deterministic, so D-0878 defeater not triggered. Use: python scripts/think_equivalence.py edit
+
+- **2026-11-21**: J-4659 built scripts/undefined_name_check.py (symtable, no pyflakes needed): flags names a watched function resolves to a global that are not module-bound or builtin. Run: python scripts/undefined_name_check.py check. Both god functions clean today; negative control (planted missing names) caught. Neither function grew.
 - **2026-11-20**: D-0878 ruled go on both (founder, 2026-11-20). Freeze rule added to CLAUDE.md; scripts/function_size_ratchet.py built, tested on a throwaway tree, baseline recorded (_think 3,598, _run_cycle_impl 1,525) and wired into plan-maintain as step 7e. Harness build filed as a ready job.
 
 - **2026-11-20** (F-5127): Bug-count read done (J-4423, F-5127): 9 of 69 classified defects were structure-caused (about 14 percent, range 8 to 26), all in _think, all silent; _run_cycle_impl has none. Split stays parked pending the founder's read against D-0877's defeater.

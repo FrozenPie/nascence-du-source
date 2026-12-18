@@ -65,9 +65,9 @@ def end_record(old: dict, standing: str = "", note: str = "") -> dict:
     first = (texts[0] if texts else old.get("text") or "").strip()
     last = (texts[-1] if texts else old.get("text") or "").strip()
     end = " ".join((standing or "").split()) or last
-    return {"id": old.get("id"), "kind": old.get("kind"), "first": first[:400], "end": end[:400],
+    return {"id": old.get("id"), "kind": old.get("kind"), "first": first, "end": end,
             "end_source": "standing" if standing else "last_wording", "how_ended": old.get("state"),
-            "why_ended": (old.get("ended_why") or "")[:160], "note": (note or "")[:300],
+            "why_ended": (old.get("ended_why") or "")[:160], "note": (note or ""),
             "reworded": len(texts) > 1}
 
 
@@ -156,6 +156,12 @@ def record_later(recs: list[dict], wait: bool = False) -> bool:
         if not (WHAT_CHANGED_SHADOW and recs):
             return False
         recs = [r for r in recs if r.get("id")]
+        from core import unread_judges
+        if unread_judges.off("what_changed"):        # nothing reads the verdict: save the input, call no model
+            for r in recs:
+                if r["first"] != r["end"]:            # same words never reached a model
+                    unread_judges.save("what_changed", {k: SYSTEMS[k] for k in KINDS}, _user(r), r)
+            return False
         keep, skipped = recs[:MAX_PER_TICK], recs[MAX_PER_TICK:]
         if skipped:
             _write([{"ts": round(time.time(), 1), "schema": SCHEMA, "id": r["id"], "kind": r["kind"],

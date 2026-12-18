@@ -40,7 +40,7 @@ def run():
     with tempfile.TemporaryDirectory() as tmp:
         _setup(tmp)
         assert str(fr._F).startswith(tmp) and fr._revival_log_path().is_relative_to(Path(tmp))
-        os.environ.pop("NASCENCE_FRONTIER_ARCHIVE", None)
+        os.environ["NASCENCE_FRONTIER_ARCHIVE"] = "off"       # J-4892: the code default is now on
         os.environ.pop("NASCENCE_FRONTIER_REVIVAL_LOG", None)
 
         # (2a) in-store revival with the archive flag OFF is logged as the baseline

@@ -53,9 +53,11 @@ check("live text = old text up to the schema line (only the schema tail changed)
 check("old text has no null clause", "null" not in ll._GROUND_TASK_NO_NULL)
 tail = ll._GROUND_SCHEMA_NULLABLE[len(ll._GROUND_SCHEMA):]
 cond = tail.split('{"grounding": null}', 1)[1]
-check("null clause states only the condition (no example, quote, list or conclusion)",
-      cond == " when the thought has no physical referent whose mechanism could be named."
-      and '"' not in cond and "," not in cond)
+check("null clause is the condition-only wording ruled in D-0887 (b) (J-4499): no quoted example, no conclusion",
+      cond == (". Answer null, and write no sentences, whenever the thought's literal referent is not a physical "
+               "thing or process whose real mechanism you can state as fact: a restatement of the thought, a reading "
+               "of what it symbolises, or a mechanism you would have to invent is not a grounding.")
+      and '"' not in cond)
 ll.GROUND_ALLOW_NULL = True
 check("_ground_system uses live text when flag on", ll._ground_system().endswith(ll._GROUND_TASK))
 ll.GROUND_ALLOW_NULL = False

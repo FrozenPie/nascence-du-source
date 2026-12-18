@@ -1,6 +1,6 @@
 # Prompt Manager — a scripted layer that owns Du's prompt wording, versions it, and varies it only where evidence says to
 
-> **Status: ⚪ DRAFT v2 + P0 BUILT (uncommitted) — v1 staged 2026-11-14; v2 folds in audit round 1 (Gemini, GPT; see section 10) from T-0131 (founder, first message of the session) and
+> **Status: PARTIAL: P0 BUILT and committed (44be657b), live since 2026-11-14 — v1 staged 2026-11-14; v2 folds in audit round 1 (Gemini, GPT; see section 10) from T-0131 (founder, first message of the session) and
 > [[I-0073]] (the 2026-09-26 "variety" idea this plan is the direct descendant of). Only P0 (observe-only telemetry) is built; P1 onward
 > is not started. This document is written to be taken to the auditors BEFORE any build starts.**
 > **Scope decision (founder, 2026-11-14): the LLM-writes-prompts-at-runtime half is ON HOLD. This plan is the
@@ -8,10 +8,10 @@
 
 ```plan-state
 stage: partial
-phase: P0 provenance telemetry committed (44be657b), LIVE since 2026-11-14, idle_thought source only (1838 rows by 11-18). P1 not started.
-verified: 2026-11-18
+phase: P0 provenance telemetry committed (44be657b), live since 2026-11-14, idle_thought source only (11,355 rows on 12-08). P1 not started (NO-GO until post-fix twin rows are judged, J-4296)
+verified: 2026-12-17
 evidence_read: 2026-11-18
-next: Founder says which opener metric D-0368 meant; J-3992 anchor replay; wire more sources into _provenance; P1 after D-0633 post-fix twin rows are judged.
+next: Merge jobrun/J-6219. After restart, J-6241 scores the arm E clash rows at 17 human turns (D-1537). J-6197: post-boot provenance coverage read. Next Table batch: scene frames, then seed_part wording.
 cluster: 6
 ```
 
@@ -419,3 +419,26 @@ Also new (P0/P1): `scripts/_test_prompt_table_orphans.py` (consistency between T
 - Still unverified: whether the lanes expose logprobs (R3); the registry SEEDS check under a central renderer; the primary texts of R1-R11. (A+E live date: now verified, 10b.)
 - 2026-11-14 (later): audit round 1 (Gemini, GPT; see section 10 and the review doc). Outside reviews are inputs, not rulings.
 - 2026-11-14 (P0): built and measured; see 10b. Corrected the earlier claim that no pools exist (F-4664).
+
+## Current State — verified 2026-12-17
+- **2026-12-17** (F-7337): J-6255: follow-line return wording and sitting notes moved into the Prompt Table, byte-identical (worktree jobrun/J-6255 commit cb082e96, not merged; F-7337). Pure code move, no flag.
+
+- **2026-12-17** (F-7336): J-6256 (Claude): three F-7327 tests triaged in jobrun/J-6256 (dce842f6, unmerged): golden retired to opt-in, J2480 outdoor flag held off in scope check, j1694 passes on HEAD. F-7336. J2480 section 9 not run (lab contention); rerun when lease free.
+- **2026-12-16** (F-7327): J-6210 (Claude): scene line frames, deep-memory heads and ask-history line are in the Table on jobrun/J-6210 (8110b939, byte-identical, merge pending, no flag, F-7327). Left: gate/elapsed literals, follow_sittings and follow_line wording.
+
+- **2026-12-16** (F-7311): J-6211: wandering fence test expectation was stale (perceive gained optional keyword args in 1bbffb52); test-only fix on jobrun/J-6211, awaiting merge. No prompt or code change.
+- **2026-12-15** (F-7294): J-6219: D-1537 (a) built on branch jobrun/J-6219 (commit d5769ac0, merge pending). Clash extraction call behind NASCENCE_RECALL_ARM_E_CLASH_EXTRACT, set to 1 by the Control Panel launcher line, so it collects from the first restart after the merge. Log only (F-7294, P-0183). Score job J-6241 waits on 17 human rows.
+
+- **2026-12-15** (F-7270): J-6198 (Claude): built on branch jobrun/J-6198 (dbd3f156), awaiting merge; takes effect at Du's next boot, no flag. prompt_provenance rows now name the Table line revisions and voice switches; the matching prompt_call_provenance row carries cycle, lines, sampling and execution_sha256 (model name, not digest). Mood line, wandering lead-ins and opener note moved into core/prompt_lines.py byte-identical (68 lines). prompt_registry.py check runs the Table orphan test (D-0770; J-4697 closed). Scene frames and seed_part wording are the next batch. The post-boot read (J-6197) can also read the lines column.
+- **2026-12-15** (F-7265): J-6191 (Claude): P1 built on branch jobrun/J-6191 (6b3bcc5f, 7e81142f), awaiting merge; takes effect at Du's next boot, no flag. 54 wording lines in core/prompt_lines.py, byte-identical (F-7265). The J-4296 conditions were read as met: the judged read used one seat (Gemma, J-4604) and D-1553 stays open, neither named as a condition. Helper-module wording is not in the Table yet (J-6198). T3 wrapper stays frozen (D-0772).
+
+- **2026-12-15**: J-6157 addendum: the next line above was carried from older text; J-6191 (opened 2026-12-14, F-7249) records the P1 gate J-4296 as met.
+- **2026-12-15** (F-7261): J-6157: raw senders now call prompt_call_provenance.observe_payload (a6a17537, branch jobrun/J-6157, awaiting merge; takes effect at Du's next boot, switch already on). Post-boot coverage read is J-6197 (F-7261).
+
+- **2026-12-14** (F-7180): J-5985 post-boot read of prompt_call_provenance (Claude): 3810 rows in 6.4 h on 2026-12-13, one for every call_node call, 46 labels, 0.44 ms median per call. Station coverage fails: raw senders (judge_panel, left_lane, lane2 and others) write no row, so 20.3 percent of LIVE/LIVE-PROVISIONAL stations (26.6 percent of running ones) are outside, over the D-1487 defeater line of 20 percent (F-7180). Fix queued as J-6157.
+- **2026-12-13** (F-7158): J-5231: structural fixes for arm E tested offline; extraction call 12/18 vs 4/18 baseline (not a clean pass on no-clash rows), schema field failed. Nothing changed in code; the choice is open as a decision, founder labels sheet in docs/lab/J-5231_data/.
+
+- **2026-12-12** (F-7077): J-6049: J-4604 rewritten for the current panel (falcon plus Gemma 26B on :11442, controls first, 150-row sample, separate verdict file); P1 still waits on its run. 74 of 4864 non-silent twin v2 rows fully judged.
+- **2026-12-12**: J-5693 built (commit 7be64fd4, merged e54cd3c5): D-1487 option 1. core/prompt_call_provenance.observe_call, called once from core.model_client.call_node, writes one hash-only row per model call to data/prompt_call_provenance.jsonl behind flow switch prompt_call_provenance (default OFF, not flipped). Bench 0.56 ms per call (defeater: 1 ms). Test scripts/_test_J-5693_call_provenance.py passes. Coverage of registered stations still to be read once the switch is on.
+
+- **2026-11-30** (F-6107): J-5228 (D-1148 b): shadow now waits for a quiet conscious lane and runs at the monitor tier (commit 153a354a on jobrun/J-5228, restart-gated, test 33/33). Tensions fix NOT achieved: four prompt variants gave no gain over the unchanged E head (F-6107); head left unchanged; structural follow-up spawned.

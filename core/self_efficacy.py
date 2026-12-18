@@ -138,7 +138,7 @@ class SelfEfficacyCourt:
             if not sl:
                 continue
             if any(re.search(p, sl) for p in _INABILITY_PATTERNS):
-                out.append(sent.strip()[:160])
+                out.append(sent.strip())
         return out
 
     @staticmethod
@@ -256,7 +256,7 @@ class SelfEfficacyCourt:
                 v = self.adjudicate(claim)
                 self._log({"ts": now, "cycle_id": cid, **v.as_dict()})
                 if v.speaks():
-                    logger.info("[self-efficacy] %s on '%s' — %s", v.operation, claim[:60], v.evidence[:80])
+                    logger.info("[self-efficacy] %s on '%s' — %s", v.operation, claim, v.evidence)
         except Exception as exc:
             logger.debug("[self-efficacy] observe failed (non-fatal): %s", exc)
 
@@ -281,6 +281,7 @@ class SelfEfficacyCourt:
                 return None
             cutoff = time.time() - _RECENT_WINDOW_SECS
             from collections import Counter
+            from core.text_clip import clip_sentence   # J-4954
             counts: Counter = Counter()
             for line in _LOG_FILE.read_text(encoding="utf-8").splitlines():
                 line = line.strip()
@@ -305,7 +306,7 @@ class SelfEfficacyCourt:
             return (
                 "\nWHAT YOUR RECORD SAYS ABOUT WHAT YOU CAN DO (testimony from your own demonstrated "
                 "capability — separate from who you are, which this cannot judge):\n"
-                f"  You have said, {n}×: \"{claim[:120]}\"\n"
+                f"  You have said, {n}×: \"{claim}\"\n"
                 f"  {verb}: {v.evidence}\n"
                 "  This is a record, not an opinion — it stands whether or not the story agrees with it."
             )

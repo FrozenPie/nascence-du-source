@@ -1,0 +1,184 @@
+{
+ "meta": {
+  "gguf": "Qwen3.6-35B-A3B-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 30,
+  "threads": 24,
+  "ctx": 8192,
+  "hubs": "stopped"
+ },
+ "model": "qwen35gpu",
+ "think": "default",
+ "passed": 14,
+ "n": 15,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "py_parse_duration",
+   "pass": true,
+   "wall_s": 191.28,
+   "prompt_tokens": 119,
+   "completion_tokens": 6254,
+   "finish": "stop",
+   "reasoning_chars": 19947,
+   "detail": "",
+   "code": "import re\n\ndef parse_duration(s):\n    if not s:\n        raise ValueError(\"Empty input\")\n    if not re.fullmatch(r'(\\d+[dhms])+', s):\n        raise ValueError(\"Invalid format\")\n        \n    total = 0\n    seen = set()\n    for num_str, unit in re.findall(r'(\\d+)([dhms])', s):\n        if unit in seen:\n            raise ValueError(\"Repeated unit\")\n        seen.add(unit)\n        val = int(num_str)\n        if unit == 'd':\n            total += val * 86400\n        elif unit == 'h':\n            total += val * 3600\n        elif unit == 'm':\n            total += val * 60\n        elif unit == 's':\n            total += val\n    return total\n"
+  },
+  {
+   "id": "py_lru",
+   "pass": true,
+   "wall_s": 172.55,
+   "prompt_tokens": 104,
+   "completion_tokens": 5624,
+   "finish": "stop",
+   "reasoning_chars": 19819,
+   "detail": "",
+   "code": "class Node:\n    def __init__(self, key, value):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\nclass LRU:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.head = Node(0, 0)\n        self.tail = Node(0, 0)\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _add(self, node):\n        node.prev = self.head\n        node.next = self.head.next\n        self.head.next.prev = node\n        self.head.next = node\n\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _move_to_head(self, node):\n        self._remove(node)\n        self._add(node)\n\n    def _pop_tail(self):\n        res = self.tail.prev\n        self._remove(res)\n        return res\n\n    def get(self, key):\n        if key in self.cache:\n            node = self.cache[key]\n            self._move_to_head(node)\n            return node.value\n        return None\n\n    def put(self, key, value):\n        if self.capacity <= 0:\n            return\n        \n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._move_to_head(node)\n        else:\n            if len(self.cache) >= self.capacity:\n                lru = self._pop_tail()\n                del self.cache[lru.key]\n            \n            new_node = Node(key, value)\n            self.cache[key] = new_node\n            self._add(new_node)\n"
+  },
+  {
+   "id": "py_merge_intervals",
+   "pass": true,
+   "wall_s": 91.17,
+   "prompt_tokens": 121,
+   "completion_tokens": 2962,
+   "finish": "stop",
+   "reasoning_chars": 9704,
+   "detail": "",
+   "code": "def merge_intervals(iv):\n    if not iv:\n        return []\n    sorted_iv = sorted(iv, key=lambda x: x[0])\n    merged = [[sorted_iv[0][0], sorted_iv[0][1]]]\n    for start, end in sorted_iv[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n"
+  },
+  {
+   "id": "py_fix_bug",
+   "pass": true,
+   "wall_s": 45.13,
+   "prompt_tokens": 108,
+   "completion_tokens": 1463,
+   "finish": "stop",
+   "reasoning_chars": 4645,
+   "detail": "",
+   "code": "def median(xs):\n    if not xs:\n        raise ValueError(\"list must not be empty\")\n    sorted_xs = sorted(xs)\n    n = len(sorted_xs)\n    mid = n // 2\n    if n % 2 == 0:\n        return (sorted_xs[mid - 1] + sorted_xs[mid]) / 2\n    return sorted_xs[mid]\n"
+  },
+  {
+   "id": "py_topo",
+   "pass": true,
+   "wall_s": 144.33,
+   "prompt_tokens": 104,
+   "completion_tokens": 4618,
+   "finish": "stop",
+   "reasoning_chars": 16546,
+   "detail": "",
+   "code": "import heapq\n\ndef topo_order(deps):\n    all_nodes = set(deps.keys())\n    for dep_list in deps.values():\n        all_nodes.update(dep_list)\n\n    in_degree = {node: 0 for node in all_nodes}\n    adj = {node: [] for node in all_nodes}\n\n    for node, dependencies in deps.items():\n        for dep in dependencies:\n            adj[dep].append(node)\n            in_degree[node] += 1\n\n    heap = [node for node in all_nodes if in_degree[node] == 0]\n    heapq.heapify(heap)\n\n    result = []\n    while heap:\n        u = heapq.heappop(heap)\n        result.append(u)\n        for v in adj[u]:\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                heapq.heappush(heap, v)\n\n    if len(result) != len(all_nodes):\n        raise ValueError('cycle')\n\n    return result\n"
+  },
+  {
+   "id": "py_wordfreq_script",
+   "pass": true,
+   "wall_s": 67.42,
+   "prompt_tokens": 97,
+   "completion_tokens": 2146,
+   "finish": "stop",
+   "reasoning_chars": 7495,
+   "detail": "",
+   "code": "import sys\nimport re\nfrom collections import Counter\n\ntext = sys.stdin.read().lower()\nwords = re.findall(r\"[a-z']+\", text)\ncounts = Counter(words)\nsorted_items = sorted(counts.items(), key=lambda x: (-x[1], x[0]))\nfor word, count in sorted_items[:3]:\n    print(f\"{word} {count}\")\n"
+  },
+  {
+   "id": "py_json_path",
+   "pass": true,
+   "wall_s": 132.78,
+   "prompt_tokens": 100,
+   "completion_tokens": 4309,
+   "finish": "stop",
+   "reasoning_chars": 16733,
+   "detail": "",
+   "code": "def get_path(obj, path, default=None):\n    current = obj\n    for part in path.split('.'):\n        try:\n            if isinstance(current, dict):\n                current = current[part]\n            elif isinstance(current, list):\n                current = current[int(part)]\n            else:\n                return default\n        except Exception:\n            return default\n    return current\n"
+  },
+  {
+   "id": "py_rate_limiter",
+   "pass": true,
+   "wall_s": 66.39,
+   "prompt_tokens": 103,
+   "completion_tokens": 2148,
+   "finish": "stop",
+   "reasoning_chars": 7871,
+   "detail": "",
+   "code": "import time\n\nclass TokenBucket:\n    def __init__(self, rate, capacity, now=time.monotonic):\n        self.rate = rate\n        self.capacity = capacity\n        self.now = now\n        self.tokens = capacity\n        self.last_refill = self.now()\n\n    def allow(self, n=1):\n        now = self.now()\n        elapsed = now - self.last_refill\n        self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)\n        self.last_refill = now\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        return False\n"
+  },
+  {
+   "id": "py_regex_email",
+   "pass": true,
+   "wall_s": 173.48,
+   "prompt_tokens": 101,
+   "completion_tokens": 5647,
+   "finish": "stop",
+   "reasoning_chars": 20165,
+   "detail": "",
+   "code": "import re\n\ndef extract_emails(text):\n    pattern = re.compile(r'[a-zA-Z0-9.+_-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}')\n    seen = set()\n    result = []\n    for email in pattern.findall(text):\n        lower_email = email.lower()\n        if lower_email not in seen:\n            seen.add(lower_email)\n            result.append(lower_email)\n    return result\n"
+  },
+  {
+   "id": "js_inventory",
+   "pass": true,
+   "wall_s": 59.51,
+   "prompt_tokens": 123,
+   "completion_tokens": 1931,
+   "finish": "stop",
+   "reasoning_chars": 7235,
+   "detail": "",
+   "code": "function craftable(inventory, recipes) {\n  const result = [];\n  for (const [product, recipe] of Object.entries(recipes)) {\n    const canCraft = Object.entries(recipe.needs).every(([item, count]) => (inventory[item] || 0) >= count);\n    if (canCraft) result.push(product);\n  }\n  return result.sort();\n}\nmodule.exports = { craftable };\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": true,
+   "wall_s": 102.82,
+   "prompt_tokens": 113,
+   "completion_tokens": 3352,
+   "finish": "stop",
+   "reasoning_chars": 9823,
+   "detail": "",
+   "code": "function shortestPath(grid, start, goal) {\n    if (!grid || grid.length === 0 || grid[0].length === 0) return -1;\n\n    const rows = grid.length;\n    const cols = grid[0].length;\n    const [sr, sc] = start;\n    const [gr, gc] = goal;\n\n    // Check bounds and walls for start and goal\n    if (sr < 0 || sr >= rows || sc < 0 || sc >= cols || grid[sr][sc] === '#') return -1;\n    if (gr < 0 || gr >= rows || gc < 0 || gc >= cols || grid[gr][gc] === '#') return -1;\n\n    if (sr === gr && sc === gc) return 0;\n\n    const queue = [[sr, sc, 0]];\n    const visited = Array.from({ length: rows }, () => Array(cols).fill(false));\n    visited[sr][sc] = true;\n\n    const directions = [[0, 1], [0, -1], [1, 0], [-1, 0]];\n    let head = 0;\n\n    while (head < queue.length) {\n        const [r, c, steps] = queue[head++];\n\n        if (r === gr && c === gc) return steps;\n\n        for (const [dr, dc] of directions) {\n            const nr = r + dr;\n            const nc = c + dc;\n\n            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && \n                grid[nr][nc] !== '#' && !visited[nr][nc]) {\n                visited[nr][nc] = true;\n                queue.push([nr, nc, steps + 1]);\n            }\n        }\n    }\n\n    return -1;\n}\n\nmodule.exports = { shortestPath };\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": true,
+   "wall_s": 73.24,
+   "prompt_tokens": 112,
+   "completion_tokens": 2376,
+   "finish": "stop",
+   "reasoning_chars": 8507,
+   "detail": "",
+   "code": "function debounce(fn, ms, timers) {\n  let timerId = null;\n  let lastArgs = null;\n\n  const debounced = function(...args) {\n    lastArgs = args;\n    if (timerId !== null) {\n      timers.clearTimeout(timerId);\n    }\n    timerId = timers.setTimeout(() => {\n      timerId = null;\n      fn.apply(this, lastArgs);\n    }, ms);\n  };\n\n  debounced.cancel = function() {\n    if (timerId !== null) {\n      timers.clearTimeout(timerId);\n      timerId = null;\n    }\n  };\n\n  return debounced;\n}\n\nmodule.exports = debounce;\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": true,
+   "wall_s": 86.19,
+   "prompt_tokens": 151,
+   "completion_tokens": 2770,
+   "finish": "stop",
+   "reasoning_chars": 9976,
+   "detail": "",
+   "code": "async function mapLimit(items, limit, worker) {\n  const results = new Array(items.length);\n  let index = 0;\n\n  async function run() {\n    while (index < items.length) {\n      const i = index++;\n      results[i] = await worker(items[i]);\n    }\n  }\n\n  const workers = [];\n  for (let i = 0; i < Math.min(limit, items.length); i++) {\n    workers.push(run());\n  }\n\n  await Promise.all(workers);\n  return results;\n}\n\nmodule.exports = { mapLimit };\n"
+  },
+  {
+   "id": "py_dataclass_state",
+   "pass": true,
+   "wall_s": 68.91,
+   "prompt_tokens": 107,
+   "completion_tokens": 2239,
+   "finish": "stop",
+   "reasoning_chars": 7243,
+   "detail": "",
+   "code": "class Inventory:\n    def __init__(self):\n        self._items = {}\n\n    def add(self, item, n):\n        if n <= 0:\n            raise ValueError(\"n must be positive\")\n        self._items[item] = self._items.get(item, 0) + n\n\n    def remove(self, item, n):\n        if n <= 0:\n            raise ValueError(\"n must be positive\")\n        if self._items.get(item, 0) < n:\n            raise ValueError(\"Insufficient stock\")\n        self._items[item] -= n\n        if self._items[item] == 0:\n            del self._items[item]\n\n    def count(self, item):\n        return self._items.get(item, 0)\n\n    def snapshot(self):\n        return dict(self._items)\n"
+  },
+  {
+   "id": "py_trace_output",
+   "pass": false,
+   "wall_s": 248.01,
+   "prompt_tokens": 131,
+   "completion_tokens": 8061,
+   "finish": "length",
+   "reasoning_chars": 22782,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_szbhe7lp\\sol.py\", line 3, in <module>\n    assert answer()==\"[1, 3]\\n[1, 3, 5]\\n[9]\\n\"\n           ^^^^^^\nNameError: name 'answer' is not defined\n",
+   "code": "",
+   "pass_rescored": false
+  }
+ ],
+ "passed_rescored": 14
+}

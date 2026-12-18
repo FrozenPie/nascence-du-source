@@ -18,6 +18,11 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+# world geometry is authored content under the git-ignored data/: a fresh worktree has none, and every shore row then
+# fails to register (seen as KeyError 'lugworm' / 'eleven_armed_starfish', J-6038). Say so and stop.
+if not (ROOT / "data" / "world_geometry" / "shore.json").exists():
+    print("CANNOT RUN: data/world_geometry/shore.json is absent (git-ignored; in a worktree, copy data/world_geometry/ from the main tree)")
+    sys.exit(2)
 
 FAILS = 0
 

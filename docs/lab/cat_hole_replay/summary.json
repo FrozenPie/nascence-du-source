@@ -1,0 +1,75 @@
+{
+ "job": "J-5354+J-5688",
+ "first_ts": 1793252306.7,
+ "last_ts": 1796710351.8,
+ "stats": {
+  "indoor_exit_to_gone_or_hunting_gate_skips": 19,
+  "indoor_ticks": 606,
+  "leave_route=none": 606,
+  "leg_landing_after_fix=doorstep": 318,
+  "legs_landed_indoors": 318,
+  "legs_started_from_indoors": 316,
+  "reaction_result=at the door, asking out": 129,
+  "reaction_wall_crossings": 129,
+  "recorded_had_enough": 205,
+  "recorded_tom_hides": 6,
+  "ticks": 2988,
+  "ticks_in_transit_skipped": 650,
+  "unseen_exit_after_fix=indoors": 19
+ },
+ "hook_calls": {
+  "can_get_in": 2382,
+  "crossing:cat_ears_reaction": 129,
+  "crossing:cat_tom_hide": 6,
+  "crossing:leg_landing": 318,
+  "crossing:tick_gate": 627,
+  "draught": 2988,
+  "leave_route": 625
+ },
+ "rows_written": {
+  "can_get_in": 1479,
+  "crossing:cat_ears_reaction": 129,
+  "crossing:cat_tom_hide": 6,
+  "crossing:leg_landing": 318,
+  "crossing:tick_gate": 596,
+  "draught": 1920,
+  "leave_route": 545
+ },
+ "rows_total": 4993,
+ "tick_gate_crossings": 627,
+ "live_pass": {
+  "in: by_the_fire -> a hidden indoor spot": 29,
+  "in: cupboard_top -> cupboard_top": 23,
+  "in: indoors -> a hidden indoor spot": 38,
+  "in: mantel -> a hidden indoor spot": 1,
+  "in: on_the_desk -> a hidden indoor spot": 49,
+  "in: on_your_lap -> a hidden indoor spot": 13,
+  "in: under_desk -> under_desk": 59,
+  "in: under_the_bed -> under_the_bed": 26,
+  "in: windowsill -> a hidden indoor spot": 85,
+  "out: doorstep -> doorstep": 135,
+  "out: garden -> garden": 19,
+  "out: garden_wall -> garden_wall": 129,
+  "out: hedge_bottom -> hedge_bottom": 2,
+  "out: lean_to -> lean_to": 8,
+  "out: neighbours_wall -> neighbours_wall": 5,
+  "out: roof -> roof": 2,
+  "out: wood -> wood": 1,
+  "out: wood_shed -> wood_shed": 3
+ },
+ "quiet_arrival_probe": {
+  "wood": "kept",
+  "shore": "kept",
+  "in_transit": "kept",
+  "hedge_bottom": "kept",
+  "lean_to": "kept",
+  "neighbours_wall": "kept",
+  "roof": "kept",
+  "water_butt_lid": "kept",
+  "wood_shed": "kept"
+ },
+ "unreadable_lines": {
+  "cat_loop_ledger.jsonl": 1
+ },
+ "indoor_sets_differ": []
+}

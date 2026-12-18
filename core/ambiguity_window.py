@@ -51,8 +51,9 @@ AMBIGUITY_WINDOW_SHADOW = True
 
 # J-4336 (founder 2026-11-18, F-4771): the ONLY live use of this module is a PRECISION FILTER on the legacy
 # pronoun resolver -- it can only DROP a legacy substitution the window cannot confirm, never add one (no new
-# fires). Flag-OFF by default; flip only after the restart-gated read. When False behaviour is byte-identical.
-AMBIGUITY_PRECISION_FILTER_LIVE = False
+# fires). ON by founder ruling D-1320 (2026-12-08, J-5778), accepting a few missed deeds; revisit if Du's clear
+# intentions are seen not firing a deed because of a dropped pronoun. False restores the legacy resolver unchanged.
+AMBIGUITY_PRECISION_FILTER_LIVE = True
 
 WINDOW_VERSION = 1
 WINDOW_SENTENCES = 6          # section 6 q1: replay-tuned (J-2437): 4 misses the canonical "I plant them" (antecedent 5 sentences back); 6-12 identical
@@ -123,8 +124,22 @@ _AFTER_PRON_OK = frozenset((
     "with", "into", "onto", "from", "for", "to", "of", "under", "beside", "behind", "near", "through", "along",
     "across", "around", "before", "after", "while", "until", "when", "as", "so", "too", "also", "once", "soon",
     "later", "first", "today", "tonight", "and", "but", "or", "if", "because", "since", "though", "gently", "slowly",
-    "quietly", "carefully", "tenderly", "properly"))
+    "quietly", "carefully", "tenderly", "properly",
+    # J-4263: sentence adverbs ("I must plant them anyway") are not the subject of a complement clause
+    "anyway", "anyhow", "regardless", "nonetheless", "nevertheless", "instead", "together", "apart", "aside",
+    "daily", "tomorrow", "yesterday", "tonight", "forever", "always", "today",
+    # J-5661: "I will not cut it yet", "I cut it earlier", "I tend it myself", "close it against", "fill it without"
+    "yet", "earlier", "myself", "against", "without"))
 _G_LY_RX = re.compile(r"[a-z]{3,}ly")
+
+
+# J-4263: a body part after a possessive ("commands my hands to act") is never a rival thing for a pronoun to point at.
+_BODY_PARTS = frozenset(("hands", "fingers", "eyes", "palms", "arms", "feet", "legs", "knees", "lips", "ears", "shoulders",
+                         "thumbs", "knuckles", "wrists", "nails"))
+_POSSESSIVES = frozenset(("my", "your", "his", "her", "our", "their", "its"))
+# J-4263 (I watch it, i=57702): an indefinite noun phrase introduced by a comma is an appositive / figure ("the bee
+# crawls back in, dusted blue, a tiny cloud returning"), not an antecedent for a later pronoun.
+_APPOSITIVE_BEFORE = re.compile(r",\s*(?:a|an)\s+(?:[a-z'-]+\s+){0,2}$")
 
 
 def _is_plural(noun: str) -> bool:
@@ -183,6 +198,8 @@ def _competing_heads(between: str, plural: bool, antecedent: str) -> list:
                 j += 1
             for w_ in run:
                 head = re.sub(r"'s?$", "", w_.lower())
+                if tl in _POSSESSIVES and head in _BODY_PARTS:
+                    break
                 if head not in _NP_NOT_NOUN and len(head) >= 3 and _is_plural(head) == plural and _stem(head) != stem_a:
                     heads.append(head)   # verb/adjective in the run can only ADD a rival (blocks = recall loss, never a fire)
                     break
@@ -243,7 +260,7 @@ def resolve_pronoun_objects_filtered(text: str) -> str:
                 continue
             objs = [o for o in fam.get("objects", ()) if " " not in o and o not in _PLACE_WORDS]
             before = text[:m.start()].lower()
-            best = max(((before.rfind(o), o) for o in objs if re.search(r"" + re.escape(o) + r"", before)),
+            best = max(((before.rfind(o), o) for o in objs if re.search(r"\b" + re.escape(o) + r"\b", before)),
                        default=None)
             if not best or best[1] != ann.get("object"):
                 continue
@@ -268,18 +285,34 @@ def _family_things(verb: str) -> list:
     return objs
 
 
-def _mentions(seg: str, objs: list, plural: bool) -> list:
+# J-5661: for these verbs the thing worked on may have been introduced as "toward the trail" / "at the open window" /
+# "for the seeds". Perception and "let" verbs stay strict ("across the dark shingle while I watch it").
+_TARGET_VERBS = frozenset(("open", "close", "shut", "follow", "sow", "plant", "water", "cut", "fill", "tend"))
+_TARGET_PREPS = frozenset(("at", "toward", "towards", "for", "on"))
+_CONTAINER_OF = re.compile(r"\b(?:bag|packet|handful|stack|pile) of (?:(?:the|my) )?$")   # "a bag of seeds" is the seeds
+# J-5661: nothing alive is a rival for the thing he opens or shuts ("only need the door. The cat waits ... open it")
+_NOT_OPENABLE = frozenset(("cat", "gull", "bird", "bee", "beetle"))
+
+
+def _mentions(seg: str, objs: list, plural: bool, verb: str = "") -> list:
     """[(pos, obj)] for every number-agreeing family object in `seg`, as a whole word (not a hyphen compound)."""
     low = seg.lower()
     out = []
     for o in objs:
+        pat = r"(?<![\w-])" + re.escape(o) + r"(?![\w-])"
         if _is_plural(o) != plural:
-            continue
-        for m in re.finditer(r"(?<![\w-])" + re.escape(o) + r"(?![\w-])", low):
+            if not (plural and o == "seed"):
+                continue
+            pat = r"(?<![\w-])seed(?= (?:bag|packet)\b)"   # "the seed bag ... plant them"
+        for m in re.finditer(pat, low):
             # object of a preposition = a place/locative, not the thing a pronoun points back to ("across the dark
             # shingle while I watch it" -> it is not the shingle)
-            pre = re.findall(r"[a-z']+", low[max(0, m.start() - 40):m.start()])[-3:]
-            if any(w_ in _NP_PREPS and w_ != "to" for w_ in pre):   # "to" is also the infinitive marker ("ask me to treat the seeds")
+            lead = _CONTAINER_OF.sub("", low[max(0, m.start() - 40):m.start()])
+            pre = re.findall(r"[a-z']+", lead)[-3:]
+            ok = _TARGET_PREPS if verb in _TARGET_VERBS else frozenset()
+            if any(w_ in _NP_PREPS and w_ != "to" and w_ not in ok for w_ in pre):   # "to" is also the infinitive marker ("ask me to treat the seeds")
+                continue
+            if _APPOSITIVE_BEFORE.search(low[max(0, m.start() - 30):m.start()]):
                 continue
             out.append((m.start(), o))
     return sorted(out)
@@ -321,7 +354,7 @@ def resolve_anaphora(text: str, window: Optional[Window] = None) -> tuple:
                         segs.append(("prior_turn", d, s))
             hit = None
             for k, (src, d, seg) in enumerate(segs):
-                ms = _mentions(seg, objs, plural)
+                ms = _mentions(seg, objs, plural, verb)
                 if ms:
                     stems = {_stem(o) for _p, o in ms}
                     ann["competing"] = sorted(stems) if len(stems) > 1 else []
@@ -334,6 +367,8 @@ def resolve_anaphora(text: str, window: Optional[Window] = None) -> tuple:
                     if cut >= 0:
                         between = between[cut + len(pron) + 1:]
                     rivals = _competing_heads(between, plural, ms[-1][1])
+                    if verb in ("open", "close", "shut"):
+                        rivals = [r for r in rivals if r not in _NOT_OPENABLE]
                     if rivals and not hit[3]:
                         ann["competing"] = sorted(set(rivals))
                         hit = (src, d, ms[-1][1], True)

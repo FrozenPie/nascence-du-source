@@ -60,13 +60,15 @@ def st(row, by="travis"):
     return [c["status"] for c in row["claims"] if c["by"] == by]
 
 
+cg.COMMON_GROUND_LLM = False   # J-5575: hermetic -- the shipped-on LLM extractor would call the live :11442 hub
 with isolate(db="empty", also=[(cg, ["LEDGER"])]) as lab:
     ledger = Path(cg.LEDGER).resolve()
     check(ledger.is_relative_to(Path(lab).resolve()), "LEDGER redirected into the lab dir")
     builtins.open = io.open = _spy
     try:
         # [1]
-        check(cg.COMMON_GROUND_SHADOW is False, "[1] flag is OFF by default")
+        check(cg.COMMON_GROUND_SHADOW is True, "[1] flag is ON by default (J-4332 flip, restart-gated)")
+        cg.COMMON_GROUND_SHADOW = False   # the off-path checks below run with the flag explicitly off
         r = cg.observe_exchange("The garden needs water every morning.", "Yes, I will water it.", cycle_id="x")
         check(r is None and not WRITES and not ledger.exists(), "[1] flag off: returns None, opens nothing for write")
 
@@ -173,9 +175,9 @@ importers = [p for p in list((ROOT / "core").rglob("*.py")) + list((ROOT / "node
 check(not importers, f"[6] no other core/nodes module references it: {[p.name for p in importers]}")
 src_txt = (ROOT / "core" / "common_ground_shadow.py").read_text(encoding="utf-8")
 imps = set(re.findall(r"^\s*(?:from|import)\s+([\w.]+)", src_txt, re.M))
-check(imps <= {"__future__", "json", "logging", "re", "time", "uuid", "pathlib", "core"},
+check(imps <= {"__future__", "json", "logging", "re", "time", "uuid", "pathlib", "core", "random", "threading", "asyncio", "core.model_client"},
       f"[6] imports only stdlib + core.shadow_log: {sorted(imps)}")
-check("from core import shadow_log" in src_txt and src_txt.count("from core import") == 1,
+check("from core import shadow_log" in src_txt and src_txt.count("from core import") == 2,
       "[6] the one core import is shadow_log")
 
 print(f"\n{'PASS' if FAILS == 0 else 'FAIL'}: {FAILS} failing checks")

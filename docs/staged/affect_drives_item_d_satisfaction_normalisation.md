@@ -1,13 +1,14 @@
 # Affect Drives Item D (held, redesign): shadow-only windowed satisfaction normalisation
 
-> Status: STAGED 2026-11-18 (J-4315, from J-4310; founder ruling: hold Item D, redesign first). Design only, no code.
+> Status: SHADOW built 2026-11-20 (J-4400, D-0871): windowed gap writer in core/satisfaction.py, flag default off; staged 2026-11-18 (J-4315).
 > Parent: `docs/plans/affect_drives.md` Item D. Evidence: F-5088 (gap pinned), dead-event finding recorded by J-4315.
 
 ```plan-state
-stage: staged
-phase: design; shadow-only; nothing built, nothing read by behaviour
-verified: 2026-11-18
-next: founder rules the build go-ahead (D opened by J-4315); then add the shadow writer only
+stage: shadow
+phase: Shadow running (NASCENCE_SATISFACTION_NORM_SHADOW=1); 640 rows = 160 steps on 12-08, J-5283 gate is 672 rows (about 8 more live hours)
+verified: 2026-12-12
+evidence_read: 2026-12-12
+next: J-6029 reads gate (b) loop correlation and gate (c) missing event types; no drive_note design before both
 cluster: 6
 ```
 
@@ -64,3 +65,19 @@ Windowed counts can still flatten if one event type dominates (CAP handles that)
 ## 7. Founder calls
 D-D1: go-ahead to build the shadow writer only. D-D2: keep 6h/6h or restore 6h liking / 36h wanting. D-D3: should the
 live T4 path emit `t4_commit` (separate plan).
+
+## Current State — verified 2026-12-12
+- **2026-12-12** (F-7029): J-6029: gates b and c read. (b) no dependable relation between the windowed gap and loop markers (F-7029). (c) events with no live writer accepted as absent (D-1517); D-0950 still holds t4_commit and tension_discharged. No drive_note or ignition term is designed; whether to design one is open.
+
+- **2026-12-12** (F-6983): J-6001 re-read on 800 rows: D-0871 defeater not triggered (self 13 percent, world 65.5 percent pinned); gate (a) holds. Newest 27 steps have world 93 percent pinned; relational and world are structurally one-sided. Gates (b) and (c) are J-6029.
+- **2026-12-09** (F-6749): Gate (a) met for self and world; relational sparse and all negative, creative empty; gates (b) and (c) open.
+
+### What we have
+- Built shadow-only (J-4400): `core/satisfaction.windowed_snapshot` and `norm_shadow_tick` exist, flag default off; nothing is read by behaviour.
+- `data/satisfaction_log.jsonl` has 184517 rows today, so the offline replay in section 3 can be redone against a larger log.
+
+### What we need
+- Founder rulings D-D1 (build the shadow writer only), D-D2 (window lengths) and D-D3 (live T4 path emitting `t4_commit`, a separate plan).
+
+### What we're doing next
+- Build the shadow writer after D-D1; then at least 7 days of shadow rows before any graduation read (section 4).

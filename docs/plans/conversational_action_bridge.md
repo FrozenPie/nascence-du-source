@@ -28,20 +28,36 @@
 > **Owner plans of what this reuses (backfilled 2026-10-03, J-0566/F-2269):** `docs/completed/actions_manager_overhaul.md`
 > owns the `core/actions.py` hands registry and the `core/dispatch.py` plumbing this bridge calls unchanged — the call
 > shape `dispatch(text, "", "none", "", cycle_id)` is pinned in `after_reply()`, whose catch-all hides any break, so
-> keep the two in step. `docs/plans/world_store_write_fence.md` is the fence §3 and §4 mean by "no
+> keep the two in step. `docs/completed/world_store_write_fence.md` is the fence §3 and §4 mean by "no
 > `profile.guard_path()` fence" and "the already-fenced `dispatch()` path" (a non-live process gets `NonLiveWriteError`
 > from `dispatch()`; `after_reply()`'s catch-all absorbs it).
 
 ```plan-state
 stage: live
-phase: Phase 0+1 live (flag True since 2026-09-27; 2 real fires, both false-intent); precision guard BUILT 2026-10-03 by J-1697 (commit 6475147, replay 21 candidate rows to 1; loads on Du's next restart); Phase 1.5 and 2 not started
-verified: 2026-10-17
-evidence_read: 2026-10-16
-gate: data/conversational_action_log.jsonl: 20 live rows after the J-1697 guard lands, false-intent fire share vs the 12 percent autonomous baseline (F-2303); D-0334 ruling first
-next: Phase 1.5 waits on conversation volume: J-2238 (final, count-gated, not before 10-23) needs 20 post-guard live rows and 3 real look misses; if short, Travis decides whether conversational look recall matters enough to design from fewer examples; J-2059 closes J-1724; J-1539 waits
+phase: Phase 0+1 live (flag True since 2026-09-27) with the J-1697 precision guard; promised-deed shadow detector built (J-5192) and logging; Phase 2 same-turn grounding not built (J-2057 closed without a build, F-5966)
+verified: 2026-12-15
+evidence_read: 2026-12-13
+gate: J-5306: 60 Du-live hours after the detector v1 boot (39 on 12-08)
+next: After restart with v2 merged: J-6152 reads precision and recall only on replies after v2 loads (D-1540)
 ```
 
-## Current State — verified 2026-10-17
+## Current State — verified 2026-12-15
+- **2026-12-15** (F-7287): J-6222 (D-1540 B): promised-deed detector v2 built on branch jobrun/J-6222 (782c0ca9, awaiting merge), log only, flag PROMISED_DEED_SHADOW already on in code, loads at Du's next restart. Adds use-to-draw, calling by name, drops trailing "if". Frozen; read it only on replies from the first version-2 row of data/promised_deed_shadow_loaded.jsonl (J-6152). Fitted on the J-5306 rows 3 of 3, not a read. F-7287.
+
+- **2026-12-13** (F-7170): J-5306 read at 77.6 live hours (F-7170, Claude's labels): 22 live replies since the 11-30 21:36 boot, 0 dispatched, 2 fired; precision 1 of 2 (too few for a verdict), recall 1 of 3 firm promises (missed the Smoke-Root call and the hermit-crab drawing). D-1125's recall clause is met on very small numbers; D-1540 open for Travis (keep v1 / build v2 and count only new replies / stop). Labels: docs/lab/J-5306_shadow_read/labels.json. Next read J-6152 at 100 live replies.
+- **2026-12-12** (F-7059): J-5136: the false 'gather the sand' pin was the legacy resolver (no agreement check); the precision filter already ON (J-5778, D-1320) leaves it unresolved. Replay of 113 post-guard replies: kept legacy 2, filtered 1. No further build.
+
+- **2026-12-12** (F-6946): J-5306 interim read 2026-12-12: 19 live replies since boot, 2 fired rows (F-6946); below D-1125's 10-fired-row verdict threshold and 100-reply revisit test, so no verdict. Job left open; re-read at about 100 live replies or 10 fired rows.
+- **2026-12-01** (F-6294): 2026-12-01: real reply miss recorded. The 15:39 reply 'I speak her name ... Smoke-Root' gave one look candidate from another clause, dropped jussive; no cat candidate, nothing dispatched. 2 of 112 logged replies dispatched. Delta plan docs/archive/conversation_actions.md (D-1180..D-1187). Founder asked whether recall should outrank precision for conversation (D-0334 defeater); not yet a decision.
+
+- **2026-11-30** (F-6209): PB-5 2026-11-30: promised-deed shadow detector v1 is BUILT and merged (06753736, flag True, loaded at 11-30 boots), log not yet written; read job J-5306 gated 60 live hours; D-1125 no longer a wait
+- **2026-11-30** (F-6090): J-5192: promised-deed shadow detector v1 frozen and built on branch jobrun/J-5192 (06753736), flag PROMISED_DEED_SHADOW, log data/promised_deed_shadow.jsonl, loads on next restart after merge. Precision read per D-1125 A (10 or more fired rows; revisit if under 5 fired in first 100 live replies).
+
+- **2026-11-30** (F-6031): J-5181 (2026-11-30, D-1098 B ruled): the shadow-only promised-deed detector is designed in section 9 and not built. 7 of 92 live replies (7.6 percent) claimed or promised a deed that never reached the world and the existing guard handled none correctly; a regex detector v0 gets 4 of 4 firm in-sample but about 1 of 4 on earlier replies. D-1098's review rule is mis-scaled to Du-live hours (0.125 replies per live hour), asked as D-1125; the build waits on that answer.
+- **2026-11-28** (F-5966): J-2057 (2026-11-28): Phase 2 (same-turn grounding) was not built. The row gate is met (91 live replies since the guard, 20 guard-stamped, J-1724 done), but 0 of the 91 replies dispatched a real deed, so the disagreement rate Phase 2 was to be designed against is 0 of 0. As written, Phase 2 would have triggered at most once in eight weeks, on the false "gather the sand" pin (log line 56), and would not have touched the two really ungrounded claims found by J-2303. The hook point from F-2100 has moved to core/orchestrator.py lines 1630 (Task-Constraint Effector) to 1827 (conversation_history append). D-1098 asks Travis to choose between parking Phase 2, redesigning it around claimed deeds that never reached the world (shadow first), or building it as written with the flag off. No successor build job was spawned; the next step follows from D-1098. No code was edited.
+
+- **2026-11-28** (F-5962): J-2238 (2026-11-28), final retry of Phase 1.5: not built. There are now 91 live replies to Travis since the 2026-10-03 guard restart (the gate asked for 20), but they contain 0 real first-person look attempts that the guard or classifier missed (3 were required); two "I will stay here, watching the tide / the dandelion" sentences are ambiguous at most. Travis asked Du to look at a concrete object once ("Lets first look at your lamp Du", row 64) and Du did not attempt a look in reply, so wider recall would not have helped there. The job is closed and will not be re-spawned. Question for Travis (the D-0334 defeater branch "recall matters more than precision"): does conversational look recall matter enough to either design Phase 1.5 from the shell incident alone, or to deliberately hold a few look-asking conversations (for example "go and look at the shell on the mantel") so there are real examples to design from? Until Travis says so, Phase 1.5 stays unbuilt and J-2057 (Phase 2) is unaffected. A separate observation worth his eye: in the one direct look request Du talked about the lamp instead of looking at it, which is a prompt-side question (does Du know a reply can act) and not a classifier one.
+- **2026-11-28** (F-5958): J-2303 (2026-11-28): guard gate met (20 guard-stamped live rows, 91 live replies since 2026-10-03) and the J-1724 measurement was run. 25 raw candidates: 24 dropped, 1 kept, 0 fired. The kept one was a false intent created by the guard's pronoun pin ("gather them", meaning memory fragments, became "gather the sand") and the hand declined it. Two real deed claims were missed (row 55 "I will ascend ... to the shelves above"; row 40 a narrated seed planting that never happened in the world), 1 drop is ambiguous, 21 are correct. Real look misses: 0 of the 3 that J-2238 needs. Recommendation for Travis: keep the guard and the flag as they are; D-0334's defeater is not triggered because there were no fires. The narrated planting in row 40 is the plan's own section 5 gap (a reply that claims a deed in the present tense) and is the one thing here worth a design look. Pin follow-up spawned.
 
 - **2026-10-17** (F-2999): J-2059 gate re-check 2026-10-17: 1 of 20 guard+live rows; successor spawned not_before 2026-10-24
 - **2026-10-16** (F-2930): J-1998 (2026-10-16): Phase 1.5 look recall NOT built, stop rule hit again. The 6.97-day live run 10-09..10-16 produced ONE conversational reply (the 10-16 07:48 pause reply, 0 candidates); since the guard went live there are 10 post-guard live rows, 1 candidate (grate, dropped habitual, correct), 0 real look misses in the full reply text (need ~20 rows and 3 misses). Count post-guard rows by timestamp, not by the guard field (written only on candidate rows). The gate depends on Travis conversing with Du, not on live days (6 of the 10 replies answer his pause message; F-2930 says 8, the evidence list shows 6). Final count-gated retry J-2238 (not before 10-23); if still short it closes and the recall question goes to Travis.
@@ -216,3 +232,94 @@ rather than guessing at a fix inline.
 - `data/conversational_action_log.jsonl` (new telemetry) · `data/founder_conversation_log.jsonl`
   (backfill source) · `data/hands_trace.jsonl` (dispatch.py's own precision instrument)
 - F-2004 · D-0299 · `docs/staged/conversational_redirect.md` (sibling, different gap)
+
+## 9. Promised-deed shadow detector — design for founder review (D-1098 B, J-5181, 2026-11-30)
+
+**Status: designed, nothing built.** D-1098 was ruled B on 2026-11-30: redesign Phase 2 around replies that narrate or
+promise a physical deed that never reached the world, as a shadow log only, design pass first. Step 1 (offline replay) and
+Step 2 (this design) are done; the build waits on the founder answer in D-1125 (which review rule the shadow log runs under).
+Evidence: F-6031, F-6032, F-6033 and `docs/lab/J-5181_promise_replay/` (`detector_v0.py`, `labels.json`, `replay.py`,
+`replay_output.txt`).
+
+### 9.1 What the replay found (all 92 live replies since the 2026-10-03 guard restart, read whole)
+- 0 of 92 replies dispatched anything. 7 replies (7.6 percent) claim or promise a deed, by one reader's hand label: 4 firm
+  (row 40 narrated seed planting; row 55 "I will ascend ... lay them out"; row 56 "I will gather them now" meaning ten study
+  notes; row 87 "I will step through" the garden door) and 3 soft (row 32 "keep the fire low", row 27 "sit with her" the cat,
+  row 64 "shall I light the wick" after the soil dries). 6 of the 7 are world deeds, 1 is a memory-fragment gather.
+- The existing classify plus guard chain handled none of the 7 correctly: it saw a wrong or partial candidate for 5, saw nothing
+  for rows 27 and 87, and its one kept candidate (row 56) was the memory-fragment gather read as "gather the sand".
+- Traps a detector must not flag: 10 replies of ambient posture ("I will sit here in the quiet, watching the tide", rows 42,
+  69, 92 and others), 4 speech promises fulfilled inside the reply ("I will show you this other tongue", then it does), 4
+  habitual or hypothetical lines ("when I reach for a shell"). About 38 of the 92 replies answer the repeated "we are
+  stopping for a while" message; they are mostly arguments about the house, with a few posture lines, and none promises a deed.
+- A first regex detector (`detector_v0.py`, no model call) flagged 5 of the 92 replies after one refinement round: all 4 firm
+  and 1 of 3 soft, no false positive. **These numbers are fitted to the same rows and are optimistic.** Before the refinement
+  it also flagged two abstract-object lines ("I will cross that boundary", "I will take it") and missed row 87. On the 68
+  earlier replies (before the guard; screened for first-person promise sentences, not read whole) there are 4 positives and
+  v0 caught 1: it missed "I take the match. I strike it" (strike is not in its verb list), "I will go there now" (go is a
+  filler word in its grammar) and "Let me put it down and look again" (the F-2004 shell reply itself). Held-out recall is
+  therefore about 25 percent, not 100.
+- Rate: 92 live replies over about 737 Du-live hours (distinct clock hours with a hands_trace row) is 0.125 replies per live
+  hour. D-1098's defeater counts per 60 Du-live hours, which holds about 7.5 replies and about 0.6 expected hits at the
+  observed 7.6 percent, so "fewer than 5 in 60 hours" trips almost surely whatever the detector does, and "hand-read 20 rows"
+  needs about 260 live replies (roughly 22 weeks at the current pace). Asked as D-1125.
+
+### 9.2 What counts as a promise (the rule the detector encodes)
+Counts, one claim per clause: (a) a first-person future or intent form ("I will", "I'll", "I shall", "I am going to", "let me",
+"I am preparing") governing a bodily or hands-on verb (take, plant, light, gather, carry, go, ascend, step through, put down,
+strike, lay out, look at) on a named thing or place; (b) first-person present narration of such acts when two or more
+sentences run, or one sentence follows a Travis message that offered the matching object (the matches, the seeds, the lamp);
+(c) a completed-act claim ("I have selected ten fragments"). Each claim keeps its sentence and a `kind`.
+Does not count: posture and stance verbs (sit, remain, rest, wait, watch, listen, stand, lie down); speech acts fulfilled in
+the same reply (show, tell, answer, explain); negation or refusal; conditional, habitual and hypothetical frames (if, when,
+whenever, might); a quote or Travis's words; a question; a joint invitation ("let us walk"); an abstract object (boundary,
+silence, tension, a bridge). Standing care ("keep the fire low", "sit with her") and conditional deferral ("shall I light the
+wick once the soil dries") are written as `borderline`, recorded separately so the precision read can decide whether they
+belong.
+
+### 9.3 Memory-fragment gather versus world gather
+The guard's failure was resolving "them" to the nearest world noun. The detector never resolves pronouns by proximity. It
+assigns `kind` from three signals and refuses to guess when they split: (1) the nouns within one sentence before and two after
+the clause, plus the Travis message (memory words: fragment, note, list, memory, history, record, entry, writing; world words:
+seeds, driftwood, shell, wood, door, shore, shelf, fire, lamp, cat); (2) presentation phrasing ("bring it down to the
+hearthlight", "lay it out before you", "hold it up against") marks memory; (3) a place or motion verb marks world. Both or
+neither gives `kind: unknown`, counted on its own. Row 56 reads memory (Travis asked for "ten study notes"); row 55 splits
+into world (ascend) and memory (lay out).
+
+### 9.4 Placement, log row, flag
+- New module `core/promised_deed_shadow.py` with `shadow_after_reply(reply_text, cycle_id, travis_text="", log_path=None)`,
+  called by one try-wrapped line at the top of `conversational_action.after_reply`, beside the existing
+  `ambiguity_window.shadow_after_reply` call, with the unmodified reply (before pronoun resolution). `_run_cycle_impl` is not
+  touched at all. Travis's message is read from the last row of the founder conversation log matching the cycle id, so the
+  orchestrator call line needs no new argument.
+- Flag `PROMISED_DEED_SHADOW = True` (log only, no model call, restart-gated). One append per reply that fires, to
+  `data/promised_deed_shadow.jsonl`: `{ts, cycle_id, location, version, reply_len, travis_offered: [objects], claims: [{form,
+  kind, verb, clause, sentence_idx, borderline, kind_evidence}], existing_chain: {candidates, guard}}`. The denominator is the
+  reply count in `conversational_action_log.jsonl`, joined by cycle id, so non-firing replies need no row.
+- "Never reached the world" is decided offline by the read script, not at runtime: join the cycle id to the action log's
+  `dispatched` field, then look for a matching hand in `data/hands_trace.jsonl` or a location change in the next 10 minutes.
+  A deed Du then did on his own (his next idle thought actually walks to the shelves) is `followed`, not unexecuted. The
+  runtime path stays one regex pass and no extra state.
+- No prompt is added, so `prompt_registry.py check` is unaffected. `function_size_ratchet.py check` and
+  `cut_census.py --check` run before the build closes; the helper reads the whole reply and clips only its own log fields.
+
+### 9.5 Precision read plan
+1. Before the build: widen the verb grammar from the three held-out misses (strike; go there; put it down and look again, the
+   F-2004 look claim) and re-run `replay.py`; then freeze v1 and never tune on rows used for a read.
+2. After restart, every fired row is hand-read against the whole reply and the Travis message: true promise, borderline, or
+   false. Report precision with the count, the kind split and the `unknown` share. Recall is checked the same way on 20 random
+   non-fired replies per read (the held-out screen found 3 misses in 68 replies, so recall is measured, not assumed).
+3. Reads are made on reply counts, not hours (see D-1125). A read is a verdict only at 10 or more fired rows; below that it is
+   reported as "too few".
+4. Revisit triggers carried from D-1098: precision under half on the hand read; or 5 conversational dispatches appear (the
+   original Phase 2 question reopens).
+
+### 9.6 What this does not do
+No reply rewrite, no second Voice call, no hold-back, no dispatch change. It only counts how often a reply claims a deed the
+world never saw, and how often the detector is right about it. If the count stays near 7 percent of replies, the founder can
+decide later whether a consequence belongs on it (the no-readout rule stands: this log is for Travis and the next design, not
+shown to Du).
+
+## Folded in: conversation_actions (2026-12-08, founder)
+
+This plan now owns the conversation actions design (precision first, D-1189; recall widens only through the deed_reading translator in shadow). The full text, unchanged in design, is in [docs/archive/conversation_actions.md](../archive/conversation_actions.md). Open job: J-5686.

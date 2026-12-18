@@ -65,12 +65,12 @@ try:
         r = rows()
         check("grade returned to caller", isinstance(g, dict) and g["grounded"] == 0.8123)
         check("no row existed when the grade was being computed", seen["rows_at_call"] == 0)
-        check("empty reference, body cut to 2400 before the grader", seen["ref"] == "" and seen["sent"] == 2400)
+        check("empty reference; body whole (`whole_text` on) or the old 2400", seen["ref"] == "" and seen["sent"] in (2400, len(body)))
         check("one row written", len(r) == 1)
         x = r[0]
         check("row fields", all(k in x for k in ("ts", "title", "topic", "words", "chars", "graded_chars", "grounded", "feedback", "fail_open")))
         check("grounded 0.812 not fail_open", x["grounded"] == 0.812 and x["fail_open"] is False)
-        check("coverage columns: chars 8999/9000, graded_chars 2000", x["chars"] == len(body) and x["graded_chars"] == 2000 and x["words"] == 1800)
+        check("coverage columns: chars 8999/9000, graded_chars as sent", x["chars"] == len(body) and x["graded_chars"] == seen["sent"] and x["words"] == 1800)
         check("feedback kept in the log only", x["feedback"].startswith("The opening part"))
 
         print("[3] fail-open and exception")

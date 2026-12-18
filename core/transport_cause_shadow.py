@@ -151,7 +151,7 @@ def evaluate_cause(line: dict, now: float) -> list:
         return out
     rate_ema, gap_ema = line.get("rate_ema"), line.get("gap_ema")
     if rate_ema and rate_ema > 0:
-        window_hours = max((gap_ema or 0.0) * tm.WINDOW_GAP_MULTIPLE, tm.MIN_WINDOW_HOURS)
+        window_hours = tm._spike_window_hours(rate_ema, gap_ema)   # J-4496: same window as the place scoring
         start = now - window_hours * 3600.0
         wn = sum(1 for t in (line.get("recent_ts") or []) if t >= start)
         ratio = (wn / window_hours) / rate_ema
@@ -182,6 +182,43 @@ def _write(rows: list) -> None:
         pass
 
 
+def _adopt_missing_causes(causes: dict, by_cause: dict, tm) -> int:
+    """J-5360 (D-1174, F-6216): a place line that exists in transport_manager state but was never observe()d
+    into this shadow (event-less novelty/drought lines, lines born before the shadow, lost shadow state) left its
+    cause with NO line, so the cause row had n_places=0 and could never fire while its places did. For every
+    cause that has place candidates but no cause line, build the line from the place line(s) in transport_manager
+    state (read-only): earliest first_ts, summed n_total, the most recent place's EMAs/last_ts/recent_ts, novelty
+    pending unless every place already consumed it, armed flags start True. Places are
+    listed with event_id None (no event existed). Returns how many causes were adopted. Never raises."""
+    n = 0
+    try:
+        lines = (tm._load_ro().get("lines") or {})
+        for ck, cands in by_cause.items():
+            if ck in causes:
+                continue
+            pls = {c.line_id: lines.get(c.line_id) for c in cands}
+            pls = {k: v for k, v in pls.items() if isinstance(v, dict)}
+            if not pls:
+                continue
+            recent = max(pls.values(), key=lambda v: v.get("last_ts") or 0.0)
+            firsts = [v["first_ts"] for v in pls.values() if v.get("first_ts") is not None]
+            causes[ck] = {
+                "first_ts": min(firsts) if firsts else recent.get("first_ts"),
+                "n_total": sum(int(v.get("n_total", 0)) for v in pls.values()),
+                "rate_ema": recent.get("rate_ema"), "gap_ema": recent.get("gap_ema"),
+                "last_instant_rate_hr": recent.get("last_instant_rate_hr"),
+                "last_ts": recent.get("last_ts"), "recent_ts": list(recent.get("recent_ts") or []),
+                "novelty_pending": any(v.get("novelty_pending") for v in pls.values()),
+                "novelty_fired": all(v.get("novelty_fired") for v in pls.values()),
+                "spike_armed": True, "drought_armed": True,   # fresh cause line starts armed (a place winner is disarmed by dispatch_tick just before this runs)
+                "places": {k: {"last_ts": v.get("last_ts"), "event_id": None} for k, v in pls.items()},
+                "event_id": None, "event_ts": None, "adopted": True}
+            n += 1
+    except Exception:
+        pass
+    return n
+
+
 def tick(place_candidates: list, threshold: float, now: Optional[float] = None) -> None:
     """Called once per dispatch_tick() with that tick's per-place Candidates (read-only use). Logs one
     'tick' summary row plus one 'cause' row per cause that has any candidate under either scoring.
@@ -196,6 +233,7 @@ def tick(place_candidates: list, threshold: float, now: Optional[float] = None) 
             for c in place_candidates or []:
                 by_cause.setdefault(cause_key(c.line_id), []).append(c)
             cause_cands: dict = {}
+            _adopt_missing_causes(causes, by_cause, _tm())   # J-5360: event-less place lines get a cause object
             for ck, line in causes.items():
                 cc = evaluate_cause(line, now)
                 if cc:
@@ -205,7 +243,9 @@ def tick(place_candidates: list, threshold: float, now: Optional[float] = None) 
             for ck in set(by_cause) | set(cause_cands):
                 line = causes.get(ck) or {}
                 cc = cause_cands.get(ck, [])
-                best = max(cc, key=lambda x: x[1], default=None)
+                # J-6154: name the best candidate that would fire (a sub-threshold drought must not label a
+                # novelty fire); when none fires, the heaviest one, as before.
+                best = max([x for x in cc if _fires(x[0], x[1], threshold)] or cc, key=lambda x: x[1], default=None)
                 cause_fire = any(_fires(k, w, threshold) for k, w in cc)
                 places = []
                 place_fire = False

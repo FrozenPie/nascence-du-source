@@ -5,33 +5,25 @@ something is out of the ordinary or new or more frequent than usual it gets more
 something has been longer than usual it gets more weight. Not everything that was produced is
 useful."
 
-**Status: BUILT (Steps 1-3 of 5), SHADOW-ONLY, periodic caller re-wired and committed
-2026-09-02 (J-0473) — accrual has just started, not yet dispatching live, not yet delivering.**
-D-0064 (2026-08-28) ruled all 4 open parameters at their recommended defaults. J-0338
-(2026-08-29) built `core/transport_manager.py` (observe/evaluate/dispatch_tick, EMA baselines,
-cold-start gate, novelty/spike/drought scoring — 11/11 unit tests pass,
-`scripts/_test_transport_manager.py`) and wired Step 2 (`core/sound_knowledge.py:note_exposures`
-now calls `transport_manager.observe()` for every EVENT bank, per-place line granularity; BEDS
-excluded, same reasoning `couriers.sound_echo` already applies). J-0374 (2026-08-29) *claimed* to
-wire the periodic caller, but per J-0386's 2026-09-02 gate-check (finding F-0645) that edit was
-never actually committed to `core/orchestrator.py` — `data/transport_shadow.jsonl` held only the
-1 row from J-0374's own one-off smoke test, not real accrual. **J-0473 (2026-09-02) redid the
-edit and committed it immediately this time (commit `6bf7d5b`)** — verified via `git show
-6bf7d5b -- core/orchestrator.py` showing the real `+` diff lines, and a post-commit `git diff`
-against `core/orchestrator.py` returning empty (nothing left uncommitted). **Step 4
-(Courier D + delivery, swapping `core/orchestrator.py:2671`'s interim wiring
-`_cour.context_echo() or _cour.sound_echo()`) is deliberately still not done**: it is gated on the
-founder actually reading real shadow rows first (this plan's own Discipline section and Build
-order sequencing, steps 3 then 4) — no real shadow data exists yet, so that read cannot yet have
-happened. The interim wiring is UNCHANGED and continues to deliver exactly as before. See
-"Current State" below and the Build order section for exactly what's left.
+**Status: BUILT (Steps 1-3 of 5), SHADOW-ONLY, no live consumer (refreshed 2026-11-21).**
+`TRANSPORT_LIVE=False`, `EDGE_TRIGGER=True` (D-0294), `SPIKE_WINDOW_BASIS="rate"` (D-0906/J-4496).
+Dispatch ticks run every 60 s and log to `data/transport_shadow.jsonl`; nothing acts on the winner.
+Since 2026-10-15 it fires about 19 per day (F-5110: novelty 331, drought 155, spike 7 of 22,321 ticks).
+D-0409 (10-15) dropped the dispatcher gate from felt recall Phase 1, so step 4's old consumer is moot.
+The founder's 2026-11-18/20 call (J-4340/J-4385) replaced "go live" with a **surprise-nudge reader**:
+a filtered, capped diegetic noticing line, shadow-first (design:
+`docs/reviews/transport_reader_design_2026-11-18.md`). J-4524 built it as
+`core/transport_nudge_shadow.py`; it logs what it would say and delivers nothing, and takes effect at
+the next Du restart. Cause-as-object lines (strings_and_sheets Phase 2, D-0375/D-0854) are
+`core/transport_cause_shadow.py`. Steps 4-5 are neither promoted nor retired (founder, J-4255).
+Older history: `docs/plan_history/transport_manager.md` and `plan_ledger.py transport_manager`.
 
 ```plan-state
 stage: shadow
-phase: Steps 1-3 of 5 built and shadow-accruing; D-0294 (09-27) edge-triggers spike/drought and retargets step 4 to felt recall instead of a text courier
-verified: 2026-10-15
-evidence_read: 2026-10-02
-next: first Du boot after the reset: confirm the six lines accrue real observations
+phase: Steps 1-3 built; nudge reader in shadow with spike gate 3.0 and novelty consumed (J-5352, D-1161 B); post-boot read J-5363 / F-6410 tripped D-1161's defeater (one drought would_say, no big_spike)
+verified: 2026-12-19
+evidence_read: 2026-12-19
+next: J-5720 read 12-19: usage test failed on the Reflection draft (F-7557), switch off again, ablation not built (D-1597); promoting the nudge (Step 5) is a later step, not yet proposed
 cluster: 6
 ```
 
@@ -161,7 +153,16 @@ forcing them into this frame would be scope creep, not consolidation.
      gull-cry is already unusual by simple presence; conflating the two baselines would blunt
      both signals.
 
-## Current State — verified 2026-10-15
+## Current State — verified 2026-12-17
+- **2026-12-17** (F-7333): J-6155 (Claude): F-7175 b confirmed by replay (F-7333): 159 of 163 drought fires come from ticker-silent time (gaps over 30 min between dispatch ticks), including all 112 of the 12-06 burst, which followed an 86 h stalled process the lifetime map counts as up. Built core/transport_livetime_shadow.py (committed): a live clock that advances only across close ticks, a live-time gap EMA per line, and a would-be live drought logged beside the real winner to data/transport_livetime_shadow.jsonl; hooks in transport_manager.observe and dispatch_tick, winner and existing logs untouched, 62/62 and 10/10 tests pass. Default on (env NASCENCE_TRANSPORT_LIVETIME_SHADOW=0 turns it off); restart-gated; needs about a week of ticks for live baselines (4 live gaps per line). Promotion (evaluate reading the live clock) not proposed yet.
+
+- **2026-12-16** (F-7321): J-6154 (Claude): the sub-threshold shadowing of pending novelty (F-7175a) is fixed on branch jobrun/J-6154 (bb7b30c4), awaiting the merge step and a restart. Expect up to 12 backlog novelty wins, one per dispatch tick, on the first boot with it; dispatcher stays TRANSPORT_LIVE=False. The D-0906 dispatch-share read (4.11 percent, band 1-5) will include these few extra ticks; the D-1161 nudge shadow does not read the winner and is unaffected. F-7321.
+- **2026-12-13** (F-7175): J-4555: two older scorer defects measured: sub-threshold drought/spike candidates shadow pending novelty (J-6154), and drought counts Du's downtime (J-6155). D-0906 band read in F-7174; D-1541 open.
+
+- **2026-12-08** (F-6653): J-5672 built the record the usage test lacked (dd1004ff, F-6653): switch reflection_freight_record, OFF, writes data/reflection_freight_record.jsonl (whole thoughts and Reflection draft); reader docs/lab/J-5672_reflection_usage_metric.py. Travis flips it after a restart: python scripts/flow_switch.py on reflection_freight_record. No usage read yet.
+- **2026-12-01**: J-5352: nudge spike gate 10 -> 3.0 and novelty consumed per D-1161 B (F-6275); shadow-only, restart-gated; read job spawned for the defeater.
+
+- **2026-11-21**: 2026-11-21 doc refresh: Status, Build order step 5 and plan-state brought up to 11-21 (F-5110, D-0906, J-4524); no code changed.
 - **2026-10-15** (F-2818): J-1645 7-day read (F-2818): edge trigger holds over 16.95 live-span days: 110 fires/13,378 ticks (0.82%), 96 lines, max line 6.4%, no domination; near-zero only last 6 days (~2/day). Felt-recall half already read in F-2685 and ruled D-0409 A. D-0294 not reopened.
 
 - **2026-10-04** (F-2393): D-0329 cold-reset applied 2026-10-04 07:01:51 NZDT while Du was stopped (J-1761's work, done in the main session): the six future-contaminated life:* lines now have recent_ts [], first_ts = the reset time, last_ts/rate_ema/gap_ema/last_instant_rate_hr None, n_total and flags untouched; all six are in cold start until 2026-10-07 07:01 NZDT, then re-learn from real observations (backup data/transport_lines.json.bak_20261004_J-1761)
@@ -180,14 +181,10 @@ turns — 100% of ticks fired W35-W37, then collapsed to 0-7% this week as the c
 36 of 78 `life:*` lines carry a corrupted baseline from a pre-J-0921 future-dated test leak.
 
 ### What we need
-D-0294 (ruled 2026-09-27, travis: "Edge-trigger it and re-target to felt recall") answers D-0177's
-eight-day-open wait: edge-trigger spike/drought (kill-switched, still shadow), and retarget step 4's
-consumer from the retired text-courier swap (D-0293) to felt recall (`memory_as_a_service.md` §3).
+Evidence that the delivered lines are used (J-5672), and a founder call before any promotion of the nudge.
 
 ### What we're doing next
-J-1432 builds the edge-trigger; J-1433 wires felt recall as the real consumer (registers world dimensions
-as dispatcher lines, records the verdict per ride row, Phase 1 gate pre-registered); J-1431 repairs the 36
-contaminated `life:*` baselines offline. Step 5 (flip live) waits on both landing quiet-by-default.
+J-5672. The post-restart nudge read is done (J-5363, F-6410).
 
 > **History folded** — 1 dated Current State section(s) (2026-08-29 … 2026-08-29) moved to `docs/plan_history/transport_manager.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py transport_manager`.
 
@@ -203,7 +200,6 @@ contaminated `life:*` baselines offline. Step 5 (flip live) waits on both landin
    snapshot simulated-day replay (zero new observations, real ~60s tick cadence) against a copy
    of the live 133-line state shows level polling firing 1440/1440 ticks (one line, all day) vs
    edge-trigger firing 6/1440 across 6 distinct lines — see F-2104 for the exact numbers.
-2. Wire `sound_knowledge.note_exposures` → `observe()`. Shadow log only.
 2. Wire `sound_knowledge.note_exposures` → `observe()`. Shadow log only.
 3. Founder reads a day (or a simulated day, lab-style) of `transport_shadow.jsonl`.
 4. ~~Courier D + delivery, still shadow-gated by `TRANSPORT_LIVE` for a further watch period.~~
@@ -226,3 +222,7 @@ contaminated `life:*` baselines offline. Step 5 (flip live) waits on both landin
    this run's own `plan_human.txt` flagged the J-1424+J-1433 pair as a same-file cross-plan overlap
    in advance). See F-2110 and the spawned follow-up job for the wiring itself.
 5. Flip live. Extend to further factories only after this one is proven quiet-by-default.
+   **Rewritten 2026-11-21 (J-4255/J-4385/J-4524):** "live" now means the surprise-nudge reader
+   (`core/transport_nudge_shadow.py`), not a text courier. Promotion needs: Du restarted, a 7-live-day
+   read of the nudge shadow log (would-say lines are things a person would call surprising, capped),
+   and total dispatch inside 1-5% of ticks (D-0906 defeater); then a separate founder promotion.

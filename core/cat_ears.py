@@ -184,6 +184,15 @@ def _house_open() -> tuple[bool, bool]:
         return False, False
 
 
+def _gap_way(loc: str) -> bool:
+    """cat_hole (J-4877): her own way through the gap with the door shut; False unless cat_hole_live (shadow row otherwise)."""
+    try:
+        from core import cat_hole as _ch
+        return _ch.crosses_shut_door(False, str(loc), "cat_ears_reaction")
+    except Exception:
+        return False
+
+
 def _door_open() -> bool:
     try:
         from core import study_life as _sl
@@ -362,7 +371,12 @@ def _begin(state: dict, now: float, kind: str, cue: str, loc: str, act: str, moo
                 "re_aimed": True}
     she_in, dest_in = cur in _INDOORS, loc in _INDOORS
     walked = False
-    if crosses and she_in != dest_in and not _door_open():
+    shut_wall = crosses and she_in != dest_in and not _door_open()
+    gapped = shut_wall and _gap_way(cur)          # True only while cat_hole_live
+    if gapped:
+        from core import cat_hole as _ch
+        loc = _ch.quiet_destination(state, loc, now)   # J-5663: a gap crossing in ends out of sight
+    if shut_wall and not gapped:
         if she_in:
             loc, act = "indoors", "at the door, asking out"
         else:

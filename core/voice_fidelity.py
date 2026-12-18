@@ -112,14 +112,24 @@ def families_differ() -> bool:
         return False
 
 
+def _flow_cut(text, n, site):
+    """Factory flow M7 (`whole_text`, lane W3): the old `text[:n]` while the switch is off, the whole text when on.
+    Local import; a missing or broken helper falls back to the old slice."""
+    try:
+        from core import flow_switch as _fs
+        return _fs.legacy_cut(text, n, site)
+    except Exception:
+        return text[:n]
+
+
 def build_user(synthesis: str, reply: str, raw_input: str = "") -> str:
     """The judge's user prompt. Pure. Texts are capped so a long reply cannot blow the hub's context."""
     parts = []
     if raw_input:
         parts.append("WHAT WAS SAID TO THE SPEAKER (context only; answering it is not an addition):\n"
-                     + str(raw_input)[:_RAW_CAP])
-    parts.append("SYNTHESIS:\n" + str(synthesis)[:_SYNTH_CAP])
-    parts.append("REPLY:\n" + str(reply)[:_REPLY_CAP])
+                     + _flow_cut(str(raw_input), _RAW_CAP, "voice_fidelity.raw_input"))
+    parts.append("SYNTHESIS:\n" + _flow_cut(str(synthesis), _SYNTH_CAP, "voice_fidelity.synthesis"))
+    parts.append("REPLY:\n" + _flow_cut(str(reply), _REPLY_CAP, "voice_fidelity.reply"))
     parts.append("What does the REPLY add (claim, commitment, question) that the SYNTHESIS does not say?")
     return "\n\n".join(parts)
 
@@ -248,6 +258,12 @@ def schedule(*, synthesis: str, reply: str, raw_input: str = "", input_type: str
             return None
         synthesis, reply = str(synthesis or "").strip(), str(reply or "").strip()
         if len(synthesis) < 20 or not reply:
+            return None
+        from core import unread_judges
+        if unread_judges.off("voice_fidelity"):      # nothing reads the verdict: save the input, call no model
+            unread_judges.save("voice_fidelity", {"flags": JUDGE_SYSTEM}, build_user(synthesis, reply, str(raw_input or "")),
+                               {"synthesis": synthesis, "reply": reply, "raw_input": str(raw_input or ""),
+                                "input_type": str(input_type or ""), "cycle_id": str(cycle_id or "")})
             return None
         if not families_differ():
             return None

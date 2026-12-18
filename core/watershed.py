@@ -267,7 +267,7 @@ def _observe_locked(thought, vec, now, cycle_id, day0, _cooldown, fragment_id=""
         recent = best.get("recent_vecs", [])
         recent.append(vec.tolist() if hasattr(vec, "tolist") else list(vec))
         best["recent_vecs"] = recent[-RECENT_VECS_KEEP:]
-        best.setdefault("sample_thoughts", []).append(_cut_words(thought, 400))
+        best.setdefault("sample_thoughts", []).append(thought)
         best["sample_thoughts"] = best["sample_thoughts"][-SAMPLE_KEEP:]   # J-3806: was [-BIRTH_N:] (6); the claim test needs more than the last six
         # J-3876: parallel id list, trimmed in step. Old state files lack it (setdefault) so it may be shorter than
         # sample_thoughts; refs align from the TAIL (sample_refs[-k] is sample_thoughts[-k]).
@@ -293,7 +293,7 @@ def _observe_locked(thought, vec, now, cycle_id, day0, _cooldown, fragment_id=""
     new_c = {"id": uuid.uuid4().hex[:10], "centroid": vec.tolist() if hasattr(vec, "tolist") else list(vec),
               "n": 1, "days": [_day_bucket(now, day0)], "first_ts": now, "last_ts": now,
               "recent_vecs": [vec.tolist() if hasattr(vec, "tolist") else list(vec)],
-              "sample_thoughts": [_cut_words(thought, 400)],
+              "sample_thoughts": [thought],
               "sample_refs": [_member_ref(thought, now, cycle_id, fragment_id)], "born": False}
     cands.append(new_c)
     state["candidates"] = cands

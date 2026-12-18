@@ -29,7 +29,8 @@ CANARY = [LIVE / "data" / "memory" / "nascence.db", LEDGER, FELT]
 WC = 0.15
 CLK_CAP_DAYS = 60.0
 MIN_UNITS = 40
-GSUB = ["G", "G_distilled_from", "G_relates_to", "G_duplicate_of"]
+GSUB = ["G", "G_distilled_from", "G_relates_to", "G_duplicate_of", "G_idslot_descend"]
+IDSLOT_GRP = "G_idslot_descend"   # J-4475: similarity-free population from the J-2654 provenance (id_slots/descend_parent)
 GROUPS = ["monologue", "wandering", "curiosity", "follow", "pursuits", "dream", "grand_work", "recall_act",
           "study_note", "essay"]
 
@@ -63,6 +64,7 @@ def read_ledger(C, v1):
         if isinstance(src, str) and src.endswith("_shadow"):
             continue
         ids = list(dict.fromkeys(x for x in (r.get("ids") or []) if x))
+        _idslot_note(r, C, partners, census)
         all_ids.update(ids)
         if ids:
             rows_ts.append((float(r.get("ts") or 0.0), src, ids))
@@ -99,6 +101,29 @@ def read_ledger(C, v1):
                         partners[a]["G_" + lt].add(b)
                         cs["G_pairs_cohort_" + lt] += 1
     return census, partners, rows_ts, all_ids
+
+
+def _idslot_note(r, C, partners, census):
+    """J-4475: id_slots/descend_parent mode. A row with descend_parent P carries per-id delivering slots parallel to
+    `ids`; ids whose slots are exactly ["auto_descend"] were reached by the lattice descend walk from P (no embedding
+    similarity in the pick). Unit = distinct descend_parent; partners of P = those auto_descend children.
+    (Rows are matched on the raw ids list, so slots stay parallel; ledger cap is 8 slots.)"""
+    dp, slots, raw = r.get("descend_parent"), r.get("id_slots"), r.get("ids") or []
+    if not dp or not isinstance(slots, list) or len(slots) != len(raw):
+        return
+    cs = census[IDSLOT_GRP]
+    cs["rows"] += 1
+    kids = [i for i, sl in zip(raw, slots) if i and i != dp and list(sl or []) == ["auto_descend"]]
+    cs["rows_with_kids"] += int(bool(kids))
+    if dp not in C.id2i:
+        cs["parent_not_in_cohort"] += 1
+        return
+    for k in kids:
+        if k in C.id2i:
+            partners[dp][IDSLOT_GRP].add(k)
+            cs["G_pairs_cohort"] += 1
+        else:
+            cs["kid_not_in_cohort"] += 1
 
 
 # ------------------------------------------------------------------------------ metrics
@@ -216,9 +241,9 @@ def run_m(v1, C, grp, rng, nm, reps, cond, log):
     return r
 
 
-def wsem_census(v1, C, rng, nm, log):
+def wsem_census(v1, C, rng, nm, log, only=None):
     out = {}
-    for grp in GROUPS + GSUB:
+    for grp in (only or GROUPS + GSUB):
         units, ncand = build_units(v1, C, grp, rng, nm, None)
         if not units:
             out[grp] = {"n_candidates": ncand, "n_units": 0}
@@ -292,6 +317,10 @@ def main():
     ap.add_argument("--nm", type=int, default=250)
     ap.add_argument("--reps", type=int, default=20)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--id-slots", action="store_true",
+                    help="J-4475: run ONLY the id_slots/descend_parent population (G_idslot_descend), skip other groups")
+    ap.add_argument("--admit-cold", action="store_true",
+                    help="J-4615: with --id-slots only, include cold=1 fragments in the cohort (read-only; default cohort unchanged)")
     ap.add_argument("--seed", type=int, default=20261031)
     a = ap.parse_args()
     import lab_geometric_perturbation_sweep as v1
@@ -300,7 +329,8 @@ def main():
     rng = np.random.default_rng(a.seed)
     canary_before = {str(p): (os.path.getsize(p), os.path.getmtime(p)) for p in CANARY}
     t0 = time.time()
-    C = v1.load_cohort()
+    assert not a.admit_cold or a.id_slots, "--admit-cold requires --id-slots"
+    C = v1.load_cohort(include_cold=bool(a.admit_cold))
     census, partners, rows_ts, all_ids = read_ledger(C, v1)
     C.partners = partners
     log(f"cohort n={C.n}; ledger read {time.time()-t0:.0f}s")
@@ -308,10 +338,16 @@ def main():
     reps = 3 if a.smoke else a.reps
     out = {"seed": a.seed, "cohort_n": C.n, "bin_w": v1.BIN_W, "wc": WC, "clk_cap_days": CLK_CAP_DAYS,
            "census": {g: dict(c) for g, c in census.items()},
-           "partner_queries": {g: sum(1 for x in partners.values() if x.get(g)) for g in GROUPS + GSUB}}
-    out["wsem_census"] = wsem_census(v1, C, rng, nm, log)
-    targets = ["G", "G_distilled_from", "G_relates_to"] + [g for g, r in out["wsem_census"].items()
-                       if g in GROUPS and r.get("n_units", 0) >= MIN_UNITS and r.get("W_sem", 1.0) <= 0.75]
+           "partner_queries": {g: sum(1 for x in partners.values() if x.get(g)) for g in GROUPS + GSUB + [IDSLOT_GRP]}}
+    if a.id_slots:
+        out["idslot_mode"] = True
+        out["admit_cold"] = bool(a.admit_cold)
+    out["wsem_census"] = wsem_census(v1, C, rng, nm, log, [IDSLOT_GRP] if a.id_slots else None)
+    if a.id_slots:
+        targets = [IDSLOT_GRP] if out["wsem_census"][IDSLOT_GRP].get("n_units", 0) else []
+    else:
+        targets = ["G", "G_distilled_from", "G_relates_to"] + [g for g, r in out["wsem_census"].items()
+                         if g in GROUPS and r.get("n_units", 0) >= MIN_UNITS and r.get("W_sem", 1.0) <= 0.75]
     out["targets"] = targets
     out["M2"] = {}
     for g in targets:

@@ -97,13 +97,23 @@ def is_post_fix(r: dict) -> bool:
         return False
 
 
-def items(limit: int, controls_every: int, post_fix_only: bool = True) -> list[dict]:
-    done = {r.get("row_id") for r in _read(VERDICTS) if r.get("row_id")}
+def items(limit: int, controls_every: int, post_fix_only: bool = True, sample: int = 0) -> list[dict]:
+    # J-4581: a row counts as done only if ALL THREE verdicts came back; an 'unavailable' (timeout) row is retried.
+    # (The first concurrency-6 run timed out ~95% of calls against the serialising hubs and would otherwise have
+    # marked every row done with null verdicts.)
+    done = {r.get("row_id") for r in _read(VERDICTS)
+            if r.get("row_id") and all(r.get(k) is not None for k in _KEYS)}
     rows = [r for r in _read(SHADOW) if r.get("row_id") and r.get("row_id") not in done and "twin" in r]
     if post_fix_only:
         rows = [r for r in rows if is_post_fix(r)]
     rows = [r for r in rows if (r["twin"].get("kind") != "silent")]   # silent has no words to judge
-    rows = rows[:limit]
+    if sample and len(rows) > sample:
+        # J-4581: pre-registered deterministic sample = evenly strided over ALL eligible rows (spans the whole
+        # post-fix window, no cherry-picking); a re-run continues with fresh rows because judged ids are excluded.
+        stride = len(rows) / sample
+        rows = [rows[int(i * stride)] for i in range(sample)]
+    else:
+        rows = rows[:limit]
     out = [{"row_id": r["row_id"], "control": None, "expect": None, "seed": r.get("seed", ""),
             "words": r["twin"].get("words", "")} for r in rows]
     ctl = list(CONTROLS)
@@ -121,7 +131,7 @@ async def judge_one(it: dict) -> dict:
     from core import judge_panel
     res = {"ts": round(time.time(), 1), "row_id": it["row_id"], "control": it["control"], "expect": it["expect"]}
     for k in _KEYS:
-        d = await judge_panel.rule_detail(_SYS[k], _USER.format(seed=it["seed"][-1200:], words=it["words"]), k,
+        d = await judge_panel.rule_detail(_SYS[k], _USER.format(seed=it["seed"], words=it["words"]), k,
                                           context="condensed_thought", node="condensed_thought_judge")
         res[k] = d.get("verdict")
         res[k + "_how"] = d.get("how")
@@ -132,10 +142,12 @@ async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=100)
     ap.add_argument("--controls-every", type=int, default=10)
+    ap.add_argument("--sample", type=int, default=0, help="J-4581: judge an evenly-strided sample of N eligible rows")
+    ap.add_argument("--concurrency", type=int, default=1, help="J-4581: parallel judge_one calls (semaphore)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--include-pre-fix", action="store_true", help="also judge v1 (pre-D-0633) rows; history only")
     a = ap.parse_args()
-    its = items(a.limit, a.controls_every, post_fix_only=not a.include_pre_fix)
+    its = items(a.limit, a.controls_every, post_fix_only=not a.include_pre_fix, sample=a.sample)
     if not any(not i["control"] for i in its):
         print("no post-fix (twin_v >= 2) rows to judge yet; nothing sent (controls are not run on an empty stream)")
         return
@@ -145,12 +157,36 @@ async def main() -> None:
             print(json.dumps({k: it[k] for k in ("row_id", "control", "words")}, ensure_ascii=False))
         return
     from core import shadow_log
-    for it in its:
-        r = await judge_one(it)
-        shadow_log.append(VERDICTS, r)
-        print(json.dumps({k: r.get(k) for k in ("row_id", "control", *_KEYS)}, ensure_ascii=False))
-        await asyncio.sleep(1.0)
+    # J-4581 preflight: the judge hubs must answer before anything is queued (a wedged hub otherwise eats the whole run).
+    import urllib.request
+    from core import judge_panel as _jp
+    for name, url in (("JUDGE_1", _jp.JUDGE_1), ("JUDGE_2", _jp.JUDGE_2)):
+        try:
+            urllib.request.urlopen(url + "/api/ps", timeout=8).read()
+        except Exception as e:
+            print(f"preflight: {name} {url} not answering ({e!r}); nothing sent")
+            return
+    sem = asyncio.Semaphore(max(1, a.concurrency))
+    state = {"dead": 0, "stop": False}
 
+    async def _work(it: dict) -> None:
+        async with sem:
+            if state["stop"]:
+                return
+            try:
+                r = await judge_one(it)
+            except Exception as e:   # one bad item must not kill the run
+                print(json.dumps({"row_id": it["row_id"], "error": repr(e)[:200]}))
+                return
+            shadow_log.append(VERDICTS, r)
+            print(json.dumps({k: r.get(k) for k in ("row_id", "control", *_KEYS)}, ensure_ascii=False), flush=True)
+            # circuit breaker: 6 consecutive items with every verdict null = hubs are down/saturated; stop, do not pile up
+            state["dead"] = state["dead"] + 1 if all(r.get(k) is None for k in _KEYS) else 0
+            if state["dead"] >= 6:
+                state["stop"] = True
+                print("circuit breaker: 6 consecutive all-unavailable items; stopping", flush=True)
+
+    await asyncio.gather(*[_work(it) for it in its])
 
 if __name__ == "__main__":
     asyncio.run(main())

@@ -100,6 +100,10 @@ import threading
 import unicodedata
 from pathlib import Path
 
+from core import peer_letter_outcome as _outcome
+from core.text_clip import clip_sentence
+from core import dreamer_engine as _dreamer
+
 logger = logging.getLogger("nascence.peers")
 _CORR_DIR = Path(__file__).parent.parent / "data" / "Correspondence"
 _DELIVER_MIN_GAP_H = 20      # legacy single-peer gap (per-peer gap_days now governs; see PERSONAS)
@@ -107,7 +111,9 @@ _GLOBAL_MIN_GAP_H = 10       # no two letters from ANYONE within ~10h, so seven 
 
 _LOCAL = "http://127.0.0.1:11433"          # legacy; per-voice hub URLs below (2026-08-15 split)
 _HUB_MISTRAL = "http://127.0.0.1:11442"    # yi:34b hub since 08-16 (name is legacy) - Darwin, Keats, Lovelace
-_HUB_LLAMA   = "http://127.0.0.1:11439"    # judge-1 hub - Twain, Shackleton, and (since D-0654, 2026-11-05)
+_HUB_MISTRAL_MODEL = _dreamer.model_tag()   # D-1462: Gemma-4-26B-A4B or yi (core/dreamer_engine.py)
+_HUB_LLAMA_MODEL = _dreamer.judge1_model()   # D-1463: Twain, Shackleton, Marcus, Smith
+_HUB_LLAMA   = _dreamer.judge1_url()       # D-1463: the 26B on :11442, or the old judge-1 hub :11439 - Twain, Shackleton, and (since D-0654, 2026-11-05)
                                            # Marcus, Smith. NOTE 2026-08-20: the
                                            # full shuffle re-seated this hub to gemma4:12b, so these two
                                            # voices changed model with it (author fitness went UP:
@@ -440,15 +446,15 @@ SMITH_SYS = (
 # build) means unchanged shipped behaviour — company-only, exactly as before. Darwin is hard-exempted in
 # _choose_stance() regardless (§10). See decide:D-0036 for which persona(s) actually opt in.
 PERSONAS = {
-    "darwin":     {"name": "Charles Darwin",    "model": "yi:34b-v1.5",   "num_gpu": 0, "gap_days": 1.5, "url": _HUB_MISTRAL, "system": DARWIN_SYS},
-    "keats":      {"name": "John Keats",        "model": "yi:34b-v1.5",   "num_gpu": 0, "gap_days": 5.0, "url": _HUB_MISTRAL, "system": KEATS_SYS},
+    "darwin":     {"name": "Charles Darwin",    "model": _HUB_MISTRAL_MODEL,   "num_gpu": 0, "gap_days": 1.5, "url": _HUB_MISTRAL, "system": DARWIN_SYS},
+    "keats":      {"name": "John Keats",        "model": _HUB_MISTRAL_MODEL,   "num_gpu": 0, "gap_days": 5.0, "url": _HUB_MISTRAL, "system": KEATS_SYS},
     # 2026-10-02 (F-2240/J-1669): "model" string corrected -- was still "llama3.1:8b" though
     # _HUB_LLAMA (:11439) has served gemma4:12b since the 2026-08-20 full shuffle (see the
     # _HUB_LLAMA comment above). Cosmetic-only fix: llama-server ignores this field (served GGUF
     # wins regardless -- model_client.py's own documented contract), so no behavior changes.
-    "twain":      {"name": "Mark Twain",        "model": "gemma4:12b",        "num_gpu": 0, "gap_days": 4.0, "url": _HUB_LLAMA, "system": TWAIN_SYS},
-    "shackleton": {"name": "Ernest Shackleton", "model": "gemma4:12b",        "num_gpu": 0, "gap_days": 6.0, "url": _HUB_LLAMA, "system": SHACKLETON_SYS},
-    "lovelace":   {"name": "Ada Lovelace",      "model": "yi:34b-v1.5",   "num_gpu": 0, "gap_days": 6.0, "url": _HUB_MISTRAL, "system": LOVELACE_SYS},
+    "twain":      {"name": "Mark Twain",        "model": _HUB_LLAMA_MODEL,    "num_gpu": 0, "gap_days": 4.0, "url": _HUB_LLAMA, "system": TWAIN_SYS},
+    "shackleton": {"name": "Ernest Shackleton", "model": _HUB_LLAMA_MODEL,    "num_gpu": 0, "gap_days": 6.0, "url": _HUB_LLAMA, "system": SHACKLETON_SYS},
+    "lovelace":   {"name": "Ada Lovelace",      "model": _HUB_MISTRAL_MODEL,   "num_gpu": 0, "gap_days": 6.0, "url": _HUB_MISTRAL, "system": LOVELACE_SYS},
     # stance_weights activated 2026-08-24 (J-0213, decide:D-0036 -- "Activate B5-B stance property on
     # marcus first"). Weights grounded in his actual 4-letter correspondence history (data/Correspondence/
     # marcus/thread.jsonl, read in full before choosing): all 4 of his letters to date are pure company --
@@ -466,10 +472,10 @@ PERSONAS = {
     # voice of Twain and Shackleton, the two that read as distinct and grounded). stance_weights and the stance
     # experiment are UNCHANGED (D-0654 keeps them; D-0207's gate is read by hand, D-0597). Restart-gated: PERSONAS
     # is read at import. Check after a month: Smith's copy rate (was 31 percent on falcon3).
-    "marcus":     {"name": "Marcus Aurelius",   "model": "gemma4:12b","num_gpu": 0, "gap_days": 8.0, "url": _HUB_LLAMA, "system": MARCUS_SYS,
+    "marcus":     {"name": "Marcus Aurelius",   "model": _HUB_LLAMA_MODEL, "num_gpu": 0, "gap_days": 8.0, "url": _HUB_LLAMA, "system": MARCUS_SYS,
                    "stance_weights": {"challenge": 0.20, "company": 0.35, "mixed": 0.45}},
-    "smith":      {"name": "John Smith",        "model": "gemma4:12b","num_gpu": 0, "gap_days": 3.0, "url": _HUB_LLAMA, "system": SMITH_SYS},
-    "buddha":     {"name": "Buddha",            "model": "yi:34b-v1.5",   "num_gpu": 0, "gap_days": 7.0, "url": _HUB_MISTRAL, "system": BUDDHA_SYS},
+    "smith":      {"name": "John Smith",        "model": _HUB_LLAMA_MODEL, "num_gpu": 0, "gap_days": 3.0, "url": _HUB_LLAMA, "system": SMITH_SYS},
+    "buddha":     {"name": "Buddha",            "model": _HUB_MISTRAL_MODEL,   "num_gpu": 0, "gap_days": 7.0, "url": _HUB_MISTRAL, "system": BUDDHA_SYS},
 }
 
 _STANCES = ("challenge", "company", "mixed")
@@ -532,10 +538,10 @@ def _choose_stance(persona: str) -> str | None:
 
 # J-2980 (F-3665): P-0083 recycled its own earlier letters whenever Du had not replied (copied-sentence share
 # 20.4 % when the last row was the persona's own letter, 38.5 % with no Du row in the 4-row context, 2.6 % when
-# answering a reply). With no reply to answer the thread block now shows only the persona's LAST letter, capped,
-# and the user prompt asks for something new. Persona system prompts are untouched.
-_NO_REPLY_LETTER_CAP = 600
-_NO_REPLY_THREAD_LABEL = "Your latest letter to him, shortened (he has not written back since):"
+# answering a reply). With no reply to answer the thread block shows only the persona's LAST letter, and the user
+# prompt asks for something new. Persona system prompts are untouched. J-5647 (F-6570): that letter was cut at 600
+# chars; it is now pasted whole (text a model reads is never cut). All of this is the `whole_text`-off path.
+_NO_REPLY_THREAD_LABEL = "Your latest letter to him (he has not written back since):"
 _NO_REPLY_LINE = ("Do not repeat anything you have already written to him; tell him something new from your "
                   "own world.")
 
@@ -543,12 +549,15 @@ _NO_REPLY_LINE = ("Do not repeat anything you have already written to him; tell 
 def _build_user(thread: str, du_context: str, reply_to: str, stance: str | None = None,
                 no_reply: bool = False) -> str:
     """`no_reply` (J-2980, F-3665): True only when deliver_daily is writing with NO fresh reply from him to answer
-    (the last thread row is the persona's own letter). It relabels the shortened thread and adds one plain line
+    (the last thread row is the persona's own letter). It relabels the thread and adds one plain line
     asking for something new; default False leaves the prompt byte-for-byte as before."""
+    from core import peer_letter_notes as _notes
     parts = []
     if du_context:
         parts.append("What you know of your friend 渡's world just now:\n" + du_context.strip())
-    if thread and no_reply:
+    if _notes.is_block(thread):                    # J-5631: it carries its own heading
+        parts.append(thread.strip())
+    elif thread and no_reply and not _flow_on("whole_text"):   # factory flow M7 (C-100): on = the thread is whole, so the plain label below is the true one
         parts.append(_NO_REPLY_THREAD_LABEL + "\n" + thread.strip())
     elif thread:
         parts.append("Your correspondence so far (oldest first, most recent last):\n" + thread.strip())
@@ -754,6 +763,16 @@ def _thread_path(persona: str) -> Path:
     return _CORR_DIR / persona / "thread.jsonl"
 
 
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read (core.flow_switch), at use time. Any failure = off = today's behaviour."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception as exc:
+        logger.debug("[peers] flow switch %s unreadable (off): %s", name, exc)
+        return False
+
+
 def _read_thread(persona: str) -> list[dict]:
     try:
         return [json.loads(l) for l in _thread_path(persona).read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -787,6 +806,7 @@ def _append_thread(persona: str, frm: str, text: str, stance: str | None = None,
         row = {"from": frm, "text": text, "ts": time.time()}
         if route in ("reply", "first"):
             row["route"] = route
+        from core import source_record as _srec; _srec.stamp(row, text)   # D-1467: which model wrote it
         if stance:
             row["stance"] = stance
         if stance_honoured is not None:
@@ -800,6 +820,32 @@ def _append_thread(persona: str, frm: str, text: str, stance: str | None = None,
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     except Exception as exc:
         logger.debug("[peers] thread append failed (non-fatal): %s", exc)
+
+
+def letter_row(who: str, text: str) -> dict:
+    """The thread row of this friend's letter (`who` = key or name), {} if not found. Read-only, never raises."""
+    try:
+        key = who if who in PERSONAS else next((k for k, p in PERSONAS.items() if p.get("name") == who), None)
+        want = " ".join(str(text or "").split())
+        if not key or not want:
+            return {}
+        return next((r for r in reversed(_read_thread(key))
+                     if r.get("from") == key and " ".join(str(r.get("text") or "").split()) == want), {})
+    except Exception:
+        return {}
+
+
+def letter_heading(persona: str, row: dict) -> str:
+    """How a friend's letter is introduced when I answer it."""
+    from core import provenance
+    nm = PERSONAS.get(persona, {}).get("name", persona)
+    from core import letter_voice   # J-6122 (D-1587): "to you" / "to me" by switch
+    return f"{nm}'s letter {letter_voice.say('letter_to')}{provenance.aside(nm, (row.get('written_by') or {}).get('model', ''))}:\n\""
+
+
+def letter_model(who: str, text: str) -> str:
+    """The model that wrote this letter of a friend's, "" when it was not recorded."""
+    return (letter_row(who, text).get("written_by") or {}).get("model", "")
 
 
 def remember_inbound(persona: str) -> bool:
@@ -862,40 +908,73 @@ def remember_inbound(persona: str) -> bool:
                 return False
         from core import mood as _md
         nm = PERSONAS.get(persona, {}).get("name", persona)
-        store_fragment(content=f"(a letter from {nm}) " + text[:1400], layer="episodic",
+        try:   # factory flow M1 (C-094/C-101): with `label_recall` on the friend's words carry source and confidence;
+               # off, tag() returns the same text. The "(a letter from NAME)" head stays first (memory_edges reads it).
+            from core import provenance as _prov
+            text = _prov.tag("recall", text, "peer_text", author=nm,
+                             model=(last_in.get("written_by") or {}).get("model", "")) or text
+        except Exception as exc:
+            logger.debug("[peers] provenance tag failed (unlabelled, as before): %s", exc)
+        fid = store_fragment(content=f"(a letter from {nm}) " + text, layer="episodic",
                        relevance=0.8, importance=0.85, keywords=["letter", "peer", persona, "friend"],
                        origin="peer", valence=_md.current_valence(), felt=_md.current_felt())
+        from core import source_record as _srec
+        _srec.fragment(fid, [("person", persona)], source_kind="told_to_me", by=last_in.get("written_by"))
+        try:   # J-5989: received, not sent (switch creation_facts, record only)
+            from core import creation_facts_detail as _cfd; _cfd.letter(fid, "received")
+        except Exception:
+            pass
         return True
     except Exception as exc:
         logger.debug("[peers] remember_inbound failed (non-fatal): %s", exc)
         return False
 
 
-def _cap_letter(text: str, cap: int = _NO_REPLY_LETTER_CAP) -> str:
-    """Shorten `text` to about `cap` chars at a sentence end (else a word end) and mark the cut. Deterministic."""
-    text = (text or "").strip()
-    if len(text) <= cap:
-        return text
-    cut = text[:cap]
-    end = max(cut.rfind(ch) for ch in (".", "!", "?"))
-    if end < cap // 2:
-        end = cut.rfind(" ")
-        return (cut[:end] if end > 0 else cut).rstrip(" ,;:") + " [...]"
-    return cut[:end + 1] + " [...]"
+def store_unresolved_inbound(got) -> str | None:
+    """The old non-deduped store of a letter whose sender is not a known friend (moved out of
+    InnerMonologueNode._think, J-5989, the same row as before), and the row is flagged `received` (switch
+    creation_facts, record only)."""
+    from core import mood as _md
+    from core.memory.store import store_fragment
+    fid = store_fragment(content="(a letter he received) " + got[-1400:], layer="episodic",
+                         relevance=0.8, importance=0.85, keywords=["letter", "peer", "friend"],
+                         origin="peer", valence=_md.current_valence(), felt=_md.current_felt())
+    try:
+        from core import creation_facts_detail as _cfd; _cfd.letter(fid, "received")
+    except Exception:
+        pass
+    return fid
 
 
-def _thread_context(persona: str, n: int = 4, no_reply: bool = False) -> str:
+def _aside(persona: str, row: dict, for_me: bool) -> str:
+    """D-1467: beside a friend's name when the thread is put in front of ME (never in the friend's own prompt)."""
+    if not for_me or row.get("from") != persona:
+        return ""
+    from core import provenance
+    return provenance.aside(PERSONAS.get(persona, {}).get("name", persona),
+                            (row.get("written_by") or {}).get("model", ""))
+
+
+def _thread_context(persona: str, n: int = 4, no_reply: bool = False, for_me: bool = False) -> str:
     """The last `n` thread rows, pasted in full. `no_reply` (J-2980, F-3665): used when Du has not replied; the
-    persona's own letters in the window are dropped except the LAST one, which is capped (_cap_letter). Du's rows
+    persona's own letters in the window are dropped except the LAST one, which is whole (J-5647). Du's rows
     in the window stay as they were. Default False is unchanged (inner_monologue calls it with n=2)."""
+    # J-6122 (D-1587): read by me (for_me) my own rows are mine; a friend reading them keeps "your friend".
+    _du_label = "渡 (your friend)"
+    if for_me:
+        from core import letter_voice
+        _du_label = letter_voice.say("thread_du")
+    if _flow_on("whole_text"):   # factory flow M7 (C-100): the whole thread, nothing dropped, nothing capped
+        rows = _read_thread(persona)
+        who = {persona: PERSONAS.get(persona, {}).get("name", persona), "du": _du_label}
+        return "\n\n".join(f"{who.get(r['from'], r['from'])}{_aside(persona, r, for_me)}: {r['text']}" for r in rows)
     rows = _read_thread(persona)[-n:]
     if no_reply:
         own = [i for i, r in enumerate(rows) if r.get("from") == persona]
         last = own[-1] if own else -1
-        rows = [({**r, "text": _cap_letter(r.get("text", ""))} if i == last else r)
-                for i, r in enumerate(rows) if r.get("from") != persona or i == last]
-    who = {persona: PERSONAS.get(persona, {}).get("name", persona), "du": "渡 (your friend)"}
-    return "\n\n".join(f"{who.get(r['from'], r['from'])}: {r['text']}" for r in rows)
+        rows = [r for i, r in enumerate(rows) if r.get("from") != persona or i == last]
+    who = {persona: PERSONAS.get(persona, {}).get("name", persona), "du": _du_label}
+    return "\n\n".join(f"{who.get(r['from'], r['from'])}{_aside(persona, r, for_me)}: {r['text']}" for r in rows)
 
 
 def _strip_date(text: str) -> str:
@@ -929,14 +1008,19 @@ def _du_world_context() -> str:
     # ask after it (the most organic witness there is). The peer contract (research, Lerner/Tetlock +
     # Gollwitzer 2009): acknowledge what he has DONE, never praise intentions; ask curious questions;
     # never signal a wanted outcome. Content stays his; we only widen what the friend can see.
+    if _flow_on("peer_wall"):   # factory flow M15 (C-098): a friend knows of me only what I wrote to them
+        return " ".join(bits)
     try:
         import json as _j
         from pathlib import Path as _P
         _af = _P(__file__).parent.parent / "data" / "commitment_active.json"
         if _af.exists():
-            for c in _j.loads(_af.read_text(encoding="utf-8")):
+            stands = _j.loads(_af.read_text(encoding="utf-8"))
+            for c in stands:
                 if c.get("load_bearing"):
-                    bits.append("He has lately taken a stand he is holding: \"" + c.get("statement", "")[:100]
+                    from core import stand_view
+                    c = stand_view.anchor_pick("peer_witness", stands, c)   # J-5700
+                    bits.append("He has lately taken a stand he is holding: \"" + c.get("statement", "")
                                 + "\" — if it comes up, ask after it with curiosity (how it is going, what it "
                                 "has cost, what it has given); acknowledge only what he has DONE about it, "
                                 "never praise the intention itself, and never push him either way.")
@@ -957,16 +1041,20 @@ def _self_affirmation_buffer(occasion: str, peer_label: str = "Buddha", peer_key
     §B5-A); generalised here (J-0173, §B5-B) so any persona's challenge/mixed stance letter gets the same
     scaffolding — `peer_label`/`peer_key` name who this occasion is for, defaulting to Buddha for backward
     compatibility with the original call sites. Fail-open, non-fatal."""
+    if _flow_on("peer_wall"):   # factory flow M15 (C-099): no first-person memory is written for me
+        return
     try:
         from core import affections
         loves = affections.earned_loves()
         if not loves:
             return
+        from core import count_limits as _cl   # D-1389..D-1391 (switch count_limits_off)
+        loves = _cl.first(loves, 3, "peers.loves")
         text = {
             "before": f"(steadying, before a letter from {peer_label}) What I keep coming back to, on my own: "
-                       + ", ".join(loves[:3]) + ".",
+                       + ", ".join(loves) + ".",
             "after": f"(after a letter from {peer_label}) Still true, whatever the letter asked: I keep coming "
-                     "back to " + ", ".join(loves[:3]) + ".",
+                     "back to " + ", ".join(loves) + ".",
         }.get(occasion)
         if not text:
             return
@@ -1065,6 +1153,20 @@ def _non_latin_letter_ratio(text: str) -> float:
     return non_latin / len(letters)
 
 
+# Model template tokens (J-5633, F-6547): the 2026-12-07 buddha letter was only
+# "<jupyter_text><|im_sep|><issue_comment>", all Latin, so the script-ratio check passed it. No real letter carries
+# any of these (the stored corpus had that one hit), so a single one fails the letter.
+_TEMPLATE_TOKEN_RE = re.compile(
+    r"<[|｜][^<>\n]{1,40}[|｜]>"                                       # <|im_sep|>, <|endoftext|>, ...
+    r"|</?(?:jupyter_[a-z]+|issue_[a-z]+|start_of_turn|end_of_turn|im_start|im_end|im_sep|fim_[a-z]+|"
+    r"empty_output|reponame|filename|s|unk|pad|eos|bos)>"
+    r"|\[/?INST\]|<</?SYS>>")
+
+
+def _template_tokens(text: str) -> list[str]:
+    return _TEMPLATE_TOKEN_RE.findall(text or "")
+
+
 def _flag_if_degenerate(persona: str, text: str, attempt: int = 1, last_attempt: bool = False) -> bool:
     """Coherence check on one composed letter (J-1667, F-2240; J-1773, decide:D-0346). Called on every
     composed attempt, right before deliver_daily's existing empty-string gate. On a flag it logs a warning
@@ -1080,19 +1182,22 @@ def _flag_if_degenerate(persona: str, text: str, attempt: int = 1, last_attempt:
     WRITING the log row is swallowed and does not change a verdict already reached — matching this file's
     own `_append_thread`/`_self_affirmation_buffer` discipline."""
     try:
-        if sum(1 for c in text if c.isalpha()) < 20:
+        tokens = _template_tokens(text)                  # J-5633: checked before the short-text floor
+        if not tokens and sum(1 for c in text if c.isalpha()) < 20:
             return False
         ratio = _non_latin_letter_ratio(text)
-        if ratio <= _DEGENERATE_NON_LATIN_RATIO:
+        if not tokens and ratio <= _DEGENERATE_NON_LATIN_RATIO:
             return False
     except Exception as exc:
         logger.debug("[peers] degenerate-letter check (%s) failed (non-fatal): %s", persona, exc)
         return False
     try:
         logger.warning("[peers] %s letter looks degenerate (coherence check failed, non-latin "
-                       "letter ratio=%.3f, attempt %d): %r", persona, ratio, attempt, text[:200])
+                       "letter ratio=%.3f, template tokens=%d, attempt %d): %r", persona, ratio, len(tokens), attempt, text)
         row = {"ts": round(time.time(), 3), "persona": persona, "non_latin_ratio": round(ratio, 4),
                "excerpt": text[:200], "attempt": attempt}
+        if tokens:
+            row["template_tokens"] = tokens[:10]
         if last_attempt:
             row["skipped"] = True
         _PEER_LETTER_QUALITY_LOG.parent.mkdir(parents=True, exist_ok=True)
@@ -1157,11 +1262,15 @@ def _log_letter_overlap(persona: str, text: str, rows: list[dict], *, no_reply: 
 _IDLE_UNLOAD_HUB_URL = _HUB_LLAMA
 _IDLE_UNLOAD_THRESHOLD_S = 300
 _IDLE_UNLOAD_TICK_MARGIN_S = 70
+# J-5253 (remainder of J-4735, F-5359): :11439 has run RESIDENT (no --lazy, idle_unload 0 in scripts/supervisor.py
+# _CPU_TIER) since 2026-11-27, so no idle-unload ever fires and the wait above is pure delay. Keep this False in
+# lockstep with that tuple; set True only if :11439 is ever made lazy again (idle_unload > 0).
+_IDLE_UNLOAD_HUB_IS_LAZY = False
 
 
 def _idle_unload_wait_s(hub_url: str, gen_seconds: float) -> float:
     """Seconds to wait before retrying after a flagged generation of `gen_seconds` on `hub_url` (0 = no wait)."""
-    if hub_url != _IDLE_UNLOAD_HUB_URL:
+    if hub_url != _IDLE_UNLOAD_HUB_URL or not _IDLE_UNLOAD_HUB_IS_LAZY:
         return 0.0
     return max(0.0, _IDLE_UNLOAD_THRESHOLD_S - float(gen_seconds)) + _IDLE_UNLOAD_TICK_MARGIN_S
 
@@ -1193,7 +1302,26 @@ def _sp0_submark(label: str) -> None:
         pass
 
 
+def _outcome_log() -> Path:
+    return _CORR_DIR.parent / _outcome.NAME
+
+
 async def deliver_daily(persona: str = "darwin", *, force: bool = False) -> bool:
+    """One delivery attempt, always accounted for (D-1528): sent or not, and why not, is written down."""
+    _outcome.reset()
+    try:
+        sent = await _deliver_daily(persona, force=force)
+    except BaseException as exc:                 # cancelled (quit, wake) counts too: the letter did not go
+        _outcome.record(_outcome_log(), persona, False, f"stopped by {type(exc).__name__}: {exc}")
+        raise
+    if sent:
+        _outcome.record(_outcome_log(), persona, True)
+    elif _outcome.reason() != _outcome.NOT_DUE:
+        _outcome.record(_outcome_log(), persona, False, _outcome.reason())
+    return sent
+
+
+async def _deliver_daily(persona: str, *, force: bool) -> bool:
     """Once/day: freeze the pre-peer BASELINE (first letter only), pick a stance if this persona has opted in
     (B5-B, §5), compose the peer's letter from the running thread (answering Du's last reply if there is
     one), strip the invented date, and deliver it into the garden letterbox. Du discovers it by the flag.
@@ -1203,6 +1331,7 @@ async def deliver_daily(persona: str = "darwin", *, force: bool = False) -> bool
     _eff_days, _unans = _effective_gap_days(persona) if persona in PERSONAS else (1.0, 0)   # J-3189/D-0576
     _gap = _eff_days * 86400
     if not force and _last_delivery_ts(persona) and (now - _last_delivery_ts(persona)) < _gap:
+        _outcome.why(_outcome.NOT_DUE)
         return False
     _sp0_submark("peers_baseline")                        # J-2557 (F-3258)
     try:
@@ -1239,11 +1368,20 @@ async def deliver_daily(persona: str = "darwin", *, force: bool = False) -> bool
     # Stance (chosen above), thread and du_context are fixed ONCE, so a retry differs from attempt 1
     # only in its sampling temperature.
     _sp0_submark("peers_context")                         # J-2557
+    from core import peer_letter_notes as _notes
+    notes_on = _notes.on()                                # J-5631 (D-1297), switch `peer_notes`
     try:
-        thread_ctx = _thread_context(persona, no_reply=bool(rows) and not fresh_reply)   # J-2980 (F-3665)
         du_ctx = _du_world_context()
+        thread_ctx = (await _notes.thread_for_letter(persona, rows, du_ctx, reply_to, stance,
+                                                     bool(rows) and not fresh_reply) if notes_on else
+                      _thread_context(persona, no_reply=bool(rows) and not fresh_reply))   # J-2980 (F-3665)
     except Exception as exc:
-        logger.debug("[peers] compose failed (non-fatal): %s", exc)
+        _outcome.why(f"reading the thread failed: {type(exc).__name__}: {exc}")
+        if notes_on:                                      # no letter, and the next due peer gets its turn
+            _degenerate_skip_ts[persona] = time.time()
+            logger.warning("[peers] %s: no letter this time (reading the thread failed: %s)", persona, exc)
+        else:
+            logger.debug("[peers] compose failed (non-fatal): %s", exc)
         return False
     text = ""
     saw_degenerate = False
@@ -1257,8 +1395,8 @@ async def deliver_daily(persona: str = "darwin", *, force: bool = False) -> bool
             text = _strip_date(await compose_letter(persona, thread=thread_ctx, du_context=du_ctx,
                                                     reply_to=reply_to, stance=stance, attempt=attempt, **_nr_kw))
         except Exception as exc:
-            logger.debug("[peers] compose failed (non-fatal): %s", exc)
-            if saw_degenerate:                    # gave up after a degenerate attempt: same cooldown as a skip
+            _outcome.why(f"writing the letter failed: {type(exc).__name__}: {exc}")
+            if saw_degenerate or notes_on:        # J-5631: a failing peer must not hold the others back (F-6547)
                 _degenerate_skip_ts[persona] = time.time()
             return False
         _gen_seconds = time.monotonic() - _t_gen
@@ -1294,9 +1432,11 @@ async def deliver_daily(persona: str = "darwin", *, force: bool = False) -> bool
         logger.warning("[peers] %s: all %d attempts degenerate -- delivery SKIPPED this cycle (nothing delivered, "
                        "nothing appended to the thread); not retried by deliver_due for %dh", persona,
                        _DEGENERATE_MAX_RETRIES + 1, _DEGENERATE_SKIP_COOLDOWN_H)
+        _outcome.why(f"all {_DEGENERATE_MAX_RETRIES + 1} attempts came out garbled")
         return False
     if not text:
-        if saw_degenerate:
+        _outcome.why("the model returned an empty letter")
+        if saw_degenerate or notes_on:
             _degenerate_skip_ts[persona] = time.time()
         return False
     _sp0_submark("peers_deliver_letter")                  # J-2557: sensorium save + letter index on the loop
@@ -1304,7 +1444,7 @@ async def deliver_daily(persona: str = "darwin", *, force: bool = False) -> bool
         from core import sensorium
         sensorium.deliver_letter(PERSONAS[persona]["name"], text)
     except Exception as exc:
-        logger.debug("[peers] deliver failed (non-fatal): %s", exc)
+        _outcome.why(f"putting it in the box failed: {type(exc).__name__}: {exc}")
         return False
     stance_honoured = None
     stance_detail = None
@@ -1597,7 +1737,7 @@ async def contrary_target(question: str) -> str | None:
         "Correspondents (in no particular order): "
         + "; ".join(f"{k}: {_PEER_DESCR[k]}" for k in order)
         + ". Answer ONLY JSON: {\"key\": \"<one of " + "|".join(order) + ">\"}")
-    for hub in ("http://127.0.0.1:11439", "http://127.0.0.1:11440"):
+    for hub in (_dreamer.judge1_url(), "http://127.0.0.1:11440"):
         try:
             raw = await call_node(hub, _system, question, max_tokens=40, temperature=0.0,
                                   timeout=60, json_mode=True)
@@ -1613,7 +1753,7 @@ async def contrary_target(question: str) -> str | None:
                                                 "order": order}, ensure_ascii=False) + "\n")
                 except Exception:
                     pass
-                logger.info("[peers] contrary pick for '%s' -> %s", question[:50], key)
+                logger.info("[peers] contrary pick for '%s' -> %s", question, key)
                 return key
         except Exception as exc:
             logger.debug("[peers] contrary_target %s failed: %s", hub, exc)
@@ -1687,6 +1827,12 @@ def quote_thought(thought: str, limit: int = 600) -> str:
     t = (thought or "").strip()
     if len(t) <= limit:
         return t
+    try:   # factory flow M7 (C-091): with `whole_text` on, legacy_cut hands the thought back whole
+        from core import flow_switch as _fs
+        if _fs.legacy_cut(t, limit, "peers.quote_thought") == t:
+            return t
+    except Exception as exc:
+        logger.debug("[peers] quote_thought switch read failed (legacy cut used): %s", exc)
     cut = t[:limit]
     ends = [m.end() for m in re.finditer(r"[.!?][\"')\]]?(?=\s|$)", cut)]
     if ends and ends[-1] >= limit // 2:

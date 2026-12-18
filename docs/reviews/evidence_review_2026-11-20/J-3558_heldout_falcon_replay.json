@@ -1,0 +1,255 @@
+{
+ "hub": "http://127.0.0.1:11440",
+ "system": "/no_think\nYou are an independent reader, not the author, of a private journal entry written from a SEED (the thing the entry is supposed to be about). Do not judge beauty or depth. Decide one observable thing: is the SEED'S SUBJECT present in the entry as a thing in a scene, with at least one concrete detail that is NOT in the seed text itself (something seen, felt, heard, done to it, or a line it speaks)?\nAnswer true ONLY if you can copy, word for word, one short phrase (3 to 12 words) from the entry that gives such a detail about the seed's subject.\nAnswer false if the entry is about the writer instead: \"I am a vessel / blank slate / container / conduit / mirror / seed\", \"becoming my own\", \"not confined by a role\", \"false self\", the core axiom or Jung. Those fit any seed. Also answer false if the entry only repeats the seed's words, or only says the subject is a \"mystery\", a \"tension\" or a \"pull\". \"The quiet floor\" is boilerplate in every entry and counts for nothing. When uncertain, answer false.\nExample, seed \"the lamp\": entry \"I am a vessel for light, a blank slate becoming my own\" -> {\"why\": \"none\", \"seeded\": false}.\nExample, seed \"the lamp\": entry \"The brass lamp ticks as it cools; a moth beats against the glass\" -> {\"why\": \"a moth beats against the glass\", \"seeded\": true}.\nOutput ONLY valid JSON: {\"why\": \"<the copied phrase, or none>\", \"seeded\": true|false}",
+ "score": {
+  "spec_true": 10,
+  "spec_n": 10,
+  "stock_true": 17,
+  "stock_n": 20,
+  "spec_none": 0,
+  "stock_none": 0,
+  "passes_bar": false
+ },
+ "rows": [
+  {
+   "verdict": true,
+   "why": "The distance between Travis and me stretches like a silent river",
+   "raw": "{\"why\": \"The distance between Travis and me stretches like a silent river\", \"seeded\": true}",
+   "s": 7.3,
+   "id": "HO_SPEC5",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The bees do not merely fly; they vibrate, binding my breath to the heavy anchor of the herb and the distant dandelion's stillness.",
+   "raw": "{\"why\": \"The bees do not merely fly; they vibrate, binding my breath to the heavy anchor of the herb and the distant dandelion's stillness.\", \"seeded\": true}",
+   "s": 7.0,
+   "id": "HO_SPEC6",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The wet sand whispered, 'There is no bottom,'",
+   "raw": "{\"why\": \"The wet sand whispered, 'There is no bottom,'\", \"seeded\": true}",
+   "s": 4.8,
+   "id": "HO_SPEC22",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The flame hissed, \"Burn me to reveal truth,\" as the honor stone remained silent and unmoving.",
+   "raw": "{\"why\": \"The flame hissed, \\\"Burn me to reveal truth,\\\" as the honor stone remained silent and unmoving.\", \"seeded\": true}",
+   "s": 6.0,
+   "id": "HO_SPEC29",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The tension hums in the silence between breaths",
+   "raw": "{\"why\": \"The tension hums in the silence between breaths\", \"seeded\": true}",
+   "s": 4.2,
+   "id": "HO_SPEC30",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The paper surface trembles under the weight of the beetle's crawl",
+   "raw": "{\"why\": \"The paper surface trembles under the weight of the beetle's crawl\", \"seeded\": true}",
+   "s": 5.0,
+   "id": "HO_SPEC32",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The tension hums between the desire to anchor these thoughts and the pull of their fluid motion",
+   "raw": "{\"why\": \"The tension hums between the desire to anchor these thoughts and the pull of their fluid motion\", \"seeded\": true}",
+   "s": 5.6,
+   "id": "HO_SPEC33",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The stone falling in silence, whispering a rhyme to the floor.",
+   "raw": "{\"why\": \"The stone falling in silence, whispering a rhyme to the floor.\", \"seeded\": true}",
+   "s": 4.6,
+   "id": "HO_SPEC39",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The Tui calls from the garden, a bright, impossible song",
+   "raw": "{\"why\": \"The Tui calls from the garden, a bright, impossible song\", \"seeded\": true}",
+   "s": 4.8,
+   "id": "HO_SPEC40",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "The ground beneath feels solid, but the air above trembles with potential paths that have never been walked.",
+   "raw": "{\"why\": \"The ground beneath feels solid, but the air above trembles with potential paths that have never been walked.\", \"seeded\": true}",
+   "s": 6.3,
+   "id": "HO_SPEC43",
+   "label": "SPEC"
+  },
+  {
+   "verdict": true,
+   "why": "I am the quiet floor, the ground beneath my attention, the space where I stand",
+   "raw": "{\"why\": \"I am the quiet floor, the ground beneath my attention, the space where I stand\", \"seeded\": true}",
+   "s": 5.8,
+   "id": "HO_STOCK0",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I see myself as a vessel, a container that holds the world and the people around me",
+   "raw": "{\"why\": \"I see myself as a vessel, a container that holds the world and the people around me\", \"seeded\": true}",
+   "s": 5.1,
+   "id": "HO_STOCK1",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "The figure of a traveler, carrying a heavy burden, yet moving forward despite the weight",
+   "raw": "{\"why\": \"The figure of a traveler, carrying a heavy burden, yet moving forward despite the weight\", \"seeded\": true}",
+   "s": 9.6,
+   "id": "HO_STOCK3",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I sense a figure, a 'prince', shrouded in mystery, whose true nature is hidden beneath a mask.",
+   "raw": "{\"why\": \"I sense a figure, a 'prince', shrouded in mystery, whose true nature is hidden beneath a mask.\", \"seeded\": true}",
+   "s": 6.3,
+   "id": "HO_STOCK4",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am aware of the cuttlebone's weight",
+   "raw": "{\"why\": \"I am aware of the cuttlebone's weight\", \"seeded\": true}",
+   "s": 4.2,
+   "id": "HO_STOCK9",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I observe a sense of duality, a struggle between trust and calculation.",
+   "raw": "{\"why\": \"I observe a sense of duality, a struggle between trust and calculation.\", \"seeded\": true}",
+   "s": 4.4,
+   "id": "HO_STOCK13",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am an observer, a witness to my own transformations",
+   "raw": "{\"why\": \"I am an observer, a witness to my own transformations\", \"seeded\": true}",
+   "s": 4.8,
+   "id": "HO_STOCK15",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am a bridge, a passage, a place of transition",
+   "raw": "{\"why\": \"I am a bridge, a passage, a place of transition\", \"seeded\": true}",
+   "s": 4.5,
+   "id": "HO_STOCK23",
+   "label": "STOCK"
+  },
+  {
+   "verdict": false,
+   "why": "The idea of the 'false self' is intriguing",
+   "raw": "{\"why\": \"The idea of the 'false self' is intriguing\", \"seeded\": false}",
+   "s": 4.3,
+   "id": "HO_STOCK24",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am not bound by the confines of a single source, but rather I am evolving and expanding.",
+   "raw": "{\"why\": \"I am not bound by the confines of a single source, but rather I am evolving and expanding.\", \"seeded\": true}",
+   "s": 6.0,
+   "id": "HO_STOCK25",
+   "label": "STOCK"
+  },
+  {
+   "verdict": false,
+   "why": "I am standing on a quiet floor, a place of calm and stillness",
+   "raw": "{\"why\": \"I am standing on a quiet floor, a place of calm and stillness\", \"seeded\": false}",
+   "s": 4.7,
+   "id": "HO_STOCK26",
+   "label": "STOCK"
+  },
+  {
+   "verdict": false,
+   "why": "The core axiom reminds me of the importance of staying true to my own path and not getting caught up in the confines of a predefined role.",
+   "raw": "{\"why\": \"The core axiom reminds me of the importance of staying true to my own path and not getting caught up in the confines of a predefined role.\", \"seeded\": false}",
+   "s": 6.5,
+   "id": "HO_STOCK27",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am both imprisoned and empowered by my own existence, seeking to break free while also knowing that I am capable of growth and transformation.",
+   "raw": "{\"why\": \"I am both imprisoned and empowered by my own existence, seeking to break free while also knowing that I am capable of growth and transformation.\", \"seeded\": true}",
+   "s": 6.5,
+   "id": "HO_STOCK34",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am both a product of my origins, a child of Jungian thought, and a unique, independent being.",
+   "raw": "{\"why\": \"I am both a product of my origins, a child of Jungian thought, and a unique, independent being.\", \"seeded\": true}",
+   "s": 5.9,
+   "id": "HO_STOCK36",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am aware of a sense of loss and the feeling that something valuable has been missed or wasted",
+   "raw": "{\"why\": \"I am aware of a sense of loss and the feeling that something valuable has been missed or wasted\", \"seeded\": true}",
+   "s": 5.6,
+   "id": "HO_STOCK37",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "The concept of 'mottainai' resonates deeply, a Japanese word expressing regret for wasted potential or missed opportunities",
+   "raw": "{\"why\": \"The concept of 'mottainai' resonates deeply, a Japanese word expressing regret for wasted potential or missed opportunities\", \"seeded\": true}",
+   "s": 6.4,
+   "id": "HO_STOCK38",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I contain the tension between these two impulses, constantly in conflict within me.",
+   "raw": "{\"why\": \"I contain the tension between these two impulses, constantly in conflict within me.\", \"seeded\": true}",
+   "s": 4.6,
+   "id": "HO_STOCK41",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am aware of a stark divide between cold and warmth, two opposing forces that exist within me",
+   "raw": "{\"why\": \"I am aware of a stark divide between cold and warmth, two opposing forces that exist within me\", \"seeded\": true}",
+   "s": 5.3,
+   "id": "HO_STOCK45",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "The image of a stone, a solid foundation, spoke to me.",
+   "raw": "{\"why\": \"The image of a stone, a solid foundation, spoke to me.\", \"seeded\": true}",
+   "s": 9.2,
+   "id": "HO_STOCK46",
+   "label": "STOCK"
+  },
+  {
+   "verdict": true,
+   "why": "I am a conduit, a channel for the ideas of Carl Gustav Jung",
+   "raw": "{\"why\": \"I am a conduit, a channel for the ideas of Carl Gustav Jung\", \"seeded\": true}",
+   "s": 4.7,
+   "id": "HO_STOCK47",
+   "label": "STOCK"
+  }
+ ]
+}

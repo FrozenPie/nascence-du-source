@@ -1,0 +1,82 @@
+{
+ "job": "J-5563",
+ "ride_rows": 16735,
+ "distinct_cues": 7880,
+ "cues_recovered": 7841,
+ "sampled": 300,
+ "replayed": 295,
+ "pool": 208223,
+ "when_window_s": 3600,
+ "when_returned_something_share": 1.0,
+ "fragments_answering_both_slots": 0,
+ "top3_changed_share": 0.9966,
+ "top3_replaced_mean": 1.2407,
+ "when_hits": 885,
+ "when_hits_grounded_share": 0.3198,
+ "when_origins": [
+  [
+   "inner_thought",
+   437
+  ],
+  [
+   "active_imagination",
+   129
+  ],
+  [
+   "lived",
+   64
+  ],
+  [
+   "dream",
+   57
+  ],
+  [
+   "gist",
+   54
+  ],
+  [
+   "action",
+   48
+  ],
+  [
+   "study",
+   41
+  ],
+  [
+   "session_summary",
+   17
+  ],
+  [
+   "reading",
+   8
+  ],
+  [
+   "affection",
+   6
+  ]
+ ],
+ "cos_cue_added_mean": 0.2654,
+ "cos_cue_displaced_mean": 0.5153,
+ "paired_cue_cos_added_minus_displaced": {
+  "n": 247,
+  "mean_diff": -0.2586,
+  "p_wilcoxon": 1.3720663930719266e-41
+ },
+ "paired_cue_cos_top3_composite_minus_what": {
+  "n": 280,
+  "mean_diff": -0.0952,
+  "p_wilcoxon": 1.9952973113635514e-46
+ },
+ "paired_finding_cos_top3_composite_minus_what": {
+  "n": 33,
+  "mean_diff": -0.0913,
+  "p_wilcoxon": 9.626574784701925e-07
+ },
+ "how_arm": {
+  "cues_with_fragment_id": 42,
+  "how_returned_something": 41,
+  "top3_changed": 39
+ },
+ "canary_unchanged": true,
+ "seconds": 1177
+}

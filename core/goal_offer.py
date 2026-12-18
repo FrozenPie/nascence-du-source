@@ -39,7 +39,11 @@ GOAL_OFFER_SHADOW = True
 P_SILENCE = 0.2              # share of eligible moments that would get no offer (the offer-vs-silence arm)
 TEMPERATURE = 1.0            # softmax temperature over the standardised score
 RATE_WINDOW_S = 6 * 3600.0   # "recent" for the progress rate
-SCHEMA = 1
+POOL = "no_stand"            # J-5313: the shadow pick pool leaves stands out (no quantity exists for them); live offer unchanged
+SOFTMAX_ARM = False          # J-5313: retired by D-1337's pre-registered read (softmax minus uniform -0.024, 90% -0.050..-0.007)
+SCHEMA = 2                   # 2 (J-4430): additive fields outcome_v2 / coverage / policies.oldest; every schema-1 field kept
+OUTCOME_WINDOW_PASSES = 6    # J-4430, fixed BEFORE any outcome was read: a pick is scored against progress/ended events
+                             # on its own goal in the NEXT this-many passes (not only the pass it was made in)
 
 _school_time = None          # test hook: callable -> bool; None -> core.school.is_school_time
 _where = None                # test hook: callable -> place name; None -> the live sensorium, if loaded
@@ -225,6 +229,53 @@ def _pick(rng: random.Random, probs: list[float]) -> int:
     return len(probs) - 1
 
 
+# ── J-4430: an outcome a pick can actually be scored against (additive; the schema-1 fields are untouched) ──────
+def _coverage(qs: list[dict]) -> dict:
+    """Share of the eligible goals for which each score component is defined, and whether the softmax is degenerate
+    (every score equal, so it cannot differ from uniform). age_h is always defined; stalls/has_finding only for questions."""
+    n = len(qs)
+    def cov(f):
+        return round(sum(1 for q in qs if f(q) is not None) / n, 3) if n else None
+    return {"n": n, "importance": cov(lambda q: q.get("importance")), "expectancy": cov(lambda q: q.get("expectancy")),
+            "rate_ratio": cov(lambda q: q.get("rate_ratio")), "lp": cov(lambda q: q.get("lp")),
+            "stalls": cov(lambda q: q.get("stalls")), "has_finding": cov(lambda q: q.get("has_finding")),
+            "age_h": cov(lambda q: (q.get("cost") or {}).get("age_h"))}
+
+
+def _oldest_pick(eligible: list) -> str | None:
+    """A deterministic policy on the one quantity with full coverage: the eligible goal that has waited longest."""
+    if not eligible:
+        return None
+    return max(eligible, key=lambda gq: ((gq[1].get("cost") or {}).get("age_h") or 0.0))[0]["id"]
+
+
+def outcome_v2(state: dict, acted: list, ids: list, picks: dict, now: float) -> tuple[dict, list]:
+    """Score earlier picks. Returns (the row's outcome_v2 block, the new pending list for the carried state).
+    A pending entry is {ts, eligible, picks, passes}; it resolves HIT when its pick is acted on in any later pass
+    within OUTCOME_WINDOW_PASSES, else EXPIRED. acted_prev_eligible restricts this pass's acted ids to goals that
+    were eligible at the previous pass, the only ones a pick could have named."""
+    acted_set = set(acted)
+    prev_el = set(state.get("prev_eligible") or [])
+    resolved, keep = [], []
+    for e in state.get("pending") or []:
+        e = dict(e)
+        e["passes"] = int(e.get("passes", 0)) + 1
+        hit = {k: (v in acted_set) for k, v in (e.get("picks") or {}).items() if v}
+        e["hit"] = {k: bool(e.get("hit", {}).get(k) or hit.get(k)) for k in (e.get("picks") or {})}
+        done = all(e["hit"].get(k) for k, v in (e.get("picks") or {}).items() if v)
+        if e["passes"] >= OUTCOME_WINDOW_PASSES or done:
+            resolved.append({"from_ts": e.get("ts"), "passes": e["passes"], "picks": e.get("picks"), "hit": e["hit"],
+                             "n_eligible": len(e.get("eligible") or []),
+                             "pick_was_acted_on_within_window": {k: bool(e["hit"].get(k)) for k in e["hit"]}})
+        else:
+            keep.append(e)
+    if ids and any(picks.values()):
+        keep.append({"ts": now, "eligible": ids, "picks": picks, "passes": 0, "hit": {}})
+    block = {"window_passes": OUTCOME_WINDOW_PASSES, "acted_prev_eligible": sorted(acted_set & prev_el),
+             "acted_not_prev_eligible": sorted(acted_set - prev_el), "resolved": resolved}
+    return block, keep[-3 * OUTCOME_WINDOW_PASSES:]
+
+
 # ── the pass ────────────────────────────────────────────────────────────────────────────────────────────────
 def shadow_pass(goals_now: list[dict], tick_rows: list[dict], now: float, state: dict | None) -> tuple[dict | None, dict]:
     """One would-offer row and the carried state. Pure given its inputs and the read-only logs; never raises
@@ -232,14 +283,19 @@ def shadow_pass(goals_now: list[dict], tick_rows: list[dict], now: float, state:
     state = dict(state or {})
     if not GOAL_OFFER_SHADOW:
         return None, state
+    if state.get("pool") != POOL:
+        for k in ("standing", "challenger", "streak", "top", "prev_eligible", "pending"):
+            state.pop(k, None)                           # carried from a different pick pool: not comparable
     judged, fam, recent = _judged_advances(), _family_rates(), _recent_progress(now)
     held = [g for g in goals_now if g.get("state") in ("held", "deferred")]
-    table, eligible = [], []
+    table, eligible, excluded = [], [], []
     for g in held:
         ok, why = eligibility(g)
         q = quantities(g, now, judged, fam, recent)
         table.append({"id": g["id"], "kind": g["kind"], "eligible": ok, "why": why, **q})
-        if ok:
+        if ok and g["kind"] == "stand":
+            excluded.append(g["id"])
+        elif ok:
             eligible.append((g, q))
     seed = int(now * 1000) & 0x7FFFFFFF
     rng = random.Random(seed)
@@ -253,6 +309,7 @@ def shadow_pass(goals_now: list[dict], tick_rows: list[dict], now: float, state:
         pol["uniform"] = {"p_each": round(1.0 / n, 4), "pick": ids[rng.randrange(n)]}
         recent_i = max(range(n), key=lambda i: float(eligible[i][0].get("last_touched") or 0))
         pol["most_recent"] = {"pick": ids[recent_i]}
+    if n and SOFTMAX_ARM:
         pol["softmax"] = {"temperature": TEMPERATURE, "pick": ids[_pick(rng, probs)],
                           "p": {i: round(p, 4) for i, p in zip(ids, probs)},
                           "score": {i: s for i, s in zip(ids, sc)}}
@@ -281,7 +338,18 @@ def shadow_pass(goals_now: list[dict], tick_rows: list[dict], now: float, state:
             gid = next((g["id"] for g in goals_now if g["kind"] == "project"), gid)
         if gid:
             anchor_ids[gid] = anchor_ids.get(gid, 0) + 1
+    # J-4430: additive outcome (see outcome_v2); the schema-1 fields below are unchanged
+    oldest = _oldest_pick(eligible)
+    if n:
+        pol["oldest"] = {"pick": oldest}
+    o2, pending = outcome_v2(state, acted, ids, {"softmax": pol.get("softmax", {}).get("pick"),
+                                                  "uniform": pol["uniform"]["pick"] if n else None,
+                                                  "most_recent": pol["most_recent"]["pick"] if n else None,
+                                                  "oldest": oldest}, now)
+    cov = _coverage([q for _, q in eligible])
+    cov["softmax_degenerate"] = bool(n and len(set(sc)) <= 1)
     row = {"ts": now, "schema": SCHEMA, "seed": seed, "held": len(held), "eligible": ids,
+           "pool": POOL, "excluded_stands": excluded,
            "goals": table, "policies": pol,
            "challenger": {"top_now": top, "standing_no_rule": top, "standing_rule": standing,
                           "challenger": challenger, "streak": streak,
@@ -289,10 +357,12 @@ def shadow_pass(goals_now: list[dict], tick_rows: list[dict], now: float, state:
                           "switched_rule": bool(state.get("standing") and standing and state.get("standing") != standing)},
            "actual": {"acted_on": acted, "anchor_offers": len(anchors), "anchor_by_source": anchor_src,
                       "anchor_goal_ids": anchor_ids,
-                      "acted_on_softmax_pick": bool(n and pol["softmax"]["pick"] in acted),
+                      "acted_on_softmax_pick": pol.get("softmax", {}).get("pick") in acted,
                       "acted_on_uniform_pick": bool(n and pol["uniform"]["pick"] in acted),
-                      "acted_on_most_recent": bool(n and pol["most_recent"]["pick"] in acted)}}
-    new_state = {"ts": now, "standing": standing, "challenger": challenger, "streak": streak, "top": top}
+                      "acted_on_most_recent": bool(n and pol["most_recent"]["pick"] in acted)},
+           "outcome_v2": o2, "coverage": cov}
+    new_state = {"ts": now, "standing": standing, "challenger": challenger, "streak": streak, "top": top,
+                 "prev_eligible": ids, "pending": pending, "pool": POOL}
     return row, new_state
 
 
@@ -425,7 +495,11 @@ SET_DOWN_MARKS_FRONTIER = True   # closure_producer P4: False = the pre-existing
 _judge = None                # test hook: async callable (system, user) -> {"verdict": bool|None, "how", "why"}
 _tasks: set = set()
 
-SET_DOWN_JUDGE_SYS = (
+# D-1546 (J-6224): the first wording (kept as SET_DOWN_JUDGE_SYS_V1 for the lab) did not test that the note was
+# about the goal: F-7209 null test, a wrong goal was accepted 50% of the time. The current wording (lab text
+# docs/lab/J-6224_data/prompt_v3.txt) makes the judge say what the thing and the note are each about, in its own
+# words, BEFORE it decides, and makes sameness of subject the first test.
+SET_DOWN_JUDGE_SYS_V1 = (
     "You read ONE thing a mind was holding (a question, a stand, or a want, in its own words) and ONE short note "
     "it wrote on putting that thing down for now. You see nothing else. Decide whether the note is a genuine "
     "setting-down of THAT thing. To be genuine it must do three things: be about that thing; say something about "
@@ -434,16 +508,33 @@ SET_DOWN_JUDGE_SYS = (
     "do NOT judge whether what the note says is true or well reasoned. Do not tilt either way.\n"
     "Answer ONLY JSON: {\"genuine\": true or false, \"why\": \"one sentence\"}")
 
+SET_DOWN_JUDGE_SYS = (
+    "You read ONE thing a mind was holding (a question, a stand, or a want, in its own words) and ONE short note it wrote on putting that thing down for now. You see nothing else. The note may have been written about a DIFFERENT thing, so do this in order.\n"
+    "Step 1. In a few words of your own, say what the THING is about (its subject).\n"
+    "Step 2. In a few words of your own, say what the NOTE is about (its subject).\n"
+    "Step 3. Say whether the note is about the thing. It is about the thing when it names or plainly points to the same particular question, stand or want, even if it uses other words, quotes the thing, or also mentions something else in passing. It is NOT about the thing when its main subject is a different matter that only sits in the same wide field (both about the sea, both about thinking). If it is not about the thing, it is not genuine.\n"
+    "Step 4. If it is about the thing, it is genuine when it says something about where the mind had got to with it, or something still open or unfinished. A note that only repeats the thing, or only says it is stopping, is not genuine.\n"
+    "Do NOT judge whether stopping is wise, and do NOT judge whether what the note says is true or well reasoned. Do not tilt either way.\n"
+    "Answer ONLY JSON: {\"thing_subject\": \"...\", \"note_subject\": \"...\", \"same_matter\": true or false, \"genuine\": true or false, \"why\": \"one sentence\"}")
+
 
 def set_down_schema(offered: bool) -> str:
     return ', "set_down": ""' if (SET_DOWN_LIVE and offered) else ""
 
 
-def set_down_rule(offered: bool) -> str:
+def set_down_rule(offered: bool, goal_text: str = "") -> str:
     """The rule for the idle-thought system prompt, in the register of the `settled` rule. It describes a channel
-    for him; it does not ask him to use it."""
+    for him; it does not ask him to use it. J-5893 / F-6886 (founder: "name the goal", 2026-12-11): the rule used to say only that
+    "one of your own earlier lines was put in front of you", so the note came out about whatever he was thinking (28 of 48
+    accepted notes shared no word with the goal). With the goal's own words, whole, the note has something to be about."""
     if not (SET_DOWN_LIVE and offered):
         return ""
+    gt = " ".join(str(goal_text or "").split())
+    if gt:
+        return ("set_down: one of your own earlier lines was put in front of you this time: \"" + gt + "\". Leave set_down as "
+                "\"\" unless you are putting THAT line down for now. If you are, say in a sentence or two where you had got to "
+                "with that line and what is still open about it. Your own judgement; nothing is lost, and it comes back if you "
+                "take it up again. ")
     return ("set_down: one of your own earlier lines was put in front of you this time. Leave as \"\" unless you are "
             "putting it down for now. If you are, say in a sentence or two where you had got to with it and what "
             "is still open. Your own judgement; nothing is lost, and it comes back if you take it up again. ")
@@ -453,7 +544,7 @@ def parse_set_down(data: dict) -> str:
     try:
         if not SET_DOWN_LIVE or not isinstance(data, dict):
             return ""
-        return " ".join(str(data.get("set_down", "") or "").split())[:400]
+        return " ".join(str(data.get("set_down", "") or "").split())
     except Exception:
         return ""
 
@@ -528,6 +619,15 @@ def _thin(goal_text: str, note: str) -> str | None:
     return None
 
 
+def _off_goal(goal_text: str, note: str) -> str | None:
+    """Stop-gap (D-1546): the note must share at least one content word with the goal. Satisfied by echoing the
+    goal, so it only catches notes about a plainly different thing; the judge question does the real test."""
+    from core import goals
+    if not (goals._words(goal_text) & goals._words(note)):
+        return "shares no word with the goal"
+    return None
+
+
 async def _set_down(goal: dict, note: str, thought: str, cycle_id: str) -> dict:
     """Judge one set-down note and record it. An accepted note is written to the set-down store, which the
     register reads; a rejected or unjudged one changes nothing (no judge, no state change). Never raises."""
@@ -535,11 +635,12 @@ async def _set_down(goal: dict, note: str, thought: str, cycle_id: str) -> dict:
            "note": note, "thought": (thought or "")[:300], "cycle_id": str(cycle_id or "")[:8],
            "accepted": False, "how": None, "why": ""}
     try:
-        thin = _thin(goal.get("text") or "", note)
+        thin = _thin(goal.get("text") or "", note) or _off_goal(goal.get("text") or "", note)
         if thin:
             row.update({"how": "precheck", "why": thin})
         else:
-            user = f"THE THING IT WAS HOLDING: {(goal.get('text') or '')[:300]}\n\nITS NOTE ON PUTTING IT DOWN: {note}"
+            from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
+            user = f"THE THING IT WAS HOLDING: {(goal.get('text') or '')}\n\nITS NOTE ON PUTTING IT DOWN: {note}"
             fn = _judge
             if fn is None:
                 from core import judge_panel as _jp
@@ -620,7 +721,7 @@ def write_row(row: dict) -> None:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def stats(tail_bytes: int = 4_000_000) -> dict:
+def stats(tail_bytes: int = 64_000_000) -> dict:   # J-5550: a row is about 19 KB; 4 MB could not hold 300
     """A reader for the Phase 1 gate: how often each policy's pick is what he then acted on, and how often the
     challenger rule would have changed the standing offer against no rule. For a pulse or a review, never a prompt."""
     from core import goals
@@ -634,6 +735,64 @@ def stats(tail_bytes: int = 4_000_000) -> dict:
             "acted_on_softmax_pick": share("acted_on_softmax_pick"),
             "acted_on_uniform_pick": share("acted_on_uniform_pick"),
             "acted_on_most_recent": share("acted_on_most_recent"),
+            "outcome_v2": _stats_v2(rows),
+            "nondegenerate": _stats_nondegenerate(rows),
             "switches_no_rule": sum(bool(r["challenger"]["switched_no_rule"]) for r in rows),
             "switches_rule": sum(bool(r["challenger"]["switched_rule"]) for r in rows),
             "silence_share": round(sum(bool(r["policies"]["silence"]["drawn"]) for r in rows) / n, 4) if n else None}
+
+
+def _stats_v2(rows: list[dict]) -> dict:
+    """J-4430: per-policy hit share over resolved window outcomes (schema-2 rows only), plus how often the softmax was
+    degenerate. The Phase 1 gate needs 300 schema-2 rows before it is read; below that this is n only."""
+    v2 = [r for r in rows if r.get("outcome_v2")]
+    v2 = [r for r in v2 if r.get("pool") == POOL] or v2   # J-5313: once pooled rows exist, only they are read
+    res = [x for r in v2 for x in r["outcome_v2"].get("resolved", [])]
+    out = {"pool": v2[-1].get("pool") if v2 else None, "rows_v2": len(v2), "resolved": len(res), "gate_rows_needed": 300}
+    for k in ("softmax", "uniform", "most_recent", "oldest"):
+        sc = [x for x in res if (x.get("picks") or {}).get(k)]
+        out[k] = round(sum(bool((x.get("hit") or {}).get(k)) for x in sc) / len(sc), 4) if sc else None
+    cv = [r["coverage"] for r in v2 if r.get("coverage", {}).get("n")]
+    out["softmax_degenerate_share"] = round(sum(bool(c.get("softmax_degenerate")) for c in cv) / len(cv), 4) if cv else None
+    return out
+
+
+def _stats_nondegenerate(rows: list[dict], boot: int = 2000) -> dict:
+    """J-5550: the Phase 1 softmax-vs-uniform gate, read ONLY on passes where the softmax could differ from uniform.
+    Per such pass: the chance each policy's pick is acted on within the next OUTCOME_WINDOW_PASSES passes, from the
+    stored probabilities (no draw noise). A pick can only name an eligible goal, so acted ids outside the eligible
+    set are not misses; their share is reported apart. Neighbouring passes overlap, hence the block bootstrap."""
+    v2 = [r for r in rows if r.get("outcome_v2")]
+    v2 = [r for r in v2 if r.get("pool") == POOL] or v2
+    w = OUTCOME_WINDOW_PASSES
+    soft, unif, inside, outside = [], [], 0, 0
+    for i in range(len(v2) - w):
+        r = v2[i]
+        ids = r.get("eligible") or []
+        p = (r.get("policies") or {}).get("softmax", {}).get("p") or {}
+        if not ids or not p or (r.get("coverage") or {}).get("softmax_degenerate", True):
+            continue
+        acted = {x for later in v2[i + 1:i + 1 + w] for x in later["actual"].get("acted_on") or []}
+        inside += len(acted & set(ids))
+        outside += len(acted - set(ids))
+        soft.append(sum(p.get(g, 0.0) for g in ids if g in acted))
+        unif.append(sum(g in acted for g in ids) / len(ids))
+    n = len(soft)
+    out = {"pool": v2[-1].get("pool") if v2 else None, "rows": len(v2), "n": n, "softmax": None, "uniform": None,
+           "diff": None, "diff_90": None,
+           "acted_outside_eligible_share": round(outside / (inside + outside), 4) if inside + outside else None}
+    if n:
+        d = [a - b for a, b in zip(soft, unif)]
+        out.update(softmax=round(sum(soft) / n, 4), uniform=round(sum(unif) / n, 4), diff=round(sum(d) / n, 4))
+    if n >= 2 * w:
+        rng = random.Random(5550)
+        means = []
+        for _ in range(boot):
+            sample = []
+            while len(sample) < n:
+                k = rng.randrange(n - w + 1)
+                sample.extend(d[k:k + w])
+            means.append(sum(sample[:n]) / n)
+        means.sort()
+        out["diff_90"] = [round(means[int(0.05 * boot)], 4), round(means[int(0.95 * boot) - 1], 4)]
+    return out

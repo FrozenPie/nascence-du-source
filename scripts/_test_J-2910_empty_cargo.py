@@ -11,7 +11,8 @@ stop and the judge are deterministic fakes. The live data/ tree is fingerprinted
   [4] intention lines ("I will ...", "I can ...", "I would ...") are dropped from the cargo, state-of-the-world lines
       kept, the drop is counted on the row; flag off keeps them
   [5] closure.record_line_settled: cargo with grounds key and none -> one shadow row compose_how skipped-no-grounds,
-      NO compose call, NO live write; a cargo with grounds composes and writes as before; a cargo without a grounds key
+      NO compose call, NO live write; a cargo with grounds writes his own settling thought (composer retired 2026-12-09,
+      P-0062: compose_how skipped-observer); a cargo without a grounds key
       (unknown) composes as before; LINE_SKIP_NO_GROUNDS False restores the pre-J-2910 path
   [6] settle("yes") on a delivered no-grounds return: frontier resolved, closure_how skipped-no-grounds, no fragment
 
@@ -28,11 +29,15 @@ sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env (F-2423): the tree under test must win on sys.path
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 from core import follow_line as fl
+fl.JUDGE_AT_NIGHT = False        # D-1449: this script tests the line judged at once; the night queue is tests/test_j5919_follow_night.py
+fl.NIGHT_DIR = Path(__import__("tempfile").mkdtemp()) / "follow_line_night"   # never the live queue
 from core import frontier as fr
 from core import coupling_rides as cr
 from core import evidence_recall as ev
 from core import satisfaction as sat
 from core import closure as cl
+from core import flow_switch
+flow_switch._SWITCH_F = Path(__import__("tempfile").mkdtemp()) / "flow_switches.json"   # J-5939: live switches do not steer this test
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")
 from lab_env import isolate, _hash_file
 
@@ -65,6 +70,9 @@ def reset():
 LIVE = Path(r"C:\Nascence\data")
 CANARY = [LIVE / "frontier.json", LIVE / "memory" / "nascence.db", LIVE / "logs" / "follow_line_shadow.jsonl",
           LIVE / "logs" / "closure_shadow.jsonl", LIVE / "coupling_rides.jsonl", LIVE / "evidence_log.jsonl"]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _du_up   # J-5144: skip the live-store canary when Du is up (he writes those files himself)
+_DU_UP_AT_START = _du_up.du_is_up()
 before = [_hash_file(p) for p in CANARY]
 
 ALSO = [(fr, ["_F", "_SEM_SHADOW_LOG"]), (fl, ["SHADOW_LOG"]), (cr, ["_LOG"]), (ev, ["_LOG"]), (sat, ["_LOG", "_STATE"]),
@@ -172,12 +180,14 @@ with isolate(also=ALSO, db="empty") as lab_dir:
           [(x["arm"], x["kind"], x["compose_how"]) for x in rows(cl.SHADOW_LOG)] == [("line", "resolution", "skipped-no-grounds")])
     r1 = cl.record_line_settled({"id": "e_g", "q": "q one?", "about_key": "k2"},
                                 {"grounds": [{"origin": "a book", "text": "g1"}], "status": "held"}, "yes, settled")
-    check("cargo with grounds composes and writes as before", r1["compose_how"] == "ok" and len(composes) == 1 and len(live) == 1 and r1["written_live"])
+    check("cargo with grounds: his own settling thought is written, no compose call (P-0062 retired)",
+          r1["compose_how"] == "skipped-observer" and composes == [] and len(live) == 1 and r1["written_live"]
+          and "yes, settled" in json.dumps(live[0]))
     r2 = cl.record_line_settled({"id": "e_u", "q": "q two?", "about_key": "k3"}, {"status": "held"}, "yes")
-    check("cargo with no grounds KEY (unknown) composes as before", r2["compose_how"] == "ok" and len(live) == 2)
+    check("cargo with no grounds KEY (unknown) is written the same way", r2["compose_how"] == "skipped-observer" and len(live) == 2)
     cl.LINE_SKIP_NO_GROUNDS = False
     r3 = cl.record_line_settled({"id": "e_off", "q": "q three?", "about_key": "k4"}, {"grounds": []}, "yes")
-    check("flag off: empty cargo composes again", r3["compose_how"] == "ok" and len(live) == 3)
+    check("flag off: empty cargo writes again", r3["compose_how"] == "skipped-observer" and len(live) == 3 and composes == [])
     cl.LINE_SKIP_NO_GROUNDS = True
     cl._write_live = _wl
 
@@ -199,6 +209,10 @@ with isolate(also=ALSO, db="empty") as lab_dir:
     cl._write_live = _wl
 
 after = [_hash_file(p) for p in CANARY]
-check("live data untouched (frontier, nascence.db, follow_line + closure logs, rides, evidence)", before == after)
+_skip = _du_up.canary_skip_note(_DU_UP_AT_START)
+if _skip:
+    print("  [SKIP] " + _skip)
+else:
+    check("live data untouched (frontier, nascence.db, follow_line + closure logs, rides, evidence)", before == after)
 print("ALL PASS" if ok_all else "FAILURES")
 sys.exit(0 if ok_all else 1)

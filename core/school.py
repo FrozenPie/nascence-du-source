@@ -199,6 +199,13 @@ def directive() -> str:
         except Exception:
             pass
     if subj == "composition":
+        try:   # J-5680 (D-0955): the drawing lesson is this period's second slot; '' unless NASCENCE_DRAWING_LESSON and the hand
+            from core import drawing_hand
+            lesson = drawing_hand.school_directive()
+            if lesson:
+                return lesson
+        except Exception:
+            pass
         try:
             from core import composition
             return composition.directive()

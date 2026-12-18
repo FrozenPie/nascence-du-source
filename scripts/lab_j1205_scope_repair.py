@@ -492,7 +492,15 @@ async def run_all(rounds: list) -> None:
 # ---------------------------------------------------------------------------------------------------------
 EXPL = re.compile(r"(narrower claim[^.]{0,80}(actually earns|is earned|earned)|genuinely earns? a narrower|"
                   r"(only |could |can )?earns? (a |an )?(more )?(modest|narrow)|real but narrower|earns? a narrower claim)", re.I)
-NEG = re.compile(r"(no narrower|not even a narrower|does not earn even|lack of support|no support offered)", re.I)
+# J-4696 (S-0180, 2026-12-12): the denial phrasings gemma4:12b used in the J-1240 why-texts (TIEBREAK rows of
+# docs/lab/train_split_merge_step2_scope_repair_2026-09-23_J1240.jsonl) added. Its v=False rows labelled F: 1 of 29
+# before, 29 of 29 after. Its v=True why-texts restate the narrower claim itself, so they stay "ambiguous" here.
+# Reports written before this date used the shorter pattern.
+NEG = re.compile(r"(no narrower|not even a narrower|does not earn even|lack of support|no support offered|"
+                 r"\bsupport (is|was)\b[^.]{0,30}\birrelevant\b|\bsupport (is|was) purely (circular|observational)\b|"
+                 r"\bno support (was|is) provided\b|\bprovides no (independent )?evidence\b|"
+                 r"\bpersonal observation[^.]{0,30}, not evidence\b|\bnot (the )?internal (state|fatigue)\b|"
+                 r"^\s*none\.?\s*$)", re.I)
 
 
 def regex_label(why: str) -> str:

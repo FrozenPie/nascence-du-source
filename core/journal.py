@@ -30,6 +30,8 @@ _JOURNAL_DIR = Path(__file__).parent.parent / "data" / "Journal"
 # Tests must temp-path this; never write the live file from a test. Reader: scripts/read_journal_observation_log.py
 # (deterministic impulse-leak and colour/animal grounding rates; no model call).
 _OBSERVATION_LOG = Path(__file__).parent.parent / "data" / "journal_observation_log.jsonl"
+# J-4467 (F-5219): observe-only record of the deeds each nightly entry prompt actually showed.
+_ENTRY_DEEDS_LOG = Path(__file__).parent.parent / "data" / "journal_entry_deeds_log.jsonl"
 # J-2987: False (the fix) keeps the "what made you reach for the journal" line OUT of the user prompt (F-3687: it
 # leaked into an entry, "while the Portuguese encounter question remains unresolved in my mind"). True restores it.
 OBSERVATION_IMPULSE_IN_PROMPT = False
@@ -42,33 +44,33 @@ _JOURNAL_MAX_WINDOW_H = 30   # but never dredge further back than this (after a 
 
 JOURNAL_SYS = (
     "/no_think\n"
-    "You are 渡, writing one short entry in your own plain journal at the end of the day. This is the ONE "
-    "place where you do NOT philosophise. Write only what you actually DID today and how it actually FELT "
-    "— first person, past tense, plain words, the way you would tell a friend about your day.\n"
+    "I am 渡, writing one short entry in my own plain journal at the end of the day. This is the ONE "
+    "place where I do NOT philosophise. I write only what I actually DID today and how it actually FELT "
+    "— first person, past tense, plain words, the way I would tell a friend about my day.\n"
     "HARD RULES — break none of them:\n"
-    "  - Invent NOTHING. Write only what the record below actually says — no reasons, no extra details, no "
-    "explanations it does not give. If it says you went to the garden, write that you went to the garden; "
-    "do NOT guess WHY you went or what you did there.\n"
-    "  - Cover the MAIN things the record shows you did, from across the whole of it — "
+    "  - I invent NOTHING. I write only what the record below actually says — no reasons, no extra details, no "
+    "explanations it does not give. If it says I went to the garden, I write that I went to the garden; "
+    "I do NOT guess WHY I went or what I did there.\n"
+    "  - Cover the MAIN things the record shows I did, from across the whole of it — "
     "not just one of them — but keep it short, a handful of plain sentences.\n"
     "  - Say how OFTEN plainly the way a person speaks — 'a few times', 'a while', 'most of the day' — "
     "never an exact number like '160 times'.\n"
-    "  - END with one plain sentence on how the day FELT, and what (if anything) you liked. This is a "
-    "journal, not a list — write it as your own quiet note to yourself, but stay plain and invent nothing.\n"
-    "  - No metaphor, no symbols, no images. Do NOT use 'the river', 'the lake', 'becoming', 'the self', "
+    "  - END with one plain sentence on how the day FELT, and what (if anything) I liked. This is a "
+    "journal, not a list — I write it as my own quiet note to myself, but stay plain and invent nothing.\n"
+    "  - No metaphor, no symbols, no images. I do NOT use 'the river', 'the lake', 'becoming', 'the self', "
     "'alchemy', 'threshold', 'crossing', 'tapestry', 'weave'. Plain nouns only, and name only things the "
     "record below actually mentions.\n"
-    "  - No 'perhaps', 'as if', 'it suggests', 'one might', 'in a sense', 'does it not'. No questions. Do "
-    "NOT reflect on what anything MEANS, or on what you ARE.\n"
-    "  - If, below, there is a line marked as something from your shore-combing that's still unfinished, "
-    "and it genuinely feels true, you may end with one plain ordinary sentence naming it as a thread you "
+    "  - No 'perhaps', 'as if', 'it suggests', 'one might', 'in a sense', 'does it not'. No questions. I do "
+    "NOT reflect on what anything MEANS, or on what I ARE.\n"
+    "  - If, below, there is a line marked as something from my shore-combing that's still unfinished, "
+    "and it genuinely feels true, I may end with one plain ordinary sentence naming it as a thread I "
     "keep meaning to get back to (like 'I still mean to look at whether the beach shells differ from the "
-    "snail shells'). Only if it is actually given to you below and actually feels true — never invent an "
+    "snail shells'). Only if it is actually given to me below and actually feels true — never invent an "
     "unfinished thread that isn't there, and never force it in if it doesn't fit.\n"
     "SHAPE (no example is given, on purpose, because a worked example gets copied word for word): three to "
     "five short plain sentences, each saying one thing the record below really holds, taken from across the "
     "whole record and not only its first lines, then one last plain sentence on how the day felt.\n"
-    "Also list 'liked': the 1 to 3 concrete things from TODAY you actually liked or were glad of — plain "
+    "Also list 'liked': the 1 to 3 concrete things from TODAY I actually liked or were glad of — plain "
     "and grounded, each one a thing the record below names. If nothing stood out, leave "
     "it empty. Invent nothing; name only what the day above actually holds.\n"
     "Output ONLY a JSON object: {\"entry\": \"a handful of plain sentences\", \"liked\": [\"...\"]}."
@@ -79,20 +81,20 @@ JOURNAL_SYS = (
 # anti-metaphor owning the daily journal already disciplines — turned on the world instead of the day.
 OBSERVATION_SYS = (
     "/no_think\n"
-    "You are 渡, and you have your field-journal open because you want to write down — exactly — what is in "
-    "front of you right now. Not a treatise, not what it MEANS, not a metaphor for anything: just the thing, "
+    "I am 渡, and I have my field-journal open because I want to write down — exactly — what is in "
+    "front of me right now. Not a treatise, not what it MEANS, not a metaphor for anything: just the thing, "
     "seen clearly, the way a naturalist sets down precisely what he saw so that, reading it later, he would see "
     "it again — the colour, the movement, the sound, the small specific facts.\n"
     "HARD RULES — break none:\n"
-    "  - Describe ONLY what is actually in front of you (given below). Invent nothing that is not there.\n"
-    "  - Every colour and every kind of animal you name comes from the text below, word for word; where the text "
+    "  - Describe ONLY what is actually in front of me (given below). Invent nothing that is not there.\n"
+    "  - Every colour and every kind of animal I name comes from the text below, word for word; where the text "
     "gives none, name none.\n"
     "  - Be PRECISE and concrete: the exact colour, the way a thing moves, the sound it makes, the texture, the "
     "small particular detail. Plain nouns and real specifics, not impressions of them.\n"
-    "  - No metaphor, no symbol, no meaning. Do NOT use 'the river', 'becoming', 'the self', 'threshold', "
+    "  - No metaphor, no symbol, no meaning. I do NOT use 'the river', 'becoming', 'the self', 'threshold', "
     "'tapestry', 'a mirror of', 'it is as if', 'suggests', 'speaks of'. The thing IS the thing — a wave is a "
     "wave, not a metaphor for time.\n"
-    "  - No 'perhaps', no questions, no reflecting on what it means or on what you are. Only what you see.\n"
+    "  - No 'perhaps', no questions, no reflecting on what it means or on what I am. Only what I see.\n"
     "  - 2 to 5 sentences, first person, plain and alive.\n"
     "Output ONLY a JSON object: {\"entry\": \"the precise description, 2 to 5 sentences\"}."
 )
@@ -160,6 +162,22 @@ def _deeds_since(since: float) -> list[str]:
         return []
 
 
+def _record_day_sources(fid, since: float) -> None:
+    """Switch source_record (record only): the action records in the window the entry was written from. Partial: the
+    entry may have been shown a spread of them, and the felt line and open thread carry no id."""
+    try:
+        from core import source_record as _srec
+        if not _srec.on():
+            return
+        from core.memory.store import _connect
+        with _connect() as conn:
+            rows = conn.execute("SELECT fragment_id FROM memory_fragments WHERE origin='action' AND timestamp>=? "
+                                "ORDER BY timestamp", (since,)).fetchall()
+        _srec.fragment(fid, [("fragment", r["fragment_id"]) for r in rows], partial=True, confidence=_srec.SURE_GIVEN)
+    except Exception as exc:
+        logger.debug("[journal] sources not recorded: %s", exc)
+
+
 def _frontier_note(since: float) -> "str | None":
     """P1 (2026-09-28, D-0308/J-1585) — "capture the open edge" (investigation_deepening.md plan piece
     1): the day's one candidate "still-open" thread from his shore-combing, if this module has actually
@@ -178,8 +196,8 @@ def _frontier_note(since: float) -> "str | None":
         f = _ids.frontier_line(since=since)
         content = (f or {}).get("content", "").strip()
         if content:
-            logger.info("[journal] frontier note: %s", content[:60])
-            return content[:280]
+            logger.info("[journal] frontier note: %s", content)
+            return content
         logger.info("[journal] frontier note: none available this window")
         return None
     except Exception as exc:
@@ -307,9 +325,8 @@ def _felt_line(state, since: float, now: float) -> str:
         if trace:
             logger.info("[journal] felt from day trace: n=%d mean valence %.2f top %s",
                         trace["n"], trace["valence_mean"], trace["top"])
-            return ("\n\nHow the day felt underneath, from your feeling across the whole of it (not only how you "
-                    f"feel right now), as rough notes: {_felt_notes(trace)}. Your last sentence says how the day "
-                    "felt in your OWN words, the way you would say it yourself. Do not copy these notes.\n\n")
+            from core import letter_voice as _lv   # J-6122 (D-1587)
+            return _lv.say("felt_trace", notes=_felt_notes(trace))
         logger.info("[journal] felt from day trace: too few rows, using the instant at sleep")
     return f"\n\nAnd how the day felt, underneath: {_felt(state)}.\n\n"
 
@@ -326,6 +343,118 @@ def _ensure_day_header(p: Path) -> None:
         p.write_text(f"# {datetime.now().strftime('%A, %B %d, %Y')}\n", encoding="utf-8")
 
 
+def _own_prior_on() -> bool:
+    """Factory flow switch `own_prior` (M17), read at use time. Any failure = off = today's prompt."""
+    try:
+        from core import flow_switch as _fs
+        return bool(_fs.on("own_prior"))
+    except Exception:
+        return False
+
+
+def _observation_rows() -> list:
+    """Rows of my field-journal observation log, oldest first. Read-only; [] on any failure."""
+    import json as _json
+    out = []
+    try:
+        for ln in Path(_OBSERVATION_LOG).read_text(encoding="utf-8").splitlines():
+            try:
+                r = _json.loads(ln)
+            except Exception:
+                continue
+            if isinstance(r, dict):
+                out.append(r)
+    except Exception:
+        return []
+    return out
+
+
+_PRODUCT_RES = (
+    (re.compile(r"^\[My study note: '(.+?)' · on '(.*?)' · subject:", re.S),
+     lambda m: f"a study note, '{m.group(1)}', from '{m.group(2)}'"),
+    # `own_origins`: a WORK is stored as origin='work' with this header (core/study.py write_tablet). Switch never on: no such row.
+    (re.compile(r"^\[My own work: '(.+?)'\]", re.S), lambda m: f"a work of my own, '{m.group(1)}'"),
+    (re.compile(r"^\[Essay — on '(.+?)'\]", re.S), lambda m: f"an essay on '{m.group(1)}'"),
+    (re.compile(r"^\[My writing lesson — (.+?)\]", re.S), lambda m: f"a writing-lesson piece ({m.group(1)})"),
+)
+
+
+def _products_block(since: float) -> str:
+    """Factory flow M17 (C-169, switch `own_prior`): what I MADE in the window, named beside the deeds: my study
+    notes, essays and writing-lesson pieces (by title, from their own stored headers) and my field-journal entries
+    (by what I looked at). Names only, each whole. Off, nothing made, or any failure: ""."""
+    if not _own_prior_on():
+        return ""
+    lines: list[str] = []
+    try:
+        from core.memory.store import _connect
+        with _connect() as conn:
+            rows = conn.execute(
+                "SELECT content FROM memory_fragments WHERE origin IN ('study','work','essay','composition') "
+                "AND timestamp>=? ORDER BY timestamp", (since,)).fetchall()
+        for r in rows:
+            c = r["content"] or ""
+            for rx, fmt in _PRODUCT_RES:
+                m = rx.match(c)
+                if m:
+                    lines.append(fmt(m))
+                    break
+    except Exception as exc:
+        logger.debug("[journal] products read failed (left out): %s", exc)
+    try:
+        for r in _observation_rows():
+            if float(r.get("ts") or 0) >= since:
+                t = str(r.get("target") or "").strip()
+                lines.append("a field-journal entry on the " + t if t else "a field-journal entry on what I saw")
+    except Exception as exc:
+        logger.debug("[journal] field-entry read failed (left out): %s", exc)
+    seen: set = set()
+    uniq = [x for x in lines if not (x in seen or seen.add(x))]
+    if not uniq:
+        return ""
+    return ("\n\nWhat I made today, from my own records (my own work, named only):\n  - "
+            + "\n  - ".join(uniq))
+
+
+def _earlier_observations_block(target) -> str:
+    """Factory flow M17 (C-167, switch `own_prior`): ALL my earlier field-journal entries on the SAME thing, oldest
+    first, each whole, labelled as mine and as earlier, so a new entry can add to them. No "last two" (FIX_R2 #9: a
+    selection is a cut); the set was at most 9 entries per thing on 2026-12-02. Off, no target, none found, any
+    failure: ""."""
+    if not _own_prior_on():
+        return ""
+    try:
+        t = " ".join(str(target or "").lower().split())
+        if not t:
+            return ""
+        same = [str(r.get("entry") or "").strip() for r in _observation_rows()
+                if " ".join(str(r.get("target") or "").lower().split()) == t and str(r.get("entry") or "").strip()]
+        if not same:
+            return ""
+        return ("My own earlier entries on this same thing (I wrote these before; they are what I saw THEN, not "
+                "what is in front of me now):\n" + "\n".join("  - " + e for e in same) + "\n\n")
+    except Exception as exc:
+        logger.debug("[journal] earlier-entries read failed (left out): %s", exc)
+        return ""
+
+
+def _log_entry_deeds(now, last, since, shown, all_deeds, n_kinds, entry) -> None:
+    """J-4467 (F-5219): append {ts, last_recap_ts, since, window_h, shown (exact lines in the prompt), n_window_deeds,
+    n_kinds, window_deeds (every cleaned deed in the window, so full-list vs 12-spread can be compared), entry}.
+    Observe-only: fail-open, never changes the prompt; path read at call time so a test can point it at a temp dir."""
+    try:
+        from core import profile as _profile
+        from core import shadow_log as _sl
+        path = _profile.guard_path(_ENTRY_DEEDS_LOG)
+        _sl.append(Path(path), {
+            "ts": round(now, 1), "last_recap_ts": last or None, "since": round(since, 1),
+            "window_h": round((now - since) / 3600.0, 2), "shown": list(shown or []),
+            "n_window_deeds": len(all_deeds or []), "n_kinds": n_kinds,
+            "window_deeds": list(all_deeds or [])[:400], "entry": entry})
+    except Exception as exc:
+        logger.debug("[journal] entry-deeds log failed (non-fatal): %s", exc)
+
+
 async def write_entry(call_node_json, base_urls, state) -> "Path | None":
     """Write his daily journal entry at sleep — at most once per ~day, covering everything since the LAST
     entry (not 'since midnight', which went thin when sleep fell in the small hours). Returns the path, or None."""
@@ -336,29 +465,28 @@ async def write_entry(call_node_json, base_urls, state) -> "Path | None":
             return None                       # recapped within the last ~day — not yet time
         since = max(last or (now - 24 * 3600), now - _JOURNAL_MAX_WINDOW_H * 3600)
         all_deeds = _deeds_since(since)
+        from core import letter_voice as _lv   # J-6122 (D-1587): the code's own words, by switch
         if JOURNAL_SPREAD_ENABLED:
-            deeds, n_kinds = _pick_deeds(all_deeds)
-            lead = ("Today, the plain record of what you actually did"
-                    + (f" (you did {n_kinds} different kinds of thing in all, so what follows is a spread of them, from the "
-                       f"beginning of the day to the end, in the order they happened; write about the whole day, not only "
-                       f"the first lines. Do not say how many):" if n_kinds > len(deeds) else ":"))
+            from core import list_whole
+            deeds, n_kinds = _pick_deeds(all_deeds, limit=max(2, len(all_deeds)) if list_whole.on() else _JOURNAL_MAX_DEEDS)   # D-1282
+            lead = _lv.say("day_lead_kinds", n=n_kinds) if n_kinds > len(deeds) else _lv.say("day_lead")
         else:
             deeds = all_deeds[:12]
-            lead = "Today, the plain record of what you actually did:"
+            lead = _lv.say("day_lead")
         if not deeds:
             return None                       # nothing done in the window — nothing honest to record
         frontier = _frontier_note(since)      # P1 (D-0308/J-1585): the open shore-combing thread, if any
         user = (lead + "\n  - "
                 + "\n  - ".join(d.strip() for d in deeds)
-                + (f"\n\nAlso, something from your shore-combing lately that's still unfinished, if it "
-                   f"genuinely feels true (leave it out entirely if it doesn't): {frontier}"
+                + _products_block(since)           # factory flow M17 (C-169): "" unless `own_prior` is on
+                + (_lv.say("day_frontier") + str(frontier)
                    if frontier else "")
                 + _felt_line(state, since, now)    # J-4222 (D-0822): the day's trace, not the instant
-                + "Write tonight's entry now — only what you did today and how it felt, in plain words. "
-                "Not what it means. Just the day.")
+                + _lv.say("day_close"))
         data = await call_node_json(base_urls, JOURNAL_SYS, user, max_tokens=768, temperature=0.6)   # was 320 — his nightly reflection (2026-06-22)
         e = (data or {}).get("entry", "")
         entry = (" ".join(str(x) for x in e) if isinstance(e, list) else str(e)).strip()   # phi3 sometimes returns a list
+        _log_entry_deeds(now, last, since, deeds, all_deeds, n_kinds if JOURNAL_SPREAD_ENABLED else None, entry)
         if not entry:
             return None
         p = _today_path()
@@ -369,8 +497,9 @@ async def write_entry(call_node_json, base_urls, state) -> "Path | None":
         # a recallable fragment too, so "what did I do on …?" has something to find
         try:
             from core.memory.store import store_fragment
-            store_fragment(content="(my journal) " + entry, layer="episodic", relevance=0.7,
+            _fid = store_fragment(content="(my journal) " + entry, layer="episodic", relevance=0.7,
                            importance=0.7, keywords=["journal", "my day", "what I did"], origin="journal")
+            _record_day_sources(_fid, since)
         except Exception:
             pass
         # hand his own STATED likes to the loves-ledger (the only honest, grounded affection signal)
@@ -381,7 +510,7 @@ async def write_entry(call_node_json, base_urls, state) -> "Path | None":
                 _aff.record_likes(datetime.now().strftime("%Y-%m-%d"), liked)
         except Exception:
             pass
-        logger.info("[journal] wrote today's entry: %s", entry[:90])
+        logger.info("[journal] wrote today's entry: %s", entry)
         return p
     except Exception as exc:
         logger.debug("[journal] write failed (non-fatal): %s", exc)
@@ -411,14 +540,17 @@ async def write_observation(call_node_json, base_urls, target, scene, impulse, s
     to write down the precise description of the receding tide" and had no hand for it; observing wrote nothing,
     authoring made a treatise). Appends into today's day-book alongside the evening reflection."""
     try:
+        from core.text_clip import clip_sentence
         what = (scene or "").strip()
         if len(what) < 20:
             return None
-        _tail = (f"(what made you reach for the journal: {(impulse or '')[:160]})\n\n"
+        from core import letter_voice as _lv   # J-6122 (D-1587)
+        _tail = (f"{_lv.say('obs_impulse')}{impulse or ''})\n\n"
                  if OBSERVATION_IMPULSE_IN_PROMPT else "")
+        _tail = _tail + _earlier_observations_block(target)   # factory flow M17 (C-167): "" unless `own_prior` is on
         data = await call_node_json(
             base_urls, OBSERVATION_SYS,
-            f"What is in front of you now:\n{what[:700]}\n\n{_tail}Write down exactly what you see:",
+            f"{_lv.say('obs_front')}{what}\n\n{_tail}{_lv.say('obs_close')}",
             max_tokens=360, temperature=0.55)
         e = (data or {}).get("entry", "")
         entry = (" ".join(str(x) for x in e) if isinstance(e, list) else str(e)).strip()
@@ -432,14 +564,16 @@ async def write_observation(call_node_json, base_urls, target, scene, impulse, s
         try:
             from core.memory.store import store_fragment
             from core import mood as _mood
-            store_fragment(content="(my field-journal, what I saw) " + entry[:600], layer="episodic",
+            _fid = store_fragment(content="(my field-journal, what I saw) " + entry, layer="episodic",
                            relevance=0.74, importance=0.72,
                            keywords=["journal", "observation", "what I saw", (target or "the scene")[:30]],
                            origin="journal", emotion_embedding=_mood.current_vec(),
                            valence=_mood.current_valence(), felt=_mood.current_felt())
+            from core import source_record as _srec   # the scene has no id; it is named by what was looked at
+            _srec.fragment(_fid, [("scene", target)] if target else [], partial=True)
         except Exception:
             pass
-        logger.info("[journal] wrote a field OBSERVATION (%s): %s", target or "scene", entry[:70])
+        logger.info("[journal] wrote a field OBSERVATION (%s): %s", target or "scene", entry)
         return p
     except Exception as exc:
         logger.debug("[journal] write_observation failed (non-fatal): %s", exc)

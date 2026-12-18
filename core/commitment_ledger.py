@@ -20,7 +20,7 @@ by live systems, and _stakes() writes into memory directly. What Du receives bec
   • formed      -> _stakes(): UPDATE memory_fragments SET importance=MIN(0.85, importance*1.08), protected=1 on the
                    idle thought the stand was lifted from (prune-exempt).
   • achieved    -> satisfaction.record("commitment_held"); dissolved -> satisfaction.record("commitment_dissolved").
-  • dissolved   -> sitting.note_difficulty("you let go of a stand you had held: ...", kind="loss"), which
+  • dissolved   -> sitting.note_difficulty("I let go of a stand I had held: ...", kind="loss"), which
                    sitting.dwell_steer() injects into the idle prompt ("Something hard has just happened ... STAY with it").
                    GATED since J-3159 / D-0547: only if the stand lived >= SIT_MIN_STAND_LIFE_S or was reaffirmed (_sit_gate).
   • commitment_active.json is READ by: identity_estate (an "I hold: ..." node of type "stand", projected by the LIVE
@@ -30,7 +30,7 @@ by live systems, and _stakes() writes into memory directly. What Du receives bec
 The ONLY shadow part is the concerns anchor arm: concerns.COMMITMENT_ANCHOR_LIVE = False (logs would_inject, injects 0).
 LANE: the scan call (_scan_shadow_locked) runs on SERVE_CHAINS["hot"] = :11433 qwen3.5:9b — the SAME model/lane that
 writes the thought (the call site passes self.conscious_urls). It is NOT on the background lane. Only the defeater
-JUDGE (_judge_defeater) is on a different lane (judge_mixtral). Phases 1-2 (HOLD against dissolution via
+JUDGE (_judge_defeater) is on a different lane (judge_mixtral, a lane name now serving falcon3:7b :11440, D-1039). Phases 1-2 (HOLD against dissolution via
 named-defeater drop-rules + bundling; ACT-from + revise-deliberately + fix T4) were built on top — see the plan.
 
 Ported in spirit from core/competence.py's CapabilityBelief — the one existing structure that HOLDS a belief
@@ -45,9 +45,65 @@ import time
 import uuid
 from pathlib import Path
 
+from core.text_clip import clip_sentence   # J-4947: prompt text is clipped at a sentence end, never mid-word
+from core import stand_scan_batches   # J-6349: SCAN_MAX_TOKENS
+from core import stand_aside   # J-6202/D-1507: stale stands set aside, stricter reaffirm match
 from core import profile   # J-1814/F-2428: the write fence (D-0179). core.profile imports nothing from core at module level, so no cycle.
 
 logger = logging.getLogger("nascence.commitment")
+
+
+# ── Factory flow (2026-12-01, lane 1F). Every use below is OFF by default (core/flow_switch.py) and fails open to
+# today's behaviour: a missing helper or a broken switch file never raises into the scan.
+def _flow_on(name: str) -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception as exc:
+        logger.debug("[commitment] flow switch %s unreadable (off): %s", name, exc)
+        return False
+
+
+def _flow_cut(x, n: int, site: str):
+    """whole_text off (or helper missing) = the old cut; on = whole."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(x, n, site)
+    except Exception:
+        return x[:n]
+
+
+# C-002 (switch `stand_span`): the scan is asked for the verbatim words that take the stand (and that give one up).
+# Appended to the scan's system prompt only when the switch is on.
+_SPAN_SCAN_FRAGMENT = (
+    "\nFor a NEW commitment also give \"span\": the exact words of the CURRENT THOUGHT that take the stand, copied "
+    "verbatim (not reworded). For each dissolution also give \"span\": the exact words of the CURRENT THOUGHT that "
+    "give the stand up, copied verbatim. If there are no such words, give \"span\": \"\".")
+_SPAN_MIN_WORDS = 3
+
+
+def _span_words(s: str) -> list:
+    import re as _re
+    return _re.findall(r"[^\W_]+(?:'[^\W_]+)?", str(s or "").lower().replace("’", "'"))
+
+
+def _span_in_thought(thought: str, span) -> bool:
+    """True if `span` is a real run of words of `thought` (case, spacing and punctuation ignored; the same check as
+    tension_ledger._evidence_span_check). An empty or too-short span is not a span."""
+    sw = _span_words(span)
+    if len(sw) < _SPAN_MIN_WORDS:
+        return False
+    tw = _span_words(thought)
+    n = len(sw)
+    return any(tw[i:i + n] == sw for i in range(len(tw) - n + 1))
+
+
+def _observe(pid: str, verdict, payload: dict, site: str) -> None:
+    try:
+        from core import observer_sink
+        observer_sink.observe(pid, verdict, payload, site=site)
+    except Exception as exc:
+        logger.debug("[commitment] observer sink write failed (non-fatal): %s", exc)
 
 _DIR    = Path(__file__).parent.parent / "data"
 _LEDGER = _DIR / "commitment_ledger.jsonl"    # append-only event log: formed / dissolved
@@ -71,7 +127,7 @@ STAND_KIND_GATES_ACHIEVEMENT = True    # ON 2026-11-18 (founder fast-track; revi
 # 'fulfilled' on the proposing deed; the word-overlap rule only PROPOSES. Until a verdict is back the stand is held (the
 # judge is asked once per stand+deed, fire-and-forget; the verdict is read on a later scan). A verdict of not_fulfilled /
 # unclear / lane timeout never retires. DEFAULT OFF (restart-gated, shadow first): False = the old behaviour exactly.
-ACHIEVED_JUDGE_GATES_RETIREMENT = False
+ACHIEVED_JUDGE_GATES_RETIREMENT = True
 STAND_RELATION_GATES_DROPS = True      # True: a drop of a HELD stand whose scan relation is refines/coexists is not a drop (no denial count, no dissolve)
 COMMIT_SECOND_LOOK_SHADOW = True  # D-0546 orders the second look; False = no extra model call at all (kill switch, not a tuning knob)
 
@@ -239,8 +295,8 @@ def _log_event(ev: dict) -> None:
             f.write(json.dumps(ev, ensure_ascii=False) + "\n")
     except profile.NonLiveWriteError as exc:
         logger.debug("[commitment] ledger write refused by the fence (non-live): %s", exc)
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("[commitment] ledger write failed, %s event lost (non-fatal): %s", ev.get("event"), exc)
 
 
 _SCAN_SYS = (
@@ -322,11 +378,48 @@ def _drop_denial(c: dict, kind: str, why: str) -> str | None:
 # drop-denied on a want he was demonstrably satisfying (the fanatical-commitment trap the research warned of).
 # ACHIEVEMENT is a legitimate defeater: a deed that fulfils the stand retires it and fires the REWARD
 # (satisfaction liking) — form → achieve → re-form is a healthy wanting/fulfilling rhythm, not a failure.
+# D-0921 / J-4703 / F-5350: the overlap rule used to count ANY shared word longer than 3 characters, so 3 incidental words
+# (their, than, that, this, just) proposed an achievement and 64 of 69 'unclear' shadow verdicts paired a stand with an unrelated
+# study note. With OVERLAP_CONTENT_WORDS_ONLY on, function/vague words and punctuation do not count: the 3-word route needs at
+# least 2 CONTENT words among them, and the marker route (e.g. 'letter' stand + a letter deed) needs at least 1. False = old rule.
+OVERLAP_CONTENT_WORDS_ONLY = True
+_OVERLAP_STOPWORDS = frozenset((
+    "about above after again against also another because been before being below between both cannot could does doing down "
+    "during each either else even ever every from further have having here hers herself himself into itself just like make "
+    "made many more most much must myself only other ours ourselves over same should since some such than that their theirs "
+    "them themselves then there these they this those through under until upon very want were what when where which while whom "
+    "will with within without would your yours yourself yourselves current order specific something nothing anything "
+    "everything still really rather quite often always never maybe perhaps need needs thing things ways").split())
+
+
+def _ow(text: str) -> set:
+    """Words (len > 3) of a text, lowercased, edge punctuation and a trailing 's stripped. Same as the old split() rule, cleaned."""
+    out = set()
+    for w in (text or "").lower().split():
+        w = w.strip("'\".,;:!?()[]{}*_-")
+        if w.endswith("'s"):
+            w = w[:-2]
+        if len(w) > 3:
+            out.add(w)
+    return out
+
+
+def _overlap_proposes(origin: str, want: set, ov: set) -> bool:
+    """The overlap rule. Old: (origin wanted and any overlap) or 3+ overlap words. New (flag): same shape on content words."""
+    if not OVERLAP_CONTENT_WORDS_ONLY:
+        return bool((origin in want and ov) or len(ov) >= 3)
+    content = ov - _OVERLAP_STOPWORDS
+    return bool((origin in want and content) or (len(ov) >= 3 and len(content) >= 2))
+
+
 _ACHIEVE_MARKERS = {
-    "letter": ("letter", "peer"), "write": ("letter", "peer", "essay", "composition"),
+    "letter": ("letter", "peer", "my_letter"), "write": ("letter", "peer", "my_letter", "essay", "composition"),
     "book": ("action",), "finish": ("action", "essay"), "read": ("action",),
-    "name": ("action",), "essay": ("essay",), "study": ("study",),
+    "name": ("action",), "essay": ("essay",), "study": ("study", "work"),
 }
+# Factory flow `own_origins`: my own letters are stored as 'my_letter' (before: 'peer') and my own works as 'work'
+# (before: 'study'). Both stay deeds here, in the markers above and the query below, so a letter I write still
+# fulfils a "write a letter" stand. No row carries either origin while the switch has never been on.
 
 
 def _recent_enactments(since: float) -> list[dict]:
@@ -348,7 +441,7 @@ def _recent_enactments(since: float) -> list[dict]:
         con = sqlite3.connect(str(_DIR / "memory" / "nascence.db")); con.row_factory = sqlite3.Row
         rows = con.execute(
             "SELECT content, origin, timestamp FROM memory_fragments WHERE timestamp>=? AND "
-            "origin IN ('letter','peer','essay','journal','study','composition') "
+            "origin IN ('letter','peer','my_letter','essay','journal','study','work','composition') "
             "ORDER BY timestamp DESC LIMIT 40", (since,)).fetchall()
         con.close()
         out.extend({"content": r["content"] or "", "origin": r["origin"], "ts": r["timestamp"]}
@@ -388,10 +481,17 @@ def _dw_text(cid: str) -> str:
         return ""
 
 
+def _deeds_since_held(c: dict, enactments: list[dict]) -> list[dict]:
+    """J-5669 / F-6611: a deed done before this stand was formed cannot fulfil it. The caller's list reaches back to the
+    OLDEST held stand, so each stand filters it again. A deed or stand with no timestamp is kept."""
+    held = float(c.get("held_since") or 0)
+    return [e for e in enactments if e.get("ts") is None or e["ts"] >= held]
+
+
 def _achieved_by(c: dict, enactments: list[dict]) -> str | None:
     """Deterministic: has a recent DEED fulfilled this held commitment? Returns the evidence line or None.
     J-2160: a done_when written at formation (side store) adds its words to the match -- achieved-against-done_when."""
-    cwords = {w for w in (c.get("statement", "") + " " + c.get("scope", "") + " "
+    cwords = _ow(c.get("statement", "") + " " + c.get("scope", "") + " " + _dw_text(str(c.get("id") or "")))         if OVERLAP_CONTENT_WORDS_ONLY else {w for w in (c.get("statement", "") + " " + c.get("scope", "") + " "
                           + _dw_text(str(c.get("id") or ""))).lower().split() if len(w) > 3}
     if not cwords:
         return None
@@ -399,11 +499,11 @@ def _achieved_by(c: dict, enactments: list[dict]) -> str | None:
     for m, origins in _ACHIEVE_MARKERS.items():
         if m in cwords:
             want_origins |= set(origins)
-    for e in enactments:
-        ewords = {w for w in (e["content"] or "").lower().split() if len(w) > 3}
+    for e in _deeds_since_held(c, enactments):
+        ewords = _ow(e["content"] or "") if OVERLAP_CONTENT_WORDS_ONLY else {w for w in (e["content"] or "").lower().split() if len(w) > 3}
         overlap = cwords & ewords
-        if (e["origin"] in want_origins and overlap) or len(overlap) >= 3:
-            return f"{e['origin']}: {(e['content'] or '')[:90]}"
+        if _overlap_proposes(e["origin"], want_origins, overlap):
+            return f"{e['origin']}: {(e['content'] or '')}"
     return None
 
 
@@ -412,18 +512,21 @@ def _achieved_detail(c: dict, enactments: list[dict]) -> dict:
     Keys: origin, deed (full text), overlap (sorted words), by_marker, scope_only (every overlap word came from the SCOPE
     field alone, not the statement or done_when). Never raises."""
     try:
-        stmt = {w for w in (c.get("statement", "") or "").lower().split() if len(w) > 3}
-        scope = {w for w in (c.get("scope", "") or "").lower().split() if len(w) > 3}
-        dw = {w for w in _dw_text(str(c.get("id") or "")).lower().split() if len(w) > 3}
+        if OVERLAP_CONTENT_WORDS_ONLY:
+            stmt, scope, dw = _ow(c.get("statement", "") or ""), _ow(c.get("scope", "") or ""), _ow(_dw_text(str(c.get("id") or "")))
+        else:
+            stmt = {w for w in (c.get("statement", "") or "").lower().split() if len(w) > 3}
+            scope = {w for w in (c.get("scope", "") or "").lower().split() if len(w) > 3}
+            dw = {w for w in _dw_text(str(c.get("id") or "")).lower().split() if len(w) > 3}
         cwords = stmt | scope | dw
         want = set()
         for m, origins in _ACHIEVE_MARKERS.items():
             if m in cwords:
                 want |= set(origins)
-        for e in enactments:
-            ewords = {w for w in (e["content"] or "").lower().split() if len(w) > 3}
+        for e in _deeds_since_held(c, enactments):
+            ewords = _ow(e["content"] or "") if OVERLAP_CONTENT_WORDS_ONLY else {w for w in (e["content"] or "").lower().split() if len(w) > 3}
             ov = cwords & ewords
-            if (e["origin"] in want and ov) or len(ov) >= 3:
+            if _overlap_proposes(e["origin"], want, ov):
                 return {"origin": e["origin"], "deed": e["content"] or "", "overlap": sorted(ov),
                         "by_marker": bool(e["origin"] in want and ov and len(ov) < 3),
                         "scope_only": bool(ov) and not (ov & (stmt | dw))}
@@ -435,14 +538,20 @@ def _achieved_detail(c: dict, enactments: list[dict]) -> dict:
 _ACHIEVED_JUDGE_SYS = (
     "You read ONE commitment a mind holds and ONE deed it later did. You see nothing else. Decide whether the deed "
     "genuinely FULFILS the commitment (the thing promised or decided has now actually been done), or merely shares "
-    "words or a topic with it. Do not tilt either way. If you genuinely cannot tell, answer unclear.\n"
+    "words or a topic with it. Do not tilt either way. A deed on a different topic that does not claim to have done "
+    "the thing promised is not_fulfilled, even if it shares a few words. Reserve unclear for a deed that could truly "
+    "be read either way as fulfilling the commitment.\n"
     "Answer ONLY JSON: {\"verdict\": \"fulfilled\" or \"not_fulfilled\" or \"unclear\", \"why\": \"one sentence\"}")
+
+
+_achieved_sem = None   # asyncio.Semaphore(2), made on first use inside the running loop
 
 
 async def _achieved_shadow(row: dict) -> None:
     """J-2842: cross-family (judge_mixtral lane only, NO fallback to the hot qwen family) would-be verdict on one
     'achieved' retirement. Sees statement + deed text only. Logs one row; acts on nothing. Fail-open, never raises."""
     _t0 = time.time()
+    _full = row.pop("_full", None) or {}     # C-222 (whole_text): the whole statement and deed for the prompt; never logged
     try:
         from core.model_client import call_node_json
         from core.schema import SERVE_CHAINS
@@ -450,9 +559,16 @@ async def _achieved_shadow(row: dict) -> None:
         if not lane:
             row["error"] = "no_judge_mixtral_lane"
             return
-        user = f"COMMITMENT: {row['statement'][:200]}\nDEED: {row['deed'][:300]}"
-        data = await call_node_json(lane, _ACHIEVED_JUDGE_SYS, user, max_tokens=120, temperature=0.0,
-                                    timeout=90, retries=1, tier=3)
+        user = f"COMMITMENT: {_full.get('statement', row['statement'])}\nDEED: {_full.get('deed', row['deed'])}"   # J-4947
+        # 2026-11-25 (D-1038 follow-up): at most 2 of these in flight. 29 fired at once at boot onto the one-request-at-a-time
+        # gemma hub, all timed out together at 90 s and starved every other caller. The 90 s timeout starts only once
+        # a slot is held, so queued rows wait instead of timing out.
+        global _achieved_sem
+        if _achieved_sem is None:
+            _achieved_sem = asyncio.Semaphore(2)
+        async with _achieved_sem:
+            data = await call_node_json(lane, _ACHIEVED_JUDGE_SYS, user, max_tokens=120, temperature=0.0,
+                                        timeout=90, retries=1, tier=3)
         v = str((data or {}).get("verdict", "")).strip().lower()
         if v in ("fulfilled", "not_fulfilled", "unclear"):
             row["judge_verdict"] = v
@@ -489,12 +605,18 @@ def _spawn_achieved_shadow(c: dict, ev: str, detail: dict, cycle_id: str, now: f
                "overlap_words": detail.get("overlap", []), "overlap_n": len(detail.get("overlap", [])),
                "by_marker": detail.get("by_marker"), "overlap_scope_only": detail.get("scope_only"),
                "lifespan_scans": c.get("scans", 0), "judge_verdict": None, "judge_why": "", "error": None}
+        from core import achieved_night       # D-1464: judged in sleep
+        if achieved_night.JUDGE_AT_NIGHT and achieved_night.queue(
+                row, {"statement": str(c.get("statement", "")), "deed": str(detail.get("deed", "")), "evidence": ev}):
+            return
         try:
             loop = asyncio.get_running_loop()
         except RuntimeError:
             row["error"] = "no_running_loop"
             _append_shadow(_ACHIEVED_SHADOW_LOG, row)
             return
+        if _flow_on("whole_text"):             # C-222: the judge reads the whole stand and deed, not the log row's cut
+            row["_full"] = {"statement": str(c.get("statement", "")), "deed": str(detail.get("deed", ""))}
         t = loop.create_task(_achieved_shadow(row))
         _achieved_tasks.add(t)
         t.add_done_callback(_achieved_tasks.discard)
@@ -511,7 +633,8 @@ _JUDGE_RETRY_S = 600.0     # a stand+deed whose verdict was a timeout / unparsed
 
 def _achievement_judge_gate(c: dict, ev: str, detail: dict, cycle_id: str, now: float) -> bool:
     """D-0815: may this overlap-proposed achievement retire the stand? True only if the judge already said 'fulfilled' on
-    this stand+deed. Otherwise returns False and (once, fire-and-forget) asks the judge. Never raises; any internal
+    this stand+deed. Otherwise returns False and (once) queues it for the judge, who reads it in sleep (D-1464,
+    core/achieved_night.py; a queued item is held, not re-queued, and is not a 'no'). Never raises; any internal
     failure returns False (hold) -- a held stand is the safe side, the defeater watches for pile-up."""
     try:
         sid = str(c.get("id", ""))
@@ -524,17 +647,30 @@ def _achievement_judge_gate(c: dict, ev: str, detail: dict, cycle_id: str, now: 
             return False                       # settled (or recently failed): do not re-ask
         if key in _judge_pending:
             return False
-        try:
-            loop = asyncio.get_running_loop()
-        except RuntimeError:
-            return False                       # no loop to run the judge on: hold
+        from core import achieved_night
+        if achieved_night.JUDGE_AT_NIGHT:
+            night_verdict = achieved_night.known(sid, key[1])
+            if night_verdict:
+                return night_verdict == "fulfilled"
+        from core import achieved_ask_cap         # J-6269 / D-1565 (a): ~5 distinct deeds per stand, then hold (flag, default off)
+        if not achieved_ask_cap.may_ask(sid, key[1], detail.get("origin"), now):
+            return False
         row = {"ts": round(now, 1), "stand_id": sid, "cycle_id": cycle_id, "gated": True, "deed_key": key[1],
                "statement": str(c.get("statement", ""))[:300], "scope": str(c.get("scope", ""))[:200],
                "evidence": ev[:150], "deed": deed[:300], "deed_origin": detail.get("origin"),
                "overlap_words": detail.get("overlap", []), "overlap_n": len(detail.get("overlap", [])),
                "by_marker": detail.get("by_marker"), "overlap_scope_only": detail.get("scope_only"),
                "lifespan_scans": c.get("scans", 0), "judge_verdict": None, "judge_why": "", "error": None}
+        if achieved_night.JUDGE_AT_NIGHT and achieved_night.queue(
+                row, {"statement": str(c.get("statement", "")), "deed": deed, "evidence": ev}):
+            return False
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            return False                       # no loop to run the judge on: hold
         _judge_pending.add(key)
+        if _flow_on("whole_text"):             # C-222: the live gate's judge reads the whole stand and deed
+            row["_full"] = {"statement": str(c.get("statement", "")), "deed": deed}
         t = loop.create_task(_achieved_shadow(row))
         _achieved_tasks.add(t)
         t.add_done_callback(_achieved_tasks.discard)
@@ -569,17 +705,26 @@ def _stand_kind(sid: str) -> str | None:
         return None
 
 
-def _check_achievements(active: list[dict], cycle_id: str, now: float) -> list[dict]:
+def _check_achievements(active: list[dict], cycle_id: str, now: float, ens: list[dict] | None = None) -> list[dict]:
     """Retire any held load-bearing commitment a recent deed has fulfilled. Fires the REWARD. Fail-open."""
     lb = [c for c in active if c.get("load_bearing")]
     if not lb:
         return active
-    ens = _recent_enactments(min(c.get("held_since", now) for c in lb))
-    if not ens:
+    if ens is None:     # J-5980: the async caller may hand in the deeds it read off the loop
+        ens = _recent_enactments(min(c.get("held_since", now) for c in lb))
+    judged: dict = {}
+    if ACHIEVED_JUDGE_GATES_RETIREMENT:
+        from core import achieved_night       # D-1464: 'fulfilled' verdicts from the night, deed window or not
+        judged = achieved_night.fulfilled({c.get("id") for c in active})
+    if not ens and not judged:
         return active
     keep = []
     for c in active:
-        ev = _achieved_by(c, ens) if c.get("load_bearing") else None
+        night = judged.get(c.get("id")) if c.get("load_bearing") else None
+        if night:
+            ev = night["full"].get("evidence") or str(night["full"].get("deed", ""))
+        else:
+            ev = _achieved_by(c, ens) if c.get("load_bearing") else None
         if ev and STAND_KIND_GATES_ACHIEVEMENT:
             _k = _stand_kind(str(c.get("id", "")))
             # D-0810: a practice, value or insight is never finished by a deed sharing its words. A stand with no
@@ -588,7 +733,7 @@ def _check_achievements(active: list[dict], cycle_id: str, now: float) -> list[d
             if _k in ("practice", "value", "insight") or (_k is None and now - float(c.get("held_since", 0) or 0) < 300):
                 keep.append(c)
                 continue
-        if ev and ACHIEVED_JUDGE_GATES_RETIREMENT:
+        if ev and ACHIEVED_JUDGE_GATES_RETIREMENT and not night:
             # D-0815: the overlap rule only proposes; the cross-family judge must say fulfilled before the stand retires.
             if not _achievement_judge_gate(c, ev, _achieved_detail(c, ens), cycle_id, now):
                 keep.append(c)
@@ -596,13 +741,13 @@ def _check_achievements(active: list[dict], cycle_id: str, now: float) -> list[d
         if ev:
             _log_event({"event": "achieved", "ts": now, "cycle_id": cycle_id, "id": c["id"],
                         "statement": c["statement"], "lifespan_scans": c.get("scans", 0), "evidence": ev[:150]})
-            logger.info("[commitment] ACHIEVED (%d scans): %s", c.get("scans", 0), c["statement"][:50])
+            logger.info("[commitment] ACHIEVED (%d scans): %s", c.get("scans", 0), c["statement"])
             _stakes(c, "achieved")
             if not ACHIEVED_JUDGE_GATES_RETIREMENT:      # D-0815: with the gate on the judge already ran (gated row)
                 _spawn_achieved_shadow(c, ev, _achieved_detail(c, ens), cycle_id, now)   # J-2842: shadow only
             try:                               # J-2160: closure.py commitment arm (inert without a done_when)
                 from core import closure as _cl
-                _cl.run_in_thread(_cl.record_commitment_achieved, dict(c), ev, str(_achieved_detail(c, ens).get("deed") or ""))   # J-4083: the full deed, for the deed gate
+                _cl.run_in_thread(_cl.record_commitment_achieved, dict(c), ev, str((night["full"] if night else _achieved_detail(c, ens)).get("deed") or ""))   # J-4083: the full deed, for the deed gate
             except Exception:
                 pass
         else:
@@ -648,7 +793,15 @@ def _stakes(c: dict, event: str) -> None:
     if event == "dissolved" and c.get("_sit_open", True):   # J-3159/D-0547: a young, never-reaffirmed stand's dissolve opens no sit (set by the dissolve site; c is dropped from the active set right after)
         try:
             from core import sitting
-            sitting.note_difficulty("you let go of a stand you had held: " + c.get("statement", "")[:100],
+            _loss = "I let go of a stand I had held: " + c.get("statement", "")
+            if _flow_on("label_seed"):         # C-004: first person, labelled as a note from my own records
+                try:
+                    from core import provenance
+                    _loss = provenance.tag("seed", "I let go of a stand I had held: " + c.get("statement", ""),
+                                           "system_generated") or _loss
+                except Exception as exc:
+                    logger.debug("[commitment] provenance label failed, old wording (non-fatal): %s", exc)
+            sitting.note_difficulty(_loss,
                                     kind="loss")
         except Exception as exc:
             logger.debug("[commitment] sitting.note_difficulty() failed (non-fatal): %s", exc)
@@ -683,15 +836,16 @@ _JUDGE_SYS = (
 
 
 async def _judge_defeater(c: dict, why: str, kind: str, thought: str) -> bool | None:
-    """Cross-family (SERVE_CHAINS["judge_mixtral"] = Ramses :11438 mixtral:8x7b, falling back to "background" then "hot" -- NOT the
+    """Second look at a gate-passing defeater on SERVE_CHAINS["judge_mixtral"] (the lane NAME is historical: since the 2026-11-25
+    reroute, D-1039, it is falcon3:7b on local :11440, not mixtral on Ramses :11438; F-6896), falling back to "background" then "hot" -- NOT the
     hot qwen3.5 generator; the old "background/phi lane" wording was stale after D-0044/J-0281, see the call below) second look at a gate-passing defeater.
     Sees structured fields + verbatim deed evidence, never his monologue. Returns True (legit) / False
     (deny) / None (judge unavailable → honor the gate verdict). Fail-open.
 
     P-0037 / J-2942 (F-3631) -- what this function actually does today, read from the code below and its one
     caller in _scan_shadow_locked:
-      * Seat: SERVE_CHAINS["judge_mixtral"] = ["http://LAN-HOST:11438"] (mixtral:8x7b on Ramses; D-0044/J-0281,
-        port fix F-0392). The older "background/phi lane" wording (2026-08-20 shuffle) no longer describes it.
+      * Seat: SERVE_CHAINS["judge_mixtral"] = ["http://127.0.0.1:11440"] today (falcon3:7b; repointed 2026-11-25, D-1039). It was
+        mixtral:8x7b on Ramses :11438 from D-0044/J-0281 (port fix F-0392) until then. The older "background/phi lane" wording (2026-08-20 shuffle) no longer describes it.
       * Reached ONLY for a load-bearing stand whose dissolve claim already passed _drop_denial (the deterministic
         gates); a non-load-bearing stand never calls the judge. Only a False verdict acts (drop_denied_judge).
       * A None return -- any transport failure, an empty/unparseable reply, or a reply without "legitimate" -- is
@@ -709,10 +863,12 @@ async def _judge_defeater(c: dict, why: str, kind: str, thought: str) -> bool | 
     try:
         from core.model_client import call_node_json
         from core.schema import SERVE_CHAINS
-        ens = _recent_enactments(c.get("held_since", 0))
-        deeds = "; ".join(f"[{e['origin']}] {(e['content'] or '')[:70]}" for e in ens[:5]) or "(no deeds on record)"
-        user = (f"COMMITMENT: {c.get('statement','')[:200]}\nSCOPE: {c.get('scope','')[:120]}\n"
-                f"CLAIMED REASON TO DROP: {why[:200]}\nDEED RECORD SINCE IT WAS TAKEN: {deeds}")
+        from core import enactments_offloop
+        ens = await enactments_offloop.recent(c.get("held_since", 0))      # J-5980: off the loop when the switch is on
+        deeds = "; ".join(f"[{e['origin']}] {e['content'] or ''}" for e in _flow_cut(ens, 5, "commitment_ledger._judge_defeater.deeds")) or "(no deeds on record)"
+        user = (f"COMMITMENT: {c.get('statement','')}\nSCOPE: {c.get('scope','')}\n"
+                f"CLAIMED REASON TO DROP: {why}\nDEED RECORD SINCE IT WAS TAKEN: {deeds}")
+        # (Historical; the lane is falcon3:7b :11440 since 2026-11-25, D-1039.)
         # 2026-08-27 (D-0044/J-0281, founder-approved): this judge moves to the dedicated Ramses mixtral
         # lane — mixtral:8x7b beat phi3:mini on this exact judgment (08-25 benchmark), auditioned on the
         # hub this session. Fallback to the background lane keeps the old behavior if the lane is absent.
@@ -795,8 +951,9 @@ def _attempt_prior(sid: str) -> list[int]:
 
 
 def _log_judge_attempt(c: dict, why: str, kind: str, verdict: bool | None, cls: str, jwhy: str,
-                       err: str, latency: float) -> None:
-    """D-0546 (2): one row per defeater-judge ask. Never raises, changes nothing."""
+                       err: str, latency: float, batch_verdicts: list | None = None) -> None:
+    """D-0546 (2): one row per defeater-judge ask. Never raises, changes nothing.
+    `batch_verdicts` (J-6041): the batched judge's per-call rows; the key is absent for the one-call path."""
     try:
         sid = str(c.get("id", ""))
         st = _attempt_prior(sid)
@@ -811,7 +968,8 @@ def _log_judge_attempt(c: dict, why: str, kind: str, verdict: bool | None, cls: 
             "claimed_kind": str(kind)[:20], "claimed_why": str(why)[:200],
             "stand_age_s": round(now - float(c.get("held_since", now)), 1),
             "stand_drop_denied": int(c.get("drop_denied", 0)),   # gate + judge denials so far, before this ask's outcome
-            "latency_s": round(latency, 2)})
+            "latency_s": round(latency, 2),
+            **({} if batch_verdicts is None else {"batch_verdicts": batch_verdicts})})
     except Exception as exc:
         logger.debug("[commitment] judge-attempt log failed (non-fatal): %s", exc)
 
@@ -836,7 +994,7 @@ _SECOND_LOOK_SYS = (
 
 async def _second_look(c: dict, cycle_id: str) -> None:
     """D-0546 (1): a cross-family second look at a NEW stand that passed the formation gate. Same lane the defeater
-    judge uses (SERVE_CHAINS["judge_mixtral"], mixtral -- a different family from the qwen scan). Sees ONLY the
+    judge uses (SERVE_CHAINS["judge_mixtral"]; falcon3:7b since 2026-11-25, D-1039, mixtral before -- a different family from the qwen scan either way). Sees ONLY the
     statement and scope. Logs the verdict + reason + stand id to commitment_second_look_shadow.jsonl and nothing else.
     NO fallback lane on purpose: if the dedicated lane is absent or down the row records the failure; it must never
     drop to the hot qwen lane (that would be the scanner's own family judging itself). Fail-open, quiet, never raises."""
@@ -851,7 +1009,7 @@ async def _second_look(c: dict, cycle_id: str) -> None:
         if not lane:
             row["error"] = "no_judge_mixtral_lane"
             return
-        user = f"SENTENCE: {row['statement']}\nABOUT: {row['scope']}"
+        user = f"SENTENCE: {c.get('statement', '')}\nABOUT: {c.get('scope', '')}"   # J-6096: whole; the row's cuts are for the log only
         data = await call_node_json(lane, _SECOND_LOOK_SYS, user, max_tokens=160, temperature=0.0,
                                     timeout=90, retries=1, tier=3)
         v = str((data or {}).get("verdict", "")).strip().lower()
@@ -863,6 +1021,8 @@ async def _second_look(c: dict, cycle_id: str) -> None:
             row["kind"] = _k if _k in ("deed", "practice", "value", "insight", "unclear") else None
         else:
             row["error"] = "unparsed" if data else "no_reply"
+            if data:
+                row["raw"] = data   # J-6303: the whole reply, so an unparsed row can be read later (log only)
     except Exception as exc:
         row["error"] = type(exc).__name__
         # J-4193: the 13% "ValueError" rows were all 90 s lane timeouts wrapped by call_node_json ("all servers
@@ -936,6 +1096,32 @@ def _spawn_done_when_call(call_json, base_urls, thought: str, c: dict, cycle_id:
 _scan_lock: asyncio.Lock | None = None
 
 
+def _record_not_done(active: list[dict], dissolutions, thought: str, cycle_id: str, now: float) -> None:
+    """J-5606 / D-1292 (2): log which deed stands would end as not done. Changes nothing. Never raises."""
+    try:
+        from core import stand_not_done
+        stand_not_done.record(active, dissolutions, thought, cycle_id, now, _DIR)
+    except Exception as exc:
+        logger.debug("[commitment] not-done record failed (non-fatal): %s", exc)
+
+
+def _sort_noted(active: list[dict], cycle_id: str, now: float) -> list[dict]:
+    try:
+        from core import noted_insights
+        return noted_insights.sort_held(active, cycle_id, now)
+    except Exception:
+        return active
+
+
+def _defer_judge(c: dict, d: dict, thought: str, cycle_id: str, span_on: bool) -> bool:
+    try:
+        from core import stand_judge_batches
+        return stand_judge_batches.defer(c, d, thought, cycle_id, span_on)
+    except Exception as exc:
+        logger.debug("[commitment] batched judge unavailable, judging in place: %s", exc)
+        return False
+
+
 def _get_scan_lock() -> asyncio.Lock:
     global _scan_lock
     if _scan_lock is None:
@@ -961,6 +1147,44 @@ async def scan_shadow(call_json, base_urls, thought: str, cycle_id: str = "") ->
         return None
 
 
+async def scan_reply_shadow(call_json, base_urls, reply: str, cycle_id: str = "") -> dict | None:
+    """C-001 (switch `reply_stand_scan`, SHADOW): read one of his REPLIES for a stand with the same scan prompt, and
+    change nothing. No stand is formed, dissolved or reaffirmed; the active set, the ledger and every log of this
+    module are untouched; the caller (the bind helper, lane 1B/1C) writes the row. Returns
+    {"cycle_id", "data", "new_statement", "span", "span_ok", "would_reject", "would_form", "n_active"} or None (switch
+    off, reply too short, no model reply, any error). Never raises."""
+    try:
+        if not _flow_on("reply_stand_scan"):
+            return None
+        if not reply or len(reply.strip()) < 25:
+            return None
+        active = _load_active()
+        active_str = "\n".join(
+            f"  [{c['id']}] {c['statement']} (survived {c.get('scans', 0)} scans)" for c in active
+        ) or "  (none yet)"
+        if _flow_on("stand_scan_batches"):     # J-5777/D-1318: all stands, in whole batches
+            data, _, _ = await stand_scan_batches.ask(
+                call_json, base_urls, _SCAN_SYS + _dw_scan_fragment() + _SPAN_SCAN_FRAGMENT, reply.strip(), active)
+        else:
+            data = await call_json(
+                base_urls, _SCAN_SYS + _dw_scan_fragment() + _SPAN_SCAN_FRAGMENT,
+                f"CURRENT THOUGHT:\n{reply.strip()}\n\nRECENT ACTIVE COMMITMENTS:\n{active_str}",
+                max_tokens=stand_scan_batches.SCAN_MAX_TOKENS, temperature=0.0, tier=3)
+        if not data:
+            return None
+        nc = data.get("new_commitment") or {}
+        stmt = str(nc.get("statement", "") or "").strip() if isinstance(nc, dict) else ""
+        span = str(nc.get("span", "") or "").strip() if isinstance(nc, dict) else ""
+        reject = _stand_rejection(nc) if stmt else "no new stand"
+        span_ok = _span_in_thought(reply, span)
+        return {"cycle_id": cycle_id, "data": data, "new_statement": stmt, "span": span, "span_ok": span_ok,
+                "would_reject": reject, "would_form": bool(stmt and not reject and span_ok),
+                "n_active": len(active)}
+    except Exception as exc:
+        logger.debug("[commitment] reply shadow scan failed (non-fatal): %s", exc)
+        return None
+
+
 def _log_scan_raw(thought: str, cycle_id: str, trace: dict, latency: float) -> None:
     """J-2848: one row per scan, from the finally of _scan_shadow_locked. Never raises, changes nothing."""
     try:
@@ -977,9 +1201,19 @@ def _log_scan_raw(thought: str, cycle_id: str, trace: dict, latency: float) -> N
             "n_active": trace.get("n_active"),
             "outcome": trace.get("outcome") or "error",     # null | formed | reaffirmed | observed | dissolved_only | no_reply | error
             "n_dissolved": trace.get("n_dissolved", 0),
-            "latency_s": round(latency, 2)})
+            "latency_s": round(latency, 2),
+            **({"batches": trace["batches"]} if "batches" in trace else {})})
     except Exception as exc:
         logger.debug("[commitment] scan-raw log failed (non-fatal): %s", exc)
+
+
+async def _enactments_prefetch(active: list[dict]):
+    """J-5980: the deeds _check_achievements needs, read off the loop; None = it reads them itself (switch off)."""
+    try:
+        from core import enactments_offloop
+        return await enactments_offloop.prefetch(active)
+    except Exception:
+        return None
 
 
 async def _scan_shadow_locked(call_json, base_urls, thought: str, cycle_id: str) -> dict | None:
@@ -1003,7 +1237,12 @@ async def _scan_shadow_body(call_json, base_urls, thought: str, cycle_id: str, t
     _spawn_deed_link_shadow(active, cycle_id)   # J-4428: judged deed-link SHADOW (flag off by default); logs only; before the
     # achievement check so a stand the word-overlap rule retires this scan is still judged (the F-5040 subset)
 
-    active = _check_achievements(active, cycle_id, time.time())    # W2.3: retire fulfilled stands FIRST
+    n_held = len(active)
+    active = _check_achievements(active, cycle_id, time.time(), await _enactments_prefetch(active))    # W2.3: retire fulfilled stands FIRST
+    active = stand_aside.set_aside_stale(active, cycle_id, time.time())   # J-6202/D-1507: stale stands leave the list (not a drop)
+    if len(active) < n_held:     # J-6159 / F-7186: 'achieved' is already logged and rewarded, so save it now: a null reply
+        _save_active(active)     # or an exception below would otherwise drop the retirement and the next scan repeats it
+    active = _sort_noted(active, cycle_id, time.time())   # J-5605: insight stands <-> noted sentences (switch noted_move, off)
     active_str = "\n".join(
         f"  [{c['id']}] {c['statement']} (survived {c.get('scans', 0)} scans)" for c in active
     ) or "  (none yet)"
@@ -1016,10 +1255,17 @@ async def _scan_shadow_body(call_json, base_urls, thought: str, cycle_id: str, t
     # before assuming this holds; re-check on Du's next restart per that defeater. Scoped to this one call
     # site only: call_json's temperature is a plain per-call kwarg (core/model_client.py call_node_json,
     # no shared/global state), so no other caller on this shared path is affected.
-    data = await call_json(
-        base_urls, _SCAN_SYS + _dw_scan_fragment(),
-        f"CURRENT THOUGHT:\n{thought.strip()[:700]}\n\nRECENT ACTIVE COMMITMENTS:\n{active_str}",
-        max_tokens=400, temperature=0.0, tier=3)   # tier 3 = background monitor: yields to all real cognition
+    _span_on = _flow_on("stand_span")      # C-002: read once per scan; off = the old prompt and the old formation
+    _unread: set = set()                   # J-5777: stands no batch read this scan (switch off: always empty)
+    if _flow_on("stand_scan_batches"):     # J-5777/D-1318: all stands, in whole batches
+        data, _unread, trace["batches"] = await stand_scan_batches.ask(
+            call_json, base_urls, _SCAN_SYS + _dw_scan_fragment() + (_SPAN_SCAN_FRAGMENT if _span_on else ""),
+            thought.strip(), active)
+    else:
+        data = await call_json(
+            base_urls, _SCAN_SYS + _dw_scan_fragment() + (_SPAN_SCAN_FRAGMENT if _span_on else ""),
+            f"CURRENT THOUGHT:\n{thought.strip()}\n\nRECENT ACTIVE COMMITMENTS:\n{active_str}",
+            max_tokens=stand_scan_batches.SCAN_MAX_TOKENS, temperature=0.0, tier=3)   # tier 3 = background monitor: yields to all real cognition
     trace["data"] = data                   # J-2848: raw parsed reply (or None), logged by the caller's finally
     if not data:
         trace["outcome"] = "no_reply"
@@ -1027,7 +1273,9 @@ async def _scan_shadow_body(call_json, base_urls, thought: str, cycle_id: str, t
     trace["outcome"] = "null"
     now = time.time()
     for c in active:                       # every active commitment survived one more scan
-        c["scans"] = c.get("scans", 0) + 1
+        c["scans"] = c.get("scans", 0) + (0 if c.get("id") in _unread else 1)
+
+    _record_not_done(active, data.get("dissolutions"), thought, cycle_id, now)   # J-5606: record only (switch off)
 
     dissolved_ids = set()
     for d in (data.get("dissolutions") or []):
@@ -1049,7 +1297,7 @@ async def _scan_shadow_body(call_json, base_urls, thought: str, cycle_id: str, t
                 _log_event({"event": "drop_denied", "ts": now, "cycle_id": cycle_id, "id": cid,
                             "statement": c["statement"], "kind": d.get("kind", "reflexive"),
                             "why": str(d.get("why", ""))[:200], "denial": _denied})
-                logger.info("[commitment] DROP DENIED (%s): %s", _denied[:40], c["statement"][:50])
+                logger.info("[commitment] DROP DENIED (%s): %s", _denied, c["statement"])
                 # ESCALATION (research: repeated denied urges must not silently accumulate into a trap):
                 # after many denials on one stand, flag it Travis-visible — either he should ACT to
                 # achieve it, or it genuinely needs re-examination. Never capitulation.
@@ -1057,28 +1305,34 @@ async def _scan_shadow_body(call_json, base_urls, thought: str, cycle_id: str, t
                     _log_event({"event": "drop_denied_ESCALATE", "ts": now, "id": cid,
                                 "statement": c["statement"], "count": c["drop_denied"]})
                     logger.warning("[commitment] ⚠ %d denied drops on one stand — Travis, act-or-examine: %s",
-                                   c["drop_denied"], c["statement"][:60])
+                                   c["drop_denied"], c["statement"])
                 continue
             # DETERMINISTIC gates PASSED — a scope-referencing, non-attractor, non-felt DEFEATER. The
             # cross-family JUDGE (W2.3, 2026-07-04) gives it a second look: it sees ONLY the structured
             # claim + verbatim evidence, NEVER his prose (confabulation literature: a prose-reading judge
             # selects for eloquent escapes). Fail-open to the gate verdict (the gates already vetted it).
+            if _defer_judge(c, d, thought, cycle_id, _flow_on("stand_span")):
+                continue            # J-5630/D-1296 (switch stand_batches): held; judged in batches off the scan lock
             _v = await _judge_defeater(c, str(d.get("why", "")), d.get("kind", ""), thought)
             if _v is False:
                 c["drop_denied"] = c.get("drop_denied", 0) + 1
                 _log_event({"event": "drop_denied_judge", "ts": now, "cycle_id": cycle_id, "id": cid,
                             "statement": c["statement"], "why": str(d.get("why", ""))[:200]})
-                logger.info("[commitment] DROP DENIED (cross-family judge): %s", c["statement"][:50])
+                logger.info("[commitment] DROP DENIED (cross-family judge): %s", c["statement"])
                 continue
         dissolved_ids.add(cid)
         _open_sit, _sit_why = _sit_gate(c, now) if c.get("load_bearing") else (False, "not_load_bearing")
-        _log_event({"event": "dissolved", "ts": now, "cycle_id": cycle_id, "id": cid,
-                    "statement": c["statement"], "lifespan_seconds": round(now - c["held_since"], 1),
-                    "lifespan_scans": c.get("scans", 0), "kind": d.get("kind", "reflexive"),
-                    "why": str(d.get("why", ""))[:200],
-                    "reaffirmed": int(c.get("reaffirmed", 0) or 0), "sit_gate": _sit_why})   # J-3159: additive fields
+        _dev = {"event": "dissolved", "ts": now, "cycle_id": cycle_id, "id": cid,
+                "statement": c["statement"], "lifespan_seconds": round(now - c["held_since"], 1),
+                "lifespan_scans": c.get("scans", 0), "kind": d.get("kind", "reflexive"),
+                "why": str(d.get("why", ""))[:200],
+                "reaffirmed": int(c.get("reaffirmed", 0) or 0), "sit_gate": _sit_why}   # J-3159: additive fields
+        if _span_on:                           # C-002: the drop reason in his own words, kept only if it is really a span
+            _dspan = str(d.get("span") or "").strip()
+            _dev["span"] = _dspan if _span_in_thought(thought, _dspan) else ""
+        _log_event(_dev)
         logger.info("[commitment] DISSOLVED (%s, %.0fs): %s",
-                    d.get("kind", "reflexive"), now - c["held_since"], c["statement"][:50])
+                    d.get("kind", "reflexive"), now - c["held_since"], c["statement"])
         if c.get("load_bearing"):
             c["_sit_open"] = _open_sit                  # J-3159: read by _stakes; c leaves the active set just below, never saved
             _stakes(c, "dissolved")            # W2.4: felt loss (never punishment) — the forfeit lands; the sit only if the stand lived
@@ -1092,55 +1346,31 @@ async def _scan_shadow_body(call_json, base_urls, thought: str, cycle_id: str, t
         # W2.3 REAFFIRM (2026-07-03): re-taking a stand he already holds RAISES it (Bratman's stability
         # made mechanical) instead of duplicating it — a licensed pass ending in reaffirm is a first-
         # class outcome, not a failure to drop.
-        # 2026-08-20 THE UNREACHABLE-NUMERATOR FIX: word-set Jaccard >= 0.5 fired 77 times in the
-        # over-capture era because HUNDREDS of active commitments were lottery tickets; post-gate the
-        # active set holds <=1 stand, and a free-form LLM restatement clearing Jaccard 0.5 against ONE
-        # specific sentence is near-impossible — hold-rate read exactly 0.000 for 82 straight samples.
-        # Semantic cosine (same _embed + ~0.45 the codebase already trusts in pursuits/watershed)
-        # measures "the same stand re-taken in different words", which is what reaffirm MEANS.
-        # Jaccard kept as a fallback when embeddings are unavailable.
+        # 2026-08-20: semantic cosine replaced word-set Jaccard alone, which never fired on a free restatement.
+        # J-6202 / D-1507: the cosine floor is now stand_aside.REAFFIRM_MIN_COSINE (0.45 matched almost any stand in a
+        # long list, F-6986), the closest stand wins, and with stand_span on a re-take needs a verbatim span too.
         _new_stmt = str(nc["statement"]).strip()
-        _new_vec = None
-        try:
-            from core.memory.store import _embed as _cl_embed
-            _new_vec = _cl_embed(_new_stmt)
-        except Exception:
-            _new_vec = None
-        _new_words = {x for x in _new_stmt.lower().split() if len(x) > 3}
-        for c in active:
-            _match = False
-            _sim_cos = None; _sim_jac = None; _sim_kind = None   # J-3823/D-0728: logging only, no behaviour change
-            if _new_vec is not None:
-                try:
-                    _cv = _cl_embed(c.get("statement", ""))
-                    if _cv is not None:
-                        _dot = sum(a * b for a, b in zip(_new_vec, _cv))
-                        _na = sum(a * a for a in _new_vec) ** 0.5 or 1.0
-                        _nb = sum(b * b for b in _cv) ** 0.5 or 1.0
-                        _sim_cos = _dot / (_na * _nb)
-                        _match = _sim_cos >= 0.45
-                        if _match:
-                            _sim_kind = "cosine"
-                except Exception:
-                    _match = False
-            if not _match:
-                _cw = {x for x in c.get("statement", "").lower().split() if len(x) > 3}
-                if _cw and _new_words:
-                    _sim_jac = len(_cw & _new_words) / max(1, len(_cw | _new_words))
-                _match = bool(_cw and _new_words and _sim_jac is not None and _sim_jac >= 0.5)
-                if _match:
-                    _sim_kind = "jaccard"
-            if _match:
-                c["reaffirmed"] = c.get("reaffirmed", 0) + 1
-                _log_event({"event": "reaffirmed", "ts": now, "cycle_id": cycle_id, "id": c["id"],
-                            "statement": c["statement"], "n": c["reaffirmed"],
-                            "new_statement": _new_stmt[:300], "sim_kind": _sim_kind,
-                            "sim": round(_sim_cos if _sim_kind == "cosine" else _sim_jac, 4),
-                            "sim_cosine": None if _sim_cos is None else round(_sim_cos, 4)})
-                logger.info("[commitment] REAFFIRMED (%d): %s", c["reaffirmed"], c["statement"][:50])
-                trace["outcome"] = "reaffirmed"
-                _save_active(active)
-                return data
+        _hit = None
+        if not _span_on or _span_in_thought(thought, str(nc.get("span") or "").strip()):
+            try:
+                from core.memory.store import _embed as _cl_embed
+            except Exception:
+                _cl_embed = None
+            _hit = stand_aside.retake_match(_new_stmt, active, _cl_embed)
+        if _hit:
+            c, _sim_kind, _sim, _sim_cos = _hit
+            c["reaffirmed"] = c.get("reaffirmed", 0) + 1
+            c["retaken_scans"] = c.get("scans", 0)      # J-6202: the set-aside clock starts again
+            _log_event({"event": "reaffirmed", "ts": now, "cycle_id": cycle_id, "id": c["id"],
+                        "statement": c["statement"], "n": c["reaffirmed"],
+                        "new_statement": _new_stmt[:300], "sim_kind": _sim_kind,
+                        # F-6524 / J-5602: float() first -- the embedder yields numpy float32, which json cannot write
+                        "sim": round(float(_sim), 4),
+                        "sim_cosine": None if _sim_cos is None else round(float(_sim_cos), 4)})
+            logger.info("[commitment] REAFFIRMED (%d): %s", c["reaffirmed"], c["statement"])
+            trace["outcome"] = "reaffirmed"
+            _save_active(active)
+            return data
         # FORMATION GATE (2026-07-07): only a GENUINE STAND becomes HELD. A detection that fails the gate
         # (an idle want, an abstract musing, a question, the 'None' artefact) is MEASURED but not held — it
         # never enters commitment_active.json and never counts as `formed`, so downstreams that read the
@@ -1152,17 +1382,38 @@ async def _scan_shadow_body(call_json, base_urls, thought: str, cycle_id: str, t
                            "statement": str(nc["statement"]).strip()[:300],
                            "scope": str(nc.get("scope", "")).strip()[:120],
                            "load_bearing": bool(nc.get("load_bearing", False)), "reason": _reject})
-            logger.debug("[commitment] observed (not a stand — %s): %s", _reject, str(nc["statement"])[:60])
+            logger.debug("[commitment] observed (not a stand — %s): %s", _reject, str(nc["statement"]))
             trace["outcome"] = "observed"
             _save_active(active)
             return data
+        _span = ""
+        if _span_on:
+            # C-002 (stand_span): a stand must quote the words of his own thought that take it. No matching span =
+            # not formed. The scanner's statement goes to the observer and the observed log, never the held set.
+            _span = str(nc.get("span") or "").strip()
+            if not _span_in_thought(thought, _span):
+                _observe("P-0038", "no_span", {"statement": str(nc["statement"]).strip(),
+                                                "scope": str(nc.get("scope", "")).strip(), "span": _span,
+                                                "thought": thought, "cycle_id": cycle_id},
+                         site="commitment_ledger.stand_span")
+                _log_observed({"event": "observed", "ts": now, "cycle_id": cycle_id,
+                               "statement": str(nc["statement"]).strip()[:300],
+                               "scope": str(nc.get("scope", "")).strip()[:120],
+                               "load_bearing": bool(nc.get("load_bearing", False)),
+                               "reason": "no verbatim span of the thought (stand_span)"})
+                logger.debug("[commitment] observed (no verbatim span): %s", str(nc["statement"]))
+                trace["outcome"] = "observed_no_span"
+                _save_active(active)
+                return data
         cid = uuid.uuid4().hex[:8]
-        c = {"id": cid, "statement": str(nc["statement"]).strip()[:300],
-             "scope": str(nc.get("scope", "")).strip()[:120], "held_since": now,
+        c = {"id": cid, "statement": str(nc["statement"]).strip(),
+             "scope": str(nc.get("scope", "")).strip(), "held_since": now,
              "scans": 0, "cycle_id": cycle_id,
              # W2.0 (2026-07-03): observe-only load classification — Phase-0 Finding 1 showed the
              # ledger over-counts abstract thought-churn; the formation gate above now enforces it.
              "load_bearing": bool(nc.get("load_bearing", False))}
+        if _span_on:
+            c["span"] = _span                  # C-002: his own words, kept on the held row
         active.append(c)
         try:                                   # J-2160: done_when from the same scan, side store only
             from core import done_when as _dw
@@ -1172,11 +1423,27 @@ async def _scan_shadow_body(call_json, base_urls, thought: str, cycle_id: str, t
             pass
         _log_event({"event": "formed", "ts": now, "cycle_id": cycle_id, "id": cid,
                     "statement": c["statement"], "scope": c["scope"],
-                    "load_bearing": c["load_bearing"]})
+                    "load_bearing": c["load_bearing"], **({"span": _span} if _span_on else {})})
+        try:                                   # J-5989: creation facts, record only (switch creation_facts)
+            from core import creation_facts_detail as _cfd; _cfd.formed("stand", cid, thought)
+            _cfd.stand_shape(cid, c["statement"], thought)   # J-6302
+        except Exception:
+            pass
+        try:                                   # J-6388, record only: the stored thought this stand came from
+            from core import source_record as _srec
+            _ref = _srec.last_thought_ref(thought)    # None unless this exact text is the last stored thought
+            if _ref:
+                _srec.record("stand", cid, [_ref], writer="core.commitment_ledger", source_kind="own_thought")
+        except Exception:
+            pass
+        try:                                   # J-6285: origin tag, record only (env NASCENCE_GOAL_ORIGIN_TAG)
+            from core import goal_origin as _go; _go.record("stand", cid, "self_idle_thought", cycle_id)
+        except Exception:
+            pass
         if c["load_bearing"]:
-            _stakes(c, "formed")               # W2.4: a held stand earns retrieval salience (silent)
+            _stakes(c, "formed")             # W2.4: a held stand earns retrieval salience (silent)
         logger.info("[commitment] FORMED%s: %s",
-                    " (LOAD-BEARING)" if c["load_bearing"] else "", c["statement"][:60])
+                    " (LOAD-BEARING)" if c["load_bearing"] else "", c["statement"])
         trace["outcome"] = "formed"
         _spawn_second_look(c, cycle_id)        # J-3158/D-0546: shadow cross-family second look; logs only, changes nothing
         _spawn_done_when_call(call_json, base_urls, thought, c, cycle_id)   # J-4085/D-0784 B: shadow done_when second call

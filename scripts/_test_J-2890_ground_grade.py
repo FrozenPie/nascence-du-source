@@ -123,7 +123,7 @@ check(not gg.verify_quote("", THOUGHT, "x")["verified"], "verify_quote: empty qu
 check(gg.control_hit("brass hook in the Hartley cellar", gg.CONTROL_SENTENCES[0]), "control_hit: quote inside the inserted sentence")
 check(not gg.control_hit("sand that grinds the bed", gg.CONTROL_SENTENCES[0]), "control_hit: a quote from elsewhere is a miss")
 check("mixtral" not in gg.build_user(THOUGHT, "g").lower(), "build_user is blind (no model name)")
-check(gg.families_differ(), "judge family (falcon, JUDGE_2) differs from the grounder family (mixtral)")
+check(not gg.families_differ(), "2026-11-25 D-1039 reroute: grounder is falcon like JUDGE_2, so the grader refuses (same family); restore the original check on revert")
 from core import judge_panel  # noqa: E402
 check(gg._judge_url() == judge_panel.JUDGE_2 and ":11438" not in gg._judge_url() and "LAN-HOST" not in gg._judge_url(),
       "the judge is JUDGE_2 (local falcon3), never the mixtral hub and never Ramses")
@@ -145,7 +145,7 @@ row = run(gg.grade_one(THOUGHT, GROUNDING, ask=stub_ask_factory(True, "sand that
 check(calls == [gg.Q1_KEY, gg.Q2_KEY], "grade_one asks the two questions in order")
 check(row["q1_detail"] is True and row["q1_verified"] is True and row["q2_mechanism"] is False, "grade_one: verified detail, no mechanism")
 check(row["thought"] == THOUGHT[:600] and row["grounding"] == GROUNDING[:1200], "grade_one: the pair is on the row for the founder to read")
-check(row["judge_hub"] == "11440" and "falcon" in row["judge_model"] and "mixtral" in row["grounder_model"], "row names the two models and the hub")
+check(row["judge_hub"] == "11440" and "falcon" in row["judge_model"] and "falcon" in row["grounder_model"], "row names the two models and the hub")  # 2026-11-25 reroute (D-1038); was "mixtral", then gemma
 row = run(gg.grade_one(THOUGHT, GROUNDING, ask=stub_ask_factory(True, "a brass key in a cellar", True, [])))
 check(row["q1_detail"] is True and row["q1_verified"] is False, "an invented quote cannot raise the verified share")
 row = run(gg.grade_one(THOUGHT, GROUNDING, ask=stub_ask_factory(False, "", True, [])))
@@ -195,6 +195,8 @@ def patched_ask():
 
 patched_ask()
 orig_graded = gg._graded
+_fd_real = gg.families_differ
+gg.families_differ = lambda: True   # D-1039 reroute: the real gate is checked above; this block tests scheduling
 gg._graded = 0
 check(run(sched_case(0.5)) is None and not gg.LEDGER.exists(), "draw above 1/20: no grade, nothing written")
 check(run(sched_case(0.01, grounding="")) is None and not gg.LEDGER.exists(), "no grounding (pass 2 failed): not graded")
@@ -214,6 +216,7 @@ run(sched_case(0.01, pre_inflight=gg.MAX_INFLIGHT))
 check(shadow_log.read_rows(gg.LEDGER)[-1].get("skipped") == "busy", "a draw while busy logs a skipped row and is not graded")
 gg._inflight = 0
 gg.GROUND_GRADE_SHADOW = True
+gg.families_differ = _fd_real
 # no running loop: fail-open
 check(gg.schedule(THOUGHT, GROUNDING, "emissary", rng=Rng(0.0)) is None, "no running loop: fail-open, returns None")
 gg._inflight = 0

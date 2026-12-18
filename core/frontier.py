@@ -18,11 +18,14 @@ Read-path-first discipline: this file ships WITH its read paths (monologue seed 
 library topic fallback) or it is just another notebook. The store is data/frontier.json.
 """
 from __future__ import annotations
+
+import functools
 import json
 import logging
 import os
 import random
 import re
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -54,6 +57,22 @@ _SELF_TOKENS = ("who am i", "myself", "my own", "my identity", "my name", "my se
 _MYSTERY_RX = re.compile(
     r"\b(myster|unknown|unexplained|unclear|unresolved|remains? (a|to be)|open question|"
     r"not (yet )?(known|understood)|no one knows|puzzl|why (do|does|did|is|are|would))\b", re.I)
+
+
+# J-4654 (redo of J-4030, F-4721, F-5570): every load-modify-save function holds ONE re-entrant module lock, so a
+# mutator run off the loop thread (follow_line's FOLLOW_LINE_OFFLOAD flag) cannot interleave with a loop-thread caller
+# and lose an update. RLock: mutators call each other (resolve_if_addressed -> resolve, note_attempt -> _edit). The
+# lock is taken at the public entry (@_locked) AND inside _edit, so any future writer built on _edit is covered.
+# Uncontended acquire is ~0.1 us. Pure readers (_load_ro peeks) take no lock.
+_LOCK = threading.RLock()
+
+
+def _locked(fn):
+    @functools.wraps(fn)
+    def _w(*a, **kw):
+        with _LOCK:
+            return fn(*a, **kw)
+    return _w
 
 
 def _load() -> dict:
@@ -149,9 +168,24 @@ def is_procedural(text: str) -> bool:
     return any(p in t for p in _PROCEDURAL)
 
 
-def is_world_question(text: str) -> bool:
+def _procedural_head(text: str, kind: str) -> str:
+    """What the procedural test reads on his own cargo. A claim boarded whole (switch `claim_whole`, D-1423, J-6040) is
+    tested on its first sentence, the text that was tested before: a later sentence that mentions a next book or a
+    rereading does not turn the whole note into plumbing."""
+    if kind == "claim":
+        try:
+            from core import flow_switch
+            if flow_switch.on("claim_whole"):
+                return re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0]
+        except Exception:
+            pass
+    return text
+
+
+def is_world_question(text: str, source: str = "") -> bool:
     t = (text or "").lower()
-    return (bool(t) and len(t) > 15
+    from core.ingress_filters import admit_as_question      # J-5003 (F-5713 item 2): flag-gated, default off
+    return (bool(t) and len(t) > 15 and admit_as_question(t, source)
             and not any(s in t for s in _SELF_TOKENS)
             and not is_procedural(t))          # procedural impulses are not world-mysteries
 
@@ -240,13 +274,19 @@ def merge_variant(entry: dict, text: str, source: str, sim: float, now: float) -
 # --- J-4371 (D-0849, F-4721 step 3): faded-row archive sidecar with restore-on-match -------------------------
 # Faded rows are ~96% of data/frontier.json (22272 of 23241), so every load-modify-save touch parses/writes them
 # all. NASCENCE_FRONTIER_ARCHIVE=on moves them to data/frontier_archive.json (additive: rows are moved verbatim, never
-# deleted); note_question_ex() checks the sidecar on a miss and restores a matching row to open. Default OFF:
-# with the flag off nothing here runs and the module behaves byte-for-byte as before.
+# deleted); note_question_ex() checks the sidecar on a miss and restores a matching row to open. Default was OFF
+# until J-4892 (see FRONTIER_ARCHIVE_MODE below); with the flag off nothing here runs and the module behaves
+# byte-for-byte as before.
 ARCHIVE_MIN_FADED = 500          # don't bother archiving until at least this many faded rows sit in the main file
+# J-4892 (D-0849, F-5571): default turned ON 2026-11-28, after J-4654 put every frontier writer under one lock.
+# Takes effect at Du's next boot. The first question born after that boot moves every archivable faded row
+# (about 24,000) to the sidecar in one pass: sidecar written first, then the trimmed main file. That pass costs
+# about one ordinary full-file save. NASCENCE_FRONTIER_ARCHIVE=off in the environment turns it back off.
+FRONTIER_ARCHIVE_MODE = "on"
 
 
 def archive_mode() -> str:
-    return _flag_mode("NASCENCE_FRONTIER_ARCHIVE", "off", ("off", "on"))
+    return _flag_mode("NASCENCE_FRONTIER_ARCHIVE", FRONTIER_ARCHIVE_MODE, ("off", "on"))
 
 
 def _archive_path() -> Path:
@@ -266,7 +306,7 @@ def _load_archive() -> dict:
 # J-4230 (D-0834): a faded row the Follow Line is still riding stays in the main file, so the line's id-keyed
 # writes (set_line / attach_finding / resolve) never miss it. It is archived on a later pass once its ride ends.
 _LINE_IN_FLIGHT = frozenset({"fired", "grounds", "why", "consequences", "connections", "against", "judged",
-                             "would_return", "pending", "delivered"})
+                             "would_return", "pending", "delivered", "queued_judge"})
 
 # J-4230 (D-0834 defeater instrument): one row per revival of a faded question, from the main file ("in_store",
 # the baseline) or from the sidecar ("archive"). Revivals are rare; written whatever the archive flag says, so
@@ -373,7 +413,7 @@ def _restore_from_archive(question: str, qt: set, data: dict, now: float, *, lin
                 del arc["questions"][i]
                 _sp.write_text_atomic(path, json.dumps(arc, ensure_ascii=False))
                 _log_revival("archive", q, now, len(idx))
-                logger.info("[frontier] restored faded row from archive: %s", question[:80])
+                logger.info("[frontier] restored faded row from archive: %s", question)
                 return ent
     except profile.NonLiveWriteError:
         raise
@@ -399,6 +439,14 @@ def _line_enabled() -> bool:
         return False
 
 
+def _log_not_born(source: str, why: str, question: str) -> None:
+    """J-6361: a curiosity run reports N questions but only a new one logged a line. Say what became of the others.
+    Log only, curiosity source only (other sources ask far more often)."""
+    if source == "curiosity":
+        logger.info("[frontier] no new world-question (%s), %s: %s", source, why, question)
+
+
+@_locked
 def note_question_ex(question: str, source: str, *, kind: str = "question", slot: str = "", about: str = "",
                      asked_by: dict | None = None, allow_self: bool = False, depth: int = 0,
                      model_terms: list | None = None) -> dict | None:
@@ -411,11 +459,12 @@ def note_question_ex(question: str, source: str, *, kind: str = "question", slot
     memory can answer a question about himself) skips the world-filter but keeps the length floor; every
     pre-existing caller passes the default False and sees the old filter untouched. NonLiveWriteError propagates."""
     try:
-        question = (question or "").strip().rstrip(".")[:220]
+        question = (question or "").strip().rstrip(".")
         if allow_self:
-            if len(question) <= 15 or is_procedural(question.lower()):
+            if len(question) <= 15 or is_procedural(_procedural_head(question, kind).lower()):
                 return None
-        elif not is_world_question(question):
+        elif not is_world_question(question, source):
+            _log_not_born(source, "not a world-question (about himself, an impulse or too short)", question)
             return None
         data = _load()
         now = time.time()
@@ -442,6 +491,7 @@ def note_question_ex(question: str, source: str, *, kind: str = "question", slot
                     if slot and not q.get("slot"):
                         q["slot"] = slot
                 _save(data)
+                _log_not_born(source, "same words as " + str(q.get("id")), question)
                 return q
         m = _semantic_match(question, data)    # D-0486: paraphrase of an open entry? (flag-gated; None when off)
         if m is not None:
@@ -454,6 +504,7 @@ def note_question_ex(question: str, source: str, *, kind: str = "question", slot
                 _save(data)
                 _log_semantic_shadow({"ts": now, "mode": "enforce", "new": question, "source": source,
                                       "matched_id": ent.get("id"), "matched_q": ent.get("q"), "sim": round(sim, 4)})
+                _log_not_born(source, "merged as a rewording of " + str(ent.get("id")), question)
                 return ent
             _log_semantic_shadow({"ts": now, "mode": "shadow", "new": question, "source": source,
                                   "matched_id": ent.get("id"), "matched_q": ent.get("q"), "sim": round(sim, 4),
@@ -471,6 +522,7 @@ def note_question_ex(question: str, source: str, *, kind: str = "question", slot
                 ent["last_answered_merge_ts"] = now
                 _save(data)
                 _log_jsonl(_ANSWERED_MERGE_LOG, dict(_row, mode="enforce"))
+                _log_not_born(source, "merged into the already answered or parked " + str(ent.get("id")), question)
                 return ent
             _log_jsonl(_ANSWERED_MERGE_LOG, dict(_row, mode="shadow"))
         _rest = _restore_from_archive(question, qt, data, now, line_on=line_on, depth=depth,
@@ -485,7 +537,7 @@ def note_question_ex(question: str, source: str, *, kind: str = "question", slot
         if line_on or kind != "question" or slot or about or asked_by:
             new["kind"] = kind if kind in ("question", "claim") else "question"
             new["slot"] = slot if slot in ("who", "what", "when", "where", "why", "how") else ""
-            new["about"] = (about or "")[:80]
+            new["about"] = (about or "")
             new["asked_by"] = dict(asked_by or {})
             new["about_key"] = new["id"]
             if line_on:
@@ -497,6 +549,11 @@ def note_question_ex(question: str, source: str, *, kind: str = "question", slot
             new["model_terms"] = [str(t) for t in model_terms][:12]
             new["model_terms_ts"] = now
         data["questions"].append(new)
+        try:                                               # J-6285: origin tag, record only (env NASCENCE_GOAL_ORIGIN_TAG)
+            from core import goal_origin as _go
+            _go.record_from_source("question", new["id"], source, str((asked_by or {}).get("cycle_id") or ""))
+        except Exception:
+            pass
         # fade the stalest beyond capacity; never delete (lineage is the point). D-0611: this already agrees with the
         # newest-first Follow Line order (waiting_for_line) -- the least-recently-seen entry is the last one the line
         # would reach, so the ones that fade unserved are the oldest, not the freshest.
@@ -504,9 +561,9 @@ def note_question_ex(question: str, source: str, *, kind: str = "question", slot
         if len(open_qs) > MAX_OPEN:
             stalest = min(open_qs, key=lambda q: q["last_seen"])
             stalest["status"] = "faded"
-        archive_faded(data)                                # J-4371: flag-gated, no-op unless NASCENCE_FRONTIER_ARCHIVE=on
+        archive_faded(data)                                # J-4371: flag-gated (FRONTIER_ARCHIVE_MODE, on since J-4892)
         _save(data)
-        logger.info("[frontier] world-question born (%s): %s", source, question[:80])
+        logger.info("[frontier] world-question born (%s): %s", source, question)
         try:
             from core import satisfaction as _sat
             _sat.record("frontier_born")               # a world-pursuit OPENED (wanting)
@@ -531,6 +588,7 @@ def get(qid: str) -> dict | None:
     return None
 
 
+@_locked
 def set_line(qid: str, **fields) -> bool:
     """Merge `fields` into entry["line"] (the Follow Line's state/stops/cargo) and save. Additive; touches nothing
     else on the entry. True if the entry was found. NonLiveWriteError propagates."""
@@ -551,6 +609,17 @@ def set_line(qid: str, **fields) -> bool:
         return False
 
 
+def _mark_resolved_lingering(question) -> None:
+    """J-6273 (F-7360): a resolved question must stop being the idle seed's lingering question. Marks it cycled; the
+    read-side flag NASCENCE_LINGER_SKIP_CYCLED decides whether the mark is honoured. Own try/except, never raises."""
+    try:
+        from nodes.idle_thought.seed_part_lingering_question import mark_cycled
+        mark_cycled(question)
+    except Exception:
+        pass
+
+
+@_locked
 def resolve(qid: str, how: str = "line") -> bool:
     """ID-KEYED close (J-2460, plan §2.7): the entry he said `settled: yes` about is resolved -- beside, not instead
     of, the lexical resolve_if_addressed(). Marks resolved_ts / resolved_how; records the satisfaction event the
@@ -565,7 +634,8 @@ def resolve(qid: str, how: str = "line") -> bool:
                 q["resolved_ts"] = time.time()
                 q["resolved_how"] = how
                 _save(data)
-                logger.info("[frontier] question RESOLVED by his own settling (%s): %s", how, (q.get("q") or "")[:80])
+                logger.info("[frontier] question RESOLVED by his own settling (%s): %s", how, (q.get("q") or ""))
+                _mark_resolved_lingering(q.get("q"))
                 try:
                     from core import satisfaction as _sat
                     _sat.record("frontier_resolved")
@@ -579,9 +649,12 @@ def resolve(qid: str, how: str = "line") -> bool:
         return False
 
 
-def fill_slot(about_key: str, slot: str, text: str, from_qid: str = "") -> bool:
+@_locked
+def fill_slot(about_key: str, slot: str, text: str, from_qid: str = "", *, matched: bool = False) -> bool:
     """The FRAME (plan §2.7, `partly`): record the answered part under slots[slot] on the entry whose id is
-    `about_key` (falls back to from_qid). Additive; the question stays open. NonLiveWriteError propagates."""
+    `about_key` (falls back to from_qid). Additive; the question stays open. NonLiveWriteError propagates.
+    matched=True (D-1424, J-6040): only the fact of a partial hit is recorded; `text` is not stored and anything
+    already in the slot is kept."""
     try:
         data = _load()
         slot = slot if slot in ("who", "what", "when", "where", "why", "how") else "what"
@@ -589,7 +662,8 @@ def fill_slot(about_key: str, slot: str, text: str, from_qid: str = "") -> bool:
             for q in data["questions"]:
                 if key and q.get("id") == key:
                     sl = dict(q.get("slots") or {})
-                    sl[slot] = {"text": (text or "")[:300], "ts": time.time(), "from": from_qid}
+                    sl[slot] = (dict(sl.get(slot) or {}, matched_ts=time.time(), matched_from=from_qid) if matched
+                                else {"text": (text or ""), "ts": time.time(), "from": from_qid})
                     q["slots"] = sl
                     _save(data)
                     return True
@@ -614,6 +688,7 @@ def waiting_for_line(priority) -> list:
         return []
 
 
+@_locked
 def harvest_tablet(note: str) -> None:
     """A study note that ends on a mystery births a frontier question — the sentence that
     carries the unresolved marker, reframed as his open question."""
@@ -628,6 +703,7 @@ def harvest_tablet(note: str) -> None:
         pass
 
 
+@_locked
 def open_questions(k: int = 1) -> list[str]:
     """The read path: up to k open questions, least-recently-offered first, marked offered.
     Empty list when the frontier is empty or everything was offered too recently."""
@@ -671,6 +747,12 @@ def open_questions(k: int = 1) -> list[str]:
 _GROUNDED_SOURCES = ("study", "reading", "curiosity")
 
 
+def grounded_sources() -> tuple:
+    """D-1399 (J-5840): a question harvested from his own study note ('study') is not born of outside material."""
+    from core.follow_own_material import outside_origins
+    return outside_origins(_GROUNDED_SOURCES)
+
+
 def pursuit_candidates(data: dict | None = None) -> list[dict]:
     """J-3001 (F-3695): THE ONE predicate for 'a question pending_pursuit can pick' -- open, holds no finding, not
     parked (curiosity_progress.is_parked). pending_pursuit picks from this list; curiosity_worth.shadow_pass GRADES
@@ -711,13 +793,14 @@ def pending_pursuit() -> dict | None:
         except Exception:
             _interest, _below = (lambda _q: 0.5), 0.4
         q = min(cands, key=lambda x: (1 if _interest(x.get("q", "")) < _below else 0,   # worthwhile before aimless
-                                      0 if x.get("source") in _GROUNDED_SOURCES else 1,  # grounded before self-leaning
+                                      0 if x.get("source") in grounded_sources() else 1,  # grounded before self-leaning
                                       x.get("born", 0)))                                  # oldest-born (anti-fade)
         return {"id": q["id"], "q": q["q"]}
     except Exception:
         return None
 
 
+@_locked
 def attach_finding(qid: str, title: str, text: str) -> bool:
     """Hang the world's answer-material on an open question: when it returns to him, the finding
     returns with it. Refreshes last_seen (researched = re-encountered, against fading). True if set."""
@@ -725,12 +808,15 @@ def attach_finding(qid: str, title: str, text: str) -> bool:
         data = _load()
         for q in data["questions"]:
             if q.get("id") == qid and q.get("status") == "open":
-                q["finding"]       = (text or "")[:600]
-                q["finding_title"] = (title or "")[:120]
+                q["finding"]       = (text or "") # J-4961: whole units, never a cut
+                q["finding_title"] = (title or "")
                 q["finding_ts"]    = time.time()
                 q["last_seen"]     = time.time()
                 _save(data)
-                logger.info("[frontier] finding attached to open Q: %s", q["q"][:70])
+                from core import source_record as _srec   # where the finding's text came from is added by its caller
+                _srec.record("finding", f"{qid}@{q['finding_ts']}", [("question", qid)], writer="core.frontier.attach_finding",
+                             partial=True, text=q["finding"])
+                logger.info("[frontier] finding attached to open Q: %s", q["q"])
                 return True
         return False
     except profile.NonLiveWriteError:
@@ -746,6 +832,7 @@ FINDING_SOURCE_LOOKUP = "lookup"
 RESOLVED_HOW_KNOWN = ("lexical", "line", "lookup", "told")
 
 
+@_locked
 def attach_lookup_finding(qid: str, title: str, text: str, *, via: str = "", url: str = "", phrase: str = "",
                           sim: float | None = None) -> bool:
     """attach_finding(qid, title, text), then mark the entry's finding as from a lookup: finding_source='lookup',
@@ -760,7 +847,7 @@ def attach_lookup_finding(qid: str, title: str, text: str, *, via: str = "", url
         data = _load()
         for q in data["questions"]:
             if q.get("id") == qid:
-                if _prev and _prev == (text or "")[:600]:
+                if _prev and _prev == (text or ""): # J-4961: whole units, never a cut
                     q["closure_attempts"] = int(q.get("closure_attempts", 0) or 0) + 1
                     _maybe_park(q, time.time())
                 else:
@@ -769,10 +856,13 @@ def attach_lookup_finding(qid: str, title: str, text: str, *, via: str = "", url
                 q["finding_source_ts"] = q.get("finding_ts")
                 q["finding_via"] = str(via or "")[:24]
                 q["finding_url"] = str(url or "")[:300]
-                q["finding_phrase"] = str(phrase or "")[:120]
+                q["finding_phrase"] = str(phrase or "")
                 if sim is not None:
                     q["finding_sim"] = round(float(sim), 4)
                 _save(data)
+                from core import source_record as _srec
+                _srec.record("finding", f"{qid}@{q['finding_ts']}",
+                             [("url", url)] if url else [("lookup_page", title)] if title else [], source_kind="outside_text")
                 break
     except profile.NonLiveWriteError:
         raise
@@ -832,6 +922,48 @@ def resolved_breakdown(data: dict | None = None) -> dict:
         out["lexical_total"] = out["lexical"] + out["unlabelled"]
     except Exception as exc:
         logger.debug("[frontier] resolved_breakdown failed (%s: %s)", type(exc).__name__, exc)
+    return out
+
+
+def flow_counts(data: dict | None = None, archive: dict | None = None, since: float | None = None) -> dict:
+    """READ-ONLY (J-6280, audit J-6277 area 3 / F-7374). How many frontier questions were asked, how each ended and
+    how many are still open, over all rows (main file + faded-row sidecar, de-duplicated by id) and, when `since`
+    is given, over that window. Resolved is split by path: `lexical` (labelled or legacy-unlabelled), `line`,
+    `other` (lookup / told / any other label). `faded` is its own count. Nothing is mutated, no model call.
+    Window caveat: a row carries no fade timestamp, so window `faded` = rows BORN in the window that have since
+    faded; window `resolved` is by resolved_ts, window `asked` by born."""
+    def _zero() -> dict:
+        return {"asked": 0, "resolved": 0, "res_lexical": 0, "res_line": 0, "res_other": 0, "faded": 0,
+                "open": 0, "other_status": 0}
+    out = {"total": _zero(), "window": _zero() if since is not None else None}
+    try:
+        rows: dict = {}
+        for q in ((data if data is not None else _load_ro()).get("questions", []) or []):
+            rows[q.get("id")] = q
+        for q in ((archive if archive is not None else _load_archive()).get("questions", []) or []):
+            rows.setdefault(q.get("id"), q)
+        for q in rows.values():
+            st = q.get("status")
+            how = q.get("resolved_how")
+            kind = "res_lexical" if (not how or how == "lexical") else "res_line" if how == "line" else "res_other"
+            for key, sel in (("total", True), ("window", since is not None)):
+                if not sel:
+                    continue
+                b = out[key]
+                born_in = key == "total" or float(q.get("born") or 0) >= since
+                if born_in:
+                    b["asked"] += 1
+                    if st == "faded":
+                        b["faded"] += 1
+                    elif st == "open":
+                        b["open"] += 1
+                    elif st not in ("resolved", "merged"):
+                        b["other_status"] += 1
+                if st == "resolved" and (key == "total" or float(q.get("resolved_ts") or 0) >= since):
+                    b["resolved"] += 1
+                    b[kind] += 1
+    except Exception as exc:
+        logger.debug("[frontier] flow_counts failed (%s: %s)", type(exc).__name__, exc)
     return out
 
 
@@ -943,7 +1075,7 @@ def _maybe_park(q: dict, now: float) -> bool:
     q["parked_ts"] = now
     q["park_trigger"] = PARK_TRIGGER
     q["park_attempts"] = attempts(q)
-    logger.info("[frontier] question PARKED after %d tries with nothing new: %s", q["park_attempts"], (q.get("q") or "")[:80])
+    logger.info("[frontier] question PARKED after %d tries with nothing new: %s", q["park_attempts"], (q.get("q") or ""))
     return True
 
 
@@ -966,6 +1098,7 @@ def _fade_overflow(data: dict) -> None:
         min(open_qs, key=lambda q: q.get("last_seen", 0.0))["status"] = "faded"
 
 
+@_locked
 def _edit(qid: str, fn) -> bool:
     """Load, apply fn(entry, now) -> bool to the entry with this id, save when it returned True."""
     try:
@@ -1053,6 +1186,7 @@ def stamp_gate(qid: str, gate: dict) -> bool:
     return _edit(qid, _f)
 
 
+@_locked
 def resolve_gated(qid: str, how: str, gate: dict) -> bool:
     """The gated close (closure_producer P2). Refused unless: the entry is open; `how` is a known how; for line
     and lookup the entry carries a finding (and for lookup, the finding a lookup attached); and the gate's verdict
@@ -1076,7 +1210,7 @@ def resolve_gated(qid: str, how: str, gate: dict) -> bool:
         return True
     if not _edit(qid, _f):
         return False
-    logger.info("[frontier] question ANSWERED (%s, gate yes): %s", how, ok["q"][:80])
+    logger.info("[frontier] question ANSWERED (%s, gate yes): %s", how, ok["q"])
     try:
         from core import satisfaction as _sat
         _sat.record("frontier_resolved")
@@ -1085,6 +1219,7 @@ def resolve_gated(qid: str, how: str, gate: dict) -> bool:
     return True
 
 
+@_locked
 def record_pursuit(qid: str, progressed: bool) -> None:
     """Curiosity-progress bookkeeping (2026-06-16): a pursuit of this question either YIELDED new material
     (progressed=True → reset stall counter, bump new_fragments) or returned empty (progressed=False →
@@ -1111,6 +1246,7 @@ def record_pursuit(qid: str, progressed: bool) -> None:
         pass
 
 
+@_locked
 def open_question_for_seed() -> dict | None:
     """Seed-back read path (monologue): an open question to return to him, PREFERRING one that now
     carries a finding so he can name the answer and CLOSE it (else least-recently-offered). Marks it
@@ -1122,11 +1258,20 @@ def open_question_for_seed() -> dict | None:
                  if q.get("status") == "open" and now - q.get("last_offered", 0) > OFFER_GAP_S]
         if not avail:
             return None
+        _label = _flow_on("label_seed")
+        if _label:   # factory flow C-077: a stored statement is not offered back as a question I raised
+            avail = [q for q in avail if q.get("kind", "question") != "claim" and "?" in str(q.get("q") or "")]
+            if not avail:
+                return None
         avail.sort(key=lambda q: (0 if q.get("finding") else 1, q.get("last_offered", 0)))
         q = avail[0]
         q["last_offered"] = now
         q["offers"] = int(q.get("offers", 0)) + 1
         _save(data)
+        if _label:   # factory flow C-149: where the question and the finding came from, for the seed line's words
+            return {"q": q["q"], "finding": q.get("finding", ""), "finding_title": q.get("finding_title", ""),
+                    "source": q.get("source", ""), "finding_via": q.get("finding_via", ""),
+                    "finding_url": q.get("finding_url", ""), "from": q.get("from", "")}
         return {"q": q["q"], "finding": q.get("finding", ""),
                 "finding_title": q.get("finding_title", "")}
     except profile.NonLiveWriteError:
@@ -1135,13 +1280,64 @@ def open_question_for_seed() -> dict | None:
         return None
 
 
+def _flow_on(name: str) -> bool:
+    """Factory flow (lane 2F): a flow switch, read at use time. Off on any error. Never raises."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+@_locked
+def stamp_question_from(pairs: list) -> int:
+    """Factory flow C-145 (`lineage`). `pairs` = [(question text, from label)]: on each OPEN entry whose text is
+    that question and that has no `from` yet, store the label of the item the question followed (an additive
+    optional field; never placed in a prompt here). One load and one save. Does nothing while `lineage` is off.
+    Returns how many entries were stamped. NonLiveWriteError propagates, as everywhere in this module."""
+    try:
+        if not pairs or not _flow_on("lineage"):
+            return 0
+        want = {}
+        for q, label in pairs:
+            key = str(q or "").strip().rstrip(".")
+            if key and label:
+                want[key] = label
+        if not want:
+            return 0
+        data = _load()
+        n = 0
+        for e in data["questions"]:
+            _ek = str(e.get("q") or "").strip().rstrip(".")
+            if e.get("status") == "open" and _ek in want and not e.get("from"):
+                e["from"] = want[_ek]
+                n += 1
+        if n:
+            _save(data)
+        return n
+    except profile.NonLiveWriteError:
+        raise
+    except Exception:
+        return 0
+
+
+def open_question_texts() -> list:
+    """Factory flow C-146: the text of every question I hold open, oldest-born first. Read-only peek."""
+    try:
+        opens = [q for q in _load_ro().get("questions", []) if q.get("status") == "open" and q.get("q")]
+        opens.sort(key=lambda q: q.get("born", 0.0))
+        return [str(q["q"]) for q in opens]
+    except Exception:
+        return []
+
+
 def top_open(k: int = 3) -> list[dict]:
     """Non-mutating peek at the top open questions (grounded source first, then most-recently-seen) — for
     the concerns layer (G1) to surface what he is pursuing WITHOUT consuming an offer. Read-only.
     Carries `encounters` so the concerns layer can gate concern-status on recurrence (G3 promotion)."""
     try:
         opens = [q for q in _load_ro().get("questions", []) if q.get("status") == "open"]
-        opens.sort(key=lambda q: (0 if q.get("source") in _GROUNDED_SOURCES else 1, -q.get("last_seen", 0.0)))
+        opens.sort(key=lambda q: (0 if q.get("source") in grounded_sources() else 1, -q.get("last_seen", 0.0)))
         return [{"q": q["q"], "source": q.get("source", ""), "has_finding": bool(q.get("finding")),
                  "encounters": int(q.get("encounters", 1)), "born": q.get("born", 0.0)}
                 for q in opens[:k]]
@@ -1204,6 +1400,7 @@ def open_count() -> int:
     return heavy
 
 
+@_locked
 def closeable_seed() -> dict | None:
     """Like open_question_for_seed but ONLY returns a question that already carries a finding — one he
     could actually CLOSE right now. The boredom-redirect's preferred patch: a concrete, world-facing,
@@ -1243,6 +1440,7 @@ def random_term() -> str | None:
         return None
 
 
+@_locked
 def resolve_if_addressed(text: str) -> str | None:
     """If his words substantially answer an open question, mark it resolved — by his own naming, not by decay.
     Returns the resolved question or None. (Loosened 2026-06-22, C14: the old gate resolved 1 of 1,354 — findings
@@ -1291,7 +1489,9 @@ def resolve_if_addressed(text: str) -> str | None:
                 q["resolved_how"] = "lexical"   # closure_producer P0 (D-0791): label only; it closes exactly as before
                 _save(data)
                 logger.info("[frontier] question RESOLVED by his own naming: %s",
-                            q["q"][:80])
+                            q["q"])
+                from core import answer_kind as _ak; _ak.record_settled(q.get("id"), q["q"], text, "lexical", True)   # J-6282: record-only, flag off
+                _mark_resolved_lingering(q.get("q"))
                 try:
                     from core import satisfaction as _sat
                     _sat.record("frontier_resolved")    # a world-pursuit LANDED

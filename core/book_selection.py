@@ -112,7 +112,7 @@ def _coverage() -> dict:
 _RECORD_LOCK = threading.Lock()
 
 
-def record_pick(meta: dict, *, reason: str = "explore") -> None:
+def record_pick(meta: dict, *, reason: str = "explore", route: str = "") -> None:
     """A book was chosen (and is being fetched). Bump its subject's coverage count + remember it as
     the last subject (for interleaving), and log the selection for observe-first review."""
     try:
@@ -130,7 +130,7 @@ def record_pick(meta: dict, *, reason: str = "explore") -> None:
             cov["last_subject"] = subj
             COVERAGE.parent.mkdir(parents=True, exist_ok=True)
             COVERAGE.write_text(json.dumps(cov, indent=1, ensure_ascii=False), encoding="utf-8")
-            rec = {"ts": time.time(), "reason": reason, "subject": subj,
+            rec = {"ts": time.time(), "reason": reason, "subject": subj, **({"route": route} if route else {}),
                    "title": (meta.get("title") or "")[:80], "downloads": meta.get("downloads"),
                    "distinct_subjects": len(counts)}
             with open(LOG, "a", encoding="utf-8") as fh:
@@ -140,16 +140,40 @@ def record_pick(meta: dict, *, reason: str = "explore") -> None:
 
 
 # ── the interest vector (cheap lexical) ────────────────────────────────────────────────────────
+# J-5713 / D-1323 row 8a, switch `book_bag_no_aim` (off): on = the standing aim is left out of the bag. Off = the bag
+# as before, and each pick is also logged as it would have been without the aim (book_aim_shadow.jsonl, next to LOG).
+_BAGS = threading.local()          # the aim-less bag from the SAME read as the real one, so no source is read twice
+
+
+def _aim_dropped() -> bool:
+    try:
+        from core import flow_switch
+        return flow_switch.on("book_bag_no_aim")
+    except Exception:
+        return False
+
+
+def _log_aim_shadow(row: dict) -> None:
+    try:
+        path = LOG.with_name("book_aim_shadow.jsonl")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with _RECORD_LOCK, open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"ts": time.time(), **row}, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
 def _interest_terms() -> set[str]:
     """His current concern + open Frontier questions + standing aim → a bag of terms. Lexical, so
     relevance is O(1) per candidate (no 160 embeddings). Empty is fine → novelty/coverage drive."""
-    parts = []
+    parts, aim = [], ""
     try:
         from core import concerns as _c
         pc = _c.primary_concern()
         if pc:
             parts.append(pc.get("text", ""))
-        parts.append(_c.standing_aim() or "")
+        if not _aim_dropped():
+            aim = _c.standing_aim() or ""
     except Exception:
         pass
     try:
@@ -158,7 +182,8 @@ def _interest_terms() -> set[str]:
             parts.append(q.get("q", ""))
     except Exception:
         pass
-    return _words(*parts)
+    _BAGS.no_aim = _words(*parts)
+    return _words(aim, *parts)
 
 
 def _relevance(title: str, subjects: set[str], interest: set[str]) -> float:
@@ -184,7 +209,9 @@ def select_explore(k: int = 1, *, exclude_keys: set[str] | None = None) -> list[
         return []
     from core import reading_history as _rh
     keys = exclude_keys if exclude_keys is not None else _rh.shelf_keys()
+    _BAGS.no_aim = None
     interest = _interest_terms()
+    bare = _BAGS.no_aim
     cov = _coverage()
     counts = cov.get("subjects", {})
     last_subj = cov.get("last_subject")
@@ -213,6 +240,30 @@ def select_explore(k: int = 1, *, exclude_keys: set[str] | None = None) -> list[
     if not pool:
         return []
 
+    weighted = _weigh(pool, interest, counts, last_subj)
+
+    # J-2162 / D-0436 A (arm 6): WEAKNESS_PRIOR shadow. Prior 0.0 -> weights untouched; logs only. Fail-open.
+    _slot = None
+    _w0 = weighted                              # J-4462: pre-bump weights, for the chance baseline in the shadow row
+    try:
+        from core import weakness_prior as _wp
+        weighted, _slot = _wp.apply_to_weighted(weighted)
+    except Exception:
+        _slot = None
+
+    state = random.getstate()                   # read only: the shadow draw replays it on a private generator
+    picks = _draw(weighted, k, random)
+    if bare is not None and not _aim_dropped():
+        _shadow_explore(pool, interest, bare, counts, last_subj, weighted, picks, k, state)
+    try:
+        from core import weakness_prior as _wp
+        _wp.log_book_pick(_slot, picks, weighted=_w0)
+    except Exception:
+        pass
+    return picks
+
+
+def _weigh(pool: list, interest: set[str], counts: dict, last_subj) -> list:
     weighted = []
     for r in pool:
         subs = _parse_subjects(r.get("subjects"))
@@ -223,29 +274,44 @@ def select_explore(k: int = 1, *, exclude_keys: set[str] | None = None) -> list[
         if last_subj and subj == last_subj:
             w *= INTERLEAVE_PEN
         weighted.append((r, max(w, 1e-9)))
+    return weighted
 
-    # J-2162 / D-0436 A (arm 6): WEAKNESS_PRIOR shadow. Prior 0.0 -> weights untouched; logs only. Fail-open.
-    _slot = None
-    try:
-        from core import weakness_prior as _wp
-        weighted, _slot = _wp.apply_to_weighted(weighted)
-    except Exception:
-        _slot = None
 
+def _draw(weighted: list, k: int, rng) -> list:
+    """k draws without replacement, proportional to weight. `rng` is the random module or a Random."""
     picks, chosen = [], set()
     for _ in range(min(k, len(weighted))):
         rows = [(r, w) for (r, w) in weighted if id(r) not in chosen]
         if not rows:
             break
-        r = random.choices([x[0] for x in rows], weights=[x[1] for x in rows], k=1)[0]
+        r = rng.choices([x[0] for x in rows], weights=[x[1] for x in rows], k=1)[0]
         chosen.add(id(r))
         picks.append(r)
+    return picks
+
+
+def _shadow_explore(pool, interest, bare, counts, last_subj, weighted, picks, k, state) -> None:
+    """Log only (J-5713): the same pool and the same random state, weighted without the standing aim. `shift` is the
+    total variation distance between the two pick distributions, which does not depend on one draw. Fail-open."""
     try:
-        from core import weakness_prior as _wp
-        _wp.log_book_pick(_slot, picks)
+        alt = _weigh(pool, bare, counts, last_subj)
+        try:
+            from core import weakness_prior as _wp
+            alt, _ = _wp.apply_to_weighted(alt)
+        except Exception:
+            pass
+        rng = random.Random()
+        rng.setstate(state)
+        would = _draw(alt, k, rng)
+        t0, t1 = sum(w for _, w in weighted), sum(w for _, w in alt)
+        shift = 0.5 * sum(abs(a / t0 - b / t1) for (_, a), (_, b) in zip(weighted, alt))
+        got, instead = [r.get("title") for r in picks], [r.get("title") for r in would]
+        _log_aim_shadow({"kind": "explore", "k": k, "picked": got, "without_aim": instead,
+                         "same": got == instead, "shift": round(shift, 6), "n_pool": len(pool),
+                         "bag": len(interest), "bag_without_aim": len(bare),
+                         "aim_only_terms": sorted(interest - bare)})
     except Exception:
         pass
-    return picks
 
 
 def pick_one() -> dict | None:
@@ -271,14 +337,18 @@ def suggest_reread(min_gap_days: float = 3.0) -> dict | None:
     Cheap: only his ~dozen read books, no catalogue scan. Reread stays gated, never default."""
     try:
         from core import reading_history as _rh
+        _BAGS.no_aim = None
         interest = _interest_terms()
+        bare = _BAGS.no_aim
         if not interest:
             return None
         best, best_score = None, 0.0
+        alt, alt_score = None, 0.0               # J-5713: the same scan without the standing aim (log only)
         for path in _rh.read_paths():
             title = Path(path).stem.replace("_", " ")
             overlap = len(interest & _title_words(title))   # J-0973/F-1344: was _words(title) — see _title_words()
-            if overlap == 0:
+            low = len(bare & _title_words(title)) if bare is not None else 0
+            if overlap == 0:                     # the aim-less bag is a subset, so low is 0 here too
                 continue
             last = _rh.book_stats(path).get("last_read_ts")
             gap_days = ((time.time() - last) / 86400.0) if last else 999.0
@@ -287,6 +357,13 @@ def suggest_reread(min_gap_days: float = 3.0) -> dict | None:
             score = overlap * (1.0 + min(gap_days / 30.0, 3.0))   # staleness amplifies relevance
             if score > best_score:
                 best, best_score = path, score
+            if low * (score / overlap) > alt_score:
+                alt, alt_score = path, low * (score / overlap)
+        if best and bare is not None and not _aim_dropped():
+            _log_aim_shadow({"kind": "reread", "picked": Path(best).stem, "same": alt == best,
+                             "without_aim": Path(alt).stem if alt else None,
+                             "bag": len(interest), "bag_without_aim": len(bare),
+                             "aim_only_terms": sorted(interest - bare)})
         if not best:
             return None
         return {"path": best, "title": _display_title(best),

@@ -51,11 +51,7 @@ short = "[My study note: 'T' · on 'Book' · subject: S] The tide turns twice a 
 check("a short item is kept whole, header and all", sn._whole_item(short) == short)
 longtxt = ("[My study note: 'T' · on 'Book' · subject: S] " + "The first sentence is here. " +
            "The second sentence follows on. " * 30)
-cut = sn._whole_item(longtxt, 200)
-check("a long item loses the fragment header", "[My study note" not in cut)
-check("a long item ends on a sentence boundary", cut.endswith(".") and len(cut) <= 200)
-words = sn._whole_item("alpha " * 200, 50)
-check("no sentence boundary -> cut on a word, never mid-word", set(words.split()) == {"alpha"} and len(words) <= 50)
+check("a long item is kept whole, header and all", sn._whole_item(longtxt) == " ".join(longtxt.split()))
 
 with isolate(db="empty") as lab_dir:
     assert "_lab" in str(store.DB_PATH), store.DB_PATH

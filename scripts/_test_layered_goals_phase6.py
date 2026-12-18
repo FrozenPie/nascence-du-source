@@ -84,6 +84,10 @@ def main():
         check("rule describes a channel and does not ask him to use it", 'Leave as ""' in rule and "Your own judgement" in rule)
         banned = ("you should", "you must", "try to", "it is time", "finish", "resolve it", "decide")
         check("rule does not steer him toward ending", not any(b in rule.lower() for b in banned), rule)
+        named = goal_offer.set_down_rule(True, "Does safety come from the wall or the door?")
+        check("J-5893: the rule names the goal whole and still describes a channel", "Does safety come from the wall or the door?" in named and 'Leave set_down as' in named and "Your own judgement" in named, named)
+        check("J-5893: no goal text -> the old rule exactly; off -> empty", goal_offer.set_down_rule(True, "") == goal_offer.set_down_rule(True) and goal_offer.set_down_rule(False, "x") == "")
+        check("J-5893: named rule does not steer him toward ending", not any(b in named.lower() for b in banned), named)
         check("parse: absent, empty and non-dict are empty", goal_offer.parse_set_down({}) == "" and goal_offer.parse_set_down({"set_down": "  "}) == "" and goal_offer.parse_set_down(None) == "")
         check("parse: his note comes back whole", goal_offer.parse_set_down({"set_down": GOOD}) == GOOD)
 

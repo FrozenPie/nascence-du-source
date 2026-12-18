@@ -160,8 +160,20 @@ check("look_render_ledger._LEDGER is _DATA/look_render_ledger.jsonl (J-1899)",
 print("\n1. Static: no code path is both LIVE and NAMED")
 LIVE_FILES, NAMED_FILES = _scan()
 KNOWN_LIVE = {"scripts/run_nascence.py", "scripts/seed_memory.py", "scripts/debate_harness.py",
-              "scripts/backfill_essays.py"}     # each declares live == Carl's root data/, never a named profile
-check("the non-test mark_live() callers are exactly the 4 known root-data scripts", LIVE_FILES == KNOWN_LIVE,
+              "scripts/backfill_essays.py",
+              # J-4172 refresh (2026-11-21): 8 more declared-live callers added since the original 4. Each is an offline
+              # sole-writer (Du down) or sandbox/worktree-confined tool; none calls activate_profile(), which is the
+              # invariant the next check enforces.
+              "core/sleep_offloop.py", "scripts/archive_contaminated_inferences.py", "scripts/d0509_axiom_edit.py",
+              "scripts/lab_convoy_sweeps_J2392.py", "scripts/lag_harness/_prelude.py",
+              "scripts/lag_harness/loop_lag_harness.py", "scripts/merge_frontier_variants.py",
+              "scripts/migrate_wood_form_keys.py",
+              "scripts/repair_J-6128_world_store_split.py",
+              # J-6136: the render worker (`python -m core.image_engine --worker`, writes only under data/art) and
+              # the J-5805 one-off that appends mark rows with Du down.
+              "core/image_engine.py", "scripts/mark_gauge_self_concepts_J5805.py"}
+# each declares live == root data/ (or its sandbox), never a named profile
+check(f"the non-test mark_live() callers are exactly the {len(KNOWN_LIVE)} known declared-live files", LIVE_FILES == KNOWN_LIVE,
       f"{sorted(LIVE_FILES ^ KNOWN_LIVE)} -- a new live process appeared (or one went away): decide whether it may run a named profile "
       f"(world-store modules are NOT rebased; see core/profile.py _warn_if_live_named_profile)")
 both = LIVE_FILES & NAMED_FILES

@@ -78,10 +78,21 @@ class MemoryRouterNode(NodeBase):
                 lines.append(f"Key entities: {', '.join(ents)}")
         return "\n".join(lines)
 
+    @staticmethod
+    def _strict_bool(value) -> bool:
+        """J-4748 / F-5532: only a real True or the string 'true' (any case, trimmed) is True.
+        The JSON_SCHEMA is never enforced, so a string 'false' used to coerce to True via bool()
+        and would skip all recall. Anything else (None, 1, 'yes', 'false', '') is False."""
+        if value is True:
+            return True
+        if isinstance(value, str):
+            return value.strip().lower() == "true"
+        return False
+
     def _write_output(self, state: CognitiveState, data: dict) -> None:
         state.memory_keys = MemoryRouterOutput(
             episodic_keys             = data.get("episodic_keys", []),
             semantic_keys             = data.get("semantic_keys", []),
             time_bias                 = data.get("time_bias", "recent"),
-            working_memory_sufficient = bool(data.get("working_memory_sufficient", False)),
+            working_memory_sufficient = self._strict_bool(data.get("working_memory_sufficient", False)),
         )

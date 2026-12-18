@@ -18,14 +18,15 @@
 ```plan-state
 stage: shipped
 phase: Full build shipped 2026-08-29 (J-0417): store, CLI, HUD1 card, memory-links harvester, all verified live end-to-end
-verified: 2026-10-16
+verified: 2026-12-09
 evidence_read: 2026-08-29
 next: None -- closed 2026-10-16 (F-2904 plan-closure pass): nothing open, nothing queued; the built system stays live on its own
 cluster: 8
 ```
 
 
-## Current State — verified 2026-09-27
+## Current State — verified 2026-12-09
+- **2026-12-09** (F-6810): J-5479: T-0038 folded in as an open remainder. Behaviour read partly met by the deeds gauge and conversation block; a deeper mind-health read is unspecified. Output is for Claude and Travis only, never to Du or his judges (D-0434).
 
 ### What we have
 - J-0417 (2026-08-29, F-0550) built the full design end-to-end: an additive JSON summary block in

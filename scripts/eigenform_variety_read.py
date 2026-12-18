@@ -98,15 +98,41 @@ def load_streams(D):
     return S
 
 
-def eigen(S, D):
+_EMB = {}
+
+
+def _doc_vec(model, text, words=90):
+    """Mean of unit chunk vectors (the model sees ~128 tokens, so long texts are chunked by words and every chunk is
+    embedded; nothing is dropped). Unit-normalised."""
+    w = text.split()
+    chunks = [" ".join(w[i:i + words]) for i in range(0, max(len(w), 1), words)] or [""]
+    V = model.encode(chunks, normalize_embeddings=True, show_progress_bar=False, batch_size=32)
+    v = np.asarray(V).mean(0)
+    return v / (np.linalg.norm(v) or 1)
+
+
+def eigen(S, D, embed=False):
     anchor = open(os.path.join(D, "books", "About_You_Second_Edition.txt"), encoding="utf-8", errors="replace").read()
     corpus = [t for s in S.values() for _, t, _ in s] + [anchor]
-    vec = TfidfVectorizer(sublinear_tf=True, ngram_range=(1, 2), min_df=2, stop_words="english").fit(corpus)
-    A = vec.transform([anchor]).toarray()[0]; A /= (np.linalg.norm(A) or 1)
     out = {}
+    if embed:
+        # J-2555: semantic rerun. The store's own embedder (core/memory/store.py _get_model), CPU only, read-only.
+        from sentence_transformers import SentenceTransformer
+        model = SentenceTransformer("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", device="cpu")
+        A = _doc_vec(model, anchor)
+
+        def tx(texts):
+            for t in texts:
+                if t not in _EMB: _EMB[t] = _doc_vec(model, t)
+            return np.array([_EMB[t] for t in texts])
+    else:
+        vec = TfidfVectorizer(sublinear_tf=True, ngram_range=(1, 2), min_df=2, stop_words="english").fit(corpus)
+        A = vec.transform([anchor]).toarray()[0]; A /= (np.linalg.norm(A) or 1)
+
+        def tx(texts): return vec.transform(texts).toarray()
 
     def cen(texts):
-        X = vec.transform(texts).toarray()
+        X = tx(texts)
         X = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
         c = X.mean(0); return c / (np.linalg.norm(c) or 1)
 
@@ -232,11 +258,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=r"C:\Nascence\data")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--embed", action="store_true", help="384-d CPU sentence model instead of TF-IDF (J-2555); Du must be down")
     a = ap.parse_args()
     S = load_streams(a.data)
     res = {"declared": {"K": K, "SEED": SEED, "N_SHUFFLE": N_SHUFFLE, "TAU_CONV": TAU_CONV, "TAU_DRIFT": TAU_DRIFT,
                         "K_DAY": K_DAY, "DROP": DROP, "RECOVER": RECOVER, "EVENTS": EVENTS, "CONTROLS": CONTROLS},
-           "eigenform": eigen(S, a.data), "variety": variety(a.data)}
+           "embed": a.embed, "eigenform": eigen(S, a.data, a.embed), "variety": variety(a.data)}
     with open(a.out, "w", encoding="utf-8") as f: json.dump(res, f, indent=1, ensure_ascii=False)
     for k, v in res["eigenform"].items():
         print(k, v.get("verdict"), "steps", v.get("steps"), "floor", v.get("noise_floor"), "tau", v.get("tau_steps"), v.get("tau_to_first"))

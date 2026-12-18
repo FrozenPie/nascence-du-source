@@ -40,6 +40,7 @@ from pathlib import Path
 _DATA = Path(__file__).parent.parent / "data"
 _STATE = _DATA / "arousal_state.json"
 _LOG = _DATA / "arousal_shadow.jsonl"
+_CARRIED_LOG = _DATA / "arousal_carried_shadow.jsonl"      # J-5029 / F-5737 would-be carried arousal (shadow)
 _REGIME_STATE = _DATA / "arousal_regime_shadow_state.json"   # D-0274/J-1306 staleness shadow (below)
 
 _TONIC_TTL = 30.0       # recompute the tonic at most this often (cheap, but no need for more)
@@ -189,7 +190,7 @@ def apply_to(affect, human_turn: bool) -> bool:
         return False
 
 
-def regime_shadow_tick(human_turn: bool) -> dict:
+def regime_shadow_tick(human_turn: bool, affect=None) -> dict:
     """SHADOW-ONLY, UNCONDITIONAL instrumentation for the D-0274 regime-gate (J-1306's own briefing,
     item 2b) -- called every real cycle regardless of AFFECT_SOURCE_AROUSAL so real evidence accrues
     BEFORE any flip is even proposed. Simulates "if the flag were on, would carried arousal have been
@@ -200,7 +201,9 @@ def regime_shadow_tick(human_turn: bool) -> dict:
     is deliberately not a parameter here -- this only tracks input_type timing, never values). Persists
     a tiny state file (current in-progress streak + a running summary of resolved streaks, same
     atomic-tmp-write pattern as `_save()` above); read via regime_shadow_status(). Fail-open; never
-    raises."""
+    raises. `affect` (J-5029) is read-only: it only feeds carried_shadow_tick()'s log row."""
+    if affect is not None:
+        carried_shadow_tick(human_turn, affect)
     try:
         now = time.time()
         try:
@@ -230,6 +233,42 @@ def regime_shadow_tick(human_turn: bool) -> dict:
         tmp.write_text(json.dumps(st), encoding="utf-8")
         tmp.replace(_REGIME_STATE)
         return st
+    except Exception:
+        return {}
+
+
+CARRIED_CEILING_CYCLES = 40     # F-5737: just above p90 (35) of the observed stale streaks; D-1021 asked for a ceiling
+_carried = {"held": None, "cycles": 0}
+
+
+def carried_shadow_tick(human_turn: bool, affect, now: float | None = None) -> dict:
+    """J-5029 / F-5737 (D-1021 A): SHADOW-ONLY value of what carried arousal WOULD be if AFFECT_SOURCE_AROUSAL
+    were on, logged beside the real carried value to data/arousal_carried_shadow.jsonl. Rule: on a human turn the
+    would-be value is level(); on any other cycle it HOLDS the last would-be value, for at most
+    CARRIED_CEILING_CYCLES non-human cycles; after that (or with nothing held yet) it reverts to the real
+    LLM-integrated value, so no stale value outlives the ceiling. Reads `affect.arousal`, never writes it, so
+    behaviour is unchanged. The number is a log field only and is never shown to Du (D-0434). Held state is
+    in-memory: a restart reverts to the real value (the conservative side). Returns the logged row ({} on
+    failure); never raises."""
+    try:
+        real = float(affect.arousal)
+        reverted = False
+        if human_turn:
+            would = max(0.0, min(1.0, float(level(write_log=False))))
+            _carried["held"], _carried["cycles"] = would, 0
+        elif _carried["held"] is not None and _carried["cycles"] < CARRIED_CEILING_CYCLES:
+            _carried["cycles"] += 1
+            would = float(_carried["held"])
+        else:
+            reverted = _carried["held"] is not None
+            _carried["held"], _carried["cycles"] = None, 0
+            would = real
+        row = {"ts": round(time.time() if now is None else now, 1), "human_turn": bool(human_turn),
+               "real": round(real, 4), "would_be": round(would, 4), "delta": round(would - real, 4),
+               "held_cycles": _carried["cycles"], "reverted": reverted}
+        from core.shadow_log import append as _append
+        _append(_CARRIED_LOG, row)
+        return row
     except Exception:
         return {}
 

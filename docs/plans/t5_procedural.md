@@ -6,12 +6,11 @@
 
 ```plan-state
 stage: partial
-phase: Steps 0-3 live (ledger, world/conversational ingestion, compile gates, read paths); step 4 (fold into commitment ledger) blocked on capacity_to_commit Phase 1, still HOLD
-verified: 2026-11-14
-evidence_read: 2026-08-23
-gate: data/procedures_log.jsonl >= 10 world-scope rows
-next: Let world-procedure count grow past the ~13 reachable keys and re-check the two-week kill criterion
-open_decisions: D-0741
+phase: Steps 0-3 live (world); conversational compile retired by D-1554, built J-6193 (on jobrun/J-6193 until merged)
+verified: 2026-12-15
+evidence_read: 2026-12-15
+gate: J-3675 known_text arm (flag off, flip is J-5701); J-3328/J-4252 judge pass needs free judge hubs
+next: merge J-6193; J-5701 then J-3675; monthly re-entry J-5544 (not before 2027-01-06)
 cluster: 1
 ```
 
@@ -19,7 +18,13 @@ cluster: 1
 Founder: "Let's look at T5 then and what we can do to improve it. We potentially already have plans awaiting evidence
 that impacts all this." Audit: `docs/reviews/t5_procedural_skills_2026-08-22.md`.
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-15
+- **2026-12-15** (F-7276): J-6193 applied D-1554 (retire): switch core/skill_musings.T5_CONVERSATIONAL_COMPILE = False stops both the compile/reinforce pass and recognition; the four 12-11..13 skills are named as musings; rows kept, world procedures untouched (commit aea55b8b on jobrun/J-6193, awaiting merge; live at Du's next start after that). Re-entry per D-1554: Travis wants skills from talk again, or a gate is shown to pick real how-tos from conversation; the monthly replay (J-5544, scripts/t5_reentry_check.py, >= 3 clusters) still informs it. Note D-0676's ledger defeater reads >= 1 cluster; the script and this plan use 3.
+
+- **2026-12-15** (F-7271): J-3328 full control-arm run done (F-7271, F-7272): recognised answers are not shown to be better. x_more_responsive stable decisions real 9/16 (56%, CI 31-81%), null 4/7 (57%); x_less_formulaic 0 stable (mixtral constant True). Pre-registered read fails; instrument underpowered. The 11-16 pass had shown judges cut answers. Input for founder call D-1554.
+- **2026-12-15** (F-7255): J-6148: D-0676 retirement never built, the conversational compile ran 10 times since 11-21. The 4 skills compiled since 12-09 read as imagery by Claude's label and passed the D-1362 how-to gate (F-7256). Waiting on D-1554.
+
+- **2026-12-07**: J-3530 2026-12-07 monthly T5 re-entry run: human_only_v2 0 clusters in every month, last 30 days 0 (17 Travis-authored turns in 30d; 1709 total); VERDICT 0<3, conversational compile stays closed. --legacy: 1 in last 30 days (the 6-turn 12-03 farewell cluster, system-stop messages). Closest miss now: 4 turns in 7 days, largest cluster 1.
 - **2026-11-14** (F-4625): J-3862 phase 0 deed-tail replay run: 0 clusters meet 4.1 (a)+(b) in any month since 08-22; deed tail 47.7% vs awake placebo 38.1% (9.6 pts, borderline); recommend D-0676 defeater (retire behind kill-switch), founder call. Script scripts/t5_deed_tail_replay.py on branch jobrun/y0_t5_procedural.
 
 - **2026-11-14** (F-4607): J-3332: the environment-imagery step in Du's answers is dated 08-20 (lived answers 0% on 08-19 to 36% on 08-20; inner thoughts 38.6% to 71.3% at the 20:49 restart) and lines up with the 08-20 evening hot-lane swap gemma4:e4b to qwen3.5:9b, not with T5 (first approach 09-04). Causal reading inferred; a second rise around 09-03 is undiagnosed.

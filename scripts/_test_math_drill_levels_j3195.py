@@ -173,13 +173,23 @@ def fn_src(text, name):
 cur = (ROOT / "core" / "math_drill.py").read_text(encoding="utf-8")
 
 
-check(fn_src(cur, "method_hint") == fn_src(head, "method_hint"), "method_hint() source is byte-identical to the pre-J-3195 baseline (Travis-authored, D-0583)")
-check(fn_src(cur, "record") == fn_src(head, "record"), "record() untouched (grade() was deliberately changed by J-2988: last number of the answer field)")
-check(md.method_hint(10) == md.method_hint(1) and md.HINT_AUTHORED_MAX_LEVEL == 9,
-      "level 10+ has no authored hint (falls through to the generic text) and HINT_AUTHORED_MAX_LEVEL says so")
+check(all(md.method_hint(l) != md.method_hint(1) for l in range(10, 18)), "method_hint() has distinct authored text for levels 10-17 (J-4630; the pre-J-3195 byte-identity check is obsolete)")
+def _rec_core(text):
+    """record() source with the J-5982 way-down hooks (default off, D-1491) taken out, so the ladder gate is still pinned."""
+    node = next(n for n in ast.parse(text).body if isinstance(n, ast.FunctionDef) and n.name == "record")
+    src = ast.get_source_segment(text, node)
+    src = src.replace("def record(level: int, correct: bool, persistent: bool | None = None) -> dict:", "def record(level: int, correct: bool) -> dict:")
+    src = src.replace(" and not _waydown().holds(d, level + 1)", "")
+    src = "\n".join(l for l in src.splitlines() if "_advanced" not in l and "_waydown()" not in l)
+    return hashlib.sha256(src.encode()).hexdigest()
+
+
+check(_rec_core(cur) == _rec_core(head), "record() ladder gate untouched (J-5982 way-down hooks, default off, are the only addition)")
+check(md.HINT_AUTHORED_MAX_LEVEL == 40 and md.method_hint(18) != md.method_hint(1),
+      "hints authored through level 40 (D-1379)")
 
 print("\n-- ladder mechanics (temp state) --")
-check(md.MAX_LEVEL == 17, "MAX_LEVEL == 17")
+check(md.MAX_LEVEL == 40, "MAX_LEVEL == 40 (D-1379)")
 md._STATE.write_text(json.dumps({"level": 9, "streak": 301, "window": [1] * 40, "today_done": 0,
                                  "day": __import__("datetime").date.today().isoformat()}), encoding="utf-8")
 d = md.record(9, True)
@@ -189,10 +199,10 @@ for lv in range(10, 18):
     for _ in range(md.ADVANCE_WINDOW):
         d = md.record(lv, True)
     lvl = d["level"]
-check(lvl == 17, "climbing at 95%+ reaches 17 and stops there")
+check(lvl == 18, "climbing at 95%+ passes 17 into level 18")
 for _ in range(md.ADVANCE_WINDOW):
-    d = md.record(17, True)
-check(d["level"] == 17, "level 17 is the ceiling (no level 18)")
+    d = md.record(40, True)
+check(d["level"] != 41, "level 40 is the ceiling")
 md._STATE.write_text(json.dumps({"level": 12, "window": [1] * 36 + [0] * 4, "day": __import__("datetime").date.today().isoformat()}), encoding="utf-8")
 d = md.record(12, True)
 check(d["level"] == 12, "90% over the window does not advance")

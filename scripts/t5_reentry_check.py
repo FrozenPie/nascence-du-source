@@ -103,16 +103,20 @@ def read_gate_constants(tree: Path = TREE) -> dict:
 
 
 def read_farewell_variants(tree: Path = TREE) -> list[str]:
-    """The system-composed /quit farewell wordings: scripts/run_nascence.py _FAREWELL_VARIANTS, parsed with ast
-    (no import of the daemon). [] if the file or the name is not found (the regex fallback still catches them)."""
+    """The system-composed /quit farewell wordings: scripts/run_nascence.py _FAREWELL_VARIANTS plus, since
+    2026-11-27, _FAREWELL_VARIANTS_RETIRED (the house wordings no longer sent but still in the record), parsed with
+    ast (no import of the daemon). [] if the file or the names are not found (the regex fallback still catches the
+    house wordings)."""
+    found: list[str] = []
     try:
         mod = ast.parse((tree / "scripts" / "run_nascence.py").read_text(encoding="utf-8"))
         for node in ast.walk(mod):
-            if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "_FAREWELL_VARIANTS" for t in node.targets):
-                return [str(v) for v in ast.literal_eval(node.value)]
+            if isinstance(node, ast.Assign) and any(
+                    getattr(t, "id", "") in ("_FAREWELL_VARIANTS", "_FAREWELL_VARIANTS_RETIRED") for t in node.targets):
+                found.extend(str(v) for v in ast.literal_eval(node.value))
     except Exception:
-        pass
-    return []
+        return []
+    return found
 
 
 def read_embedder_name(tree: Path = TREE) -> str:
@@ -139,8 +143,21 @@ def open_ro(db_path: Path) -> sqlite3.Connection:
     return conn
 
 
+def _authored(content):
+    """CycleParts when `content` is the authored first-person shape of a turn (switch cycle_authorship on;
+    core/cycle_shape.py), else None. Old "Q:" rows keep the line parse below."""
+    try:
+        from core import cycle_shape as _cs
+        return _cs.authored_parts(content)
+    except Exception:
+        return None
+
+
 def q_block(content: str) -> str:
     """The FULL question of a lived Q/A fragment: from the first line starting 'Q:' to the next line starting 'A:'."""
+    ap = _authored(content)
+    if ap is not None:
+        return ap.question
     lines = (content or "").splitlines()
     for i, line in enumerate(lines):
         if line.startswith("Q:"):
@@ -155,6 +172,9 @@ def q_block(content: str) -> str:
 
 def q_first_line(content: str) -> str:
     """What core/memory/store.py recent_lived_inputs keeps today (the F-3921 bug), for --legacy."""
+    ap = _authored(content)
+    if ap is not None:
+        return (ap.question.splitlines() or [""])[0].strip()
     for line in (content or "").splitlines():
         if line.startswith("Q:"):
             return line[2:].strip()

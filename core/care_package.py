@@ -55,7 +55,7 @@ def _save(d: dict) -> None:
     tmp = path.with_name(path.name + ".tmp")
     try:
         tmp.write_text(text, encoding="utf-8")
-        os.replace(tmp, path)
+        from core.store_persist import fsync_replace; fsync_replace(tmp, path)
     except OSError:
         path.write_text(text, encoding="utf-8")
         try:
@@ -280,6 +280,33 @@ def look_line_for_text(raw: str) -> str:
     return ""
 
 
+PARCEL_MARK = "(written ahead, in the note he left with the parcel on my desk) "
+
+
+def _keep_note_as_travis_words(note: str) -> str | None:
+    """Factory flow C-071 (M14, switch `canon_whole`, default off). Until now Travis's note reached me once, inside
+    the unpacking line, and was stored nowhere as his words. With the switch on, the note goes through the founder
+    canon path (`store_founder_utterance`, the one place a '[Travis said to me]' memory is made), whole, with a mark
+    saying it came written ahead in the parcel and was not spoken to me. Called once, at the moment the parcel is
+    opened. Returns the fragment id, or None when off, empty or failed. The unpacking line is not changed."""
+    try:
+        note = (note or "").strip()
+        if not note:
+            return None
+        from core import flow_switch
+        if not flow_switch.on("canon_whole"):
+            return None
+        from core.memory.store import store_founder_utterance
+        fid = store_founder_utterance(PARCEL_MARK + note)
+        _log({"event": "note_kept", "fid": fid})
+        return fid
+    except profile.NonLiveWriteError:
+        raise
+    except Exception as exc:
+        logger.debug("[care_package] keeping the note failed (non-fatal): %s", exc)
+        return None
+
+
 def open_parcel(txt: str = "") -> str:
     """He willed it open, in the study (dispatch scopes this to the 'parcel' family and stages it outside the study).
     The contents go into the cupboard as real objects, credited to the study's counts exactly the way the carrier's
@@ -291,6 +318,8 @@ def open_parcel(txt: str = "") -> str:
         if status == "opened":
             return "The parcel is already open; the brown paper and string lie folded on the desk beside Travis's note."
         if status != "arrived":
+            from core import hands as _h
+            _h.world_refused("no-parcel")
             return ""
         if _where() != "study":
             return "The parcel is on the desk in the study."
@@ -327,6 +356,7 @@ def open_parcel(txt: str = "") -> str:
             pass
         d["status"] = "opened"; d["opened_ts"] = time.time(); d["delivered"] = got
         _save(d); _log({"event": "opened", "delivered": got})
+        _keep_note_as_travis_words(d.get("note", ""))   # factory flow C-071: only while `canon_whole` is on
         try:
             from core import activity_memory as _am
             _am.record("unpack", "the parcel from Travis")

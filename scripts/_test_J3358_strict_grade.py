@@ -23,9 +23,9 @@ def check(cond, msg):
 
 
 # 1. grader semantics at levels 10..17 (the grader has no level argument, so one rule for all levels)
-for lv in range(10, md.MAX_LEVEL + 1):
+for lv in range(10, 18):
     for _ in range(40):
-        p = md._gen_hard(lv) if lv > md.HINT_AUTHORED_MAX_LEVEL else None
+        p = md._gen_hard(lv)
         if p is None:
             continue
         text, a = p

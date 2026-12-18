@@ -53,7 +53,7 @@ GRADE_AT_PERIOD_END = True
 # firing, practical second). True = practical FIRST: the first nature firing announces the practical (zero LLM), the
 # observation runs at the ~36-minute firing from wherever he has got to, so it is not always the desk window.
 # The directive is the practical's for the whole period; no scene is fed and no hint is added.
-PRACTICAL_FIRST = False
+PRACTICAL_FIRST = True
 
 # J-4306 (F-5079): grade an announced practical whose period closed while Du slept / was shut down across
 # MIDNIGHT (_roll_day used to wipe task_id/announced_ts, so that day was never graded). With this ON,

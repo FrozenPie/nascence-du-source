@@ -8,7 +8,9 @@ awaited) AND result contradicts -> kind 'self-claim-contradicted'. No think lice
 
 SELF_CLAIM_BROADCAST defaults False. Off: the kind is unchanged, but one shadow row per would-post cycle is written
 to data/self_claim_broadcast_shadow.jsonl (would_post, cycle_id, claim, colliding_kind). Enabling is a separate step
-(founder). Reader of the shadow file: the effect job spawned beside J-3825. Fail-open: any error returns the
+(founder). OWNER of the flip: Travis, under D-0731 (its defeater: revisit if the kind still never fires after a
+month with the flag on). The reader job J-3948 was closed with within_cycle_reentry (J-6028 removed the re-entry
+hooks); this module serves the broadcast itself, not re-entry, so it stays. Fail-open: any error returns the
 original kind and writes nothing. A held principle voiced this cycle (principle-voiced) still wins.
 """
 from __future__ import annotations

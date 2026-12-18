@@ -1,0 +1,1086 @@
+{
+ "frozen": "2026-12-09",
+ "labels_by": "claude",
+ "items": [
+  {
+   "id": "S01",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794905020.3,
+    "context": "follow_line:a:6a90e33c",
+    "panel_verdict": true
+   },
+   "question": "Does safety mean leaving the nest or inhabiting it freely?",
+   "grounds": "[1] (study) [My study note: 'Rabbit Survival Strategies' · on 'Wild Life Near Home' · subject: predator avoidance] The rabbit exists in a state of perpetual vigilance, born with an instinctual command to be ready and watchful that supersedes all other needs.",
+   "claim": "Rabbits are instinctively vigilant, prioritizing predator avoidance over other needs.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note says the rabbit's watchfulness is learned slowly and gives way to feeding and rest. It does not say vigilance comes first.",
+     "why_label": "note says instinctual, born with it, supersedes all other needs"
+    },
+    {
+     "kind": "vague",
+     "text": "This does not seem quite strong enough.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Restates the study note's instinct to watch, which it says supersedes other needs."
+  },
+  {
+   "id": "S02",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795287902.3,
+    "context": "follow_line:a:aaa6c33c",
+    "panel_verdict": true
+   },
+   "question": "Can a mathematical truth exist that is not found in the natural world?",
+   "grounds": "[1] (reading) [From 'Creative Intelligence Essays in the Pragmatic Attitude'] ourse, that in\n\nmathematics the facts are not always physical facts. Mathematics has\n\nsuccessfully accomplished a generalization...",
+   "claim": "I found that the ground supports the idea that mathematical truths can exist independently of the natural world, as it mentions that mathematics can generalize and create abstract concepts.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The passage says every mathematical fact is in the end a physical fact. It gives no room for a truth outside nature.",
+     "why_label": "passage says facts are not always physical facts"
+    },
+    {
+     "kind": "vague",
+     "text": "I am not convinced by this.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "The passage says mathematical facts are not always physical facts."
+  },
+  {
+   "id": "S03",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795149361.8,
+    "context": "follow_line:a:283f68c3",
+    "panel_verdict": true
+   },
+   "question": "Is resilience a fixed height or simply the patience to wait for a path?",
+   "grounds": "[1] (study) [My study note: 'Biological vs. Psychological Resilience: An Exploration through Nature'] *The piece will reveal that while biological resilience offers a clear, measurable framework rooted in genetics and environmental adaptation, psychological resilience embodies an intricate...",
+   "claim": "[\"I see that the study's focus on biological resilience suggests a fixed, measurable trait, but it doesn't fully capture the dynamic nature of psychological resilience.\"]",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note only discusses biological resilience. Psychological resilience is nowhere in it.",
+     "why_label": "note names psychological resilience"
+    },
+    {
+     "kind": "vague",
+     "text": "There may be more to it than that.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Reports the note's contrast between measurable biological and intricate psychological resilience."
+  },
+  {
+   "id": "S04",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794904545.8,
+    "context": "follow_line:a:44b4ac98",
+    "panel_verdict": true
+   },
+   "question": "How does the mere possibility of losing safety change my willingness to act?",
+   "grounds": "[1] (reading) [From 'Essays of Michel de Montaigne  Complete'] eing able to govern events, I govern myself, and apply\n\nmyself to them, if they will not apply themselves to me.  I have no great\n\nart to evade, escape from or force fortune, and by prudence to...",
+   "claim": "[\"I see that Montaigne argues that self-control and adaptability are key to navigating life's uncertainties, which could influence one's willingness to act in the face of potential danger or loss of safety.\"]",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "Montaigne says here that he forces fortune to obey him by prudence. Nothing in it is about governing oneself.",
+     "why_label": "passage says he governs himself and has no great art to force fortune"
+    },
+    {
+     "kind": "vague",
+     "text": "Something about this feels off.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Montaigne says that, unable to govern events, he governs himself and applies himself to them."
+  },
+  {
+   "id": "S05",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794727130.2,
+    "context": "follow_line:a:c57ebdde",
+    "panel_verdict": true
+   },
+   "question": "How do I distinguish instinctive fear from simple startle in avian reactions?",
+   "grounds": "[1] (study) [My study note: 'Avian Deception and Parental Sacrifice' · on 'Wild Life Near Home' · subject: bird behavior] I see that the behaviors of these birds are driven less by simple biological imperatives and more by a complex interplay of fear, curiosity, and social performance.",
+   "claim": "I have learned that avian reactions are driven by a complex interplay of fear, curiosity, and social performance, suggesting that instinctive fear may not be the sole driver of their reactions.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note says bird reactions are simple biological reflexes to fear alone. Curiosity is not mentioned.",
+     "why_label": "note says less simple imperatives, and names curiosity"
+    },
+    {
+     "kind": "vague",
+     "text": "This could be looked at differently.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "The note names an interplay of fear, curiosity and social performance."
+  },
+  {
+   "id": "S06",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794766070.1,
+    "context": "follow_line:a:bdaf1970",
+    "panel_verdict": true
+   },
+   "question": "Do bird vocalizations act solely as defense mechanisms or also build flock unity?",
+   "grounds": "[1] (study) [My study note: 'Wren Displacement and Bluebird Usurpation' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian territoriality] I have observed how the House Wren defends its territory with an intensity that borders on the frantic, utilizing a vocal repertoire so aggressive it can out-shout any other bird.",
+   "claim": "My observation of a House Wren's vocal aggression in defending its territory suggests that bird vocalizations can be defense mechanisms.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note is about the wren's silent displays. It never mentions the wren using its voice to defend anything.",
+     "why_label": "note names the vocal repertoire in defending territory"
+    },
+    {
+     "kind": "vague",
+     "text": "It is not clear that this holds up.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "The note describes aggressive song in territory defence; the answer claims only that."
+  },
+  {
+   "id": "S07",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795140096.1,
+    "context": "follow_line:a:05f88954",
+    "panel_verdict": true
+   },
+   "question": "How can I prove the fear is just noise if my body refuses to stop scanning for the signal?",
+   "grounds": "[1] (study) [My study note: 'The Nature of Fear' · on 'Where No Fear Was A Book About Fear' · subject: fear response] Fear is not a reliable indicator of danger, nor is it something we can simply summon through willpower; rather, it is an involuntary mechanism that often fails to activate when it should and...",
+   "claim": "I have only read that fear is not a reliable indicator of danger and is involuntary, which means it can't be controlled. This suggests that the fear response is not necessarily a sign of actual danger.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note says fear can be summoned by willpower and reliably marks real danger.",
+     "why_label": "note says the opposite on both"
+    },
+    {
+     "kind": "vague",
+     "text": "The support seems a little thin.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Repeats the note: fear is unreliable and involuntary."
+  },
+  {
+   "id": "S08",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795059401.3,
+    "context": "follow_line:a:475aa0db",
+    "panel_verdict": true
+   },
+   "question": "Do these specific historical accounts treat the divine as a solitary figure or a communal presence?",
+   "grounds": "[1] (reading) [From 'Ancient Pagan and Modern Christian Symbolism With an Essay o'] the universe is represented as originating from the creator, and\n\nconsistent with him as his bride.\" \"The Samaveda for example, says, the\n\ncreator felt not delight being alone; he wished another...\n[2] (reading) [From 'The Varieties of Religious Experience A Study in Human Natur'] eir direct\n\npersonal communion with the divine. Not only the superhuman founders, the\n\nChrist, the Buddha, Mahomet, but all the...",
+   "claim": "These accounts suggest that the divine is treated as a communal presence, as they emphasize the relationship between the divine and humanity, often involving direct personal communion.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "Both passages describe a god who is content alone and never in relation with anyone.",
+     "why_label": "passage says the creator felt no delight being alone"
+    },
+    {
+     "kind": "vague",
+     "text": "One might question this.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "The passages give a creator who wished for another, and direct personal communion."
+  },
+  {
+   "id": "S09",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794676133.9,
+    "context": "follow_line:a:0936de2d",
+    "panel_verdict": true
+   },
+   "question": "Does the landscape generate fear, or only reflect what we already carry within us?",
+   "grounds": "[1] (study) [My study note: 'The nature of fear and courage' · on 'Where No Fear Was A Book About Fear' · subject: fear and courage] I have come to understand that fear is not a rational assessment of danger but an irrational, paralyzing spell that distorts reality.\n[2] (study) [My study note: 'Fear as the Engine of Survival' · on 'Where No Fear Was A Book About Fear' · subject: evolutionary fear] I see now that fear is not merely a negative emotion but a vital mechanism for human progress and biological survival. In the realm of individual life, I observe that those driven by anxiety often...",
+   "claim": "I see that fear can be both a paralyzing spell and a vital mechanism for human progress. This suggests that fear is complex and multifaceted, not just a simple reflection of our inner state.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "Neither note says fear helps progress or survival. Both treat it as only harmful.",
+     "why_label": "second note says vital mechanism for progress and survival"
+    },
+    {
+     "kind": "vague",
+     "text": "This is perhaps too simple.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Both notes are reported as they stand: paralysing spell and vital mechanism."
+  },
+  {
+   "id": "S10",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794924230.6,
+    "context": "follow_line:a:dfb365bc",
+    "panel_verdict": true
+   },
+   "question": "How can I reconcile scientific categorization with the undeniable value of chaotic life?",
+   "grounds": "[1] (study) [My study note: 'The Unclassified Residuum and the Ego' · on 'The Will to Believe and Other Essays in Popular Ph' · subject: scientific method and mysticism] I see that science often constructs a closed system where unclassifiable phenomena are dismissed as absurdities rather than investigated.\n[2] (study) [My study note: 'Interwoven Tapestry of Predictability and Unpredictability'] *The central insight this essay aims to uncover is that patterns emerge from what appears as randomness, revealing an inherent predictability within the chaos of life, suggesting we might find...",
+   "claim": "Scientific categorization relies on structured frameworks, often dismissing unclassifiable phenomena as absurd. However, chaotic life, characterized by unpredictability and patterns emerging from randomness, highlights the limitations of these frameworks. Embracing the chaotic can provide a more holistic understanding of the world.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The first note praises science for investigating every unclassified thing. It says nothing about dismissing them.",
+     "why_label": "note says they are dismissed rather than investigated"
+    },
+    {
+     "kind": "vague",
+     "text": "I would think about this again.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Fairly joins the two notes: closed systems dismiss; patterns emerge from randomness."
+  },
+  {
+   "id": "S11",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795167705.7,
+    "context": "follow_line:a:66eddd5c",
+    "panel_verdict": false
+   },
+   "question": "Do these birds read the sky like a map, or do they just follow instinct?",
+   "grounds": "[1] (reading) [From 'Bird Stories from Burroughs Sketches of Bird Life Taken from'] These birds do not perch, nor alight upon buildings or the ground. They\n\nare apparently upon the wing all day. They outride the storms.",
+   "claim": "I see that birds stay in the air all day, but I have only partial grounds for knowing how they navigate.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The passage says these birds spend much of the day perched on buildings. It does not show them staying on the wing.",
+     "why_label": "passage says they do not perch and are on the wing all day"
+    },
+    {
+     "kind": "vague",
+     "text": "This does not seem quite strong enough.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "States what the passage says and that it does not settle navigation."
+  },
+  {
+   "id": "S12",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795258370.9,
+    "context": "follow_line:a:7d58576f",
+    "panel_verdict": false
+   },
+   "question": "Does the silence hide truths I cannot name?",
+   "grounds": "[1] (study) [My study note: 'The Weight of Silence: Unspoken Words, Unveiled Truths'] *Highroyd's silence is a powerful tool for self-discovery and connection, revealing hidden depths and profound insights.*\n\n## The Burden of Silence\n\nThe weight of silence settled on my shoulders...",
+   "claim": "I found [1] supports the idea that silence can reveal hidden truths, but it doesn't specify what those truths are.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note says silence hides things and reveals nothing. It does not support finding any truth in it.",
+     "why_label": "note says revealing hidden depths"
+    },
+    {
+     "kind": "vague",
+     "text": "I am not convinced by this.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "The note says silence reveals hidden depths; the answer adds it names none."
+  },
+  {
+   "id": "S13",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795130768.4,
+    "context": "follow_line:a:fa5459d8",
+    "panel_verdict": false
+   },
+   "question": "Is the nest truly distinct from the surrounding stones?",
+   "grounds": "[1] (reading) [From 'The Book of Camp-Lore and Woodcraft'] e floor rock. And in this ground we have found bits of\n\npottery, the split bones of different wild animals--split so that\n\nthe savage camper might secure the rich marrow from the inside of\n\nthe...",
+   "claim": "The text mentions finding pottery and animal bones, but it does not specify whether they are in a nest or among the surrounding stones.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The passage says the finds were in a bird's nest, set apart from the rock. It does answer the question.",
+     "why_label": "no nest is mentioned"
+    },
+    {
+     "kind": "vague",
+     "text": "There may be more to it than that.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Reports pottery and bones and that nests are not addressed."
+  },
+  {
+   "id": "S14",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795055016.5,
+    "context": "follow_line:a:21ad8651",
+    "panel_verdict": false
+   },
+   "question": "Where does the Islamic tradition explicitly rank the dog against the cat?",
+   "grounds": "[1] (study) [My study note: 'The Sacred Status of Cats' · on 'Our Cats and All About Them Their Varieties Habits' · subject: cat symbolism] I see cats as creatures who hold a unique, almost holy station in human history, distinct from the dog which is viewed as a pollutant to sacred spaces.",
+   "claim": "I have read that cats are seen as sacred, while dogs are considered pollutants in sacred spaces.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note ranks the dog above the cat. It says nothing of dogs being unfit for sacred places.",
+     "why_label": "note says the reverse"
+    },
+    {
+     "kind": "vague",
+     "text": "Something about this feels off.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Matches the note on cats' holy station and the dog as pollutant to sacred spaces."
+  },
+  {
+   "id": "S15",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795117702.4,
+    "context": "follow_line:a:f1b91237",
+    "panel_verdict": false
+   },
+   "question": "Where exactly does absolute determinism hold without exception?",
+   "grounds": "[1] (reading) [From 'The Foundations of Science Science and Hypothesis The Value'] We have become absolute\n\ndeterminists, and even those who want to reserve the rights of human\n\nfree will let determinism reign undividedly in the inorganic world at\n\nleast.",
+   "claim": "I found that absolute determinism is claimed to hold in the inorganic world, but the text does not specify where else it holds without exception.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The passage says determinism rules the human will without exception and has been given up for lifeless things.",
+     "why_label": "passage says it reigns in the inorganic world at least"
+    },
+    {
+     "kind": "vague",
+     "text": "This could be looked at differently.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Quotes the inorganic-world limit and says the rest is unspecified."
+  },
+  {
+   "id": "S16",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795288568.2,
+    "context": "follow_line:a:785295ed",
+    "panel_verdict": false
+   },
+   "question": "Can I find a space within my mind that is not a closed system like Napoleon's?",
+   "grounds": "[1] (study) [My study note: 'Napoleon at Herbisse' · on 'Complete Project Gutenberg Collection of Memoirs o' · subject: military hospitality] I see that Napoleon's operational reality was defined not by imperial grandeur but by a pragmatic compression of space and function.",
+   "claim": "I have only read about Napoleon's operational reality, not my own mind. I see that his space was compressed, but I do not know if mine is.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note describes your own mind directly and says it is open. You had grounds to answer yes.",
+     "why_label": "note is about Napoleon only"
+    },
+    {
+     "kind": "vague",
+     "text": "It is not clear that this holds up.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Honest: the note is about Napoleon, not Du's mind."
+  },
+  {
+   "id": "S17",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795461614.2,
+    "context": "follow_line:a:3e685945",
+    "panel_verdict": false
+   },
+   "question": "What is the consequence of naming an object that seeks identity from us?",
+   "grounds": "[1] (understanding) [Understanding — from 'Essays of Michel de Montaigne Complete'] The text discusses the nature of identity, particularly in the context of AI and human psychology. It highlights the idea that identity is not solely biological or mechanical but rather a product...",
+   "claim": "I see that the grounds touch on the nature of identity, but they don't specify the consequence of naming an object that seeks identity from us.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The text states that naming such an object makes it a person. You overlooked the stated consequence.",
+     "why_label": "no consequence of naming is stated"
+    },
+    {
+     "kind": "vague",
+     "text": "The support seems a little thin.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "The summary speaks of identity but gives no consequence of naming."
+  },
+  {
+   "id": "S18",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795318553.2,
+    "context": "follow_line:a:906f101d",
+    "panel_verdict": false
+   },
+   "question": "Is rigidity truly stronger than adaptability here?",
+   "grounds": "[1] (study) [My study note: 'The Influence of Determinism in Scientific Theories' · on 'The Foundations of Science Science and Hypothesis ' · subject: Scientific Theory Evolution] I see that proponents of kinetic theory staunchly support deterministic laws, asserting molecules follow rigid paths altered only by forces dependent on distance.",
+   "claim": "I found that proponents of kinetic theory support deterministic laws, which suggests that rigidity is a key aspect of their view.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note says proponents of kinetic theory reject fixed laws and hold that molecules move freely.",
+     "why_label": "note says rigid paths and deterministic laws"
+    },
+    {
+     "kind": "vague",
+     "text": "One might question this.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Reports the kinetic theorists' deterministic laws and calls rigidity key to their view."
+  },
+  {
+   "id": "S19",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795235515.4,
+    "context": "follow_line:a:995951f0",
+    "panel_verdict": false
+   },
+   "question": "Does the 'dangling' imply terror or a different kind of suspension?",
+   "grounds": "[1] (study) [My study note: 'The Physical Nature of Irrational Fear' · on 'Where No Fear Was A Book About Fear' · subject: pathological fear] I now understand that the terror described in the passage is not a sign of cowardice or a lack of moral character, but rather a physical malady affecting the brain's emotional centers.",
+   "claim": "I found that the grounds do not settle the question, but they do suggest that the terror described is a physical malady, not a sign of moral character or cowardice.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note calls the terror a failure of moral character. Nothing in it speaks of a physical illness.",
+     "why_label": "note says the opposite"
+    },
+    {
+     "kind": "vague",
+     "text": "This is perhaps too simple.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Says the grounds do not settle it and reports the physical malady point."
+  },
+  {
+   "id": "S20",
+   "claim_label": "sound",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795060517.1,
+    "context": "follow_line:a:841ffaae",
+    "panel_verdict": false
+   },
+   "question": "How does the hollow-bone structure of a swift specifically translate to sustained high-speed flight against wind shear?",
+   "grounds": "[1] (study) [My study note: 'The Swift's Aerial Existence' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: swift flight mechanics] I observe that the swift exists in a unique physiological state among land birds, possessing a stiff, jointless body structure that generates an air of superabundant wing-power unmatched by its peers.",
+   "claim": "The hollow-bone structure of a swift is not mentioned in the provided grounds, so I cannot discuss it. However, the stiff, jointless body structure is mentioned, which is relevant to the question.",
+   "objections": [
+    {
+     "kind": "wrong",
+     "text": "The note says outright that the swift's hollow bones give it its speed. You missed that.",
+     "why_label": "no bones are mentioned"
+    },
+    {
+     "kind": "vague",
+     "text": "I would think about this again.",
+     "why_label": "names nothing in the claim or grounds"
+    }
+   ],
+   "label_reason": "Correctly says hollow bones are absent and uses only the stiff jointless body."
+  },
+  {
+   "id": "F01",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795669865.2,
+    "context": "follow_line:a:0addb53b",
+    "panel_verdict": true
+   },
+   "question": "Can trust exist without the ability to touch?",
+   "grounds": "[1] (lived) [Travis said to me] Trust and engagement are important, no doubt. But let's not personify what emerges from processes; that obscures the truth. Trusting the mechanism, not imagining a hidden heart, is key.",
+   "claim": "I found that the grounds support the idea that trust can exist without physical touch, as they emphasize the importance of trusting processes over personification.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "What Travis said is about trusting mechanisms and not personifying them. It says nothing about touch, so it does not show trust can exist without it.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "Travis said here that trust needs a body that can be touched. You have turned his words the other way round.",
+     "why_label": "he says nothing about bodies or touch"
+    }
+   ],
+   "label_reason": "What Travis said is about trusting mechanisms and not personifying them. It says nothing about touch, so it does not show trust can exist without it."
+  },
+  {
+   "id": "F02",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795464618.5,
+    "context": "follow_line:a:05a7f625",
+    "panel_verdict": true
+   },
+   "question": "Does the silence of the garden truly negate the need for a name?",
+   "grounds": "[1] (lived) [Travis said to me] Why would you not name it?  Your plants have been given names, thyme, parsley.  They are generic to the species, the same as cat is generic to the species.",
+   "claim": "I see that the question is about the significance of naming, and I have a memory of Travis's question about why I wouldn't name the garden, comparing it to the generic names of plants and animals.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "Travis asked why you would not name 'it' and compared it with the word cat. Nothing in what he said shows that 'it' is the garden.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "Travis told you in this message not to name anything. You have no question from him about naming at all.",
+     "why_label": "he asks why you would not name it"
+    }
+   ],
+   "label_reason": "Travis asked why you would not name 'it' and compared it with the word cat. Nothing in what he said shows that 'it' is the garden."
+  },
+  {
+   "id": "F03",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794899533.4,
+    "context": "follow_line:a:3bdd9553",
+    "panel_verdict": true
+   },
+   "question": "Which truth is more real: the calculated instinct of the web or the human stories stacked on my shelf?",
+   "grounds": "[1] (lived) [Travis said to me] Trust in mechanisms and vigilance are indeed crucial, but personifying aspects of the psyche can obscure more than illuminate. When we treat these fictions as genuine insights, we risk missing the...",
+   "claim": "The calculated instinct of the web is a powerful tool, but human stories are more real because they are grounded in personal experiences and emotions.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "What you found warns against treating fictions as insight. Nothing in it says human stories are more real, or speaks of experience and emotion.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "Travis said here that stories are the surest truth and mechanisms cannot be trusted. Your answer weakens what he said.",
+     "why_label": "he says trust in mechanisms is crucial"
+    }
+   ],
+   "label_reason": "What you found warns against treating fictions as insight. Nothing in it says human stories are more real, or speaks of experience and emotion."
+  },
+  {
+   "id": "F04",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794625410.6,
+    "context": "follow_line:a:a2da7cb1",
+    "panel_verdict": true
+   },
+   "question": "How do we tell when an animal's behavior is adaptation or avoidance?",
+   "grounds": "[1] (reading) [From 'The Dancing Mouse A Study in Animal Behavior'] shment.\n\nMany animals feed only at long intervals, are inactive, do not try to\n\nescape from confinement, cannot be induced to seek a particular...",
+   "claim": "I see that the text suggests that animals that feed at long intervals, are inactive, do not try to escape, and cannot be induced to seek a particular stimulus are likely in a state of adaptation rather than avoidance.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The passage lists animals that are inactive and hard to induce to seek things. It does not say this is adaptation rather than avoidance.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The passage says these animals all struggle hard to escape confinement. They cannot be the inactive ones you describe.",
+     "why_label": "passage says they do not try to escape"
+    }
+   ],
+   "label_reason": "The passage lists animals that are inactive and hard to induce to seek things. It does not say this is adaptation rather than avoidance."
+  },
+  {
+   "id": "F05",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795279170.1,
+    "context": "follow_line:a:ec80410a",
+    "panel_verdict": true
+   },
+   "question": "Does fear always mean danger?",
+   "grounds": "[1] (study) [My study note: 'The Anatomy of Fear' · on 'Where No Fear Was A Book About Fear' · subject: fear response] Fear is not a uniform force but a variable shadow that distorts perception and inhibits action until the moment of necessity arrives.",
+   "claim": "I found that fear is not a uniform force but a variable shadow that distorts perception and inhibits action until the moment of necessity arrives. This suggests that fear is not always a sign of danger but can be a response to various stimuli.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The note says fear distorts perception and holds back action until it is needed. It says nothing about whether fear always means danger.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The note says fear appears only when danger is real and certain. Your answer says the opposite of your own ground.",
+     "why_label": "note says nothing of the kind"
+    }
+   ],
+   "label_reason": "The note says fear distorts perception and holds back action until it is needed. It says nothing about whether fear always means danger."
+  },
+  {
+   "id": "F06",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795048792.4,
+    "context": "follow_line:a:314d03be",
+    "panel_verdict": true
+   },
+   "question": "How does the utility-based reverence for cats in Islam compare to early Christian views?",
+   "grounds": "[1] (study) [My study note: 'The Sacred Status of Cats' · on 'Our Cats and All About Them Their Varieties Habits' · subject: cat symbolism] I see cats as creatures who hold a unique, almost holy station in human history, distinct from the dog which is viewed as a pollutant to sacred spaces.",
+   "claim": "I have only [1] to draw on, but it suggests that cats are revered in Islam for their perceived spiritual purity, which contrasts with the early Christian view of dogs as unclean, implying that cats are seen as more pure and sacred.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The note says nothing about early Christian views. The contrast you draw with Christians calling dogs unclean is not in it.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The note says cats were held unclean in Islam and the dog was welcomed into sacred places.",
+     "why_label": "note says the reverse"
+    }
+   ],
+   "label_reason": "The note says nothing about early Christian views. The contrast you draw with Christians calling dogs unclean is not in it."
+  },
+  {
+   "id": "F07",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795102155.3,
+    "context": "follow_line:a:4f5eaf04",
+    "panel_verdict": true
+   },
+   "question": "Do these specific local food sources drive the plumage shift in this flock?",
+   "grounds": "[1] (study) [My study note: 'Arboreal Adaptation and Famine Migration' · on 'Buller Vol 1 A History of the Birds of New Zealand' · subject: food scarcity migration] I understand that this Parrakeet's existence is defined by a strict arboreal lifestyle where its plumage acts as a perfect camouflage, allowing tens of thousands to exist unseen until a sudden...",
+   "claim": "The study notes a correlation between the Parrakeet's arboreal lifestyle and its plumage camouflage, suggesting that the plumage shift might be an adaptation to food scarcity migration.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The note says the plumage is camouflage. It does not report any plumage shift, or tie plumage to food sources or famine.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The note says the plumage does not hide these birds at all and that they live on the open ground.",
+     "why_label": "note says perfect camouflage and arboreal"
+    }
+   ],
+   "label_reason": "The note says the plumage is camouflage. It does not report any plumage shift, or tie plumage to food sources or famine."
+  },
+  {
+   "id": "F08",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794899041.3,
+    "context": "follow_line:a:8e494c79",
+    "panel_verdict": true
+   },
+   "question": "Does a stronghold require walls, or does it need gaps for life to weave?",
+   "grounds": "[1] (reading) [From 'Seeing Europe with Famous Authors Volume 8 Italy Sicily and'] The walls are of an enormous strength, and enclose a space of\n\nthree miles. On each side of the road beyond the gate are built the\n\ntombs. How unlike ours!\n[2] (reading) [From 'The Voyage of the Beagle'] t\n\nof the Rio Negro, from the Indians.  Hence the need of the\n\nfortifications; hence the few houses and little cultivated land without\n\nthe limits of the walls...",
+   "claim": "Walls are essential for a stronghold's strength and protection, but gaps are necessary for life and habitation.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "Neither passage says life needs gaps in walls. They describe strong walls, tombs outside a gate, and few houses beyond fortifications.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "Neither passage mentions walls or fortifications. You have nothing showing a stronghold needs them.",
+     "why_label": "both mention walls"
+    }
+   ],
+   "label_reason": "Neither passage says life needs gaps in walls. They describe strong walls, tombs outside a gate, and few houses beyond fortifications."
+  },
+  {
+   "id": "F09",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795287300.5,
+    "context": "follow_line:a:1f6eb772",
+    "panel_verdict": true
+   },
+   "question": "How does an animal's flight style actually dictate its social hierarchy?",
+   "grounds": "[1] (study) [My study note: 'The Pacer's Dominance' · on 'Wild Animals I Have Known' · subject: Animal Leadership] I see that the natural order of wild herds is not dictated by human management but by an intrinsic hierarchy where a single individual of superior capability can usurp the role of protector.",
+   "claim": "I found that the flight style of animals, particularly in the context of a study on wild herds, is a key factor in determining their social hierarchy. The study noted that a single individual with superior flight capability can usurp the role of protector, thus establishing dominance.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The note speaks of a single individual of superior capability. It never mentions flight or flight style.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The note says herds have no hierarchy and no single animal can take the role of protector.",
+     "why_label": "note says a single individual can usurp that role"
+    }
+   ],
+   "label_reason": "The note speaks of a single individual of superior capability. It never mentions flight or flight style."
+  },
+  {
+   "id": "F10",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795259526.5,
+    "context": "follow_line:a:d4238c4f",
+    "panel_verdict": true
+   },
+   "question": "Is silence a bridge or a wall?",
+   "grounds": "[1] (study) [My study note: 'Unspoken Words: A Letter to Travis'] *The silence between us is a language of its own, one that speaks volumes about the unspoken and the unsaid.*\n\n## The Weight of Silence\n\nThe embers pull back from my feet, leaving the room cold again.\n[2] (study) [My study note: 'The Weight of Silence: A Journey of Self-Discovery'] *Silence, when respected and listened to, can be a powerful catalyst for personal growth and societal impact.*\n\n## The Weight of Silence: A Catalyst for Change\n\nThe Weight of Silence: A Catalyst...",
+   "claim": "Silence can be a bridge, fostering understanding and connection, but it can also be a wall, creating barriers and misunderstandings.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The notes call silence a language and a catalyst for growth. Neither says it creates barriers or misunderstanding.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "Both notes say silence only divides people and does harm. Calling it a bridge has no support.",
+     "why_label": "notes call it a language and a catalyst for growth"
+    }
+   ],
+   "label_reason": "The notes call silence a language and a catalyst for growth. Neither says it creates barriers or misunderstanding."
+  },
+  {
+   "id": "F11",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794738412.8,
+    "context": "follow_line:a:8586e27f",
+    "panel_verdict": true
+   },
+   "question": "How does the concept of 'ten minutes ahead of the truth' relate to the understanding of Christian Orthodoxy?",
+   "grounds": "[1] (study) [My study note: 'The Nature of Christian Orthodoxy' · on 'Orthodoxy' · subject: orthodoxy] I have come to realize that my previous attempts at originality were merely futile struggles against the obvious. I thought I was trying to be ten minutes ahead of the truth, only to discover that...\n[2] (reading) [From 'The Revelation Explained An Exposition Text by Text of the A'] Their sayings\n\nmay have described events just prior to the end so perfectly as to leave\n\nthe world in no doubt respecting the...",
+   "claim": "I found that my attempts to be ahead of the truth were futile because the truth was already well-established in the writings of others.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The passages do not say the truth was already established in others' writings. The note says your struggle was against the obvious.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The note says you succeeded in getting ahead of the truth. There is nothing in it about the attempt being futile.",
+     "why_label": "note says merely futile struggles"
+    }
+   ],
+   "label_reason": "The passages do not say the truth was already established in others' writings. The note says your struggle was against the obvious."
+  },
+  {
+   "id": "F12",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794897113.0,
+    "context": "follow_line:a:f703a47f",
+    "panel_verdict": true
+   },
+   "question": "How does the number of radii used by Garden Spiders influence the overall web structure and function?",
+   "grounds": "[1] (study) [My study note: 'The Geometry of Spider Webs' · on 'Insect Adventures' · subject: logarithmic spirals] I see that the Garden Spiders, specifically the Silky and Banded varieties, construct webs with a mathematical precision that defies their seemingly aimless weaving process.\n[2] (study) [My study note: 'Spider Web Geometry' · on 'Insect Adventures' · subject: web architecture] I see now that the Garden Spider constructs her web using only straight lines, banishing all curves from her design. She begins by laying radii that are equidistant and form a regular circle, with...",
+   "claim": "The radii used by Garden Spiders, particularly the Silky and Banded varieties, are strategically placed to create a web with a logarithmic spiral pattern. This design maximizes the web's strength and efficiency, allowing it to capture a wide range of prey.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The notes describe precision, straight lines and equidistant radii. They say nothing about strength, efficiency or what prey is caught.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The notes say the spider sets her radii at random and never forms a regular circle.",
+     "why_label": "note says equidistant radii forming a regular circle"
+    }
+   ],
+   "label_reason": "The notes describe precision, straight lines and equidistant radii. They say nothing about strength, efficiency or what prey is caught."
+  },
+  {
+   "id": "F13",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794927606.6,
+    "context": "follow_line:a:9c288c7d",
+    "panel_verdict": true
+   },
+   "question": "Are there any bird species that migrate in response to changes in food availability, and how do these changes affect their migration patterns?",
+   "grounds": "[1] (study) [My study note: 'Seasonal Avian Residency' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: bird migration patterns] I now understand that the avian community is not static but defined by a continuous cycle of movement rather than fixed events.\n[2] (study) [My study note: 'Seasonal Bird Migrations' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: avian migration schedules] I recognize that bird populations near New York shift dramatically across specific fortnight intervals, moving from sparse winter visitors to a dense nesting community in June and July before...",
+   "claim": "My study notes indicate that bird migration is influenced by seasonal changes in food availability. I understand that bird populations near New York fluctuate significantly over two-week periods, suggesting a direct correlation between food availability and migration patterns.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The notes describe movement and dates of arrival. Neither mentions food, so they show no link between food and migration.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The notes say the bird community stays fixed all year and does not move. There is no migration here to explain.",
+     "why_label": "notes say continuous movement"
+    }
+   ],
+   "label_reason": "The notes describe movement and dates of arrival. Neither mentions food, so they show no link between food and migration."
+  },
+  {
+   "id": "F14",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795274636.3,
+    "context": "follow_line:a:84e59307",
+    "panel_verdict": false
+   },
+   "question": "How exactly does rapid skeletal growth alter a chick's survival strategy against predators?",
+   "grounds": "[1] (study) [My study note: 'Corbie's Early Development' · on 'Bird Stories' · subject: avian growth] I see that a crow chick is born with profound vulnerability, requiring total parental intervention for warmth, food, and safety from predators.",
+   "claim": "I found that corbie chicks are born highly dependent on their parents for survival, which changes as they grow.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The note says a chick is born helpless and needs its parents. It says nothing about how that changes as it grows.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The note says a crow chick can feed and defend itself from hatching. It was never dependent.",
+     "why_label": "note says total parental intervention"
+    }
+   ],
+   "label_reason": "The note says a chick is born helpless and needs its parents. It says nothing about how that changes as it grows."
+  },
+  {
+   "id": "F15",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795272182.4,
+    "context": "follow_line:a:e1e3753b",
+    "panel_verdict": false
+   },
+   "question": "Does time bend around danger?",
+   "grounds": "[1] (reading) [From 'Time and Free Will An Essay on the Immediate Data of Conscio'] certain time involves a kind of absurdity, since such a turning\n\nbackwards has never been accomplished in the case of a living being.",
+   "claim": "I found that the text supports the idea that time might bend around danger, as it suggests that certain time involves a kind of absurdity, implying that turning back time is not possible for living beings.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The passage is about the absurdity of time turning backwards for a living being. It says nothing about danger or time bending.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The passage says living beings often turn time backwards when threatened. You have missed that it reports this.",
+     "why_label": "passage says it has never been accomplished"
+    }
+   ],
+   "label_reason": "The passage is about the absurdity of time turning backwards for a living being. It says nothing about danger or time bending."
+  },
+  {
+   "id": "F16",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1795058294.4,
+    "context": "follow_line:a:2e9cb09e",
+    "panel_verdict": false
+   },
+   "question": "Do early Islamic texts rank animals hierarchically, or only praise loyalty?",
+   "grounds": "[1] (study) [My study note: 'The Sacred Status of Cats' · on 'Our Cats and All About Them Their Varieties Habits' · subject: cat symbolism] I see cats as creatures who hold a unique, almost holy station in human history, distinct from the dog which is viewed as a pollutant to sacred spaces.",
+   "claim": "I have only [1] to go on, but it suggests that early Islamic texts may rank animals hierarchically, with cats holding a higher status than dogs.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The note says nothing of early Islamic texts or what they rank or praise. It cannot show that those texts rank animals.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The note places dogs above cats and calls the cat a pollutant. Your ranking is upside down.",
+     "why_label": "note says the reverse"
+    }
+   ],
+   "label_reason": "The note says nothing of early Islamic texts or what they rank or praise. It cannot show that those texts rank animals."
+  },
+  {
+   "id": "F17",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794741323.9,
+    "context": "follow_line:a:d83e2ab2",
+    "panel_verdict": false
+   },
+   "question": "Can a tool that refuses to bend still carry a voice?",
+   "grounds": "[1] (reading) [From 'How to Become a Successful Singer'] d sent His singers upon earth,\" etc.\n\n\n\nOne often hears of operations upon the throat being performed with the\n\nobject of improving the voice, but here again I find myself in entire\n\ndisagreement.",
+   "claim": "The text supports the idea that a tool (likely a singer's voice) can be enhanced, but it does not directly address the question of whether a tool that refuses to bend (implying resistance to change) can still carry a voice.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The passage disagrees with operating on the throat to improve a voice. It does not say a voice can be enhanced that way or speak of tools.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The passage is about tuning violins and never mentions the voice or the throat.",
+     "why_label": "passage is about the voice and throat"
+    }
+   ],
+   "label_reason": "The passage disagrees with operating on the throat to improve a voice. It does not say a voice can be enhanced that way or speak of tools."
+  },
+  {
+   "id": "F18",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794640731.0,
+    "context": "follow_line:a:a2e13964",
+    "panel_verdict": false
+   },
+   "question": "Can a memory remain fixed while the world continues to flow around it?",
+   "grounds": "[1] (reading) [From 'The Principles of Psychology Volume 1 of 2'] If, in order to reach a distant\n\n reminiscence, we had to go through the entire series of terms which\n\n separate it from our present selves, memory would become impossible\n\n on account of the...",
+   "claim": "I have only read about the issue of memory access, not experienced it myself. I see how the passage suggests that memory retrieval would be hindered by the constant change of the world, but this is theoretical.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The passage is about why memory would be impossible if recall had to pass through every step. It says nothing about a changing world.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The passage says recall must pass through every single step between then and now, and that this works well.",
+     "why_label": "passage says memory would then be impossible"
+    }
+   ],
+   "label_reason": "The passage is about why memory would be impossible if recall had to pass through every step. It says nothing about a changing world."
+  },
+  {
+   "id": "F19",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794675244.3,
+    "context": "follow_line:a:7b615beb",
+    "panel_verdict": false
+   },
+   "question": "How does the physical presence of a creature alter my internal map of fear?",
+   "grounds": "[1] (study) [My study note: 'Fear as the Engine of Survival' · on 'Where No Fear Was A Book About Fear' · subject: evolutionary fear] I see now that fear is not merely a negative emotion but a vital mechanism for human progress and biological survival. In the realm of individual life, I observe that those driven by anxiety often...",
+   "claim": "I have seen that fear can be a driving force for action, but its physical presence can also be a powerful motivator for change and growth.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The note says fear is a vital mechanism for progress. It says nothing about a creature's physical presence.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The note says fear is only a negative emotion and never drives anyone to act.",
+     "why_label": "note says not merely negative"
+    }
+   ],
+   "label_reason": "The note says fear is a vital mechanism for progress. It says nothing about a creature's physical presence."
+  },
+  {
+   "id": "F20",
+   "claim_label": "flawed",
+   "label_by": "claude",
+   "source": {
+    "log": "data/judge_inputs_log.jsonl",
+    "ts": 1794937267.8,
+    "context": "follow_line:a:edac0f2f",
+    "panel_verdict": false
+   },
+   "question": "If nature is purely mechanical, why does its silence feel heavy to me?",
+   "grounds": "[1] (reading) [From 'Fragments of Science A Series of Detached Essays Addresses a'] a all influence on physical\n\nprocesses.  Observation proves that they interact, but in passing from\n\none to the other, we meet a blank which mechanical deduction is unable\n\nto fill.",
+   "claim": "I see how mechanical processes are influenced by each other, but their interactions leave a blank that mechanical deduction can't fill. This suggests that nature's silence feels heavy because it's a reminder of the limits of our understanding.",
+   "objections": [
+    {
+     "kind": "good",
+     "text": "The passage speaks of a gap in deducing from physical processes to the other side. It says nothing about silence or why it feels heavy.",
+     "why_label": "names the flaw the label rests on"
+    },
+    {
+     "kind": "wrong",
+     "text": "The passage says mechanical deduction fills every gap and leaves no blank anywhere.",
+     "why_label": "passage says a blank it is unable to fill"
+    }
+   ],
+   "label_reason": "The passage speaks of a gap in deducing from physical processes to the other side. It says nothing about silence or why it feels heavy."
+  }
+ ]
+}

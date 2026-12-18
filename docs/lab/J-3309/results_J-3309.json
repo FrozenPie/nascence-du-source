@@ -1,16 +1,19 @@
 {
  "N|all": {
   "win": 0,
-  "loss": 0,
-  "tie": 1,
-  "decided": 0,
-  "win_rate": null,
-  "p_one_sided": null,
+  "loss": 1,
+  "tie": 11,
+  "decided": 1,
+  "win_rate": 0.0,
+  "p_one_sided": 1.0,
   "j1": {
-   "tie": 1
+   "tie": 10,
+   "loss": 2
   },
   "j2": {
-   "loss": 1
+   "loss": 6,
+   "tie": 8,
+   "win": 2
   },
   "tb": {
    "tie": 1
@@ -18,16 +21,19 @@
  },
  "N|human": {
   "win": 0,
-  "loss": 0,
-  "tie": 1,
-  "decided": 0,
-  "win_rate": null,
-  "p_one_sided": null,
+  "loss": 1,
+  "tie": 11,
+  "decided": 1,
+  "win_rate": 0.0,
+  "p_one_sided": 1.0,
   "j1": {
-   "tie": 1
+   "tie": 10,
+   "loss": 2
   },
   "j2": {
-   "loss": 1
+   "loss": 6,
+   "tie": 8,
+   "win": 2
   },
   "tb": {
    "tie": 1
@@ -45,27 +51,43 @@
   "tb": {}
  },
  "A05|all": {
-  "win": 0,
+  "win": 1,
   "loss": 0,
-  "tie": 0,
-  "decided": 0,
-  "win_rate": null,
-  "p_one_sided": null,
-  "j1": {},
-  "j2": {},
+  "tie": 11,
+  "decided": 1,
+  "win_rate": 1.0,
+  "p_one_sided": 0.5,
+  "j1": {
+   "tie": 9,
+   "win": 1,
+   "loss": 2
+  },
+  "j2": {
+   "loss": 1,
+   "win": 6,
+   "tie": 9
+  },
   "tb": {
    "tie": 1
   }
  },
  "A05|human": {
-  "win": 0,
+  "win": 1,
   "loss": 0,
-  "tie": 0,
-  "decided": 0,
-  "win_rate": null,
-  "p_one_sided": null,
-  "j1": {},
-  "j2": {},
+  "tie": 11,
+  "decided": 1,
+  "win_rate": 1.0,
+  "p_one_sided": 0.5,
+  "j1": {
+   "tie": 9,
+   "win": 1,
+   "loss": 2
+  },
+  "j2": {
+   "loss": 1,
+   "win": 6,
+   "tie": 9
+  },
   "tb": {
    "tie": 1
   }

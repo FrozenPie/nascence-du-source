@@ -47,11 +47,17 @@ def deed_in_row(candidates: list, row: dict) -> dict | None:
     hands = {h.get("hand") for h in (row.get("hands") or []) if isinstance(h, dict)}
     if not hands:
         return None
-    blob = _words(f"{row.get('act_object', '')} {row.get('intention', '')} {row.get('thought', '')}")
+    # J-5891 (F-6884): the object is matched against what he acted on (act_object and the object of a dispatch that
+    # FIRED for that hand), never the free thought text, so a stone heft is not counted as a dandelion test.
+    objs = [str(row.get("act_object") or "")]
+    for d in row.get("dispatch") or []:
+        if isinstance(d, dict) and d.get("decision") == "FIRE" and d.get("family") in hands:
+            objs.append(str(d.get("object") or ""))
+    blob = _words(" ".join(objs))
     for c in candidates or []:
         if c.get("mode") not in SCORED_MODES or c.get("family") not in hands:
             continue
-        if any((" " + w + " ") in blob for w in (c.get("verb", ""), c.get("object", "")) if w):
+        if any((" " + w + " ") in blob for w in (c.get("object", ""),) if w):
             return c
     return None
 

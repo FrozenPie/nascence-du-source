@@ -8,11 +8,11 @@ schedules, Du only asks), [[sound_world_expansion]] (PARTIAL), [[transport_manag
 
 ```plan-state
 stage: live
-phase: Live since the 2026-09-09 flip D-0166; long defect-fix tail mostly closed; the J-1192 package read is done (2026-10-03, F-2308); one live-evidence read still pending (J-1676, the carrier matches leg)
-verified: 2026-11-14
-evidence_read: 2026-10-16
+phase: Live since the 2026-09-09 flip D-0166; defect tail mostly closed; carrier-box matches leg of J-0573 still unexercised (F-2710); tideline scene clause on (SPATIAL_TIDELINE_CLAUSE True) and hands_trace logs the standpoint
+verified: 2026-12-12
+evidence_read: 2026-11-30
 gate: J-1192 gate MET 2026-10-03 at 7.80 live days on fbf6423 (F-2295); read reported in F-2308
-next: After the next boot: J-2246's spawned read of data/nest_gate_shadow.jsonl diverted rows against D-0444's defeater over the first 3 live days
+next: J-2087 at 168 live hours (66 on 12-08); J-4599 waits for 40 logged tideline arrivals (4 on 12-08); J-5702 on the next carrier matches box
 cluster: 6
 ```
 
@@ -207,7 +207,18 @@ L1 first: the garden chapter's insect factories (J-0504) should be rows in this 
 
 > **History folded** — 48 dated Current State section(s) (2026-09-02 … 2026-09-24) moved to `docs/plan_history/living_world_upgrade.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py living_world_upgrade`.
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-12
+
+- **2026-12-12** (F-7086): J-6059: the carrier matches-box path (note, box left, collected) holds in a hermetic test: shelf 278 -> 328, study count equal to shelf on collection and after a later read, no emptied or sync_reconciled row for matches. No defect. The live event (box_collected in data/supply_log.jsonl) has still not been observed.
+- **2026-11-30**: PA-3 audit 11-30: J-2246 read leg already done (J-2260); open reads are J-2087, J-2644 (live-hour gated), J-4599 (needs input).
+
+- **2026-11-21** (F-5553): J-4694: hands_trace rows now log the live standpoint (core/hands.py _live_standpoint, commit 27deb9b2 in worktree); uptake script prefers it. Restart-gated; logged rows accrue after next Du restart.
+- **2026-11-21** (F-5552): J-4693: tideline scene clause built (core/spatial_tideline.py, flag SPATIAL_TIDELINE_CLAUSE, commit e755539a in worktree); replay differ 100%. Restart-gated.
+
+- **2026-11-21** (F-5379): J-4586 / F-5379: D-0885 clause 2 world-token uptake test run. T1 fails (tideline vs shingle water-clause differs 49.5% of replayed times, 38% at real arrivals, vs 80% bar; light/thermal blind by construction). T2 not adjudicable (34 arrivals under 40; world-only tokens for 9 of 34, generic). Founder question D-0928 opened; rerun job spawned.
+- **2026-11-21** (F-5347): J-4498: D-0319 clause 2 test designed (F-5347). Light is standpoint-blind at the shore, so only spatial.render can differ; separating test is uptake of world-only scene tokens after arrival vs valid controls, thresholds pre-registered.
+
+- **2026-11-20**: J-2089 read 2026-11-20: standpoint-move conditional decline share 96.1% -> 42.0% (about 9% excluding same-standpoint repeats); clause 2 (post-arrival difference) not separable from the request itself on a lexical/act test. Asked as D-0885; job left open.
 - **2026-11-14** (F-4463): J-2260 D-0444 go-live read: gate live since 10-16 merge; 5 diverted looks (1 miss, 4 sightings; F-4463 claim text says 6, correct count is 5), all shore oystercatcher, all invariants hold, bird credit untouched, no blackbird/pigeon pairing yet (defeater arm unexercised). Recognition suffix appended after bird line is pre-existing J-1166 behaviour.
 
 - **2026-10-30** (F-3310): J-2091 D-0335 follow-up: robin@wood graduated 10-17 on 5 separate visits, clauses 1 and 2 NOT MET; kereru 4, kingfisher 3, bumblebee 3 not yet graduated; D-0335 stands
@@ -268,12 +279,9 @@ L1 first: the garden chapter's insect factories (J-0504) should be rows in this 
   (F-1669/F-1674), and the candles/matches CLAIMS-mechanism decoupling (D-0267/D-0271, J-1296/J-1310).
 
 ### What we need
-- J-1192's formal 7-live-day defeater read on merge `fbf6423` is still short (1.05/7.00 days as of
-  F-1795, 2026-09-23) — needs re-checking.
-- J-0658's carrier-box live test has still not fired (no `box_collected` event in the logs as of F-1611).
-- J-1441 (open, from F-1994/F-1998's 2026-09-27 action-inventory) needs classifying: 1,019 declined
-  moves plus 773 unanswered deeds across the world.
+- J-2087: closing re-read of the recognition-line-by-place check at 168 live hours.
+- J-4599: tideline uptake test at 40 logged arrivals.
+- J-5702: first carrier-box matches collection (J-0573's untested leg).
 
 ### What we're doing next
-Re-check J-1192/J-0658's gates once more live days accrue; work J-1441's classification pass next.
-
+Wait on those gates. J-1192, J-0658, J-1441, J-1676 and J-2644 are done.

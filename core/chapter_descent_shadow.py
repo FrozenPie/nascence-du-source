@@ -40,8 +40,8 @@ reads data/chapter_descent_shadow.jsonl and joins cycle_id to the cycle's output
 prints the row counts, M1 reach inputs, M2 distinctness, M5 loop-safety proxy and the latency from the log so the
 read does not start from nothing.
 
-SAFETY. CHAPTER_DESCENT_SHADOW kill switch (module constant; default True = logging on; False returns at once, nothing
-is read or written); fail-open (shadow_descent never raises); restart-gated; the module is in core.profile's rebase
+SAFETY. CHAPTER_DESCENT_SHADOW kill switch (module constant; OFF since D-1277 / J-5689, the read is finished; False returns at
+once, nothing is read or written; the module and its log are kept); fail-open (shadow_descent never raises); restart-gated; the module is in core.profile's rebase
 list so a named profile writes its own copy.
 """
 from __future__ import annotations
@@ -62,7 +62,7 @@ from core import profile   # the write fence (D-0179) and the data root
 
 logger = logging.getLogger("nascence.chapter_descent_shadow")
 
-CHAPTER_DESCENT_SHADOW = True        # kill switch: False = shadow_descent returns at once, nothing read or written
+CHAPTER_DESCENT_SHADOW = False       # D-1277: off. False = shadow_descent returns at once, nothing read or written
 RECALL_GIST_MIN_RELEVANCE = 0.25     # mirrors core.orchestrator.RECALL_GIST_MIN_RELEVANCE (a central gist)
 TOP_N = 3                            # candidates logged per chapter
 NEARDUP_COS = 0.85                   # drop a member this close to any served fragment

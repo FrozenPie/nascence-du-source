@@ -51,7 +51,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCAN_DIRS = ("nodes", "core")
 SCAN_FILES = ("scripts/run_nascence.py",)
-SKIP_FILES = {"core/model_client.py"}          # the client itself is the transport, not a prompt
+# the client itself is the transport, not a prompt; seat_shadow re-sends another site's prompt to a second seat (J-5853)
+SKIP_FILES = {"core/model_client.py", "core/seat_shadow.py"}
 SKIP_PARTS = {"__pycache__", "graphify-out"}
 
 # names that send a prompt through core.model_client (or a parameter that is that client)
@@ -68,7 +69,8 @@ LANE_ARG = re.compile(r"url|hub|SERVE_CHAINS|_URLS|urls", re.I)
 JUDGE_FUNCS = {"rule", "rule_detail", "_ask"}
 JUDGE_SYSTEM_ARG = {"rule": 0, "rule_detail": 0, "_ask": 2}
 HTTP_FUNCS = {"post", "urlopen", "Request"}
-HTTP_MARKS = ("/api/chat", "/v1/chat", "/api/generate")
+# "post_args(": session.post(**post_args(...)), the helper that picks /api/chat or /v1 (core/dreamer_engine.py, J-5940)
+HTTP_MARKS = ("/api/chat", "/v1/chat", "/api/generate", "post_args(")
 IDLE_FILE = "nodes/inner_monologue_node.py"
 
 

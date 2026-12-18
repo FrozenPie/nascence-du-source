@@ -3,7 +3,7 @@ READ-ONLY on the live DB (immutable ro URI) and on data/Study/*.md. Writes only 
 docs/lab/J-3288_data/sample.json).
 Run: python scripts/_lab_J3288_build_sample.py [--n 60] [--out PATH] [--db PATH] [--study-dir PATH]"""
 from __future__ import annotations
-import argparse, json, random, re, sqlite3, sys
+import argparse, collections, json, random, re, sqlite3, sys
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,9 +42,31 @@ def main():
     ap.add_argument("--study-dir", default=r"C:\Nascence\data\Study")
     ap.add_argument("--out", default=str(ROOT / "docs" / "lab" / "J-3288_data" / "sample.json"))
     ap.add_argument("--pool", type=int, default=400, help="most recent N study_note fragments scanned")
+    ap.add_argument("--chunked", action="store_true", help="J-4472: post-D-0577 notes; passage_seen = the actual chunk the note saw")
+    ap.add_argument("--per-book", type=int, default=6, help="--chunked: max notes per book (stratify)")
+    ap.add_argument("--chunk-log", default=r"C:\Nascence\data\study_note_chunking_log.jsonl")
+    ap.add_argument("--core-study-note", default=r"C:\Nascence\core\study_note.py")
     a = ap.parse_args()
     c = sqlite3.connect(f"file:{a.db}?mode=ro&immutable=1", uri=True)
     c.row_factory = sqlite3.Row
+    if a.chunked:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from _lab_J4472_chunked_build import build
+        stats = {}
+        usable = build(c, parse_note, a, stats)
+        random.Random(4472).shuffle(usable)
+        cnt, sample = collections.Counter(), []
+        for u in usable:
+            if cnt[u["book"]] < a.per_book:
+                cnt[u["book"]] += 1
+                sample.append(u)
+        sample = sample[: a.n]
+        json.dump({"stats": dict(stats), "n": len(sample), "usable_total": len(usable), "sample": sample},
+                  open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(dict(stats), "usable", len(usable), "sample", len(sample), "books", len({s_['book'] for s_ in sample}),
+              "facts", sum(len(s_['key_facts']) for s_ in sample), "passage_chars median",
+              sorted(s_["passage_chars"] for s_ in sample)[len(sample) // 2] if sample else None)
+        return
     rows = c.execute("SELECT fragment_id,timestamp,source_id,encounter_id,source_pass FROM memory_fragments "
                      "WHERE origin='study' AND source_type='study_note' AND encounter_id IS NOT NULL "
                      "ORDER BY timestamp DESC LIMIT ?", (a.pool,)).fetchall()

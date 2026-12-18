@@ -219,6 +219,9 @@ def cmd_run(a):
     categories = summary.get("categories") or {}
     flags = summary.get("flags") or []
     sev = severity_for_run(categories, flags)
+    _unlabelled = [c for c in categories if c not in CATEGORY_ORDER]   # S-0215: new _G category without console label/severity
+    if _unlabelled:
+        print(f"WARNING: categories {_unlabelled} not in CATEGORY_ORDER/CATEGORY_LABEL/severity_for_run - no console severity line")
 
     rows = _load(STORE)
     open_watches = _open_watches()

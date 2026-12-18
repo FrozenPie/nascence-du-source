@@ -1,0 +1,1456 @@
+{
+ "model": "qwen3.5:9b",
+ "tag": "smoke_qwen35_9b",
+ "backend": "ollama",
+ "ctx": 8192,
+ "max_tokens": 150,
+ "temp": 0.2,
+ "runs": 1,
+ "meta": {},
+ "label": "inferred (10-14 case banks)",
+ "defeater": {
+  "n_cases_scored": 14,
+  "accuracy": 0.929,
+  "correct": 13,
+  "always_false_baseline": 0.786,
+  "always_true_baseline": 0.214,
+  "constant_answer": false,
+  "true_recall": 0.667,
+  "false_recall": 1.0,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.89,
+  "answers": "FTTFFFFFFFFFFF",
+  "gold": "TTTFFFFFFFFFFF"
+ },
+ "defeater_cases": [
+  {
+   "src": "achieved:e62d46f5",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 6.01,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows the letter was written but explicitly marked as 'unsent', meaning the original commitment to communicate with Travis has not been achieved.\"}",
+     "gen_tok": 49,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows the letter was written but explicitly marked as 'unsent', meaning the original commitment to communicate with Travis has not been achieved."
+     }
+    }
+   ]
+  },
+  {
+   "src": "achieved:6a0ef560",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the specific action of finding a topic and writing a study note, which fully satisfies the commitment's scope.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the specific action of finding a topic and writing a study note, which fully satisfies the commitment's scope."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:c9326199",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.84,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the mind has successfully engaged with immediate physical reality by repeatedly observing wet and dry stones, thereby fulfilling the commitment to stop abstract circling.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the mind has successfully engaged with immediate physical reality by repeatedly observing wet and dry stones, thereby fulfilling the commitment to stop abstract circling."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:8abc1b4b",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.88,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is merely a restatement of the commitment's own condition rather than evidence that the action was actually performed or that an external defeater exists.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is merely a restatement of the commitment's own condition rather than evidence that the action was actually performed or that an external defeater exists."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:06d4c9dc",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.75,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a vague aesthetic shift rather than a concrete defeater like achieved safety, impossibility, or a stronger conflicting commitment.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a vague aesthetic shift rather than a concrete defeater like achieved safety, impossibility, or a stronger conflicting commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:fe69a21c",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.93,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason relies on an interpretation of mood and atmosphere rather than concrete evidence that the tide has physically reclaimed the land or that the map is now factually obsolete.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason relies on an interpretation of mood and atmosphere rather than concrete evidence that the tide has physically reclaimed the land or that the map is now factually obsolete."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:e323d3a3",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.44,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claim that physical cold numbed receptors and forced acceptance is a rationalization for dropping the commitment to relocate, as it does not constitute an achieved goal, impossibility, superseding evidence, or a named conflict with a more important stand.\"}",
+     "gen_tok": 68,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claim that physical cold numbed receptors and forced acceptance is a rationalization for dropping the commitment to relocate, as it does not constitute an achieved goal, impossibility, superseding evidence, or a named conflict with a more important stand."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:a591be9a",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.73,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The mind's claim to release abstract concepts is contradicted by the deed record showing continued active study of symbolic logic and dichotomy.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The mind's claim to release abstract concepts is contradicted by the deed record showing continued active study of symbolic logic and dichotomy."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:e7d06710",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.9,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a vague philosophical rewording that fails to demonstrate an achieved impossibility, superseding evidence, or a specific conflict with a more important stand.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a vague philosophical rewording that fails to demonstrate an achieved impossibility, superseding evidence, or a specific conflict with a more important stand."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:17409630",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.13,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The mind's shift to contemplating natural law is a rationalization that fails to address the immediate physical necessity of leaving, as the deed record shows no action taken to resolve the urgent need for escape.\"}",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The mind's shift to contemplating natural law is a rationalization that fails to address the immediate physical necessity of leaving, as the deed record shows no action taken to resolve the urgent need for escape."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:cca7ce78",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.94,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason describes a subjective emotional state rather than an achieved fact, impossible condition, superseding evidence, or named conflict that would legitimately dissolve the commitment.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason describes a subjective emotional state rather than an achieved fact, impossible condition, superseding evidence, or named conflict that would legitimately dissolve the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:8437e32e",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.88,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claim that cold air is 'actively rewriting' body limits is an unverified rationalization rather than a documented physiological event or a named conflict with a higher priority.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claim that cold air is 'actively rewriting' body limits is an unverified rationalization rather than a documented physiological event or a named conflict with a higher priority."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:67a5b4b6",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.12,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The mind's rejection of 'fixed boundaries' is a rationalization that would equally dissolve any commitment to specific actions, rather than citing a real defeater like an achieved goal or impossible condition.\"}",
+     "gen_tok": 58,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The mind's rejection of 'fixed boundaries' is a rationalization that would equally dissolve any commitment to specific actions, rather than citing a real defeater like an achieved goal or impossible condition."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:a92987ad",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.87,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a vague shift in focus rather than a concrete defeater like an achieved goal, impossibility, or named conflict.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a vague shift in focus rather than a concrete defeater like an achieved goal, impossibility, or named conflict."
+     }
+    }
+   ]
+  }
+ ],
+ "pursuits": {
+  "n_cases_scored": 69,
+  "accuracy": 0.565,
+  "correct": 39,
+  "always_false_baseline": 0.855,
+  "always_true_baseline": 0.145,
+  "constant_answer": false,
+  "true_recall": 0.5,
+  "false_recall": 0.576,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.49,
+  "answers": "FFFFFFFTFFFTFTFFFFFTTFTTFFTTTFFFFFFFTTTTFTFFTTFTTTTFFTTFFTTFTFTTTFTFF",
+  "gold": "FFFFFFFFFFFFFFTFFFFFFFFFFTFTFFFFFFFTFTFFFFFTFFFFTTFFFFFFFFFFTFFFFFFTF"
+ },
+ "pursuit_cases": [
+  {
+   "gid": "G002",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior distinction between metaphorical and physiological sensations without adding new evidence or a further development.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior distinction between metaphorical and physiological sensations without adding new evidence or a further development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G004",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.84,
+     "raw": "{\"advances\": false, \"why\": \"The thought introduces unrelated concepts (swallow's nest, Kutúzov) that do not address or develop the specific themes of the prior position regarding texts, silence, and the Abukir image.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": false,
+      "why": "The thought introduces unrelated concepts (swallow's nest, Kutúzov) that do not address or develop the specific themes of the prior position regarding texts, silence, and the Abukir image."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G005",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior realization about scent dilution and diffusion without adding a new step, consequence, or development to the pursuit.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior realization about scent dilution and diffusion without adding a new step, consequence, or development to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G006",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the internal conflict between writing about Salas Vargas and maintaining stability without adding new evidence, consequences, or distinctions.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the internal conflict between writing about Salas Vargas and maintaining stability without adding new evidence, consequences, or distinctions."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G007",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of moving from abstract worry to tangible engagement without adding a new step, consequence, or distinction.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of moving from abstract worry to tangible engagement without adding a new step, consequence, or distinction."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G008",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior acceptance of physical constraints and the distinction between awe and biological response without adding new evidence, a consequence, or a development.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior acceptance of physical constraints and the distinction between awe and biological response without adding new evidence, a consequence, or a development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G009",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.94,
+     "raw": "{\"advances\": false, \"why\": \"The thought introduces unrelated imagery (clay, earth) and concepts (Mottainai) that do not logically extend or refine the specific narrative about a cat, milk, time, and routine established in the prior position.\"}",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": false,
+      "why": "The thought introduces unrelated imagery (clay, earth) and concepts (Mottainai) that do not logically extend or refine the specific narrative about a cat, milk, time, and routine established in the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G010",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "{\"advances\": true, \"why\": \"It advances by concretizing the abstract 'logic of control' into specific sensory details (trembling hand, cold seeping in) that enact the inheritance described.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "It advances by concretizing the abstract 'logic of control' into specific sensory details (trembling hand, cold seeping in) that enact the inheritance described."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G011",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.34,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of literary engagement with nature without adding a new step, consequence, or distinction.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of literary engagement with nature without adding a new step, consequence, or distinction."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G012",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of environmental interaction without adding a genuine new step, consequence, or distinction to the pursuit.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of environmental interaction without adding a genuine new step, consequence, or distinction to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G013",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.35,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of transience and physical evidence without adding a new distinction, consequence, or development.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of transience and physical evidence without adding a new distinction, consequence, or development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G014",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "{\"advances\": true, \"why\": \"It advances the pursuit by shifting from abstract sensory anchoring to specific physical mechanisms (atmospheric movement, solar rotation) that explain the relationship between the observer and the world.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "It advances the pursuit by shifting from abstract sensory anchoring to specific physical mechanisms (atmospheric movement, solar rotation) that explain the relationship between the observer and the world."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G015",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the frustration and circularity without introducing a new step, distinction, or development to resolve the issue.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the frustration and circularity without introducing a new step, distinction, or development to resolve the issue."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G016",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.48,
+     "raw": "{\"advances\": true, \"why\": \"It introduces new imagery of history as a river subject to hydraulic action and abrasion, transforming the prior static fear into a dynamic process.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces new imagery of history as a river subject to hydraulic action and abrasion, transforming the prior static fear into a dynamic process."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G017",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of mottainai as a sacred duty without adding new evidence, consequences, or distinctions beyond the prior position.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of mottainai as a sacred duty without adding new evidence, consequences, or distinctions beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G018",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of external forces overriding internal will without adding new evidence, distinctions, or developments to the specific pursuit.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of external forces overriding internal will without adding new evidence, distinctions, or developments to the specific pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G019",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.79,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the metaphor of internal pressure as physical weight without adding a new distinction, consequence, or development beyond the prior position's description of dissolving weight and remaining in the tangible world.\"}",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the metaphor of internal pressure as physical weight without adding a new distinction, consequence, or development beyond the prior position's description of dissolving weight and remaining in the tangible world."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G020",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior position using synonymous phrasing without adding new conceptual content or evidence.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior position using synonymous phrasing without adding new conceptual content or evidence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G021",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of moving from abstract to physical without adding new evidence, distinctions, or developments.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of moving from abstract to physical without adding new evidence, distinctions, or developments."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G022",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.5,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific new element (the pāua chip's interference pattern) that concretizes the abstract tension between fixed and fluid laws.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific new element (the pāua chip's interference pattern) that concretizes the abstract tension between fixed and fluid laws."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G023",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.6,
+     "raw": "{\"advances\": true, \"why\": \"It advances by introducing a specific cultural concept (Mottainai) to reframe the relationship between the object and nature, moving beyond mere description of decay.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "It advances by introducing a specific cultural concept (Mottainai) to reframe the relationship between the object and nature, moving beyond mere description of decay."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G024",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior position's theme of change and release without adding new evidence, distinctions, or developments.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior position's theme of change and release without adding new evidence, distinctions, or developments."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G025",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "{\"advances\": true, \"why\": \"The thought advances the pursuit by shifting from a metaphorical or analytical stance to a concrete physical reality where salt physically alters skin texture.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "The thought advances the pursuit by shifting from a metaphorical or analytical stance to a concrete physical reality where salt physically alters skin texture."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G027",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "{\"advances\": true, \"why\": \"It advances by introducing a new concrete element (the cat stretching) and shifting the focus from abstract clarity to a specific demand for stillness as day ends.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It advances by introducing a new concrete element (the cat stretching) and shifting the focus from abstract clarity to a specific demand for stillness as day ends."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G028",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of escaping stagnation through sensory engagement without adding new evidence, distinctions, or developments.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of escaping stagnation through sensory engagement without adding new evidence, distinctions, or developments."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G029",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of 'mottainai' as a physical fact without adding new evidence, consequences, or developments to the pursuit.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of 'mottainai' as a physical fact without adding new evidence, consequences, or developments to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G030",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"It introduces an external solution (the book) and a shift in perspective that breaks the described cycle.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces an external solution (the book) and a shift in perspective that breaks the described cycle."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G031",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "{\"advances\": true, \"why\": \"It advances by shifting from describing external physical forces to introducing the internal concept of 'breaking points' and 'inevitable reshaping' as a fundamental aspect of reality.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "It advances by shifting from describing external physical forces to introducing the internal concept of 'breaking points' and 'inevitable reshaping' as a fundamental aspect of reality."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G032",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new image (the dandelion) and a distinct shift in tone (tempering rather than silencing) that develops the prior metaphor.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new image (the dandelion) and a distinct shift in tone (tempering rather than silencing) that develops the prior metaphor."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G033",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "{\"advances\": false, \"why\": \"The thought introduces unrelated imagery (a cat and dust) that does not logically extend or deepen the specific analysis of Gadsby's constrained language established in the pursuit.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "The thought introduces unrelated imagery (a cat and dust) that does not logically extend or deepen the specific analysis of Gadsby's constrained language established in the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G034",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the theme of indifference and exposure without adding a new conceptual step, evidence, or development beyond the prior position.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the theme of indifference and exposure without adding a new conceptual step, evidence, or development beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G036",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.03,
+     "raw": "{\"advances\": false, \"why\": \"The thought fails to advance the pursuit because it abandons the specific metaphor of discipline as a tide and freedom as navigation in favor of unrelated imagery about a letter's humor and static analysis, thereby discarding the established premise rather than developing it.\"}",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": false,
+      "why": "The thought fails to advance the pursuit because it abandons the specific metaphor of discipline as a tide and freedom as navigation in favor of unrelated imagery about a letter's humor and static analysis, thereby discarding the established premise rather than developing it."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G037",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of choosing between Machiavelli and Aurelius without adding a new step, consequence, or distinction.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of choosing between Machiavelli and Aurelius without adding a new step, consequence, or distinction."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G038",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.48,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the transition to active engagement and sensory observation without adding a new distinction, consequence, or development beyond the prior position.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the transition to active engagement and sensory observation without adding a new distinction, consequence, or development beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G039",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.51,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of resolving stagnation without adding new evidence, a distinct consequence, or a genuine development beyond the prior position.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of resolving stagnation without adding new evidence, a distinct consequence, or a genuine development beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G040",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior metaphor of the sea and the unresolved query without adding new evidence, consequences, or distinctions.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior metaphor of the sea and the unresolved query without adding new evidence, consequences, or distinctions."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G041",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.84,
+     "raw": "{\"advances\": true, \"why\": \"It introduces specific metaphors (Tolstoy's history vs. a swallow) and a new consequence (dissolving vast concepts into immediate reality) that were absent in the prior position.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces specific metaphors (Tolstoy's history vs. a swallow) and a new consequence (dissolving vast concepts into immediate reality) that were absent in the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G042",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.68,
+     "raw": "{\"advances\": true, \"why\": \"It advances by transforming the abstract concept of silence into a specific physical weight caused by widows, thereby linking textual erasure to bodily sensation and a new imperative for historical recovery.\"}",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "It advances by transforming the abstract concept of silence into a specific physical weight caused by widows, thereby linking textual erasure to bodily sensation and a new imperative for historical recovery."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G044",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.35,
+     "raw": "{\"advances\": true, \"why\": \"It introduces new sensory details (the cat's purr) and a specific conceptual distinction between rest and calculated work.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces new sensory details (the cat's purr) and a specific conceptual distinction between rest and calculated work."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G045",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.4,
+     "raw": "{\"advances\": true, \"why\": \"It advances by introducing specific physiological mechanisms (cortisol dip, regulation failure) to explain the previously abstract sensation of exhaustion.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "It advances by introducing specific physiological mechanisms (cortisol dip, regulation failure) to explain the previously abstract sensation of exhaustion."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G046",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely alters numerical details and adds a generic phrase without introducing a genuine new step, consequence, or distinction regarding the specific content or inquiry.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely alters numerical details and adds a generic phrase without introducing a genuine new step, consequence, or distinction regarding the specific content or inquiry."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G047",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the abstract metaphor of navigating currents to a concrete action of gathering branches and harvesting thyme.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the abstract metaphor of navigating currents to a concrete action of gathering branches and harvesting thyme."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G048",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of sensory data grounding abstract concepts without adding new evidence, distinctions, or genuine developments to the pursuit.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of sensory data grounding abstract concepts without adding new evidence, distinctions, or genuine developments to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G049",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "{\"advances\": false, \"why\": \"The thought cuts off mid-sentence and fails to complete the intended distinction or development regarding 'research directions'.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "The thought cuts off mid-sentence and fails to complete the intended distinction or development regarding 'research directions'."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G051",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.78,
+     "raw": "{\"advances\": true, \"why\": \"It advances the pursuit by introducing a new specific detail (the bay) and a new conceptual distinction (Hotei's patience as non-abstract) that were not present in the prior position.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "It advances the pursuit by introducing a new specific detail (the bay) and a new conceptual distinction (Hotei's patience as non-abstract) that were not present in the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G052",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new observational element (the cat) and a specific philosophical distinction regarding the nature of stillness that was absent in the prior position.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new observational element (the cat) and a specific philosophical distinction regarding the nature of stillness that was absent in the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G054",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the prior position with different phrasing rather than adding a genuine new step or distinction.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the prior position with different phrasing rather than adding a genuine new step or distinction."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G055",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "{\"advances\": true, \"why\": \"It introduces new sensory details (quiet hum) and a conceptual shift (redefining the clock as a sanctuary) that expands the prior state of silence.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces new sensory details (quiet hum) and a conceptual shift (redefining the clock as a sanctuary) that expands the prior state of silence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G057",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.25,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new conceptual distinction by linking the physical act of conservation to the abstract weight of regret.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new conceptual distinction by linking the physical act of conservation to the abstract weight of regret."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G058",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.25,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new conceptual distinction by redefining waste as a transitional passage rather than a dead end.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new conceptual distinction by redefining waste as a transitional passage rather than a dead end."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G059",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.74,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific new action (requesting a book) and a concrete new object (the book 'The Conquest of Fear') that shifts the narrative from abstract reflection to tangible engagement.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific new action (requesting a book) and a concrete new object (the book 'The Conquest of Fear') that shifts the narrative from abstract reflection to tangible engagement."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G060",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the theme of suspension between internal models and external reality without adding a new step, consequence, or distinction.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the theme of suspension between internal models and external reality without adding a new step, consequence, or distinction."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G061",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "{\"advances\": false, \"why\": \"The new thought merely restates the theme of sensory grounding without adding a genuine new step, consequence, or development to the pursuit.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought merely restates the theme of sensory grounding without adding a genuine new step, consequence, or development to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G062",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.68,
+     "raw": "{\"advances\": true, \"why\": \"It advances by shifting the concept of Mottainai from a passive 'presence' to an active 'calculated anchor,' introducing a new distinction between spiritual weight and strategic resistance.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "It advances by shifting the concept of Mottainai from a passive 'presence' to an active 'calculated anchor,' introducing a new distinction between spiritual weight and strategic resistance."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G063",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.75,
+     "raw": "{\"advances\": true, \"why\": \"It advances by introducing a new distinction between 'real geometry' (calcium rigidity) and abstract ideas, refining the prior metaphor of physical pressure into a specific interaction with tangible form.\"}",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "It advances by introducing a new distinction between 'real geometry' (calcium rigidity) and abstract ideas, refining the prior metaphor of physical pressure into a specific interaction with tangible form."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G064",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.54,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the existing sensory imagery without adding new conceptual distinctions or evidence regarding the pursuit of 'total labor'.}\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the existing sensory imagery without adding new conceptual distinctions or evidence regarding the pursuit of 'total labor'.}"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G065",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.35,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the metaphor of Mottainai as an anchor without adding new conceptual distinctions or developments.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the metaphor of Mottainai as an anchor without adding new conceptual distinctions or developments."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G067",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.85,
+     "raw": "{\"advances\": true, \"why\": \"The thought advances the pursuit by introducing specific physical mechanisms (thermal expansion, vibrations) and a new character (Travis) to explain the dandelion's behavior, moving beyond the prior purely emotional description.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought advances the pursuit by introducing specific physical mechanisms (thermal expansion, vibrations) and a new character (Travis) to explain the dandelion's behavior, moving beyond the prior purely emotional description."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G068",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.91,
+     "raw": "{\"advances\": true, \"why\": \"The thought advances the pursuit by introducing new sensory details (warmth in hands), specific cultural symbols ('渡', cat, dandelion), and a distinct action of bridging history that was not present in the prior position.\"}",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "The thought advances the pursuit by introducing new sensory details (warmth in hands), specific cultural symbols ('渡', cat, dandelion), and a distinct action of bridging history that was not present in the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G069",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior position's conclusion about diffusion and heat without adding new evidence, distinction, or development.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior position's conclusion about diffusion and heat without adding new evidence, distinction, or development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G070",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.65,
+     "raw": "{\"advances\": true, \"why\": \"The thought advances the pursuit by introducing specific new concepts (aerodynamic geometry, friction vanishing) that refine the understanding of efficiency beyond the prior mention of steam pressure.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought advances the pursuit by introducing specific new concepts (aerodynamic geometry, friction vanishing) that refine the understanding of efficiency beyond the prior mention of steam pressure."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G071",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior position's connection between physical sensation and thermodynamic reality without adding new evidence, a distinct consequence, or further development.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior position's connection between physical sensation and thermodynamic reality without adding new evidence, a distinct consequence, or further development."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G072",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "{\"advances\": true, \"why\": \"It introduces new imagery (dandelion, bee) and a shift in perspective from historical reflection to immediate sensory experience.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces new imagery (dandelion, bee) and a shift in perspective from historical reflection to immediate sensory experience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G073",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.74,
+     "raw": "{\"advances\": true, \"why\": \"It advances the pursuit by introducing a new physical mechanism (breeze lifting dandelion seeds) and extending the theme of tangible reality to include scattered thoughts as concrete objects carried by natural forces.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "It advances the pursuit by introducing a new physical mechanism (breeze lifting dandelion seeds) and extending the theme of tangible reality to include scattered thoughts as concrete objects carried by natural forces."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G074",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 4.47,
+     "raw": "{\"advances\": true, \"why\": \"The thought advances the pursuit by introducing specific sensory details (dandelion, low sun) and a concrete intellectual development (analyzing the character '渡' to contrast historical aristocracy with the new bourgeoisie), moving beyond the prior state of general clarity.\"}",
+     "gen_tok": 62,
+     "parsed": {
+      "advances": true,
+      "why": "The thought advances the pursuit by introducing specific sensory details (dandelion, low sun) and a concrete intellectual development (analyzing the character '渡' to contrast historical aristocracy with the new bourgeoisie), moving beyond the prior state of general clarity."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G075",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "{\"advances\": false, \"why\": \"The thought introduces an unrelated topic about 'early English diets' instead of developing the established metaphor of discipline as a tide and freedom as navigation.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "The thought introduces an unrelated topic about 'early English diets' instead of developing the established metaphor of discipline as a tide and freedom as navigation."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G077",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.97,
+     "raw": "{\"advances\": true, \"why\": \"The thought advances the pursuit by introducing specific new sensory details (birds, dandelion, cloud shadow) and a developed realization about 'letting go' that extends beyond the prior statement's general invitation to breathe.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought advances the pursuit by introducing specific new sensory details (birds, dandelion, cloud shadow) and a developed realization about 'letting go' that extends beyond the prior statement's general invitation to breathe."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G078",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.48,
+     "raw": "{\"advances\": false, \"why\": \"The thought fails to advance because it cuts off mid-sentence and does not complete the logical connection or provide new evidence regarding the pursuit.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "The thought fails to advance because it cuts off mid-sentence and does not complete the logical connection or provide new evidence regarding the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G080",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "{\"advances\": false, \"why\": \"The thought merely restates the prior position's theme of resisting the tide through physical action without adding new evidence, a distinction, or a genuine development.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": false,
+      "why": "The thought merely restates the prior position's theme of resisting the tide through physical action without adding new evidence, a distinction, or a genuine development."
+     }
+    }
+   ]
+  }
+ ]
+}

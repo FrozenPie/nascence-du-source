@@ -102,9 +102,15 @@ def _clean(phrase: str) -> str:
     return p
 
 
+# J-6213: where the volume stands is not a thing asked about ("the encyclopedia on the shelf" must not look up "the shelf")
+_VOLUME_PLACE = re.compile(r"\b(encyclopa?edia)\s+(?:on|at|from|upon|in)\s+(?:the|my)\s+"
+                           r"(?:(?:study\s+|library\s+)?(?:shelf|bookshelf|bookcase|desk|table)|study)\b", re.I)
+
+
 def _phrase(sent: str, src: str) -> str:
     """The noun phrase HE named, out of the sentence that names the source. '' when the clause names none."""
     s = _SRC_RX[src]
+    sent = _VOLUME_PLACE.sub(r"\1", sent)
     for rx in (
         r"\blook\s+(.+?)\s+up\s+" + _PREP + r"\s+" + s,                                   # look X up on SOURCE
         r"\b(?:look\s+up|search\s+for|look\s+for|search|check|find\s+out\s+about|find|read\s+about|ask\s+about|"
@@ -255,8 +261,12 @@ def consult(text: str) -> str | None:
             continue
         phrase = _phrase(sent.rstrip(" .;!?"), src)
         if not phrase:
+            shown = _volume(sl, src)       # J-6213: no term named = the volume itself, not a lookup (not logged, no rate)
+            if shown:
+                return shown
             continue
         if src == "web" and not web_enabled():
+            _h.world_refused("web-off")
             return None
         name = "Wikipedia" if src == "wikipedia" else "the web"
         if _since(src) < RATE_S:
@@ -276,6 +286,25 @@ def consult(text: str) -> str | None:
         _pending_source = True
         return ans
     return None
+
+
+def _volume(sl: str, src: str) -> str:
+    """J-6213 (D-1527): a deed toward the encyclopedia that names nothing to look up answers with the volume in the
+    study (core/encyclopedia_object). '' otherwise, and when the look hand already has this sentence, so the same page
+    is not perceived twice."""
+    try:
+        if src != "wikipedia" or "encyclop" not in sl:
+            return ""
+        from core import actions as _actions, hands as _h
+        lk = _actions.BY_FAMILY["look"]
+        if _h.wants(sl, lk.verbs, lk.objects):
+            return ""
+        from core import encyclopedia_object as _enc
+        return _enc.look_line("encyclopedia")
+    except profile.NonLiveWriteError:
+        raise
+    except Exception:
+        return ""
 
 
 def take_pending() -> bool:

@@ -2,7 +2,7 @@
 
 Read-only: reads data/self_implication_conv_shadow.jsonl through conv_status() (bounded tail read) and prints a
 one-paragraph verdict on the conversational self-implication detector: is there enough data, how selective is
-it, and how often the draft already retreats. Writes nothing. Usage: python scripts/conv_status_verdict.py
+it. Writes nothing. Usage: python scripts/conv_status_verdict.py
 """
 import sys
 from pathlib import Path
@@ -20,8 +20,7 @@ def verdict(st: dict) -> str:
     rate = f / n
     if f == 0:
         return f"SILENT: {n} scans, 0 would-fire; detector never found a contradicted self-claim."
-    return (f"{n} scans, {f} would-fire ({rate:.1%}), mean directness {st['mean_directness']}; "
-            f"draft already retreats on {st['retreat_in_draft']}/{f} fires (rate {st['retreat_rate']}).")
+    return f"{n} scans, {f} would-fire ({rate:.1%})."
 
 
 if __name__ == "__main__":

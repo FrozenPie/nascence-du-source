@@ -81,14 +81,14 @@ s = scholar.Scholar()
 full_good = ANSWERS[0] + "ng of Athens, and slew the Minotaur in the Labyrinth of Crete."
 full_bad = NON_ANSWERS[0] + " general knowledge only."
 _REPLY["v"] = full_good
-assert asyncio.run(s.consult("Who was Theseus?")) == full_good
+assert asyncio.run(s.consult("Who was Theseus?")) == scholar.labelled(full_good)
 _REPLY["v"] = full_bad
 assert asyncio.run(s.consult("How do you feel today?")) is None
 _REPLY["v"] = "  \n"
 assert asyncio.run(s.consult("anything")) is None
 _REPLY["v"] = "NO"
 assert asyncio.run(s.consult("Do you know who the figures are?")) is None
-assert asyncio.run(s.consult("Answer yes or no: is water wet?")) == "NO"
+assert asyncio.run(s.consult("Answer yes or no: is water wet?")) == scholar.labelled("NO")
 
 # consult_sync is untouched by this job (P-0082 / F-3734 owns it)
 import inspect  # noqa: E402

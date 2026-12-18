@@ -1,0 +1,34 @@
+diff --git a/scripts/launch_servers.ps1 b/scripts/launch_servers.ps1
+index f5f314c6..f28fe08d 100644
+--- a/scripts/launch_servers.ps1
++++ b/scripts/launch_servers.ps1
+@@ -111,7 +111,7 @@ $tier = @(
+     # restart, with Du actively calling it. 60s is the idle-unloader's own check granularity
+     # (_idle_unloader polls every 60s), so this is close to the fastest release the code supports.
+     @{ Name="Dreamer yi34b (lazy)"; Model="yi"; Tag="34b-v1.5"; Alias="yi:34b-v1.5";
+-       Port=11442; Threads=20; Ctx=8192; Extra=@("--lazy", "--idle-unload", "60") },
++       Port=11442; Threads=20; Ctx=8192; Extra=@("--lazy", "--idle-unload", "60", "--min-ram-load-gb", "24", "--ram-guard-shadow") },
+     # TAKE HUB (2026-11-06, D-0539 / J-3147): the Emissary's per-turn take gets its own RESIDENT falcon3:7b hub (no
+     # --lazy: loaded at startup, never idle-unloaded) so a take never pays a cold load or queues behind judge calls;
+     # ~5GB resident. Keep in lockstep with scripts/supervisor.py _CPU_TIER; core/left_lane.py TAKE_URL points here.
+diff --git a/scripts/supervisor.py b/scripts/supervisor.py
+index 14aec3af..4be90a88 100644
+--- a/scripts/supervisor.py
++++ b/scripts/supervisor.py
+@@ -567,6 +567,8 @@ SERVERS = {
+ # passes --ctx 8192 and --log data\logs\cpu_tier_<port>.log; _cpu_hub_spec() below passes the same
+ # (the --log half was missing until 2026-09-03, J-0520 — see CPU_LOGDIR and _cpu_hub_spec).
+ _CPU_CTX = {11442: 8192}    # J-5632: per-hub window; the dreamer's raise was put back (Travis, 2026-12-08)
++# J-4937 (D-0761): dreamer RAM guard in SHADOW (log only, never defers). Mirror: launch_servers.ps1 Extra.
++_CPU_EXTRA = {11442: ["--min-ram-load-gb", "24", "--ram-guard-shadow"]}
+ _CPU_TIER = [
+     # (server key, Model, Tag, Alias, port, threads, idle_unload_seconds)
+     # D-0925 (c) part 2 / J-4706 / F-5359: judge1 is RESIDENT (idle_unload 0 = no --lazy, loaded at startup, ~7.4 GB
+@@ -620,6 +622,7 @@ def _cpu_hub_spec(model: str, tag: str, alias: str, port: int, threads: int,
+         "args": [str(CPU_HUB), "--model", blob, "--alias", alias, "--port", str(port),
+                 "--threads", str(threads), "--ctx", str(_CPU_CTX.get(port, 8192)),
+                 *(["--lazy", "--idle-unload", str(idle_unload)] if idle_unload > 0 else []),
++                *_CPU_EXTRA.get(port, []),
+                 "--log", str(hub_log)],
+         "log": f"cpu_tier_{port}",
+         "logdir": CPU_LOGDIR,

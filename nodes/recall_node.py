@@ -43,10 +43,12 @@ Design constraints:
 from __future__ import annotations
 from core.node_base import NodeBase
 from core.llm_parse import as_float
+from core.text_clip import clip_sentence
 from core.schema import CognitiveState, RecallOutput
 from core import recall_self_model as _rsm   # J-2819 (F-3486): self_model withheld in content_mode
 from core import internal_context_gate as _icg   # J-2297 (D-0445 a): human window gated on internal cycles
 from core import recall_arm_e as _arm_e   # J-4156 (D-0800 b): arm E prompt flag + shadow
+from core import cycle_shape as _cycle_shape   # J-5625 (F-6540): the authored turn-memory shape
 
 
 # J-2816 (F-0017/F-3482, P-0005): _persist_cycle appends the previous cycle's own Recall output ("Tensions:") and
@@ -58,13 +60,28 @@ _PERSISTED_TAIL_MARKERS = ("\nTensions:", "\nScene:", "\nDissonance:", "\nReflec
 
 
 def _strip_persisted_tails(content: str) -> str:
-    """Cut a stored fragment at the first persisted derived-tail marker (flag-gated by the caller)."""
+    """Cut a stored fragment at the first persisted derived-tail marker (flag-gated by the caller).
+
+    J-5625 (F-6540): an authored turn memory (switch cycle_authorship) labels the same tails in other words. There the
+    tail is the one core.cycle_shape finds AFTER my reply line, so the other person's words and my reply stay whole."""
+    p = _cycle_shape.authored_parts(content)
+    if p is not None:
+        return content[:content.rfind(p.tail)].rstrip("\n") if p.tail else content
     cut = len(content)
     for m in _PERSISTED_TAIL_MARKERS:
         i = content.find(m)
         if i != -1 and i < cut:
             cut = i
     return content[:cut]
+
+
+def _log_recall_frags(state, prompt, frag_chars) -> None:
+    """J-5002: fail-open wrapper around core.recall_prompt_frag_log (ids, origins, sizes only)."""
+    try:
+        from core import recall_prompt_frag_log as _rpf
+        _rpf.log_recall_call(state, prompt, frag_chars)
+    except Exception:
+        pass
 
 
 class RecallNode(NodeBase):
@@ -148,7 +165,6 @@ class RecallNode(NodeBase):
 
     def _build_prompt(self, state: CognitiveState) -> str:
         lines = [
-            f"Entity: {state.spirit_name}",
             f"Core axiom: {self._trim_axiom(state.axiom)}",
             f"Current question: {state.raw_input}",
         ]
@@ -166,9 +182,10 @@ class RecallNode(NodeBase):
         _hist_ce = _icg.fresh(state, state.conversation_history)   # J-3217 / D-0606: human cycles, turns > 24h old out
         if _hist_ce:
             _ce.append("CURRENT EXCHANGE (direct context):")
-            for ex in _hist_ce[-4:]:
-                _ce.append(f"  Human: {ex['human'][:400]}")
-                _ce.append(f"  You:   {ex['entity'][:400]}")
+            from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+            for ex in _cl.last(_hist_ce, 4, "recall.exchange"):
+                _ce.append(f"  Human: {ex['human']}")
+                _ce.append(f"  You:   {ex['entity']}")
             _ce.append("")
         lines += _icg.keep(state, "recall.current_exchange", _ce)
 
@@ -185,6 +202,7 @@ class RecallNode(NodeBase):
         # Retrieved memory fragments — the raw material for reconstruction.
         # These span archived biography, semantic distillations, and lived episodic
         # memories — Recall's job is to find the argument connecting them.
+        _frag_chars: dict = {}   # J-5002: per-fragment rendered size, for the observe-only fragment log
         if state.memory_fragments:
             lines.append("RETRIEVED MEMORIES (reconstruct the argument from these):")
             for frag in state.memory_fragments:
@@ -196,7 +214,8 @@ class RecallNode(NodeBase):
                 # used by executive_node.py:312 and reflection_node.py:322 -- recall_node.py alone
                 # had missed it.
                 _content = _strip_persisted_tails(frag.content) if RECALL_STRIP_PERSISTED_TAILS else frag.content
-                lines.append(f"  [{frag.readable_label()}] {_content[:600]}")
+                lines.append(f"  [{frag.readable_label()}] {_content}")
+                _frag_chars[str(getattr(frag, "fragment_id", ""))] = len(_content or "")
             lines.append("")
 
         if getattr(state, "content_mode", False):
@@ -220,6 +239,7 @@ class RecallNode(NodeBase):
         out = "\n".join(lines)
         if _arm_e.RECALL_ARM_E_PROMPT:   # J-4156 (D-0800): arm C closing, non-content-mode only; default off
             out = _arm_e.user_prompt_e(out)
+        _log_recall_frags(state, out, _frag_chars)   # J-5002 (F-5712): one observe-only row per Recall prompt
         self._last_user_prompt = out     # J-4156: the shadow call reuses the exact prompt sent (no rebuild)
         return out
 

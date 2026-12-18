@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "gguf": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 99,
+  "threads": 24,
+  "ctx": 8192,
+  "hubs": "stopped"
+ },
+ "model": "ministral8",
+ "think": "off",
+ "passed": 0,
+ "n": 4,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "js_inventory",
+   "pass": false,
+   "wall_s": 12.4,
+   "prompt_tokens": 117,
+   "completion_tokens": 158,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_83eb83ne\\sol.js:3\nfunction craftable(inventory, recipes) {\n^\n\nSyntaxError: Identifier 'craftable' has already been declared\n    at wrapSafe (node:internal/modules/cjs/loader:1743:18)\n    at Module._compile (node:internal/modules/cjs/loader:1786:20)\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\n    at Module.load (node:internal/modules/cjs",
+   "code": "const { craftable } = module.exports = {};\n\nfunction craftable(inventory, recipes) {\n    const craftableItems = [];\n\n    for (const [product, recipe] of Object.entries(recipes)) {\n        let canCraft = true;\n        for (const [item, count] of Object.entries(recipe.needs)) {\n            if (inventory[item] === undefined || inventory[item] < count) {\n                canCraft = false;\n                break;\n            }\n        }\n        if (canCraft) {\n            craftableItems.push(product);\n        }\n    }\n\n    return craftableItems.sort();\n}\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": false,
+   "wall_s": 27.43,
+   "prompt_tokens": 107,
+   "completion_tokens": 365,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_u0r319vh\\sol.js:3\nfunction shortestPath(grid, start, goal) {\n^\n\nSyntaxError: Identifier 'shortestPath' has already been declared\n    at wrapSafe (node:internal/modules/cjs/loader:1743:18)\n    at Module._compile (node:internal/modules/cjs/loader:1786:20)\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\n    at Module.load (node:internal/module",
+   "code": "const { shortestPath } = module.exports;\n\nfunction shortestPath(grid, start, goal) {\n    const rows = grid.length;\n    if (rows === 0) return -1;\n    const cols = grid[0].length;\n\n    // Check if start or goal is a wall\n    if (grid[start[0]][start[1]] === '#' || grid[goal[0]][goal[1]] === '#') {\n        return -1;\n    }\n\n    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    const queue = [[...start, 0]]; // [row, col, steps]\n    const visited = new Set();\n    visited.add(`${start[0]},${start[1]}`);\n\n    while (queue.length > 0) {\n        const [row, col, steps] = queue.shift();\n\n        if (row === goal[0] && col === goal[1]) {\n            return steps;\n        }\n\n        for (const [dr, dc] of directions) {\n            const newRow = row + dr;\n            const newCol = col + dc;\n\n            if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols &&\n                grid[newRow][newCol] !== '#' && !visited.has(`${newRow},${newCol}`)) {\n                visited.add(`${newRow},${newCol}`);\n                queue.push([newRow, newCol, steps + 1]);\n            }\n        }\n    }\n\n    return -1;\n}\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": false,
+   "wall_s": 9.34,
+   "prompt_tokens": 107,
+   "completion_tokens": 121,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_p2nzqgnb\\test.js:4\nd(1); d(2); d(3); assert.strictEqual(q.length,1); assert.strictEqual(q[0].ms,50); q.shift().f(); assert.deepStrictEqual(got,[[3]]);\n^\n\nTypeError: d is not a function\n    at Object.<anonymous> (C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_p2nzqgnb\\test.js:4:1)\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\n    at Obj",
+   "code": "module.exports = function debounce(fn, ms, { setTimeout, clearTimeout }) {\n    let timer = null;\n    let lastArgs = null;\n    let lastThis = null;\n\n    return {\n        fn: function(...args) {\n            lastArgs = args;\n            lastThis = this;\n            if (timer) clearTimeout(timer);\n            timer = setTimeout(() => fn.apply(lastThis, lastArgs), ms);\n        },\n        cancel: function() {\n            if (timer) clearTimeout(timer);\n            timer = null;\n        }\n    };\n};\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": false,
+   "wall_s": 10.84,
+   "prompt_tokens": 134,
+   "completion_tokens": 139,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   Promise {\n+     50\n+   },\n+   Promise {\n+     10\n+   },\n+   Promise {\n+     40\n+   },\n+   Promise {\n+     20\n+   },\n+   Promise {\n+     30\n+   }\n-   50,\n-   10,\n-   40,\n-   20,\n-   30\n  ]\n\n    at C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_46qoefer\\test.js:4:8 {\n  generatedMessage: true,\n  code",
+   "code": "async function mapLimit(items, limit, worker) {\n  const out = [];\n  const running = [];\n  for (const it of items) {\n    const p = worker(it);\n    out.push(p);\n    running.push(p);\n    if (running.length >= limit) {\n      await Promise.race(running);\n      running.shift();\n    }\n  }\n  await Promise.all(running);\n  return out;\n}\n\nmodule.exports = { mapLimit };\n"
+  }
+ ]
+}

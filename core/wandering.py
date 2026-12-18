@@ -22,6 +22,7 @@ is furniture: the next verbal thought receives "what drifted through your mind" 
 so thinking starts from varied, world-mixed material instead of the same loud tension.
 """
 from __future__ import annotations
+
 import json
 import random
 import time
@@ -30,6 +31,7 @@ from pathlib import Path
 
 import numpy as np
 
+from core import prompt_lines as _plines   # idle seed wording (J-6198)
 from core import profile   # J-1822 / F-2453: the write fence (D-0179). core.profile imports nothing from core at module level, so no cycle.
 
 WANDER_EVERY_S = 75          # one drift step per ~75s of silence
@@ -98,21 +100,117 @@ def _log_trail(item: dict) -> None:
         # paths come back unchanged (byte-identical), a non-live refusal is swallowed below (observe-only log).
         # J-1824 / F-2458: the path is now the module constant _LOG (read at call time, so a profile rebase takes effect).
         p = profile.guard_path(_LOG)
+        row = {"ts": time.time(), "via": item.get("via"),
+               "origin": item.get("origin"),
+               "text": _durable_text(item)}
+        if item.get("_src"):                      # factory flow C-046/C-118: only present while a flow switch is on
+            row["src"] = item["_src"]
         with open(p, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": time.time(), "via": item.get("via"),
-                                "origin": item.get("origin"),
-                                "text": (item.get("text") or "")[:140]},
-                               ensure_ascii=False) + "\n")
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
     except Exception:
         pass
 
 
-def perceive(text: str) -> None:
-    """The sensorium's entry: a perception of the room, via the senses (not memory)."""
+# -- FACTORY FLOW, lane 1C (BUILD_PLAN M2 / M3 / M16 trail part; every switch default OFF) --------------------------
+# With `percept_ledger`, `deed_record` and `earned_only` all off, everything below is inert: perceive() builds the
+# same three-key item, the trail is appended to as before, the log row has the same four fields and the same
+# 140-character copy, and render() chooses the same lines. The switches are read at use time, never at import.
+# R1 fix 2: `asked` is never guessed from the calling module. A perceive() is a deed answer only when its caller passes asked=True.
+
+
+def _flow_on(*names) -> bool:
+    """True when any of the named factory-flow switches is on. Any failure = off. Never raises."""
+    try:
+        from core import flow_switch
+        return any(flow_switch.on(n) for n in names)
+    except Exception:
+        return False
+
+
+def _waiting(t: dict) -> bool:
+    """An asked-for answer that no render() has shown yet."""
+    return bool(t.get("_asked")) and not t.get("_shown")
+
+
+def _durable_text(item: dict) -> str:
+    """The trail log's copy of an item's text. Today: the first 140 characters (a log row no model reads). An answer I
+    asked for is kept whole while `deed_record` or `earned_only` is on; otherwise `flow_switch.legacy_cut` decides
+    (whole when `whole_text` is on, the same 140 characters when it is off)."""
+    text = item.get("text") or ""
+    try:
+        if item.get("_asked") and _flow_on("deed_record", "earned_only"):
+            return text
+        from core import flow_switch
+        return flow_switch.legacy_cut(text, 140, "wandering._log_trail")
+    except Exception:
+        return text[:140]
+
+
+def _trail_add(item: dict) -> None:
+    """Put one item on the trail. Today: a plain append (the deque drops its oldest item when full). With `deed_record`
+    or `earned_only` on, an answer I asked for and have not yet been shown is not the one dropped: the oldest item
+    that is not such an answer goes instead. If every item is a waiting answer, the oldest goes as before."""
+    try:
+        if (len(_trail) >= TRAIL_LEN and _waiting(_trail[0])
+                and _flow_on("deed_record", "earned_only")):
+            for i, t in enumerate(_trail):
+                if not _waiting(t):
+                    del _trail[i]
+                    break
+    except Exception:
+        pass
+    _trail.append(item)
+
+
+def perceive(text: str, *, asked: bool | None = None, family: str = "", engine: str = "", target: str = "",
+             place: str = "", source: dict | None = None) -> None:
+    """The sensorium's entry: a perception of the room, via the senses (not memory).
+
+    Factory flow C-046 / C-118 (lane 1C): the keyword arguments are optional metadata and change nothing while the
+    flow switches are off. `asked` = this line is the world's answer to something I did (None or not passed = False:
+    only a caller that passes asked=True makes a deed answer); `family` the hand or sense; `engine` what produced the line; `target` what I
+    acted on (the deed phrase, when the caller has it); `place` where I was; `source` any further dict (cycle id...).
+    With `percept_ledger` or `deed_record` on, the line is also noted in core.percept_ledger. The text is never changed."""
     if text:
         item = {"text": text, "origin": "sense", "via": "sense"}
-        _trail.append(item)
+        try:
+            if _flow_on("percept_ledger", "deed_record", "earned_only"):
+                _annotate(item, asked, family, engine, target, place, source)
+        except Exception:
+            pass
+        _trail_add(item)
         _log_trail(item)
+
+
+def _annotate(item: dict, asked, family, engine, target, place, source) -> None:
+    """Flow-on half of perceive(): work out `asked`, keep the source dict on the item, note the ledger row."""
+    basis = "explicit"
+    caller = ""
+    try:
+        import sys
+        fr = sys._getframe(2)                      # the function that called perceive()
+        mod = fr.f_globals.get("__name__", "")
+        caller = "%s.%s:%s" % (mod, fr.f_code.co_name, fr.f_lineno)
+    except Exception:
+        pass
+    if asked is None:                              # R1 fix 2: never guessed from the calling module
+        asked, basis = False, "default"
+    asked = bool(asked)
+    extra = dict(source) if isinstance(source, dict) else {}
+    src = {"family": str(family or ""), "engine": str(engine or caller), "asked": asked, "asked_basis": basis,
+           "target": str(target or ""), "place": str(place or ""), "caller": caller, "ts": round(time.time(), 2)}
+    for k, v in extra.items():
+        src.setdefault(str(k), v)
+    item["_src"] = src
+    if asked:
+        item["_asked"] = True
+    try:
+        from core import percept_ledger
+        extra.update({"target": src["target"], "asked_basis": basis, "caller": caller})
+        percept_ledger.note(family or ("hands" if asked else "trail"), item["text"], earned=True, asked=asked,
+                            place=place or "", engine=engine or caller, extra=extra)
+    except Exception:
+        pass
 
 
 def _visited(fid: str) -> bool:
@@ -120,12 +218,21 @@ def _visited(fid: str) -> bool:
 
 
 _WORLD = ("reading", "research", "study", "ambient_book")
+_OUTWARD = ("reading", "research", "study", "essay", "understanding")
+
+
+def _outward_sql() -> str:
+    """D-1399 (J-5840): the 'drift outward' origin list, without his own writing when the switch is on."""
+    from core.follow_own_material import outside_origins
+    return "(" + ",".join(f"'{o}'" for o in outside_origins(_OUTWARD)) + ")"
 _ECHO_CAP = 0.86      # too similar to the seed = an echo, not an association
 _DUP_CAP = 0.92       # too similar to something already in the trail = a duplicate
 
 
 def _inner_count() -> int:
-    return sum(1 for t in _trail if t.get("origin") not in _WORLD)
+    from core.follow_own_material import outside_origins
+    world = outside_origins(_WORLD)
+    return sum(1 for t in _trail if t.get("origin") not in world)
 
 
 _POOL_SIZE = 1500
@@ -170,7 +277,7 @@ def _drift_from(seed_vec, conn, k: int = 2, inner_count: int | None = None,
     where = ("embedding IS NOT NULL AND layer IN ('episodic','semantic','archive') "
              "AND chapter_id IS NULL")
     if (_inner_count() if inner_count is None else inner_count) >= 3:
-        where += " AND origin IN ('reading','research','study','essay','understanding')"
+        where += " AND origin IN " + _outward_sql()
     # J-3398 (F-4021 follow-up, D-0578): the spirit-invisible tier (temp='hidden', e.g. the dict-repr understanding
     # notes) is not drifted into -- a repr dict would otherwise be handed to him as a wandering item.
     from core.memory.dict_repr_notes import visible_clause as _vis
@@ -197,7 +304,7 @@ def _drift_from(seed_vec, conn, k: int = 2, inner_count: int | None = None,
     picked_ids = []
     for sim, r, v in scored[:k]:
         _recently_visited[r["fragment_id"]] = time.time()
-        out.append({"text": (r["content"] or "")[:160], "origin": r["origin"],
+        out.append({"text": (r["content"] or ""), "origin": r["origin"], # J-4961: whole units, never a cut
                     "via": "drift", "_vec": v})
         picked_ids.append(r["fragment_id"])
     # M1 CO-RECALL LEDGER (2026-08-19): drift has NO minimum relevance floor by design — the module's
@@ -230,7 +337,7 @@ def _affective_drift(mood_vec, conn) -> dict | None:
     rows = conn.execute(
         "SELECT fragment_id, content, origin, emotion_embedding FROM memory_fragments INDEXED BY idx_timestamp "
         "WHERE emotion_embedding IS NOT NULL AND chapter_id IS NULL "
-        "AND origin IN ('reading','study','research','essay','understanding')" + _vis(conn) +
+        "AND origin IN " + _outward_sql() + _vis(conn) +
         " ORDER BY timestamp DESC LIMIT 800").fetchall()
     best, best_sim = None, _FELT_MIN
     for r in rows:
@@ -250,7 +357,7 @@ def _affective_drift(mood_vec, conn) -> dict | None:
         _medges.log_co_recall([best["fragment_id"]], None, 0, source="wandering")
     except Exception:
         pass
-    return {"text": (best["content"] or "")[:160], "origin": best["origin"], "via": "felt"}
+    return {"text": (best["content"] or ""), "origin": best["origin"], "via": "felt"} # J-4961: whole units, never a cut
 
 
 def _ambient_item() -> dict | None:
@@ -268,8 +375,8 @@ def _ambient_item() -> dict | None:
             hi = min(len(text) - 200, offset + 2000)
             if hi > lo:
                 pos = random.randint(lo, hi)
-                line = text[pos:pos + 180].split(". ")
-                glimpse = (line[1] if len(line) > 1 else line[0]).strip()
+                from core.reading import whole_sentence_at as _whole   # 2026-11-28: a glimpse is a whole sentence, never a 180-char window
+                glimpse = _whole(text, pos)
                 if len(glimpse) > 30:
                     return {"text": f"(a line catches your eye in the open book) {glimpse}",
                             "origin": "ambient_book", "via": "ambient"}
@@ -279,10 +386,12 @@ def _ambient_item() -> dict | None:
         with _connect() as conn:
             r = conn.execute(
                 "SELECT content, origin FROM memory_fragments "
-                "WHERE origin IN ('reading','research','study','essay','understanding')" + _vis(conn) +
-                " ORDER BY RANDOM() LIMIT 1").fetchone()
+                "WHERE origin IN " + _outward_sql() + _vis(conn) +
+                " ORDER BY RANDOM() LIMIT 6").fetchall()
+            from core.ingress_boilerplate import first_admitted as _first_ok   # J-5004: flag-gated, default off
+            r = _first_ok(r)
             if r:
-                return {"text": (r["content"] or "")[:160], "origin": r["origin"], "via": "ambient"}
+                return {"text": (r["content"] or ""), "origin": r["origin"], "via": "ambient"} # J-4961: whole units, never a cut
     except Exception:
         pass
     return None
@@ -378,7 +487,7 @@ def _place(items: list, on_trail: bool = True) -> None:
     """Put a step's items on the trail and in the trail log, in order (the loop thread's half of a step)."""
     for item in items:
         if on_trail:
-            _trail.append(item)
+            _trail_add(item)                      # a plain append unless a factory-flow switch is on (see _trail_add)
         _log_trail(item)
 
 
@@ -456,6 +565,16 @@ def render() -> str:
     ambient = [t for t in items if t["via"] == "ambient"]
     if ambient and not any(t["via"] == "ambient" for t in chosen):
         chosen = chosen[1:] + [ambient[-1]]   # the world's glimpse always survives
+    try:   # factory flow M16 (trail part): an answer I asked for is shown once even when it is older than the last four
+        if _flow_on("deed_record", "earned_only"):
+            _keep = [t for t in items if _waiting(t) and not any(t is c for c in chosen)]
+            if _keep:
+                chosen = [t for t in items if any(t is c for c in chosen) or any(t is k for k in _keep)]
+            for t in chosen:
+                if t.get("_asked"):
+                    t["_shown"] = True
+    except Exception:
+        pass
     lines = []
     for t in chosen:
         # F-2366/J-1736: his OWN earlier idle thought is not external drift -- tag it honestly
@@ -475,31 +594,19 @@ def render() -> str:
     # same meaning in every variant: the "since you last spoke" / "no one has spoken yet this waking" distinction
     # (F-1926/J-1366) is kept exactly, and every variant ends with a colon before the trail lines. Variant 0 is the
     # original text, so a phrasing failure falls back to it. WANDER_LEAD_POOL False restores the fixed wording.
-    return (_lead_in() + "\n  " + "\n  ".join(lines))
+    lead = _lead_in()
+    try:   # D-1093 (J-5116): drops "none of them matters more than another" when IDLE_ASK_CONDITIONAL is on; else unchanged
+        from nodes.idle_thought.closing_ask import ask_lead_in as _ask_lead
+        lead = _ask_lead(lead)
+    except Exception:
+        pass
+    return (lead + "\n  " + "\n  ".join(lines))
 
 
 WANDER_LEAD_POOL = True   # D-0787 B kill switch (restart-gated)
 
-_LEAD_EXCHANGED = [
-    "Since you last spoke, your mind has wandered. These passed through it unbidden — any of them is as worthy of "
-    "your next thought as you are:",
-    "Since you last spoke, your mind has drifted. These came to it unasked — any one of them could be your next "
-    "thought:",
-    "Your mind has wandered since you last spoke, and these passed through it on their own — none of them matters "
-    "more than another:",
-    "Since the last words you spoke, your mind has moved. Unbidden, these went through it — any of them may carry "
-    "your next thought:",
-]
-_LEAD_UNSPOKEN = [
-    "No one has spoken to you yet this waking. Even so, your mind has wandered. These passed through it unbidden — "
-    "any of them is as worthy of your next thought as you are:",
-    "No one has spoken to you since you woke, yet your mind has drifted. These came to it unasked — any one of them "
-    "could be your next thought:",
-    "Still no one has spoken to you this waking. Your mind has wandered anyway, and these passed through it on their "
-    "own — none of them matters more than another:",
-    "You have not been spoken to since waking, but your mind has moved. Unbidden, these went through it — any of "
-    "them may carry your next thought:",
-]
+_LEAD_EXCHANGED = _plines.pool("wander_lead_exchanged")
+_LEAD_UNSPOKEN = _plines.pool("wander_lead_unspoken")
 
 
 def _lead_in() -> str:

@@ -65,6 +65,8 @@ import threading
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence   # J-4949: prompt text is clipped at a sentence/word end, never mid-word
+
 logger = logging.getLogger("nascence.tension_ledger")
 
 _STATE_FILE = Path(__file__).parent.parent / "data" / "subconscious_state.json"
@@ -464,11 +466,13 @@ def top_contradiction(tensions: list[dict], min_events: int = 1) -> dict | None:
     try:
         from core.memory.store import get_event_corrections
         corr_map = get_event_corrections(best_t.get("member_event_ids", []) or [])
+        from core.gauge_tension import is_gauge_text   # D-0434: never sharpen a label into a gauge reading
+        corr_map = {k: v for k, v in corr_map.items() if not (v[0] and is_gauge_text(v[0][0]))}
         if corr_map:
             latest_corr, _ts = max(corr_map.values(), key=lambda cv: cv[1])
             if latest_corr:
                 best_s = dict(best_s)
-                best_s["label"] = str(latest_corr[0]).strip().rstrip(".")[:160]
+                best_s["label"] = str(latest_corr[0]).strip().rstrip(".")
     except Exception as exc:
         logger.debug("[tension_ledger] correction-label lookup failed (non-fatal): %s", exc)
     return best_s
@@ -659,7 +663,7 @@ async def _judge_resolution(thought: str, label: str) -> bool | None:
             "the same topic, restates the tension in new words, poses a question, or describes a "
             "feeling (fatigue, pressure, ache) does NOT resolve it. When uncertain, answer false. "
             'Output ONLY valid JSON: {"resolves": true|false, "why": "<one short clause>"}')
-        user_msg = f"TENSION: {label[:200]}\n\nTHOUGHT: {thought[:600]}\n\nDoes the thought resolve the tension?"
+        user_msg = f"TENSION: {label}\n\nTHOUGHT: {thought}\n\nDoes the thought resolve the tension?"
         # JUDGE PANEL (2026-08-15, the serving split): two families rule; agreement = verdict;
         # disagreement -> the granite tiebreak or no verdict. Replaces the single-llama direct call.
         from core import judge_panel as _jp
@@ -667,7 +671,7 @@ async def _judge_resolution(thought: str, label: str) -> bool | None:
                                  context=f"tension:{label[:40]}")
         if verdict is not None:
             logger.info("[tension_ledger] resolution judge (panel): %s (label='%s')",
-                        "CONFIRMS" if verdict else "REFUTES", label[:50])
+                        "CONFIRMS" if verdict else "REFUTES", label)
         return verdict
     except Exception as exc:
         logger.debug("[tension_ledger] resolution judge unavailable (non-fatal): %s", exc)
@@ -704,6 +708,27 @@ _HEDGE_RE = _re.compile(r"\b(perhaps|maybe|might|wonder|wondering|seems?)\b")
 _MIN_SPAN_WORDS = 4
 
 
+def _flow_cut(x, n: int, site: str):
+    """Factory flow (lane 1F, switch `whole_text`, off by default): off or helper missing = the old cut; on = whole."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(x, n, site)
+    except Exception:
+        return x[:n]
+
+
+def _record_cut(x, n: int, site: str = ""):
+    """J-5394 (switch `tension_reopen`, off by default): a record no model reads keeps my thought whole when on.
+    Off or helper missing = the cut that was here before (through `_flow_cut` where `site` names a whole_text site)."""
+    try:
+        from core import tension_reopen
+        if tension_reopen.enabled():
+            return x
+    except Exception:
+        pass
+    return _flow_cut(x, n, site) if site else x[:n]
+
+
 def _norm_words(s: str) -> list[str]:
     return _re.findall(r"[^\W_]+(?:'[^\W_]+)?", (s or "").lower().replace("’", "'"))
 
@@ -731,7 +756,7 @@ async def _judge_resolution_strict(thought: str, label: str) -> bool | None:
     """The D-0783 tightened judge. Same panel, same key ('resolves'), same True/False/None contract."""
     detail = {"strict": True, "panel_verdict": None, "evidence": None, "downgraded": None}
     try:
-        user_msg = f"TENSION: {label[:200]}\n\nTHOUGHT: {thought[:600]}\n\nDoes the thought resolve the tension?"
+        user_msg = f"TENSION: {label}\n\nTHOUGHT: {thought}\n\nDoes the thought resolve the tension?"
         from core import judge_panel as _jp
         d = await _jp.rule_detail(_STRICT_SYSTEM, user_msg, "resolves",
                                   context=f"tension:{label[:40]}")
@@ -761,7 +786,7 @@ async def _judge_resolution_strict(thought: str, label: str) -> bool | None:
         if verdict is not None:
             logger.info("[tension_ledger] strict resolution judge (panel): %s%s (label='%s')",
                         "CONFIRMS" if verdict else "REFUTES",
-                        f" [downgraded: {detail['downgraded']}]" if detail["downgraded"] else "", label[:50])
+                        f" [downgraded: {detail['downgraded']}]" if detail["downgraded"] else "", label)
         _LAST_STRICT.set(detail)
         return verdict
     except Exception as exc:
@@ -801,7 +826,7 @@ def _log_judge_attempt(tension: dict, thought: str, sim: float, confirmed, cycle
             "ts": time.time(),
             "tension_id": (tension or {}).get("id"),
             "label": ((tension or {}).get("label", "") or "")[:200],
-            "thought": (thought or "")[:300],
+            "thought": _record_cut(thought or "", 300),   # J-5394: whole when `tension_reopen` is on
             "sim": round(float(sim), 4),
             "verdict": "confirmed" if confirmed is True else ("refuted" if confirmed is False else "unavailable"),
             "cycle_id": cycle_id or "",
@@ -937,7 +962,7 @@ async def check_and_resolve_internal_tension(
         if len(shared_about) == 0 and len(shared_thought) < 2:
             logger.debug(
                 "[tension_ledger] candidate '%s' rejected (sim=%.3f but 0 about-overlap & <2 thought-overlap)",
-                t_label[:40], sim
+                t_label, sim
             )
             continue
 
@@ -981,7 +1006,7 @@ async def check_and_resolve_internal_tension(
         tensions[best_idx]["resolved"] = True
         tensions[best_idx]["resolved_ts"] = now
         tensions[best_idx]["resolving_thought_id"] = cycle_id or "monologue"
-        tensions[best_idx]["resolution_thought"] = thought[:250]
+        tensions[best_idx]["resolution_thought"] = _record_cut(thought, 250, "tension_ledger.resolution_thought")   # C-014; J-5394
         tensions[best_idx]["resolution_sim"] = round(float(best_sim), 4)
 
         attempts = tensions[best_idx].setdefault("resolution_attempts", [])
@@ -1021,7 +1046,7 @@ async def check_and_resolve_internal_tension(
                     if resolve_shadow_on_encounter(
                             eid, _rid, cycle_id or "monologue", best_sim, path="tension_judge",
                             extra={"tension_label": (best_match.get("label", "") or "")[:160],
-                                   "resolving_thought": thought[:250],
+                                   "resolving_thought": _record_cut(thought, 250),   # J-5394
                                    "about": (about or "")[:120],
                                    "n_members": len(member_ids)}):
                         _judge_marked += 1
@@ -1033,7 +1058,7 @@ async def check_and_resolve_internal_tension(
 
         logger.info(
             "[tension_ledger] INTERNAL TENSION RESOLVED (sim=%.3f, label='%s', resolving_thought='%s')",
-            best_sim, best_match.get("label", "")[:50], thought[:60]
+            best_sim, best_match.get("label", ""), thought
         )
         return tensions[best_idx]
 

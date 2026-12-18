@@ -40,7 +40,7 @@ from pathlib import Path
 
 logger = logging.getLogger("nascence.self_other_delta")
 
-SELF_OTHER_DELTA_SHADOW = False          # flag OFF by default (observe-only, restart-gated)
+SELF_OTHER_DELTA_SHADOW = True           # D-1159 (travis 2026-11-30, J-5350): ON at next restart; observe-only shadow
 _ROOT = Path(__file__).parent.parent
 _SHADOW = _ROOT / "data" / "logs" / "self_other_delta_shadow.jsonl"   # the ONE write target
 

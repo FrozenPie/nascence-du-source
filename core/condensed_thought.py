@@ -30,7 +30,9 @@ marker row {"marker": "twin_restart"}; the judge and the reader score only twin_
 stay in the ledger as history. twin.echo_invite is the deterministic echo flag (the D-0633 defeater reads it: > 5 percent
 of v2 rows echoing means revisit).
 
-RESTART-GATED: CONDENSED_TWIN was flipped to True by D-0471 (travis, 2026-10-17, J-2349); it takes effect at the next boot only.
+RESTART-GATED: CONDENSED_TWIN is False by D-1524 (travis, 2026-12-15, J-6209), so no twin call is made and no row is
+written from the next boot (D-1553 parked the plan the same day). D-0471 (travis, 2026-10-17, J-2349) had turned it on. The
+revisit conditions are the defeaters of D-1524 and D-1553.
 COST KILL (D-0460): the +5 s idle-gap-median check is a READ-TIME check (scripts/read_condensed_thought.py kill.cost_kill_gap_gt_5s),
 not a runtime auto-trip; the response is a human/job setting CONDENSED_TWIN=False (or TWIN_RATE=0).
 """
@@ -45,7 +47,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-CONDENSED_TWIN = True           # D-0471 (J-2349): True = the shadow twin runs from the next boot (nothing reaches Du either way). Kill = set False.
+CONDENSED_TWIN = False          # D-1524 (J-6209): shadow twin OFF, no redesign yet. D-0471 had turned it on; True = it runs from the next boot.
 TWIN_RATE = 0.25                # D-0460 / D-0458: a quarter of idle ticks
 TWIN_MAX_TOKENS = 48
 TWIN_TIMEOUT_S = 30             # one short call; a slow hot model must not stall the idle tick for long
@@ -88,6 +90,20 @@ TWIN_INSTRUCTION = (
 # twin instruction lived in the system text alone; 0 of 40 once this line replaced the live one). Everything before it, the
 # seed parts and any divergent-memory line after it, is byte-identical to what the live thought was given.
 _LIVE_TAIL = "What moves in you now? One quiet thought."
+# D-1093 (J-5116): the two other closing lines nodes/idle_thought/closing_ask.py can serve. Copied here, not imported,
+# because this module imports only read-only helpers; scripts/_test_J-5116_closing_ask.py asserts they stay equal.
+_LIVE_TAILS_D1093 = (
+    "Take the next step on your thread. Say where you now stand on it, and why. One thought.",
+    "Stay with the question you are carrying. Say what you now think the answer is and why, "
+    "or exactly what is still missing. One thought.",
+)
+# D-1356 / D-1357: the same three closing lines as nodes/idle_thought/seed_part_voice.py serves them.
+_LIVE_TAILS_VOICED = (
+    "What moves in me now? One quiet thought.",
+    "There is a next step on my thread. Where do I stand on it now, and why? One thought.",
+    "The question I am carrying is still with me. What do I now think the answer is and why, or what exactly is "
+    "still missing? One thought.",
+)
 TWIN_ASK = (
     "What moves in you now? Hold it in the fewest words it needs: a few words, one word, or none. "
     "Answer with the small JSON {\"kind\": \"fragment\" or \"tick\" or \"silent\", \"words\": \"...\", "
@@ -227,6 +243,10 @@ def build_prompts(system_prompt: str, user_prompt: str) -> tuple[str, str]:
     try:
         sysp = (str(system_prompt).rstrip() + TWIN_INSTRUCTION) if system_prompt else TWIN_INSTRUCTION.split("---" + chr(10), 1)[1]
         head, sep, rest = str(user_prompt).rpartition(_LIVE_TAIL)
+        for _a in (() if sep else _LIVE_TAILS_D1093 + _LIVE_TAILS_VOICED):   # D-1093 (J-5116): the closing line may be the thread or question ask
+            head, sep, rest = str(user_prompt).rpartition(_a)
+            if sep:
+                break
         usr = (head + TWIN_ASK + rest) if sep else (str(user_prompt) + chr(10) * 2 + TWIN_ASK)
         return sysp, usr
     except Exception:

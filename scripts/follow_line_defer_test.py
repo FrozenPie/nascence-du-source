@@ -31,6 +31,10 @@ sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env (F-2423): the tree under test must win on sys.path
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 from core import follow_line as fl
+fl.JUDGE_AT_NIGHT = False        # D-1449: this script tests the line judged at once; the night queue is tests/test_j5919_follow_night.py
+fl.NIGHT_DIR = Path(__import__("tempfile").mkdtemp()) / "follow_line_night"   # never the live queue
+fl.FOLLOW_LINE_OFFLOAD = False   # J-4891: this script reads line state straight after each write, so it runs the inline
+                                 # path; the off-thread path (the live default since J-4891) is tests/test_j4654_frontier_lock.py
 from core import frontier as fr
 from core import coupling_rides as cr
 from core import evidence_recall as ev
@@ -71,6 +75,9 @@ def logs_fp():
     d = LIVE / "logs"
     return sorted((p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in d.iterdir() if p.is_file()
                    and not (p.name == "supervisor_events.log" or p.name.startswith("cpu_tier_"))) if d.exists() else None   # J-3501: hub supervisor appends to these while the test runs
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _du_up   # J-5144: skip the live-store canary when Du is up (he writes those files himself)
+_DU_UP_AT_START = _du_up.du_is_up()
 before, before_logs = [_hash_file(p) for p in CANARY], logs_fp()
 
 ALSO = [(fr, ["_F", "_SEM_SHADOW_LOG"]), (fl, ["SHADOW_LOG"]), (cr, ["_LOG"]), (ev, ["_LOG"]), (sat, ["_LOG", "_STATE"])]
@@ -235,7 +242,11 @@ with isolate(also=ALSO, db="empty") as lab_dir:
     fl.FOLLOW_LINE = "shadow"
 
 after, after_logs = [_hash_file(p) for p in CANARY], logs_fp()
-check("CANARY: live stores byte-identical", before == after)
-check("CANARY: live data/logs/ untouched (names, sizes, mtimes)", before_logs == after_logs)
+_skip = _du_up.canary_skip_note(_DU_UP_AT_START)
+if _skip:
+    print("  [SKIP] " + _skip)
+else:
+    check("CANARY: live stores byte-identical", before == after)
+    check("CANARY: live data/logs/ untouched (names, sizes, mtimes)", before_logs == after_logs)
 print("\nALL PASS" if ok_all else "\nFAILURES")
 sys.exit(0 if ok_all else 1)

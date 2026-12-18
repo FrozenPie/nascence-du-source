@@ -85,9 +85,7 @@ def _fake_llm(relation: str, clash: bool):
         if sys_prompt is G._CLASSIFY_SYS:
             calls["classify"] += 1
             return {"relation": relation}
-        if sys_prompt is G._SELF_CLASH_SYS:
-            calls["clash"] += 1
-            return {"a_pole": "durable", "b_pole": "fluid" if clash else "durable"}
+        calls["clash"] += 1   # any other prompt: the pole gate is retired (J-5807), so there must be none
         return {}
     return call_json, calls
 
@@ -120,33 +118,24 @@ def _run(d, domain, relation, clash):
 
 
 try:
-    print("\n[1] self domain, classify=assimilate, pole gate clashes -> fork")
+    print("\n[1] self domain, classify=assimilate -> corroborates (no pole gate, J-5807)")
     s, b, rows, calls = _run(TMP / "a", "self", "assimilate", True)
-    check(bool(s) and s["accommodated"] == 1 and s["assimilated"] == 0, f"verdict is the pole fork (summary={s})")
+    check(bool(s) and s["assimilated"] == 1 and s["accommodated"] == 0 and calls["clash"] == 0, f"assimilated, no second call ({s})")
     check(len(rows) == 2, f"two rows: classify + final ({len(rows)})")
     c, f = rows[0], rows[1]
-    check("record" not in c and c["relation"] == "assimilate" and {"ts", "existing", "new", "relation", "domain"} <= set(c) <= {"ts", "existing", "new", "relation", "domain", "cand_score", "cand_path"},
-          "J-1637 classify row shape unchanged (pre-gate assimilate)")
-    check(f.get("record") == "final" and f["classify_relation"] == "assimilate" and f["final_relation"] == "accommodate"
-          and f["pole_fork"] is True, "final row: assimilate -> accommodate, pole_fork=True")
+    check(f.get("record") == "final" and f["classify_relation"] == f["final_relation"] == "assimilate", "final row verdict")
     check(f["existing"] == c["existing"] and f["new"] == c["new"] and f["domain"] == c["domain"] == "self",
           "final row keyed by the same existing/new/domain as its classify row")
-    check(f.get("self_clash") == {"clash": True, "a_pole": "durable", "b_pole": "fluid"}, "self_clash result carried")
-    check(len([x for x in b if x.get("status") != "superseded"]) == 2, "both beliefs stand (F1.b fork)")
 
-    print("\n[2] self domain, assimilate, no clash")
-    s, b, rows, calls = _run(TMP / "b", "self", "assimilate", False)
-    f = rows[-1]
-    check(s["assimilated"] == 1 and len(rows) == 2, "assimilated; two rows")
-    check(f["final_relation"] == "assimilate" and f["pole_fork"] is False and f["self_clash"]["clash"] is False,
-          "final row: assimilate, pole_fork=False, self_clash ran (clash=False)")
+    print("\n[2] self domain, classify=accommodate -> both beliefs stand")
+    s, b, rows, calls = _run(TMP / "b", "self", "accommodate", True)
+    check(s["accommodated"] == 1 and len([x for x in b if x.get("status") != "superseded"]) == 2, "fork, nothing superseded")
 
-    print("\n[3] world domain, classify=accommodate (pole gate never runs)")
+    print("\n[3] world domain, classify=accommodate")
     s, b, rows, calls = _run(TMP / "c", "world", "accommodate", True)
     f = rows[-1]
-    check(calls["clash"] == 0 and s["accommodated"] == 1, "no _self_clash call; accommodated")
-    check(f["classify_relation"] == f["final_relation"] == "accommodate" and f["pole_fork"] is False
-          and "self_clash" not in f, "final row: accommodate unchanged, no self_clash key")
+    check(calls["clash"] == 0 and s["accommodated"] == 1, "accommodated")
+    check(f["classify_relation"] == f["final_relation"] == "accommodate", "final row: accommodate")
 
     print("\n[4] logging failure never changes the verdict")
     _ref_s, _ref_b, _, _ = _run(TMP / "d0", "self", "assimilate", True)

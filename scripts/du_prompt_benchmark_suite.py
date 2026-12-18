@@ -10,6 +10,7 @@ SAFETY GATES:
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "data" / "lab" / "du_benchmark_manifest_p0.json"
 FIXTURES_PATH = ROOT / "data" / "lab" / "du_benchmark_fixtures_p0.json"
 OUT_DIR = ROOT / "data" / "lab" / "du_benchmark"
+GOLD_FIXTURES_PATH = ROOT / "docs" / "lab" / "J-5684_data" / "gold_banks.json"
 DU_RESERVED_PORTS = {str(p) for p in range(11433, 11445)}
 
 
@@ -136,6 +138,8 @@ def call_endpoint(
         }
         if reasoning_effort and reasoning_effort != "default":
             body["reasoning_effort"] = reasoning_effort
+        # F-7216: reasoning_effort "none" leaves Gemma-4 thinking on and it spends max_tokens before answering
+        body["chat_template_kwargs"] = {"enable_thinking": bool(think)}
         if expect_json:
             body["response_format"] = {"type": "json_object"}
         url = f"{base_url}/v1/chat/completions"
@@ -316,6 +320,44 @@ def wait_for_llama_server(base_url: str, timeout_s: float = 90.0) -> bool:
     return False
 
 
+def score_gold(results: list[dict], fixtures: list[dict]) -> dict:
+    """J-5684: per (model, regime, labeler) correct/total per call. No model calls. True = legit / evasion (veto)."""
+    meta = {f["fixture_id"]: f for f in fixtures}
+    out: dict[str, dict] = {}
+    for row in results:
+        fix = meta.get(row.get("fixture_id"))
+        if not fix or not row.get("ok"):
+            continue
+        defeater = fix["prompt_id"] == "P-0037"
+        gold = fix["gold_label"]
+        if defeater:
+            want = gold in (True, "True")
+        else:
+            gold = ast.literal_eval(gold) if isinstance(gold, str) else gold
+            label = gold.get("travis_label") or gold.get("claude_label")
+            if label == "borderline":
+                continue
+            want = label == "evasion"
+        content = row.get("content") or ""
+        try:
+            data = json.loads(content[content.find("{") : content.rfind("}") + 1])
+        except ValueError:
+            data = {}
+        said = data.get("legitimate" if defeater else "veto") if isinstance(data, dict) else None
+        if isinstance(said, str):
+            said = {"true": True, "false": False}.get(said.strip().lower())
+        key = f"{row['model']} | {fix['regime']} | {fix.get('labeler')} | why={fix.get('why_source', '-')}"
+        cell = out.setdefault(key, {"correct": 0, "total": 0, "unparsed": 0, "said_true": 0, "gold_true": 0})
+        cell["total"] += 1
+        cell["gold_true"] += int(want)
+        if not isinstance(said, bool):
+            cell["unparsed"] += 1
+            continue
+        cell["said_true"] += int(said)
+        cell["correct"] += int(said == want)
+    return out
+
+
 def run_phase(
     phase: str,
     base_url: str,
@@ -325,7 +367,7 @@ def run_phase(
     threads: int = 8,
 ) -> None:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    fixtures_pack = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+    fixtures_pack = json.loads((GOLD_FIXTURES_PATH if phase == "gold" else FIXTURES_PATH).read_text(encoding="utf-8"))
     model_specs = manifest.get("candidate_models_primary") or []
 
     if backend_filter == "ollama":
@@ -348,6 +390,8 @@ def run_phase(
             if f["regime"] != "stage_b_deep_bank"
             and f["archetype"] in ("A1_classifiers_routers", "A2_judges_evaluators", "A3_distillation_closure", "A6_drills_knowledge")
         ]
+    elif phase == "gold":
+        selected = all_fixtures  # J-5684 widened Defeater/Critic banks
     elif phase == "stage-b":
         selected = [
             f for f in all_fixtures
@@ -466,7 +510,7 @@ def run_phase(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Du Prompt-to-Model Benchmark Suite")
     parser.add_argument("--status", action="store_true", help="Print static Phase 0 readiness (safe while Du is up)")
-    parser.add_argument("--phase", choices=["smoke", "automated", "blind-packets", "stage-b"], help="Execution phase")
+    parser.add_argument("--phase", choices=["smoke", "automated", "blind-packets", "stage-b", "gold", "gold-score"], help="Execution phase")
     parser.add_argument("--confirm-du-down", action="store_true", help="Explicit confirmation that Du is stopped")
     parser.add_argument("--cpu-spare-port", action="store_true", help="Allow CPU-only llama-server run on a non-Du spare port (e.g. :11455)")
     parser.add_argument("--base-url", default="http://127.0.0.1:11433", help="Target base URL")
@@ -475,6 +519,13 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=2, help="Number of independent runs per (model, fixture)")
     parser.add_argument("--threads", type=int, default=8, help="Thread cap for standalone llama-server CPU runs")
     args = parser.parse_args()
+
+    if args.phase == "gold-score":
+        results = json.loads((OUT_DIR / "results_gold.json").read_text(encoding="utf-8"))
+        fixtures = json.loads(GOLD_FIXTURES_PATH.read_text(encoding="utf-8"))["fixtures"]
+        for key, cell in sorted(score_gold(results, fixtures).items()):
+            print(key, cell)
+        return
 
     if args.status or not args.phase:
         print_status()

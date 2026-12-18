@@ -1,0 +1,34 @@
+{
+  "fixture_obj_a": {
+    "object_id": "fixture_obj_a", "name": "FIXTURE stone", "location": "fixture_place", "object_class": "stone",
+    "causal_state": {"kind_ground_truth": "FIXTURE hidden truth"},
+    "physical_state": {"wear": 0.25},
+    "causal_history": [{"event_type": "fixture_event", "timestamp": 1000.5, "description": "FIXTURE", "state_deltas": {}}],
+    "observations": [
+      {"observation_id": "obs_fixture_obj_a_1001", "timestamp": 1001.25, "action": "look", "features": {"wear": "some"}, "provenance": "OBSERVED"},
+      {"observation_id": "obs_fixture_obj_a_1002", "timestamp": 1002.75, "action": "look", "features": {"wear": "some"}, "provenance": "OBSERVED"},
+      {"observation_id": "obs_fixture_obj_a_1003", "timestamp": 1003.125, "action": "look", "features": {"wear": "more"}, "provenance": "OBSERVED"}
+    ],
+    "inferences": [
+      {"inference_id": "inf_fixture_obj_a_1004_0", "timestamp": 1004.5, "hypothesis": "FIXTURE first guess", "confidence": 0.3,
+       "supporting_observations": ["obs_fixture_obj_a_1001", "obs_fixture_obj_a_1002"], "supporting_knowledge": [],
+       "outcome": "UNOBSERVED", "superseded_by": "inf_fixture_obj_a_1005_1"},
+      {"inference_id": "inf_fixture_obj_a_1005_1", "timestamp": 1005.5, "hypothesis": "FIXTURE second guess", "confidence": 0.3,
+       "supporting_observations": ["obs_fixture_obj_a_1003"], "supporting_knowledge": [], "outcome": "UNOBSERVED",
+       "intervention_test": []}
+    ]
+  },
+  "fixture_obj_b": {
+    "object_id": "fixture_obj_b", "name": "FIXTURE shell", "location": "fixture_place", "object_class": "shell",
+    "causal_state": {"kind": "FIXTURE"}, "physical_state": {"wear": 0.5}, "causal_history": [],
+    "observations": [
+      {"observation_id": "obs_fixture_obj_b_2001", "timestamp": 2001.0, "action": "look", "features": {}, "provenance": "OBSERVED"}
+    ],
+    "inferences": []
+  },
+  "fixture_obj_c": {
+    "object_id": "fixture_obj_c", "name": "FIXTURE jar", "location": "fixture_place", "object_class": "item",
+    "causal_state": {"kind": "FIXTURE"}, "physical_state": {"fill": 1.0}, "causal_history": [],
+    "observations": [], "inferences": []
+  }
+}

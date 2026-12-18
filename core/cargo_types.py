@@ -46,7 +46,7 @@ JOURNAL_ENTRY = "JOURNAL_ENTRY"            # journal.write_entry / write_observa
 CATALOGUE_SUBJECTS = "CATALOGUE_SUBJECTS"  # librarian.subjects_for
 CONTRARY_TARGET = "CONTRARY_TARGET"        # peers.contrary_target
 SYMBOL_TABLET = "SYMBOL_TABLET"            # symbol_evolution.write_tablet
-REENTRY_REVISION = "REENTRY_REVISION"      # orchestrator._reentry_shadow._revise (Phase-0 shadow)
+REENTRY_REVISION = "REENTRY_REVISION"      # retired call site (re-entry hooks removed, J-6028); kept so old cargo rows still name a type
 
 STATION_PRODUCT_TYPES = frozenset({
     THOUGHT, LETTER, GRAND_WORK_PART, TENSION_OBSERVATION, CONTEMPLATION,

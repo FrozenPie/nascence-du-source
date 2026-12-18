@@ -5,13 +5,18 @@
 ```plan-state
 stage: deferred
 phase: Draft — constraint + option space + shadow measure pre-registered; no instrument built
-verified: 2026-11-18
-evidence_read: 2026-11-14
+verified: 2026-12-09
+evidence_read: 2026-11-20
 next: Parked per D-0759 (P): effort moved to pre_speech_pipeline_latency
 cluster: 2
 ```
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-09
+
+- **2026-12-09** (F-6855): 2026-12-09 J-2240 count read: 96 human rows all-time, 28 since gate, 4 since last boot; under 30, kill criterion not applied, job released open.
+- **2026-12-09** (F-6782): J-2240: 28 of 30 human rows; criterion not applied. Provisional 6/28 collisions, above the 5 percent line.
+
+- **2026-11-20**: J-2240 read 2026-11-20 inconclusive: 20 of 30 human rows since restart (13 on 16 Nov, likely test day), 2 since 18 Nov. Overlap costs about +3.2 s median on VoiceNode, far under the D-0759 30 s defeater line. Re-deferred. Founder may close as superseded by D-0759.
 - **2026-11-14** (F-4588): D-0759 ruled P: this plan stays parked; effort redirected to docs/staged/pre_speech_pipeline_latency.md (J-3981).
 
 - **2026-11-14** (F-4588): J-3894/F-4588: pre-speech wait median 73 s is the serial node pipeline (Reflection, Executive, Critic; lane 85 percent busy, VoiceNode queue 0 s); B/C bounded to about 10 s; D-0759 opened for B/C/D/P ruling.

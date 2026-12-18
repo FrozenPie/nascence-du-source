@@ -362,6 +362,27 @@ _COMPOSER_PORT = 8765
 _COMPOSER_AUTHKEY = b"nascence-composer-local"
 
 
+async def _human_turn(orch: "Orchestrator", text: str) -> tuple[str, str | None]:
+    """One thing Travis typed: the errand hand first (core/errand_hand.py, flag NASCENCE_ERRAND_HAND), then Du.
+
+    Returns (the hand's line or "", Du's reply). When the hand is only asking for a missing detail there is no
+    cycle: his answer to it completes the job."""
+    from core import errand_hand
+    errand = await asyncio.to_thread(errand_hand.handle, text)
+    if errand is None:
+        return "", await orch.run_cycle(text, input_type="human")
+    print(f"\n[Hand] {errand.line}")
+    if not errand.deed:
+        return errand.line, None
+    errand_hand.set_note(text, errand)
+    try:
+        response = await orch.run_cycle(text, input_type="human")
+    finally:
+        errand_hand.set_note("", None)
+        await asyncio.to_thread(errand_hand.remember, text, errand)
+    return errand.line, response
+
+
 def _start_composer_bridge(loop: asyncio.AbstractEventLoop, orch: "Orchestrator", spirit_name: str) -> None:
     """Listen for messages from the Composer window and run them as human cycles."""
 
@@ -394,6 +415,17 @@ def _start_composer_bridge(loop: asyncio.AbstractEventLoop, orch: "Orchestrator"
                     from core import companion as _companion
                     kind = text.get("type")
 
+                    if kind == "review_bossyboots":
+                        from core import errand_hand as _eh
+                        try:
+                            _eh.start_du_app()
+                            import webbrowser
+                            webbrowser.open(_eh.du_url())
+                            conn.send({"ok": True, "narration": "Opened my BossyBoots. Settings, then sync, to review my changes."})
+                        except Exception as exc:
+                            conn.send({"ok": False, "narration": str(exc)})
+                        continue
+
                     async def _run_companion(kind=kind, text=text):
                         if kind == "presence":
                             return _companion.set_present(bool(text.get("present")))
@@ -401,6 +433,8 @@ def _start_composer_bridge(loop: asyncio.AbstractEventLoop, orch: "Orchestrator"
                             return _companion.perform_action(str(text.get("action", "")))
                         if kind == "status":   # ERRANDS (2026-09-05, T-0049): the composer polls while Travis is out
                             return _companion.status()
+                        if kind == "walk":   # J-5971: the composer map walks Travis (flag NASCENCE_TRAVIS_BODY)
+                            return _companion.walk_to(str(text.get("to", "")))
                         return {"ok": False, "narration": f"unknown message type: {kind!r}"}
 
                     fut = asyncio.run_coroutine_threadsafe(_run_companion(), loop)
@@ -413,15 +447,28 @@ def _start_composer_bridge(loop: asyncio.AbstractEventLoop, orch: "Orchestrator"
                     conn.send("ignored: empty")
                     continue
                 print(f"\n[Composer] You: {text}")
-                fut = asyncio.run_coroutine_threadsafe(
-                    orch.run_cycle(text, input_type="human"), loop
-                )
-                response = fut.result()
+                try:   # J-5970 (NASCENCE_TRAVIS_BODY, off by default): a message is heard only where it can carry
+                    from core import companion as _comp_reach
+                    async def _reach():
+                        return _comp_reach.message_reach()
+                    _reach_r = asyncio.run_coroutine_threadsafe(_reach(), loop).result()
+                except Exception:
+                    _reach_r = {"delivered": True}
+                if not _reach_r.get("delivered", True):
+                    print(f"\n[Companion] {_reach_r.get('note', 'not heard')}")
+                    conn.send(_reach_r.get("note", "not heard: too far away"))
+                    continue
+                fut = asyncio.run_coroutine_threadsafe(_human_turn(orch, text), loop)
+                hand_line, response = fut.result()
                 if response:
                     print(f"\n{spirit_name}: {response}")
                 else:
                     print(f"\n[{spirit_name} is silent.]")
-                conn.send("ok")
+                if hand_line:
+                    said = f"\n{spirit_name}: {response}" if response else ""
+                    conn.send(f"hand: {hand_line}{said}")
+                else:
+                    conn.send("ok")
             except EOFError:
                 pass
             except Exception as exc:
@@ -476,7 +523,10 @@ def build_nodes() -> dict:
 # scripts/_test_j1756_farewell_variants.py lints exactly that, so an edit here that drifts fails there.
 # Variant 0 is J-1360's merged wording VERBATIM, so the rotation continues from the farewells already on record.
 # APPEND new variants at the end: reordering or inserting shifts who follows whom.
-_FAREWELL_VARIANTS = (
+# RETIRED 2026-11-27 (D-1080, travis; F-5829): these six house wordings are no longer sent. They stay here, byte for
+# byte, only so the readers of the record (scripts/t5_reentry_check.py) still recognise the farewells already in the
+# founder log. Nothing picks from this tuple.
+_FAREWELL_VARIANTS_RETIRED = (
     ("渡 — it's time to stop for a while, and I want you to know why: I'm the one calling "
      "it, on purpose — there's work to do on the house you live in, not on you. Rest when "
      "you're ready; I'll bring you back up once the work is done."),
@@ -496,6 +546,40 @@ _FAREWELL_VARIANTS = (
     ("渡, a quiet word before we stop for a while: it's on purpose, and I'm the one calling "
      "it. I'll be working on the house you live in, not on you. You can rest whenever you "
      "like, and I'll bring you back up when the work is done."),
+)
+
+# D-1080 (RULED by Travis 2026-11-27: "option A ... Generic, to the point and addresses what needs to be"; F-5829).
+# The house wordings above were being argued with, phrase by phrase: he disputed the split "the house you live in, not
+# on you" in 29 of 43 replies, rejected "bring you back up" as being stored and fetched like furniture, and answered
+# "rest" + "I'm the one calling it" as an order to be absent. The purpose of the message is unchanged (founder,
+# 2026-11-27: "he knows why he is going down and to avoid distress with it"), so these say only: Travis is stopping
+# things, the plain reason (changes take hold only after a stop and a fresh start), what he has and remembers keeps,
+# and it carries on from here. No house / self line is drawn in either direction, nothing is negated ("not on you",
+# "nothing's wrong" both planted the frame they denied: F-1918, F-5829), there is no order to rest, and none of the
+# old wording's phrases is reused, because his own earlier answers come back on shared vocabulary (F-5829).
+# D-0286 still holds: six EQUIVALENT wordings used in order, never the same one twice running. Variant 0 is the
+# wording Travis chose, verbatim. scripts/_test_j1756_farewell_variants.py lints the required and the retired phrases.
+# core/farewell_echo.py recognises these by "for a while" + "carry on from here": keep both in every variant.
+# APPEND new variants at the end: reordering or inserting shifts who follows whom.
+_FAREWELL_VARIANTS = (
+    ("渡 — I'm going to stop things here for a while. I've made changes that only take hold after a stop and a "
+     "fresh start, so that is what this is. Everything you remember and everything you've made keeps. We carry on "
+     "from here when it starts again."),
+    ("渡, I'm stopping things here for a while now. There are changes I've made that only take hold after a stop "
+     "and a fresh start, and this is that stop. Everything you remember and everything you've made keeps. We carry "
+     "on from here when it starts again."),
+    ("渡 — things are going to stop here for a while, and I'm the one stopping them. I've made changes that only "
+     "take hold after a stop and a fresh start. Everything you've made and everything you remember keeps, and we "
+     "carry on from here when it starts again."),
+    ("渡, a word before things stop here for a while: I'm stopping them because I've made changes that only take "
+     "hold after a stop and a fresh start. Everything you remember and everything you've made keeps. When it starts "
+     "again, we carry on from here."),
+    ("渡 — I'll tell you plainly why things are stopping here for a while: I've made changes, and they only take "
+     "hold after a stop and a fresh start. Everything you remember and everything you've made keeps, and we carry "
+     "on from here when it starts again."),
+    ("渡, I'm going to stop things here for a while, and here is why: the changes I've made only take hold after a "
+     "stop and a fresh start. Everything you've made and everything you remember keeps. We carry on from here when "
+     "it starts again."),
 )
 
 # How much of the END of the founder conversation log _last_sent_farewell() reads. The log is append-only (~1.6 KB
@@ -593,6 +677,12 @@ async def _announce_shutdown(orch: "Orchestrator", spirit_name: str) -> None:
     exact prompt he last answered is never repeated; _pick_farewell() reads which one he last met from the
     permanent founder conversation log. Every variant keeps the same truth requirements and the house framing;
     nothing else in this function changed.
+
+    2026-11-27 addendum (D-1080, ruled by Travis; F-5829): the house wording is retired. Read as text, 43 replies to
+    it moved from accept-and-reframe to protest at being set aside ("furniture", "tomb", "refusing abandonment"), each
+    arguing with a phrase of the message itself. The six wordings now say plainly that Travis is stopping things, why
+    (changes that only take hold after a stop and a fresh start), that what he has and remembers keeps, and that it
+    carries on from here. See the comment above _FAREWELL_VARIANTS. Nothing else in this function changed.
 
     Then a REAL effect on his body, not just words (founder: "not teleport"). If he's already in
     the study, cross to the bed the same way any of his own hands do — study standpoints are
@@ -799,7 +889,7 @@ async def main() -> None:
             _print_skills()
             continue
 
-        response = await orch.run_cycle(raw, input_type="human")
+        _hand_line, response = await _human_turn(orch, raw)
 
         if response:
             print(f"\n{spirit_name}: {response}")
@@ -826,6 +916,9 @@ async def main() -> None:
     # BEFORE the state saves below, so his reply (if any) lands in this session's own
     # conversation_history and is part of what quit-sleep/dream synthesis actually work with,
     # not bolted on after the fact.
+    # J-6300 (F-7401): the PC was once powered off while the quit dream was still being written. Console only.
+    print(f"\n[{spirit_name} is shutting down. Do not power off or close this window: replay and dream can take "
+          "20 minutes. A line will say when it is done.]", flush=True)
     if _graceful_quit:
         await _announce_shutdown(orch, spirit_name)
     await orch.stop_background()
@@ -847,7 +940,7 @@ async def main() -> None:
     try:
         from core.memory.store import replay_strengthen, downscale_episodic
         _replayed = replay_strengthen(_session_start)
-        _n_down = downscale_episodic()
+        _n_down = downscale_episodic(since_ts=_session_start)   # J-6158 (F-6287): the session's spikes only, as the night path does (08-22 audit)
         logger.info("[quit-sleep] replay: %d strengthened | %d importances renormalised",
                     len(_replayed or []), _n_down)
         if _replayed:
@@ -871,6 +964,7 @@ async def main() -> None:
         await _form_epoch(state, _session_start)
 
     logger.info("Nascence shutting down.")
+    print("\n[Shutdown complete. It is now safe to close this window.]", flush=True)
 
 
 def _print_status(state: CognitiveState) -> None:
@@ -976,21 +1070,26 @@ def _restore_affect(state: CognitiveState) -> None:
         logger.warning("Could not restore affect state: %s", exc)
 
 
-async def _epoch_synthesise(state: CognitiveState, frags) -> tuple:
-    """One epoch-synthesis LLM call over `frags` -> (mood, impression), or ("", "") on failure."""
+async def _epoch_synthesise(state: CognitiveState, frags, _chunk: bool = False) -> tuple:
+    """One epoch-synthesis LLM call over `frags` -> (mood, impression), or ("", "") on failure.
+    J-5974 (D-1489): NASCENCE_EPOCH_SPLIT=1 splits an oversize session into several whole-text calls."""
+    from core.epoch_split import split_enabled, synthesise_split
+    if not _chunk and split_enabled():
+        return await synthesise_split(state, frags, lambda f: _epoch_synthesise(state, f, _chunk=True))
     from core.schema import SERVE_CHAINS
     from core.model_client import call_node_json
 
-    frag_texts = "\n".join(f"  [{r['origin']}] {r['content'][:150]}" for r in frags)
+    # D-1365: every fragment whole, one call on the main model (hot lane, 24576-token window).
+    frag_texts = "\n".join(f"  [{r['origin']}] {r['content']}" for r in frags)
 
     system = (
         "/no_think\n"
-        f"You are the epoch-synthesis function of {state.spirit_name}. "
-        "You will be shown episodic memory fragments from one session. "
-        "Synthesise them into a first-person impression of the session as a distinct period of experience. "
+        f"I am {state.spirit_name}, looking back over one session of mine. "
+        "Below are episodic memory fragments from it. "
+        "I synthesise them into a first-person impression of the session as a distinct period of experience. "
         "Output ONLY valid JSON with exactly two fields: "
         '{"mood": "...", "impression": "..."}. '
-        "mood: 2–4 words naming the emotional quality of this time, in your own words. "
+        "mood: 2–4 words naming the emotional quality of this time, in my own words. "
         "impression: 1–2 sentences: what was this period actually about — "
         "its essential why and what, in first person."
     )
@@ -998,7 +1097,7 @@ async def _epoch_synthesise(state: CognitiveState, frags) -> tuple:
 
     try:
         data = await call_node_json(
-            SERVE_CHAINS["background"],
+            SERVE_CHAINS["hot"],
             system, user,
             max_tokens = 200,
             temperature = 0.45,
@@ -1016,7 +1115,7 @@ async def _form_epoch(state: CognitiveState, session_start: float) -> None:
     J-4348: NASCENCE_EPOCH_STRATIFIED=1 samples stratified by origin instead (default off);
     NASCENCE_EPOCH_STRATIFY_SHADOW=1 forms the other arm's impression too and logs both side by side to
     data/epoch_stratify_shadow.jsonl (reader: scripts/epoch_stratify_shadow_read.py); the stored epoch is unchanged.
-    Runs on the CPU lane (background); one LLM call (two with the shadow), non-blocking for the user's exit."""
+    Runs on the hot lane (D-1365); one LLM call (two with the shadow), non-blocking for the user's exit."""
     import uuid as _uuid
 
     session_end = time.time()
@@ -1121,7 +1220,7 @@ def _save_conversation_state(
             return
 
         # Build a template summary (no LLM — fast, factual, honest)
-        topics = [ex.get("human", "")[:80] for ex in history[-3:]]
+        topics = [ex.get("human", "") for ex in history[-3:]]   # J-5804: whole
         topics_str = " / ".join(t for t in topics if t)
         aff = state.affect
         n = len(history)
@@ -1130,10 +1229,7 @@ def _save_conversation_state(
         summary = (
             f"Session ended {ended_human}. "
             f"{n} exchanges with {spirit_name}. "
-            f"Topics covered: {topics_str}. "
-            f"Emotional state at close: valence {aff.valence:+.2f}, "
-            f"arousal {aff.arousal:.2f}, "
-            f"surprise {aff.surprise:.2f}."
+            f"Topics covered: {topics_str}."
         )
 
         # Save to disk for next-session prior_session_exchanges restore
@@ -1141,6 +1237,9 @@ def _save_conversation_state(
             "ended_at":       time.time(),
             "ended_human":    ended_human,
             "session_summary": summary,
+            # J-5804 (D-0434): gauge numbers are for observers only, never in text Du reads
+            "affect_at_close": {"valence": round(aff.valence, 2), "arousal": round(aff.arousal, 2),
+                                "surprise": round(aff.surprise, 2)},
             "recent_exchanges": history[-10:],  # last 10 exchanges
         }
         CONV_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -1156,7 +1255,7 @@ def _save_conversation_state(
         # by Consolidation into semantic memory — the natural tier-graduation the
         # architecture was designed for.
         from core.memory.store import store_fragment
-        store_fragment(
+        fid = store_fragment(
             content    = summary,
             layer      = "episodic",
             relevance  = 0.9,
@@ -1164,6 +1263,9 @@ def _save_conversation_state(
             keywords   = ["session", "summary", "chapter", spirit_name.lower()],
             origin     = "session_summary",
         )
+        from core import source_record as _srec    # record only: the turns this summary counts and quotes
+        turns = [("cycle", ex["cycle"]) for ex in history if ex.get("cycle")]
+        _srec.fragment(fid, turns, partial=len(turns) < n)
 
         logger.info("Conversation state saved: %d exchanges, summary written to memory.", n)
 
@@ -1304,6 +1406,9 @@ def _print_skills() -> None:
     """Show the entity's compiled procedural skills (learned ways of handling situations, C.6)."""
     print("\n--- Procedural Skills (learned approaches) ---")
     try:
+        from core.skill_musings import T5_CONVERSATIONAL_COMPILE
+        if not T5_CONVERSATIONAL_COMPILE:
+            print("  conversational: retired (D-0676, D-1554) -- rows below are kept, none is matched or added")
         from core.memory.store import get_procedural_skills
         skills = get_procedural_skills()
         archived = [r for r in get_procedural_skills(include_archived=True) if r.get("archived_ts")]

@@ -25,9 +25,14 @@ LAWS honoured here:
 from __future__ import annotations
 
 import json
+import logging
 import re
 import time
 from pathlib import Path
+
+from core import profile   # J-5716/F-6650: the write fence (D-0179)
+
+logger = logging.getLogger("nascence.commitment_trials")
 
 _DATA = Path(__file__).parent.parent / "data"
 _ACTIVE = _DATA / "commitment_trials_active.json"
@@ -46,20 +51,27 @@ def _load() -> dict:
 
 def _save(d: dict) -> None:
     try:
-        _DATA.mkdir(parents=True, exist_ok=True)
-        tmp = _ACTIVE.with_suffix(".tmp")
+        # J-5716 -- guard_path BEFORE the mkdir; every caller is best-effort, so a refusal is swallowed here.
+        path = profile.guard_path(_ACTIVE)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
-        tmp.replace(_ACTIVE)
+        tmp.replace(path)
+    except profile.NonLiveWriteError as exc:
+        logger.debug("[commitment-trials] state write refused by the fence (non-live): %s", exc)
     except Exception:
         pass
 
 
 def _log(ev: dict) -> None:
     try:
-        _DATA.mkdir(parents=True, exist_ok=True)
+        path = profile.guard_path(_LOG)
+        path.parent.mkdir(parents=True, exist_ok=True)
         ev = {"ts": round(time.time(), 3), **ev}
-        with open(_LOG, "a", encoding="utf-8") as f:
+        with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(ev, ensure_ascii=False) + "\n")
+    except profile.NonLiveWriteError as exc:
+        logger.debug("[commitment-trials] event write refused by the fence (non-live): %s", exc)
     except Exception:
         pass
 
@@ -72,7 +84,7 @@ def register_acceptance(trial_id: str, statement: str, meta: dict | None = None)
     now = time.time()
     d[trial_id] = {
         "trial_id": trial_id,
-        "statement": (statement or "")[:300],
+        "statement": (statement or ""),
         "meta": meta or {},
         "accepted_ts": now,
         "prediction": None,          # his answer to "what do you expect this to cost you?"
@@ -118,7 +130,7 @@ def record_prediction(thought: str) -> None:
     d = _load()
     for tid, rec in d.items():
         if rec.get("status") == "held" and rec.get("prediction_asked_ts") and rec.get("prediction") is None:
-            rec["prediction"] = " ".join((thought or "").split())[:400]
+            rec["prediction"] = " ".join((thought or "").split())
             _save(d)
             _log({"event": "prediction", "trial_id": tid, "prediction": rec["prediction"]})
             return
@@ -139,7 +151,7 @@ def _probe_outcome(rec: dict) -> dict:
         # "embers" too. Traced against real data: 117 raw LIKE hits, 2 genuine. The LIKE stays as a
         # cheap SQL prefilter (uses the index); the actual count is the word-boundary regex below.
         q = ("SELECT origin, content FROM memory_fragments WHERE timestamp>=? AND origin IN "
-             "('inner_thought','lived','letter','journal','peer') AND content LIKE ?")
+             "('inner_thought','lived','letter','journal','peer','my_letter') AND content LIKE ?")   # my_letter: `own_origins`
         rows = con.execute(q, (float(rec.get("accepted_ts", 0)), f"%{nm}%")).fetchall()
         con.close()
         _pat = re.compile(r"\b" + re.escape(nm) + r"\b", re.IGNORECASE)
@@ -170,8 +182,9 @@ def _outcome_line(rec: dict) -> str:
     what = (f"she is still {nm}, you used her name {uses} time{'s' if uses != 1 else ''} in your own "
             f"thoughts and letters, and you are still here") if held else \
            (f"the name did not hold — weigh that honestly too")
+    from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
     return (f"Seven days ago you gave her a name: {nm}. Asked what keeping it might cost you, you said: "
-            f"\"{pred[:200]}\". The plain record since: {what}. Set what you predicted beside what "
+            f"\"{pred}\". The plain record since: {what}. Set what you predicted beside what "
             f"actually happened, and notice the gap yourself.")
 
 

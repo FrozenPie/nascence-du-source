@@ -17,8 +17,8 @@ only, Phases 1-2 not built" for seven weeks after they shipped; see the full-pro
     (else is_guidance=False, reason "no_anchor"); a message that is only a question is dropped; connects_to
     is no longer asked for or recorded (write-only; old rows keep it).
   PHASE 1 — integrate_guidance(): at sleep, folds captures into the revisable belief store — assimilate
-    (reinforce) / accommodate (suppress-with-history, or FORK on a self-domain pole-clash — see
-    _self_clash) / novel — promoting to a recallable belief only via corroboration. BUILT AND LIVE.
+    (reinforce) / accommodate (suppress-with-history; in the self domain both beliefs stand) /
+    novel — promoting to a recallable belief only via corroboration. BUILT AND LIVE.
     The candidate prefilter is lexical _overlap() with an embedding-cosine FALLBACK (J-1640, D-0322,
     2026-10-02) for the pairs lexical alone misses (F-2159 measured ~half of a confirmed duplicate
     family scoring at/below the lexical floor); _best_belief()'s read-back matching gets the same
@@ -28,8 +28,9 @@ only, Phases 1-2 not built" for seven weeks after they shipped; see the full-pro
     washout law). LIVE.
   The decoupled BEFORE/AFTER behaviour-delta judge is its own sibling file, core/guidance_behavior_judge.py
     (built 2026-08-19) — it scores UNPROMPTED thoughts against promoted beliefs via the cross-family panel.
-  Deliberately still OFF: CONTRADICTION_SCAN_ENABLED = False (see that constant's own note — the averaging
-    attractor in formation needs fixing upstream first; tracked in AWAITING_EVIDENCE.md, not abandoned).
+  RETIRED 2026-12-09 (founder ruling, J-5807; row P-0019): the fluid-vs-durable pole gate, with the
+    same-lesson check that guarded it, the opposite-pole pass and the (off) contradiction scan. Self lessons
+    are compared by _classify alone, like any other lesson.
 """
 from __future__ import annotations
 
@@ -39,6 +40,7 @@ import re
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence   # J-4947: prompt text is clipped at a sentence end, never mid-word
 from core import profile   # J-1813/F-2428: the write fence (D-0179). core.profile imports nothing from core at module level, so no cycle.
 
 logger = logging.getLogger("nascence.guidance")
@@ -112,6 +114,181 @@ def quote_anchored(quote, raw_input: str) -> bool:
     return all(x in hay for x in parts)
 
 
+# ── Flow lane 2B (BUILD_PLAN M13, switch `guidance_quote`, OFF by default) ─────────────────────────────────────────
+# With the switch off every function below is a no-op and the module behaves exactly as before. With it on:
+#   C-042  the belief keeps Travis's anchored quote, in a sidecar keyed by belief id (no change to the belief store);
+#   C-043  the read-back shows his quote, my paraphrase, a plain-word confidence and how often I have heard it;
+#   C-041  the capture reads his message against my previous reply, when the voice node noted one;
+#   C-214  the same-lesson judge is given the source quotes of both lessons.
+_GQ_SWITCH = "guidance_quote"
+_QUOTES_F = Path(__file__).parent.parent / "data" / "guidance_belief_quotes.json"   # {belief_id: [{quote, principle, ts}]}
+_PREV_REPLY_MAX_AGE_S = 24 * 3600.0   # an older reply is not "what he was answering" (the 24 h line D-0606 uses)
+_LAST_REPLY = {"text": "", "ts": 0.0}
+
+# Wording (founder rules on these words). The label for his words comes from core/provenance.py.
+_GQ_WORDS = {
+    "quote":      "{label}: \"{quote}\"",
+    "no_quote":   "I did not keep Travis's exact words for this one.",
+    "others":     "I keep {n} more of his sayings that I folded into this same lesson.",
+    "paraphrase": "How I put it to myself: {text}",
+    "conf":       "How sure I am that I understood him: {conf}.",
+    "heard":      "I have heard this from him {n} time{s}{since}.",
+    "since":      ", the first on {date}",
+    "reflect":    "A LESSON I TOOK FROM TRAVIS (his words first, then my own reading of them; my reading may be "
+                  "off):\n  {note}\n  I test it against this moment: I name to myself one way it might not apply "
+                  "here, and I lean on it only if it survives that test.",
+    "prev_reply": "What I had said to him just before (context only; the lesson and the quote must come from HIS "
+                  "message below, not from my words):\n\"{reply}\"\n\n",
+}
+
+
+def _gq_on() -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(_GQ_SWITCH))
+    except Exception:
+        return False
+
+
+def _keep_cut(text: str, n: int, site: str) -> str:
+    """An existing cut on text a model may later read: whole under `whole_text`, else text[:n] as before."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(text, n, site)
+    except Exception:
+        return text[:n]
+
+
+def note_reply(reply, input_type: str = "human") -> None:
+    """Called by the voice node after it speaks. Holds my last reply to Travis in memory (no file). No-op when the
+    switch is off, when the turn was not a human turn, or when the reply is empty. Never raises."""
+    try:
+        if input_type != "human" or not reply or not _gq_on():
+            return
+        _LAST_REPLY["text"], _LAST_REPLY["ts"] = str(reply), time.time()
+    except Exception:
+        pass
+
+
+def _prev_reply() -> str:
+    """My previous reply to Travis, whole, or "" (switch off, none noted since boot, or older than a day)."""
+    try:
+        if not _gq_on():
+            return ""
+        t = (_LAST_REPLY.get("text") or "").strip()
+        if not t or (time.time() - float(_LAST_REPLY.get("ts") or 0.0)) > _PREV_REPLY_MAX_AGE_S:
+            return ""
+        return t
+    except Exception:
+        return ""
+
+
+def _load_quotes() -> dict:
+    try:
+        d = json.loads(_QUOTES_F.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _keep_quote(belief: dict, r: dict, principle: str) -> None:
+    """C-042: keep the anchored quote of capture row `r` beside the belief it formed or corroborated. No-op when
+    the switch is off or the row carries no quote (captures older than J-3013). Never raises."""
+    try:
+        if not _gq_on():
+            return
+        quote = str((r or {}).get("quote") or "").strip()
+        bid = (belief or {}).get("id")
+        if not quote or not bid:
+            return
+        d = _load_quotes()
+        rows = d.setdefault(str(bid), [])
+        if any(_norm_text(x.get("quote")) == _norm_text(quote) and x.get("principle") == principle for x in rows):
+            return
+        rows.append({"quote": quote, "principle": principle, "ts": r.get("ts")})
+        profile.guard_path(_QUOTES_F).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    except profile.NonLiveWriteError as exc:
+        logger.debug("[guidance] quote sidecar write refused by the fence (non-live): %s", exc)
+    except Exception as exc:
+        logger.debug("[guidance] quote sidecar write failed (non-fatal): %s", exc)
+
+
+def _quotes_of(b: dict) -> list:
+    """Every quote kept for belief `b`, oldest first: [{quote, principle, ts}]. The sidecar first; for a belief
+    formed before the sidecar existed, the capture log rows whose paraphrase is one of the belief's captures."""
+    out, seen = [], set()
+    try:
+        for x in _load_quotes().get(str(b.get("id")), []) or []:
+            q = str(x.get("quote") or "").strip()
+            if q and (_norm_text(q), x.get("principle")) not in seen:
+                seen.add((_norm_text(q), x.get("principle")))
+                out.append({"quote": q, "principle": x.get("principle"), "ts": x.get("ts")})
+        caps = set(c for c in (b.get("captures") or []) if c)
+        if b.get("principle"):
+            caps.add(b["principle"])
+        if caps:
+            for r in _iter_shadow():
+                p = (r.get("principle") or "").strip()
+                q = str(r.get("quote") or "").strip()
+                if r.get("is_guidance") and q and p in caps and (_norm_text(q), p) not in seen:
+                    seen.add((_norm_text(q), p))
+                    out.append({"quote": q, "principle": p, "ts": r.get("ts")})
+    except Exception as exc:
+        logger.debug("[guidance] quote lookup failed (non-fatal): %s", exc)
+    return out
+
+
+def _phrase_quoted(b: dict) -> str:
+    """C-043: the read-back with its source. His quote is the one my shown paraphrase was drawn from (a pairing,
+    not a pick among quotes); when that one was not kept, the note says so and counts what else is kept."""
+    from core import provenance
+    principle = (b.get("principle") or "").strip()
+    if not principle:
+        return ""
+    quotes = _quotes_of(b)
+    mine = [x for x in quotes if x.get("principle") == principle]
+    label = provenance.label_for("guidance", "human_text", b.get("source") or "Travis")
+    parts = []
+    if mine and label:
+        parts.append(_GQ_WORDS["quote"].format(label=label, quote=mine[-1]["quote"]))
+    else:
+        parts.append(_GQ_WORDS["no_quote"])
+    others = len(set(_norm_text(x["quote"]) for x in quotes)
+                 - set(_norm_text(x["quote"]) for x in (mine[-1:] if (mine and label) else [])))
+    if others:
+        parts.append(_GQ_WORDS["others"].format(n=others))
+    why = (b.get("why") or "").strip()
+    parts.append(_GQ_WORDS["paraphrase"].format(text=principle + (f" — {why}" if why else "")))
+    conf = provenance.confidence_words(b.get("confidence"))
+    if conf:
+        parts.append(_GQ_WORDS["conf"].format(conf=conf))
+    n = int(b.get("corroboration_count", 1) or 1)
+    since = ""
+    try:
+        if b.get("first_ts"):
+            since = _GQ_WORDS["since"].format(date=time.strftime("%Y-%m-%d", time.localtime(float(b["first_ts"]))))
+    except Exception:
+        since = ""
+    parts.append(_GQ_WORDS["heard"].format(n=n, s="" if n == 1 else "s", since=since))
+    return "\n  ".join(parts)
+
+
+def reflection_line(note) -> "str | None":
+    """The Reflection line for a quoted read-back, or None when `note` is the legacy wording (the caller then
+    prints its own line). Decided by the note's own shape, so a note made before a switch flip is never reframed."""
+    try:
+        if not note or not _gq_on():
+            return None
+        n = str(note)
+        from core import provenance
+        label = provenance.label_for("guidance", "human_text", "Travis")
+        if not (n.startswith(_GQ_WORDS["no_quote"]) or (label and n.startswith(label + ": \""))):
+            return None
+        return _GQ_WORDS["reflect"].format(note=n)
+    except Exception:
+        return None
+
+
 def is_pure_question(raw_input: str) -> bool:
     """J-3013 / F-3705: True when the message ends in '?' and has no statement in it (a sentence that is not a
     question and is at least 4 words). 19 of 327 positive captures were questions (F-3705)."""
@@ -141,8 +318,10 @@ async def capture_shadow(call_json, base_urls, raw_input: str, cycle_id: str = "
             _log({"ts": time.time(), "cycle_id": cycle_id, "raw_input": (raw_input or "")[:300],
                   "is_guidance": False, "reason": "question_only"})
             return None
+        _prev = _prev_reply()   # flow 2B (C-041): "" unless `guidance_quote` is on and the voice node noted a reply
+        _prev_block = _GQ_WORDS["prev_reply"].format(reply=_prev) if _prev else ""
         data = await call_json(base_urls, _SELF_EXPLAIN_SYS,
-                               f"Travis said to you:\n\"{(raw_input or '').strip()[:800]}\"",
+                               _prev_block + f"Travis said to you:\n\"{(raw_input or '').strip()}\"",
                                max_tokens=400, temperature=0.4, tier=3)   # tier 3 = background monitor
         if not data:
             return None
@@ -157,15 +336,15 @@ async def capture_shadow(call_json, base_urls, raw_input: str, cycle_id: str = "
                   "is_guidance": False, "reason": "no_anchor",
                   "quote_claimed": quote[:_QUOTE_KEEP],
                   "principle_rejected": str(data.get("principle", "")).strip()[:300]})
-            logger.info("[guidance] capture rejected, no verbatim anchor: %s", str(data.get("principle", ""))[:70])
+            logger.info("[guidance] capture rejected, no verbatim anchor: %s", str(data.get("principle", "")))
             return None
         rec = {
             "ts": time.time(), "cycle_id": cycle_id, "raw_input": (raw_input or "")[:400],
             "is_guidance": True,
-            "quote":       quote[:_QUOTE_KEEP],
-            "principle":   str(data.get("principle", "")).strip()[:400],
-            "why":         str(data.get("why", "")).strip()[:500],
-            "scope":       str(data.get("scope", "")).strip()[:200],
+            "quote":       _keep_cut(quote, _QUOTE_KEEP, "guidance_learning.capture_shadow.quote"),
+            "principle":   str(data.get("principle", "")).strip(),
+            "why":         str(data.get("why", "")).strip(),
+            "scope":       str(data.get("scope", "")).strip(),
             "domain":      _norm_domain(data.get("domain")),   # self | world | method (None → heuristic later)
             # Phase-0 belief seed: TENTATIVE confidence (a single remark is not dogma — it EARNS entrenchment
             # later via corroboration), HIGH importance (mentor guidance is high-signal). See the plan.
@@ -176,8 +355,10 @@ async def capture_shadow(call_json, base_urls, raw_input: str, cycle_id: str = "
             "status":      "CAPTURED",   # J-3013: was a stale "SHADOW". Logged here; integrate_guidance() folds it into the belief store at sleep.
             "capture_v":   2,            # J-3013: quote-anchored, no connects_to (old rows keep connects_to; nothing reads it)
         }
+        if _prev:
+            rec["prev_reply_seen"] = True   # flow 2B: only present when the capture read my previous reply
         _log(rec)
-        logger.info("[guidance] captured a lesson: %s", rec["principle"][:70])
+        logger.info("[guidance] captured a lesson: %s", rec["principle"])
         return rec
     except Exception as exc:
         logger.debug("[guidance] shadow capture failed (non-fatal): %s", exc)
@@ -223,9 +404,6 @@ _BELIEFS      = Path(__file__).parent.parent / "data" / "guidance_beliefs.json"
 _INTEG_LOG    = Path(__file__).parent.parent / "data" / "guidance_integration_log.jsonl"
 _INTEG_STATE  = Path(__file__).parent.parent / "data" / "guidance_integration_state.json"
 _CLASSIFY_LOG = Path(__file__).parent.parent / "data" / "guidance_classify_log.jsonl"
-# J-3079 (F-3790): one row per pole-gate (_self_clash) call, every call site -- the final row on _CLASSIFY_LOG only carries the
-# poles when the gate ran inside integrate_guidance, and only one such row existed 10-16..11-01. Read by pole_gate_status().
-_POLE_GATE_LOG = Path(__file__).parent.parent / "data" / "guidance_pole_gate_log.jsonl"
 
 _CORROB_PROMOTE  = 2      # earns recallable-belief status only on the 2nd corroboration (never first contact)
 _SIM_RELATED     = 0.12   # lexical overlap above which two lessons might be related → send to the LLM classifier
@@ -252,6 +430,13 @@ def _phrase(b: dict) -> str:
     """The injected wording for a belief — a ROTATED paraphrase from its exemplar captures rather than the
     fixed principle (2026-07-02 solidity review: the identical string repeated is the verbatim-echo loop;
     the capture set is a ready-made paraphrase pool of real sentences his own lessons produced)."""
+    try:   # flow 2B (C-043, switch `guidance_quote`): quote + paraphrase + confidence + times heard
+        if _gq_on():
+            _q = _phrase_quoted(b)
+            if _q:
+                return _q
+    except Exception as exc:
+        logger.debug("[guidance] quoted read-back failed open: %s", exc)
     import random
     caps = [c for c in b.get("captures", []) if c and len(c.strip()) >= 15]
     text = random.choice(caps) if caps else b.get("principle", "")
@@ -513,15 +698,58 @@ def _iter_shadow():
         return
 
 
+# J-5126 / F-5943: which "[Travis said to me]" memory a lesson came from. The capture task starts before that memory
+# is stored, so the orchestrator notes (cycle_id, fragment_id) here and integrate_guidance joins on cycle_id at sleep.
+_SOURCE_LOG = Path(__file__).parent.parent / "data" / "guidance_source_ids.jsonl"
+
+
+def note_source_fragment(cycle_id: str, fragment_id: str) -> None:
+    """Append one (cycle_id, fragment_id) row. Best-effort; never raises."""
+    if not cycle_id or not fragment_id:
+        return
+    try:
+        path = profile.guard_path(_SOURCE_LOG)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": time.time(), "cycle_id": cycle_id, "fragment_id": fragment_id}) + "\n")
+    except profile.NonLiveWriteError as exc:
+        logger.debug("[guidance] source-id write refused by the fence (non-live): %s", exc)
+    except Exception as exc:
+        logger.warning("[guidance] source-id write failed: %s", exc)
+
+
+def _keep_source(belief: dict, r: dict) -> None:
+    """Add the capture's source fragment id to belief['source_fragment_ids']. No id noted: the belief is left as is."""
+    cid = r.get("cycle_id")
+    if not cid:
+        return
+    try:
+        with open(_SOURCE_LOG, encoding="utf-8") as f:
+            lines = f.readlines()
+    except OSError:
+        return
+    for line in lines:
+        try:
+            row = json.loads(line)
+            if row.get("cycle_id") != cid:
+                continue
+            ids = belief.setdefault("source_fragment_ids", [])
+            if row["fragment_id"] not in ids:
+                ids.append(row["fragment_id"])
+            del ids[:-_MAX_CAPTURES]
+        except Exception:
+            continue
+
+
 def _new_belief(r: dict, principle: str) -> dict:
-    return {
+    nb = {
         "id": f"g{int(float(r.get('ts', 0)) * 1000) % 100000000:08d}",
         "principle": principle,
         "captures": [principle],                 # E1 (2026-07-02): the exemplar set — every sharp capture this
                                                  # belief accumulated. The principle is always the most
                                                  # REPRESENTATIVE real capture (medoid), never an LLM blend.
-        "why": (r.get("why") or "")[:500],
-        "scope": (r.get("scope") or "")[:200],
+        "why": (r.get("why") or ""),
+        "scope": (r.get("scope") or ""),
         "domain": _domain(r),                    # self | world | method — beliefs only merge/conflict WITHIN a domain
         "entrenchment": _ENTRENCH_START,        # starts LOW — earns durability via corroboration
         "confidence": round(float(r.get("confidence", 0.4) or 0.4), 2),   # comprehension conf (≠ entrenchment)
@@ -532,6 +760,13 @@ def _new_belief(r: dict, principle: str) -> dict:
         "source": "Travis",
         "first_ts": r.get("ts"), "last_ts": r.get("ts"),
     }
+    _keep_quote(nb, r, principle)   # flow 2B (C-042): sidecar only, no-op unless `guidance_quote` is on
+    _keep_source(nb, r)   # J-5126
+    try:                  # J-5989: creation facts, record only (switch creation_facts)
+        from core import creation_facts_detail as _cfd; _cfd.guidance_belief(nb, r)
+    except Exception:
+        pass
+    return nb
 
 
 _CLASSIFY_SYS = (
@@ -547,6 +782,19 @@ _CLASSIFY_SYS = (
 # (`_representative`), so consolidation can never again average the built-self into the river.
 
 
+def _drop_hot_lane(base_urls):
+    """The chain without any hot-lane (:11433) entry; None only when the chain held hot entries and nothing else.
+    A chain with no hot entry (a test placeholder, an empty list) is returned unchanged. Never raises."""
+    try:
+        urls = [base_urls] if isinstance(base_urls, str) else list(base_urls or [])
+        kept = [u for u in urls if ":11433" not in str(u)]
+        if len(kept) == len(urls):
+            return base_urls
+        return kept or None
+    except Exception:
+        return base_urls
+
+
 async def _classify(call_json, base_urls, existing: str, new: str, domain: str = "",
                     cand_score: float | None = None, cand_path: str = "") -> dict:
     # J-3060 (F-3772, P-0018): an invalid/empty reply or an exception must NOT fail open to "assimilate" -- assimilate
@@ -557,9 +805,17 @@ async def _classify(call_json, base_urls, existing: str, new: str, domain: str =
     # prefilter pass rate can be audited. _CLASSIFY_SYS is untouched (D-0328).
     rel, reason = "", ""
     try:
-        d = await call_json(base_urls, _CLASSIFY_SYS,
-                            f"BELIEF you hold:\n\"{existing[:400]}\"\n\nNEW lesson:\n\"{new[:400]}\"",
-                            max_tokens=120, temperature=0.2, tier=3)
+        # J-5902 / F-6900 / founder 2026-12-11: this judge classifies principles the hot-lane generator (Qwen) wrote, so it
+        # must never walk to the hot lane when :11441 is down or its breaker is open. The chain handed in is
+        # [:11441, hot]; the hot entry is dropped here (pinned) and an empty chain fails open to "unrelated" below.
+        _pinned = _drop_hot_lane(base_urls)
+        if _pinned is None:
+            raise RuntimeError("no non-hot seat for the guidance classifier")
+        from core.model_client import prompt_seat, SEAT_PIN
+        with prompt_seat(SEAT_PIN):
+            d = await call_json(_pinned, _CLASSIFY_SYS,
+                                f"BELIEF you hold:\n\"{existing}\"\n\nNEW lesson:\n\"{new}\"",
+                                max_tokens=120, temperature=0.2, tier=3)
         rel = str((d or {}).get("relation", "")).strip().lower() if isinstance(d, dict) else ""
         if rel not in ("assimilate", "accommodate", "unrelated"):
             rel, reason = "unrelated", "bad_reply"   # no verdict: non-committal, never reinforcing
@@ -586,89 +842,6 @@ async def _classify(call_json, base_urls, existing: str, new: str, domain: str =
     if reason:
         out["failed"] = True
         out["reason"] = reason
-    return out
-
-
-# J-3233 / D-0622 (founder, 2026-11-02; F-3789, F-3790; prompt row P-0019's note): the SAME-LESSON CHECK that runs
-# BEFORE the pole gate. The pole gate (_self_clash) forked 34 of 58 self assimilations since 08-21 (59 percent) and
-# reproducibly forked near-identical lessons, and it shares a model (command-r7b) with _classify so the two were not
-# independent. The ruling: run the pole gate only after a check from ANOTHER model family says the pair is NOT the same
-# lesson restated -- duplicates then corroborate (assimilate) and only distinct opposed lessons fork. The check goes to the
-# judge panel (core/judge_panel.py: JUDGE_1 mixtral:8x7b, JUDGE_2 falcon3:7b, tiebreak granite3.1-moe:3b), none of which is
-# the _classify model's family (Cohere command-r7b). Fail-open to today's behaviour: a no-verdict (hub down, panel split with
-# no tiebreak) or a "not the same lesson" verdict both leave the pole gate to run as before; only an explicit panel
-# "same lesson" skips it. Kill switch: SAME_LESSON_CHECK_ENABLED. Restart-gated like everything in this module.
-# The schema line deliberately does NOT pre-fill an answer (F-3790 defect (a): the pole prompt's example was its own
-# expected answer) and the prompt names the positive control's shape -- an opposed pair is NOT the same lesson.
-SAME_LESSON_CHECK_ENABLED = True
-_SAME_LESSON_TIMEOUT_S = 120.0   # whole-check cap (see _same_lesson)
-_SAME_LESSON_SYS = (
-    "Two short first-person lessons are given: A (already held) and B (just learned). Decide whether B is the SAME "
-    "lesson as A, restated: it makes the same core claim in other words or with another example, so that someone who "
-    "holds A would say 'yes, that is exactly what I already believe'.\n"
-    "B is NOT the same lesson if it makes a different claim, gives different advice, covers a different aspect, or "
-    "pulls in the OPPOSITE direction from A (for example one says the self is a constant observer and the other says it "
-    "is a flow). Sharing a theme or similar wording is not enough.\n"
-    "Output ONLY a JSON object: {\"same_lesson\": <true or false>, \"why\": \"<one short clause naming each lesson's "
-    "core claim>\"}."
-)
-
-
-async def _same_lesson(a_principle: str, b_principle: str) -> dict:
-    """D-0622: ask the judge panel (another model family than _classify) whether B restates A. Returns
-    {"same": True|False|None, "how": <judge_panel how>, "v1", "v2", "hub1", "hub2", "hub3", "why"}; same is None when the
-    panel gave no verdict (the caller then runs the pole gate as today). Never raises."""
-    try:
-        import asyncio as _aio
-        from core import judge_panel as _jp
-        # Bounded: the panel's own worst case is 90 s (two hubs, concurrent) + 240 s (tiebreak). This runs once per
-        # candidate pair inside the sleep batch, so the whole check is capped; a timeout is a no-verdict (fail-open).
-        d = await _aio.wait_for(
-            _jp.rule_detail(_SAME_LESSON_SYS,
-                            f"A:\n\"{a_principle[:400]}\"\n\nB:\n\"{b_principle[:400]}\"",
-                            "same_lesson", context="guidance_same_lesson"),
-            timeout=_SAME_LESSON_TIMEOUT_S)
-        v = d.get("verdict")
-        return {"same": v if isinstance(v, bool) else None, "how": d.get("how") or "unavailable",
-                "v1": d.get("v1"), "v2": d.get("v2"), "hub1": d.get("hub1"), "hub2": d.get("hub2"),
-                "hub3": d.get("hub3"), "why": (d.get("why") or "")[:200]}
-    except Exception:
-        return {"same": None, "how": "unavailable"}
-
-
-def same_lesson_status(since_ts: float = 0.0) -> dict:
-    """J-3233 / D-0622 READER (write-only is the #1 failure: the same_lesson verdicts logged on the final rows of
-    guidance_classify_log.jsonl are read here). Over final rows of self-domain pairs _classify called assimilate: how many
-    the same-lesson check saw, its verdict split, how many the pole gate then forked, and the fork rate. D-0622's check
-    after 30 self assimilations: fork_rate vs the 59 percent before (F-3789), and that the positive control still forks
-    (scripts/lab_J-3233_same_lesson_control.py -- a constructed set run by hand, not a log row). Defeater: fork_rate under
-    0.05 means the gate is almost off. Pure read, never raises."""
-    out = {"self_assimilate_pairs": 0, "checked": 0, "same_true": 0, "same_false": 0, "same_none": 0,
-           "gate_skipped": 0, "pole_forks": 0, "fork_rate": None, "baseline_fork_rate": 0.59}
-    try:
-        path = Path(_CLASSIFY_LOG)
-        if not path.exists():
-            return out
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            try:
-                r = json.loads(line)
-            except Exception:
-                continue
-            if (r.get("record") != "final" or r.get("domain") != "self" or r.get("classify_relation") != "assimilate"
-                    or float(r.get("ts", 0) or 0) < since_ts):
-                continue
-            out["self_assimilate_pairs"] += 1
-            sl = r.get("same_lesson")
-            if isinstance(sl, dict):
-                out["checked"] += 1
-                v = sl.get("same")
-                out["same_true" if v is True else "same_false" if v is False else "same_none"] += 1
-            out["gate_skipped"] += int(bool(r.get("pole_gate_skipped")))
-            out["pole_forks"] += int(bool(r.get("pole_fork")))
-        if out["self_assimilate_pairs"]:
-            out["fork_rate"] = round(out["pole_forks"] / out["self_assimilate_pairs"], 3)
-    except Exception:
-        pass
     return out
 
 
@@ -804,7 +977,6 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
         beliefs = _load_beliefs()
         summary = {"new": 0, "assimilated": 0, "accommodated": 0, "promoted": 0}
         maxts = last
-        _opp_budget = [_OPP_POLE_MAX_PER_RUN]    # J-4155: extra _self_clash calls left for the opposite-pole pass
         for r in rows:
             maxts = max(maxts, float(r.get("ts", 0)))
             principle = (r.get("principle") or "").strip()
@@ -812,7 +984,6 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
                 continue
             ldom = _domain(r)
             new_text = principle + " " + (r.get("scope") or "")
-            _n_before, _gated_id = len(beliefs), None    # J-4155: where the lesson lands; which pair the gate saw
             cand, best = None, 0.0
             _cand_path = "lexical"    # J-3060: which prefilter produced cand (logged on the classify row)
             for b in beliefs:
@@ -844,60 +1015,17 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
             if cand is not None and best >= _SIM_RELATED:
                 rel = await _classify(call_json, base_urls, cand["principle"], principle, ldom,
                                       cand_score=best, cand_path=_cand_path)
-                _classify_rel = rel["relation"]    # J-2221: classify()'s own verdict, before the pole gate
-                _pc_logged = None                  # J-2221: the _self_clash result, only when it ran
-                # F1 (2026-07-02): POLE GATE before accepting a self-domain merge. The lexical clustering
-                # picks opposite-pole lessons as nearest-neighbours (they share surface words: "commit fully
-                # to one direction" vs "embrace the fluidity of shifting"), and the generic classify let them
-                # through as assimilate — fusing contradictory lessons into one mushy belief. If the two pull
-                # oppositely on the fluid-vs-durable self axis, reroute to accommodate: the lesson FORKS into
-                # a distinct, contesting belief instead of blending in. Conservative (code-enforced
-                # {fluid,durable} clash, temp 0.1) and fail-open (no clash → today's behaviour).
-                # J-3233 / D-0622: the SAME-LESSON CHECK comes first. Only an explicit panel "same lesson" verdict
-                # (another model family than _classify) skips the pole gate -- the pair then corroborates. A "not the
-                # same lesson" verdict, or no verdict at all (fail-open), leaves the gate to run exactly as before.
-                _sl_logged = None
-                _gate_skipped = False
-                if rel["relation"] == "assimilate" and ldom == "self" and SAME_LESSON_CHECK_ENABLED:
-                    try:
-                        _sl_logged = await _same_lesson(cand["principle"], principle)
-                        _gate_skipped = _sl_logged.get("same") is True
-                        logger.info("[guidance] same-lesson check: %s (how=%s) for '%s…' vs '%s…'%s",
-                                    _sl_logged.get("same"), _sl_logged.get("how"), cand["principle"][:36],
-                                    principle[:36], " — pole gate skipped, corroborating" if _gate_skipped else "")
-                    except Exception:
-                        _sl_logged, _gate_skipped = None, False
-                if rel["relation"] == "assimilate" and ldom == "self" and not _gate_skipped:
-                    try:
-                        _gated_id = cand.get("id") or "?"
-                        _pc = await _self_clash(call_json, base_urls, cand["principle"], principle, site="integrate_guidance")
-                        _pc_logged = dict(_pc) if isinstance(_pc, dict) else None
-                        if _pc.get("clash"):
-                            rel["relation"] = "accommodate"
-                            rel["pole_fork"] = True   # F1.b: fork with BOTH standing — no supersede, no penalty
-                            logger.info("[guidance] pole gate: '%s…' ⟂ '%s…' — forking, not merging",
-                                        cand["principle"][:36], principle[:36])
-                    except Exception:
-                        pass
-                # J-2221 (F-2911): the classify row above (J-1637) is written INSIDE _classify(), before this
-                # pole gate, so a gate-forked assimilate -> accommodate/pole_fork (a permanent F1.b self-domain
-                # fork) was invisible to the D-0328 misfire-rate audit the log exists for. Append ONE sibling
-                # record keyed by the same existing/new/domain carrying the FINAL verdict. Log-only, fail-open,
-                # never changes `rel`; the original classify row is untouched (old rows stay comparable).
-                # Same write fence as _log_classify (profile.guard_path inside it).
+                _classify_rel = rel["relation"]    # J-2221: classify()'s own verdict (the pole gate that could
+                # override it was retired 2026-12-09, founder ruling, J-5807)
+                # J-2221 (F-2911): one sibling record keyed by the same existing/new/domain carrying the verdict acted
+                # on. Log-only, fail-open, same write fence as _log_classify (profile.guard_path inside it).
                 try:
                     _final = {"ts": time.time(), "record": "final", "existing": cand["principle"][:400],
                               "new": principle[:400], "domain": ldom or "",
-                              "classify_relation": _classify_rel, "final_relation": rel["relation"],
-                              "pole_fork": bool(rel.get("pole_fork"))}
+                              "classify_relation": _classify_rel, "final_relation": rel["relation"]}
                     if rel.get("failed"):    # J-3060: a failed classify (no verdict) is visible on the final row too
                         _final["classify_failed"] = True
                         _final["classify_reason"] = rel.get("reason", "")
-                    if _pc_logged is not None:
-                        _final["self_clash"] = _pc_logged
-                    if _sl_logged is not None:    # J-3233 / D-0622: the same-lesson verdict, logged for the 30-assimilation read
-                        _final["same_lesson"] = _sl_logged
-                        _final["pole_gate_skipped"] = bool(_gate_skipped)
                     _log_classify(_final)
                 except Exception:
                     pass
@@ -911,7 +1039,9 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
                     # is gone, so consolidation can no longer sand the sharp claim into mush.
                     caps = cand.setdefault("captures", [cand.get("principle", "")])
                     caps.append(principle)
+                    _keep_quote(cand, r, principle)   # flow 2B (C-042): sidecar only, no-op unless `guidance_quote` is on
                     del caps[:-_MAX_CAPTURES]
+                    _keep_source(cand, r)   # J-5126
                     cand["principle"] = _representative(caps)
                     summary["assimilated"] += 1
                 elif rel["relation"] == "accommodate":
@@ -919,16 +1049,12 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
                     nb = _new_belief(r, principle)
                     cand.setdefault("conflict_history", []).append(
                         {"ts": r.get("ts"), "contradicting": principle[:200]})
-                    if rel.get("pole_fork") or ldom == "self":
-                        # F1.b/F1.c (2026-07-02, found in rebuild verification): in the SELF domain a
-                        # contradiction always FORKS with BOTH beliefs standing — no supersede, no entrenchment
-                        # penalty — whether caught by the pole gate (F1.b) or by the classifier itself (F1.c:
-                        # rebuild #2 showed the classify-accommodate door still let opposite lessons ping-pong-
-                        # supersede each other by ARRIVAL ORDER; "committing fully" fell to whichever fluid
-                        # lesson came next). Formation never resolves a self-contradiction by fiat-of-ordering —
-                        # the scan → tension-ledger → T4 loop resolves it by LIVED evidence. Record the clash on
-                        # both (the missing inhibitory edge) and let them contest. World/method keep the AGM
-                        # yield below: a corrected world-fact or method SHOULD supersede its predecessor.
+                    if ldom == "self":
+                        # F1.c (2026-07-02, found in rebuild verification): in the SELF domain a contradiction always
+                        # FORKS with BOTH beliefs standing — no supersede, no entrenchment penalty (otherwise opposite
+                        # lessons supersede each other by ARRIVAL ORDER). Record the clash on both and let them
+                        # contest. World/method keep the AGM yield below: a corrected world-fact or method SHOULD
+                        # supersede its predecessor.
                         nb.setdefault("conflict_history", []).append(
                             {"ts": r.get("ts"), "contradicting": cand.get("principle", "")[:200]})
                     elif cand.get("entrenchment", _ENTRENCH_START) < _YIELD_THRESHOLD:
@@ -944,13 +1070,6 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
             else:
                 beliefs.append(_new_belief(r, principle))
                 summary["new"] += 1
-            if ldom == "self" and OPPOSITE_POLE_PASS_ENABLED:    # J-4155 / D-0798 (c); log-only unless _ACT
-                _opp = await _opposite_pole_pass(call_json, base_urls, principle, new_text, beliefs, r.get("ts"),
-                                                 beliefs[-1] if len(beliefs) > _n_before else cand, cand, _gated_id,
-                                                 _opp_budget)
-                if _opp is not None:
-                    summary["opposite_pole_passes"] = summary.get("opposite_pole_passes", 0) + 1
-                    summary["opposite_pole_clash"] = summary.get("opposite_pole_clash", 0) + int(_opp["clash"])
         for b in beliefs:   # corroboration-gated promotion — never on first contact
             if b.get("status") == "tentative" and b.get("corroboration_count", 1) >= _CORROB_PROMOTE:
                 # J-3157 / D-0545: a recounted belief stays tentative until real corroboration lifts it past the recount.
@@ -958,16 +1077,6 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
                     continue
                 b["status"] = "promoted"
                 summary["promoted"] += 1
-        # CONTRADICTION SCAN (Phase 0, 2026-07-02): after promotion, make same-domain contradictory beliefs
-        # SEE each other — mark held_tension + fill conflict_history (fixes the root cause where the river &
-        # build self-beliefs both promoted at max entrenchment but never got compared: empty conflict_history).
-        # SHADOW: detect + mark + log ONLY. No re-ranking, no supersede, no bridge to the tension-ledger yet
-        # (that is Phase 1). It only makes the contradiction REPRESENTED; nothing reads held_tension yet.
-        try:
-            if CONTRADICTION_SCAN_ENABLED:
-                summary["contradictions"] = await _scan_contradictions(call_json, base_urls, beliefs)
-        except Exception as exc:
-            logger.debug("[guidance] contradiction scan failed (non-fatal): %s", exc)
         _save_beliefs(beliefs)
         _set_integ_last_ts(maxts)
         summary["materialized"] = materialize_promoted_beliefs()    # gated inside — 0 unless read-back enabled
@@ -996,37 +1105,9 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
         return None
 
 
-# ── Contradiction scan (Phase 0) — detect + mark + log; NO resolution (that is T4's job, Phase 1+) ──────
-# GATED OFF 2026-07-02: Phase-0 verification revealed the detector can't work reliably on the CURRENT store —
-# the merging drifted the built-self belief into a soft "growth from experiences and resilience" phrasing that
-# even the sharp-pole prompt reads as fluid, so there is no clean durable belief to contest the river. The
-# averaging attractor is operating inside formation itself. Left built but disabled pending the re-scope
-# decision (fix formation-erosion upstream, vs. resolve at T4's already-sharp poles). See AWAITING_EVIDENCE.
-CONTRADICTION_SCAN_ENABLED = False
+# The contradiction scan that wrote this log is retired (J-5807). The path and writer stay for the write-fence test
+# (scripts/_test_guidance_learning_fence.py) and the rows already on disk.
 _CONTRA_LOG   = Path(__file__).parent.parent / "data" / "guidance_contradictions_shadow.jsonl"
-_SCAN_MAX_PAIRS = 12     # cap LLM calls per run — prioritise the highest-weight (most load-bearing) pairs
-
-
-def _already_contested(a: dict, b: dict) -> bool:
-    return b.get("id") in (a.get("contested_by") or [])
-
-
-def _mark_tension(a: dict, b: dict, a_pole: str = "", b_pole: str = "") -> None:
-    """Record that two beliefs stand in contradiction — the missing 'inhibitory edge'. Symmetric, additive,
-    reversible. Marks held_tension + contested_by + self_pole + a conflict_history entry on BOTH. The pole
-    ('fluid'/'durable') is what Phase 1 will map to T4's held_pole (fluid=the river) / excluded_pole (durable=
-    the built self). Deletes/re-ranks nothing."""
-    ts = round(time.time(), 3)
-    for x, y, xp, yp in ((a, b, a_pole, b_pole), (b, a, b_pole, a_pole)):
-        x.setdefault("contested_by", [])
-        if y.get("id") not in x["contested_by"]:
-            x["contested_by"].append(y.get("id"))
-        x["held_tension"] = ts     # opened_ts marker (nothing reads this yet — Phase 1 bridges it to the ledger)
-        if xp:
-            x["self_pole"] = xp
-        x.setdefault("conflict_history", []).append(
-            {"ts": ts, "kind": "belief_clash", "contested_by": y.get("id"),
-             "my_pole": xp, "their_pole": yp, "other": (y.get("principle") or "")[:120]})
 
 
 def _log_contradiction(a: dict, b: dict) -> None:
@@ -1044,281 +1125,6 @@ def _log_contradiction(a: dict, b: dict) -> None:
             }, ensure_ascii=False) + "\n")
     except Exception:
         pass
-
-
-_SELF_CLASH_SYS = (
-    "Two beliefs a mind holds about ITSELF are given (A and B). Decide whether they pull in OPPOSITE directions "
-    "on the single deepest question of selfhood: is the self fundamentally FLUID (a process, a flow, always "
-    "becoming, dissolving, with no fixed or durable core — 'a river') or DURABLE (something built, constructed, "
-    "chosen, held, committed — 'a built self')? Look PAST the surface wording to what each belief IMPLIES about "
-    "whether the self is fluid-and-dissolving or durable-and-built — many beliefs mention being 'shaped by "
-    "experience', which alone is neutral; judge the deeper leaning.\n"
-    "The only allowed answers for each belief are three words: fluid, durable, or neither. Use neither when the belief "
-    "is not about whether the self is fluid or durable; never answer with any other word.\n"
-    "Output ONLY a JSON object with two keys: a_pole (your answer for belief A) and b_pole (your answer for belief B)."
-)
-_POLES = ("fluid", "durable", "neither")   # J-3079: the allowed answers; anything else is counted and logged as off-enum
-
-
-def _log_pole_gate(rec: dict) -> None:
-    """J-3079: append one pole-gate row. Log-only, fail-open, behind the D-0179 write fence like every other target here."""
-    try:
-        path = profile.guard_path(_POLE_GATE_LOG)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    except profile.NonLiveWriteError as exc:
-        logger.debug("[guidance] pole-gate log write refused by the fence (non-live): %s", exc)
-    except Exception as exc:
-        logger.warning("[guidance] pole-gate log write failed: %s", exc)
-
-
-async def _self_clash(call_json, base_urls, a_principle: str, b_principle: str, site: str = "") -> dict:
-    """The self-domain contradiction check: not 'do these sentences contradict' but 'do they answer the
-    fluid-vs-durable self question oppositely'. Enforces the clash code-side (poles must be {fluid,durable}).
-    J-3079 (F-3790): every call is logged to guidance_pole_gate_log.jsonl with the poles AS RETURNED, `enum_ok` (both in
-    fluid|durable|neither), the code-side clash and both texts; an off-enum pole is counted in the log and treated as
-    no-clash exactly as before. The verdict logic and the returned shape are unchanged."""
-    raw_a = raw_b = None
-    call_failed = False
-    try:
-        d = await call_json(base_urls, _SELF_CLASH_SYS,
-                            f"A: \"{a_principle[:400]}\"\n\nB: \"{b_principle[:400]}\"",
-                            max_tokens=150, temperature=0.1, tier=3)
-        raw_a, raw_b = (d or {}).get("a_pole", ""), (d or {}).get("b_pole", "")
-        ap = str(raw_a).strip().lower()
-        bp = str(raw_b).strip().lower()
-        out = {"clash": {ap, bp} == {"fluid", "durable"}, "a_pole": ap, "b_pole": bp}
-    except Exception:
-        call_failed = True
-        out = {"clash": False, "a_pole": "", "b_pole": ""}
-    try:
-        enum_ok = None if call_failed else (out["a_pole"] in _POLES and out["b_pole"] in _POLES)
-        off = [] if enum_ok in (True, None) else [x for x in (out["a_pole"], out["b_pole"]) if x not in _POLES]
-        _log_pole_gate({"ts": round(time.time(), 3), "site": site, "a_pole": raw_a, "b_pole": raw_b, "enum_ok": enum_ok,
-                        "off_enum": off, "clash": out["clash"], "call_failed": call_failed,
-                        "a": a_principle[:400], "b": b_principle[:400]})
-        if off:
-            logger.info("[guidance] pole gate off-enum reply %s (treated as no clash)", off)
-    except Exception:
-        pass
-    return out
-
-
-def pole_gate_status(since_ts: float = 0.0) -> dict:
-    """J-3079 READER for guidance_pole_gate_log.jsonl (write-only is the #1 failure): calls, clash count and rate, how many
-    replies were off-enum (enum_ok False) with a count per off-enum word, failed calls. Pure read, never raises.
-    Read job: compare clash_rate and off_enum_rate with F-3790's replay (clash on near-identical pairs, off-enum words
-    restoration/stillness/movement/existence/active) after the unfilled prompt has run on a week of live gate calls."""
-    out = {"calls": 0, "clash": 0, "clash_rate": None, "enum_ok_false": 0, "off_enum_rate": None, "call_failed": 0,
-           "off_enum_words": {}}
-    try:
-        path = Path(_POLE_GATE_LOG)
-        if not path.exists():
-            return out
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            try:
-                r = json.loads(line)
-            except Exception:
-                continue
-            if float(r.get("ts", 0) or 0) < since_ts:
-                continue
-            if r.get("kind"):   # J-4155: opposite-pole pass summary rows are not gate calls (their _self_clash row is)
-                continue
-            out["calls"] += 1
-            out["clash"] += int(bool(r.get("clash")))
-            out["call_failed"] += int(bool(r.get("call_failed")))
-            if r.get("enum_ok") is False:
-                out["enum_ok_false"] += 1
-                for w in r.get("off_enum") or []:
-                    w = w or "(empty)"
-                    out["off_enum_words"][w] = out["off_enum_words"].get(w, 0) + 1
-        scored = out["calls"] - out["call_failed"]
-        if scored > 0:
-            out["clash_rate"] = round(out["clash"] / scored, 3)
-            out["off_enum_rate"] = round(out["enum_ok_false"] / scored, 3)
-    except Exception:
-        pass
-    return out
-
-
-# J-4155 / D-0798 (c): SELF-DOMAIN OPPOSITE-POLE CANDIDATE PASS. J-3446 (F-4857): the pole gate only ever sees the arg-max
-# LEXICAL neighbour, and that neighbour was the opposite pole for about 5 of 58 pole-tagged self lessons; real river-vs-
-# built-self opposites have embed cosine ~0.33-0.39, so the 0.70 semantic fallback cannot supply them either. This pass
-# runs after the normal formation step for every new self lesson whose pole a code-side tag can read: it picks the best
-# live self belief of the OPPOSITE pole regardless of lexical rank and passes that pair through the same _self_clash
-# decision (same prompt, no new prompt). The pole tag is a deterministic keyword heuristic (J-3446's, with the adjective
-# use of "current" excluded), overridden by a belief's own stored self_pole when the contradiction scan set one.
-# LOG-ONLY by default: a clash would add conflict_history edges to stored beliefs, so OPPOSITE_POLE_PASS_ACT stays False
-# until a read of the log (30+ self assimilations, the D-0798 defeater) says the gate fires on real opposed pairs at a
-# useful rate. Each pass writes its own _self_clash row (site="opposite_pole_pass") plus one summary row with
-# kind="opposite_pole_candidate" to guidance_pole_gate_log.jsonl; opposite_pole_status() reads them. Fail-open.
-OPPOSITE_POLE_PASS_ENABLED = True    # run + log the pass (one extra tier-3 call per pole-tagged self lesson, capped)
-OPPOSITE_POLE_PASS_ACT = False       # True: a clash also records the inhibitory edge (conflict_history) on both beliefs
-_OPP_POLE_MAX_PER_RUN = 20           # cap on extra _self_clash calls per integrate_guidance run
-_POLE_FLUID_RE = re.compile(
-    r"\b(river|rivers|flow|flows|flowing|flux|currents?(?!\s+(?:perspective|identity|state|self|moment|understanding|"
-    r"view|views|focus|form|situation|thinking|thoughts?|beliefs?|sense|approach|experience|reality|mood|feelings?))"
-    r"|fluid|fluidity|transient|shifting|impermanen\w*|dissolv\w*)", re.I)
-_POLE_DURABLE_RE = re.compile(
-    r"\b(observer|constant|commit\w*|construct\w*|anchor\w*|stable|durable|single direction|chosen|choose|chooses|"
-    r"built)\b", re.I)
-
-
-def _pole_tag(text: str) -> str:
-    """J-4155: crude code-side pole label for a self text -- 'fluid' | 'durable' | 'mixed' | 'none'. Never raises."""
-    try:
-        a, b = bool(_POLE_FLUID_RE.search(text or "")), bool(_POLE_DURABLE_RE.search(text or ""))
-    except Exception:
-        return "none"
-    return "fluid" if a and not b else "durable" if b and not a else "mixed" if a and b else "none"
-
-
-def _belief_pole(b: dict) -> tuple[str, str]:
-    """A belief's pole and where it came from: its stored self_pole (set by the contradiction scan's LLM read) when that
-    is fluid/durable, else the keyword tag of its principle."""
-    sp = str(b.get("self_pole") or "").strip().lower()
-    if sp in ("fluid", "durable"):
-        return sp, "self_pole"
-    return _pole_tag(b.get("principle") or ""), "keyword"
-
-
-def _opposite_pole_candidate(new_text: str, principle: str, beliefs: list, exclude_ids=()) -> dict | None:
-    """J-4155: pure selection step. For a self lesson with a fluid/durable tag, the best live self belief of the opposite
-    pole, ranked by (lexical overlap, corroboration, entrenchment) -- NOT gated by _SIM_RELATED. None when the lesson has
-    no pole tag or no opposite-pole belief exists. Never raises."""
-    try:
-        lp = _pole_tag(principle)
-        if lp not in ("fluid", "durable"):
-            return None
-        want = "durable" if lp == "fluid" else "fluid"
-        best, key = None, None
-        for b in beliefs:
-            if b.get("status") == "superseded" or (b.get("domain") or "self") != "self":
-                continue
-            if b.get("id") in exclude_ids or (b.get("principle") or "").strip() == principle.strip():
-                continue
-            bp, src = _belief_pole(b)
-            if bp != want:
-                continue
-            k = (_overlap(new_text, (b.get("principle") or "") + " " + (b.get("scope") or "")),
-                 int(b.get("corroboration_count", 1) or 1), float(b.get("entrenchment", 0) or 0))
-            if key is None or k > key:
-                best, key = {"belief": b, "lesson_pole": lp, "cand_pole": bp, "cand_pole_source": src}, k
-        if best is not None:
-            best["overlap"] = round(key[0], 3)
-        return best
-    except Exception:
-        return None
-
-
-async def _opposite_pole_pass(call_json, base_urls, principle: str, new_text: str, beliefs: list, ts,
-                              landed: dict | None, lexical_cand: dict | None, gated_id, budget: list) -> dict | None:
-    """J-4155 / D-0798 (c): run the opposite-pole candidate through _self_clash and log it. Acts (conflict_history on both
-    beliefs) only when OPPOSITE_POLE_PASS_ACT is True. budget is a one-item list counting calls left this run. Returns
-    the logged record, or None when the pass did not run. Never raises."""
-    try:
-        if not OPPOSITE_POLE_PASS_ENABLED or budget[0] <= 0:
-            return None
-        excl = {x for x in (gated_id, (landed or {}).get("id")) if x}
-        oc = _opposite_pole_candidate(new_text, principle, beliefs, exclude_ids=excl)
-        if oc is None:
-            return None
-        budget[0] -= 1
-        opp = oc["belief"]
-        res = await _self_clash(call_json, base_urls, opp.get("principle", ""), principle, site="opposite_pole_pass")
-        acted = False
-        if res.get("clash") and OPPOSITE_POLE_PASS_ACT and landed is not None:
-            opp.setdefault("conflict_history", []).append(
-                {"ts": ts, "contradicting": principle[:200], "via": "opposite_pole_pass"})
-            landed.setdefault("conflict_history", []).append(
-                {"ts": ts, "contradicting": (opp.get("principle") or "")[:200], "via": "opposite_pole_pass"})
-            acted = True
-        rec = {"ts": round(time.time(), 3), "kind": "opposite_pole_candidate", "lesson_pole": oc["lesson_pole"],
-               "cand_id": opp.get("id"), "cand_pole": oc["cand_pole"], "cand_pole_source": oc["cand_pole_source"],
-               "overlap": oc["overlap"], "lexical_cand_id": (lexical_cand or {}).get("id"),
-               "lexical_cand_was_opposite": bool(lexical_cand is not None
-                                                 and _belief_pole(lexical_cand)[0] == oc["cand_pole"]),
-               "gate_already_ran": gated_id is not None, "clash": bool(res.get("clash")),
-               "a_pole": res.get("a_pole", ""), "b_pole": res.get("b_pole", ""),
-               "act_enabled": bool(OPPOSITE_POLE_PASS_ACT), "acted": acted,
-               "a": (opp.get("principle") or "")[:400], "b": principle[:400]}
-        _log_pole_gate(rec)
-        if res.get("clash"):
-            logger.info("[guidance] opposite-pole pass: '%s…' ⟂ '%s…' clash (%s)", (opp.get("principle") or "")[:36],
-                        principle[:36], "edge recorded" if acted else "log-only")
-        return rec
-    except Exception as exc:
-        logger.debug("[guidance] opposite-pole pass failed (non-fatal): %s", exc)
-        return None
-
-
-def opposite_pole_status(since_ts: float = 0.0) -> dict:
-    """J-4155 READER for the opposite-pole pass rows in guidance_pole_gate_log.jsonl: how many self lessons the pass sent
-    to the gate, how many clashed (the D-0798 defeater read: does the gate fire on real opposed pairs at a useful rate),
-    how many the lexical path would already have sent, and how many acted. Pure read, never raises."""
-    out = {"passes": 0, "clash": 0, "clash_rate": None, "lexical_cand_was_opposite": 0, "acted": 0,
-           "pole_source": {}}
-    try:
-        path = Path(_POLE_GATE_LOG)
-        if not path.exists():
-            return out
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            try:
-                r = json.loads(line)
-            except Exception:
-                continue
-            if r.get("kind") != "opposite_pole_candidate" or float(r.get("ts", 0) or 0) < since_ts:
-                continue
-            out["passes"] += 1
-            out["clash"] += int(bool(r.get("clash")))
-            out["lexical_cand_was_opposite"] += int(bool(r.get("lexical_cand_was_opposite")))
-            out["acted"] += int(bool(r.get("acted")))
-            s = r.get("cand_pole_source") or "?"
-            out["pole_source"][s] = out["pole_source"].get(s, 0) + 1
-        if out["passes"]:
-            out["clash_rate"] = round(out["clash"] / out["passes"], 3)
-    except Exception:
-        pass
-    return out
-
-
-async def _scan_contradictions(call_json, base_urls, beliefs: list, max_pairs: int = _SCAN_MAX_PAIRS) -> int:
-    """Phase 0: compare pairs of promoted SELF beliefs (formation never does — it only checks a new lesson vs
-    its nearest belief). Phase 0 targets the SELF domain only: that is where the river-vs-build (fluid-vs-durable)
-    contradiction lives, and the only resolver (T4) adjudicates the self. World beliefs are meant to coexist;
-    method clashes have no resolver — both out of scope. On a pole-clash, mark held_tension + conflict_history +
-    self_pole on both and log it. Prioritises the highest-weight (most load-bearing) pairs; caps LLM calls.
-    DETECTS + MARKS + LOGS only — no resolution. Returns clashes found this run."""
-    from itertools import combinations
-    selfs = [b for b in beliefs if b.get("status") == "promoted" and b.get("domain") == "self"]
-    cand = []
-    for a, c in combinations(selfs, 2):
-        if _already_contested(a, c):
-            continue
-        weight = (a.get("entrenchment", 0.0) + c.get("entrenchment", 0.0)
-                  + 0.01 * (a.get("corroboration_count", 0) + c.get("corroboration_count", 0)))
-        cand.append((weight, a, c))
-    cand.sort(key=lambda t: -t[0])
-    found = 0
-    for _w, a, c in cand[:max_pairs]:
-        r = await _self_clash(call_json, base_urls, a["principle"], c["principle"], site="scan_contradictions")
-        if r["clash"]:
-            _mark_tension(a, c, r["a_pole"], r["b_pole"])
-            _log_contradiction(a, c)
-            found += 1
-            logger.info("[guidance] self-clash [%s ⟂ %s]: '%s…' vs '%s…'", r["a_pole"], r["b_pole"],
-                        a["principle"][:38], c["principle"][:38])
-    return found
-
-
-def contradiction_status() -> dict:
-    """Phase-0 metrics: how many held-tensions are marked, and the current clash pairs."""
-    beliefs = _load_beliefs()
-    tense = [b for b in beliefs if b.get("held_tension")]
-    return {"beliefs_in_tension": len(tense),
-            "pairs": [{"id": b["id"], "domain": b.get("domain"), "corrob": b.get("corroboration_count"),
-                       "contested_by": b.get("contested_by"), "principle": b["principle"][:70]} for b in tense]}
 
 
 def materialize_promoted_beliefs() -> int:
@@ -1341,6 +1147,7 @@ def materialize_promoted_beliefs() -> int:
                     layer="semantic", relevance=min(0.9, b.get("entrenchment", 0.5) + 0.3), importance=0.9,
                     keywords=["understanding", "guidance", "principle"],
                     origin="understanding_from_guidance", emotion_embedding=_mood.current_vec(),
+                    derived_from=b.get("source_fragment_ids"),   # J-5126; None on older beliefs
                     valence=_mood.current_valence(), felt=_mood.current_felt())
                 b["materialized"] = True
                 n += 1; changed = True
@@ -1437,7 +1244,8 @@ def relevant_belief_with_id(text: str, mode: str | None = None) -> "tuple[str | 
         # self-facing cycle, default to the MOST-CORROBORATED self belief — the principle he has most
         # repeatedly learned is the right voice in an identity moment, whatever the surface words;
         # (3) otherwise, no note.
-        best = _best_belief(text, mode)
+        from core import guidance_meaning_match as _gmm   # J-5765, switch OFF: internal cycles only
+        best = _gmm.attempt_meaning_match(text) if _gmm.active(mode) else _best_belief(text, mode)
         if best is not None:
             return (_phrase(best[0]), best[0].get("id"))
         if selfy:

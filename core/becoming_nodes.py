@@ -47,7 +47,7 @@ from core import profile
 logger = logging.getLogger("nascence.becoming_nodes")
 
 # ---- flags (module constants, all False: False = byte-identical old behaviour) -----------------------------------
-BECOMING_NODES_ENABLED = False   # the writer runs and logs the would-be row only
+BECOMING_NODES_ENABLED = True  # the writer runs and logs the would-be row only
 BECOMING_NODES_WRITE = False     # with ENABLED: also append admitted rows to the ledger
 BECOMING_NODES_SEED = False      # (job 8) estate seed() emits ledger nodes -- declared here, read there
 BECOMING_PROJECT = False         # (job 7) projection treats the type specially -- declared here, read there

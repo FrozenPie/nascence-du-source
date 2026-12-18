@@ -22,7 +22,8 @@ unambiguous claim pattern; "vague" notices pass by construction):
   moon         "half-illuminated", "full moon", "crescent", "illuminated slightly" vs `moon illum` (0-to-1)
   number       a number the notice attaches to a listed field (warmth, drive, energy, fatigue, tension, tide level,
                moon illum, wet, sun az, weather dir) that differs from the listed value
-  unit         a unit the percept lines never use (Celsius, meters, feet ...) on a number that is a listed value or a
+  unit         (RETIRED v3, D-0942: an invented unit on a unitless value is a harmless gloss; flag off, see
+               _FLAG_UNIT_GLOSS) a unit the percept lines never use (Celsius, meters, feet ...) on a number that is a listed value or a
                0-to-1 decimal -- the percept values are unitless 0-to-1 scalars or compass degrees
   elevation    "sun's elevation at 77" -- no elevation line exists; the number came from the azimuth line
   compass      "270 degrees, which is southwest" / "wind from the south" vs the number / the listed `weather dir`
@@ -34,7 +35,7 @@ unambiguous claim pattern; "vague" notices pass by construction):
 
 SEVERITY.  Each flag carries `weak`: True for a band word one step away from the listed band said without a hedge
 ("the air is cool" at a mild band) and for a quantity word up to 0.10 above the top of its range ("moderate energy"
-at 0.85); everything else (two or more bands away, wrong number, invented unit, wrong moon phase, a state claimed at
+at 0.85); everything else (two or more bands away, wrong number, wrong moon phase, a state claimed at
 a near-zero value) is solid.  The row verdict is "contradiction" on ANY flag; `n_solid` counts the non-weak ones so a
 read can report both a loose and a strict rate.
 
@@ -52,7 +53,8 @@ from __future__ import annotations
 
 import re
 
-VERSION = 2                      # 2: D-0416(a) J-2101 -- somatic list/negation scope, number-to-own-unit binding
+_FLAG_UNIT_GLOSS = False          # J-4623 / D-0942: True restores the pre-3 "unit" flag (revisit if a gloss changes meaning)
+VERSION = 4                      # 2: D-0416(a) J-2101 -- somatic list/negation scope, number-to-own-unit binding; 3: J-4623 no unit flag; 4: J-3774 number binding (own following field word / next-N durations / value of another listed field) + verdict_solid, n_weak
 
 _WARMTH_RANK = {"cold": 0, "freezing": 0, "icy": 0, "frigid": 0, "cool": 1, "chilly": 1, "chill": 1,
                 "mild": 2, "warm": 3, "hot": 4}
@@ -247,6 +249,16 @@ def _field_for_number(sent, m):
     # J-2101 (D-0416 a): a duration ("in the next 6 minutes") is never a field value
     if _TIME_UNIT_RE.match(sent[m.end():m.end() + 24]):
         return None
+    # J-3774 (F-4391): "in the next 6" / "over the next 3" is a bare duration, never a field value
+    if re.search(r"\bnext\s+(?:few\s+)?$", sent[max(0, m.start() - 12):m.start()]):
+        return None
+    # J-3774: a number followed at once by ANY field word ("0.84 wetness") is that field's value, not the field
+    # of an earlier keyword in the clause ("0.36 warmth and 0.84 wetness" bound 0.84 to warmth)
+    fm = re.match(r"\s+([a-z']+)", sent[m.end():m.end() + 24])
+    if fm:
+        for kw, field in _NUM_FIELD_KW:
+            if fm.group(1).startswith(kw) and kw not in ("sun", "moon", "wind"):
+                return field
     # J-2101: a number binds first to its OWN following unit word ("0.86 drive"), before any preceding keyword
     om = re.match(r"\s+(drive|energy|fatigue|tension)\w*\b(?!\s*(?:of\s+|is\s+|at\s+)?[(:]?\s*-?\d)", sent[m.end():m.end() + 24])
     if om:                                                 # not when that word is itself the NEXT number's label
@@ -284,7 +296,10 @@ def _check_numbers(sent, p, flags):
         if um is not None:
             listed_vals = [_num(p, k) for k in ("warmth", "drive", "energy", "fatigue", "tension", "tide level",
                                                 "moon illum", "wet", "sun az", "weather dir")]
-            if (0.0 <= val <= 1.0 and "." in s) or any(lv is not None and abs(lv - val) < 0.011 for lv in listed_vals):
+            # J-4623 (D-0942, travis 2026-11-21): a unit appended to a unitless value is a harmless gloss, not a
+            # contradiction -- no "unit" flag. The number itself is still compared by the field check below.
+            if _FLAG_UNIT_GLOSS and ((0.0 <= val <= 1.0 and "." in s)
+                                     or any(lv is not None and abs(lv - val) < 0.011 for lv in listed_vals)):
                 flags.append(_flag("unit", s + tail[:um.end()], "unitless 0-1 value / compass degrees"))
         if field == "elevation":
             if "elevation" not in p and "altitude" not in p:
@@ -295,6 +310,10 @@ def _check_numbers(sent, p, flags):
             continue
         listed = _num(p, field)
         if listed is None:
+            continue
+        # J-3774: a number that equals ANOTHER listed field's value is that field's number, not a misreport of this one
+        if any(k != field and (ov := _num(p, k)) is not None and abs(ov - val) <= 0.011
+               for k in ("warmth", "drive", "energy", "fatigue", "tension", "tide level", "moon illum", "wet"))                 and field not in _DEGREE_FIELDS:
             continue
         if field in _DEGREE_FIELDS:
             ok = abs(round(listed) - val) <= 1.0 or abs(listed - val) <= 1.0
@@ -479,6 +498,9 @@ def check_notice(notice: str, percept_text: str) -> dict:
                 uniq.append(f)
         return {"verdict": "contradiction" if uniq else "consistent", "how": "deterministic", "flags": uniq[:6],
                 "n_flags": len(uniq), "n_solid": sum(1 for f in uniq if not f.get("weak")),
+                "n_weak": sum(1 for f in uniq if f.get("weak")),
+                # J-3774 (F-4391): the weak class (one band away) was 0 of 24 real; this is the verdict without it
+                "verdict_solid": "contradiction" if any(not f.get("weak") for f in uniq) else "consistent",
                 "kinds": sorted({f["kind"] for f in uniq})}
     except Exception:
         return {"verdict": "not_checked", "how": "error", "flags": []}

@@ -9,6 +9,10 @@ Pure, no LLM, no live data. Run from the worktree root:  python scripts/_test_J-
 """
 from __future__ import annotations
 
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut). This test pins the pre-ruling cut of quoted lines in the idle seed; it no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 import sys
 import tempfile
 from pathlib import Path

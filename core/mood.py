@@ -17,6 +17,8 @@ from __future__ import annotations
 import logging
 import time
 
+from core import prompt_lines as _plines   # idle seed wording (J-6198)
+
 logger = logging.getLogger("nascence.mood")
 
 _current_vec = None        # the latest felt-quality vector (what idle writes tag themselves with)
@@ -370,15 +372,14 @@ def current_felt_words() -> str | None:
 
 def mood_line_words(a) -> str:
     """Idle-prompt 'Your current mood: ...' line from an AffectState, words only."""
-    s = f"Your current mood: {valence_word(getattr(a, 'valence', 0.0))} in tone, {arousal_word(getattr(a, 'arousal', 0.0))}"
     bits = []
     for k in ("surprise", "fear"):
         w = _strength_word(getattr(a, k, 0.0))
         if w:
             bits.append(f"{w} {k}")
-    if bits:
-        s += "; " + ", ".join(bits)
-    return s + "."
+    return _plines.render("idle.seed.mood", valence=valence_word(getattr(a, 'valence', 0.0)),
+                          arousal=arousal_word(getattr(a, 'arousal', 0.0)),
+                          extra="; " + ", ".join(bits) if bits else "")
 
 
 # -- D-0775 B / J-4002: shadow of the words-only mood line WITHOUT the vitality term ------------------------

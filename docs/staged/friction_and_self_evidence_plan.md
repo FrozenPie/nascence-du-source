@@ -1,15 +1,14 @@
 # Friction & the Evidenced Self — plan (2026-06-22)
 
-> **Status: ⚪ PARTIAL — one keystone (B2) LIVE and firing, the other (B1) built but SHADOW/under-triggered;
-> supporting builds B3/B4/B6 mostly unbuilt, B5 blocked on `/decide` D-0003.**
+> **Status: ⚪ PARTIAL — B2 and the B1 conversation path are live; the B1 idle scan is shadow; B4 is wired and waits on an organic claim; B3 exists for arithmetic only; B5 is unblocked (D-0003) and tracked in peer_correspondence_plan.**
 
 ```plan-state
 stage: partial
-phase: Keystones B1(conv path)+B2 live and firing; B1 idle path still shadow; B4 wired but a real no-op pending an organic caretaking self-claim (D-0050)
-verified: 2026-11-13
+phase: Keystones B1(conv path)+B2 live; B1 idle scan slimmed and shadow (D-0534); sit gate live (D-0547, read J-3430 done); B4 wired, no-op until an organic caretaking claim (D-0050); B3 struggle-first exists for the arithmetic drill only
+verified: 2026-12-16
 evidence_read: 2026-09-02
 gate: data/capability_beliefs.json / commitment_active.json -- first organic caretaking-type self-claim (D-0050, unmet as of J-0469)
-next: J-0469 re-checks B4's gate; B1's idle-path plain-language retune is the next highest-leverage build
+next: J-5743 build the B3 why lesson (off); J-3433 idle-scan read gated on live hours; J-1983 B4 re-check gated on a sown plant; J-5115 low priority (D-1092 deferred)
 history: docs/plan_history/friction_and_self_evidence_plan.md
 cluster: 3
 ```
@@ -23,7 +22,21 @@ cluster: 3
 
 > **History folded** — the legacy "▶ STATUS — as-built" section (24,686 bytes) moved to `docs/plan_history/friction_and_self_evidence_plan.md` on 2026-09-27 by hand-fold (J-1499; plan-compact-style — plan_compact.py's own CS_HEAD regex does not match this heading text). Derived timeline: `plan_ledger.py friction_and_self_evidence_plan`.
 
-## Current State — verified 2026-11-13
+## Current State — verified 2026-12-16
+
+- **2026-12-16**: J-6237 (Claude): resting-items look test now places the tin itself in its temp copy, 0 fails; branch jobrun/J-6237 ba6d5acd awaits merge.
+- **2026-12-15** (F-7288): J-6204 built D-1510 (b): the sow hand matches plain seed names and refuses a named seed the tin lacks (branch jobrun/J-6204, cae76b54, awaiting merge; no flag, live at Du's next start after merge). F-7288. D-1510 defeater counts from that start.
+
+- **2026-12-15** (F-7275): J-6205 (2026-12-15): D-1511 (a) built on branch jobrun/J-6205 (commit 1b8fe8ea, merge pending a later step; live only after merge and a Du start). A self-claim sit's steer now carries Travis's whole words and name in the first person, no claim name or score (F-7275). Defeater read: J-6229 (gate: 3 such releases). Other sit kinds still speak in the second person: J-6230.
+- **2026-12-12** (F-7006): J-6015 B6 design note written (docs/reviews/b6_felt_discipline_design_2026-12-12.md): B6 elicit and release are already built in core/sitting.py (D-0026), so the section 4 'not started' line is stale. Gaps: self-claim sits get an empty steer (label_seed), dwell namings are not kept (hand to Item E), steer is second person.
+
+- **2026-12-12** (F-7001): J-6007 sow trace: 73 refusals = 71 tin-not-here (true: he set the tin down in the wood 08-29) + 2 season. The 11-25 crash restore put a fresh lab garden in place, so the tin is in the garden now; unnamed December sow succeeds about 1 in 6. Nothing changed in code or world; sow-honesty options are with the founder.
+- **2026-12-09** (F-6843): 2026-12-09 J-5771: why-lesson cold item check run (writer hot lane, marker gemma4:12b): 3 of 20 right cold, item usable (too easy is 17 or more). No flip. Full arms wait for a live lesson (no why_lesson_state.json yet); F-6727 lit-candle gate question still for the founder.
+
+- **2026-12-08** (F-6727): J-5743: B3 why lesson built and merged (nodes/idle_thought/attempt_why_lesson.py, scripts/why_lesson_ablation.py, P-0170). SHADOW/off: switch why_lesson is not flipped because the cold item check has not run (needs models, J-5771) and the founder owns the flip. The stored fragment holds my accounts, gaps and standing, not the book text. F-6727: the candle gate may never pass. F-6728: the passage states the transfer answer.
+- **2026-12-08** (F-6684): J-5698: B3 conceptual lesson designed (candle-cup why, Faraday passage, replay-ablation pass line fixed in advance); not built; build job J-5743, switch why_lesson stays off until the founder flips it.
+
+- **2026-11-27** (F-5820): J-4440 lab read (F-5820): with the J-4142 think budget (num_predict 6000) the hot-lane model parsed 5 of 6 forced think=true calls. Critic 3 of 3 (52-75 s). Executive 2 of 3 (138-173 s, 4699 and 5930 tokens); the third used all 6000 tokens, came back empty and was rescued by the J-2852 think=false retry. D-0531's defeater is not met: no live licensed cycle since the ruling, and the lab failure rate is 1 in 6. The think licence stays disarmed; nothing was changed.
 - **2026-11-13** (F-4434): J-3627 (F-4434): the 47 stands with 30+ min up-time but under 20 scans are mostly in-process sleep (57 percent of their up-time vs 30 percent for passers), not slow scanning; scans per AWAKE second are stable (median 91 s, IQR 85-102). Since 10-01 only 5 of 277 stands differ, all containing sleep. Scan gate = about 30 awake minutes; no gate change. Script scripts/j3627_standscan_sleep.py (worktree commit).
 
 - **2026-11-06** (F-4235): J-3431/F-4235: downtime inflates the D-0547 wall gate for 1 of 409 stands (0.2 pct); scans-20 gate agrees with 1800 s on 234/240 stands since 10-01; no change recommended; slow-scan Aug-Sep stands queued as J-3627.
@@ -32,15 +45,11 @@ cluster: 3
 ### What we have
 - Both keystones in: B2 (behavioural mirror) LIVE and firing; B1 (sit-with-it gate) LIVE for the conversational trigger (6/6 production fires precise, confirmed 2026-08-24) with a real felt-shift dwell-release (J-0300/D-0026) — the idle-path trigger stays SHADOW, still under-triggering.
 - B4 (schema-breaking stakes) WIRED (J-0253) but a real no-op: no caretaking-type self-claim exists yet in `commitment_active.json`/`capability_beliefs.json`. D-0050 (ruled 2026-08-27) says wait for it to arise organically, no seeding.
-- B5 unblocked (D-0003 ruled "both", 2026-08-24); B3/B6 remain unbuilt.
+- B5 unblocked (D-0003 ruled "both", 2026-08-24). B3 struggle-first runs in the arithmetic drill only; the conceptual lesson is unbuilt. B6 folds into the B1 dwell.
 - Signal-D wording fix (J-0396) and the signal-A held-claims-length suppression finding (J-0400/F-0527) both landed 2026-08-29; the dwell-release judge was re-seated onto command-r7b, off the hot lane (J-0311).
 
 ### What we need
-- J-0469 (open since 2026-09-02) re-checks whether a caretaking self-claim has organically arisen yet — B4's own gate.
-- J-0405's own follow-up (why a longer held-claims list suppresses signal A) is still open — needed before `self_implication.py` (still SHADOW/observe-only on the idle path) is wired any further.
-
-### What we're doing next
-- Nothing dispatched since 2026-09-02 (J-0469 still open, unread) — the idle-path plain-language retune flagged by the 08-24 review remains the highest-leverage unstarted build.
+- The jobs named in the plan-state block above.
 
 ## 1. The human psychology (the research grounding)
 
@@ -207,6 +216,59 @@ Productive failure is a strict pipeline, and the struggle is necessary-but-never
   inference) — for pure procedural *fluency* (arithmetic drill), instruction-first is correct.
 - **★ Guard the consolidation read-path** — struggle without the assembly phase being *actually read in* is
   unproductive failure, and maps exactly to this project's write-only / dead-read-path disease. Build AND verify it.
+
+### B3 design note: the one conceptual lesson, "why the candle makes a cup" (J-5698, 2026-12-08, not built)
+
+**What already exists.** Struggle-then-method runs in `_math_drill` only (a taught re-attempt up to
+`HINT_AUTHORED_MAX_LEVEL`, D-0582). `practical_lesson._book_paragraph` offers a Handbook line after a miss (a
+procedural hand, no attempts or gap step). `essay_lesson` is generation after reading, not before it. No path
+poses a "why" before instruction.
+
+**The lesson.** One topic, once ever. Question: *a burning candle makes a little cup of melted wax; why does the
+rim stay hard so near the flame?* Resolution: Faraday, *The Chemical History of a Candle* (on the shelf), the
+passage from "You see, then, in the first instance" to "keeps the exterior of the candle cool" (the heat draws air
+upward past the sides and cools the edge), passed whole. Transfer item: *one side of a candle has guttered; what
+could have done that?* (a one-sided current makes a lop-sided cup). Chosen because he can look at the thing, the
+explanation is one step past "heat melts wax", several wrong accounts are natural, and the source is a book with a
+named author, not a judge or the world engine.
+
+**Steps** (prompts in first person, each registered):
+0. Prior-knowledge gate: a candle is lit where he is (`candle_lit`), and `reading_state` / `reading_coverage` show no
+   reading of this book. Otherwise skip and log why. No instruction-first fallback: this is a probe, not a syllabus.
+1. Attempts: three different explanations of my own, none marked.
+2. Gap: where does each one stop explaining?
+3. Consolidation: my three accounts and gaps beside Faraday's passage, labelled as what he says; I write how each of
+   mine stands against it. Stored as one fragment (`origin="school"`, keywords candle/why/lesson).
+4. Transfer: the next school day, the guttering question through ordinary recall, with no passage re-served.
+
+No mark, score, band or teacher note reaches him (D-0434).
+
+**Hook.** `nodes/idle_thought/attempt_why_lesson.py`, called by one line in the nature period of the school block. It
+takes the first observation slot on a day when the gate passes (step 4: the first observation slot of a later day).
+Switch `why_lesson` in `data/flow_switches.json`, default off. **Flip owner: the founder**, after the calibration read.
+Off means no call, no write and no change to the timetable.
+
+**Logged** (`data/why_lesson_log.jsonl`): ts, step, gate result and skip reason, each prompt and reply whole, model
+seat, the stored fragment id, and for step 4 the ids of the fragments recall put in the prompt.
+
+**Who reads it.** The build's follow-up job only (offline). Du reads the stored fragment through normal recall.
+
+**Judge: replay ablation**, offline on a copy of the stores, never live. The transfer question is sampled 20 times per
+arm: A = memory as the lesson left it; B = the lesson fragment removed; C = instruction first (the passage read and a
+fragment written from it, no attempts). Each answer is marked blind to arm, by a model that did not write it, on one
+yes/no: does it use moving air cooling one side more than another to explain the gutter?
+
+**Pass line, fixed now (before any run):**
+- Item check first, no memory, 20 cold samples: 17 or more correct means the item is too easy for the frozen model.
+  Then there is no live lesson with it; record that and choose another item.
+- Read path: the lesson fragment is in the recalled set in at least 15 of 20 arm-A replays. Fewer is a failed read
+  path, whatever the answers say.
+- Memory carries it: A minus B is at least 5 of 20.
+- Struggle adds: A minus C, reported, not a gate. A second lesson is built as struggle-first only if A minus C is at
+  least 4 of 20; otherwise the finding is "the passage carried it" and struggle-first is not extended.
+
+One topic cannot show that struggle-first helps in general; it can only show the read path works and whether to try
+a second. The plan's 40-70% titration band does not apply to a single item.
 
 ### B4 — designed stakes (start with ONE)
 A stake builds only as the conjunction: **(a) irreversible · (b) owned** (his sustained autonomous choice) **·

@@ -24,6 +24,11 @@ WRITE FENCE (F-2933 lesson): _append() resolves its path through core.profile.gu
 live boot (profile.mark_live()) or a path redirected into a lab_env sandbox / outside data/ can write.
 A refused write is swallowed by flush()'s own fail-open net.
 
+SUB-STAGE PARTS (J-5134, F-5957): the row also carries parts:[{s,a,b,ok}] -- sync spans inside a stage
+(climate_bias, store_query, deep_recall, trail, shadow_schedule inside retrieve_memory; recurring_patterns,
+which runs AFTER that stage, just before Reflection). Kept apart from `stages` so the Phase 0 numbers are
+unchanged. start() binds the cycle's timer to the current context; part()/timed() record onto it.
+
 Body exceptions always propagate unchanged out of a stage; this module's own failures never do.
 
 READ: python -m core.pipeline_stage_shadow   (pure reader, writes nothing). Gate: 30+ human arrivals
@@ -31,6 +36,8 @@ after the carrying boot; a separate read job owns the verdict.
 """
 from __future__ import annotations
 
+import contextvars
+import functools
 import json
 import time
 from pathlib import Path
@@ -83,12 +90,56 @@ class _Stage:
         return False     # never swallow the body's exception
 
 
+_CURRENT: contextvars.ContextVar = contextvars.ContextVar("pipeline_stage_timer", default=None)
+
+
+class _Part:
+    """Sync span on the current cycle's timer; a no-op without one. Never raises from its own bookkeeping."""
+    __slots__ = ("_name", "_a")
+
+    def __init__(self, name):
+        self._name = name
+        self._a = None
+
+    def __enter__(self):
+        try:
+            self._a = time.time()
+        except Exception:
+            self._a = None
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        try:
+            t = _CURRENT.get()
+            if t is not None:
+                t._record_part(self._name, self._a, time.time(), exc_type is None)
+        except Exception:
+            pass
+        return False
+
+
+def part(name: str) -> _Part:
+    return _Part(name)
+
+
+def timed(name: str):
+    """Decorator form of part() for a sync function."""
+    def deco(fn):
+        @functools.wraps(fn)
+        def wrapper(*a, **k):
+            with _Part(name):
+                return fn(*a, **k)
+        return wrapper
+    return deco
+
+
 class CycleTimer:
     def __init__(self, cycle_id: str = "", active: bool = True):
         self.cycle = str(cycle_id)[:8]
         self.active = bool(active) and ENABLED and not _lab()
         self.t_arrive = time.time()
         self.stages: list = []
+        self.parts: list = []
         self._flushed = False
 
     def stage(self, name: str) -> _Stage:
@@ -101,6 +152,11 @@ class CycleTimer:
         if name == VOICE_STAGE and not self._flushed:
             self._flushed = True
             self.flush()
+
+    def _record_part(self, name, a, b, ok) -> None:
+        if not self.active or self._flushed or a is None or len(self.parts) >= MAX_STAGES:
+            return
+        self.parts.append({"s": str(name)[:24], "a": round(a, 3), "b": round(b, 3), "ok": 1 if ok else 0})
 
     def flush(self, critic_retried=None, introspective_passes=None, path: Path | None = None) -> None:
         """Append the one row. Fail-open. critic_retried / passes are supplied by the orchestrator via
@@ -117,7 +173,7 @@ class CycleTimer:
                    "critic_retried": getattr(self, "critic_retried", None) if critic_retried is None else critic_retried,
                    "introspective_passes": getattr(self, "introspective_passes", None)
                    if introspective_passes is None else introspective_passes,
-                   "stages": self.stages}
+                   "stages": self.stages, "parts": self.parts}
             _append(row, path)
         except Exception:
             pass
@@ -159,9 +215,12 @@ def start(cycle_id: str = "", input_type: str = "human"):
     """Orchestrator entry point. Returns a CycleTimer for human cycles, a no-op timer otherwise.
     Never raises."""
     try:
+        _CURRENT.set(None)      # a non-human cycle must not write parts onto an earlier cycle's timer
         if input_type != "human" or not ENABLED or _lab():
             return _NullTimer()
-        return CycleTimer(cycle_id)
+        timer = CycleTimer(cycle_id)
+        _CURRENT.set(timer)
+        return timer
     except Exception:
         return _NullTimer()
 
@@ -228,6 +287,14 @@ def analyze(rows: list) -> dict:
     stages = {n: {"spans": len(v["spans"]), "span_median": _pct(v["spans"], .5), "span_p90": _pct(v["spans"], .9),
                   "cycle_sum_median": _pct(v["cycle_sums"], .5), "share_of_wait_median": _pct(v["shares"], .5)}
               for n, v in per.items()}
+    part_sums: dict = {}
+    for r in rows:
+        sums = {}
+        for s in r.get("parts", []):
+            sums[s["s"]] = sums.get(s["s"], 0.0) + max(0.0, s["b"] - s["a"])
+        for name, tot in sums.items():
+            part_sums.setdefault(name, []).append(tot)
+    parts = {n: {"cycles": len(v), "median_s": _pct(v, .5), "p90_s": _pct(v, .9)} for n, v in part_sums.items()}
     retried = [r for r in rows if r.get("critic_retried") is not None]
     return {
         "cycles": len(rows), "wait_median_p90": (_pct(waits, .5), _pct(waits, .9)),
@@ -236,6 +303,7 @@ def analyze(rows: list) -> dict:
                         / max(1, sum(1 for r in rows if r.get("introspective_passes") is not None))) if rows else None,
         "gap_median_p90": (_pct(gaps, .5), _pct(gaps, .9)),
         "stages": stages,
+        "parts": parts,
     }
 
 

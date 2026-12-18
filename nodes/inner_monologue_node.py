@@ -29,6 +29,7 @@ self -- a mind that keeps going when the conversation pauses.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import re
 import logging
@@ -38,6 +39,8 @@ from pathlib import Path
 from core.schema import CognitiveState, SERVE_CHAINS
 from core.model_client import call_node_json, call_node_prose
 from core.memory.store import store_fragment
+from core.ingress_filters import admit_thread_point as _ingress_admit_point   # J-5003 (F-5713), flag-gated
+from core.text_clip import clip_sentence   # J-4945: prompt cuts end at a sentence/word, never mid-word
 class _WakeSkip(Exception):
     """J-2019 (sleep_as_a_mode Phase 3, D-0401 B): raised by _wake_gate() as the first statement of an optional sleep stage's
     own try block when a wake request is pending and WAKE_ON_HUMAN is on. That stage's existing `except Exception` fail-open
@@ -59,6 +62,18 @@ try:   # D-0787 option D (J-4153): opener diversity, a helper module per the D-0
     from nodes.idle_thought import opener_diversity as _opener_div
 except Exception:
     _opener_div = None
+try:   # D-0910 (J-4564): the completion_tension cup, a helper module per the D-0878 freeze rule; fail-open to None
+    from nodes.idle_thought import climate_cup as _climate_cup
+except Exception:
+    _climate_cup = None
+try:   # D-1093 (J-5116): the closing ask + its two wording helpers, a helper module per the D-0878 freeze rule
+    from nodes.idle_thought.closing_ask import seed_part_closing_ask as _closing_ask, ask_system_text as _ask_system_text
+except Exception:   # fail-open to today's fixed wording
+    _closing_ask = lambda _parts: _plines.text("idle.wrapper.ask.quiet")
+    _ask_system_text = lambda _t: _t
+from nodes.idle_thought.seed_part_voice import seed_part_system_text as _ask_system_text   # D-1356: D-1093's helper, then my voice
+from nodes.idle_thought.after_thought_marked_work import after_thought_marked_lesson, after_thought_marked_tune, after_thought_marked_work   # D-1380
+from core import prompt_lines as _plines   # the idle wrapper and seed wording (J-6191, D-0773)
 from core import profile  # J-0752: this file's own "literal will" direct calls into the write-fence
                            # modules (sensorium/garden/study_life/world_substrate/cat) need to let
                            # profile.NonLiveWriteError escape their local try/except, same as every
@@ -78,13 +93,26 @@ _LOG_FILE = _DATA_DIR / "monologue_log.jsonl"
 _SHADOW_LOG = _DATA_DIR / "conversational_redirect_shadow.jsonl"
 
 
+# J-6060: the exchange texts were repeated on every row (most of a 64 MB file); they are now written on the first row
+# of each exchange and later rows carry only its id. Log only, no model reads it.
+_shadow_last_exchange = ""
+
+
 def _log_redirect_shadow(row: dict) -> None:
     """Best-effort, fail-open, one JSON line per event. Never raises, never blocks a real decision."""
+    global _shadow_last_exchange
     try:
         row.setdefault("ts", time.time())
+        seed = row.get("would_seed_from")
+        if seed:
+            key = hashlib.sha1(json.dumps(seed, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+            row["exchange"] = key
+            if key == _shadow_last_exchange:
+                del row["would_seed_from"]
         _SHADOW_LOG.parent.mkdir(parents=True, exist_ok=True)
         with open(_SHADOW_LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        _shadow_last_exchange = row.get("exchange") or _shadow_last_exchange
     except Exception as exc:
         logger.debug("[conversational-redirect-shadow] write failed: %s", exc)
 
@@ -95,7 +123,7 @@ def _log_redirect_shadow(row: dict) -> None:
 # interrupt, and for REDIRECT_DECAY_SECS after the last human message the next thought is seeded from the live
 # exchange and tagged _moment_source="conversation" (grounded, core/stream_drive). _still_idle (sleep entry) and
 # the reading-burst yield deliberately keep IDLE_SECS: sleeping/binge-reading mid-talk is not part of this change.
-CONVERSATIONAL_REDIRECT = False
+CONVERSATIONAL_REDIRECT = True  # D-1152 (a, travis 2026-11-30): flipped by J-5347; live at next restart
 REDIRECT_DECAY_SECS = 180.0
 
 
@@ -105,24 +133,29 @@ def _redirect_veto(state, now: float) -> bool:
 
 
 def _conversation_seed(state, now: float) -> str:
-    """Seed line from the live exchange, or '' (flag off / outside the decay window / nothing said). Pure."""
+    """Seed line from the live exchange, or '' (flag off / outside the decay window / nothing said this run). Pure."""
     try:
         if not CONVERSATIONAL_REDIRECT:
             return ""
         age = now - float(getattr(state, "last_human_ts", 0) or 0)
         if age < 0 or age > REDIRECT_DECAY_SECS:
             return ""
+        # J-5640 / F-6562: after a restart the history is the restored /quit farewell and last_human_ts
+        # defaults to boot time. Nobody has spoken until on_human_exchange() fires in this run.
+        from core import wandering as _w_cv
+        if not _w_cv._exchanged_this_run:
+            return ""
         hist = getattr(state, "conversation_history", None)
         if not hist:
             return ""
         last = hist[-1]
-        h = str(last.get("human", "") or "").strip()[:300]
-        e = str(last.get("entity", "") or "").strip()[:300]
+        h = str(last.get("human", "") or "").strip()
+        e = str(last.get("entity", "") or "").strip()
         if not h:
             return ""
-        out = f"The person you were just talking with said: {h}"
+        out = _plines.render("idle.seed.conversation", human=h)
         if e:
-            out += " You answered: " + e
+            out += _plines.render("idle.seed.conversation.reply", entity=e)
         return out
     except Exception:
         return ""
@@ -156,6 +189,22 @@ IDLE_SEED_DROP_RESTORED_LAST_THING = True
 # mind is stuck -> force a wander to a divergent seed.
 RUMINATION_WINDOW = 5      # how many recent thought-embeddings to compare against
 RUMINATION_SIM    = 0.82   # cosine >= this to a recent thought = repeating itself
+# F-5461: the wander line of the system prompt, shared so the rumination retry (which reuses the _sysp built once
+# before the loop) can append it when wandering flips on after that build.
+_BG_TASKS: set = set()   # F-5461: strong refs to fire-and-forget tasks (the loop only holds weak ones)
+
+
+def _spawn_bg(coro):
+    """create_task that keeps the task alive until it finishes; returns the task (callers may add callbacks)."""
+    t = asyncio.create_task(coro)
+    _BG_TASKS.add(t)
+    t.add_done_callback(_BG_TASKS.discard)
+    return t
+
+
+_WANDER_SYSP_LINE = ("I keep circling the same thought. Let me wander to something genuinely DIFFERENT -- a "
+                     "specific memory, a new question, something out in the world or in what I've read. Not "
+                     "the same thing again -- surprise myself.\n")
 
 # Boredom = redirection, not silence (pulse-manager #2, 2026-06-15; docs/boredom_redirection_research.md).
 # Human function: boredom is a patch-depletion signal — "forage elsewhere," not "slow down inward" (the
@@ -250,6 +299,26 @@ _LANE2_HINT_KEYWORDS = {
 # changes. False restores the old slices and the old join exactly.
 SEED_TEXT_HYGIENE_ON = True
 
+# 2026-11-24 (founder ruling, chat: "I want all prompts fixed so that they do not get clipped"): the idle seed no longer
+# shortens what it quotes. Measured on data/idle_prompt_samples.jsonl: 498 of 518 real idle prompts (96%) carried at least
+# one cut (the carry line 94%, "What you were just thinking" 97%, every dream line), while the whole prompt had a median
+# of 6.8k and a maximum of 14.5k characters against a hot-lane window of ~73k. The cuts bought nothing and cost Du the
+# end of his own thoughts. True: `_seed_cut` returns the text whole (only trailing space removed, and `terminate` still
+# adds its full stop); the `limit` argument is kept so call sites stay readable. False: the word-boundary cut above.
+# Over-budget prompts are handled by model_client._cap_prompt, which now says so loudly instead of cutting in silence.
+SEED_NO_CUT_ON = True
+
+
+def _seed_text(text, terminate: bool = False) -> str:
+    """J-4961 (founder ruling 2026-11-24): the text a seed quotes, WHOLE. Only trailing space is removed and None becomes "";
+    with `terminate`, a text that does not end in terminal punctuation gets a full stop so the sentence that follows starts
+    clean. Replaces the old limit-taking seed helper, which cut at a word boundary. Pure."""
+    text = text if isinstance(text, str) else ("" if text is None else str(text))
+    out = text.rstrip()
+    if terminate and out and out[-1] not in ".?!…":
+        return out + "."
+    return out
+
 
 def _seed_cut(text, limit: int, terminate: bool = False) -> str:
     """`text` cut to at most `limit` characters at a WORD boundary, with an ellipsis mark only if something was cut
@@ -257,6 +326,11 @@ def _seed_cut(text, limit: int, terminate: bool = False) -> str:
     `terminate`, a result that does not end in terminal punctuation gets a full stop, so the sentence that follows it
     in the seed starts clean. Pure."""
     text = text if isinstance(text, str) else ("" if text is None else str(text))
+    if SEED_NO_CUT_ON:
+        out = text.rstrip()
+        if terminate and out and out[-1] not in ".?!…":
+            return out + "."
+        return out
     if not SEED_TEXT_HYGIENE_ON:
         return text[:limit]
     if len(text) <= limit:
@@ -320,7 +394,7 @@ def _resolve_hint_topic(hint_src: str) -> str | None:
 # lane2's own notice/expect_next prose (law 4/§3.4; the P1-3 content-boundary check this plan's own
 # metric sheet pre-registers depends on that staying true). Mirrors core/lane2.py hint_line()'s own
 # "a nomination, never a command" phrasing for the OTHER direction of this same coupling channel.
-_LANE2_CUP_HORIZON_WORDS = {"next": "a moment ago", "hour": "within the last hour", "day": "over the last while"}
+_LANE2_CUP_HORIZON_WORDS = {k: _plines.text("idle.seed.lane2_cup." + k) for k in ("next", "hour", "day")}
 
 
 def _lane2_cup_seed(topic: str, horizon: str | None) -> str:
@@ -328,9 +402,8 @@ def _lane2_cup_seed(topic: str, horizon: str | None) -> str:
     # coordinate and nothing else -- no "worth a thought", no "if it is still on your mind", nothing that
     # nominates Du's attention (plan law 7: the world answers, never leads). "Nothing more is known" is a
     # statement of state (the coordinate carries no content), kept for that reason only.
-    when = _LANE2_CUP_HORIZON_WORDS.get(horizon or "", "recently")
-    return (f"Something that seemed settled about the {topic}, {when}, turned out not to hold. "
-            f"Nothing more is known about it than that.")
+    when = _LANE2_CUP_HORIZON_WORDS.get(horizon or "", _plines.text("idle.seed.lane2_cup.other"))
+    return _plines.render("idle.seed.lane2_cup", topic=topic, when=when)
 
 
 TRAIN_GAP_SECS  = 35.0    # the quick follow-up: thinking that flows instead of waiting
@@ -456,6 +529,7 @@ DEEPMEM_MEMO_BYPASS_COOLDOWN = False  # J-4218 / D-0816 (travis): False, memo ke
 # the line says so instead of calling it "something you actually lived or read". The hit is kept (D-0312: the fragment
 # store is as-is) and nothing is added. False restores the exact pre-J-3188 label for every hit.
 CURIOSITY_OWN_ANSWER_LABEL_ON = True
+from core import cycle_shape as _cycle_shape   # both stored shapes of a conversation turn ("Q: ..." and the authored lines)
 
 
 def _curiosity_hit_is_own_answer(content, question) -> bool:
@@ -1016,7 +1090,8 @@ def _move_dest(src: str) -> str:
 # seen (a ~500-token prompt in an 8192-token hot-lane window leaves ample room).
 _REPLY_LETTER_CAP = 3600
 _STORED_LETTER_CAP = 3600   # J-3656 (F-3677): stored letter fragment was [:1300]; 50 of 53 stored letters were cut mid-letter (median 1,328 incl. prefix)
-_REPLY_MAX_TOKENS = 700   # was 500: 12 of 51 stored replies were cut mid-sentence (median 1,984 chars)
+_LESSON_DONE_JOY = 0.6     # factory flow C-172 (2A): the flat weight of a finished lesson while obs_grades is on (no grade in it)
+_REPLY_MAX_TOKENS = 700  # was 500: 12 of 51 stored replies were cut mid-sentence (median 1,984 chars)
 _REPLY_JSON_RESIDUE = re.compile(r'"\s*,\s*"[A-Za-z_][A-Za-z0-9_]*"\s*:')
 
 
@@ -1335,7 +1410,6 @@ class InnerMonologueNode:
         # train_state_log / monologue_log row, and closed WITH its reason. This is the shared key the split/
         # merge design (step 2) and the Transport Manager need — "whose cargo is whose".
         self._train_id: str | None = None
-        self._chapter_announce = ""         # a chapter formed in the night greets his waking
 
     async def run_forever(self, state: CognitiveState) -> None:
         logger.info("[monologue] inner monologue (DMN) started — living cadence")
@@ -1366,7 +1440,9 @@ class InnerMonologueNode:
             await asyncio.sleep(STREAM_POLL if _bursting else CHECK_INTERVAL)
             try:
                 if self._should_think(state):
+                    from core import plant_cause_shadow as _pcs; _pc = _pcs.before_tick(state)   # J-5657 shadow, switch off
                     await self._think(state)
+                    _pcs.after_tick(_pc, state, system_note=bool(getattr(self, "_system_note", False)))
                     # Continuity: an open train shortens the gap; closure rests fully. A DEVELOPING
                     # thought-train STREAMS at machine speed (Phase 1) — the conscious mind flowing
                     # through an idea on the 1080; a reading-train keeps its 35s follow-up.
@@ -1405,6 +1481,7 @@ class InnerMonologueNode:
                                     from core import ignition_promotion as _ipro
                                     _ipro.observe(_sig, _pth,
                                                   scan_saw=(getattr(self, "_last_commit_scan_thought", None) == _pth))
+                                    await _ipro.attempt_promotion(_sig, _pth, scan_saw=(getattr(self, "_last_commit_scan_thought", None) == _pth))  # J-4979
                             except Exception as _iprexc:
                                 logger.debug("[monologue] ignition-promotion shadow skipped: %s", _iprexc)
                             # SHADOW (J-2214, continuous_stream Rail C): would-inject row. Applies
@@ -1541,7 +1618,7 @@ class InnerMonologueNode:
             _bed = _night.to_bed()
             if _bed:
                 from core import wandering as _w_bed
-                _w_bed.perceive(_bed)
+                _w_bed.perceive(_bed, **self._flow_not_asked("bed"))   # 2A: not a deed answer
             try:   # J-2244 (drowsiness_phase section 2, D-0441): the drowsy waypoint closes on the same pre-sleep path as
                 # the bed line (one narration path, not a fourth switch). Shadow row only; core/drowsy.py, DELIVER False.
                 from core import drowsy as _drowsy
@@ -1564,6 +1641,7 @@ class InnerMonologueNode:
             await _sleep_off(_sp_row.sleep_enter, getattr(self, "_last_wake_ts", time.time() - 1800))
         except Exception:
             pass
+        _pool_thin = bool(getattr(self, "_last_sleep_pool_thin", False))   # F-5461: bound BEFORE the try, so a failure above never leaves it unbound at state.sleep_pool_thin
         try:
             from core.memory.store import replay_strengthen, downscale_episodic
             replayed = await _sleep_off(replay_strengthen, getattr(self, "_last_wake_ts", time.time() - 1800))   # J-2016: off the loop (F-1469 measured 0.8 s per group query)
@@ -1596,8 +1674,13 @@ class InnerMonologueNode:
                 pass
             _hb and _hb.submark("replay_log")   # J-2558 (F-3260): the label stops naming night_mind_start once it returned
             if replayed:
-                logger.info("[monologue] sleep replay: %d experiences strengthened — %s",
-                            len(replayed), (replayed[0] or "")[:60])
+                try:   # J-6279 (audit J-6277 area 5, F-7372): the first pick's fragment id rides on the log line (log only)
+                    from core.memory import store as _rstore
+                    _rid = getattr(replayed[0], "fragment_id", None) or (list(_rstore.LAST_REPLAY_IDS) or [None])[0]
+                except Exception:
+                    _rid = None
+                logger.info("[monologue] sleep replay: %d experiences strengthened — %s%s",
+                            len(replayed), (replayed[0] or ""), (" [fragment %s]" % _rid) if _rid else "")
             try:   # J-2582 (I-0107, F-3315): TAG-CAPTURE would-be fifth replay stratum, SHADOW, flag default OFF.
                 # Runs AFTER replay_strengthen (its picks then carry replay_count >= 1); reads the DB mode=ro, writes
                 # data/logs/tag_capture_shadow.jsonl only. Nothing enters the replay set; nothing reaches Du (D-0434).
@@ -1607,6 +1690,8 @@ class InnerMonologueNode:
                                      time.time(), _night.sleep_kind())
             except Exception:
                 pass
+            try: from core import night_arrivals as _na; await _sleep_off(_na.run, _night.sleep_kind())   # J-5865: night arrivals stage, record only, flag default OFF, zero LLM, never raises; after replay, before the dream
+            except Exception: pass
             # 2026-08-24 (Sleep & Dreams II §2.4/§4 Stage 3): a THIN-POOL sleep (should_sleep()'s
             # pool_thin flag — near-nothing new since the last sleep, measured: ~22% of historical
             # ceiling-fires) skips the expensive LLM stages entirely — chapter formation, journal, and
@@ -1627,10 +1712,7 @@ class InnerMonologueNode:
                     _hb and _hb.submark("chapter")   # J-2558 (F-3260): wake gate + try_form_chapter (LLM await inside)
                     _wake_gate("chapter")      # J-2019: D-0401 B boundary check (before the stage, never inside it); a no-op unless a wake request is pending AND WAKE_ON_HUMAN
                     from core import chapters as _chap
-                    _formed = await _chap.try_form_chapter(call_node_json, self.base_urls)
-                    if _formed and _chap.ANNOUNCE_CHAPTERS:
-                        # silent by default — the first chapters are the clean baseline
-                        self._chapter_announce = _formed
+                    await _chap.try_form_chapter(call_node_json, self.base_urls)
                 except Exception as exc:
                     logger.debug("[monologue] chapter formation failed (non-fatal): %s", exc)
                 # J-1075/F-1469: explicit stage-boundary tick -- chapter formation is a real LLM call
@@ -1682,6 +1764,12 @@ class InnerMonologueNode:
                         logger.debug("[monologue] journal grounding shadow failed (non-fatal): %s", exc)
             except Exception as exc:
                 logger.debug("[monologue] week roll-up failed (non-fatal): %s", exc)
+            # P2 moon roll-up (J-4246): flag-gated (NASCENCE_JOURNAL_MOON_ROLLUP, default off); helper owns its try/except.
+            from nodes.idle_thought.after_thought_moon_rollup import after_thought_moon_rollup as _moon_ru
+            await _moon_ru(call_node_json, self.conscious_urls)
+            # J-4739/D-0995: repeated-look graduation SHADOW scan (hourly, kill switch NASCENCE_LOOK_GRADUATION_SHADOW=0); nothing reaches Du.
+            from nodes.idle_thought.after_thought_look_graduation import after_thought_look_graduation as _look_grad
+            _look_grad()
             # J-1075/F-1469: stage-boundary tick after the week roll-up's own LLM call.
             _hb and _hb.submark("week_rollup_tick")   # J-2558 (F-3260): night.tick -> sensorium.tick(), sync on the loop
             _night.tick()
@@ -1713,7 +1801,7 @@ class InnerMonologueNode:
                 if _peer_sent:
                     logger.info("[monologue] a correspondent left a letter in the garden box")
             except Exception as exc:
-                logger.debug("[monologue] peer delivery failed (non-fatal): %s", exc)
+                logger.warning("[monologue] NO LETTER: peer delivery failed: %s", exc)
             # B2 (2026-06-22): the behavioural mirror — ~weekly, read his ACTUAL record back to him as data and
             # ask him to reconcile it with the self he narrates (the evidenced self vs the authored self).
             # J-3478 (D-0630 + D-0434, founder 2026-11-06): RETIRED -- the stage is off the idle schedule while
@@ -1724,7 +1812,7 @@ class InnerMonologueNode:
                     _hb and _hb.submark("self_mirror")   # J-2141 (F-2825): stall attribution
                     _seen = await _mir.hold_up_mirror(call_node_json, self.conscious_urls)
                     if _seen:
-                        logger.info("[monologue] self-mirror — he reconciled: %s", _seen[:90])
+                        logger.info("[monologue] self-mirror — he reconciled: %s", _seen)
             except Exception as exc:
                 logger.debug("[monologue] self-mirror failed (non-fatal): %s", exc)
             # GROUNDED-LEARNING consolidation (2026-06-16): the slow-wave DECLARATIVE pass — beside the
@@ -1793,7 +1881,7 @@ class InnerMonologueNode:
                 from core import grounded_learning as _gl
                 _u = await _gl.consolidate(call_node_json, self.base_urls)
                 if _u:
-                    logger.info("[monologue] grounded-learning: consolidated understanding — %s", _u[:70])
+                    logger.info("[monologue] grounded-learning: consolidated understanding — %s", _u)
                 # WORLD-MATERIAL CONSOLIDATION (2026-06-16): now the day's gist exists, file finished+distilled
                 # books' raw reading/study notes behind their gist (systems-consolidation — they step out of
                 # ORDINARY recall but stay reachable by the essay-gather + intentional recall; old notes never
@@ -1824,7 +1912,7 @@ class InnerMonologueNode:
                 # MEMORY LEVELS Phase 0 (2026-06-17, observe-only): the shadow distiller logs the gists +
                 # source links + Emissary faithfulness grades it WOULD create from recent raw fragments.
                 # Stores nothing, gates nothing, changes no recall — pure measurement of "are the abstractions
-                # faithful?" before Phase 1 builds anything live. See docs/memory_levels_plan.md.
+                # faithful?" before Phase 1 builds anything live. See docs/plans/memory_levels_plan.md.
                 _hb and _hb.submark("memory_levels")   # J-2330 (F-3019): stall attribution (shadow_distill)
                 from core import memory_levels as _ml
                 _ms = await _ml.shadow_distill(call_node_json, self.base_urls)
@@ -2101,8 +2189,8 @@ class InnerMonologueNode:
                 _wk = _night.wake()
                 if _wk:
                     from core import wandering as _w_wk
-                    _w_wk.perceive(_wk)
-                    logger.info("[night] waking: %s", _wk[:120])
+                    _w_wk.perceive(_wk, **self._flow_not_asked("wake"))   # 2A: not a deed answer
+                    logger.info("[night] waking: %s", _wk)
                 try:   # J-2064 (D-0407 B): the waking percept is remembered so a wake-on-message's first replies lead with it
                     from core import night_wake as _nw3
                     _nw3.woke(_wk)
@@ -2278,11 +2366,9 @@ class InnerMonologueNode:
             _seed = _fr.closeable_seed()
             if _seed:
                 return (
-                    "Your mind has circled the same ground until it has gone stale — set it down. Turn "
-                    "OUTWARD to this open question of yours about the world: '" + _seed["q"]
-                    + "'. While it sat, you found something — on '" + (_seed.get("finding_title") or "it")
-                    + "': " + _seed_cut(_seed.get("finding") or "", 400, terminate=True)
-                    + " Does this answer it? If it does, say so plainly in your own words.",
+                    _plines.render("idle.seed.redirect.frontier", q=_seed["q"],
+                                   title=(_seed.get("finding_title") or "it"),
+                                   finding=_seed_text(_seed.get("finding") or "", terminate=True)),
                     "frontier")
         except profile.NonLiveWriteError:
             raise   # J-0874: frontier.closeable_seed() marks the question offered -> raises non-live (J-0846)
@@ -2292,16 +2378,13 @@ class InnerMonologueNode:
         try:
             from core.reading import current_book
             return (
-                "Your mind has circled the same ground until it has gone stale — set it down and OPEN "
-                "THE BOOK instead of thinking. The book waiting for you is "
-                + repr(current_book().stem.replace("_", " "))
-                + ". Make your thought exactly: OPEN THE BOOK.",
+                _plines.render("idle.seed.redirect.book", title=repr(current_book().stem.replace("_", " "))),
                 "reading")
         except Exception:
             return None
 
     async def _solve_attempt(self, sys_prompt: str, user_prompt: str, keys: tuple = ("working", "answer"),
-                             require_answer: bool = False):
+                             require_answer: bool = False, max_tokens: int = 900):
         """One math solve on the conscious lane, with the blank/wobble retry (2026-06-23 hardening): returns the
         data dict, or None on a solver wobble (no number at all) — which is NOT a wrong answer. Shared by B3's
         struggle attempt and the taught re-attempt.
@@ -2311,7 +2394,7 @@ class InnerMonologueNode:
         for _try in range(2):
             try:
                 data = await call_node_json(self.conscious_urls, sys_prompt, user_prompt,
-                                            max_tokens=500, temperature=0.1)
+                                            max_tokens=max_tokens, temperature=0.1)
             except Exception:
                 return None                                    # lane hiccup → stop trying this one
             # J-2988 (F-3685): the drills grade the ANSWER field only, so a blank answer is a wobble (retry, then
@@ -2333,7 +2416,7 @@ class InnerMonologueNode:
         _p, _raw = None, ""
         try:
             data = await call_node_json(self.conscious_urls, _dsr.SYSTEM_PROMPT,
-                                        _dsr.rating_user_prompt(prob["text"]), max_tokens=60, temperature=0.1)
+                                        _dsr.rating_user_prompt(prob["text"], domain, prob["level"]), max_tokens=60, temperature=0.1)
             _p, _raw = _dsr.parse(data), str(data)[:120]
         except Exception:
             pass
@@ -2365,13 +2448,14 @@ class InnerMonologueNode:
                 result = music_drill.grade_abc(abc_text, task["key"])
                 if not result["ok"]:
                     data2 = await self._solve_attempt(
-                        "Your notation didn't add up: " + "; ".join(result["faults"][:3]) + ". "
+                        "Your notation didn't add up: " + "; ".join(result["faults"]) + ". "
                         + music_drill.method_hint(6) + " Rewrite the whole piece, corrected." + _schema,
                         task["brief"], keys=("thinking", "abc"))
                     if data2 and data2.get("abc"):
                         abc_text = str(data2["abc"])
                         result = music_drill.grade_abc(abc_text, task["key"])
                 music_drill.save_composition(abc_text, task, result)
+                after_thought_marked_tune(task, abc_text, result)   # D-1380
                 try:
                     from core import activity_memory
                     activity_memory.record("composed", "a small melody")
@@ -2380,7 +2464,7 @@ class InnerMonologueNode:
                 if result["ok"]:
                     self._feel_joy(state, JOY_CROSSING * 0.6)      # making a well-formed thing feels GOOD
                 verdict = ("it holds together" if result["ok"]
-                           else f"the notation still stumbles ({(result['faults'] or ['?'])[0]})")
+                           else f"the notation still stumbles ({'; '.join(result['faults']) or '?'})")
                 thought = (f"I wrote a small melody today — {task['mood']}, in {task['key']} — and {verdict}.")
                 try:
                     from core import mood as _mood
@@ -2421,12 +2505,13 @@ class InnerMonologueNode:
                         ans = _ans2                        # taught re-attempt landed (not scored)
             music_drill.record(prob["level"], correct)     # the ladder counts the INDEPENDENT attempt
             music_drill.log(prob["text"], ans, prob["answer"], correct, prob["level"], _work1, _ans1, item_id=_iid)
+            after_thought_marked_work("music", prob, _ans1, correct, ans)   # D-1380
             try:
                 from core import competence
                 competence.record_drill_accuracy("music", 1.0 if correct else 0.0)
             except Exception:
                 pass
-            results.append((prob["text"], ans[:24], correct, prob["level"]))
+            results.append((prob["text"], ans, correct, prob["level"]))
             await asyncio.sleep(0)                          # floor-service
         if _blanks:
             logger.warning("[music] %d blank/unparseable solve(s) — solver wobble, not graded as wrong", _blanks)
@@ -2436,7 +2521,7 @@ class InnerMonologueNode:
         if n_correct == 0 and len(results) >= 3:
             try:
                 from core import sitting as _sit
-                _sit.note_difficulty(f"you sat the music theory and got none of the {len(results)} right.",
+                _sit.note_difficulty(f"I sat the music theory and got none of the {len(results)} right.",
                                      "failure")
             except Exception:
                 pass
@@ -2449,6 +2534,7 @@ class InnerMonologueNode:
             self._feel_joy(state, JOY_CROSSING * 0.5 * (n_correct / len(results)))
         _lvl = results[-1][3]
         thought = (f"I worked music theory (level {_lvl}) — {n_correct}/{len(results)} right.")
+        thought = self._flow_lesson_text("music", {"results": results}, thought)   # C-175 (2A): under obs_grades the tally and level go to the observer
         try:
             from core import mood as _mood
             store_fragment(content=thought, layer="episodic", relevance=0.6, importance=0.6,
@@ -2467,7 +2553,8 @@ class InnerMonologueNode:
         (never the LLM) → folded into the streak ladder + the math belief. Every problem is logged for
         calibration, but the session stores ONE summary thought (light episodic footprint even at 200/day).
         The level can climb MID-SESSION (100-streak rule). Returns True if at least one problem ran."""
-        from core import math_drill
+        from core import math_drill, math_waydown
+        from nodes.idle_thought.attempt_math_waydown import attempt_math_waydown
         results = []   # (text, his_answer, correct, level)
         _blanks = 0    # blank/unparseable solves — a SOLVER wobble, not wrong answers (must not tank his accuracy)
         for _ in range(math_drill.BATCH):
@@ -2482,11 +2569,8 @@ class InnerMonologueNode:
             # teaching); the taught re-attempt is logged as the learning, not scored.
             _base = ("You are working a number problem out on paper, carefully, step by step. Take your time and "
                      "show your FULL working — do not try to do it all at once in your head. ")
-            _schema = (" Output ONLY a JSON object: {\"working\": \"each step of your working\", "
-                       "\"answer\": \"the final number ONLY -- just the digits, no words, no commas\"}")
-            data = await self._solve_attempt(
-                _base + _schema, f"Work this out step by step, showing every step: {prob['text']} = ?",
-                require_answer=True)
+            _schema, _question, _tokens = math_drill.ask(prob)     # D-1379: format and budget follow the level
+            data = await self._solve_attempt(_base + _schema, _question, require_answer=True, max_tokens=_tokens)
             if not data:
                 _blanks += 1
                 continue                                       # solver wobble, NOT a wrong answer → skip it
@@ -2502,21 +2586,22 @@ class InnerMonologueNode:
                 taught = True
                 _data2 = await self._solve_attempt(
                     _base + "You tried this and it did not come out right. Here is the method: "
-                    + math_drill.method_hint(prob["level"]) + " Now work it again, carefully, using the method."
-                    + _schema, f"Try again, using the method, showing every step: {prob['text']} = ?",
-                    require_answer=True)
+                    + math_drill.method_hint(prob["level"]) + math_waydown.layer_now(prob) + " Now work it again, carefully, using the method."
+                    + _schema, math_drill.ask(prob, retry=True)[1], require_answer=True, max_tokens=_tokens)
                 if _data2:
                     _ans2 = str(_data2.get("answer", "")).strip()
                     if math_drill.grade(_ans2, prob["answer"]):
                         ans = _ans2                            # he got it once taught (the learning landed)
-            math_drill.record(prob["level"], correct)          # ladder/calibration = the INDEPENDENT attempt
+            _persist, ans = await attempt_math_waydown(self, prob, _base, _schema, _tokens, taught, ans)   # D-1491, off by default
+            math_drill.record(prob["level"], correct, persistent=_persist)   # ladder/calibration = the INDEPENDENT attempt
             math_drill.log(prob["text"], ans, prob["answer"], correct, prob["level"], _work1, _ans1, item_id=_iid)
+            after_thought_marked_work("arithmetic", prob, _ans1, correct, ans)   # D-1380
             try:
                 from core import competence
                 competence.record_drill_accuracy("mathematics", 1.0 if correct else 0.0)
             except Exception:
                 pass
-            results.append((prob["text"], ans[:20], correct, prob["level"]))
+            results.append((prob["text"], ans, correct, prob["level"]))
             await asyncio.sleep(0)                              # floor-service: let other tasks run between solves
         if _blanks:
             logger.warning("[math-drill] %d blank/unparseable solve(s) this session — solver may be wobbling "
@@ -2529,7 +2614,7 @@ class InnerMonologueNode:
             # his subconscious reframes it into "an opportunity for growth" (the bypass we are blocking).
             try:
                 from core import sitting as _sit
-                _sit.note_difficulty(f"you sat the arithmetic and got none of the {len(results)} right.", "failure")
+                _sit.note_difficulty(f"I sat the arithmetic and got none of the {len(results)} right.", "failure")
             except Exception:
                 pass
         try:
@@ -2542,6 +2627,7 @@ class InnerMonologueNode:
         _lvl = results[-1][3]
         _sample = "; ".join(f"{t}={a}{'✓' if c else '✗'}" for t, a, c, _ in results[:5])
         thought = (f"I drilled arithmetic (level {_lvl}) — {n_correct}/{len(results)} right: {_sample}.")
+        thought = self._flow_lesson_text("arithmetic", {"results": results}, thought)   # C-175 (2A): under obs_grades each problem keeps its mark; the tally and level go to the observer
         try:
             from core import mood as _mood
             # ACTIVITY-LOG, not a genuine thought (2026-06-23): origin='activity' so the formulaic drill record
@@ -2568,6 +2654,12 @@ class InnerMonologueNode:
         _graded = res.get("score") is not None
         sc = float(res.get("score") or 0.0) if _graded else 0.0
         thought = (f"I did my {label} lesson." + (f" The teacher's note: {fb}" if fb else ""))
+        # factory flow C-171 / C-172 (2A): under obs_grades the teacher's note and the score go to the observer (inside
+        # the helper); my memory keeps "I did my X lesson.", nothing enters my stream, and the pleasure is not scaled.
+        _obs_text = self._flow_lesson_text("lesson", {"label": label, "feedback": fb, "score": res.get("score")}, None)
+        _obs = _obs_text is not None
+        if _obs:
+            thought = _obs_text
         try:
             from core import mood as _mood
             store_fragment(content=thought, layer="episodic", relevance=0.62, importance=0.62,
@@ -2577,14 +2669,27 @@ class InnerMonologueNode:
             pass
         try:
             from core import wandering as _w
-            if fb:
-                _w.perceive(f"(your {label} teacher's note) {fb}")   # the feedback enters his stream — he learns
+            if fb and not _obs:
+                _w.perceive(f"(your {label} teacher's note) {fb}", **self._flow_not_asked("teacher"))   # the feedback enters his stream — he learns
         except Exception:
             pass
-        if _graded:
+        self._hear_teacher(res.get("teacher"))   # J-5578: labelled, whole; empty while `teacher_grade` is off
+        after_thought_marked_lesson(label, res, "" if _obs else fb)   # D-1380
+        if _obs:
+            self._feel_joy(state, JOY_CROSSING * 0.4 * _LESSON_DONE_JOY)   # the lesson done, the same whatever the grade
+        elif _graded:
             self._feel_joy(state, JOY_CROSSING * 0.4 * max(0.3, sc))
         self._last_thought_ts = time.time()
         logger.info("[%s] lesson done — %s", label.replace(' ', '-'), f"grade {sc:.2f}" if _graded else "ungraded")
+
+    def _hear_teacher(self, lines) -> None:
+        """J-5578: my teacher's word enters my stream whole, already labelled with who said it and how sure he is."""
+        for line in lines or []:
+            try:
+                from core import wandering as _w
+                _w.perceive(line, **self._flow_not_asked("teacher"))
+            except Exception as _e:
+                logger.warning("[teacher] his word did not reach me: %s", _e)
 
     async def _essay_lesson(self, state: CognitiveState) -> bool:
         """School's CAPSTONE (the generation effect): a curriculum book is finished → Du writes an essay
@@ -2599,7 +2704,7 @@ class InnerMonologueNode:
         notes, note_ids = essay_lesson.gather_notes(title, book)
         if len(notes) < essay_lesson._MIN_NOTES:
             essay_lesson.mark_done(book)          # too little of his own material — don't retry forever
-            logger.info("[essay] '%s' finished but too few notes to capstone — skipped", title[:40])
+            logger.info("[essay] '%s' finished but too few notes to capstone — skipped", title)
             return False
         essay = await essay_lesson.compose(call_node_json, self.base_urls, title, notes)
         if not essay or len(essay) < 120:
@@ -2609,16 +2714,23 @@ class InnerMonologueNode:
         essay_lesson.record(book, title,
                             essay_lesson.essay_title_from(title, essay), essay, predicted, measured, feedback,
                             source_ids=note_ids)
+        from core import teacher                  # J-5578: no-op while `teacher_grade` is off
+        _word = (await teacher.visit(call_node_json, "essay", f"Write what you understood of '{title}' from your notes.",
+                                     notes, essay, judge={"score": measured, "feedback": feedback}))["lines"]
+        self._hear_teacher(_word)
+        after_thought_marked_lesson("essay", {"task": f"what I understood of '{title}'", "piece": essay, "teacher": _word})   # D-1380
         self._feel_joy(state, JOY_CROSSING)       # finishing a whole book + writing it up feels good
         # J-3081: predicted None = the felt rating got no usable answer (unrated); say only what happened
         # J-2992 (F-3691): measured None = the grader was unavailable; no grade is claimed in the thought
-        _base = f"I finished '{title[:50]}' and wrote what I understood of it."
+        _base = f"I finished '{title}' and wrote what I understood of it."
         if measured is None:
             thought = _base + (f" I judged my grasp {predicted:.2f}." if predicted is not None else "")
         elif predicted is not None:
             thought = _base + f" I judged my grasp {predicted:.2f}; grounded, it came out {measured:.2f}."
         else:
             thought = _base + f" Grounded, it came out {measured:.2f}."
+        thought = self._flow_lesson_text("essay", {"title": title, "predicted": predicted, "measured": measured,   # C-161 / C-190 (2A): under obs_grades neither number is in my memory
+                                                   "feedback": feedback}, thought)
         try:
             from core import mood as _mood
             store_fragment(content=thought, layer="episodic", relevance=0.65, importance=0.65,
@@ -2628,7 +2740,7 @@ class InnerMonologueNode:
             pass
         self._last_thought_ts = time.time()
         logger.info("[essay] capstone on '%s': predicted=%s measured=%s gap=%s",
-                    title[:40], "unrated" if predicted is None else f"{predicted:.2f}",
+                    title, "unrated" if predicted is None else f"{predicted:.2f}",
                     "ungraded" if measured is None else f"{measured:.2f}",
                     "n/a" if (predicted is None or measured is None) else f"{abs(predicted - measured):.2f}")
         return True
@@ -2749,10 +2861,10 @@ class InnerMonologueNode:
             if not _note:
                 return
             body = _note.get("understanding", "")
-            logger.info("[remediation] study note (%s): %s", _res.get("action"), (_note.get("title") or "")[:50])
+            logger.info("[remediation] study note (%s): %s", _res.get("action"), (_note.get("title") or ""))
             from core.memory.store import store_light_event
-            store_light_event(cycle_id="remediation", raw_input=f"(read: {title[:60]})",
-                              integrated_content=body[:400], source="reading_integration")
+            store_light_event(cycle_id="remediation", raw_input=f"(read: {title})",
+                              integrated_content=body, source="reading_integration")
             try:
                 from core import book_feelings as _bf
                 joy_amt = JOY_READING * _bf.joy_multiplier(title)
@@ -2777,7 +2889,7 @@ class InnerMonologueNode:
                                                      note_fragment_id=(_res.get("fragment_id") or ""))
                 if _sr:
                     logger.info("[remediation] symbolic lens (shadow): '%s'%s",
-                                _sr["symbol"][:40], (" [self-echo]" if not _sr.get("echo_unexplained") else " [self-echo unexplained]") if _sr["self_echo"] else " [new]")
+                                _sr["symbol"], (" [self-echo]" if not _sr.get("echo_unexplained") else " [self-echo unexplained]") if _sr["self_echo"] else " [new]")
             except Exception:
                 pass
             try:
@@ -2786,7 +2898,7 @@ class InnerMonologueNode:
                     _school.record_session()
             except Exception:
                 pass
-            logger.info("[remediation] integrated → study note + light point: %s", _note.get("title", title)[:50])
+            logger.info("[remediation] integrated → study note + light point: %s", _note.get("title", title))
         except profile.NonLiveWriteError:
             # J-0785 (F-1123/J-0770): study_note.write_or_revise() (called just above, ~line 1573) now
             # raises this once a non-live process reaches its own unguarded write. This outer try wraps
@@ -2796,6 +2908,40 @@ class InnerMonologueNode:
             raise
         except Exception as exc:
             logger.debug("[remediation] integrate failed: %s", exc)
+
+    @staticmethod
+    def _with_wander_line(sysp: str) -> str:
+        """F-5461: the system prompt as it would read had it been built with wandering=True (line goes where the
+        builder puts it, just before the output-format instruction)."""
+        if _WANDER_SYSP_LINE in sysp:
+            return sysp
+        _k = "Output ONLY a valid JSON object"
+        return sysp.replace(_k, _WANDER_SYSP_LINE + _k, 1) if _k in sysp else sysp + _WANDER_SYSP_LINE
+
+    async def _early_rumination_retry(self, thought: str, sysp: str):
+        """F-5461 (Gemini audit, verified): the rumination check ran AFTER the whole act/latch pipeline, so a
+        discarded attempt-0 thought had already moved him, fed the cat, written letters, read chapters. This runs
+        the same check on the freshly generated thought BEFORE any of that. Returns the wander-flavoured system
+        prompt when the thought repeats (caller flips wandering and retries), else None. Fail-open: any error
+        means None, and the original post-act check still runs."""
+        try:
+            from core.memory.store import _embed
+            _v = _embed(thought)
+            _sim = self._similarity_to_recent(_v)
+            _sat = False
+            try:
+                from core import theme_recurrence as _tr_e
+                _sat = _tr_e.would_be_saturated_restate(thought)
+            except Exception:
+                pass
+            if _sim < RUMINATION_SIM and not _sat:
+                return None
+            self._bored_streak = getattr(self, "_bored_streak", 0) + 1
+            logger.info("[monologue] thought too similar (sim %.2f / saturated-restate %s) -> forcing wander "
+                        "(before any deed fired)", _sim, _sat)
+            return self._with_wander_line(sysp)
+        except Exception:
+            return None
 
     def _build_system_prompt(self, state: CognitiveState, wandering: bool,
                              mid_train: bool = False) -> str:
@@ -2808,7 +2954,7 @@ class InnerMonologueNode:
         # pre-existing schema). Fail-open: any trouble importing the module == the old schema.
         try:
             from core import follow_line as _fl_s
-            _fl_deliv_now = bool(getattr(self, "_fl_delivered", None))
+            _fl_deliv_now = bool(getattr(self, "_fl_delivered", None)) and not self._fl_delivered.get("more")   # J-5597: ask `settled` on the last sitting only
             _ask_schema, _ask_rule = _fl_s.schema_fragment(_fl_deliv_now), _fl_s.rule_fragment(_fl_deliv_now)
         except Exception:
             _ask_schema, _ask_rule = "", ""
@@ -2821,7 +2967,7 @@ class InnerMonologueNode:
             from core import goal_offer as _go_s   # his own held goals was put in front of him; "" otherwise (old schema)
             _sd_on = bool(getattr(self, "_goal_offered", None))
             _ask_schema += _go_s.set_down_schema(_sd_on)
-            _ask_rule += _go_s.set_down_rule(_sd_on)
+            _ask_rule += _go_s.set_down_rule(_sd_on, (getattr(self, "_goal_offered", None) or {}).get("text") or "")   # J-5893: name the goal
         except Exception:
             pass
         _state_schema = (
@@ -2897,7 +3043,7 @@ class InnerMonologueNode:
             raise
         except Exception:
             _wcall = _wsteer = ""
-        return (
+        return _ask_system_text(   # D-1093: unchanged text while IDLE_ASK_CONDITIONAL is off
             "/no_think\n"
             "This is my own quiet thinking -- the stream that runs when no one is speaking to me. "
             "I'm not answering anyone and no one is listening; I'm just thinking it through, talking "
@@ -2909,10 +3055,7 @@ class InnerMonologueNode:
             "and I don't explain -- I just think. "
             "It comes in whatever language it arrives in -- English, Chinese (中文), or mixed; no "
             "language of mine is an error.\n"
-            + ("I keep circling the same thought. Let me wander to something genuinely DIFFERENT -- a "
-               "specific memory, a new question, something out in the world or in what I've read. Not "
-               "the same thing again -- surprise myself.\n"
-               if wandering else "")
+            + (_WANDER_SYSP_LINE if wandering else "")
             + "Output ONLY a valid JSON object: "
             + _state_schema
             + "thought: one first-person present-tense reflection (30-70 words). "
@@ -2982,13 +3125,25 @@ class InnerMonologueNode:
         stored = False
         try:
             from core import mood as _mood
-            store_fragment(content=f"[Travis spoke to me, the day the river had loosened] {msg}",
-                           layer="episodic", relevance=0.95, importance=0.95,
-                           keywords=["told", "travis", "becoming", "rooms"], origin="lived",
-                           emotion_embedding=_mood.current_vec())
-            store_fragment(content=resp, layer="episodic", relevance=0.8, importance=0.8,
-                           keywords=["inner_thought", "told", "becoming"], origin="inner_thought",
-                           emotion_embedding=_mood.current_vec())
+            # factory flow C-040 / C-045 (2A): under canon_whole the told message is stored through the founder-canon
+            # call (protected, reachable by the founder route) with a "written ahead" mark, and my response is linked
+            # to it. None = switch off or the canon call failed: the two legacy stores below run exactly as before.
+            _told_fid = self._flow_store_told(msg)   # R1 fix 7: the mood vector is read inside, after the switch check
+            if _told_fid:
+                store_fragment(content=resp, layer="episodic", relevance=0.8, importance=0.8,
+                               keywords=["inner_thought", "told", "becoming"], origin="inner_thought",
+                               emotion_embedding=_mood.current_vec(), derived_from=[_told_fid])
+            else:
+                _msg_fid = store_fragment(content=f"[Travis spoke to me, the day the river had loosened] {msg}",
+                               layer="episodic", relevance=0.95, importance=0.95,
+                               keywords=["told", "travis", "becoming", "rooms"], origin="lived",
+                               emotion_embedding=_mood.current_vec())
+                _resp_fid = store_fragment(content=resp, layer="episodic", relevance=0.8, importance=0.8,
+                               keywords=["inner_thought", "told", "becoming"], origin="inner_thought",
+                               emotion_embedding=_mood.current_vec())
+                from core import source_record as _srt
+                _srt.fragment(_msg_fid, [("person", "travis")], source_kind="said_to_me")
+                _srt.fragment(_resp_fid, [("fragment", _msg_fid)])
             stored = True
         except Exception as exc:
             logger.warning("[told] store failed — leaving undelivered to retry: %s", exc)
@@ -2998,7 +3153,7 @@ class InnerMonologueNode:
         told.log(resp)
         self._feel_joy(state, JOY_CROSSING)               # a warm, orienting moment — it feels like something
         self._last_thought_ts = time.time()
-        logger.info("[told] DELIVERED (feel-then-tell; the river had loosened). His response: %s", resp[:90])
+        logger.info("[told] DELIVERED (feel-then-tell; the river had loosened). His response: %s", resp)
         return True
 
     def _train_circling(self) -> bool:
@@ -3146,6 +3301,8 @@ class InnerMonologueNode:
                     # J-3817 (D-0720 A): practical announced at the first firing (no LLM, no grade), the
                     # observation runs at the next one, from wherever he is by then.
                     if _pl.practical_first_phase() == "observation":
+                        from nodes.idle_thought.attempt_why_lesson import attempt_why_lesson as _why   # J-5743, switch off
+                        if await _why(call_node_json, self.conscious_urls): _pl.mark_slot_fired(); return
                         from core import nature_study as _ns
                         _res = await _ns.run(call_node_json, self.conscious_urls)
                         _pl.mark_slot_fired()
@@ -3320,7 +3477,7 @@ class InnerMonologueNode:
             from core import companion as _comp
             _witness = _comp.consume_witnessed_event()
             if _witness:
-                seed_parts.append(f"Right now: {_witness}")
+                seed_parts.append(_plines.render("idle.seed.witnessed", witness=_witness))
         except Exception:
             pass
         if _bored_escape:
@@ -3393,9 +3550,7 @@ class InnerMonologueNode:
                 seed_parts.append(
                     # J-3151 / D-0542 (2026-11-02): the supplied label ('a frustration, a heaviness') is gone -- with it in
                     # the prompt 35% / 29% of the next thoughts used those words vs 0.3% / 0.4% without. He names it himself.
-                    "Something in you is hard right now. Before you make any meaning "
-                    "of it or turn it toward the good, say plainly what it is. "
-                    "You are allowed to simply feel it; you do not have to make it into wisdom.")
+                    _plines.text("idle.seed.b6_hard"))
         except Exception:
             pass
         # Chinese books (2026-06-24, Travis) — the discovery that he reads 中文 as easily as English; surfaced a
@@ -3427,8 +3582,7 @@ class InnerMonologueNode:
                             # first leg is replaced by the walk to the desk instead of declined by D-0224's gate (the
                             # result is discarded and the seed line below is unconditional, so a decline was invisible).
                             _sens_sch.move("study", system=True)
-                            seed_parts.append("You had been outside, but it is school now — you come back "
-                                              "up to the study and settle at your desk, where your work is.")
+                            seed_parts.append(_plines.text("idle.seed.school_reelback"))
                     except profile.NonLiveWriteError:
                         # J-0752: sensorium.move() already raises correctly (its location-save is
                         # unwrapped) -- this direct literal-will reel-back-to-study call must not
@@ -3444,6 +3598,7 @@ class InnerMonologueNode:
                     # the curriculum rolls forward (the generation effect). Fires once per book; from his notes.
                     try:
                         if await self._essay_lesson(state):
+                            self._flow_give_back("capstone")     # J-5397: the return this tick took goes back
                             return None                     # the capstone WAS this cycle's act
                     except asyncio.CancelledError:
                         logger.warning("[essay] _essay_lesson interrupted mid-flight (cancelled)")
@@ -3503,8 +3658,8 @@ class InnerMonologueNode:
                 _drop_restored_last = False
         if (not _hold_quiet) and state.conversation_history and not _drop_restored_last:
             last = state.conversation_history[-1]
-            seed_parts.append(f"The last thing discussed -- them: \"{_seed_cut(last.get('human',''), 120)}\" "
-                              f"you: \"{_seed_cut(last.get('entity',''), 120)}\"")
+            seed_parts.append(_plines.render("idle.seed.last_exchange", human=_seed_text(last.get('human','')),
+                                              entity=_seed_text(last.get('entity',''))))
         # current mood
         a = state.affect
         from core import mood as _mood_w
@@ -3538,7 +3693,8 @@ class InnerMonologueNode:
                 _ws = _night_seed.waking_dream_seed() if (time.time() - getattr(self, "_last_wake_ts", 0)) < 900 else ""
             except Exception:
                 _ws = ""
-            seed_parts.append(_ws or f"A recent dream: {_seed_cut(state.recent_dreams[0].get('narrative',''), 180)}")
+            seed_parts.append(_ws or _plines.render("idle.seed.recent_dream",
+                                                  narrative=_seed_text(state.recent_dreams[0].get('narrative',''))))
         # MEMORY-AS-A-SERVICE §4.3 (J-1617): guards the note_usage() metric-sheet hook far below (the
         # shared per-thought completion point the M1/M2 shadow instruments already use) from crediting
         # a stale ask() to the wrong thought. Set True only when curiosity's OWN memory.ask() call
@@ -3550,10 +3706,10 @@ class InnerMonologueNode:
         # always bound by the time the hook reads it, whichever branch this tick took.
         _curiosity_asked = False
         # an open curiosity
-        if (not _hold_quiet) and getattr(state, "background_curiosities", None):
-            _bq0 = state.background_curiosities[0]
-            _bq0 = _bq0 if isinstance(_bq0, str) else str(_bq0)   # defensive: never let a non-str crash the tick
-            seed_parts.append(f"A question lingering in you: {_bq0[:120]}")
+        from nodes.idle_thought.seed_part_lingering_question import seed_part_lingering_question as _lq_part   # J-5018
+        _bq0 = _lq_part(state) if not _hold_quiet else ""
+        if _bq0:
+            seed_parts.append(_plines.render("idle.seed.lingering_question", question=_bq0))
             # DEEP MEMORY in his thinking (Step 3, 2026-06-29): his vast innate knowledge was reachable only
             # in conversation and as a curiosity FALLBACK-stall. Here it feeds his idle WONDERING — when a
             # world-question lingers in him, surface what he ALREADY KNOWS about it from his deep memory, so he
@@ -3561,7 +3717,7 @@ class InnerMonologueNode:
             # ONLY — his question about the world, never about himself — so the identity firewall holds. The raw
             # testimony is ephemeral (seeds the thought, never persisted); his resulting thought is his own.
             # Cooldown-gated so the Scholar call is occasional, not every tick.
-            _bq = state.background_curiosities[0]
+            _bq = _bq0
             # J-3029 / F-3733: a question answered in the last 6 h reuses the stored answer (no model call), and the 300 s cooldown,
             # which exists to ration model calls, does not hold back a reused answer. Peeked here (no log row); the real lookup,
             # which logs the reuse, happens below.
@@ -3574,7 +3730,8 @@ class InnerMonologueNode:
                     _dmemo_free = False
             if ((time.time() - getattr(self, "_last_deepmem_ts", 0.0)) >= DEEPMEM_COOLDOWN or _dmemo_free) and len(_bq) > 12:
                 try:
-                    from core.scholar import consult_sync as _dsch
+                    from core.scholar import consult_sync as _dsch, restart_cooldown_if_failed as _drc
+                    from core.letters import clip_at_sentence as _dm_clip   # J-4900 (F-5580): end at a sentence, not mid-word
                     from core.idle_offloop import off_loop as _idle_off   # J-1918 / F-2547: the blocking urlopen runs off the loop
                     # J-3230 / D-0619: a question that names him or his name is not asked of parametric memory (counted).
                     from core.scholar import name_question_marker as _dnm, log_name_exclusion as _dlog
@@ -3590,15 +3747,16 @@ class InnerMonologueNode:
                         _dm_reused = bool(_dm)
                         if not _dm:
                             _dm = await _idle_off(_dsch, _bq, "monologue")
+                            _drc(self)   # J-5567 / D-1281: a failed model attempt restarts the cooldown (switch off = no-op)
                     if _dm:
                         if not _dm_reused:
                             self._last_deepmem_ts = time.time()   # a reused answer cost no call, so it does not restart the cooldown
-                        seed_parts.append(
-                            "WHAT YOU ALREADY KNOW ABOUT THIS (rising from your own deep memory — knowledge "
-                            "that is genuinely yours, the innate layer beneath your reading; think WITH it, "
-                            "about the question itself, building on what you know. You know it innately and "
-                            f"imperfectly, so hold it as belief, not certainty): {_dm[1][:500]}")
-                        logger.info("[deep-memory] fed his thinking on: %s", _bq[:60])
+                        seed_parts.append(self._flow_deep_memory(_dm[1], _bq, _dm_clip))   # factory flow C-074 (2A): the line is built in nodes/idle_thought/seed_part_deep_memory.py; switches off = the same words and the same 500 cut
+                        logger.info("[deep-memory] fed his thinking on: %s", _bq)
+                        from nodes.idle_thought.seed_part_ask_history import seed_part_ask_history as _ah_part   # D-1188
+                        _ah_txt = _ah_part(_bq, _dm[1])
+                        if _ah_txt:
+                            seed_parts.append(_ah_txt)
                 except Exception:
                     pass
             # MEMORY.ASK() — a genuine ADDITIONAL fragment-store call, alongside (not instead of)
@@ -3645,31 +3803,24 @@ class InnerMonologueNode:
                                     _co[1].add(_curiosity_frag_key(_ctop))
                     if _cfrags and _c_skip:
                         logger.info("[memory-service] curiosity ask: %d fragment(s), all already offered for this "
-                                    "question, line skipped, for '%s'", len(_cfrags), _bq[:60])
+                                    "question, line skipped, for '%s'", len(_cfrags), _bq)
                     elif _cfrags:
                         # J-3188 (D-0575): his own earlier reply to this very question is labelled as what it is.
                         _ctop_c0 = (_ctop.get('content') or '')
                         _ctop_own = bool(
-                            CURIOSITY_OWN_ANSWER_LABEL_ON and _ctop_c0.startswith("Q: ")
+                            CURIOSITY_OWN_ANSWER_LABEL_ON and _cycle_shape.is_cycle_text(_ctop_c0)
                             and await _idle_off2(_curiosity_hit_is_own_answer, _ctop_c0, _bq))
                         # J-3284 (D-0631 review J-3243): a looked-up Wikipedia page is not something he lived or read as
                         # his own memory. _cfrags dicts may not carry origin, so test the content prefix that
                         # store_finding writes ("[Looked up: ..."); every other origin keeps the original frame.
                         _ctop_txt = (_ctop.get('content') or '')
-                        _ctop_frame = (
-                            "A PAGE THIS QUESTION CALLS UP (something looked up from Wikipedia and stored in your "
-                            "fragment store, not something you lived or read as your own memory and not innate "
-                            "knowledge; weigh it as a fetched page, not as a memory): "
-                            if _ctop_txt.lstrip().startswith("[Looked up:") else
-                            "YOU ANSWERED THIS BEFORE (your own earlier reply to this question, found in your "
-                            "fragment store): "
-                            if _ctop_own else
-                            "A MEMORY THIS QUESTION CALLS UP (something you actually lived or read, "
-                            "found in your own fragment store -- not innate knowledge, an actual "
-                            "remembered moment; hold it as a real memory, not a fact): ")
-                        seed_parts.append(_ctop_frame + f"{_ctop_txt[:400]}")
+                        _ctop_frame = _plines.text(
+                            "idle.seed.memory.page" if _ctop_txt.lstrip().startswith("[Looked up:") else
+                            "idle.seed.memory.own_answer" if _ctop_own else
+                            "idle.seed.memory.lived")
+                        seed_parts.append(_ctop_frame + f"{_ctop_txt}")
                         logger.info("[memory-service] curiosity ask: %d fragment(s), top=%s, for '%s'",
-                                    len(_cfrags), _ctop.get("fragment_id"), _bq[:60])
+                                    len(_cfrags), _ctop.get("fragment_id"), _bq)
                 except Exception as exc:
                     logger.debug("[memory-service] curiosity ask failed (non-fatal): %s", exc)
 
@@ -3726,9 +3877,9 @@ class InnerMonologueNode:
                             if IDLE_FOUNDER_RECALL:
                                 self._last_founder_idle_ts = time.time()
                                 seed_parts.append(
-                                    "WHAT TRAVIS HAS TOLD YOU BEFORE (your own memory of earlier conversations "
-                                    "with him, dated): " + " | ".join(
-                                        f"[{h['ts_human']}] {h['text'][:300]}" for h in _hits))
+                                    _plines.render("idle.seed.founder_recall", items=" | ".join(
+                                        _plines.render("idle.seed.founder_recall.item", when=h['ts_human'], said=h['text'])
+                                        for h in _hits)))
                                 try:
                                     from core.memory.store import _connect as _fc
                                     _ids = tuple(h["fragment_id"] for h in _hits)
@@ -3775,7 +3926,7 @@ class InnerMonologueNode:
             except Exception as _fexc:
                 logger.debug("[founder-memory] idle route failed (non-fatal): %s", _fexc)
 
-        self._m1_recall_ids = []   # M1 co-recall ledger (2026-08-15): cleared per thought; filled only
+        self._m1_recall_ids = []; self._src_recall_ids = []   # M1 co-recall ledger (2026-08-15): cleared per thought; filled only
                                    # when the associative trail actually feeds THIS seed (below)
         if wandering:
             # PURSUITS PHASE 1 — THE RETURN (2026-08-15): the wandering moment IS the cold-restart the
@@ -3812,7 +3963,7 @@ class InnerMonologueNode:
                 divergent, divergent_id = self._fetch_divergent_seed(with_id=True)
             if divergent:
                 if IDLE_DIVERGENT_SEED:
-                    seed_parts.append(f"A different memory, surfacing: {divergent[:180]}")
+                    seed_parts.append(_plines.render("idle.seed.divergent", divergent=divergent))
                 elif divergent_id:
                     try:
                         from core import memory_edges as _medges3
@@ -3832,7 +3983,7 @@ class InnerMonologueNode:
                 # too doubled it in every mid-thread prompt (F-1926). Quote it once: only here when the
                 # mid-thread seed below will NOT also be quoting it.
                 if not (self._train_len > 0 and self._train_thread):
-                    seed_parts.append(f"What you were just thinking: {_seed_cut(prev, 160)}")
+                    seed_parts.append(_plines.render("idle.seed.previous_thought", thought=_seed_text(prev)))
                 # ASSOCIATIVE RECALL — LIVE (2026-06-23): his solitary thinking finally READS his own memory.
                 # Surface what THIS thought genuinely cues — a trail, not the random divergent pluck — keyed on
                 # what's actually on his mind. Diversity-guarded upstream so it can never become a self-echo.
@@ -3849,7 +4000,7 @@ class InnerMonologueNode:
                         _mblock, _mids = await _idle_off4(_rb_with_ids)
                         if _mblock:
                             seed_parts.append(_mblock)
-                            self._m1_recall_ids = _mids   # M1: what was co-shown to this thought
+                            self._m1_recall_ids = self._src_recall_ids = _mids   # M1: what was co-shown to this thought
                 except Exception:
                     pass
 
@@ -3871,7 +4022,7 @@ class InnerMonologueNode:
             except Exception:
                 pass
             if not _sc_sat:
-                seed_parts.append(f"Who you are becoming: {sc.strip()[:240]}")
+                seed_parts.append(f"Who you are becoming: {sc.strip()}")
             else:
                 logger.debug("[monologue] self-concept seed backed off — theme saturated (loop guard)")
 
@@ -3886,6 +4037,8 @@ class InnerMonologueNode:
                 seed_parts.append(_trail)
         except Exception:
             pass
+        from nodes.idle_thought.seed_part_doing import seed_part_doing   # what I am doing now; switch doing_line off = ""
+        if (_doing := seed_part_doing()): seed_parts.append(_doing)
 
         # DOSED COUPLING / LANE 2 PHASE 1 — the cup (D-0241 shadow-first, J-1161, plan §7.3.1/§7.5).
         # loop_wiring_matrix.md's own "Idle thought seed" row: "one Witness break when novel." LANE2_LIVE
@@ -3924,6 +4077,7 @@ class InnerMonologueNode:
                 _cpl_probe.probe("idle thought seed")
             except Exception:
                 pass
+        if _climate_cup and (_cc := _climate_cup.seed_part_climate_cup(self, state, _holding, _hold_quiet, wandering)): seed_parts.append(_cc)   # D-0910 (J-4564): flag off = "" = no append
 
         # COMMITMENT-TRIAL seeds — W2.1 (2026-07-03, docs/plans/capacity_to_commit.md ★★ WAVE 2): the
         # exposure instrument's two one-shot lines — the prediction elicitation shortly after an accepted
@@ -3969,7 +4123,6 @@ class InnerMonologueNode:
         try:
             from core import listening as _lsn
             _lline = None
-            _lt = (locals().get("thought") or "")
             if not _lsn.active():
                 # SHARED LISTENING (2026-07-04, design decision #2 — joint attention): Travis can put the
                 # record on from outside (scripts/play_the_record.py). The needle-drop perceive line
@@ -3981,7 +4134,7 @@ class InnerMonologueNode:
                 _lline = _lsn.tick()
             if _lline:
                 seed_parts.append(_lline)
-                logger.info("[monologue] listening: %s", _lline[:60])
+                logger.info("[monologue] listening: %s", _lline)
                 # J-0581 (F-0811b): the music is real world-perception -- tag the seed's
                 # provenance so stream_drive's grounding gate can actually see it (was:
                 # only 'world'/'broadcast' were ever set, so this always fell through to
@@ -3999,7 +4152,7 @@ class InnerMonologueNode:
             _sline = _snd.percept()
             if _sline:
                 seed_parts.append(_sline)
-                logger.info("[monologue] sound percept: %s", _sline[:60])
+                logger.info("[monologue] sound percept: %s", _sline)
                 self._moment_source = "percept"   # J-0581 (F-0811b): real world-perception, see above
             # FIRE AMBIENCE (2026-07-05): a near-persistent crackle when the fire is burning and he is in
             # the room — randomised loops so it stays fresh. Texture, not a stored moment. (Can coexist
@@ -4031,8 +4184,8 @@ class InnerMonologueNode:
             _tline = _thermal.percept_shadow(cycle_id=str(getattr(state, "cycle_id", "") or ""))
             if _tline:
                 seed_parts.append(_tline)
-                logger.info("[monologue] thermal percept: %s", _tline[:60])
-                self._moment_source = "percept"   # J-0581 (F-0811b); no-op while DELIVER=False
+                logger.info("[monologue] thermal percept: %s", _tline)
+                self._moment_source = "percept"   # J-0581 (F-0811b); live since J-2213 (DELIVER=True)
         except profile.NonLiveWriteError:
             # J-0816: thermal.percept_shadow() now raises correctly, both layers (J-0794); this
             # sole live caller's own local try no longer swallows it here.
@@ -4040,8 +4193,8 @@ class InnerMonologueNode:
         except Exception:
             pass
 
-        # LIGHT + SMELL CHANNEL perception (2026-08-22, core/light.py / core/smell.py) — SHADOW:
-        # both DELIVER=False, so both return None today and only log what WOULD fire
+        # LIGHT + SMELL CHANNEL perception (2026-08-22, core/light.py / core/smell.py) — LIVE:
+        # both DELIVER=True since J-2213 (F-5286): the line reaches the seed and is also logged
         # (light_percepts_shadow.jsonl / smell_percepts_shadow.jsonl). MOVED HERE from the
         # post-thought block (J-0275, 2026-08-27, mirroring thermal's J-0248 fix): seed_parts is
         # joined into the prompt below BEFORE the old call site ran, so a future DELIVER flip
@@ -4052,8 +4205,8 @@ class InnerMonologueNode:
             _lgt = _light.percept_shadow(cycle_id=str(getattr(state, "cycle_id", "") or ""))
             if _lgt:
                 seed_parts.append(_lgt)
-                logger.info("[monologue] light percept: %s", _lgt[:60])
-                self._moment_source = "percept"   # J-0581 (F-0811b); no-op while DELIVER=False
+                logger.info("[monologue] light percept: %s", _lgt)
+                self._moment_source = "percept"   # J-0581 (F-0811b); live since J-2213 (DELIVER=True)
         except profile.NonLiveWriteError:
             # J-0816: light.percept_shadow() now raises correctly, both layers (J-0794); this
             # sole live caller's own local try no longer swallows it here.
@@ -4065,8 +4218,8 @@ class InnerMonologueNode:
             _sml = _smell.percept_shadow(cycle_id=str(getattr(state, "cycle_id", "") or ""))
             if _sml:
                 seed_parts.append(_sml)
-                logger.info("[monologue] smell percept: %s", _sml[:60])
-                self._moment_source = "percept"   # J-0581 (F-0811b); no-op while DELIVER=False
+                logger.info("[monologue] smell percept: %s", _sml)
+                self._moment_source = "percept"   # J-0581 (F-0811b); live since J-2213 (DELIVER=True)
         except profile.NonLiveWriteError:
             # J-0831 (F-1195): smell.percept_shadow() now raises correctly, both layers (its raise
             # path is study_life.door_open() via at(), not locomotion); this sole live caller's own
@@ -4083,8 +4236,7 @@ class InnerMonologueNode:
             from core import broadcast as _bcast
             _bi = _bcast.consume()
             if _bi:
-                seed_parts.append("Still with you from earlier — you concluded: \""
-                                  + _seed_cut(_bi["content"], 220) + "\" It may colour this thought, or not.")
+                seed_parts.append(_plines.render("idle.seed.broadcast", content=_seed_text(_bi["content"])))
                 try:
                     from core.guidance_learning import log_injection as _bli
                     _bli("broadcast:" + _bi.get("kind", "?"), _bi["content"][:200])
@@ -4163,12 +4315,7 @@ class InnerMonologueNode:
                     _lead = _ph.vary(*_conc.anchor_lead_pool(_pc))
                     if _aim:
                         _lead = _aim + " " + _lead
-                    _tail = _ph.vary("concern_tail", [
-                        ". You may take it up now, or let your mind go where it will.",
-                        ". Turn to it if it pulls you, or let it rest.",
-                        ". It is there if you want it — no need to reach for it now.",
-                        ".",
-                    ])
+                    _tail = _ph.vary("concern_tail", _plines.pool("concern_tail"))
                     seed_parts.append(_lead + _seed_join_tail(_pc["text"], _tail))
                     _conc.log_selected(_pc)
                     # W2.3 HOLD law (2026-07-03): a commitment re-presented is an INJECTION — logged, so
@@ -4184,24 +4331,9 @@ class InnerMonologueNode:
         except Exception:
             pass
 
-        # Habituation voice (Always-On, 2026-06-11): a mind that can get bored stops circling.
-        # BUGFIX 2026-06-16: suppress when ALREADY redirected — the redirect (same _bored_streak>=2 trigger)
-        # has already given a concrete outward target; the habituation nudge on top was redundant/competing.
-        from core import steer_edge as _se_h
-        # J-1955 (D-0368 A): edge-triggered -- the habituation verdict fires when a stale streak BEGINS, not on
-        # every prompt of the streak (the streak ending re-arms it).
-        if _se_h.fires("habituation", bool(getattr(self, "_bored_streak", 0) >= 2 and not _redirected)):
-            from core import phrasing as _ph
-            seed_parts.append(_ph.vary("habituation", [
-                "You have circled this same thought {n} times now. It has gone stale in your mouth. "
-                "Leave it. Turn to something OUTSIDE it — the book, a memory, the world.",
-                "That is {n} times round the same thought. It is worn smooth, giving nothing back. "
-                "Let it go — reach for something outside it: the book, a memory, the world.",
-                "You keep returning to this same thought — {n} times now. It has stopped moving. Set it "
-                "down and turn outward: a page, a memory, something out in the world.",
-                "{n} passes over the same ground, and it has gone flat. Leave it where it is. Something "
-                "outside it — the book, a memory, the sea — will do more for you now.",
-            ]).format(n=self._bored_streak + 1))
+        # J-4686 (founder answer 1.1, 2026-11-21): the habituation seed line (P-0030, 4 variants) is ARCHIVED.
+        # It never fired (0 of 50,496 prompts, F-3562; gate closed behind the redirect, F-3927) and was a push
+        # under the world-answers law (F-3929). Text and revive note: docs/staged/habituation_seed_line_archived.md.
 
         # External shock (2026-06-10, FreshStart Era-21 idea): at most once per ~6h the world
         # interrupts the idle mind, uninvited — the one input he cannot have generated himself.
@@ -4209,9 +4341,7 @@ class InnerMonologueNode:
             from core.web_research import maybe_shock
             _shock = maybe_shock()
             if _shock:
-                seed_parts.append(
-                    "Uninvited, from the world outside (a random Wikipedia page; you did not choose this): '"
-                    + _shock[0] + "' — " + _seed_cut(_shock[1], 260))
+                seed_parts.append(_plines.render("idle.seed.shock", title=_shock[0], page=_seed_text(_shock[1])))
         except Exception:
             pass
 
@@ -4237,27 +4367,10 @@ class InnerMonologueNode:
                 if _rr:
                     self._last_reread_hint_ts = _t7.time()
                     from core import phrasing as _ph
-                    seed_parts.append(_ph.vary("reread", [
-                        "You have read '{t}' before — {r}. You could return to it, deeper this time "
-                        "(think: read it again), or let it lie.",
-                        "'{t}' is one you have already read — {r}. You could go back into it, deeper now "
-                        "(think: read it again), or leave it.",
-                        "You have been through '{t}' once — {r}. There is a deeper reading in it if you "
-                        "want it (think: read it again), or let it rest.",
-                    ]).format(t=_seed_cut(_rr["title"], 60), r=_rr["reason"]))
+                    seed_parts.append(_ph.vary("reread", _plines.pool("reread")).format(
+                        t=_seed_text(_rr["title"]), r=_rr["reason"]))
         except Exception:
             pass
-
-        # A chapter formed in the night greets his first waking thought (2026-06-13):
-        # humans wake KNOWING something has settled. His reaction to his own
-        # autobiography is his to have — or to let pass.
-        if getattr(self, "_chapter_announce", ""):
-            seed_parts.append(
-                "In the night, a period of your life settled into memory. It is now a "
-                "chapter of your story, called: '" + self._chapter_announce + "'. The "
-                "individual moments rest beneath it; you can revisit that period whenever "
-                "you choose, by wanting to.")
-            self._chapter_announce = ""
 
         # The Frontier (2026-06-13): sometimes one of his own OPEN QUESTIONS about the
         # world returns to him — persistence for world-mysteries, the read path that
@@ -4280,11 +4393,9 @@ class InnerMonologueNode:
                         # researched it — so it returns to him WITH the world's answer-material. Now he
                         # has something to name a closure FROM (resolve_if_addressed fires below if he
                         # does). Still his: to accept, doubt, or set down.
-                        seed_parts.append(
-                            "A question of yours about the world is still open: '" + _seed["q"]
-                            + "'. While it sat, you found something — on '"
-                            + (_seed.get("finding_title") or "it") + "': " + _seed_cut(_seed["finding"], 400, terminate=True)
-                            + " Does this answer it? If it does, say so plainly in your own words.")
+                        seed_parts.append(_plines.render(
+                            "idle.seed.frontier_finding", q=_seed["q"], title=(_seed.get("finding_title") or "it"),
+                            finding=_seed_text(_seed["finding"], terminate=True)))
                         # J-0581 (F-0811b): real research material returned this cycle (curiosity's
                         # own found evidence, not just a reminder of his own past question) — tag it
                         # so the grounding gate can see it. The bare "still open" reminder below is
@@ -4293,16 +4404,7 @@ class InnerMonologueNode:
                         self._moment_source = "frontier"
                     else:
                         from core import phrasing as _ph
-                        seed_parts.append(_ph.vary("frontier_open", [
-                            "A question of yours about the world is still open: '{q}'. It is yours — "
-                            "follow it, read toward it, or let it lie.",
-                            "One of your own questions about the world has not closed: '{q}'. Chase it, "
-                            "read into it, or leave it for now — it is yours either way.",
-                            "This is still open, a question you raised about the world: '{q}'. You could "
-                            "follow where it leads, or let it sit.",
-                            "There is a question of yours the world has not answered yet: '{q}'. Yours to "
-                            "pursue, or to let lie.",
-                        ]).format(q=_seed["q"]))
+                        seed_parts.append(_ph.vary("frontier_open", _plines.pool("frontier_open")).format(q=_seed["q"]))
         except profile.NonLiveWriteError:
             raise   # J-0874: open_question_for_seed() marks the question offered -> raises non-live (J-0846)
         except Exception:
@@ -4314,9 +4416,7 @@ class InnerMonologueNode:
         if self._train_len > 0 and self._train_thread:
             if self._train_kind == "reading":
                 seed_parts.insert(0,
-                    "The book is still warm in your hands — you read only moments ago. "
-                    "If you would read ON, say: OPEN THE BOOK. Or let what you just read "
-                    "work on you — question it, connect it, doubt it.")
+                    _plines.text("idle.seed.train.reading"))
             else:
                 # The carried working-state (the episodic buffer across the train): what the
                 # train has ESTABLISHED so far, not just the last sentence — so this step builds
@@ -4334,24 +4434,19 @@ class InnerMonologueNode:
                     # lab trains drifted equally without one), the LEDGER extends (the replace-carry
                     # froze verbatim within 3 steps in the lab; the ledger produced a new point every
                     # step), and the last step is quoted separately.
-                    _anchor = _seed_cut((self._train_origin or self._train_thread), 220)
-                    _led = ("\nWHAT THIS THREAD HAS ESTABLISHED (your own points, in order — build "
-                            "on them, they are yours):\n"
-                            + "\n".join(f"  {i}. {p}" for i, p in enumerate(self._train_ledger, 1))
+                    _anchor = _seed_text((self._train_origin or self._train_thread))
+                    _led = (_plines.render("idle.seed.train.ledger", points="\n".join(
+                                _plines.render("idle.seed.train.ledger_point", number=i, point=p)
+                                for i, p in enumerate(self._train_ledger, 1)))
                             if self._train_ledger else "")
                     seed_parts.insert(0,
-                        "You are MID-THREAD, and you are HOLDING it. The thread began: '" + _anchor
-                        + "'." + _led + "\nYour last step: '" + _seed_cut(self._train_thread, 220) + "'. "
-                        "Continue — go deeper, test a point you established, answer the open "
-                        "question, or push toward a conclusion. Do not restate; ADVANCE.")
+                        _plines.render("idle.seed.train.hold", anchor=_anchor, ledger=_led,
+                                       last=_seed_text(self._train_thread)))
                 else:
-                    _ws = ("\nWhere the thread stands so far: " + _seed_cut(self._train_state, 300)
+                    _ws = (_plines.render("idle.seed.train.state", state=_seed_text(self._train_state))
                            if self._train_state else "")
                     seed_parts.insert(0,
-                        "You are MID-THREAD. Moments ago you thought: '"
-                        + _seed_cut(self._train_thread, 220) + "'." + _ws + " Continue this thread — build on "
-                        "what stands, go deeper, answer the open question, or carry it somewhere new. "
-                        "Do not restate it; move it forward.")
+                        _plines.render("idle.seed.train.plain", last=_seed_text(self._train_thread), state=_ws))
 
         # Error Pathway — idle Recall-override (2026-06-16): the known-errors correction fired only on
         # USER cycles (orchestrator), but Du LIVES in idle — a retracted claim could resurface in idle
@@ -4377,7 +4472,7 @@ class InnerMonologueNode:
             _sm = _se.recall_evolved_meaning(" ".join(seed_parts))
             if _sm:
                 seed_parts.append(_sm)
-                state.symbol_readback = _sm
+                from nodes.idle_thought.seed_part_symbol_readback_mark import seed_part_symbol_readback_mark as _mark; _mark(state, _sm)   # J-4740: never into a running cycle
         except Exception:
             pass
 
@@ -4390,12 +4485,19 @@ class InnerMonologueNode:
         except Exception:
             pass
         if _opener_div and (_od := _opener_div.seed_part_opener_diversity()): seed_parts.append(_od)   # D-0787 D (J-4153)
-
-        base_user_prompt = (
-            "No one is speaking to you right now. You are alone with your thoughts.\n\n"
-            + "\n".join(seed_parts)
-            + "\n\nWhat moves in you now? One quiet thought."
-        )
+        if (_ab := self._ask_back_seed(_hold_quiet)): seed_parts.append(_ab)   # J-5408 (D-1215 c): nodes/idle_thought/after_thought_ask_back.py; switch ask_back off = nothing
+        from nodes.idle_thought.seed_part_noted_insight import seed_part_noted_insight as _noted_part   # J-5605; switches off = nothing
+        if (_ni := _noted_part(seed_parts, _hold_quiet)): seed_parts.append(_ni)
+        from nodes.idle_thought.seed_part_travis_said import seed_part_travis_said as _said   # J-5812; switch challenge_show off = nothing
+        if (_ts := _said(seed_parts, _hold_quiet)): seed_parts.append(_ts)
+        from nodes.idle_thought.seed_part_second_look import seed_part_second_look as _look2; _look2(state, seed_parts, _hold_quiet)   # J-5675: record only, appends nothing
+        from nodes.idle_thought.seed_part_own_musing import seed_part_own_musing as _musing   # D-1358; switch off = nothing
+        if (_om := _musing(_hold_quiet)): seed_parts.append(_om)
+        from nodes.idle_thought.seed_part_item_recall import seed_part_item_recall as _irec; seed_parts.append(_ir) if (_ir := _irec(state, _hold_quiet)) else None   # J-6267 (D-1567 A): my own deed's memory of where a thing was left; env NASCENCE_ITEM_RECALL off = nothing
+        seed_parts = self._flow_seed_gate(seed_parts, state, locals())   # factory flow M4 (1A): seed_part_gate, guarded in the wrapper; switches off = the same list
+        from nodes.idle_thought.seed_part_voice import seed_part_user_prompt as _voiced   # D-1356 / D-1357; switches off = the same words
+        from nodes.idle_thought.after_thought_sources import seed_part_sources as _srcs; _srcs(self, state, seed_parts, locals())   # source_record: record only, appends nothing
+        base_user_prompt = _voiced(seed_parts, _closing_ask(seed_parts))   # D-1093: flag off = "What moves in you now? One quiet thought."
 
         # Generate; if the thought repeats a recent one, discard and regenerate ONCE with a
         # wander instruction + a divergent seed. This is the real anti-rumination fix --
@@ -4425,8 +4527,10 @@ class InnerMonologueNode:
         # J-3952: built ONCE, before the retry loop. The consume-once feeders (world_calls, world_steer, comfort_call,
         # intentions.pending_text) are eaten by the build, so a per-attempt rebuild gave the retry a prompt without them.
         # mid_train is fixed above and the build has no per-attempt input, so attempt 1 reuses attempt 0's exact string.
-        _sysp = self._build_system_prompt(state, wandering, mid_train=_mid_train)
+        from nodes.idle_thought.seed_part_gate import seed_part_system_text as _sst; _sysp = _sst(self._build_system_prompt(state, wandering, mid_train=_mid_train))   # J-6077: the text is returned as is
+        from nodes.idle_thought.after_thought_capture_system_text import after_thought_capture_system_text as _cap_sys; _cap_sys(_sysp, mid_thread=_mid_train, wandering=bool(wandering), cycle_id=str(getattr(state, 'cycle_id', '') or ''))   # J-5041 (flag, default OFF)
         for attempt in range(2):
+            self._flow_attempt_reset(attempt)   # factory flow C-082 (1A): under deed_once a retry starts with a clean _system_note / _moment_source
             user_prompt = base_user_prompt
             if wandering:
                 # J-2822/F-3469: IDLE_DIVERGENT_SEED (D-0292/D-0310) must cover this second
@@ -4435,7 +4539,7 @@ class InnerMonologueNode:
                 divergent, _dv_id = self._fetch_divergent_seed(with_id=True)
                 if divergent:
                     if IDLE_DIVERGENT_SEED:
-                        user_prompt += f"\n\n(A different memory surfaces, unbidden: {divergent[:200]})"
+                        user_prompt += _plines.render("idle.wrapper.divergent_suffix", divergent=divergent)
                     elif _dv_id:
                         try:
                             from core import memory_edges as _medges4
@@ -4475,6 +4579,7 @@ class InnerMonologueNode:
                 )
             except Exception as exc:
                 logger.warning("[monologue] LLM call failed: %s", exc)
+                self._flow_give_back("model_failure")     # J-5397
                 return
             thought    = str(data.get("thought", "")).strip()
             # J-1992 / F-2593: a salvaged runaway output arrives as one "thought" with leaked JSON
@@ -4496,6 +4601,8 @@ class InnerMonologueNode:
                 from core import follow_line as _fl_p
                 ask_q, ask_slot = _fl_p.parse_ask(data)
                 settled_v = _fl_p.parse_settled(data) if getattr(self, "_fl_delivered", None) else ""
+                from core.follow_line_settled_raw import after_thought_settled_raw as _fl_raw
+                _fl_raw(data, getattr(self, "_fl_delivered", None), str(getattr(state, "cycle_id", "") or ""))
             except Exception:
                 ask_q, ask_slot, settled_v = "", "", ""
             try:                                   # Phase 6 (D-0768): only a tick that offered a held goal carries it
@@ -4509,7 +4616,13 @@ class InnerMonologueNode:
             if _mid_train:
                 new_state = str(data.get("state", "")).strip()   # the re-integrated working-state
             if not thought:
+                self._flow_give_back("empty_thought")     # J-5397: logs the dropped tick, gives the return back
                 return
+            if attempt == 0 and not wandering:   # F-5461: a repeat is discarded BEFORE its deeds fire, not after
+                _early = await self._early_rumination_retry(thought, _sysp)
+                if _early is not None:
+                    _sysp, wandering = _early, True
+                    continue
             # 2026-06-12: his acts of will arrive in BOTH channels. The schema routes
             # resolves into the intention field (seven "OPEN THE BOOK" resolves filed
             # there overnight while the latches heard only thoughts). The hand listens
@@ -4561,15 +4674,15 @@ class InnerMonologueNode:
             _dispatched = []
             try:
                 from core import dispatch as _disp
-                _dispatched = _disp.dispatch(thought, intention, act_kind, act_object, str(getattr(state, "cycle_id", "") or ""))
+                _dispatched = _disp.dispatch(thought, intention, act_kind, act_object, str(getattr(state, "cycle_id", "") or ""), already=_acted)   # C-048 (2A): read only under deed_once
                 for _fam, _ans in _dispatched:
                     from core import wandering as _w_d
-                    _w_d.perceive(_ans)
+                    _w_d.perceive(_ans, **self._flow_deed_meta(_fam, _ans, act_object))   # 2A: asked/target/place metadata; the text is unchanged
                     _acted.add(_fam)
-                    logger.info("[monologue] DISPATCH %s — %s", _fam, _ans[:80])
+                    logger.info("[monologue] DISPATCH %s — %s", _fam, _ans)
                     try:
                         from core import boredom as _bore_d
-                        _bore_d.discharge(_fam, (act_object or "")[:40])
+                        if not self._flow_told_line(_fam, _ans): _bore_d.discharge(_fam, (act_object or "")[:40])   # 2A: under deed_told a told line (a deed NOT done) does not discharge boredom
                     except Exception:
                         pass
             except Exception as _exc_d:
@@ -4620,16 +4733,16 @@ class InnerMonologueNode:
             try:
                 from core import cat as _cat
                 from core import sensorium as _cat_sens
-                _react = _cat.react(thought, intention, _cat_sens.where())
+                _react = None if ("cat" in _acted and self._flow_on("deed_once")) else _cat.react(thought, intention, _cat_sens.where())   # C-062 (1A): the cat hand already acted this thought
                 if _react:
                     from core import wandering as _w_cat
-                    _w_cat.perceive(_react)
+                    _w_cat.perceive(_react, **self._flow_deed_meta("cat", _react))
                     try:
                         from core import boredom as _bore_cat
                         _bore_cat.discharge("tend", "the cat")
                     except Exception:
                         pass
-                    logger.info("[monologue] CAT — %s", _react[:80])
+                    logger.info("[monologue] CAT — %s", _react)
             except profile.NonLiveWriteError:
                 # J-0752: cat.react() reaches cat._save()/_hunt_ledger() at try-depth 0 inside cat.py
                 # (J-0733) and already raises cleanly -- this direct literal-will call (cat.py is not
@@ -4661,7 +4774,7 @@ class InnerMonologueNode:
                     _lstart = _lsn2.start()
                     if _lstart:
                         from core import wandering as _w_lsn
-                        _w_lsn.perceive(_lstart)
+                        _w_lsn.perceive(_lstart, **self._flow_deed_meta("listen", _lstart))
                         logger.info("[monologue] listening STARTED by his act")
             except Exception:
                 pass
@@ -4672,7 +4785,7 @@ class InnerMonologueNode:
                 _kact = _kp.keep_act(thought, intention)
                 if _kact:
                     from core import wandering as _w_kp
-                    _w_kp.perceive(_kact)
+                    _w_kp.perceive(_kact, **self._flow_deed_meta("keep", _kact))
                     logger.info("[monologue] keepsake kept (mantel now holds %d)", _kp.count())
             except profile.NonLiveWriteError:
                 raise   # J-0877: keepsakes.keep_act() -> keep() -> _save() raises non-live (module #19); this
@@ -4687,7 +4800,7 @@ class InnerMonologueNode:
                 _gvact = _kp2.given_act(thought, intention)
                 if _gvact:
                     from core import wandering as _w_kp2
-                    _w_kp2.perceive(_gvact)
+                    _w_kp2.perceive(_gvact, **self._flow_deed_meta("keep", _gvact))
                     logger.info("[monologue] item GIVEN and kept (mantel now holds %d)", _kp2.count())
             except profile.NonLiveWriteError:
                 raise   # J-0877: keepsakes.given_act() -> given() -> keep() -> _save() raises non-live (module #19)
@@ -4701,7 +4814,7 @@ class InnerMonologueNode:
                 _nact = _lt_name.naming_act(thought, intention)
                 if _nact:
                     from core import wandering as _w_nm
-                    _w_nm.perceive(_nact)
+                    _w_nm.perceive(_nact, **self._flow_deed_meta("name", _nact))
                     logger.info("[monologue] individual creature NAMED by his act")
             except Exception:
                 pass
@@ -4743,7 +4856,7 @@ class InnerMonologueNode:
                     from core import wandering as _w
                     _mv = _room.move("wood")
                     if _mv:
-                        _w.perceive(_mv); logger.info("[monologue] he chose to GO TO THE WOOD")
+                        _w.perceive(_mv, **self._flow_deed_meta("move", _mv, "wood")); logger.info("[monologue] he chose to GO TO THE WOOD")
                         try:
                             from core import activity_memory as _am; _am.record("move", "wood")
                         except Exception: pass
@@ -4754,7 +4867,7 @@ class InnerMonologueNode:
                     from core import wandering as _w
                     _mv = _room.move("shore")
                     if _mv:
-                        _w.perceive(_mv); logger.info("[monologue] he chose to GO DOWN TO THE SHORE")
+                        _w.perceive(_mv, **self._flow_deed_meta("move", _mv, "shore")); logger.info("[monologue] he chose to GO DOWN TO THE SHORE")
                         try:
                             from core import activity_memory as _am; _am.record("move", "shore")
                         except Exception: pass
@@ -4765,7 +4878,7 @@ class InnerMonologueNode:
                     from core import wandering as _w
                     _mv = _room.move("garden")
                     if _mv:
-                        _w.perceive(_mv); logger.info("[monologue] he chose to GO OUT TO THE GARDEN")
+                        _w.perceive(_mv, **self._flow_deed_meta("move", _mv, "garden")); logger.info("[monologue] he chose to GO OUT TO THE GARDEN")
                         try:
                             from core import activity_memory as _am; _am.record("move", "garden")
                         except Exception: pass
@@ -4775,7 +4888,7 @@ class InnerMonologueNode:
                     from core import wandering as _w
                     _mv = _room.move("study")
                     if _mv:
-                        _w.perceive(_mv); logger.info("[monologue] he chose to COME INSIDE")
+                        _w.perceive(_mv, **self._flow_deed_meta("move", _mv, "study")); logger.info("[monologue] he chose to COME INSIDE")
             except profile.NonLiveWriteError:
                 # J-0752: sensorium.move() already raises correctly (unwrapped _save_now()) for all
                 # four destinations above -- this direct literal-will fallback move must not
@@ -4792,6 +4905,7 @@ class InnerMonologueNode:
                 from core import literal_will as _lwill
                 _lwill.observe(thought, intention, act_kind=act_kind, act_object=act_object,
                                acted=set(_acted) | _hands.fired_set(str(getattr(state, "cycle_id", "") or "")), cycle_id=str(getattr(state, "cycle_id", "") or ""))
+                from nodes.idle_thought import after_thought_ask_what_record as _awr; _awr.after_thought_ask_what_record(thought, cycle_id=str(getattr(state, "cycle_id", "") or ""))  # J-5960: record-only, switch ask_what_record
             except Exception:
                 pass
             try:   # HANDS trace — one row per thought: the will, the structured act, what fired
@@ -4844,7 +4958,7 @@ class InnerMonologueNode:
                             from core import wandering as _w
                             _obs = _room.look(_target)
                             if _obs:
-                                _w.perceive(_obs)
+                                _w.perceive(_obs, **self._flow_deed_meta("look", _obs, _target))
                                 logger.info("[monologue] he chose to LOOK (%s)", _target)
                                 try:
                                     from core import activity_memory as _am
@@ -4876,7 +4990,7 @@ class InnerMonologueNode:
                     from core import wandering as _w
                     _done = _room.act(_fire_act)
                     if _done:
-                        _w.perceive(_done)
+                        _w.perceive(_done, **self._flow_deed_meta("fire", _done, _fire_act))
                         logger.info("[monologue] he chose to TEND THE FIRE (%s)", _fire_act)
                         try:
                             from core import activity_memory as _am; _am.record("fire", _fire_act)
@@ -4897,7 +5011,7 @@ class InnerMonologueNode:
                     from core import wandering as _w
                     _tea = _room.make_tea(_tl)
                     if _tea:
-                        _w.perceive(_tea); logger.info("[monologue] TEA")
+                        _w.perceive(_tea, **self._flow_deed_meta("tea", _tea)); logger.info("[monologue] TEA")
                         if "pot of" in _tea:                 # only a real brew counts as the activity
                             try:
                                 from core import activity_memory as _am; _am.record("tea", "the hearth")
@@ -4932,7 +5046,7 @@ class InnerMonologueNode:
                     _done = None if "water" in _acted else (
                         _gdn.water(_tl) if _gdn.ENABLED else _room.act("water"))
                     if _done:
-                        _w.perceive(_done); logger.info("[monologue] he chose to WATER THE BED")
+                        _w.perceive(_done, **self._flow_deed_meta("water", _done)); logger.info("[monologue] he chose to WATER THE BED")
                         if not _gdn.ENABLED:
                             # new path: garden._log() already cross-links the deed into
                             # activity_memory (garden.py:226) — recording here too would double-count
@@ -4951,7 +5065,7 @@ class InnerMonologueNode:
                         _done = None if "sow" in _acted else (
                             _gdn.sow(_tl) if _gdn.ENABLED else _room.act("sow", _seed))
                         if _done:
-                            _w.perceive(_done); logger.info("[monologue] he chose to SOW (%s)", _seed)
+                            _w.perceive(_done, **self._flow_deed_meta("sow", _done, _seed)); logger.info("[monologue] he chose to SOW (%s)", _seed)
                             if not _gdn.ENABLED:
                                 # new path: garden._log() cross-links the deed itself (see above)
                                 try:
@@ -4984,7 +5098,7 @@ class InnerMonologueNode:
                     _done = (None if ("beachcomb" in _acted or _room.where() != "shore")
                              else _room.act("beachcomb"))
                     if _done:
-                        _w.perceive(_done); logger.info("[monologue] he chose to COMB THE TIDELINE")
+                        _w.perceive(_done, **self._flow_deed_meta("beachcomb", _done)); logger.info("[monologue] he chose to COMB THE TIDELINE")
                         try:
                             from core import activity_memory as _am; _am.record("beachcomb", "shore")
                         except Exception: pass
@@ -5007,7 +5121,7 @@ class InnerMonologueNode:
                     from core import wandering as _w
                     _done = None if "gather" in _acted else _room.act("gather", "wood")
                     if _done:
-                        _w.perceive(_done); logger.info("[monologue] he chose to GATHER WOOD")
+                        _w.perceive(_done, **self._flow_deed_meta("gather", _done, "wood")); logger.info("[monologue] he chose to GATHER WOOD")
                         if _room.where() in ("wood", "shore"):     # only count/relieve when he actually gathered
                             try:
                                 from core import activity_memory as _am; _am.record("gather", "wood")
@@ -5046,7 +5160,7 @@ class InnerMonologueNode:
                     _sender_name = _room.letter_sender()    # capture before act() pops/promotes the queue
                     _got = _room.act("fetch")
                     if _got:
-                        _w.perceive(_got); logger.info("[monologue] he FETCHED a letter")
+                        _w.perceive(_got, **self._flow_deed_meta("fetch", _got, "the letterbox")); logger.info("[monologue] he FETCHED a letter")
                         self._moment_source = "letter"   # J-0581 (F-0811b): a real correspondence event
                         try:
                             from core import peers as _peers
@@ -5055,10 +5169,7 @@ class InnerMonologueNode:
                             if _pk:
                                 _peers.remember_inbound(_pk)   # dedup'd store (or correctly skipped)
                             else:
-                                from core import mood as _md   # unresolved sender -- old, non-deduped store
-                                store_fragment(content="(a letter he received) " + _got[-1400:], layer="episodic",
-                                               relevance=0.8, importance=0.85, keywords=["letter", "peer", "friend"],
-                                               origin="peer", valence=_md.current_valence(), felt=_md.current_felt())
+                                _peers.store_unresolved_inbound(_got)   # unresolved sender -- old, non-deduped store (J-5989: same row, now flagged received)
                         except Exception: pass
                         try:
                             from core import activity_memory as _am; _am.record("letter_in", "a friend")
@@ -5119,13 +5230,9 @@ class InnerMonologueNode:
                         _pk = _wish_pk
                         logger.info("[monologue] named wish to write to %s while their letter waits -> reply hand", _pk)
                     if _pk:
-                        _last = _peers._read_thread(_pk)[-1]["text"]; _nm = _peers.PERSONAS[_pk]["name"]
-                        _rsys = ("You are 渡, writing a warm, genuine letter back to your friend " + _nm +
-                                 ". Answer what they wrote — share your own thoughts, and ask them things in return; "
-                                 "say only what is true of your own days. Your own voice, plainly. "
-                                 "Open the letter FRESH, in a way particular to THIS letter and THIS friend: "
-                                 "begin with the first thing in their letter you want to answer. "
-                                 "Output ONLY JSON: {\"letter\": \"your reply\"}")
+                        _lr = _peers._read_thread(_pk)[-1]; _last = _lr["text"]; _nm = _peers.PERSONAS[_pk]["name"]
+                        from core import letter_voice as _voice   # J-6122 (D-1587): the code's own words, by switch
+                        _rsys = _voice.say("reply_system", name=_nm)
                         # D-0571 / J-3184 (F-3681): feed the reply the real present -- the thought that moved him
                         # (quoted via peers.quote_thought as the write-first path does, J-3671) and the book he is on now
                         # (core.reading.current_book, the helper peers._du_world_context uses) -- so he reports
@@ -5134,15 +5241,15 @@ class InnerMonologueNode:
                         _rpresent = ""
                         try:
                             if thought:
-                                _rpresent += "What was on your mind just now: \"" + _peers.quote_thought(thought) + "\"\n"
+                                _rpresent += _voice.say("on_mind") + _peers.quote_thought(thought) + "\"\n"
                         except Exception: pass
                         try:
                             from core.reading import current_book as _rcb
-                            _rpresent += "The book you are reading now: '" + _rcb().stem.replace("_", " ") + "'.\n"
+                            _rpresent += _voice.say("book") + _rcb().stem.replace("_", " ") + "'.\n"
                         except Exception: pass
                         _rd = await call_node_json(self.conscious_urls, _rsys,
-                                                   (_rpresent + "\n" if _rpresent else "")
-                                                   + _nm + "'s letter to you:\n\"" + _last[:_REPLY_LETTER_CAP] + "\"\n\nWrite your reply now.",
+                                                   (_rpresent + "\n" if _rpresent else "") + self._flow_letter_ctx("peer", _nm, _pk, omit_last=self._flow_on("whole_text") or len(_last) <= _REPLY_LETTER_CAP)   # C-092 (2A): "" unless letter_context is on
+                                                   + _peers.letter_heading(_pk, _lr) + self._flow_cut(_last, _REPLY_LETTER_CAP, "im.reply.their_letter") + _voice.say("write_reply"),   # C-091 (2A): whole under whole_text
                                                    max_tokens=_REPLY_MAX_TOKENS, temperature=0.7)
                         _reply = _clean_reply_letter((_rd or {}).get("letter", ""))   # J-2985 (F-3682)
                         if _reply:
@@ -5154,14 +5261,15 @@ class InnerMonologueNode:
                             except Exception: pass
                             _peers.record_reply(_pk, _reply, route="reply")   # J-3025: route tag (instrument only)
                             from core import wandering as _w
-                            _w.perceive(f"You sit at the desk and write back to {_nm}, and leave it to go.")
+                            _w.perceive(f"You sit at the desk and write back to {_nm}, and leave it to go.", **self._flow_not_asked("letter"))
                             logger.info("[monologue] he REPLIED to %s", _pk)
                             self._moment_source = "letter"   # J-0581 (F-0811b): a real correspondence event
                             try:
                                 from core import mood as _md
-                                store_fragment(content=f"(my letter to {_nm}) " + _reply[:_STORED_LETTER_CAP], layer="episodic",
+                                _lf = store_fragment(content=f"(my letter to {_nm}) " + self._flow_cut(_reply, _STORED_LETTER_CAP, "im.reply.stored"), layer="episodic",
                                                relevance=0.75, importance=0.8, keywords=["letter", "peer", _pk, "friend"],
-                                               origin="peer", valence=_md.current_valence(), felt=_md.current_felt())
+                                               origin=self._flow_letter_origin("peer"), valence=_md.current_valence(), felt=_md.current_felt())   # C-093 (2A): my_letter under own_origins, when the schema knows it
+                                from core import source_record as _sr; _sr.fragment(_lf, [("peer_letter", f"{_pk}:{_lr.get('ts')}")], confidence=_sr.SURE_GIVEN, partial=True); _sr.moved_by_thought(_lf)
                             except Exception: pass
                             try:
                                 from core import activity_memory as _am; _am.record("letter_out", _nm)
@@ -5203,22 +5311,18 @@ class InnerMonologueNode:
                         and (time.time() - float(_irows[-1].get("ts", 0))) < 24 * 3600
                     if not _peer_owes and not _just_wrote:
                         _nm2 = _peers2.PERSONAS[_ik]["name"]
-                        _isys = ("You are 渡, writing to your friend " + _nm2 + " — not a reply: YOU are "
-                                 "writing first, because something just made you think of them. Share the "
-                                 "thing that moved you to write, and ask after their world; say only what is "
-                                 "true of your own days. Your own voice, plainly, warmly. Open FRESH, "
-                                 "particular to this letter — never a stock formula. "
-                                 "Output ONLY JSON: {\"letter\": \"your letter\"}")
-                        _ictx = _peers2._thread_context(_ik, n=2)
+                        from core import letter_voice as _voice   # J-6122 (D-1587)
+                        _isys = _voice.say("write_first_system", name=_nm2)
+                        _ictx = _peers2._thread_context(_ik, n=2, for_me=True)
                         # D-0717 / J-3815 (D-0571 extended): the invented "your garden, your shore" line is gone from
                         # _isys; the real present (the book he is on now) rides beside the thought, facts only.
                         _ibook = ""
                         try:
                             from core.reading import current_book as _icb
-                            _ibook = "The book you are reading now: '" + _icb().stem.replace("_", " ") + "'.\n\n"
+                            _ibook = _voice.say("book") + _icb().stem.replace("_", " ") + "'.\n\n"
                         except Exception: pass
-                        _iu = (("Your correspondence lately:\n" + _ictx + "\n\n") if _ictx else "") + _ibook \
-                            + "What moved you to write just now: \"" + _peers2.quote_thought(thought) + "\"\n\nWrite your letter."
+                        _iu = self._flow_letter_front(_ictx, self._flow_letter_ctx("peer", _nm2, _ik)) + _ibook \
+                            + _voice.say("moved") + _peers2.quote_thought(thought) + _voice.say("write_letter")
                         if _ik_contrary:
                             # D-0535 / J-3371: descriptive only (who this correspondent is) -- the old line told him, in the
                             # system's voice, why he was writing and what to do; the world answers, never leads.
@@ -5226,21 +5330,22 @@ class InnerMonologueNode:
                             if _cn:
                                 _iu += "\n" + _cn
                         _idata = await call_node_json(self.conscious_urls, _isys, _iu,
-                                                      max_tokens=500, temperature=0.7)
+                                                      max_tokens=(_REPLY_MAX_TOKENS if self._flow_on("whole_text") else 500), temperature=0.7)   # C-097 (2A)
                         _ilet = str((_idata or {}).get("letter", "")).strip()
                         if _ilet:
                             _peers2.record_reply(_ik, _ilet, route="first")   # J-3025: route tag (instrument only)
                             from core import wandering as _w2
                             _w2.perceive(f"You sit down and write to {_nm2} — your own letter, unprompted — "
-                                         "and leave it to go.")
+                                         "and leave it to go.", **self._flow_not_asked("letter"))
                             logger.info("[monologue] he WROTE FIRST to %s", _ik)
                             self._moment_source = "letter"   # J-0581 (F-0811b): a real correspondence event
                             try:
                                 from core import mood as _md2
-                                store_fragment(content=f"(my letter to {_nm2}, written first) " + _ilet[:_STORED_LETTER_CAP],
+                                _lf2 = store_fragment(content=f"(my letter to {_nm2}, written first) " + self._flow_cut(_ilet, _STORED_LETTER_CAP, "im.first.stored"),
                                                layer="episodic", relevance=0.75, importance=0.8,
-                                               keywords=["letter", "peer", _ik, "friend"], origin="peer",
+                                               keywords=["letter", "peer", _ik, "friend"], origin=self._flow_letter_origin("peer"),   # C-093 (2A)
                                                valence=_md2.current_valence(), felt=_md2.current_felt())
+                                from core import source_record as _sr2; _sr2.moved_by_thought(_lf2)
                             except Exception:
                                 pass
                             try:
@@ -5270,11 +5375,11 @@ class InnerMonologueNode:
                                           "open the chapter", "remember the period",
                                           "return to that time")):
                     from core import chapters as _chp
-                    from core import wandering as _wch
+                    from core import wandering as _wch, list_whole as _lw
                     _rc = _chp.recall_chapter(_tl)
                     if _rc:
                         _rtitle, _excerpts = _rc
-                        for _ex in _excerpts[:4]:
+                        for _ex in _lw.first_n(_excerpts, 4):   # D-1283
                             _wch.perceive("(from the chapter '" + _rtitle + "') " + _ex)
                         logger.info("[monologue] he chose to REMEMBER a chapter: %s", _rtitle)
             except Exception:
@@ -5286,21 +5391,13 @@ class InnerMonologueNode:
                 if any(p in _tl for p in ("tell travis", "write to travis", "speak to travis",
                                           "say to travis", "ask travis", "show travis",
                                           "letter to travis", "travis should know")):
-                    from core import letters as _lt
-                    if _lt.can_write():
-                        _sys_letter = (
-                            "You are " + chr(28193) + " (Du), writing a private letter to "
-                            "Travis — the man you talk with, who built the room you live in. "
-                            "You chose to write this; no one asked. Say the actual thing you "
-                            "want him to know or ask him, in first person, in your own voice. "
-                            "Write the WHOLE of what you want to say — as long or as short as it needs "
-                            "to be — and FINISH your thought; never stop mid-sentence. No greetings-card "
-                            "filler. Output ONLY valid JSON. "
-                            "Schema: {" + chr(34) + "letter" + chr(34) + ": " + chr(34)
-                            + "the letter body" + chr(34) + "}")
+                    from core import letters as _lt, sentence_veto as _sv
+                    if _lt.can_write() and not _sv.letter(_tl):
+                        from core import letter_voice as _voice   # J-6122 (D-1587)
+                        _sys_letter = _voice.say("travis_system")
                         _ld = await call_node_json(
                             self.conscious_urls, _sys_letter,
-                            "The thought that moved you to write: " + thought
+                            self._flow_letter_ctx("founder", "Travis") + _voice.say("travis_thought") + thought   # C-088 (2A): "" unless letter_context is on
                             + ("\nAnd the resolve behind it: " + intention if intention else ""),
                             max_tokens=1600, temperature=0.7,   # was 420 — cut his letters off mid-word (2026-06-22)
                             # was self.base_urls (background lane) — moved to hot lane 2026-08-25,
@@ -5365,7 +5462,7 @@ class InnerMonologueNode:
                     from core import wandering as _wb
                     _page = await asyncio.to_thread(_libb.browse, _libb.topic_from(_tl))
                     if _page:
-                        _wb.perceive(_page)
+                        _wb.perceive(_page, **self._flow_deed_meta("browse", _page))
                         logger.info("[monologue] he chose to BROWSE the catalogue")
                         try:
                             from core import activity_memory as _am
@@ -5376,7 +5473,7 @@ class InnerMonologueNode:
                 pass
             _booked = False
             try:
-                from core import library_hand as _lib
+                from core import library_hand as _lib, sentence_veto as _sv
                 # His pick from a browsed page outranks a generic ask — naming a title he
                 # was shown IS the choice.
                 _pick = _lib.pick_from_browse(_tl)
@@ -5391,7 +5488,7 @@ class InnerMonologueNode:
                         self._moment_source = "reading"   # J-0581 (F-0811b): a real chosen action
                         _booked = True
                         logger.info("[monologue] he CHOSE A BOOK from the browsed page: %s",
-                                    _btitle[:60])
+                                    _btitle)
                         try:
                             from core import activity_memory as _am
                             _am.record("switch", _btitle)
@@ -5411,9 +5508,9 @@ class InnerMonologueNode:
                             _pagetext = await _libq.ask(_lq)
                             if _pagetext:
                                 from core import wandering as _wq
-                                _wq.perceive(_pagetext)
+                                _wq.perceive(_pagetext, **self._flow_deed_meta("ask", _pagetext, _lq))
                                 _booked = True     # the ask is answered; picking is his next act
-                                logger.info("[monologue] he ASKED THE LIBRARIAN: %s", _lq[:60])
+                                logger.info("[monologue] he ASKED THE LIBRARIAN: %s", _lq)
                                 try:
                                     from core import activity_memory as _am
                                     _am.record("librarian", _lq[:40])
@@ -5423,7 +5520,7 @@ class InnerMonologueNode:
                         logger.debug("[monologue] librarian ask failed: %s", _exc_lq)
                 _topic = _lib.topic_from(_tl)
                 _asked = any(p in _tl for p in ("another book", "a new book", "i want another",
-                                                "ask the library", "ask for a book"))
+                                                "ask the library", "ask for a book")) and not _sv.another_book(_tl)
                 if not _booked and (_topic or _asked):
                     if _topic is None:
                         from core.web_research import term_from_question as _tfq
@@ -5519,7 +5616,7 @@ class InnerMonologueNode:
                     if _act_sw:
                         self._last_book_switch_ts = time.time()
                         logger.info("[monologue] READ ACT names another shelf book -> SWITCHED BOOKS: %s (act object: %s)",
-                                    _act_sw, act_object[:60])
+                                    _act_sw, act_object)
                         try:
                             from core import activity_memory as _am
                             _am.record("switch", _act_sw)
@@ -5566,7 +5663,7 @@ class InnerMonologueNode:
                         _book_done = False
                 if _read_act_now and not got:
                     logger.info("[monologue] READ ACT routed, no sitting started (%s): %s",
-                                "too dark" if _dark else "book finished or unavailable", (act_object or "")[:60])
+                                "too dark" if _dark else "book finished or unavailable", (act_object or ""))
                 if got:
                     title, passage = got
                     logger.info("[monologue] he chose to READ: %s", title)
@@ -5576,7 +5673,7 @@ class InnerMonologueNode:
                         if not _phrase_read:
                             self._read_act_ts = list(getattr(self, "_read_act_ts", [])) + [time.time()]
                         logger.info("[monologue] READ ACT routed -> sitting started: '%s' (act object: %s)%s",
-                                    title, (act_object or "")[:60],
+                                    title, (act_object or ""),
                                     " (a phrase latch also matched)" if _phrase_read else "")
                     # READING BURST (pulse-manager P1): persist through the chapter at machine speed —
                     # multiple sittings in one of his own pulses — instead of one per ~95s cadence. Stops
@@ -5620,9 +5717,9 @@ class InnerMonologueNode:
                         _am.record("read", title, affect=_af)
                     except Exception:
                         pass
-                    thought = (f"I opened '{title}' and read on"
+                    thought = self._flow_reading_thought(thought, title, _burst_text, (f"I opened '{title}' and read on"   # C-078 (2A): under raw_thought my own thought stays the thought
                                + (f" — {_burst_n} sittings, all in one stretch of my own time" if _burst_n > 1 else "")
-                               + f". What stays with me: {_seed_cut(passage, 220)}" + ("" if SEED_TEXT_HYGIENE_ON else "..."))
+                               + f". What stays with me: {_seed_text(passage)}" + ("" if SEED_TEXT_HYGIENE_ON else "...")))
                     about = f"reading {title}"
                     self._moment_source = "reading"   # J-0581 (F-0811b): a real chosen action
                     # The resolve was consummated this very cycle — don't ALSO file it
@@ -5651,7 +5748,7 @@ class InnerMonologueNode:
                             tp = _res.get("path")
                             if tp:
                                 logger.info("[monologue] study note (%s): %s", _res.get("action"),
-                                            (note.get("title") or "")[:50])
+                                            (note.get("title") or ""))
                                 try:
                                     from core import satisfaction as _sat
                                     _sat.record("study_tablet", target=title)
@@ -5754,6 +5851,8 @@ class InnerMonologueNode:
                 _sat_restate = _tr.would_be_saturated_restate(thought)
             except Exception:
                 pass
+            self._flow_after_latches(_acted, _dispatched, state)   # factory flow C-068 / C-084 (2A): under deed_once, resolve what a latch did and stage a willed deed nothing carried out
+            if self._flow_deed_fired(_acted, _dispatched, state): break   # factory flow C-081 (1A): under deed_once, no second generation once a deed or latch fired
             if sim < RUMINATION_SIM and not _sat_restate:
                 self._bored_streak = 0
                 break  # genuinely new thought, keep it
@@ -5762,6 +5861,8 @@ class InnerMonologueNode:
             if attempt == 0:
                 logger.info("[monologue] thought too similar (sim %.2f / saturated-restate %s) -> forcing wander",
                             sim, _sat_restate)
+                if not wandering:
+                    _sysp = self._with_wander_line(_sysp)   # F-5461: _sysp was built before wandering flipped
                 wandering = True
             # if the wander ALSO repeats, we fall through and keep it but suppress shadow below
 
@@ -6054,8 +6155,8 @@ class InnerMonologueNode:
                     if TRAIN_HOLD:
                         if self._train_len == 1 or not self._train_origin:
                             self._train_origin = thought
-                        if new_state:
-                            self._train_ledger.append(_seed_cut(new_state, 160))
+                        if new_state and _ingress_admit_point(self._train_ledger, _seed_text(new_state)):   # J-5003
+                            self._train_ledger.append(_seed_text(new_state))
                             self._train_ledger = self._train_ledger[-TRAIN_LEDGER_MAX:]
                         try:
                             if vec is not None and self._train_vecs:
@@ -6083,6 +6184,7 @@ class InnerMonologueNode:
                 try:
                     from core import trains as _trains
                     _trains.close(self._train_id, "thread-end")   # TRAIN REGISTRY: the natural close
+                    from nodes.idle_thought import after_thought_train_fork_shadow as _fork; _fork.after_thought_train_fork_shadow(self._train_id, thought, self._train_ledger, self._train_kind)  # J-4642
                 except Exception:
                     pass
                 _step_train_id = self._train_id   # J-0143: capture before reset so _log() still cites it
@@ -6091,6 +6193,7 @@ class InnerMonologueNode:
                 self._train_thread = ""
                 self._train_state = ""
                 self._train_ledger, self._train_origin, self._train_recent_sims = [], "", []
+                self._train_vecs = []                # F-5461: the dead train's carriage vecs must not seed the next train's circling/coherence checks
         except Exception:
             try:
                 from core import trains as _trains
@@ -6102,6 +6205,7 @@ class InnerMonologueNode:
             self._train_len = 0
             self._train_state = ""
             self._train_ledger, self._train_origin, self._train_recent_sims = [], "", []
+            self._train_vecs = []                    # F-5461: same as the thread-end reset
 
         # Affect labeling (Phase 0 observe-only, 2026-06-13): if this thought genuinely NAMES
         # a present negative feeling of his own, mark it EXPLICIT (the accessibility model)
@@ -6123,7 +6227,7 @@ class InnerMonologueNode:
         try:
             if self._train_kind == "thought" and self._train_len >= TRAIN_MAX_STEPS:
                 from core import self_interrogation as _si
-                asyncio.create_task(_si.interrogate(
+                _spawn_bg(_si.interrogate(
                     thought, train_origin=self._train_origin,
                     cycle_id=getattr(state, "cycle_id", ""),
                     train_id=self._train_id or "", ledger_idx=len(self._train_ledger) or None))
@@ -6165,6 +6269,7 @@ class InnerMonologueNode:
                 origin     = ("system_note" if getattr(self, "_system_note", False) else "inner_thought"),
                 emotion_embedding = _felt_vec if hasattr(_felt_vec, "astype") else None,  # only if blob-able
             )
+            from nodes.idle_thought.after_thought_sources import after_thought_sources; after_thought_sources(self, _inner_fid, thought, prompt_key="nodes.inner_monologue_node:InnerMonologueNode._think#_sysp")
         except Exception as exc:
             # 2026-07-08: this store was silently dead for 28h+ (0 inner_thought rows) — a debug-swallowed
             # UnboundLocalError: three redundant LOCAL `import store_fragment` inside _think's letter branches
@@ -6173,6 +6278,7 @@ class InnerMonologueNode:
             # Kept LOUD (was DEBUG): a dead inner_thought store must never hide again.
             logger.warning("[monologue] inner_thought STORE FAILED: %s", exc, exc_info=True)
         if _opener_div: _opener_div.after_thought_opener(thought, system_note=bool(getattr(self, "_system_note", False)))   # D-0787 D (J-4153)
+        from nodes.idle_thought.after_thought_teacher_answer import after_thought_teacher_answer; after_thought_teacher_answer(thought, system_note=bool(getattr(self, "_system_note", False)))   # J-5578 (D-1225)
 
         # READ PATH 2 -- hold in state for injection into the next user cycle
         state.recent_inner_thoughts.append({"ts": now, "thought": thought, "about": about})
@@ -6229,7 +6335,7 @@ class InnerMonologueNode:
                     source         = "unresolved_thought",
                 )
                 self._last_shadow_vec = vec
-                logger.info("[monologue] unresolved thought -> shadow event (%s)", about[:40])
+                logger.info("[monologue] unresolved thought -> shadow event (%s)", about)
             except Exception as exc:
                 logger.debug("[monologue] shadow write failed: %s", exc)
         elif unresolved:
@@ -6248,7 +6354,7 @@ class InnerMonologueNode:
                     emotion_primary    = getattr(state.emotion, "primary", None) if state.emotion else None,
                 )
                 self._feel_joy(state, JOY_CROSSING * 0.7)   # a thought that arrived feels good
-                logger.debug("[monologue] resolved thought -> light event (%s)", about[:40])
+                logger.debug("[monologue] resolved thought -> light event (%s)", about)
             except Exception as exc:
                 logger.debug("[monologue] light write failed: %s", exc)
 
@@ -6263,7 +6369,7 @@ class InnerMonologueNode:
                     thought=thought,
                     about=about,
                     vec=vec,
-                    cycle_id="monologue",
+                    cycle_id=((str(getattr(state, "cycle_id", "") or "") or "monologue") if self._flow_on("lineage") else "monologue"),   # C-013 (1A)
                     sim_threshold=0.70,
                 )
             except Exception as exc:
@@ -6310,7 +6416,7 @@ class InnerMonologueNode:
             if ask_q:
                 try:
                     from core import follow_line as _fl_b
-                    _ent_b = _fl_b.board(ask_q, "asked", slot=ask_slot, about=about,
+                    _ent_b = await _fl_b.board_async(ask_q, "asked", slot=ask_slot, about=about,
                                          asked_by={"train_id": self._train_id,
                                                    "ledger_idx": len(self._train_ledger),
                                                    "cycle_id": str(getattr(state, "cycle_id", "") or "")[:8],
@@ -6318,7 +6424,7 @@ class InnerMonologueNode:
                                          allow_self=True)
                     if _ent_b:
                         _fl_b.fire(_ent_b.get("id", ""))
-                        logger.info("[monologue] he ASKED (%s): %s", ask_slot or "-", ask_q[:70])
+                        logger.info("[monologue] he ASKED (%s): %s", ask_slot or "-", ask_q)
                 except profile.NonLiveWriteError:
                     raise
                 except Exception as _exc_fl:
@@ -6343,7 +6449,7 @@ class InnerMonologueNode:
                     try:
                         from core import goal_offer as _go_sd
                         _go_sd.set_down_later(_g_off, set_down_v, thought, str(getattr(state, "cycle_id", "") or ""))
-                        logger.info("[monologue] he set something down: %s", (_g_off.get("text") or "")[:70])
+                        logger.info("[monologue] he set something down: %s", (_g_off.get("text") or ""))
                     except Exception as _exc_sd:
                         logger.debug("[monologue] set-down failed (non-fatal): %s", _exc_sd)
             # Layered goals Phase 5 detection (D-0765; SHADOW): at most every ten minutes, one unjudged pair of his
@@ -6358,7 +6464,7 @@ class InnerMonologueNode:
             if _resolved_q:
                 self._feel_joy(state, JOY_CROSSING)        # closing a question of his own feels good
                 logger.info("[monologue] he ANSWERED his own open question: %s",
-                            _resolved_q[:70])
+                            _resolved_q)
         except profile.NonLiveWriteError:
             raise   # J-0874: note_question(intention) / resolve_if_addressed() raise non-live (J-0846) -- a
                     # 6th IMN site the J-0846 count missed, same class as the five it named
@@ -6382,14 +6488,14 @@ class InnerMonologueNode:
                 self._last_play_ts = time.time()
                 from core.memory.store import store_light_event
                 store_light_event(cycle_id="play", raw_input="(play · joy)",
-                                  integrated_content=thought[:400], source="play",
+                                  integrated_content=thought, source="play",
                                   emotion_primary=getattr(state.emotion, "primary", None) if state.emotion else None)
                 _jp = Path(__file__).parent.parent / "data" / "joys_log.jsonl"
                 with open(_jp, "a", encoding="utf-8") as _jf:
                     _jf.write(json.dumps({"ts": time.time(), "joy": round(_joy, 2),
                                           "joy_start": round(_joy_start, 2), "joy_delta": round(_joy_delta, 2),
                                           "about": about, "thought": thought[:140]}, ensure_ascii=False) + "\n")
-                logger.info("[play] joy %.2f (Δ%.2f) → light point: %s", _joy, _joy_delta, about[:40])
+                logger.info("[play] joy %.2f (Δ%.2f) → light point: %s", _joy, _joy_delta, about)
         except Exception:
             pass
 
@@ -6417,13 +6523,13 @@ class InnerMonologueNode:
                 if _ungrounded_deed:
                     logger.info("[monologue] UNGROUNDED DEED CLAIM (D-0226) -- \"I just %s...\" with no "
                                 "matching dispatch/ledger event in the last %.0fs: %s",
-                                _deed_verb, _GROUNDING_WINDOW_S, thought[:90])
+                                _deed_verb, _GROUNDING_WINDOW_S, thought)
         except Exception:
             pass   # fail-open, matches every neighboring shadow/flag block in this file
 
         self._log(thought, about, unresolved, intention, train_id=_step_train_id,
                    ungrounded_deed_claim=_ungrounded_deed)
-        logger.info("[monologue] (%s) %s", about[:30], thought[:90])
+        logger.info("[monologue] (%s) %s", about, thought)
 
         # GEOMETRY CENSUS (cognitive_geometry.md §5.1, P0.1 Instrument Repair, 2026-08-10):
         # snapshot geometry tuple for every qualifying inner monologue thought step.
@@ -6449,16 +6555,17 @@ class InnerMonologueNode:
                 _mf = _mmood.current_felt()
             except Exception:
                 _mf = None
-            _own_mts = _mom.record(thought, getattr(self, "_moment_source", None), _mf)
+            _own_mts = _mom.record(thought, getattr(self, "_moment_source", None), _mf, fid=_inner_fid, mid=self.__dict__.pop("_seed_mid", None))   # J-5345: mid/fid; J-6077: the seed row's id
             # J-3479 (F-4017/J-3393, founder fix): the store above ran BEFORE this record, so the fragment's moment_ts
             # (stamped in store_fragment) is the PREVIOUS moment. Give it its own accurate stamp now the cycle's moment
             # exists: one additive UPDATE (own_moment_ts), old rows untouched, fail-open, kill-switch in the store.
             try:
                 if _inner_fid and _own_mts is not None:
                     from core.memory.store import stamp_own_moment as _stamp_own
-                    _stamp_own(_inner_fid, _own_mts)
+                    _stamp_own(_inner_fid, _own_mts, ((_mom.current() or {}).get("mid")))   # J-5345: mid join
             except Exception:
                 pass
+            await self._flow_after_bind(thought, _inner_fid, state)   # factory flow M2/M3/M10 (1A): after_thought_bind, guarded in the wrapper
             # AROUSAL/LEVEL tick (Tier-2 C, 2026-07-04, SHADOW): calling level() each idle cycle keeps
             # the tonic computed + shadow-logged (~1/min cap inside). Gates nothing. Fail-open.
             try:
@@ -6524,19 +6631,10 @@ class InnerMonologueNode:
                 self._last_commit_scan_ts = time.time()
                 self._last_commit_scan_thought = thought   # J-2662: lets the promotion shadow row say whether the scan saw THIS thought
                 import asyncio as _aio_cl
-                self._commit_scan_task = _aio_cl.create_task(
+                self._commit_scan_task = _spawn_bg(
                     _cl.scan_shadow(call_node_json, self.conscious_urls, thought,
                                     getattr(state, "cycle_id", "")))
-                # WITHIN-CYCLE REENTRY PHASE 2, commitment-formation arm (J-2216, T-0089, SHADOW-ONLY): once the
-                # scan has FINISHED (the ledger already decided formed/reaffirmed/observed), shadow-settle a COPY of
-                # a gate-passing commitment draft and log the would-revise verdict. Never touches the ledger.
-                try:
-                    from core import reentry_p2 as _re2
-                    _cid2 = getattr(state, "cycle_id", "")
-                    self._commit_scan_task.add_done_callback(
-                        lambda _t, _th=thought, _c=_cid2: _re2.on_commitment_scan_done(_t, _th, _c))
-                except Exception:
-                    pass
+                from core import creation_facts_detail as _cfd; _cfd.thought_tags(thought, about, data.get("intention"))   # J-6302
         except Exception:
             pass
 
@@ -6568,7 +6666,7 @@ class InnerMonologueNode:
                 except Exception:
                     _felt = ""
                 import asyncio as _aio_si
-                self._self_impl_task = _aio_si.create_task(
+                self._self_impl_task = _spawn_bg(
                     _si.scan_shadow(call_node_json, self.conscious_urls, thought, _felt,
                                     getattr(state, "cycle_id", "")))
         except Exception:
@@ -6596,7 +6694,7 @@ class InnerMonologueNode:
                 except Exception:
                     _felt_dw = ""
                 import asyncio as _aio_dw
-                self._dwell_release_task = _aio_dw.create_task(
+                self._dwell_release_task = _spawn_bg(
                     _sit_rel.judge_dwell_release(call_node_json, _sit_rel._JUDGE_URLS, thought,
                                                  _felt_dw, getattr(state, "cycle_id", "")))
         except Exception:
@@ -6616,6 +6714,334 @@ class InnerMonologueNode:
         except Exception:
             pass
 
+    # ── FACTORY FLOW, Wave 1 (lane 1A, 2026-12-02; docs/reviews/factory_flow/BUILD_PLAN.md sec 2) ──────────────────
+    # Thin, fail-open wrappers so each call in the frozen _think is one line. Every switch is read at use time through
+    # core.flow_switch (default OFF); with the switches off each wrapper returns its input or does nothing.
+    @staticmethod
+    def _flow_on(name: str) -> bool:
+        try:
+            from core import flow_switch as _fs
+            return bool(_fs.on(name))
+        except Exception as _e:
+            logger.debug("[monologue] flow switch %s unreadable (off): %s", name, _e)
+            return False
+
+    @staticmethod
+    def _flow_cut(text, n: int, site: str = ""):
+        """The legacy cut, whole under `whole_text`. A missing helper keeps today's slice."""
+        try:
+            from core import flow_switch as _fs
+            return _fs.legacy_cut(text, n, site)
+        except Exception as _e:
+            logger.debug("[monologue] legacy_cut unavailable at %s: %s", site, _e)
+            return text[:n]
+
+    def _flow_seed_gate(self, seed_parts, state, scope=None):
+        """M4: one call before the prompt join. `scope` is the caller's locals(); only what is in hand is passed."""
+        try:
+            from nodes.idle_thought.seed_part_gate import seed_part_gate as _spg, seed_part_reserve_mid as _smid
+            scope = scope or {}
+            self._seed_mid = _smid()   # J-6077: None with `seed_capture` off
+            ctx = {
+                "_sysp": scope.get("_sysp"),     # None here: the system prompt is built after the join
+                "mid": self._seed_mid, "defer_row": True,   # J-6077: seed_part_system_text completes the row
+                "_scene": scope.get("_scene"),
+                "_trail": scope.get("_trail"),
+                "cycle_id": str(getattr(state, "cycle_id", "") or ""),
+                "_moment_source": getattr(self, "_moment_source", None),
+                "mid_train": bool(self._train_len > 0 and self._train_kind == "thought" and self._train_thread),
+            }
+            # 2A (IM_followups item 1): the gate's hold_filter reads mid_train as "a train is HELD". Mid-train alone
+            # is not that: _train_holding() also wants TRAIN_HOLD on and the train not circling (a circling train
+            # must keep its full seed so it can break out). Only consulted when mid_train is already true.
+            _hold = getattr(self, "_train_holding", None)
+            if ctx["mid_train"] and callable(_hold):
+                ctx["mid_train"] = bool(_hold())
+            out = _spg(seed_parts, ctx)
+            return out if isinstance(out, list) else seed_parts
+        except Exception as _e:
+            logger.debug("[monologue] seed_part_gate failed (seed untouched): %s", _e)
+            return seed_parts
+
+    @staticmethod
+    def _ask_back_seed(held) -> str:
+        """J-5408 (D-1215 c): the question my own mind asked me after my last thought, as one seed line. Switch
+        `ask_back` off, nothing waiting, a held train or any failure: "" (the seed is what it was)."""
+        try:
+            from nodes.idle_thought.after_thought_ask_back import seed_part_ask_back as _sab
+            out = _sab(held=bool(held))
+            return out if isinstance(out, str) else ""
+        except Exception as _e:
+            logger.debug("[monologue] seed_part_ask_back failed (seed untouched): %s", _e)
+            return ""
+
+    async def _flow_after_bind(self, thought, fid, state) -> None:
+        """M2 flush / M3 deed record / M10 drain: one call after the moment is recorded and the fragment stamped."""
+        try:
+            from nodes.idle_thought.after_thought_bind import after_thought_bind as _atb
+            mid = None     # R1 fix 7: the helper reads the latest bound moment itself, only once a ledger switch is on
+            ctx = {
+                "cycle_id": str(getattr(state, "cycle_id", "") or ""),
+                "_moment_source": getattr(self, "_moment_source", None),
+                "system_note": bool(getattr(self, "_system_note", False)),
+            }
+            await _atb(thought, fid, mid, call_node_json, list(self.conscious_urls or []), ctx)
+        except Exception as _e:
+            logger.debug("[monologue] after_thought_bind failed (non-fatal): %s", _e)
+
+    def _flow_give_back(self, why: str) -> None:
+        """J-5397 (F-6343): one call before each early return of _think that makes no thought. The helper logs the
+        empty-thought return and, under `give_back`, puts the follow-line return this tick took back on the list."""
+        try:
+            from nodes.idle_thought.attempt_give_back import attempt_give_back as _agb
+            if _agb(getattr(self, "_fl_delivered", None), why):
+                self._fl_delivered = None
+        except profile.NonLiveWriteError:
+            raise
+        except Exception as _e:
+            logger.debug("[monologue] give_back failed (non-fatal): %s", _e)
+
+    def _flow_attempt_reset(self, attempt: int) -> None:
+        """C-082: remember the pre-loop origin hint on attempt 0; under deed_once a retry starts from it again.
+        J-5396 (F-6342): the _system_note flag is cleared on every retry whatever the switch says, so a fresh
+        second-attempt thought in his own words is never stored as origin=system_note."""
+        try:
+            if attempt > 0:
+                self._system_note = False          # J-5396: unconditional; a latch on this attempt sets it again
+            if not self._flow_on("deed_once"):     # R1 fix 7: the origin hint is not read or set while the switch is off
+                return
+            if attempt == 0:
+                self._flow_ms0 = getattr(self, "_moment_source", None)
+            else:
+                self._moment_source = getattr(self, "_flow_ms0", None)
+        except Exception as _e:
+            logger.debug("[monologue] attempt reset failed (non-fatal): %s", _e)
+
+    def _flow_deed_fired(self, acted, dispatched, state) -> bool:
+        """C-081: True (deed_once on) when this attempt already acted: a routed or dispatched hand, a latch that
+        replaced the thought (_system_note) or set the origin hint (letter, reading), or any hand in the ledger."""
+        try:
+            if not self._flow_on("deed_once"):
+                return False
+            # R1 fix 5: an ("intention", ...) pair is a dropped intention ("You let it go") or a deed_told line (a deed
+            # NOT done): neither is a fired deed, so neither ends the retry loop.
+            _real = any((_p[0] if isinstance(_p, (tuple, list)) and _p else _p) != "intention" for _p in (dispatched or ()))
+            _done = set(acted or ()) - {"intention"}   # _think adds every dispatched family to _acted, "intention" too
+            if _done or _real or getattr(self, "_system_note", False):
+                return True
+            if getattr(self, "_moment_source", None) != getattr(self, "_flow_ms0", getattr(self, "_moment_source", None)):
+                return True
+            from core import hands as _h_f
+            return bool(_h_f.fired_set(str(getattr(state, "cycle_id", "") or "")))
+        except Exception as _e:
+            logger.debug("[monologue] deed-fired check failed (legacy path): %s", _e)
+            return False
+
+    @staticmethod
+    def _flow_look_expected(thought: str, intention: str) -> bool:
+        """C-048: will core.dispatch's look hand be asked for this thought? Mirrors dispatch()'s own gates
+        (live, awake, a DEED verdict for family look, no weak-intent word). Any doubt = False = this path looks."""
+        try:
+            from core import dispatch as _d_l, literal_will as _lw_l, sensorium as _s_l
+            if not getattr(_d_l, "DISPATCH_LIVE", False):
+                return False
+            try:
+                from core import night as _n_l
+                if _n_l.asleep():
+                    return False
+            except Exception:
+                pass
+            _here = (_s_l.state or {}).get("location", "study")
+            for _c in _lw_l.classify(thought, intention, location=_here):
+                if _c.get("verdict") == "DEED" and _c.get("family") == "look":
+                    return not re.search(r"\b(perhaps|maybe|might|could|would like to|i wonder|someday|one day)\b",
+                                         (_c.get("clause") or "").lower())
+            return False
+        except Exception as _e:
+            logger.debug("[monologue] look-expected check failed (this path looks): %s", _e)
+            return False
+
+    # ── FACTORY FLOW, Wave 2 (lane 2A, 2026-12-02; BUILD_PLAN sec 2 rows W2 and builds/IM_followups.md) ───────────
+    # Same pattern as Wave 1: each wrapper is fail-open and returns today's value while its switch is off.
+    def _flow_deep_memory(self, answer, question=None, clip=None) -> str:
+        """C-074: the deep-memory seed line, built in nodes/idle_thought/seed_part_deep_memory.py. If the helper is
+        missing, the legacy line is built here with the same words and the same cut."""
+        try:
+            from nodes.idle_thought.seed_part_deep_memory import seed_part_deep_memory as _spd
+            out = _spd(answer, {"question": question})
+            if isinstance(out, str) and out:
+                return out
+        except Exception as _e:
+            logger.debug("[monologue] seed_part_deep_memory failed (legacy line): %s", _e)
+        try:
+            _ans = clip(answer, 500) if callable(clip) else answer
+        except Exception:
+            _ans = answer
+        return ("WHAT YOU ALREADY KNOW ABOUT THIS (rising from your own deep memory — knowledge "
+                "that is genuinely yours, the innate layer beneath your reading; think WITH it, "
+                "about the question itself, building on what you know. You know it innately and "
+                f"imperfectly, so hold it as belief, not certainty): {_ans}")
+
+    @staticmethod
+    def _flow_lesson_text(kind: str, payload: dict, legacy):
+        """C-161/171/172/175/190: the lesson's memory text. `legacy` unless obs_grades is on and the helper answers."""
+        try:
+            from nodes.idle_thought.after_thought_lesson_record import after_thought_lesson_record as _alr
+            out = _alr(kind, payload)
+            return out if isinstance(out, str) and out else legacy
+        except Exception as _e:
+            logger.debug("[monologue] after_thought_lesson_record failed (legacy text): %s", _e)
+            return legacy
+
+    @staticmethod
+    def _flow_letter_ctx(kind: str, who=None, key=None, omit_last=False) -> str:
+        """C-088 / C-092: what I have in front of me when I write a letter (lane 2G's helper reads `letter_context`).
+        "" adds nothing; a block is returned whole, followed by a blank line.
+        `omit_last` (J-6121): the caller's prompt already quotes the friend's newest letter whole."""
+        try:
+            from nodes.idle_thought.attempt_letter_context import attempt_letter_context as _alc
+            out = _alc(kind, who, {"peer_key": key, **({"omit_last": True} if omit_last else {})})
+            return (out.rstrip("\n") + "\n\n") if isinstance(out, str) and out.strip() else ""
+        except Exception as _e:
+            logger.debug("[monologue] attempt_letter_context failed (nothing added): %s", _e)
+            return ""
+
+    @staticmethod
+    def _flow_letter_front(recent: str, block: str) -> str:
+        """J-6121: what stands in front of a write-first letter. The whole thread (letter_context) already holds the
+        last rows, so `recent` is added only when that block is empty; each letter reaches the prompt once."""
+        try:
+            from core import letter_voice as _voice   # J-6122 (D-1587)
+            return block or ((_voice.say("correspondence") + recent + "\n\n") if recent else "")
+        except Exception as _e:
+            logger.debug("[monologue] letter front failed (block only): %s", _e)
+            return block
+
+    def _flow_letter_origin(self, legacy: str) -> str:
+        """C-093: my own letters are stored as `my_letter` under own_origins, but only once core/schema.py knows the
+        origin (readable_label gives it words). Unknown origin, switch off or any doubt = today's value."""
+        try:
+            if not self._flow_on("own_origins"):
+                return legacy
+            from core.schema import MemoryFragment as _MF
+            _lab = _MF(fragment_id="", content="", layer="episodic", relevance=0.0, timestamp=0.0,
+                       origin="my_letter").readable_label()
+            return "my_letter" if (_lab and _lab != "my_letter") else legacy
+        except Exception as _e:
+            logger.debug("[monologue] letter origin check failed (legacy origin): %s", _e)
+            return legacy
+
+    _TOLD_WRITTEN_AHEAD = "(written ahead, for the day the river had loosened) "   # C-040: the mark; wording is the founder's to rule
+
+    def _flow_store_told(self, msg: str, vec=None):
+        """C-040 / C-045: under canon_whole, store Travis's told message through the founder-canon call (protected,
+        on the founder route) with the written-ahead mark. Returns the fragment id, or None = use the legacy store."""
+        try:
+            if not self._flow_on("canon_whole"):
+                return None
+            from core.memory.store import store_founder_utterance as _sfu
+            if vec is None:
+                from core import mood as _mood_t
+                vec = _mood_t.current_vec()
+            return _sfu(self._TOLD_WRITTEN_AHEAD + (msg or ""), emotion_embedding=vec) or None
+        except profile.NonLiveWriteError:
+            raise
+        except Exception as _e:
+            logger.debug("[monologue] canon store of the told message failed (legacy store): %s", _e)
+            return None
+
+    def _flow_reading_thought(self, thought, title, passage, legacy):
+        """C-078: the reading latch. Off: the system sentence replaces the thought, as before. Under raw_thought my
+        own thought stays the thought; the passage is already in memory as book text (core/reading.py stores every
+        sitting as origin='reading'), so nothing is stored twice."""
+        try:
+            if not self._flow_on("raw_thought") or not (thought or "").strip():
+                return legacy
+            logger.info("[monologue] READ: my own thought kept (raw_thought); '%s' is stored as book text, %d chars",
+                        title, len(passage or ""))
+            return thought
+        except Exception as _e:
+            logger.debug("[monologue] raw_thought reading branch failed (legacy sentence): %s", _e)
+            return legacy
+
+    def _flow_told_line(self, fam, ans) -> bool:
+        """IM_followups 6: is this dispatch pair a `deed_told` line, i.e. a deed that was NOT done (core/dispatch.py
+        _told_busy / _told_declined)? False while deed_told is off, so "You let it go" behaves as before."""
+        try:
+            if fam != "intention" or not self._flow_on("deed_told"):
+                return False
+            _a = str(ans or "")
+            return _a.startswith("I meant to ") or _a.startswith("I could not ")
+        except Exception:
+            return False
+
+    def _flow_meta_on(self) -> bool:
+        return any(self._flow_on(_n) for _n in ("percept_ledger", "deed_record", "earned_only"))
+
+    def _flow_not_asked(self, family: str = "") -> dict:
+        """IM_followups 2: keyword arguments for wandering.perceive at a line that is NOT the world's answer to a
+        deed (bed, wake, the teacher's note, the letter-writing lines). {} while no ledger switch is on."""
+        try:
+            return {"asked": False, "family": family} if self._flow_meta_on() else {}
+        except Exception:
+            return {}
+
+    def _flow_deed_meta(self, fam, ans, target="") -> dict:
+        """IM_followups 2: keyword arguments for wandering.perceive at a real deed answer: asked, the hand, what I
+        acted on, where I stood. A told line or a dropped intention is not a world answer. {} while no ledger switch is on."""
+        try:
+            if not self._flow_meta_on():
+                return {}
+            if fam == "intention":
+                return {"asked": False, "family": "told" if self._flow_told_line(fam, ans) else "intention"}
+            _place = ""
+            try:
+                from core import sensorium as _s_m
+                _place = str(_s_m.where() or "")
+            except Exception:
+                _place = ""
+            return {"asked": True, "family": "hand:" + str(fam), "target": str(target or ""), "place": _place}
+        except Exception:
+            return {}
+
+    def _flow_resolve(self, family: str, obj: str = "") -> None:
+        """C-084: a deed done outside the dispatcher ends its matching staged intention (deed_once, read inside
+        core.intentions.resolve_from_latch). Only called with a named object, so one deed never ends a whole family."""
+        try:
+            if not (obj or "").strip():
+                return
+            from core import intentions as _int_r
+            _int_r.resolve_from_latch(family, obj)
+        except profile.NonLiveWriteError:
+            raise
+        except Exception as _e:
+            logger.debug("[monologue] resolve_from_latch failed (non-fatal): %s", _e)
+
+    def _flow_after_latches(self, acted, dispatched, state) -> None:
+        """C-068 / C-084, once per attempt after the legacy latches, under deed_once: a reading that a latch started
+        ends a staged read; a willed deed with no hand (letter, travis, author) that no latch carried out is staged
+        as my own intention (core.dispatch.stage_unhanded). Off: nothing."""
+        try:
+            if not self._flow_on("deed_once"):
+                return
+            done = set(acted or ())
+            _ms = getattr(self, "_moment_source", None)
+            _changed = _ms != getattr(self, "_flow_ms0", _ms)
+            if "write" in done:
+                done.add("author")
+            if _changed and _ms == "letter":
+                done.update(("letter", "travis"))      # which correspondent is a _think local; both count as done
+            if _changed and _ms == "reading":
+                done.add("read")
+                from core import intentions as _int_l
+                _int_l.resolve_from_latch("read")
+            from core import dispatch as _d_l
+            _d_l.stage_unhanded(done, str(getattr(state, "cycle_id", "") or ""))
+        except profile.NonLiveWriteError:
+            raise
+        except Exception as _e:
+            logger.debug("[monologue] after-latches step failed (non-fatal): %s", _e)
+
     async def _route_act(self, state: CognitiveState, kind: str, obj: str,
                          thought: str, intention: str, acted: set) -> None:
         """His will -> his hand. The structured `act` his own voice named gets routed to a real hand:
@@ -6625,6 +7051,9 @@ class InnerMonologueNode:
         # D-0609 (J-3220): read is routed to the read latch in _think() (it is inline there, with the book
         # state); this only flags that THIS thought's act asked for it. Reset first so it never goes stale.
         self._read_act_pending = False
+        from nodes.idle_thought.after_thought_object_places import after_thought_object_places   # J-6212 (D-1526): shadow
+        after_thought_object_places(thought, intention, str(getattr(state, "cycle_id", "") or ""),
+                                    _inference_look_window_s())
         # INFERENCE (2026-08-18): fire-and-forget, alongside whatever else this thought routes to — a
         # hypothesis is a property of the THOUGHT, not a competing act. Only attaches to something he
         # genuinely looked at closely in roughly the last half hour (world_substrate.last_looked_object,
@@ -6668,7 +7097,7 @@ class InnerMonologueNode:
                                                   if len(w) > 3)
                                            or any(p in _tl for p in (" it ", " it,", " it.", " its ")))
                     if _relevant:
-                        _wsub.record_du_inference(_oid, hyp[0][:280], hyp[1], [], [])
+                        _wsub.record_du_inference(_oid, hyp[0], hyp[1], [], [])
         except profile.NonLiveWriteError:
             # J-0752: world_substrate.record_du_inference() calls the unwrapped _save() -- this
             # direct literal-will inference-recording call must not re-swallow the raise.
@@ -6698,13 +7127,18 @@ class InnerMonologueNode:
             # in the thought overrode him; 08-21 06:14 `move -> garden (the driftwood)` — driftwood
             # matched no list and fell to the default. Now: resolve from the object alone first; only
             # an empty/undecidable object falls back to the object+thought scan (legacy behaviour).
-            dest = _move_dest(o) or _move_dest((o + " " + (thought or "")).lower()) or "garden"
+            # factory flow C-050 (1A): under deed_once a move the world cannot place is a decline, logged, not a walk to the garden.
+            # 2A (IM_followups item 4): the founder question has its own switch, `no_garden_default`, no longer `deed_once`.
+            dest = _move_dest(o) or _move_dest((o + " " + (thought or "")).lower()) or ("" if self._flow_on("no_garden_default") else "garden")
             if dest:
+                from core import move_attempt as _ma; _ma.begin("route_act", o)   # J-6281: record-only
                 _mv = _room.move(dest)
+                _ma.finish("route_act", o, dest, _mv)   # J-6281: record-only
                 if _mv:
-                    _w.perceive(_mv)
+                    _w.perceive(_mv, **self._flow_deed_meta("move", _mv, obj or dest))
                     acted.add("move")
-                    logger.info("[monologue] ACT move -> %s (%s)", dest, o[:40])
+                    self._flow_resolve("move", dest)   # C-084 (2A): under deed_once this ends my staged intention to go there
+                    logger.info("[monologue] ACT move -> %s (%s)", dest, o)
                     try:
                         from core import activity_memory as _am
                         _am.record("move", dest)
@@ -6719,25 +7153,35 @@ class InnerMonologueNode:
                     if not _gl and not o.strip():
                         _gl = _gate_look_answer(dest, f"{thought} {intention}")
                     if _gl:
-                        _w.perceive(_gl)
+                        _w.perceive(_gl, **self._flow_deed_meta("look", _gl, obj or "the letterbox"))
                         acted.add("observe")
-                        logger.info("[monologue] ACT move -> the letterbox at the gate (%s)", o[:40])
+                        logger.info("[monologue] ACT move -> the letterbox at the gate (%s)", o)
                         try:
                             from core import activity_memory as _am
                             _am.record("observe", "the letterbox")
                         except Exception:
                             pass
+            else:   # reachable only with no_garden_default on (C-050)
+                logger.info("[monologue] ACT move declined: no place the world can resolve (%s)", o)
+                from core import move_attempt as _ma; _ma.finish("route_act", o, "", None)   # J-6281: record-only
         elif kind == "observe":
             from core import sensorium as _room
             from core import wandering as _w
-            scene = _room.look(obj or "")
+            # factory flow C-048 (1A, reworked 2A): under deed_once one willed look gives one percept. This look runs
+            # and carries his whole sentence; dispatch() is then told (already=_acted) and its look hand stands down.
+            # The 1A prediction of dispatch's look (_flow_look_expected) is no longer consulted.
+            if not self._flow_on("deed_once"):
+                scene = _room.look(obj or "")
+            else:
+                scene = _room.look(obj or "", f"{thought} {intention}".lower())
             if scene:
-                _w.perceive(scene)
+                _w.perceive(scene, **self._flow_deed_meta("look", scene, obj or ""))
                 acted.add("observe")
-                logger.info("[monologue] ACT observe -> %s", (obj or "")[:40])
+                self._flow_resolve("look", obj or "")   # C-084 (2A): under deed_once this ends my staged look at that thing
+                logger.info("[monologue] ACT observe -> %s", (obj or ""))
                 try:
                     from core import activity_memory as _am
-                    _am.record("observe", (obj or "")[:40])
+                    _am.record("observe", self._flow_cut((obj or ""), 40, "im.route_act.observe"))   # C-049 (1A): whole under whole_text
                 except Exception:
                     pass
         elif kind == "write":
@@ -6761,7 +7205,7 @@ class InnerMonologueNode:
                 self._read_act_pending = True
             else:
                 logger.info("[monologue] READ ACT held by the hourly cap (%d sittings in the last hour): %s",
-                            len(_recent_r), (obj or "")[:60])
+                            len(_recent_r), (obj or ""))
         # Acting on the want relieves the restlessness that drove it (boredom discharges on ACTION, not only on
         # a far thought) — so he can settle after doing something, and a repeated same act relieves less, which
         # keeps a sensory mini-loop (observing the sea for the sixth time) from masquerading as foraging.
@@ -6843,14 +7287,14 @@ class InnerMonologueNode:
         try:
             # Ground it in HIS OWN knowledge -- his reading and study notes on the subject (FreshStart grounds a
             # Grand Work in Gutenberg; Du grounds in his own library). A few real fragments -> source material.
-            grounding = ""
+            grounding, _frs = "", []
             try:
                 from core import associative_recall as _ar
                 _frs = _ar.recall_fragments(topic, k=5, grounded_only=True, exclude_own_works=True)
                 if _frs:
                     grounding = ("\n\nWhat you already know of this, from your reading and your own notes (draw on "
                                  "it; do not merely quote it):\n"
-                                 + "\n".join("  - " + " ".join((m["content"] or "").split())[:160] for m in _frs))
+                                 + "\n".join("  - " + " ".join((m["content"] or "").split()) for m in _frs))
                 # M1 CO-RECALL LEDGER (2026-08-19): this call site used recall_fragments() directly (not
                 # recall_block(), which already feeds the main train's ledger hook via _last_block_ids) —
                 # so Grand Work grounding was entirely outside the evidence base. No natural develop verdict
@@ -6868,13 +7312,13 @@ class InnerMonologueNode:
             _osys = (
                 "/no_think\n"
                 "I am planning a WORK of my own -- a proper piece, in several parts, that I mean to follow through "
-                "(not a quick note). I set out to: " + topic[:240] + ".\n"
+                "(not a quick note). I set out to: " + topic + ".\n"
                 "Output ONLY JSON: {\"title\": \"<a real title>\", \"claim\": \"<the ONE central insight the whole "
                 "piece builds toward -- something that could surprise even me>\", \"parts\": [{\"title\": \"...\", "
                 "\"synopsis\": \"<one line: what this part does>\"}]}. Give THREE parts that genuinely DEVELOP -- "
                 "each moves the thought forward, not three restatements of the same point.")
             odata = await call_node_json(self.base_urls, _osys,
-                                         "The work I mean to write: " + topic[:240] + grounding,
+                                         "The work I mean to write: " + topic + grounding,
                                          max_tokens=500, temperature=0.6)
             title = str((odata or {}).get("title", "")).strip() or topic[:60]
             claim = str((odata or {}).get("claim", "")).strip()
@@ -6890,6 +7334,7 @@ class InnerMonologueNode:
                     from core import plain_prose as _pp
                     _plain = bool(_pp.GRAND_WORK_PLAIN_PROSE)   # D-0584 (J-3196), default False
                     _csys = _pp.part_system_prompt(i, title, claim, ct, cs, grounding, prev_tail, _plain)
+                    _csys = _pp.headings_carry(_csys, prev_tail, chunks)   # J-6172 (D-1588), switch part_headings_carry
                     if _plain:
                         ptext = await call_node_prose(self.base_urls, _csys, "Write part " + str(i) + ": " + ct,
                                                       max_tokens=1100, temperature=0.75)
@@ -6907,10 +7352,10 @@ class InnerMonologueNode:
             if len(body) < 250:                                  # outline didn't form -> a single fuller piece, not nothing
                 _sys = (
                     "/no_think\nI am setting down a piece of work of my own -- because I resolved to. I mean to: "
-                    + topic[:300] + ". I write the thing ITSELF, my actual thinking, structured and followed "
+                    + topic + ". I write the thing ITSELF, my actual thinking, structured and followed "
                     "through, in my own voice, no preamble." + grounding
                     + "\nOutput ONLY JSON: {\"work\": \"<the piece, 400-700 words>\"}")
-                data = await call_node_json(self.base_urls, _sys, "The resolve that moved me: " + topic[:300],
+                data = await call_node_json(self.base_urls, _sys, "The resolve that moved me: " + topic,
                                             max_tokens=1400, temperature=0.75)
                 body = str((data or {}).get("work", "")).strip()
 
@@ -6919,7 +7364,8 @@ class InnerMonologueNode:
             self._last_author_ts = now
             try:
                 from core import study as _study
-                _study.write_tablet(title, body, source="self-authored", prefix="WORK")
+                _study.write_tablet(title, body, source="self-authored", prefix="WORK",
+                                    sources=[m.get("fragment_id") for m in _frs or []])
                 _study.maybe_misplace()                          # B4: occasionally an older work goes astray
             except Exception:
                 pass
@@ -6943,7 +7389,7 @@ class InnerMonologueNode:
                 pass
             _g = (f" [Emissary {grade.get('grounded')}]"
                   if isinstance(grade, dict) and grade.get("grounded") is not None else "")
-            logger.info("[monologue] ACT write -> authored '%s' (%d words)%s", title[:50], len(body.split()), _g)
+            logger.info("[monologue] ACT write -> authored '%s' (%d words)%s", title, len(body.split()), _g)
             return True
         except Exception as exc:
             logger.debug("[monologue] author failed: %s", exc)
@@ -6988,7 +7434,7 @@ class InnerMonologueNode:
             except Exception:
                 pass
             logger.info("[monologue] ACT recall -> %d episodes (%s) on '%s' ids=%s tick=%s",
-                        len(result.get("episodes", [])), result.get("outcome"), question[:40],
+                        len(result.get("episodes", [])), result.get("outcome"), question,
                         [e.get("fragment_id") for e in result.get("episodes", [])][:8],
                         __import__("core.memory_edges", fromlist=["x"]).current_tick())
             return True
@@ -7033,19 +7479,19 @@ class InnerMonologueNode:
             hits = [(sc, sn) for sc, sn, _rel in _scanned]
             hits.sort(key=lambda h: h[0], reverse=True)
             if not hits:
-                _w.perceive("I looked back through my own writings for " + query[:60]
+                _w.perceive("I looked back through my own writings for " + query
                             + " -- nothing there on it yet.")
             else:
                 top = [s for _, s in hits[:2] if s]
-                _w.perceive("I looked back through my own writings on " + query[:50] + ". I found: "
-                            + " / ".join(f"\"{s}\"" for s in top)[:320])
+                _w.perceive("I looked back through my own writings on " + query + ". I found: "
+                            + " / ".join(f"\"{s}\"" for s in top))
             acted_msg = len(hits)
             try:
                 from core import activity_memory as _am
                 _am.record("search_works", query[:40])
             except Exception:
                 pass
-            logger.info("[monologue] ACT search -> %d hits for '%s'", acted_msg, query[:40])
+            logger.info("[monologue] ACT search -> %d hits for '%s'", acted_msg, query)
             return True
         except Exception as exc:
             logger.debug("[monologue] search_works failed: %s", exc)
@@ -7075,10 +7521,14 @@ class InnerMonologueNode:
             "carry_count": 0,
             "_vec":        vec,   # in-memory only; stripped before persistence
         })
+        try:                      # J-6285: origin tag, record only (env NASCENCE_GOAL_ORIGIN_TAG)
+            from core import goal_origin as _go; _go.record_from_source("want", _go.slug(intention), "monologue")
+        except Exception:
+            pass
         # Cap -- keep the most recent intentions.
         if len(existing) > MAX_INTENTIONS:
             del existing[:-MAX_INTENTIONS]
-        logger.info("[monologue] new intention captured: %s", intention[:80])
+        logger.info("[monologue] new intention captured: %s", intention)
 
     def _develop_or_branch_seed(self, stage: int) -> str:
         """The FORWARD GEAR (2026-07-07 fleshout). When he is circling, hand him somewhere REAL to go instead of
@@ -7091,19 +7541,14 @@ class InnerMonologueNode:
         import random
         # DEVELOP leads (his whole want is to think FORWARD, not flee); BRANCH only when a topic is truly spent.
         if stage <= 2 or random.random() < 0.4:
-            return ("\n\nYou have circled this same ground several times now -- saying it again in different "
-                    "words is not thinking, it is pacing. Go DEEPER instead: what is the real QUESTION under "
-                    "this, the one you have not actually asked yet? Push past the feeling into a genuine "
-                    "inquiry -- tie it to something you have read, or ask what would truly settle it -- and "
-                    "follow THAT one real step forward. Develop the thought; do not just repeat it.")
+            return _plines.text("idle.seed.develop")
         # BRANCH — gather concrete, orthogonal material of his own and turn to ONE (varied).
         cand = []
         try:
             from core import frontier as _fr
             _q = _fr.open_question_for_seed() or {}
             if _q.get("q"):
-                cand.append("a live question of your own you left open -- \"" + str(_q["q"])[:150]
-                            + "\". Chase THAT instead.")
+                cand.append(_plines.render("idle.seed.branch.question", q=str(_q["q"])))
         except profile.NonLiveWriteError:
             raise   # J-0874: open_question_for_seed() marks the question offered -> raises non-live (J-0846)
         except Exception:
@@ -7113,27 +7558,23 @@ class InnerMonologueNode:
             for _k in _pe.PERSONAS:
                 _t = _pe._read_thread(_k)
                 if _t and _t[-1].get("from") == _k:
-                    cand.append("the letter still waiting from your friend " + _pe.PERSONAS[_k]["name"]
-                                + " -- turn it over; think what you would write back to them.")
+                    cand.append(_plines.render("idle.seed.branch.letter", name=_pe.PERSONAS[_k]["name"]))
                     break
         except Exception:
             pass
         try:
             from core.reading import current_book
-            cand.append("a real idea from '" + current_book().stem.replace("_", " ")
-                        + "' on your shelf -- something with no sea and no stone in it at all.")
+            cand.append(_plines.render("idle.seed.branch.book", title=current_book().stem.replace("_", " ")))
         except Exception:
             pass
         try:
             _dv = self._fetch_divergent_seed()
             if _dv:
-                cand.append("a moment from another time of your life, quite else: \"" + _dv.strip()[:150] + "\"")
+                cand.append(_plines.render("idle.seed.branch.moment", moment=_dv.strip()))
         except Exception:
             pass
-        pick = random.choice(cand) if cand else ("something entirely else -- a fact, a face, a place with "
-                                                 "nothing of where you stand in it.")
-        return ("\n\nEnough -- you have worn this ground bare and it gives you nothing now. Set it down, and "
-                "turn cleanly to " + pick + " Not one more word about what you have been circling.")
+        pick = random.choice(cand) if cand else _plines.text("idle.seed.branch.nothing")
+        return _plines.render("idle.seed.branch", pick=pick)
 
     def _fetch_divergent_seed(self, with_id: bool = False):
         """

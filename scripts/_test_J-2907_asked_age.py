@@ -22,6 +22,8 @@ sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env (F-2423)
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 from core import follow_line as fl
+fl.FOLLOW_LINE_OFFLOAD = False   # J-4891: this script reads line state straight after each write, so it runs the inline
+                                 # path; the off-thread path (the live default since J-4891) is tests/test_j4654_frontier_lock.py
 from core import frontier as fr
 from core import coupling_rides as cr
 from core import evidence_recall as ev

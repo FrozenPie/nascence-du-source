@@ -60,7 +60,7 @@ def main() -> int:
     # 3. a fresh process (in-process cache cleared) recovers the stamp from moment_state.json
     moment._CURRENT, moment._CURRENT_LOADED = None, False
     cur2 = moment.current()
-    check(cur2 == {"ts": mrows[-1]["ts"], "idx": 2}, f"state fallback wrong: {cur2}")
+    check(cur2 == {"ts": mrows[-1]["ts"], "idx": 2, "mid": mrows[-1].get("mid")}, f"state fallback wrong: {cur2}")
 
     # 4. kill-switch off -> no stamp keys at all (pre-J-2601 row shape)
     memory_edges.CO_RECALL_MOMENT_STAMP = False

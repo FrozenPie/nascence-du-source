@@ -166,6 +166,7 @@ check("content_survival: share of the input's content words kept", cq.content_su
       "The iodine sting confirms the spring") < 1.0)
 
 print("[5] rejects are logged with a reason and not seeded; status() reads them")
+cq.PRISM_SEED_FRONTIER = True   # J-5898 / D-1400: the retire defaults seeding off; this block tests the rollback path
 cq._SHADOW = tmp / "shadow5.jsonl"
 cq._QUEUE = tmp / "q5.jsonl"
 fr._F = tmp / "frontier5.json"; fr._F_LIGHT = tmp / "frontier5.light.json"

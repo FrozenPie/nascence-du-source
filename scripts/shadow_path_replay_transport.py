@@ -143,10 +143,10 @@ def select(pool, bstate=None, now=None):
         w = raw
         if bstate is not None and kind != "novelty":
             w = raw * max(thab.DISCOUNT_FLOOR, 1.0 - thab._decay(lid, now, bstate))
+        if kind != "novelty" and w < THRESH:   # J-6154: the bar is applied before the max
+            continue
         if w > bw:
             bw, best = w, (lid, kind, raw)
-    if best is not None and best[1] != "novelty" and bw < THRESH:
-        best = None
     return best
 
 

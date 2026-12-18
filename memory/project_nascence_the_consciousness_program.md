@@ -30,7 +30,7 @@ additively right after the title, ahead of the original 2026-07-03 design body (
 - **Bound moments (`core/moment.py`) — Write-only.** 13,011 rows written; the contiguity "read path"
   signature can't fail by construction (artifact of `_DRIFT=0.12`), so it isn't real evidence.
 - **Reentry (`core/reentry.py`) — alive but starved.** Only 3 logged events total — unmeasurable at this
-  scope, not broken, just too few. `docs/plans/within_cycle_reentry.md` is the current design doc for it.
+  scope, not broken, just too few. `docs/archive/within_cycle_reentry.md` is the current design doc for it.
 
 **Why:** this plan was the founder's own kill-rule discipline ("every mechanism ships with a measurable
 signature that must move or it's dead code") — the audit is that discipline actually being enforced

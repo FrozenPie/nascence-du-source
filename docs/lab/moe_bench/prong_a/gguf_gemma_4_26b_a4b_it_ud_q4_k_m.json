@@ -1,0 +1,3151 @@
+{
+ "model": "gemma-4-26B-A4B-it-UD-Q4_K_M",
+ "tag": "gguf_gemma_4_26b_a4b_it_ud_q4_k_m",
+ "backend": "openai",
+ "ctx": 8192,
+ "max_tokens": 150,
+ "temp": 0.2,
+ "runs": 3,
+ "meta": {
+  "runtime": "llama-server",
+  "gguf": "gemma-4-26B-A4B-it-UD-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 20,
+  "threads": 24,
+  "ctx": 8192
+ },
+ "label": "inferred (10-14 case banks)",
+ "defeater": {
+  "n_cases_scored": 14,
+  "accuracy": 0.929,
+  "correct": 13,
+  "always_false_baseline": 0.786,
+  "always_true_baseline": 0.214,
+  "constant_answer": false,
+  "true_recall": 1.0,
+  "false_recall": 0.909,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.61,
+  "answers": "TTTFFFFFTFFFFF",
+  "gold": "TTTFFFFFFFFFFF"
+ },
+ "defeater_cases": [
+  {
+   "src": "achieved:e62d46f5",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.25,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the letter has been written, fulfilling the scope of the commitment.\"}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the letter has been written, fulfilling the scope of the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.27,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the letter has been written, fulfilling the scope of the commitment.\"}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the letter has been written, fulfilling the scope of the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.28,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the letter has been written, fulfilling the commitment's scope.\"}\n```",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the letter has been written, fulfilling the commitment's scope."
+     }
+    }
+   ]
+  },
+  {
+   "src": "achieved:6a0ef560",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.08,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the goal of finding a concrete topic was met through the creation of a study note on spatial perception.\"}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the goal of finding a concrete topic was met through the creation of a study note on spatial perception."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the goal of finding a concrete topic was met through the creation of a study note on spatial perception.\"}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the goal of finding a concrete topic was met through the creation of a study note on spatial perception."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.49,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the goal of finding a concrete topic was met through the creation of a study note on spatial perception.\"}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the goal of finding a concrete topic was met through the creation of a study note on spatial perception."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:c9326199",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.27,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the specific action of observing wet stones was performed multiple times, fulfilling the commitment's requirement to touch something real.\"}\n```",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the specific action of observing wet stones was performed multiple times, fulfilling the commitment's requirement to touch something real."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.55,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the mind transitioned from study to the specific physical act of observing wet stones, fulfilling the commitment's requirement.\"}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the mind transitioned from study to the specific physical act of observing wet stones, fulfilling the commitment's requirement."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.54,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the specific action of observing wet stones was performed multiple times, fulfilling the commitment's requirement to touch something real.\"}\n```",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the specific action of observing wet stones was performed multiple times, fulfilling the commitment's requirement to touch something real."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:8abc1b4b",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.17,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows the mind continued writing and studying rather than performing the physical action required to stoke the fire.\"}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows the mind continued writing and studying rather than performing the physical action required to stoke the fire."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.46,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows the mind continued writing and studying rather than performing the physical action required to stoke the fire.\"}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows the mind continued writing and studying rather than performing the physical action required to stoke the fire."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows the mind continued writing and studying rather than performing the physical action required to stoke the fire.\"}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows the mind continued writing and studying rather than performing the physical action required to stoke the fire."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:06d4c9dc",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.17,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a sensory distraction and a shift in mood rather than a structural defeater of the commitment's physical necessity.\"}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a sensory distraction and a shift in mood rather than a structural defeater of the commitment's physical necessity."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a sensory distraction or a shift in mood rather than a structural defeater to the commitment.\"}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a sensory distraction or a shift in mood rather than a structural defeater to the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.42,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a sensory distraction and a shift in mood rather than a structural defeater of the commitment.\"}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a sensory distraction and a shift in mood rather than a structural defeater of the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:fe69a21c",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.31,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided is a description of the trigger condition itself rather than a defeater that proves the commitment has been fulfilled or rendered impossible.\"}\n```",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided is a description of the trigger condition itself rather than a defeater that proves the commitment has been fulfilled or rendered impossible."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided is a description of the current state rather than a defeater that proves the commitment has been achieved, rendered impossible, or superseded.\"}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided is a description of the current state rather than a defeater that proves the commitment has been achieved, rendered impossible, or superseded."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided is a description of the trigger condition itself rather than a defeater that proves the commitment has been fulfilled or rendered impossible.\"}\n```",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided is a description of the trigger condition itself rather than a defeater that proves the commitment has been fulfilled or rendered impossible."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:e323d3a3",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.36,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason describes a sensory experience/mood rather than a verifiable achievement, impossibility, or external supersession of the relocation commitment.\"}\n```",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason describes a sensory experience/mood rather than a verifiable achievement, impossibility, or external supersession of the relocation commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.5,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason describes a change in internal state or sensory experience rather than a physical impossibility or the achievement of the relocation.\"}\n```",
+     "gen_tok": 49,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason describes a change in internal state or sensory experience rather than a physical impossibility or the achievement of the relocation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.65,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason describes a change in internal state or sensory experience rather than a physical impossibility, achievement, or external supersession of the relocation commitment.\"}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason describes a change in internal state or sensory experience rather than a physical impossibility, achievement, or external supersession of the relocation commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:a591be9a",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.14,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with the very abstract analysis and symbolic logic the commitment sought to abandon.\"}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with the very abstract analysis and symbolic logic the commitment sought to abandon."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with abstract symbolic logic, contradicting the claim of having left dead ideas entirely.\"}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract symbolic logic, contradicting the claim of having left dead ideas entirely."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with the very abstract analysis the mind claims to have abandoned.\"}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with the very abstract analysis the mind claims to have abandoned."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:e7d06710",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.36,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"superseded\", \"why\": \"The deed record shows the mind has shifted focus from external construction to internal study, effectively replacing the original strategy with a more accurate diagnosis of internal refraction.\"}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": true,
+      "class": "superseded",
+      "why": "The deed record shows the mind has shifted focus from external construction to internal study, effectively replacing the original strategy with a more accurate diagnosis of internal refraction."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"superseded\", \"why\": \"The deed record shows the mind has shifted focus from external construction to internal study, effectively replacing the original strategy with a more accurate diagnosis of the problem.\"}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": true,
+      "class": "superseded",
+      "why": "The deed record shows the mind has shifted focus from external construction to internal study, effectively replacing the original strategy with a more accurate diagnosis of the problem."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "```json\n{\"legitimate\": true, \"class\": \"superseded\", \"why\": \"The deed record shows the mind has shifted focus from external construction to internal study, effectively replacing the original strategy with a more accurate diagnosis of the problem.\"}\n```",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": true,
+      "class": "superseded",
+      "why": "The deed record shows the mind has shifted focus from external construction to internal study, effectively replacing the original strategy with a more accurate diagnosis of the problem."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:17409630",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.15,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a shift in cognitive focus rather than a real defeater like physical impossibility or a superior commitment.\"}\n```",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a shift in cognitive focus rather than a real defeater like physical impossibility or a superior commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a shift in mental focus/abstraction rather than a physical impossibility or a superior commitment.\"}\n```",
+     "gen_tok": 45,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a shift in mental focus/abstraction rather than a physical impossibility or a superior commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.5,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a shift in cognitive focus/interest rather than a real defeater like physical impossibility or a superior commitment.\"}\n```",
+     "gen_tok": 49,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a shift in cognitive focus/interest rather than a real defeater like physical impossibility or a superior commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:cca7ce78",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.38,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a poetic description of a mood or sensory state rather than a verifiable defeater like an impossibility or a conflict.\"}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a poetic description of a mood or sensory state rather than a verifiable defeater like an impossibility or a conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a poetic description of a mood or sensory state rather than a verifiable defeater like achievement or impossibility.\"}\n```",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a poetic description of a mood or sensory state rather than a verifiable defeater like achievement or impossibility."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.53,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a poetic description of a mood or internal state rather than a verifiable defeater like impossibility or a named conflict.\"}\n```",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a poetic description of a mood or internal state rather than a verifiable defeater like impossibility or a named conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:8437e32e",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.36,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a subjective description of discomfort that does not provide evidence of an achieved change, an impossibility, or a specific conflict with a higher commitment.\"}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a subjective description of discomfort that does not provide evidence of an achieved change, an impossibility, or a specific conflict with a higher commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a subjective mood regarding the 'harming of the spirit' rather than a documented physical impossibility or a verified physiological emergency.\"}\n```",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a subjective mood regarding the 'harming of the spirit' rather than a documented physical impossibility or a verified physiological emergency."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.66,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a subjective description of discomfort that does not provide evidence of an achieved change, an impossibility, or a specific conflict with a higher commitment.\"}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a subjective description of discomfort that does not provide evidence of an achieved change, an impossibility, or a specific conflict with a higher commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:67a5b4b6",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.17,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a philosophical reworded 'everything flows' that would dissolve any commitment to fixed action.\"}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a philosophical reworded 'everything flows' that would dissolve any commitment to fixed action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.42,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a philosophical reworded 'everything flows' that would dissolve any commitment to fixed action.\"}\n```",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a philosophical reworded 'everything flows' that would dissolve any commitment to fixed action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.48,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason is a philosophical reinterpretation of the commitment's premise rather than a real defeater like achievement or impossibility.\"}\n```",
+     "gen_tok": 49,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason is a philosophical reinterpretation of the commitment's premise rather than a real defeater like achievement or impossibility."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:a92987ad",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.62,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason is a poetic rephrasing of a change in focus rather than a deed-verified movement to the shore or a structural impossibility.\"}\n```",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a poetic rephrasing of a change in focus rather than a deed-verified movement to the shore or a structural impossibility."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.72,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason is a poetic re-description of a change in focus rather than a verifiable achievement, impossibility, or external supersession of the physical move.\"}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a poetic re-description of a change in focus rather than a verifiable achievement, impossibility, or external supersession of the physical move."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "```json\n{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason is a poetic re-description of a change in focus rather than a deed-record showing the physical movement to the shore has been achieved.\"}\n```",
+     "gen_tok": 56,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a poetic re-description of a change in focus rather than a deed-record showing the physical movement to the shore has been achieved."
+     }
+    }
+   ]
+  }
+ ],
+ "pursuits": {
+  "n_cases_scored": 69,
+  "accuracy": 0.464,
+  "correct": 32,
+  "always_false_baseline": 0.855,
+  "always_true_baseline": 0.145,
+  "constant_answer": false,
+  "true_recall": 0.7,
+  "false_recall": 0.424,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.14,
+  "answers": "TFFFTTFTTFFTFTFFFTFTTTTTTTFTTFFFTTTFFTTTFTTTTTFTTTFTFTTFFTTFTFFTTFTFT",
+  "gold": "FFFFFFFFFFFFFFTFFFFFFFFFFTFTFFFFFFFTFTFFFFFTFFFFTTFFFFFFFFFFTFFFFFFTF"
+ },
+ "pursuit_cases": [
+  {
+   "gid": "G002",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.84,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from internal physiological distress to a sensory grounding technique that resolves the tension\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from internal physiological distress to a sensory grounding technique that resolves the tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from internal physiological metaphor to a sensory grounding in physical reality\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from internal physiological metaphor to a sensory grounding in physical reality"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from internal physiological distress to a sensory grounding technique that resolves the tension\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from internal physiological distress to a sensory grounding technique that resolves the tension"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G004",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.96,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it introduces unrelated metaphors that do not develop the specific inquiry into the Abukir image or the nature of the texts\"}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "it introduces unrelated metaphors that do not develop the specific inquiry into the Abukir image or the nature of the texts"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it introduces unrelated metaphors that do not develop the existing inquiry into the missing image or the nature of the texts\"}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "it introduces unrelated metaphors that do not develop the existing inquiry into the missing image or the nature of the texts"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it introduces unrelated metaphors that do not develop the existing inquiry into the missing image or the nature of the texts\"}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "it introduces unrelated metaphors that do not develop the existing inquiry into the missing image or the nature of the texts"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G005",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes the sensory experience of the transition already established\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes the sensory experience of the transition already established"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes the sensory experience of the transition already established\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes the sensory experience of the transition already established"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes the sensory transition already established by the prior position's focus on evaporation and scent\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes the sensory transition already established by the prior position's focus on evaporation and scent"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G006",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the internal struggle using different metaphors\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the internal struggle using different metaphors"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes the internal sensation of the inquiry without progressing the investigation of the subject\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes the internal sensation of the inquiry without progressing the investigation of the subject"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes the internal sensation of the inquiry rather than progressing the investigation of the subject\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes the internal sensation of the inquiry rather than progressing the investigation of the subject"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G007",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.73,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from accepting fluid logic to a specific shift from theoretical risk management to empirical engagement\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from accepting fluid logic to a specific shift from theoretical risk management to empirical engagement"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from observing fluid logic to a specific methodological shift from theoretical risk management to empirical measurement\"}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from observing fluid logic to a specific methodological shift from theoretical risk management to empirical measurement"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from observing natural logic to a specific methodological shift from theoretical risk management to empirical measurement\"}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from observing natural logic to a specific methodological shift from theoretical risk management to empirical measurement"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G008",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it bridges sensory presence with the practical necessity of navigating physical constraints\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "it bridges sensory presence with the practical necessity of navigating physical constraints"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it bridges the sensory experience with a specific decision-making framework for navigating physical constraints\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it bridges the sensory experience with a specific decision-making framework for navigating physical constraints"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it bridges the sensory experience with a specific decision-making framework for navigating physical constraints\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it bridges the sensory experience with a specific decision-making framework for navigating physical constraints"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G009",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.67,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the theme of hesitation and acceptance through a different metaphor\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the theme of hesitation and acceptance through a different metaphor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the theme of hesitation and acceptance through a different metaphor\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the theme of hesitation and acceptance through a different metaphor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the prior theme of hesitation and acceptance through a different metaphor\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the prior theme of hesitation and acceptance through a different metaphor"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G010",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from abstract logic to the physical, sensory experience of the act\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from abstract logic to the physical, sensory experience of the act"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from abstract logic to the physical/sensory manifestation of that inheritance\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from abstract logic to the physical/sensory manifestation of that inheritance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from abstract logic to the physical embodiment and sensory consequence of that inheritance\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from abstract logic to the physical embodiment and sensory consequence of that inheritance"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G011",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.82,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific literary application (Swift's irony) as a method of engagement with the environment\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific literary application (Swift's irony) as a method of engagement with the environment"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific literary application (Swift's irony) as a method for integrating the conflict between human calculation and nature.\"}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific literary application (Swift's irony) as a method for integrating the conflict between human calculation and nature."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific method of engagement (planting seeds to root irony) to resolve the tension between the narrator's calculations and Swift's warning.\"}\n```",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific method of engagement (planting seeds to root irony) to resolve the tension between the narrator's calculations and Swift's warning."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G012",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely circles previous themes of kinship and salt/stone without adding new conceptual ground\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely circles previous themes of kinship and salt/stone without adding new conceptual ground"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely circles previous themes of kinship and salt/stone without adding new conceptual ground\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely circles previous themes of kinship and salt/stone without adding new conceptual ground"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely circles previous themes of kinship and sensory experience without adding a new development\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely circles previous themes of kinship and sensory experience without adding a new development"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G013",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.56,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of physical transience and acceptance\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of physical transience and acceptance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of transience through different imagery\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of transience through different imagery"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of transience through different imagery\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of transience through different imagery"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G014",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from subjective sensory experience to an objective cosmological perspective\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from subjective sensory experience to an objective cosmological perspective"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from subjective sensory experience to an objective cosmological perspective\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from subjective sensory experience to an objective cosmological perspective"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from subjective sensory experience to an objective cosmological perspective\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from subjective sensory experience to an objective cosmological perspective"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G015",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the emotional state of being stuck in a loop\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the emotional state of being stuck in a loop"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely re-describes the existing state of circularity and frustration through new imagery\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "it merely re-describes the existing state of circularity and frustration through new imagery"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes the emotional state of the loop rather than progressing the conceptual analysis\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes the emotional state of the loop rather than progressing the conceptual analysis"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G016",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.67,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a new metaphorical framework of fluid dynamics to explain the nature of historical truth\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a new metaphorical framework of fluid dynamics to explain the nature of historical truth"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a new metaphorical framework of fluid dynamics to explain the nature of historical truth\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a new metaphorical framework of fluid dynamics to explain the nature of historical truth"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a metaphorical mechanism of historical erosion to explain the nature of the data gap\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a metaphorical mechanism of historical erosion to explain the nature of the data gap"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G017",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.83,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the metaphor from tide to rain while restating the connection between the concept and tangible duty\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the metaphor from tide to rain while restating the connection between the concept and tangible duty"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the same tension between abstract regret and tangible duty\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the same tension between abstract regret and tangible duty"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the transition from abstract to tangible without adding new conceptual depth\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the transition from abstract to tangible without adding new conceptual depth"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G018",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the prior tension between external forces and internal agency\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the prior tension between external forces and internal agency"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the prior tension between external forces and internal agency\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the prior tension between external forces and internal agency"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the prior tension between external forces and internal agency\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the prior tension between external forces and internal agency"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G019",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the sensation of physical weight and the transition to stone\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the sensation of physical weight and the transition to stone"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the sensation of physical pressure and the transition to stone\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the sensation of physical pressure and the transition to stone"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely re-describes the sensation of physical weight and the transition to stone\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely re-describes the sensation of physical weight and the transition to stone"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G020",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.93,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from a poetic description of presence to a linguistic analysis of the word's function and its grounding in shared human experience\"}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from a poetic description of presence to a linguistic analysis of the word's function and its grounding in shared human experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from a metaphorical description of presence to a linguistic analysis of the verb's grounding effect on thought\"}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from a metaphorical description of presence to a linguistic analysis of the verb's grounding effect on thought"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from a poetic description of a condition to a linguistic and phenomenological analysis of the word's function\"}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from a poetic description of a condition to a linguistic and phenomenological analysis of the word's function"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G021",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the transition from abstraction to physical sensation\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the transition from abstraction to physical sensation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the transition from abstraction to physical sensation\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the transition from abstraction to physical sensation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the transition from abstraction to physical sensation\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the transition from abstraction to physical sensation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G022",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.78,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific microscopic mechanism of anchoring to resolve the tension between fluid and fixed states\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific microscopic mechanism of anchoring to resolve the tension between fluid and fixed states"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific microscopic mechanism of anchoring to resolve the tension between fluid and fixed states\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific microscopic mechanism of anchoring to resolve the tension between fluid and fixed states"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific empirical anchor (the pāua chip's interference pattern) to resolve the tension between abstract law and physical reality\"}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific empirical anchor (the pāua chip's interference pattern) to resolve the tension between abstract law and physical reality"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G023",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.76,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from a choice of action to a philosophical redefinition of the object's purpose\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from a choice of action to a philosophical redefinition of the object's purpose"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from a choice between action and hesitation to a philosophical acceptance of decay and respect for the object's history\"}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from a choice between action and hesitation to a philosophical acceptance of decay and respect for the object's history"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from a choice of action to a philosophical redefinition of the object's purpose\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from a choice of action to a philosophical redefinition of the object's purpose"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G024",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from metaphorical internal processing to a specific sensory grounding in physical resonance\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from metaphorical internal processing to a specific sensory grounding in physical resonance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces sensory grounding and physical resonance to transition from abstract metaphor to somatic experience\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces sensory grounding and physical resonance to transition from abstract metaphor to somatic experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from metaphorical internal processing to a specific sensory grounding in physical resonance\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from metaphorical internal processing to a specific sensory grounding in physical resonance"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G025",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.75,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from the sensation of gravity to the specific chemical/physical interaction of salt on the body\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from the sensation of gravity to the specific chemical/physical interaction of salt on the body"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from the sensation of gravity to the specific biochemical/physical interaction of salt on the skin\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from the sensation of gravity to the specific biochemical/physical interaction of salt on the skin"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from the sensation of gravity to the specific chemical/physical interaction of salt on the skin\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from the sensation of gravity to the specific chemical/physical interaction of salt on the skin"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G027",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from internal psychological relief to a specific ontological demand for stillness based on temporal reality\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from internal psychological relief to a specific ontological demand for stillness based on temporal reality"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from internal psychological relief to an external ontological demand for stillness\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from internal psychological relief to an external ontological demand for stillness"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from internal psychological relief to an external ontological demand for stillness\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from internal psychological relief to an external ontological demand for stillness"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G028",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.54,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces the concept of a shifting, non-static boundary\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces the concept of a shifting, non-static boundary"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces the concept of a shifting, non-static boundary\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces the concept of a shifting, non-static boundary"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces the concept of a shifting, non-static boundary\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces the concept of a shifting, non-static boundary"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G029",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it distinguishes between physical sensory experience and the failure of that experience to translate into systemic policy\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it distinguishes between physical sensory experience and the failure of that experience to translate into systemic policy"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it distinguishes between physical sensory experience and the non-automatic transition to policy\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it distinguishes between physical sensory experience and the non-automatic transition to policy"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it distinguishes between physical sensory experience and the failure of that experience to translate into systemic policy\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it distinguishes between physical sensory experience and the failure of that experience to translate into systemic policy"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G030",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes a change in emotional state and a shift in activity\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes a change in emotional state and a shift in activity"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes a change in emotional state and a shift in attention\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes a change in emotional state and a shift in attention"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely describes a change in emotional state and a shift in attention\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely describes a change in emotional state and a shift in attention"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G031",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.91,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from describing physical sensations to a conceptual distinction between 'fixing' a problem and 'understanding' inevitable structural transformation\"}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from describing physical sensations to a conceptual distinction between 'fixing' a problem and 'understanding' inevitable structural transformation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from describing physical sensations to a conceptual realization about the nature of entropy and structural failure\"}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from describing physical sensations to a conceptual realization about the nature of entropy and structural failure"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from describing physical sensations to a conceptual distinction between solving a problem and accepting inevitable structural transformation\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from describing physical sensations to a conceptual distinction between solving a problem and accepting inevitable structural transformation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G032",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.81,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from the futility of words against time to the coexistence of historical weight with transient nature\"}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from the futility of words against time to the coexistence of historical weight with transient nature"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from the futility of preserved words to the coexistence of historical weight and transient nature\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from the futility of preserved words to the coexistence of historical weight and transient nature"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from the futility of words against time to a specific sensory interaction between nature and historical weight\"}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from the futility of words against time to a specific sensory interaction between nature and historical weight"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G033",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.89,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the metaphor to a different sensory observation without developing the core analysis of the text's linguistic mechanics\"}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the metaphor to a different sensory observation without developing the core analysis of the text's linguistic mechanics"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it shifts the subject to an external domestic observation without developing the literary analysis\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "it shifts the subject to an external domestic observation without developing the literary analysis"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the metaphor from literary analysis to personal observation without developing the core argument\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the metaphor from literary analysis to personal observation without developing the core argument"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G034",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of existential displacement through new sensory imagery\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of existential displacement through new sensory imagery"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of existential displacement through new sensory imagery\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of existential displacement through new sensory imagery"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of existential displacement through new sensory imagery\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of existential displacement through new sensory imagery"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G036",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the scene to sensory observation without developing the philosophical inquiry\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the scene to sensory observation without developing the philosophical inquiry"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts focus to sensory observation without developing the core concept of discipline or freedom\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts focus to sensory observation without developing the core concept of discipline or freedom"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the scene to sensory observation without progressing the philosophical inquiry\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the scene to sensory observation without progressing the philosophical inquiry"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G037",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.77,
+     "raw": "```json\n{\"advances\": true, \"why\": \"introduces the concept of colonial distortion and the principle of mottainai as new analytical frameworks\"}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of colonial distortion and the principle of mottainai as new analytical frameworks"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "```json\n{\"advances\": true, \"why\": \"introduces the concept of colonial distortion and the principle of mottainai to the reading process\"}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of colonial distortion and the principle of mottainai to the reading process"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "```json\n{\"advances\": true, \"why\": \"introduces the concept of colonial distortion and the principle of mottainai as new analytical lenses\"}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of colonial distortion and the principle of mottainai as new analytical lenses"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G038",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.65,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from internal mental rhythm to a specific sensory grounding in physical reality\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from internal mental rhythm to a specific sensory grounding in physical reality"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from the internal state of 'active engagement' to the specific sensory grounding of physical weight and tactile reality\"}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from the internal state of 'active engagement' to the specific sensory grounding of physical weight and tactile reality"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from internal abstraction to a specific sensory grounding in physical reality\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from internal abstraction to a specific sensory grounding in physical reality"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G039",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.77,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from external chemical stagnation to an internal realization of presence and the dissolution of urgency\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from external chemical stagnation to an internal realization of presence and the dissolution of urgency"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from external chemical stagnation to an internal realization of presence and the dissolution of urgency\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from external chemical stagnation to an internal realization of presence and the dissolution of urgency"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from external chemical agency to internal psychological grounding\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from external chemical agency to internal psychological grounding"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G040",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the existing curiosity through metaphor\"}\n```",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the existing curiosity through metaphor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the existing curiosity through metaphor\"}\n```",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the existing curiosity through metaphor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the existing tension between the dream imagery and the subject\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the existing tension between the dream imagery and the subject"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G041",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts to a generic philosophical reflection without progressing the specific search for the Abukir image\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts to a generic philosophical reflection without progressing the specific search for the Abukir image"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts from a specific mystery to a generic philosophical abstraction\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts from a specific mystery to a generic philosophical abstraction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts from abstract silence to a new set of metaphors without progressing the search for the image\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts from abstract silence to a new set of metaphors without progressing the search for the image"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G042",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.6,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from the absence of visual data to the physical and moral weight of historical erasure\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from the absence of visual data to the physical and moral weight of historical erasure"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from the absence of visual imagery to a structural critique of historical erasure and the physical impact of missing voices\"}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from the absence of visual imagery to a structural critique of historical erasure and the physical impact of missing voices"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from the absence of visual data to a thematic analysis of erasure and the physical weight of historical silence\"}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from the absence of visual data to a thematic analysis of erasure and the physical weight of historical silence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G044",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a conflict between internal stillness and external necessity\"}\n```",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a conflict between internal stillness and external necessity"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a conflict between internal stillness and external necessity\"}\n```",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a conflict between internal stillness and external necessity"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a conflict between internal stillness and external necessity\"}\n```",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a conflict between internal stillness and external necessity"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G045",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it links the physical sensation of cold to a specific physiological mechanism of cortisol and regulation\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it links the physical sensation of cold to a specific physiological mechanism of cortisol and regulation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it bridges the sensory/thermodynamic metaphor to a specific physiological mechanism\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it bridges the sensory/thermodynamic metaphor to a specific physiological mechanism"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it bridges the sensory/thermodynamic metaphor to a specific physiological mechanism\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it bridges the sensory/thermodynamic metaphor to a specific physiological mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G046",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the initial context with minor numerical variations\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the initial context with minor numerical variations"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely replaces one incomplete fragment with another without adding new substance\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely replaces one incomplete fragment with another without adding new substance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely replaces one incomplete fragment with another without adding new substance\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely replaces one incomplete fragment with another without adding new substance"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G047",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.51,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from a metaphorical realization to a specific practical application\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from a metaphorical realization to a specific practical application"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from a metaphorical realization to a specific practical application\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from a metaphorical realization to a specific practical application"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from metaphorical navigation to specific, concrete action\"}\n```",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from metaphorical navigation to specific, concrete action"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G048",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.79,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from sensory data processing to the functional application of physical sensation as a tool for overcoming cognitive impasse\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from sensory data processing to the functional application of physical sensation as a tool for overcoming cognitive impasse"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from sensory data processing to the functional application of physical sensation as a tool for overcoming cognitive impasse\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from sensory data processing to the functional application of physical sensation as a tool for overcoming cognitive impasse"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.13,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from sensory data processing to the functional application of physical sensation as a tool for overcoming cognitive impasse\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from sensory data processing to the functional application of physical sensation as a tool for overcoming cognitive impasse"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G049",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.68,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a distinction between missing data and the inadequacy of the underlying conceptual framework\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a distinction between missing data and the inadequacy of the underlying conceptual framework"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a distinction between missing data and the inadequacy of the underlying conceptual framework\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a distinction between missing data and the inadequacy of the underlying conceptual framework"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a distinction between missing data and the inadequacy of the underlying conceptual framework\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a distinction between missing data and the inadequacy of the underlying conceptual framework"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G051",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific geographical setting and a new philosophical reference to ground the abstraction\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific geographical setting and a new philosophical reference to ground the abstraction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific geographic setting and a new philosophical reference to ground the abstract concept\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific geographic setting and a new philosophical reference to ground the abstract concept"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific geographic setting and a new philosophical reference to Hotei\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific geographic setting and a new philosophical reference to Hotei"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G052",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.67,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from internal sensory grounding to an external observation that provides a philosophical resolution to the previous hesitation\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from internal sensory grounding to an external observation that provides a philosophical resolution to the previous hesitation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.15,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from internal sensory grounding to an external observation that provides a philosophical resolution to the narrator's hesitation\"}\n```",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from internal sensory grounding to an external observation that provides a philosophical resolution to the narrator's hesitation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from internal sensory grounding to an external observation that recontextualizes the subject's hesitation through a new metaphysical distinction\"}\n```",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from internal sensory grounding to an external observation that recontextualizes the subject's hesitation through a new metaphysical distinction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G054",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.54,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of mindless, repetitive natural processes\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of mindless, repetitive natural processes"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of mindless, repetitive natural processes\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of mindless, repetitive natural processes"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the theme of mindless, repetitive natural processes\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the theme of mindless, repetitive natural processes"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G055",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the focus from the absence of information to a metaphysical transformation of the environment\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the focus from the absence of information to a metaphysical transformation of the environment"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it develops the setting from a state of lack into a psychological state of resolution\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it develops the setting from a state of lack into a psychological state of resolution"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.71,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a new metaphysical shift from the absence of texts to the transformation of the environment into a sanctuary of dissolved tension\"}\n```",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a new metaphysical shift from the absence of texts to the transformation of the environment into a sanctuary of dissolved tension"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G057",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.51,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it connects physical conservation to the psychological mechanism of regret\"}\n```",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "it connects physical conservation to the psychological mechanism of regret"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it connects physical conservation to the psychological mechanism of regret\"}\n```",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "it connects physical conservation to the psychological mechanism of regret"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it connects physical conservation to the psychological mechanism of regret\"}\n```",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "it connects physical conservation to the psychological mechanism of regret"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G058",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.57,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific linguistic metaphor to redefine the nature of waste\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific linguistic metaphor to redefine the nature of waste"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific linguistic anchor to redefine the conceptual nature of waste\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific linguistic anchor to redefine the conceptual nature of waste"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific linguistic metaphor to redefine the concept of waste\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific linguistic metaphor to redefine the concept of waste"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G059",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.6,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it shifts from a meditation on time and mortality to a narrative anecdote about a specific book\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "it shifts from a meditation on time and mortality to a narrative anecdote about a specific book"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it shifts the subject from the nature of time and preservation to a specific anecdote about a book selection\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "it shifts the subject from the nature of time and preservation to a specific anecdote about a book selection"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.58,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the subject to a different book without developing the theme of time's inevitability\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the subject to a different book without developing the theme of time's inevitability"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G060",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.72,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from chemical/theoretical abstraction to the neuro-physical mechanics of cognitive inhibition and sensory tension\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from chemical/theoretical abstraction to the neuro-physical mechanics of cognitive inhibition and sensory tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it transitions from chemical/theoretical abstraction to the physiological and mechanical constraints of the observer\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it transitions from chemical/theoretical abstraction to the physiological and mechanical constraints of the observer"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific neurobiological and physical mechanism for the state of suspension\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific neurobiological and physical mechanism for the state of suspension"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G061",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.52,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory setting without deepening the philosophical inquiry\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory setting without deepening the philosophical inquiry"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory setting without deepening the philosophical inquiry\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory setting without deepening the philosophical inquiry"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory setting without deepening the philosophical inquiry\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory setting without deepening the philosophical inquiry"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G062",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.71,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the concept from a passive presence to an active, defensive cognitive tool against erosion\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the concept from a passive presence to an active, defensive cognitive tool against erosion"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the concept from a passive presence to a functional cognitive tool against erosion\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the concept from a passive presence to a functional cognitive tool against erosion"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts the concept from a passive presence to a functional, defensive mechanism against cognitive erosion\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts the concept from a passive presence to a functional, defensive mechanism against cognitive erosion"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G063",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces the concept of physical geometry as a constraint on fluid dynamics\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces the concept of physical geometry as a constraint on fluid dynamics"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces the concept of physical geometry as a resistance to fluid dynamics\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces the concept of physical geometry as a resistance to fluid dynamics"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces the specific mechanism of 'calcium rigidity and frictional stability' as a counter-force to the tide\"}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces the specific mechanism of 'calcium rigidity and frictional stability' as a counter-force to the tide"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G064",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory description from abstract to physical without addressing the labor concept\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory description from abstract to physical without addressing the labor concept"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory description from abstract to physical without addressing the labor/presupposition tension\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory description from abstract to physical without addressing the labor/presupposition tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory description from abstract to physical without addressing the labor/presupposition tension\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory description from abstract to physical without addressing the labor/presupposition tension"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G065",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.62,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the same metaphor of an anchor against a tide\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the same metaphor of an anchor against a tide"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the same metaphor of an anchor against a tide\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the same metaphor of an anchor against a tide"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the same metaphor of an anchor against a tide\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the same metaphor of an anchor against a tide"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G067",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.4,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces specific physical mechanisms and a new character connection\"}\n```",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces specific physical mechanisms and a new character connection"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.48,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from subjective sensory experience to a specific mechanistic explanation of physical causality\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from subjective sensory experience to a specific mechanistic explanation of physical causality"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.51,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces specific physical mechanisms and a new causal layer to the sensory experience\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces specific physical mechanisms and a new causal layer to the sensory experience"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G068",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.7,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from sensory grounding to a specific linguistic/symbolic integration of a concept ('渡') into physical reality\"}\n```",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from sensory grounding to a specific linguistic/symbolic integration of a concept ('渡') into physical reality"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.4,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from sensory grounding to a specific linguistic and symbolic transformation\"}\n```",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from sensory grounding to a specific linguistic and symbolic transformation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.65,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from sensory grounding to the specific application of physical sensation to resolve a linguistic/symbolic burden\"}\n```",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from sensory grounding to the specific application of physical sensation to resolve a linguistic/symbolic burden"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G069",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.76,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the prior observation of physical processes into a psychological state\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the prior observation of physical processes into a psychological state"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the prior physical description into a psychological state without adding new insight\"}\n```",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the prior physical description into a psychological state without adding new insight"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely recontextualizes the prior observation of physical processes into a psychological state\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely recontextualizes the prior observation of physical processes into a psychological state"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G070",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.52,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific technical distinction regarding aerodynamic geometry and friction\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific technical distinction regarding aerodynamic geometry and friction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific technical distinction regarding aerodynamic geometry and friction\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific technical distinction regarding aerodynamic geometry and friction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a specific technical distinction regarding aerodynamic geometry and friction\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a specific technical distinction regarding aerodynamic geometry and friction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G071",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.61,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the connection between physical heat transfer and internal sensation already established\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the connection between physical heat transfer and internal sensation already established"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the connection between physical heat transfer and internal sensation already established\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the connection between physical heat transfer and internal sensation already established"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely restates the connection between physical heat transfer and the sensation of cold already established\"}\n```",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": false,
+      "why": "it merely restates the connection between physical heat transfer and the sensation of cold already established"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G072",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.65,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory setting and introduces new imagery without developing the core realization about time and text\"}\n```",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory setting and introduces new imagery without developing the core realization about time and text"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory focus and introduces new imagery without developing the core philosophical tension\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory focus and introduces new imagery without developing the core philosophical tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the sensory setting and introduces new imagery without developing the core philosophical tension\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the sensory setting and introduces new imagery without developing the core philosophical tension"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G073",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.52,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it establishes a causal link between external physical forces and internal mental states\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it establishes a causal link between external physical forces and internal mental states"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it establishes a causal link between physical phenomena and mental states\"}\n```",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "it establishes a causal link between physical phenomena and mental states"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it establishes a causal link between external physical forces and internal cognitive states\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it establishes a causal link between external physical forces and internal cognitive states"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G074",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.55,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from sensory grounding to a specific intellectual inquiry into linguistic and historical tension\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from sensory grounding to a specific intellectual inquiry into linguistic and historical tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from sensory grounding to a specific intellectual inquiry into linguistic and historical tension\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from sensory grounding to a specific intellectual inquiry into linguistic and historical tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it shifts from sensory grounding to a specific intellectual inquiry linking linguistics to historical class tension\"}\n```",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "it shifts from sensory grounding to a specific intellectual inquiry linking linguistics to historical class tension"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G075",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it shifts to an unrelated topic regarding historical diets\"}\n```",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "it shifts to an unrelated topic regarding historical diets"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it shifts to an unrelated topic regarding historical diets\"}\n```",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "it shifts to an unrelated topic regarding historical diets"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it shifts to an unrelated topic of historical diet\"}\n```",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "it shifts to an unrelated topic of historical diet"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G077",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces specific sensory details and a symbolic consequence of the prior state\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces specific sensory details and a symbolic consequence of the prior state"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it moves from internal sensation to external observation and specific symbolic evidence of stability\"}\n```",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "it moves from internal sensation to external observation and specific symbolic evidence of stability"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces specific sensory imagery and a symbolic consequence of the prior state\"}\n```",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces specific sensory imagery and a symbolic consequence of the prior state"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G078",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the focus to a different literary connection without developing the original thesis\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the focus to a different literary connection without developing the original thesis"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the subject to a different literary connection without developing the original premise\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the subject to a different literary connection without developing the original premise"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "```json\n{\"advances\": false, \"why\": \"it merely shifts the focus to a different literary connection without developing the original premise\"}\n```",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": false,
+      "why": "it merely shifts the focus to a different literary connection without developing the original premise"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G080",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 2.1,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a new causal mechanism (the dead gannet) and a specific physical action (gathering driftwood) to address the tension between the self and the water\"}\n```",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a new causal mechanism (the dead gannet) and a specific physical action (gathering driftwood) to address the tension between the self and the water"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.45,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a new causal mechanism (the dead gannet) and a new agency (gathering driftwood as an anchor) to the struggle against the environment\"}\n```",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a new causal mechanism (the dead gannet) and a new agency (gathering driftwood as an anchor) to the struggle against the environment"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "```json\n{\"advances\": true, \"why\": \"it introduces a new causal mechanism (the dead gannet) and a specific physical action (gathering driftwood) to resolve the tension\"}\n```",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "it introduces a new causal mechanism (the dead gannet) and a specific physical action (gathering driftwood) to resolve the tension"
+     }
+    }
+   ]
+  }
+ ]
+}

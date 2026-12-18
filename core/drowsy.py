@@ -1,5 +1,9 @@
 """core/drowsy.py (J-2244, drowsiness_phase section 2, D-0441, 2026-10-16, restart-gated). SHADOW ONLY.
 
+CURRENT STATE (2026-11-21): DELIVER = True (D-0495, 2026-10-28), so the onset line IS perceived via
+wandering.perceive (narrative only). Behavioural effect is still none (somatic.JITTER_ENABLED = False).
+The shadow log still runs. The "SHADOW ONLY" / "DELIVER = False" text below is the original design, kept as history.
+
 The narrated drowsy zone: a waypoint on the way into sleep, not a new resource and not a new trigger.
 
 D-0441 (travis, 2026-10-16) ruled the shape:

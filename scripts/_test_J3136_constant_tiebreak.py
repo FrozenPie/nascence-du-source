@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 import core  # noqa: E402,F401  (core BEFORE lab_env)
 from core import judge_panel as jp  # noqa: E402
 assert Path(jp.__file__).resolve().parent.parent == ROOT, "imported the wrong tree"
+jp.REQUIRE_REFERENCED_TIEBREAK = False  # J-6216: this file tests D-0530 alone; D-1530 has _test_J-6216_*.py
 
 GRANITE_HUBS = (None, "11437")     # rows before 2026-09-28 carry no hub3; override rows (e.g. 11439 gemma4) are excluded
 SINCE = datetime.datetime(2026, 8, 28).timestamp()
@@ -122,6 +123,7 @@ async def _fake_ask(session, url, system, user, key, timeout=jp._TIMEOUT, num_pr
 
 
 jp._ask = _fake_ask
+jp.JUDGE_2, jp.JUDGE_2_MODEL = "http://stub-judge2:11449", "stub-second-model"  # D-1453: two seats, so both are asked
 
 
 def run(key, v1, v2, v3, **kw):

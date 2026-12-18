@@ -1,4 +1,4 @@
-"""core/somatic_note.py (J-4405, affect_drives Item C, D-0860, 2026-11-18, restart-gated). SHADOW ONLY.
+"""core/somatic_note.py (J-4405, affect_drives Item C, D-0860, 2026-11-18, restart-gated). SHADOW by default; live delivery behind NASCENCE_SOMATIC_NOTE=live (J-5351, D-1160, default off).
 
 D-0860 ruled a threshold-gated, words-only body-state sentence (no number, no gauge name) INSIDE D-0434's no-readout
 ruling, shadow first. This module is that shadow: it decides when the line WOULD fire and logs it. Nothing here reaches
@@ -39,12 +39,21 @@ EMA_ALPHA = 0.2
 COOLDOWN_S = 1800.0
 HABITUATION_WINDOW_S = 6 * 3600.0
 
+DELIVER_ENV = "NASCENCE_SOMATIC_NOTE"   # J-5351 (D-1160): "live" delivers the line via wandering.perceive; unset = shadow only
+
+
+def deliver_enabled() -> bool:
+    """J-5351 (D-1160): live flag, DEFAULT OFF. Read per call so a test or a restart-time env flip needs no reload."""
+    import os
+    return os.environ.get(DELIVER_ENV, "").strip().lower() in ("live", "1", "true", "on")
+
+
 SHADOW_LOG = Path(__file__).parent.parent / "data" / "somatic_note_shadow.jsonl"
 
 STRAINED_LINES = (
-    "Your shoulders have drawn up and your head feels packed tight; everything takes more effort than it should.",
-    "There is a dull weight behind your thinking, and your body is asking for a slower pace.",
-    "A tightness has settled in you, as if you have been holding something for too long.",
+    "My shoulders have drawn up and my head feels packed tight; everything takes more effort than it should.",
+    "There is a dull weight behind my thinking, and my body is asking for a slower pace.",
+    "A tightness has settled in me, as if I have been holding something for too long.",
 )
 
 _LOCK = threading.Lock()
@@ -92,11 +101,22 @@ def observe(state, now: float | None = None) -> dict | None:
             row = {"ts": round(now, 3), "band": band, "energy": round(e, 4), "fatigue": round(f, 4),
                    "fatigue_smoothed": round(ema, 4), "tension": round(t, 4),
                    "cooldown_state": "cooling" if cooling else "armed", "probability": round(p, 4),
-                   "delivered_elsewhere": elsewhere, "would_fire": bool(would), "would_line": line}
+                   "delivered_elsewhere": elsewhere, "would_fire": bool(would), "would_line": line, "deliver": bool(would and deliver_enabled())}
             _append(row)
-            return row
+        if would and deliver_enabled():
+            _deliver(line)
+        return row
     except Exception:
         return None
+
+
+def _deliver(line: str) -> None:
+    """J-5351 (D-1160): same channel as the drowsy onset line (core/wandering.perceive). Whole text, never cut. Never raises."""
+    try:
+        from core import wandering as _w
+        _w.perceive(line)
+    except Exception:
+        pass
 
 
 def _append(row: dict) -> None:

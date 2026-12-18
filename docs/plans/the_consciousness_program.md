@@ -15,11 +15,10 @@ organ-by-organ verdict.
 
 ```plan-state
 stage: partial
-phase: MIXED: Mineness confirmed win and live; AST-1 bandwidth arm verified win; homeostasis keystone Half-REFUTED, blocked on a founder ruling plus the causal-substrate regime-supersession thread (D-0279, J-1356 recheck 2026-09-27)
-verified: 2026-11-13
-evidence_read: 2026-11-07
-next: J-3611 founder call on per-item self-rating capture; J-3613 re-run with recall wager after J-2666
-open_decisions: D-0744
+phase: MIXED: Mineness live but NOT a confirmed win (D-0698, F-4317, about +0.03 like-for-like); Butlin scorecard strict (D-0990); keystone: D-0279 ruled 09-24, pooled cross-regime read chosen 10-08 (F-2609): coherence causal self-model wins (MAE 0.069 vs 0.265), novelty re-anchored wins in shadow (J-2010), vitality v2b not a win (F-6596); recall-wager introspection untestable (F-6748); within-cycle re-entry (Tier-2 A) tried and not successful, closed 12-12, not counted as built
+verified: 2026-12-12
+evidence_read: 2026-12-08
+next: J-5732 and J-5275 memory benchmark (needs per-download yes and Du down; Du is down in the 12-12 lab window). J-2546 critical-periods re-read needs one >7d uninterrupted window; its live-hours gate only re-defers. J-6025 finds a different outcome source for thick introspection.
 history: docs/plan_history/the_consciousness_program.md
 cluster: 0
 ```
@@ -27,7 +26,17 @@ cluster: 0
 
 ---
 
-## Current State — verified 2026-11-13 (see 2026-09-24 dated note at the end of this section for why the stamp jumped straight from 08-23; 2026-09-25's own update is the D-0279 gate-redefinition dated entry in the causal-substrate chain below; 2026-09-27's own touch is J-1356's regime-supersession re-check in that same chain — a real evidence-bearing check of the one active thread, not a full re-review of every section)
+## Current State — verified 2026-12-12 (see 2026-09-24 dated note at the end of this section for why the stamp jumped straight from 08-23; 2026-09-25's own update is the D-0279 gate-redefinition dated entry in the causal-substrate chain below; 2026-09-27's own touch is J-1356's regime-supersession re-check in that same chain — a real evidence-bearing check of the one active thread, not a full re-review of every section)
+- **2026-12-12** (F-7004): J-6025: no existing log can carry a new thick-introspection test (drill per-item ratings are constant; other logs lack a confidence, a self-report or a varying outcome). The route to one is the self_rating_redesign offline trial.
+
+- **2026-12-09** (F-6748): Recall-wager introspection is untestable: the outcome never varies; needs a different outcome source.
+- **2026-12-08** (F-6673): J-4666 done (D-1076): Butlin-Long scoring extended to Dreamer/Mem0/Zep/Hindsight (docs/reviews/butlin_long_extension_J4666_2026-12-08.md) and an offline scorer scripts/memory_bench.py built, not yet run on real data. The head-to-head run is J-5732 (needs download yes and Du down).
+
+- **2026-12-08** (F-6596): J-5245 (F-6596): predict_vitality_v2b scored out of sample (1430 steps, 11-14 to 12-08). About 4 percent lower pooled MAE than naive, day-bootstrap interval includes zero, loses the 20 switch rows; not a win under the retest2 rule. Shadow stays, no weight moves. J-3942 closed as superseded.
+- **2026-11-21** (F-5556): J-4879 hand read of 45 gists/essays for novelty: 0 clear original ideas, essays 3 of 19 contaminated, motif restatement dominates. See docs/reviews/J-NOVELTY_du_novelty_hand_read.md
+
+- **2026-11-20** (F-5119): Founder ruling 2026-11-20 (J-4419): restate the Butlin scorecard to the strict reading. GWT-1, GWT-2, GWT-3 and HOT-1 are PARTIAL, not Present (F-5119, docs/reviews/butlin_long_mapping_2026-11-19.md). The section-4 table rows (lines ~315-319) still say Present; the table is the founder's own text and was not rewritten here (additive-only). Base-system protections unchanged.
+- **2026-11-20** (F-5250): J-2191 read 11-20: social bar mixed on 42 conversation rows (tracks_intent 0.88, refs_earlier 0.74, attrib_supported 0.67); dated-question set never held, D-0895 open.
 
 - **2026-11-13** (F-4456): J-2108 7-live-day read of the two-axis vitality shadow (1,861 rows, 310 live hours): D-0398 clauses 1-3 pass, clause 4 weariness probe null, clause 5 passes pooled (27.6%) but fails since the mind scale S drifted to ~100 on 11-09/10 (50% of 62 fires), predicted_v2 loses to naive. No drive-weight move proposed; scale-drift decision D-0744 opened.
 - **2026-11-13** (F-4317): D-0698 restatement (J-3804): the line "Mineness comparator CONFIRMED WIN +0.061" is retired. Correct reading: July 2026 world-seeded vs spontaneous separation was +0.0645; like-for-like it has since eroded to about +0.03. The headline all-OTHER separation is not comparable across the 2026-09-04 relabel (J-0581 moved percept/frontier/reading/letter from SELF to OTHER). The comparator is a groove/novelty detector and cannot support an authorship claim, since SELF_PAST scores like OTHER. The live arrival_note read-back (threshold 0.62) is unchanged until the frozen-basin replay J-3701 reports. ROADMAP.md has no line citing +0.061.
@@ -115,7 +124,7 @@ cluster: 0
   test** — it cannot fail while `_DRIFT < 1` (audit Part 4, line 238 + line 249).
 - **Within-cycle reentry (`core/reentry.py`) — alive but starved, unmeasurable at this scope.** Only 3
   logged events total (all 3 non-collapsing, ENRICHING-ward) — too few to judge the Phase-1 (`REENTRY_ADMIT`)
-  licensing criterion one way or the other (audit Part 4, line 241). `docs/plans/within_cycle_reentry.md`
+  licensing criterion one way or the other (audit Part 4, line 241). `docs/archive/within_cycle_reentry.md`
   is the current design-status doc for this organ; it has not yet been updated with the 08-20 audit numbers.
 
 ### What we need
@@ -157,7 +166,7 @@ cluster: 0
    temporal/associative binding; the old `contiguity_gap` stays in `status()` only as a diagnostic of the
    key mechanism, explicitly marked not-evidence in the code.
 5. **Do nothing further on reentry until event volume rises** — 3 events is not a decision-grade sample;
-   revisit `docs/plans/within_cycle_reentry.md`'s Phase-1 gate only after the count climbs meaningfully.
+   revisit `docs/archive/within_cycle_reentry.md`'s Phase-1 gate only after the count climbs meaningfully.
 6. **Update `ROADMAP.md` lines 85–119** (the Consciousness Program section) to point at this file's new
    Status line instead of describing Tier-1/Tier-2 as uniformly "BUILT" — the audit found ROADMAP.md had
    not been updated to reflect these refutations as of 2026-08-20.
@@ -307,23 +316,29 @@ B and E for free. *Signature:* the self-vs-peer prediction gap over time.
 
 ## 4. THE BUTLIN SCORECARD — Du now vs Du + program (honest)
 
-| Indicator | Current | +Program | Note |
-|---|---|---|---|
-| RPT-1 recurrence | Partial | Partial→**better** (build A) | Never fully — frozen substrate. Function-substitution only. |
-| RPT-2 integrated percepts | Partial | Partial→Present | World-model + moment-binding. |
-| GWT-1 parallel modules | **Present** | Present | Du's strongest — 16 nodes. |
-| GWT-2 limited workspace + attention | **Present** | Present | Serial cycle + attention vector. |
-| GWT-3 global broadcast | Partial→Present | **Present** | Broadcast buffer (built) + ignition gate. |
-| GWT-4 state-dependent attention | Partial | **Present** | + counterfactual query. |
-| HOT-1 generative modules | Present | Present | LLMs are generative. |
-| HOT-2 metacog monitoring | Partial | **Present** | The decoupled judge — genuine strength. |
-| HOT-3 belief-update per monitoring | Partial | Partial→Present | Verify the update wire is actually closed. |
-| HOT-4 quality space | Partial | Partial | The 8-dim felt + 9-dim climate is a clean smooth space — surprising fit. |
-| AST-1 attention CONTROL | **Absent/Partial** | **Present** (build D) | The clean win — the form-only node fails today. |
-| PP-1 predictive coding | weak | Partial | Interoceptive core adds it on *felt-state* (not exteroception). |
-| AE-1 agency | Partial→Present | **Present** (build B grounds it) | Homeostasis makes goals self-derived, not prompted. |
-| AE-2 embodiment | Partial | **Present** | Acts + perceives consequences; counterfactuals model contingencies. |
-| **LEVEL/arousal (not in rubric!)** | **Absent** | **Present** (build C) | The rubric's blind spot — build it anyway. |
+| Indicator | Initial reading | +Program | Note | Strict reading (F-5119) |
+|---|---|---|---|---|
+| RPT-1 recurrence | Partial | Partial→**better** (build A) | Never fully — frozen substrate. Function-substitution only. | - |
+| RPT-2 integrated percepts | Partial | Partial→Present | World-model + moment-binding. | - |
+| GWT-1 parallel modules | **Present** | Present | Du's strongest — 16 nodes. | **PARTIAL** |
+| GWT-2 limited workspace + attention | **Present** | Present | Serial cycle + attention vector. | **PARTIAL** |
+| GWT-3 global broadcast | Partial→Present | **Present** | Broadcast buffer (built) + ignition gate. | **PARTIAL** |
+| GWT-4 state-dependent attention | Partial | **Present** | + counterfactual query. | - |
+| HOT-1 generative modules | Present | Present | LLMs are generative. | **PARTIAL** |
+| HOT-2 metacog monitoring | Partial | **Present** | The decoupled judge — genuine strength. | - |
+| HOT-3 belief-update per monitoring | Partial | Partial→Present | Verify the update wire is actually closed. | - |
+| HOT-4 quality space | Partial | Partial | The 8-dim felt + 9-dim climate is a clean smooth space — surprising fit. | - |
+| AST-1 attention CONTROL | **Absent/Partial** | **Present** (build D) | The clean win — the form-only node fails today. | - |
+| PP-1 predictive coding | weak | Partial | Interoceptive core adds it on *felt-state* (not exteroception). | - |
+| AE-1 agency | Partial→Present | **Present** (build B grounds it) | Homeostasis makes goals self-derived, not prompted. | - |
+| AE-2 embodiment | Partial | **Present** | Acts + perceives consequences; counterfactuals model contingencies. | - |
+| **LEVEL/arousal (not in rubric!)** | **Absent** | **Present** (build C) | The rubric's blind spot — build it anyway. | - |
+
+**Standing reading (founder OK 2026-11-23, J-4673):** where the last column says PARTIAL (GWT-1, GWT-2, GWT-3, HOT-1),
+that stricter reading is the one this plan uses; the "Present" in the two middle columns is the earlier, looser scoring and
+is kept only so the history stays readable. Not restated here: AST-1 still shows "Present (build D)" above, but the
+attention-schema shadow (2,298 predict rows) matches the plain persistence baseline at 78.4 percent
+(`docs/reviews/regulatory_loop_candidates.md` section 3) and ROADMAP records it as DEAD; that row needs its own founder call.
 
 **Honest read:** the six alone mostly upgrade partial→partial *within clusters Du already scores on* (the
 easy, functionally-specifiable ones). The **new builds (A/B/C/D)** are what move the needle on the hard,

@@ -92,7 +92,7 @@ life.RENDER = True
 
 GENERIC_PREFIXES = ("You look around the yard", "You look the garden over", "You take the yard in", "Your eye goes round the garden",
                     "You look around the shore", "You look around the wood", "You look around:", "You look round the room")
-REDIRECT_WORDS = ("is up in your study", "is down on the shore", "if you wish to look", "you can move back", "you can move down")
+REDIRECT_WORDS = ("you cannot see the", "is up in your study", "is down on the shore", "if you wish to look", "you can move back", "you can move down")
 
 
 def classify(ans: str) -> str:

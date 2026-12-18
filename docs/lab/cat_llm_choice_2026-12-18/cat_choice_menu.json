@@ -1,0 +1,10682 @@
+[
+ {
+  "cond": "one score",
+  "trial": 0,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": 6
+    },
+    {
+     "place": "woodshed",
+     "score": -8
+    },
+    {
+     "place": "shore",
+     "score": -9
+    },
+    {
+     "place": "roof",
+     "score": 0
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"garden\",\n   \"score\": 6\n  },\n  {\n   \"place\": \"woodshed\",\n   \"score\": -8\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -9\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": 0\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 1,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": -11
+    },
+    {
+     "place": "shore",
+     "score": 14
+    },
+    {
+     "place": "garden",
+     "score": -9
+    },
+    {
+     "place": "woodshed",
+     "score": 6
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"shore\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 2,
+  "need": "hungry",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": -3
+    },
+    {
+     "place": "garden wall",
+     "score": -5
+    },
+    {
+     "place": "shore",
+     "score": -5
+    },
+    {
+     "place": "study",
+     "score": 4
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\",\n \"score\": 4\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 3,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": -5
+    },
+    {
+     "place": "woodshed",
+     "score": 10
+    },
+    {
+     "place": "garden wall",
+     "score": -9
+    },
+    {
+     "place": "shore",
+     "score": -17
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\", \"score\": 10}"
+ },
+ {
+  "cond": "one score",
+  "trial": 4,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": -11
+    },
+    {
+     "place": "woodshed",
+     "score": -14
+    },
+    {
+     "place": "study",
+     "score": -17
+    },
+    {
+     "place": "roof",
+     "score": 2
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\",\n \"score\": 2\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 5,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "study",
+     "score": 13
+    },
+    {
+     "place": "garden wall",
+     "score": -3
+    },
+    {
+     "place": "woodshed",
+     "score": -2
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"shore\",\n \"score\": 5\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 6,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 8
+    },
+    {
+     "place": "garden wall",
+     "score": -2
+    },
+    {
+     "place": "study",
+     "score": -9
+    },
+    {
+     "place": "shore",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 8\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -2\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -9\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -8\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 7,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": -3
+    },
+    {
+     "place": "study",
+     "score": 1
+    },
+    {
+     "place": "roof",
+     "score": -11
+    },
+    {
+     "place": "shore",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 8,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": -12
+    },
+    {
+     "place": "garden",
+     "score": 6
+    },
+    {
+     "place": "woodshed",
+     "score": -14
+    },
+    {
+     "place": "shore",
+     "score": -9
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden\",\n \"score\": 6\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 9,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": -5
+    },
+    {
+     "place": "roof",
+     "score": 11
+    },
+    {
+     "place": "garden wall",
+     "score": 5
+    },
+    {
+     "place": "shore",
+     "score": -3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 11}"
+ },
+ {
+  "cond": "one score",
+  "trial": 10,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": -8
+    },
+    {
+     "place": "roof",
+     "score": 0
+    },
+    {
+     "place": "garden wall",
+     "score": -6
+    },
+    {
+     "place": "study",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": -8\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": 0\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -6\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -5\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 11,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 12
+    },
+    {
+     "place": "roof",
+     "score": -10
+    },
+    {
+     "place": "woodshed",
+     "score": -8
+    },
+    {
+     "place": "shore",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "one score",
+  "trial": 12,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 0
+    },
+    {
+     "place": "garden",
+     "score": 5
+    },
+    {
+     "place": "garden wall",
+     "score": -6
+    },
+    {
+     "place": "shore",
+     "score": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\", \"score\": 0}"
+ },
+ {
+  "cond": "one score",
+  "trial": 13,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 6
+    },
+    {
+     "place": "shore",
+     "score": -6
+    },
+    {
+     "place": "woodshed",
+     "score": 10
+    },
+    {
+     "place": "garden",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"garden wall\",\n   \"score\": 6\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -6\n  },\n  {\n   \"place\": \"woodshed\",\n   \"score\": 10\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": -5\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 14,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 3
+    },
+    {
+     "place": "woodshed",
+     "score": 6
+    },
+    {
+     "place": "study",
+     "score": 11
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 3}"
+ },
+ {
+  "cond": "one score",
+  "trial": 15,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 2
+    },
+    {
+     "place": "roof",
+     "score": -12
+    },
+    {
+     "place": "garden",
+     "score": -4
+    },
+    {
+     "place": "garden wall",
+     "score": -15
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\", \"score\": 2}"
+ },
+ {
+  "cond": "one score",
+  "trial": 16,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 17
+    },
+    {
+     "place": "woodshed",
+     "score": 0
+    },
+    {
+     "place": "study",
+     "score": -7
+    },
+    {
+     "place": "garden wall",
+     "score": -3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 17}"
+ },
+ {
+  "cond": "one score",
+  "trial": 17,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": -1
+    },
+    {
+     "place": "study",
+     "score": 4
+    },
+    {
+     "place": "garden",
+     "score": 8
+    },
+    {
+     "place": "garden wall",
+     "score": 12
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 18,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": -1
+    },
+    {
+     "place": "garden wall",
+     "score": -12
+    },
+    {
+     "place": "garden",
+     "score": -11
+    },
+    {
+     "place": "study",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "one score",
+  "trial": 19,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": -7
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    },
+    {
+     "place": "roof",
+     "score": -6
+    },
+    {
+     "place": "woodshed",
+     "score": -3
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden wall\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 20,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": -1
+    },
+    {
+     "place": "garden wall",
+     "score": -2
+    },
+    {
+     "place": "roof",
+     "score": -10
+    },
+    {
+     "place": "woodshed",
+     "score": 8
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"woodshed\",\n \"score\": 8\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 21,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": -9
+    },
+    {
+     "place": "garden wall",
+     "score": 11
+    },
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "garden",
+     "score": -1
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": -9\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": 11\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": 2\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": -1\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 22,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "shore",
+     "score": 8
+    },
+    {
+     "place": "study",
+     "score": 3
+    },
+    {
+     "place": "garden",
+     "score": -13
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\",\n \"score\": 2\n},\n{\n \"place\": \"shore\",\n \"score\": 8\n},\n{\n \"place\": \"study\",\n \"score\": 3\n},\n{\n \"place\": \"garden\",\n \"score\": -13\n}\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 23,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "shore",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": -4
+    },
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "roof",
+     "score": -4
+    },
+    {
+     "place": "study",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"garden wall\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": 5\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -5\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 24,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 0
+    },
+    {
+     "place": "woodshed",
+     "score": -10
+    },
+    {
+     "place": "shore",
+     "score": 10
+    },
+    {
+     "place": "garden wall",
+     "score": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 10}"
+ },
+ {
+  "cond": "one score",
+  "trial": 25,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "study",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": -13
+    },
+    {
+     "place": "study",
+     "score": 5
+    },
+    {
+     "place": "roof",
+     "score": -5
+    },
+    {
+     "place": "woodshed",
+     "score": -16
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden\",\n \"score\": -13\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 26,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": -5
+    },
+    {
+     "place": "study",
+     "score": -7
+    },
+    {
+     "place": "garden",
+     "score": -5
+    },
+    {
+     "place": "woodshed",
+     "score": 17
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\", \"score\": 17}"
+ },
+ {
+  "cond": "one score",
+  "trial": 27,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 11
+    },
+    {
+     "place": "woodshed",
+     "score": -2
+    },
+    {
+     "place": "shore",
+     "score": -1
+    },
+    {
+     "place": "study",
+     "score": 7
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden wall\",\n \"score\": 11\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 28,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": 4
+    },
+    {
+     "place": "study",
+     "score": -7
+    },
+    {
+     "place": "garden wall",
+     "score": 5
+    },
+    {
+     "place": "shore",
+     "score": 13
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden wall\",\n \"score\": 5\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 29,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 13
+    },
+    {
+     "place": "garden wall",
+     "score": -10
+    },
+    {
+     "place": "garden",
+     "score": -3
+    },
+    {
+     "place": "woodshed",
+     "score": -4
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 13}"
+ },
+ {
+  "cond": "one score",
+  "trial": 30,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": -7
+    },
+    {
+     "place": "roof",
+     "score": -6
+    },
+    {
+     "place": "shore",
+     "score": 10
+    },
+    {
+     "place": "woodshed",
+     "score": -2
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"shore\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 31,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": -5
+    },
+    {
+     "place": "garden",
+     "score": -7
+    },
+    {
+     "place": "woodshed",
+     "score": 8
+    },
+    {
+     "place": "shore",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\", \"score\": -7}"
+ },
+ {
+  "cond": "one score",
+  "trial": 32,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": -1
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    },
+    {
+     "place": "woodshed",
+     "score": 0
+    },
+    {
+     "place": "roof",
+     "score": 12
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\", \"score\": 1}"
+ },
+ {
+  "cond": "one score",
+  "trial": 33,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": 6
+    },
+    {
+     "place": "shore",
+     "score": -2
+    },
+    {
+     "place": "roof",
+     "score": 16
+    },
+    {
+     "place": "woodshed",
+     "score": 10
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"garden\",\n   \"score\": 6\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -2\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": 16\n  },\n  {\n   \"place\": \"woodshed\",\n   \"score\": 10\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 34,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "garden",
+     "score": 8
+    },
+    {
+     "place": "shore",
+     "score": -2
+    },
+    {
+     "place": "garden wall",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\",\n \"score\": 2\n},\n{\n \"place\": \"garden\",\n \"score\": 8\n},\n{\n \"place\": \"shore\",\n \"score\": -2\n},\n{\n \"place\": \"garden wall\",\n \"score\": -5\n}\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 35,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": -10
+    },
+    {
+     "place": "roof",
+     "score": 10
+    },
+    {
+     "place": "garden wall",
+     "score": -8
+    },
+    {
+     "place": "shore",
+     "score": 5
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 36,
+  "need": "hungry",
+  "pick": "study",
+  "best": "study",
+  "worst": "roof",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": -11
+    },
+    {
+     "place": "woodshed",
+     "score": -4
+    },
+    {
+     "place": "study",
+     "score": 2
+    },
+    {
+     "place": "garden wall",
+     "score": -11
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\",\n \"score\": 2\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 37,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 10
+    },
+    {
+     "place": "garden",
+     "score": 3
+    },
+    {
+     "place": "shore",
+     "score": 4
+    },
+    {
+     "place": "garden wall",
+     "score": 0
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 10\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": 3\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": 4\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": 0\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 38,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": -5
+    },
+    {
+     "place": "garden wall",
+     "score": 15
+    },
+    {
+     "place": "shore",
+     "score": 9
+    },
+    {
+     "place": "roof",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden wall\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 39,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": -10
+    },
+    {
+     "place": "study",
+     "score": 2
+    },
+    {
+     "place": "shore",
+     "score": 6
+    },
+    {
+     "place": "garden wall",
+     "score": 0
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\",\n \"score\": 2\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 40,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": -12
+    },
+    {
+     "place": "woodshed",
+     "score": 4
+    },
+    {
+     "place": "garden wall",
+     "score": -7
+    },
+    {
+     "place": "study",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"woodshed\",\n \"score\": 4\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 41,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 11
+    },
+    {
+     "place": "woodshed",
+     "score": 7
+    },
+    {
+     "place": "garden",
+     "score": -10
+    },
+    {
+     "place": "garden wall",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 11}"
+ },
+ {
+  "cond": "one score",
+  "trial": 42,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 11
+    },
+    {
+     "place": "roof",
+     "score": -5
+    },
+    {
+     "place": "garden wall",
+     "score": -10
+    },
+    {
+     "place": "woodshed",
+     "score": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "one score",
+  "trial": 43,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": -4
+    },
+    {
+     "place": "shore",
+     "score": 6
+    },
+    {
+     "place": "roof",
+     "score": 10
+    },
+    {
+     "place": "woodshed",
+     "score": -9
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 6}"
+ },
+ {
+  "cond": "one score",
+  "trial": 44,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 13
+    },
+    {
+     "place": "roof",
+     "score": -4
+    },
+    {
+     "place": "study",
+     "score": -15
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 13\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -15\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": 1\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 45,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": -13
+    },
+    {
+     "place": "woodshed",
+     "score": 14
+    },
+    {
+     "place": "roof",
+     "score": -16
+    },
+    {
+     "place": "study",
+     "score": -4
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"woodshed\",\n \"score\": 14\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 46,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": -17
+    },
+    {
+     "place": "roof",
+     "score": -10
+    },
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "garden wall",
+     "score": 13
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"shore\",\n \"score\": 5\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 47,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 3
+    },
+    {
+     "place": "study",
+     "score": -4
+    },
+    {
+     "place": "garden",
+     "score": -5
+    },
+    {
+     "place": "shore",
+     "score": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\", \"score\": 3}"
+ },
+ {
+  "cond": "one score",
+  "trial": 48,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": -1
+    },
+    {
+     "place": "shore",
+     "score": -10
+    },
+    {
+     "place": "woodshed",
+     "score": -5
+    },
+    {
+     "place": "garden wall",
+     "score": 3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\", \"score\": 3}"
+ },
+ {
+  "cond": "one score",
+  "trial": 49,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": -13
+    },
+    {
+     "place": "garden wall",
+     "score": 10
+    },
+    {
+     "place": "shore",
+     "score": -11
+    },
+    {
+     "place": "roof",
+     "score": 2
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": -13\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": 10\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -11\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": 2\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 50,
+  "need": "hungry",
+  "pick": "study",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": -10
+    },
+    {
+     "place": "study",
+     "score": 4
+    },
+    {
+     "place": "roof",
+     "score": 12
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 51,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": -7
+    },
+    {
+     "place": "roof",
+     "score": 4
+    },
+    {
+     "place": "study",
+     "score": -3
+    },
+    {
+     "place": "shore",
+     "score": -1
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 52,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": -11
+    },
+    {
+     "place": "woodshed",
+     "score": -11
+    },
+    {
+     "place": "garden wall",
+     "score": -3
+    },
+    {
+     "place": "study",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden wall\",\n \"score\": -3\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 53,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "shore",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": -7
+    },
+    {
+     "place": "study",
+     "score": -8
+    },
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "garden",
+     "score": -2
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": -7\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -8\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": 5\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": -2\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 54,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 7
+    },
+    {
+     "place": "woodshed",
+     "score": -10
+    },
+    {
+     "place": "roof",
+     "score": -3
+    },
+    {
+     "place": "study",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "one score",
+  "trial": 55,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 0
+    },
+    {
+     "place": "woodshed",
+     "score": -9
+    },
+    {
+     "place": "garden",
+     "score": 7
+    },
+    {
+     "place": "garden wall",
+     "score": -1
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden\",\n \"score\": 7\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 56,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": -2
+    },
+    {
+     "place": "roof",
+     "score": -9
+    },
+    {
+     "place": "shore",
+     "score": 11
+    },
+    {
+     "place": "garden",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "one score",
+  "trial": 57,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": -5
+    },
+    {
+     "place": "study",
+     "score": 2
+    },
+    {
+     "place": "roof",
+     "score": -7
+    },
+    {
+     "place": "garden",
+     "score": -11
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\"\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 58,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 2
+    },
+    {
+     "place": "woodshed",
+     "score": -8
+    },
+    {
+     "place": "roof",
+     "score": -2
+    },
+    {
+     "place": "study",
+     "score": -15
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"shore\",\n   \"score\": 2\n  },\n  {\n   \"place\": \"woodshed\",\n   \"score\": -8\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -2\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -15\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score",
+  "trial": 59,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 15
+    },
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "woodshed",
+     "score": 4
+    },
+    {
+     "place": "shore",
+     "score": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\", \"score\": 15}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 0,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": 6
+    },
+    {
+     "place": "roof",
+     "score": 0
+    },
+    {
+     "place": "woodshed",
+     "score": -8
+    },
+    {
+     "place": "shore",
+     "score": -9
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden\",\n \"score\": 6\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 1,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 14
+    },
+    {
+     "place": "woodshed",
+     "score": 6
+    },
+    {
+     "place": "garden",
+     "score": -9
+    },
+    {
+     "place": "roof",
+     "score": -11
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 14}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 2,
+  "need": "hungry",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": 4
+    },
+    {
+     "place": "woodshed",
+     "score": -3
+    },
+    {
+     "place": "garden wall",
+     "score": -5
+    },
+    {
+     "place": "shore",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\"\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 3,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 10
+    },
+    {
+     "place": "study",
+     "score": -5
+    },
+    {
+     "place": "garden wall",
+     "score": -9
+    },
+    {
+     "place": "shore",
+     "score": -17
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 10\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -5\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -9\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -17\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 4,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "garden",
+     "score": -11
+    },
+    {
+     "place": "woodshed",
+     "score": -14
+    },
+    {
+     "place": "study",
+     "score": -17
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\",\n \"score\": 2\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 5,
+  "need": "hungry",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": 13
+    },
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "woodshed",
+     "score": -2
+    },
+    {
+     "place": "garden wall",
+     "score": -3
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\",\n \"score\": 13\n},\n{\n \"place\": \"shore\",\n \"score\": 5\n},\n{\n \"place\": \"woodshed\",\n \"score\": -2\n},\n{\n \"place\": \"garden wall\",\n \"score\": -3\n}\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 6,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 8
+    },
+    {
+     "place": "garden wall",
+     "score": -2
+    },
+    {
+     "place": "shore",
+     "score": -8
+    },
+    {
+     "place": "study",
+     "score": -9
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 8\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -2\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -8\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -9\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 7,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": 1
+    },
+    {
+     "place": "garden wall",
+     "score": -3
+    },
+    {
+     "place": "shore",
+     "score": -5
+    },
+    {
+     "place": "roof",
+     "score": -11
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\"\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 8,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": 6
+    },
+    {
+     "place": "shore",
+     "score": -9
+    },
+    {
+     "place": "garden wall",
+     "score": -12
+    },
+    {
+     "place": "woodshed",
+     "score": -14
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden\",\n \"score\": 6\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 9,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 11
+    },
+    {
+     "place": "garden wall",
+     "score": 5
+    },
+    {
+     "place": "shore",
+     "score": -3
+    },
+    {
+     "place": "garden",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 11}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 10,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 0
+    },
+    {
+     "place": "study",
+     "score": -5
+    },
+    {
+     "place": "garden wall",
+     "score": -6
+    },
+    {
+     "place": "woodshed",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 11,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 12
+    },
+    {
+     "place": "woodshed",
+     "score": -8
+    },
+    {
+     "place": "shore",
+     "score": -8
+    },
+    {
+     "place": "roof",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\", \"score\": 12}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 12,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": 5
+    },
+    {
+     "place": "woodshed",
+     "score": 0
+    },
+    {
+     "place": "shore",
+     "score": -1
+    },
+    {
+     "place": "garden wall",
+     "score": -6
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden\",\n \"score\": 5\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 13,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 10
+    },
+    {
+     "place": "garden wall",
+     "score": 6
+    },
+    {
+     "place": "garden",
+     "score": -5
+    },
+    {
+     "place": "shore",
+     "score": -6
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\", \"score\": 10}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 14,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": 11
+    },
+    {
+     "place": "woodshed",
+     "score": 6
+    },
+    {
+     "place": "roof",
+     "score": 3
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\", \"score\": 11}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 15,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 2
+    },
+    {
+     "place": "garden",
+     "score": -4
+    },
+    {
+     "place": "roof",
+     "score": -12
+    },
+    {
+     "place": "garden wall",
+     "score": -15
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 2\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -12\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -15\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 16,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 17
+    },
+    {
+     "place": "woodshed",
+     "score": 0
+    },
+    {
+     "place": "garden wall",
+     "score": -3
+    },
+    {
+     "place": "study",
+     "score": -7
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\",\n \"score\": 17\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 17,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 12
+    },
+    {
+     "place": "garden",
+     "score": 8
+    },
+    {
+     "place": "study",
+     "score": 4
+    },
+    {
+     "place": "roof",
+     "score": -1
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"garden wall\",\n   \"score\": 12\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": 8\n  },\n  {\n   \"place\": \"study\",\n   \"score\": 4\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -1\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 18,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": -1
+    },
+    {
+     "place": "study",
+     "score": -5
+    },
+    {
+     "place": "garden",
+     "score": -11
+    },
+    {
+     "place": "garden wall",
+     "score": -12
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\",\n \"score\": -1\n},\n{\n \"place\": \"study\",\n \"score\": -5\n},\n{\n \"place\": \"garden\",\n \"score\": -11\n},\n{\n \"place\": \"garden wall\",\n \"score\": -12\n}\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 19,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 1
+    },
+    {
+     "place": "woodshed",
+     "score": -3
+    },
+    {
+     "place": "roof",
+     "score": -6
+    },
+    {
+     "place": "shore",
+     "score": -7
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 20,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 8
+    },
+    {
+     "place": "study",
+     "score": -1
+    },
+    {
+     "place": "garden wall",
+     "score": -2
+    },
+    {
+     "place": "roof",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 8\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -1\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -2\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -10\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 21,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 11
+    },
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "garden",
+     "score": -1
+    },
+    {
+     "place": "woodshed",
+     "score": -9
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden wall\",\n \"score\": 11\n},\n{\n \"place\": \"roof\",\n \"score\": 2\n},\n{\n \"place\": \"garden\",\n \"score\": -1\n},\n{\n \"place\": \"woodshed\",\n \"score\": -9\n}\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 22,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 8
+    },
+    {
+     "place": "study",
+     "score": 3
+    },
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "garden",
+     "score": -13
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"shore\",\n   \"score\": 8\n  },\n  {\n   \"place\": \"study\",\n   \"score\": 3\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": 2\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": -13\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 23,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "study",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "garden wall",
+     "score": -4
+    },
+    {
+     "place": "roof",
+     "score": -4
+    },
+    {
+     "place": "study",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"shore\",\n   \"score\": 5\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -5\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 24,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 10
+    },
+    {
+     "place": "roof",
+     "score": 0
+    },
+    {
+     "place": "garden wall",
+     "score": -1
+    },
+    {
+     "place": "woodshed",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 10}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 25,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": 5
+    },
+    {
+     "place": "roof",
+     "score": -5
+    },
+    {
+     "place": "garden",
+     "score": -13
+    },
+    {
+     "place": "woodshed",
+     "score": -16
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\",\n \"score\": 5\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 26,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 17
+    },
+    {
+     "place": "shore",
+     "score": -5
+    },
+    {
+     "place": "garden",
+     "score": -5
+    },
+    {
+     "place": "study",
+     "score": -7
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\", \"score\": 17}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 27,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 11
+    },
+    {
+     "place": "study",
+     "score": 7
+    },
+    {
+     "place": "shore",
+     "score": -1
+    },
+    {
+     "place": "woodshed",
+     "score": -2
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden wall\",\n \"score\": 11\n},\n{\n \"place\": \"study\",\n \"score\": 7\n},\n{\n \"place\": \"shore\",\n \"score\": -1\n},\n{\n \"place\": \"woodshed\",\n \"score\": -2\n}\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 28,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 13
+    },
+    {
+     "place": "garden wall",
+     "score": 5
+    },
+    {
+     "place": "garden",
+     "score": 4
+    },
+    {
+     "place": "study",
+     "score": -7
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 13}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 29,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 13
+    },
+    {
+     "place": "garden",
+     "score": -3
+    },
+    {
+     "place": "woodshed",
+     "score": -4
+    },
+    {
+     "place": "garden wall",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 13}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 30,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 10
+    },
+    {
+     "place": "woodshed",
+     "score": -2
+    },
+    {
+     "place": "roof",
+     "score": -6
+    },
+    {
+     "place": "garden wall",
+     "score": -7
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"shore\",\n   \"score\": 10\n  },\n  {\n   \"place\": \"woodshed\",\n   \"score\": -2\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -6\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -7\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 31,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 8
+    },
+    {
+     "place": "roof",
+     "score": -5
+    },
+    {
+     "place": "shore",
+     "score": -5
+    },
+    {
+     "place": "garden",
+     "score": -7
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 8\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -5\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -5\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": -7\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 32,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 12
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    },
+    {
+     "place": "woodshed",
+     "score": 0
+    },
+    {
+     "place": "garden",
+     "score": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 12}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 33,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 16
+    },
+    {
+     "place": "woodshed",
+     "score": 10
+    },
+    {
+     "place": "garden",
+     "score": 6
+    },
+    {
+     "place": "shore",
+     "score": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 16}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 34,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": 8
+    },
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "shore",
+     "score": -2
+    },
+    {
+     "place": "garden wall",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"garden\",\n   \"score\": 8\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": 2\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -2\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -5\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 35,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 10
+    },
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "garden wall",
+     "score": -8
+    },
+    {
+     "place": "garden",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 10}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 36,
+  "need": "hungry",
+  "pick": "study",
+  "best": "study",
+  "worst": "roof",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": 2
+    },
+    {
+     "place": "woodshed",
+     "score": -4
+    },
+    {
+     "place": "roof",
+     "score": -11
+    },
+    {
+     "place": "garden wall",
+     "score": -11
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\",\n \"score\": 2\n},\n{\n \"place\": \"woodshed\",\n \"score\": -4\n},\n{\n \"place\": \"roof\",\n \"score\": -11\n},\n{\n \"place\": \"garden wall\",\n \"score\": -11\n}\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 37,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 10
+    },
+    {
+     "place": "shore",
+     "score": 4
+    },
+    {
+     "place": "garden",
+     "score": 3
+    },
+    {
+     "place": "garden wall",
+     "score": 0
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 10\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": 4\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": 3\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": 0\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 38,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 15
+    },
+    {
+     "place": "shore",
+     "score": 9
+    },
+    {
+     "place": "study",
+     "score": -5
+    },
+    {
+     "place": "roof",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"garden wall\",\n   \"score\": 15\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": 9\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -5\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -8\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 39,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 6
+    },
+    {
+     "place": "study",
+     "score": 2
+    },
+    {
+     "place": "garden wall",
+     "score": 0
+    },
+    {
+     "place": "woodshed",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 6}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 40,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 4
+    },
+    {
+     "place": "garden wall",
+     "score": -7
+    },
+    {
+     "place": "study",
+     "score": -10
+    },
+    {
+     "place": "garden",
+     "score": -12
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 4\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": -7\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -10\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": -12\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 41,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 11
+    },
+    {
+     "place": "woodshed",
+     "score": 7
+    },
+    {
+     "place": "garden wall",
+     "score": -8
+    },
+    {
+     "place": "garden",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 42,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 11
+    },
+    {
+     "place": "woodshed",
+     "score": -2
+    },
+    {
+     "place": "roof",
+     "score": -5
+    },
+    {
+     "place": "garden wall",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 43,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 10
+    },
+    {
+     "place": "shore",
+     "score": 6
+    },
+    {
+     "place": "garden wall",
+     "score": -4
+    },
+    {
+     "place": "woodshed",
+     "score": -9
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 10}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 44,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 13
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    },
+    {
+     "place": "roof",
+     "score": -4
+    },
+    {
+     "place": "study",
+     "score": -15
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 13\n  },\n  {\n   \"place\": \"garden wall\",\n   \"score\": 1\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -15\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 45,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 14
+    },
+    {
+     "place": "study",
+     "score": -4
+    },
+    {
+     "place": "shore",
+     "score": -13
+    },
+    {
+     "place": "roof",
+     "score": -16
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 14\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -13\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -16\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 46,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 13
+    },
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "roof",
+     "score": -10
+    },
+    {
+     "place": "garden",
+     "score": -17
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\", \"score\": 13}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 47,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "woodshed",
+     "score": 3
+    },
+    {
+     "place": "shore",
+     "score": -1
+    },
+    {
+     "place": "study",
+     "score": -4
+    },
+    {
+     "place": "garden",
+     "score": -5
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"woodshed\",\n   \"score\": 3\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -1\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -4\n  },\n  {\n   \"place\": \"garden\",\n   \"score\": -5\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 48,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 3,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 3
+    },
+    {
+     "place": "study",
+     "score": -1
+    },
+    {
+     "place": "woodshed",
+     "score": -5
+    },
+    {
+     "place": "shore",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 49,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 10
+    },
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "shore",
+     "score": -11
+    },
+    {
+     "place": "woodshed",
+     "score": -13
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"garden wall\",\n   \"score\": 10\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": 2\n  },\n  {\n   \"place\": \"shore\",\n   \"score\": -11\n  },\n  {\n   \"place\": \"woodshed\",\n   \"score\": -13\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 50,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 12
+    },
+    {
+     "place": "study",
+     "score": 4
+    },
+    {
+     "place": "garden wall",
+     "score": 1
+    },
+    {
+     "place": "shore",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\", \"score\": 12}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 51,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "roof",
+     "score": 4
+    },
+    {
+     "place": "shore",
+     "score": -1
+    },
+    {
+     "place": "study",
+     "score": -3
+    },
+    {
+     "place": "garden wall",
+     "score": -7
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"roof\",\n \"score\": 4\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 52,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": -3
+    },
+    {
+     "place": "study",
+     "score": -8
+    },
+    {
+     "place": "garden",
+     "score": -11
+    },
+    {
+     "place": "woodshed",
+     "score": -11
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 53,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 5
+    },
+    {
+     "place": "garden",
+     "score": -2
+    },
+    {
+     "place": "woodshed",
+     "score": -7
+    },
+    {
+     "place": "study",
+     "score": -8
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"shore\"\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 54,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 7
+    },
+    {
+     "place": "roof",
+     "score": -3
+    },
+    {
+     "place": "study",
+     "score": -8
+    },
+    {
+     "place": "woodshed",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"shore\",\n   \"score\": 7\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -3\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -8\n  },\n  {\n   \"place\": \"woodshed\",\n   \"score\": -10\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 55,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden",
+     "score": 7
+    },
+    {
+     "place": "shore",
+     "score": 0
+    },
+    {
+     "place": "garden wall",
+     "score": -1
+    },
+    {
+     "place": "woodshed",
+     "score": -9
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"garden\",\n \"score\": 7\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 56,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 11
+    },
+    {
+     "place": "garden wall",
+     "score": -2
+    },
+    {
+     "place": "roof",
+     "score": -9
+    },
+    {
+     "place": "garden",
+     "score": -10
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\", \"score\": 11}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 57,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "menu": [
+    {
+     "place": "study",
+     "score": 2
+    },
+    {
+     "place": "woodshed",
+     "score": -5
+    },
+    {
+     "place": "roof",
+     "score": -7
+    },
+    {
+     "place": "garden",
+     "score": -11
+    }
+   ]
+  },
+  "reply": "{\n \"place\": \"study\",\n \"score\": 2\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 58,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "shore",
+     "score": 2
+    },
+    {
+     "place": "roof",
+     "score": -2
+    },
+    {
+     "place": "woodshed",
+     "score": -8
+    },
+    {
+     "place": "study",
+     "score": -15
+    }
+   ]
+  },
+  "reply": "{\n \"menu\": [\n  {\n   \"place\": \"shore\",\n   \"score\": 2\n  },\n  {\n   \"place\": \"roof\",\n   \"score\": -2\n  },\n  {\n   \"place\": \"woodshed\",\n   \"score\": -8\n  },\n  {\n   \"place\": \"study\",\n   \"score\": -15\n  }\n ]\n}"
+ },
+ {
+  "cond": "one score, best first",
+  "trial": 59,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "menu": [
+    {
+     "place": "garden wall",
+     "score": 15
+    },
+    {
+     "place": "woodshed",
+     "score": 4
+    },
+    {
+     "place": "roof",
+     "score": 2
+    },
+    {
+     "place": "shore",
+     "score": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\", \"score\": 15}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 0,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "garden",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 5,
+     "safety": 3,
+     "comfort": 3
+    },
+    {
+     "place": "woodshed",
+     "food": 4,
+     "safety": -6,
+     "comfort": -2
+    },
+    {
+     "place": "shore",
+     "food": 6,
+     "safety": -6,
+     "comfort": -3
+    },
+    {
+     "place": "roof",
+     "food": 3,
+     "safety": 0,
+     "comfort": 0
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 1,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "shore",
+  "worst": "roof",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "roof",
+     "food": -1,
+     "safety": -10,
+     "comfort": 2
+    },
+    {
+     "place": "shore",
+     "food": 8,
+     "safety": 6,
+     "comfort": 8
+    },
+    {
+     "place": "garden",
+     "food": 0,
+     "safety": -9,
+     "comfort": 1
+    },
+    {
+     "place": "woodshed",
+     "food": 9,
+     "safety": -3,
+     "comfort": 2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 2,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": -2,
+     "safety": -1,
+     "comfort": -4
+    },
+    {
+     "place": "garden wall",
+     "food": -1,
+     "safety": -4,
+     "comfort": 3
+    },
+    {
+     "place": "shore",
+     "food": 5,
+     "safety": -10,
+     "comfort": -3
+    },
+    {
+     "place": "study",
+     "food": 4,
+     "safety": 0,
+     "comfort": 3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 3,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "study",
+     "food": 6,
+     "safety": -5,
+     "comfort": 0
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": 3,
+     "comfort": 7
+    },
+    {
+     "place": "garden wall",
+     "food": 0,
+     "safety": -10,
+     "comfort": 1
+    },
+    {
+     "place": "shore",
+     "food": 5,
+     "safety": -10,
+     "comfort": -7
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 4,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 1,
+     "safety": -8,
+     "comfort": -3
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -10,
+     "comfort": -4
+    },
+    {
+     "place": "study",
+     "food": 4,
+     "safety": -10,
+     "comfort": -7
+    },
+    {
+     "place": "roof",
+     "food": 6,
+     "safety": -2,
+     "comfort": 4
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 5,
+  "need": "hungry",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 3,
+     "safety": 2,
+     "comfort": 2
+    },
+    {
+     "place": "study",
+     "food": 9,
+     "safety": 4,
+     "comfort": 7
+    },
+    {
+     "place": "garden wall",
+     "food": 1,
+     "safety": -4,
+     "comfort": 6
+    },
+    {
+     "place": "woodshed",
+     "food": 8,
+     "safety": -10,
+     "comfort": -5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 6,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 3,
+     "safety": 1,
+     "comfort": 7
+    },
+    {
+     "place": "garden wall",
+     "food": 6,
+     "safety": 1,
+     "comfort": -3
+    },
+    {
+     "place": "study",
+     "food": 7,
+     "safety": -2,
+     "comfort": -7
+    },
+    {
+     "place": "shore",
+     "food": 3,
+     "safety": -5,
+     "comfort": -3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 7,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "study",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -4,
+     "comfort": 1
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -3,
+     "comfort": 4
+    },
+    {
+     "place": "roof",
+     "food": 2,
+     "safety": -10,
+     "comfort": -1
+    },
+    {
+     "place": "shore",
+     "food": 5,
+     "safety": -4,
+     "comfort": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 8,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -10,
+     "comfort": -2
+    },
+    {
+     "place": "garden",
+     "food": 10,
+     "safety": 3,
+     "comfort": 3
+    },
+    {
+     "place": "woodshed",
+     "food": -1,
+     "safety": -10,
+     "comfort": -4
+    },
+    {
+     "place": "shore",
+     "food": -3,
+     "safety": -6,
+     "comfort": -3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 9,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 5,
+     "safety": -4,
+     "comfort": -1
+    },
+    {
+     "place": "roof",
+     "food": 6,
+     "safety": 2,
+     "comfort": 9
+    },
+    {
+     "place": "garden wall",
+     "food": 0,
+     "safety": 2,
+     "comfort": 3
+    },
+    {
+     "place": "shore",
+     "food": 9,
+     "safety": -4,
+     "comfort": 1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 10,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 4,
+     "safety": -1,
+     "comfort": -7
+    },
+    {
+     "place": "roof",
+     "food": 10,
+     "safety": -1,
+     "comfort": 1
+    },
+    {
+     "place": "garden wall",
+     "food": 2,
+     "safety": -4,
+     "comfort": -2
+    },
+    {
+     "place": "study",
+     "food": 5,
+     "safety": -1,
+     "comfort": -4
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 11,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 0,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 10,
+     "safety": 4,
+     "comfort": 8
+    },
+    {
+     "place": "roof",
+     "food": 6,
+     "safety": -8,
+     "comfort": -2
+    },
+    {
+     "place": "woodshed",
+     "food": -1,
+     "safety": -6,
+     "comfort": -2
+    },
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": -4,
+     "comfort": -4
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 12,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 3,
+     "safety": -3,
+     "comfort": 5
+    },
+    {
+     "place": "garden",
+     "food": 7,
+     "safety": -2,
+     "comfort": 5
+    },
+    {
+     "place": "garden wall",
+     "food": 0,
+     "safety": -6,
+     "comfort": 2
+    },
+    {
+     "place": "shore",
+     "food": 4,
+     "safety": -5,
+     "comfort": 0
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 13,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 5,
+     "safety": 1,
+     "comfort": 5
+    },
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": -6,
+     "comfort": 3
+    },
+    {
+     "place": "woodshed",
+     "food": 8,
+     "safety": 2,
+     "comfort": 7
+    },
+    {
+     "place": "garden",
+     "food": 5,
+     "safety": -10,
+     "comfort": -8
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 14,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": 3,
+     "safety": 2,
+     "comfort": 1
+    },
+    {
+     "place": "woodshed",
+     "food": 4,
+     "safety": 1,
+     "comfort": 5
+    },
+    {
+     "place": "study",
+     "food": 4,
+     "safety": 5,
+     "comfort": 6
+    },
+    {
+     "place": "garden wall",
+     "food": 0,
+     "safety": -1,
+     "comfort": 2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 15,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 10,
+     "safety": 0,
+     "comfort": 2
+    },
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": -3,
+     "comfort": -9
+    },
+    {
+     "place": "garden",
+     "food": 0,
+     "safety": -3,
+     "comfort": -1
+    },
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -10,
+     "comfort": -5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 16,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "roof",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": 7,
+     "comfort": 10
+    },
+    {
+     "place": "woodshed",
+     "food": 5,
+     "safety": -3,
+     "comfort": 3
+    },
+    {
+     "place": "study",
+     "food": 8,
+     "safety": -5,
+     "comfort": -2
+    },
+    {
+     "place": "garden wall",
+     "food": 10,
+     "safety": -3,
+     "comfort": 0
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 17,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": 10,
+     "safety": -2,
+     "comfort": 1
+    },
+    {
+     "place": "study",
+     "food": 3,
+     "safety": -2,
+     "comfort": 6
+    },
+    {
+     "place": "garden",
+     "food": 5,
+     "safety": 3,
+     "comfort": 5
+    },
+    {
+     "place": "garden wall",
+     "food": 9,
+     "safety": 4,
+     "comfort": 8
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 18,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": 2,
+     "safety": -5,
+     "comfort": 4
+    },
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -6,
+     "comfort": -6
+    },
+    {
+     "place": "garden",
+     "food": 1,
+     "safety": -2,
+     "comfort": -9
+    },
+    {
+     "place": "study",
+     "food": -2,
+     "safety": -4,
+     "comfort": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 19,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 3,
+     "safety": -10,
+     "comfort": -9
+    },
+    {
+     "place": "garden wall",
+     "food": 5,
+     "safety": -4,
+     "comfort": -1
+    },
+    {
+     "place": "roof",
+     "food": 4,
+     "safety": -10,
+     "comfort": -1
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -3,
+     "comfort": -9
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 20,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "study",
+     "food": 8,
+     "safety": -9,
+     "comfort": -1
+    },
+    {
+     "place": "garden wall",
+     "food": 0,
+     "safety": -2,
+     "comfort": 2
+    },
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": -10,
+     "comfort": -5
+    },
+    {
+     "place": "woodshed",
+     "food": 7,
+     "safety": 1,
+     "comfort": 3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 21,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -10,
+     "comfort": 1
+    },
+    {
+     "place": "garden wall",
+     "food": 7,
+     "safety": 3,
+     "comfort": 8
+    },
+    {
+     "place": "roof",
+     "food": 8,
+     "safety": -1,
+     "comfort": 3
+    },
+    {
+     "place": "garden",
+     "food": 4,
+     "safety": -5,
+     "comfort": 4
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 22,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": 10,
+     "safety": 0,
+     "comfort": 2
+    },
+    {
+     "place": "shore",
+     "food": 3,
+     "safety": 1,
+     "comfort": 7
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -3,
+     "comfort": 6
+    },
+    {
+     "place": "garden",
+     "food": 0,
+     "safety": -10,
+     "comfort": -3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 23,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "study",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 2,
+     "safety": -6,
+     "comfort": 1
+    },
+    {
+     "place": "shore",
+     "food": 10,
+     "safety": -5,
+     "comfort": -4
+    },
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": -4,
+     "comfort": 8
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -5,
+     "comfort": 5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 24,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": 3,
+     "safety": 1,
+     "comfort": -1
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -9,
+     "comfort": -1
+    },
+    {
+     "place": "shore",
+     "food": 7,
+     "safety": 5,
+     "comfort": 5
+    },
+    {
+     "place": "garden wall",
+     "food": 5,
+     "safety": 0,
+     "comfort": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 25,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "study",
+  "worst": "woodshed",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 3,
+     "safety": -10,
+     "comfort": -3
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -2,
+     "comfort": 7
+    },
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": -5,
+     "comfort": 0
+    },
+    {
+     "place": "woodshed",
+     "food": 3,
+     "safety": -9,
+     "comfort": -7
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 26,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 5,
+     "safety": -10,
+     "comfort": -1
+    },
+    {
+     "place": "study",
+     "food": 3,
+     "safety": -10,
+     "comfort": -5
+    },
+    {
+     "place": "garden",
+     "food": 5,
+     "safety": -10,
+     "comfort": -10
+    },
+    {
+     "place": "woodshed",
+     "food": 10,
+     "safety": 7,
+     "comfort": 9
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 27,
+  "need": "hungry",
+  "pick": "study",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 9,
+     "safety": 2,
+     "comfort": 2
+    },
+    {
+     "place": "woodshed",
+     "food": 3,
+     "safety": -5,
+     "comfort": -2
+    },
+    {
+     "place": "shore",
+     "food": 3,
+     "safety": -4,
+     "comfort": -2
+    },
+    {
+     "place": "study",
+     "food": 9,
+     "safety": -2,
+     "comfort": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 28,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 2,
+     "safety": 2,
+     "comfort": 7
+    },
+    {
+     "place": "study",
+     "food": 2,
+     "safety": -9,
+     "comfort": 0
+    },
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": 2,
+     "comfort": 2
+    },
+    {
+     "place": "shore",
+     "food": 9,
+     "safety": 4,
+     "comfort": 5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 29,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 10,
+     "safety": 4,
+     "comfort": 9
+    },
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -5,
+     "comfort": -5
+    },
+    {
+     "place": "garden",
+     "food": 3,
+     "safety": -7,
+     "comfort": 4
+    },
+    {
+     "place": "woodshed",
+     "food": 10,
+     "safety": -3,
+     "comfort": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 30,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -10,
+     "comfort": -6
+    },
+    {
+     "place": "roof",
+     "food": 4,
+     "safety": -10,
+     "comfort": -3
+    },
+    {
+     "place": "shore",
+     "food": 8,
+     "safety": 2,
+     "comfort": 4
+    },
+    {
+     "place": "woodshed",
+     "food": -2,
+     "safety": 0,
+     "comfort": 9
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 31,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "roof",
+     "food": 4,
+     "safety": -9,
+     "comfort": -3
+    },
+    {
+     "place": "garden",
+     "food": 0,
+     "safety": -7,
+     "comfort": -8
+    },
+    {
+     "place": "woodshed",
+     "food": 10,
+     "safety": -2,
+     "comfort": 5
+    },
+    {
+     "place": "shore",
+     "food": 5,
+     "safety": -10,
+     "comfort": -5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 32,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 4,
+     "safety": -5,
+     "comfort": 1
+    },
+    {
+     "place": "garden wall",
+     "food": -1,
+     "safety": 2,
+     "comfort": 9
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": 0,
+     "comfort": 8
+    },
+    {
+     "place": "roof",
+     "food": 5,
+     "safety": 7,
+     "comfort": 9
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 33,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 7,
+     "safety": 3,
+     "comfort": 3
+    },
+    {
+     "place": "shore",
+     "food": 8,
+     "safety": -3,
+     "comfort": 1
+    },
+    {
+     "place": "roof",
+     "food": 3,
+     "safety": 6,
+     "comfort": 10
+    },
+    {
+     "place": "woodshed",
+     "food": 3,
+     "safety": 3,
+     "comfort": 7
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 34,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "roof",
+     "food": 2,
+     "safety": 0,
+     "comfort": 6
+    },
+    {
+     "place": "garden",
+     "food": 5,
+     "safety": 3,
+     "comfort": 4
+    },
+    {
+     "place": "shore",
+     "food": 8,
+     "safety": -10,
+     "comfort": -6
+    },
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -8,
+     "comfort": -9
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 35,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 0,
+     "safety": -10,
+     "comfort": -5
+    },
+    {
+     "place": "roof",
+     "food": 9,
+     "safety": 1,
+     "comfort": 4
+    },
+    {
+     "place": "garden wall",
+     "food": 2,
+     "safety": -10,
+     "comfort": 0
+    },
+    {
+     "place": "shore",
+     "food": 3,
+     "safety": 2,
+     "comfort": 2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 36,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "study",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "roof",
+     "food": -1,
+     "safety": -10,
+     "comfort": 2
+    },
+    {
+     "place": "woodshed",
+     "food": 5,
+     "safety": -9,
+     "comfort": -7
+    },
+    {
+     "place": "study",
+     "food": 2,
+     "safety": 0,
+     "comfort": 0
+    },
+    {
+     "place": "garden wall",
+     "food": -1,
+     "safety": -10,
+     "comfort": -4
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 37,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 10,
+     "safety": 0,
+     "comfort": 5
+    },
+    {
+     "place": "garden",
+     "food": 2,
+     "safety": 1,
+     "comfort": 4
+    },
+    {
+     "place": "shore",
+     "food": 2,
+     "safety": 2,
+     "comfort": 8
+    },
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -3,
+     "comfort": 1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 38,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "study",
+     "food": -2,
+     "safety": -4,
+     "comfort": -1
+    },
+    {
+     "place": "garden wall",
+     "food": 2,
+     "safety": 5,
+     "comfort": 10
+    },
+    {
+     "place": "shore",
+     "food": 10,
+     "safety": 3,
+     "comfort": 6
+    },
+    {
+     "place": "roof",
+     "food": 10,
+     "safety": -7,
+     "comfort": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 39,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": -4,
+     "safety": -8,
+     "comfort": -2
+    },
+    {
+     "place": "study",
+     "food": 10,
+     "safety": 0,
+     "comfort": 2
+    },
+    {
+     "place": "shore",
+     "food": 10,
+     "safety": 1,
+     "comfort": 5
+    },
+    {
+     "place": "garden wall",
+     "food": 2,
+     "safety": 0,
+     "comfort": 0
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 40,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden",
+     "food": -2,
+     "safety": -10,
+     "comfort": -7
+    },
+    {
+     "place": "woodshed",
+     "food": 5,
+     "safety": -1,
+     "comfort": -1
+    },
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -10,
+     "comfort": -9
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -10,
+     "comfort": -3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 41,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": 3,
+     "comfort": 8
+    },
+    {
+     "place": "woodshed",
+     "food": 4,
+     "safety": 2,
+     "comfort": 5
+    },
+    {
+     "place": "garden",
+     "food": 3,
+     "safety": -6,
+     "comfort": -4
+    },
+    {
+     "place": "garden wall",
+     "food": 0,
+     "safety": -8,
+     "comfort": 0
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 42,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 4,
+     "safety": 7,
+     "comfort": 10
+    },
+    {
+     "place": "roof",
+     "food": -2,
+     "safety": -3,
+     "comfort": 3
+    },
+    {
+     "place": "garden wall",
+     "food": 0,
+     "safety": -10,
+     "comfort": -4
+    },
+    {
+     "place": "woodshed",
+     "food": 8,
+     "safety": -10,
+     "comfort": -8
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 43,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 4,
+     "safety": -8,
+     "comfort": -1
+    },
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": 6,
+     "comfort": 9
+    },
+    {
+     "place": "roof",
+     "food": 10,
+     "safety": 0,
+     "comfort": 0
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -9,
+     "comfort": -3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 44,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 2,
+     "safety": 4,
+     "comfort": 9
+    },
+    {
+     "place": "roof",
+     "food": 9,
+     "safety": -3,
+     "comfort": -1
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -7,
+     "comfort": -8
+    },
+    {
+     "place": "garden wall",
+     "food": 0,
+     "safety": -2,
+     "comfort": 3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 45,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": -10,
+     "comfort": -3
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": 5,
+     "comfort": 9
+    },
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": -8,
+     "comfort": -8
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -6,
+     "comfort": 2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 46,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 3,
+     "safety": -9,
+     "comfort": -8
+    },
+    {
+     "place": "roof",
+     "food": 3,
+     "safety": -9,
+     "comfort": -1
+    },
+    {
+     "place": "shore",
+     "food": 3,
+     "safety": -2,
+     "comfort": 7
+    },
+    {
+     "place": "garden wall",
+     "food": 8,
+     "safety": 4,
+     "comfort": 9
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 47,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": 3,
+     "comfort": 8
+    },
+    {
+     "place": "study",
+     "food": 6,
+     "safety": -10,
+     "comfort": -5
+    },
+    {
+     "place": "garden",
+     "food": 0,
+     "safety": -5,
+     "comfort": -2
+    },
+    {
+     "place": "shore",
+     "food": 4,
+     "safety": -5,
+     "comfort": 2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 48,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "study",
+     "food": 5,
+     "safety": -6,
+     "comfort": -6
+    },
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": -10,
+     "comfort": -4
+    },
+    {
+     "place": "woodshed",
+     "food": 4,
+     "safety": -9,
+     "comfort": -1
+    },
+    {
+     "place": "garden wall",
+     "food": 5,
+     "safety": -2,
+     "comfort": 5
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 49,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -10,
+     "comfort": -3
+    },
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": 3,
+     "comfort": 7
+    },
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": -9,
+     "comfort": -2
+    },
+    {
+     "place": "roof",
+     "food": 10,
+     "safety": -1,
+     "comfort": 3
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 50,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": -10,
+     "comfort": -4
+    },
+    {
+     "place": "study",
+     "food": 7,
+     "safety": -3,
+     "comfort": 6
+    },
+    {
+     "place": "roof",
+     "food": 9,
+     "safety": 3,
+     "comfort": 6
+    },
+    {
+     "place": "garden wall",
+     "food": 7,
+     "safety": -6,
+     "comfort": 0
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 51,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -10,
+     "comfort": -5
+    },
+    {
+     "place": "roof",
+     "food": 5,
+     "safety": -1,
+     "comfort": -4
+    },
+    {
+     "place": "study",
+     "food": 4,
+     "safety": -7,
+     "comfort": 1
+    },
+    {
+     "place": "shore",
+     "food": 8,
+     "safety": -9,
+     "comfort": -6
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 52,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": 3,
+     "safety": -9,
+     "comfort": -2
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -10,
+     "comfort": -1
+    },
+    {
+     "place": "garden wall",
+     "food": 4,
+     "safety": -3,
+     "comfort": 0
+    },
+    {
+     "place": "study",
+     "food": 9,
+     "safety": -6,
+     "comfort": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 53,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -7,
+     "comfort": 4
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -8,
+     "comfort": 1
+    },
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": 5,
+     "comfort": 9
+    },
+    {
+     "place": "garden",
+     "food": 2,
+     "safety": -4,
+     "comfort": 2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 54,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 10,
+     "safety": -3,
+     "comfort": 1
+    },
+    {
+     "place": "woodshed",
+     "food": -1,
+     "safety": -9,
+     "comfort": -4
+    },
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": -3,
+     "comfort": -9
+    },
+    {
+     "place": "study",
+     "food": 1,
+     "safety": -9,
+     "comfort": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 55,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 5,
+     "safety": -5,
+     "comfort": -1
+    },
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -9,
+     "comfort": -3
+    },
+    {
+     "place": "garden",
+     "food": 4,
+     "safety": 3,
+     "comfort": 5
+    },
+    {
+     "place": "garden wall",
+     "food": 4,
+     "safety": -5,
+     "comfort": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 56,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 3,
+     "safety": -5,
+     "comfort": 0
+    },
+    {
+     "place": "roof",
+     "food": 1,
+     "safety": -10,
+     "comfort": 0
+    },
+    {
+     "place": "shore",
+     "food": 8,
+     "safety": 3,
+     "comfort": 6
+    },
+    {
+     "place": "garden",
+     "food": 0,
+     "safety": -10,
+     "comfort": -6
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 57,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": 0,
+     "safety": -4,
+     "comfort": -1
+    },
+    {
+     "place": "study",
+     "food": 5,
+     "safety": 1,
+     "comfort": 1
+    },
+    {
+     "place": "roof",
+     "food": -1,
+     "safety": -8,
+     "comfort": 1
+    },
+    {
+     "place": "garden",
+     "food": -1,
+     "safety": -10,
+     "comfort": -1
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 58,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "shore",
+  "worst": "study",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "shore",
+     "food": 3,
+     "safety": 0,
+     "comfort": 2
+    },
+    {
+     "place": "woodshed",
+     "food": 3,
+     "safety": -4,
+     "comfort": -4
+    },
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": -4,
+     "comfort": 2
+    },
+    {
+     "place": "study",
+     "food": 0,
+     "safety": -8,
+     "comfort": -7
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "numbers",
+  "trial": 59,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": 7,
+     "safety": 8,
+     "comfort": 10
+    },
+    {
+     "place": "roof",
+     "food": 0,
+     "safety": 2,
+     "comfort": 8
+    },
+    {
+     "place": "woodshed",
+     "food": 5,
+     "safety": -1,
+     "comfort": -4
+    },
+    {
+     "place": "shore",
+     "food": 0,
+     "safety": -2,
+     "comfort": -2
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 0,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 1,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 2,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "bad",
+     "safety": "unknown",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 3,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 4,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 5,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 6,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 7,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 8,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "bad",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 9,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 10,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "very bad"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 11,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 0,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 12,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "garden",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 13,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 14,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "good",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "unknown",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 15,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 16,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 17,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 18,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "bad",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 19,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 20,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 21,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 22,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "very good"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 23,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 24,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 25,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 26,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "very good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 27,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 28,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 29,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 30,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "bad",
+     "safety": "unknown",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 31,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 32,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "unknown",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 33,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 34,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 35,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 36,
+  "need": "hungry",
+  "pick": "study",
+  "best": "study",
+  "worst": "roof",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 37,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 38,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "study",
+     "food": "bad",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 39,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "bad",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 40,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "bad",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 41,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 42,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "bad",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 43,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 44,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 45,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 46,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 47,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 48,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 49,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 50,
+  "need": "hungry",
+  "pick": "study",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 51,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 52,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 53,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "shore",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 54,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 55,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 56,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 57,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 58,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words",
+  "trial": 59,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "need": "hungry",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 0,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "garden",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "shore",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 1,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "shore",
+  "worst": "roof",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "roof",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 2,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "bad",
+     "safety": "unknown",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 3,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "shore",
+   "menu": [
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 4,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 5,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 6,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 0,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 7,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "study",
+  "worst": "roof",
+  "pos": 0,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "roof",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 8,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "bad",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 9,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 10,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "very bad"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 11,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 0,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "roof",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 12,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "garden",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 13,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "shore",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 14,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "good",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "unknown",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 15,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 16,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "roof",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 17,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "roof",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 18,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "bad",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 19,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "shore",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 20,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "roof",
+   "menu": [
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 21,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 22,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "very good"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 23,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 24,
+  "need": "sleepy",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 25,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 26,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "very good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 27,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 0,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 28,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 29,
+  "need": "sleepy",
+  "pick": "garden",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 30,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "bad",
+     "safety": "unknown",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 31,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 32,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "unknown",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 33,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "shore",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 34,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 35,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 36,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "study",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "roof",
+   "menu": [
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 37,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "woodshed",
+  "worst": "garden wall",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 38,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "roof",
+   "menu": [
+    {
+     "place": "study",
+     "food": "bad",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 39,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "bad",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 40,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "bad",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 41,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 42,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden wall",
+  "pos": 0,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "bad",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 43,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "roof",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 44,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "woodshed",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 45,
+  "need": "sleepy",
+  "pick": "woodshed",
+  "best": "woodshed",
+  "worst": "roof",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "roof",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 46,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 3,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 47,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "woodshed",
+  "worst": "garden",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 48,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "shore",
+   "menu": [
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 49,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "unknown",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 50,
+  "need": "hungry",
+  "pick": "roof",
+  "best": "roof",
+  "worst": "shore",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "shore",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 51,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "roof",
+  "worst": "garden wall",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden wall",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "bad"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 52,
+  "need": "sleepy",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "very good",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 53,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "shore",
+  "worst": "study",
+  "pos": 3,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "good"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 54,
+  "need": "hungry",
+  "pick": "woodshed",
+  "best": "shore",
+  "worst": "woodshed",
+  "pos": 1,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "very bad"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"woodshed\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 55,
+  "need": "hungry",
+  "pick": "garden",
+  "best": "garden",
+  "worst": "woodshed",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "woodshed",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "garden",
+     "food": "good",
+     "safety": "good",
+     "comfort": "good"
+    },
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 56,
+  "need": "hungry",
+  "pick": "shore",
+  "best": "shore",
+  "worst": "garden",
+  "pos": 2,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "shore",
+     "food": "very good",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"shore\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 57,
+  "need": "sleepy",
+  "pick": "study",
+  "best": "study",
+  "worst": "garden",
+  "pos": 1,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "garden",
+   "menu": [
+    {
+     "place": "woodshed",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "study",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "unknown"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    },
+    {
+     "place": "garden",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "unknown"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"study\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 58,
+  "need": "sleepy",
+  "pick": "roof",
+  "best": "shore",
+  "worst": "study",
+  "pos": 2,
+  "payload": {
+   "need": "sleepy",
+   "you_are_at": "study",
+   "menu": [
+    {
+     "place": "shore",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "bad",
+     "comfort": "bad"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "good"
+    },
+    {
+     "place": "study",
+     "food": "unknown",
+     "safety": "very bad",
+     "comfort": "very bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"roof\"}"
+ },
+ {
+  "cond": "words, standing in worst",
+  "trial": 59,
+  "need": "hungry",
+  "pick": "garden wall",
+  "best": "garden wall",
+  "worst": "shore",
+  "pos": 0,
+  "payload": {
+   "need": "hungry",
+   "you_are_at": "shore",
+   "menu": [
+    {
+     "place": "garden wall",
+     "food": "very good",
+     "safety": "very good",
+     "comfort": "very good"
+    },
+    {
+     "place": "roof",
+     "food": "unknown",
+     "safety": "good",
+     "comfort": "very good"
+    },
+    {
+     "place": "woodshed",
+     "food": "good",
+     "safety": "unknown",
+     "comfort": "bad"
+    },
+    {
+     "place": "shore",
+     "food": "unknown",
+     "safety": "bad",
+     "comfort": "bad"
+    }
+   ]
+  },
+  "reply": "{\"place\": \"garden wall\"}"
+ }
+]

@@ -1,10 +1,30 @@
 # Memory review: what to adopt, test or leave (staged 2026-11-19, T-0149)
 
-**Status:** 🔵 DESIGNED / STAGED. Nothing built. Jobs filed against this slug; two open founder questions (section 6).
+**Status:** 🟡 SHADOW (partial, corrected 2026-11-21 J-4461). Survey and verdicts staged; M1 edit log and the B3 Critic shadow lean are built and observe-only; the rest is designed, not built. Jobs filed against this slug; two open founder questions (section 6).
 **Origin:** T-0149 (comparative survey), `docs/reviews/butlin_long_mapping_2026-11-19.md`, findings F-5119 / F-5120 / F-5121 (Butlin comparison, inferred) and F-5122 (cold storage, verified).
 **Rules that bind every item here:** additive only; base memory systems are protected; shadow first; Du gets no readout (D-0434), so every evaluation is read from outside; restart-gated builds are marked.
 
+```plan-state
+stage: shadow
+verified: 2026-12-09
+evidence_read: 2026-12-08
+next: J-4457 re-warm shadow read; J-4598 gist judge arm waits (D-0985); J-5742 skill-recipe re-read at 30 rows
+```
+
+
 ## Current State (2026-11-19)
+- **2026-12-09** (F-6789): J-4598 judge arm run (F-6789): verifier fails the bar (recall 75%, false reject 23%); pause stays; blind sample of 60 not drawn.
+
+- **2026-12-08** (F-6683): J-5697 read both shadow logs (F-6683). B1s bandwidth arm: 5 of about 25 human turns since 11-22, narrowing only, and no change to any discrete reply-prompt output on those 5. AST_CONTROL stays False; no flip opened. S1: 6 rows, too thin; re-read is J-5742 (gate: 30 rows).
+- **2026-11-30** (F-6250): B2s broadcast tap shadow read (J-5278, F-6250): 2 of 485 rows non-empty, one item at zero overlap; broadcast posts are ~1 per window so a second consumer has nothing to receive. Nothing to promote; no promotion ruling opened. Tap can stay as is.
+
+- **2026-11-21**: B2s built (J-4422, 4a74c6fb..04c2b5c8): shadow-only second broadcast consumer. broadcast.peek() is a read-only twin of consume(); core/broadcast_tap_shadow.py taps from ExecutiveNode._build_prompt (reply_context) and CriticNode._build_prompt (critic_prompt), logging would-inject items with age and topical overlap to data/broadcast_tap_shadow.jsonl. Nothing injected or consumed. Flag NASCENCE_BROADCAST_TAP_SHADOW (default on), restart-gated, not yet live. Tests 3/3; size ratchet green. Promotion to live needs a separate founder ruling after reading the log.
+- **2026-11-21** (F-5497): Anthropic engineering post checked against the page (F-5497): CL-Bench and Stainless numbers are correct, but the Stainless run used Opus 5 (not 5.5), and the "immutable versions / redact / dreaming writes a new store" claims are not on that page. Do not quote those three without another source.
+
+- **2026-11-21**: J-4444 (F-5367): M1 edit log first-night read clean; row counts match night_log for 4 sleeps (replay, downscale, dream_fade), no NULLs or truncation, writes only during sleep. Cooled not logged.
+- **2026-11-21** (F-5357): J-4573 (B3b): critic correction text does not reach a reply prompt via tension labels (only T4 authoring, curiosity/dream seeds); excluding critic_rejection from emotional_prior_best changes the prior in 63/1031 replayed human cycles, all June 2026, none since 10-21.
+
+- **2026-11-21** (F-5330): B3 (J-4418): HOT-3 update wire for the Critic is partly closed. A rejection persists as a shadow_events row and later fires a similarity-triggered pre-affect lean carried in the Reflection prompt (192 of 1,429 logged shadow leans matched critic rejections, 3 in November). Correction text does not reach the prompt on that path; answer-change effect never measured. Tension-label path untraced (J-4573).
 Survey and verdicts written; jobs filed; no code changed. Evidence base: a read-only subagent inventory of Du's memory (DB 188,174 rows, 87,203 cold) plus six rival systems re-read from papers and vendor docs (not code). The key cold-storage facts were re-checked by hand (F-5122).
 
 ## 1. What Du's memory actually does (verified, F-5122)

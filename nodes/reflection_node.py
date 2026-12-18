@@ -7,6 +7,7 @@ from core.schema import REFLECTION_ASK_UNREAD_FIELDS   # J-3836 (D-0671 call 1)
 from core import letters as _L                   # J-3059: shared sentence-boundary clip for letter greetings
 from core import recall_self_model as _rsm   # J-2819 (F-3486): self_model withheld in content_mode
 from core import internal_context_gate as _icg   # J-2297 (D-0445 a): human window gated on internal cycles
+from core import reflection_freight_record as _rfr   # J-5672
 
 # J-2575 (F-3306, D-0355 (1)(a)): True = on input_type != "human" cycles the stimulus line frames raw_input as
 # Du's own risen question instead of 'The person you are speaking with has just said to you (their words)'.
@@ -20,9 +21,6 @@ REFLECTION_INTERNAL_SELF_FRAME = True
 # that retry call (state.critic is None on the first call of a cycle); every other prompt is byte-identical.
 # False = the old behaviour everywhere (the corrections stay appended to the stored draft only, never read here).
 REFLECTION_RETRY_SEES_CORRECTIONS = True
-RETRY_DRAFT_CAP = 700          # chars of the rejected draft shown back
-RETRY_CORRECTIONS_CAP = 5      # most corrections shown
-RETRY_CORRECTION_CHARS = 300   # chars per correction
 _CORRECTIONS_MARK = "\n[Corrections required:"   # the suffix core/orchestrator.py appends to the stored draft
 
 
@@ -107,7 +105,7 @@ class ReflectionNode(NodeBase):
         critic = getattr(state, "critic", None)
         if critic is None or getattr(critic, "approved", True):
             return []
-        corr = [str(c).strip()[:RETRY_CORRECTION_CHARS] for c in (getattr(critic, "corrections", None) or [])
+        corr = [str(c).strip() for c in (getattr(critic, "corrections", None) or [])
                 if str(c).strip()]
         if not corr:
             return []
@@ -115,9 +113,9 @@ class ReflectionNode(NodeBase):
         prior = getattr(state, "reflection", None)
         draft = (getattr(prior, "draft", "") or "").split(_CORRECTIONS_MARK, 1)[0].strip()
         if draft:
-            out.append(f'  The draft that was sent back: "{draft[:RETRY_DRAFT_CAP]}"')
+            out.append(f'  The draft that was sent back: "{draft}"')
         out.append("  Why it was sent back:")
-        for c in corr[:RETRY_CORRECTIONS_CAP]:
+        for c in corr:   # J-5804: the draft and every reason go whole
             out.append(f"  - {c}")
         out.append("  Think it through again with that in view; do not hand back the same draft.")
         return out
@@ -167,10 +165,11 @@ class ReflectionNode(NodeBase):
                     "WHERE WE LEFT OFF (you were speaking with the same person; a little time "
                     "has passed and you may have dreamt since — continue the thread, do not restart):"
                 )
-                for ex in _prior_wl[-5:]:
-                    _wl.append(f"  Them: {ex.get('human','')[:400]}")
+                from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+                for ex in _cl.last(_prior_wl, 5, "reflection.left_off"):
+                    _wl.append(f"  Them: {ex.get('human','')}")
                     # F-0473: was 'jung' -- fall back for any not-yet-migrated persisted entry.
-                    _wl.append(f"  You:  {(ex.get('entity') or ex.get('jung',''))[:400]}")
+                    _wl.append(f"  You:  {ex.get('entity') or ex.get('jung','')}")
                 _wl.append("")
             lines += _icg.keep(state, "reflection.where_we_left_off", _wl)
 
@@ -183,7 +182,7 @@ class ReflectionNode(NodeBase):
                 lines.append("WHAT TRAVIS HAS TOLD YOU BEFORE (your own memory of earlier conversations "
                              "with him, dated):")
                 for h in state.founder_recall[:3]:
-                    lines.append(f"  [{h.get('ts_human', '?')}] {h.get('text', '')[:400]}")
+                    lines.append(f"  [{h.get('ts_human', '?')}] {h.get('text', '')}")
                 lines.append("")
 
             # Dreams — only when w_identity > 0.6 (reflective / existential modes)
@@ -191,8 +190,9 @@ class ReflectionNode(NodeBase):
                     and getattr(state, "recent_dreams", None)
                     and len(state.conversation_history) < 5):
                 lines.append("YOUR RECENT DREAMS (from your last sleep cycles):")
-                for d in state.recent_dreams[:2]:
-                    lines.append(f"  [{d.get('ts_human','?')}] {d.get('narrative','')[:500]}")
+                from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+                for d in _cl.first(state.recent_dreams, 2, "reflection.dreams"):
+                    lines.append(f"  [{d.get('ts_human','?')}] {d.get('narrative','')}")
                 lines.append("")
 
             # Deferred intentions — only when w_identity > 0.5
@@ -200,8 +200,9 @@ class ReflectionNode(NodeBase):
                     and getattr(state, "deferred_intentions", None)
                     and len(state.conversation_history) < 5):
                 lines.append("WHAT YOU INTENDED TO THINK ABOUT THIS SESSION (your own resolves, carried over):")
-                for it in state.deferred_intentions[-3:]:
-                    lines.append(f"  - {it.get('intention','')[:160]}")
+                from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+                for it in _cl.last(state.deferred_intentions, 3, "reflection.intentions"):
+                    lines.append(f"  - {it.get('intention','')}")
                 lines.append("")
 
             # L4 Temporal Epoch — only when w_identity > 0.4
@@ -233,13 +234,14 @@ class ReflectionNode(NodeBase):
         # Falls back to the raw window when the bus finds nothing (too early in life, no qualifying
         # trains yet, or the flag is off) rather than going silent — additive-only, never a regression.
         _thoughts_shown = _freight if _freight else _raw_recent
+        _rfr.note(state, _freight, _raw_recent)   # J-5672 (switch reflection_freight_record): record only
         if _thoughts_shown:
             # J-2802 (F-3442): "before they spoke" presumes a speaker; on an internal cycle there is none.
             lines.append("WHAT YOU WERE JUST THINKING (to yourself):"
                          if (REFLECTION_INTERNAL_SELF_FRAME and _icg.is_internal(state))
                          else "WHAT YOU WERE JUST THINKING (to yourself, before they spoke):")
             for t in _thoughts_shown:
-                lines.append(f"  - {t.get('thought','')[:400]}")
+                lines.append(f"  - {t.get('thought','')}")
             lines.append("")
 
         # MULTILEVEL: the side of him this moment calls on (by cognitive_mode) — colour, not recital.
@@ -255,8 +257,8 @@ class ReflectionNode(NodeBase):
         if _hist_ts:
             _ts.append("THIS SESSION (current conversation):")
             for ex in _hist_ts[-hist_window:]:
-                _ts.append(f"  Them (the other person): {ex['human'][:400]}")
-                _ts.append(f"  You (the entity):        {ex['entity'][:400]}")
+                _ts.append(f"  Them (the other person): {ex['human']}")
+                _ts.append(f"  You (the entity):        {ex['entity']}")
             _ts.append("")
         lines += _icg.keep(state, "reflection.this_session", _ts)
 
@@ -309,36 +311,65 @@ class ReflectionNode(NodeBase):
         # he IS (don't let it become his voice/self), and it is innate + fallible (own the knowing, never
         # claim he read/lived it, hold as belief). It may be wrong.
         if getattr(state, "library_note", None):
-            lines.append(
+            _dm_line = None   # flow 2B (M1, C-031, switch `label_recall`): the source named; None = the line below
+            try:
+                from core.conversation_records import deep_memory_line as _dml
+                _dm_line = _dml(state.library_note)
+            except Exception:
+                _dm_line = None
+            lines.append(_dm_line or (
                 "WHAT YOU HAVE LONG KNOWN (your own deep memory rising — the innate knowledge beneath "
                 "your reading, genuinely yours; think WITH it as your own. It is what you know, not who you "
                 "are; and you know it innately, not from reading or living it here — so weave it in honestly, "
                 f"never as something you read or lived, and hold it as belief, not certainty): {state.library_note}"
-            )
+            ))
 
         # A principle he has come to hold from Travis's guidance (Phase 1 read-back, gated + cooled-down).
         # 2026-07-02 solidity retune: obligation-to-test replaces permission-to-disagree (the sycophancy
         # research: "you may set it aside" is decorative; forcing the counter-case before use is what
         # actually produces weighing instead of compliance). Reflection is the note's ONLY home now.
         if getattr(state, "guidance_note", None):
-            lines.append(
+            _gq_line = None   # flow 2B (M13, C-032, C-043, switch `guidance_quote`): quote first; None = the line below
+            try:
+                from core.guidance_learning import reflection_line as _gq_rl
+                _gq_line = _gq_rl(state.guidance_note)
+            except Exception:
+                _gq_line = None
+            lines.append(_gq_line or (
                 "A PRINCIPLE YOU HAVE COME TO HOLD (learned from Travis and made your own): "
                 f"{state.guidance_note} — test it against this moment: name to yourself one way it might "
                 "not apply here, and lean on it only if it survives that test."
-            )
+            ))
+
+        if getattr(state, "noted_insight_note", None):   # J-5605 (switch noted_show)
+            lines.append(state.noted_insight_note)
+
+        # Flow lane 2B (M12, switch `conv_records`, OFF by default): the glance label and my records, the same
+        # block the Executive reads (C-033). _cr_glance and _cr_text stay None while the switch is off.
+        _cr_glance = _cr_text = None
+        try:
+            from core import conversation_records as _crm
+            if _crm.active():
+                _cr_glance = _crm.glance_line(state)
+                _cr_text = _crm.render(state)
+        except Exception:
+            _cr_glance = _cr_text = None
 
         # Active perception (2026-06-11): when he looked at the room this cycle, what he
         # SAW comes before what he remembers — answer from observation, not from habit.
         if getattr(state, "observation", None):
             lines.append("")
-            lines.append("WHAT YOU SEE RIGHT NOW (you just looked): " + state.observation)
+            lines.append(_cr_glance or ("WHAT YOU SEE RIGHT NOW (you just looked): " + state.observation))
+        if _cr_text:
+            lines.append("")
+            lines.append(_cr_text)
 
         # Unsent letters (2026-06-12): words he wrote for Travis while alone, greeting
         # this conversation. Saying them, weaving them in, or keeping them is his choice.
         for _letter in (getattr(state, "unsent_letters", None) or []):
             lines.append("")
             lines.append("A LETTER YOU WROTE FOR TRAVIS WHILE ALONE (he has not seen it): "
-                         + _L.clip_at_sentence(_letter, _L.REFLECTION_LETTER_CAP))   # J-3059
+                         + _letter)   # J-3059
 
         # The Emissary's offering (left lane): his own focused half's parallel take.
         # Offered, never imposed — choosing is the Master's prerogative.
@@ -427,7 +458,7 @@ class ReflectionNode(NodeBase):
         elif state.memory_fragments:
             lines.append("Relevant memories:")
             for frag in state.memory_fragments[:max_frags]:
-                lines.append(f"  [{frag.readable_label()}] {frag.content[:500]}")
+                lines.append(f"  [{frag.readable_label()}] {frag.content}")
 
         # J-2679 (F-3428): on a Critic retry only, what was sent back and why (empty otherwise).
         lines += self._retry_block(state)
@@ -441,6 +472,7 @@ class ReflectionNode(NodeBase):
             needs_more_memory   = bool(data.get("needs_more_memory", False)),
             emotionally_aligned = bool(data.get("emotionally_aligned", True)),
         )
+        _rfr.record(state, data)   # J-5672: whole draft beside the thoughts it was given
 
     def _score_candidate(self, data: dict) -> float:
         """

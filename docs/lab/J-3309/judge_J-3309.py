@@ -18,7 +18,7 @@ cn = sqlite3.connect("file:C:/Nascence/data/memory/nascence.db?mode=ro", uri=Tru
 def content(fid):
     r = cn.execute("SELECT content FROM memory_fragments WHERE fragment_id=?", (fid,)).fetchone()
     t = " ".join((r[0] if r else "").split())
-    return t[:280] + ("..." if len(t) > 280 else "")
+    return t  # J-5093: no-cut rule, whole text reaches the judge
 SYS = ("You compare two sets of memory snippets retrieved for an entity that is about to think or answer. "
        "Judge which set would help the entity more in answering or thinking about the query: relevance, "
        "specific useful substance, not mere word overlap. Output ONLY JSON: {\"x_better\": true|false}. "
@@ -51,7 +51,7 @@ for r in A:
         rng = random.Random(hash((r["cycle_id"], arm)) & 0xffff) if False else random.Random(r["cycle_id"] + arm)
         at = [content(i) for i in a_only]; pt = [content(i) for i in p_only]
         rng.shuffle(at); rng.shuffle(pt)
-        qtxt = f"Query: {q['raw_input'][:600]}\nSummary: {q['summary'][:400]}"
+        qtxt = f"Query: {q['raw_input']}\nSummary: {q['summary']}"
         for order in (1, 2):
             if (r["cycle_id"], arm, order) in done: continue
             if n >= limit: sys.exit(0)

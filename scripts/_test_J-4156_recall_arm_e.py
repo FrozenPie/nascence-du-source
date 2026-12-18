@@ -23,6 +23,7 @@ import tempfile
 from pathlib import Path
 
 os.environ["NASCENCE_TRAINING_LOG"] = "0"
+os.environ.pop("NASCENCE_RECALL_ARM_E_CLASH_EXTRACT", None)   # J-6219: test the default
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -45,6 +46,7 @@ def check(name, cond, detail=""):
 check("tree: recall_node", Path(rn.__file__).resolve().parent == ROOT / "nodes")
 check("tree: recall_arm_e", Path(ae.__file__).resolve().parent == ROOT / "core")
 check("defaults: prompt flag off", ae.RECALL_ARM_E_PROMPT is False)
+check("defaults: clash extract flag off", ae.RECALL_ARM_E_CLASH_EXTRACT is False)
 
 
 def OLD_SYSTEM(line):
@@ -123,6 +125,9 @@ ae.RECALL_ARM_E_PROMPT = False
 # 4. shadow
 tmp = Path(tempfile.mkdtemp(prefix="j4156_"))
 ae._LOG = tmp / "recall_arm_e_shadow.jsonl"
+ae.SHADOW_IDLE_POLL_S = 0.001   # J-5228: the idle gate polls fast under test
+ae.SHADOW_IDLE_POLLS = 2
+ae.SHADOW_IDLE_WAIT_S = 0.3
 _real_guard = profile.guard_path
 profile.guard_path = lambda p: p   # temp path, treat as allowed
 calls = []
@@ -174,6 +179,23 @@ check("shadow: row values", r and r[0]["old_tensions"] == ["A vs B"] and r[0]["e
       and r[0]["old_empty"] is False and r[0]["err"] is None and r[0]["cycle_id"] == "c-test")
 e_call = [c for c in calls if c[0].startswith(ae.SYS_E_HEAD)]
 check("shadow: E call got arm C closing", e_call and e_call[0][1].endswith(ae.CLOSE_C))
+check("shadow (J-5228): E call goes out at the monitor tier", e_call and e_call[0][2].get("tier") == 3, e_call and e_call[0][2])
+
+# J-5228: idle gate. A busy lane drops the shadow (no model call, no row); a quiet lane runs it; unreadable drops it.
+_real_quiet = ae._lane_quiet
+for label, val, want_rows in (("busy lane", False, 1), ("unreadable lane", None, 1), ("quiet lane", True, 2)):
+    ae._lane_quiet = (lambda v=val: v)
+    n_calls = len(calls)
+    asyncio.run(run_once(mk_state(False)))
+    n_e = len([c for c in calls[n_calls:] if c[0].startswith(ae.SYS_E_HEAD)])
+    check(f"idle gate: {label} -> rows {want_rows}", len(rows()) == want_rows, len(rows()))
+    check(f"idle gate: {label} -> E calls {want_rows - 1 if val is not True else 1}",
+          n_e == (1 if val is True else 0), n_e)
+ae._lane_quiet = _real_quiet
+if len(rows()) == 2:   # keep the later row-count checks as they were
+    _first = open(ae._LOG, encoding="utf-8").readline()
+    open(ae._LOG, "w", encoding="utf-8").write(_first)
+ae.SHADOW_IDLE_GATE = False   # the older checks below test the call itself, not the wait
 
 mode["raise"] = True
 ok2 = asyncio.run(run_once(mk_state(False)))
@@ -202,7 +224,104 @@ check("shadow: non-live process schedules nothing",
 check("shadow: never raises on garbage", ae.maybe_shadow(None, None, "x", "") is False)
 profile.guard_path = _real_guard
 
+st0 = ae.stats(ae._LOG)
+
+# J-6219: the clash extraction call behind its flag.
+profile.guard_path = lambda p: p
+ae._LOG = tmp / "clash.jsonl"
+ae.RECALL_ARM_E_CLASH_EXTRACT = True
+ae.SHADOW_IDLE_GATE = False
+LONG = "I reject that I am a tool. " * 60   # longer than TEXT_CAP
+cm = {"e_raise": False, "x": {"tensions": ["I reject being called a tool"]}, "recon": LONG}
+x_calls = []
+
+
+async def stub2(base_urls, system, user, **kw):
+    if system == ae.SYS_CLASH:
+        x_calls.append((user, kw))
+        if cm["x"] is None:
+            raise RuntimeError("xboom")
+        return cm["x"]
+    if system.startswith(ae.SYS_E_HEAD):
+        if cm["e_raise"]:
+            raise RuntimeError("boom")
+        return {"reconstruction": cm["recon"], "tensions": [], "confidence": 0.9}
+    return {"reconstruction": "live", "tensions": ["A vs B"], "self_model": "", "confidence": 0.95}
+
+
+node_base.call_node_json = stub2
+mc.call_node_json = stub2
+
+
+def last():
+    return rows()[-1]
+
+
+s = mk_state(False)
+asyncio.run(run_once(s))
+check("clash: one row with the three fields",
+      len(rows()) == 1 and set(last()) == keys | {"clash_tensions", "clash_err", "clash_sec"}, sorted(last()))
+check("clash: extracted list logged, E list kept apart",
+      last()["clash_tensions"] == ["I reject being called a tool"] and last()["e_tensions"] == []
+      and last()["clash_err"] is None)
+check("clash: reconstruction passed whole", x_calls and x_calls[-1][0] == LONG, x_calls and len(x_calls[-1][0]))
+check("clash: sampling as measured, monitor tier",
+      x_calls and x_calls[-1][1].get("temperature") == 0.3 and x_calls[-1][1].get("max_tokens") == 512
+      and x_calls[-1][1].get("think") is False and x_calls[-1][1].get("tier") == 3, x_calls and x_calls[-1][1])
+check("clash: state untouched", s.recall.tensions == ["A vs B"])
+
+cm["x"] = None
+asyncio.run(run_once(mk_state(False)))
+check("clash: raising extraction keeps the E result",
+      last()["err"] is None and last()["e_tensions"] == [] and last()["clash_tensions"] is None
+      and "xboom" in last()["clash_err"], last())
+cm["x"] = {"oops": 1}
+asyncio.run(run_once(mk_state(False)))
+check("clash: reply without a list is an error, not an empty find",
+      last()["clash_tensions"] is None and last()["clash_err"], last())
+
+n_x = len(x_calls)
+cm["e_raise"] = True
+asyncio.run(run_once(mk_state(False)))
+check("clash: failed E call -> no extraction", len(x_calls) == n_x and last()["clash_err"] == "arm E call failed", last())
+cm["e_raise"], cm["recon"] = False, ""
+asyncio.run(run_once(mk_state(False)))
+check("clash: empty reconstruction -> no extraction",
+      len(x_calls) == n_x and last()["clash_err"] == "no reconstruction", last())
+
+# the lane goes busy after the E call: the row is still written, without the extraction.
+cm["recon"] = LONG
+ae.SHADOW_IDLE_GATE = True
+_answers = []
+_real_wait = ae._wait_for_quiet_lane
+
+
+async def _once_quiet():
+    _answers.append(1)
+    return len(_answers) == 1
+
+
+ae._wait_for_quiet_lane = _once_quiet
+n_rows, n_x = len(rows()), len(x_calls)
+asyncio.run(run_once(mk_state(False)))
+check("clash: busy lane after E -> row kept, extraction dropped",
+      len(rows()) == n_rows + 1 and len(x_calls) == n_x and last()["clash_err"] == "lane never quiet"
+      and last()["err"] is None, last())
+ae._wait_for_quiet_lane = _real_wait
+
+stc = ae.stats(ae._LOG)
+check("clash: stats reader", stc["clash_rows"] == 1 and stc["clash_nonempty"] == 1 and stc["clash_errors"] == 5, stc)
+
+ae.RECALL_ARM_E_CLASH_EXTRACT = False
+ae.SHADOW_IDLE_GATE = False
+n_x = len(x_calls)
+asyncio.run(run_once(mk_state(False)))
+check("clash: flag off -> no extraction call, old row shape", len(x_calls) == n_x and set(last()) == keys, sorted(last()))
+profile.guard_path = _real_guard
+ae._LOG = tmp / "recall_arm_e_shadow.jsonl"
+
 st = ae.stats(ae._LOG)
+assert st == st0
 check("stats: reader", st["rows"] == 2 and st["errors"] == 1 and st["e_empty_rate"] == 1.0, st)
 
 failed = [n for n, c in results if not c]

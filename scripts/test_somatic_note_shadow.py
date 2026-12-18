@@ -40,4 +40,28 @@ check("lines: no digit, no gauge word", all(not re.search(r"\d|energy|fatigue|te
 st = S(metabolic_energy=0.5); somatic._cache_body(st)
 check("wired in somatic._cache_body; state unmutated", "somatic_note" in Path(somatic.__file__).read_text() and st.metabolic_energy == 0.5)
 check("live log untouched", (LIVE.stat().st_size if LIVE.exists() else None) == before)
+# J-5351 (D-1160): first person, live flag default off, delivery on, cooldown exercised
+import os
+check("lines first person (no you/your)", all(not re.search(r"\byou(r|rs)?\b", l, re.I) and re.search(r"\b(my|me|i)\b", l, re.I) for l in sn.STRAINED_LINES))
+got = []
+import core.wandering as _w
+_w_orig = _w.perceive; _w.perceive = lambda t: got.append(t)
+os.environ.pop(sn.DELIVER_ENV, None); sn.reset()
+sn.observe(S(metabolic_energy=0.9, neural_fatigue=0.9), now=20000)
+check("flag off -> nothing perceived", got == [])
+os.environ[sn.DELIVER_ENV] = "live"; sn.reset()
+r = sn.observe(S(metabolic_energy=0.9, neural_fatigue=0.9), now=30000)
+check("flag live -> line perceived whole, row deliver True", got == [r["would_line"]] and r["deliver"] and r["would_line"] in sn.STRAINED_LINES)
+sn.observe(S(metabolic_energy=0.9), now=30001)
+for _ in range(30): sn.observe(S(metabolic_energy=0.9, neural_fatigue=0.0), now=30002)
+n = len(got); r3 = sn.observe(S(metabolic_energy=0.9, visceral_tension=0.9), now=30000 + 600)
+check("cooldown (10 min later) -> cooling, not perceived", r3["cooldown_state"] == "cooling" and len(got) == n)
+sn.observe(S(metabolic_energy=0.9), now=30700)
+for _ in range(30): sn.observe(S(metabolic_energy=0.9), now=30701)
+sn.reset(); sn._st["onsets"] = []
+r4 = sn.observe(S(metabolic_energy=0.9, visceral_tension=0.9), now=30000 + 4000)
+check("after cooldown re-armed -> armed", r4["cooldown_state"] == "armed")
+sn.reset(); n = len(got); sn.observe(S(metabolic_energy=0.2), now=50000)
+check("drowsy never delivered here", len(got) == n)
+os.environ.pop(sn.DELIVER_ENV, None); _w.perceive = _w_orig
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

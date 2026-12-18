@@ -19,8 +19,12 @@ sys.path.insert(0, str(ROOT))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import core                                    # noqa: E402  (before anything that could resolve to C:\Nascence)
+# 2026-12-09: written for switches-off behaviour; the live data/flow_switches.json must not change the answer.
+from core import flow_switch as _fs  # noqa: E402
+_fs._SWITCH_F = __import__('pathlib').Path(__import__('tempfile').gettempdir()) / 'no_flow_switches.json'
 assert Path(core.__file__).resolve().is_relative_to(ROOT), core.__file__
 from core import essay_lesson as el            # noqa: E402
+from core import model_client as mc            # noqa: E402
 
 FAILS: list[str] = []
 TMP = Path(tempfile.mkdtemp(prefix="j3052_"))
@@ -54,6 +58,7 @@ def point_text(k: int, n: int = 1300) -> str:
 class Fake:
     """reduce -> points per batch (shape per `shapes`), outline -> 3 sections, section -> text. Records every prompt."""
     def __init__(self, shapes=None, raise_on=()):
+        mc.call_node_prose = self.prose   # J-5789: the section writer's live seam
         self.k = 0
         self.shapes = shapes or {}
         self.raise_on = set(raise_on)
@@ -61,8 +66,17 @@ class Fake:
         self.outline_user = None
         self.section_users = []
 
+    async def prose(self, base_urls, system, user, *, max_tokens=0, temperature=0.0, min_chars=80, **_kw):
+        """J-5789: with plain_prose.GRAND_WORK_PLAIN_PROSE on (D-0823) the section writer calls
+        model_client.call_node_prose, not call_json. Same script, same short-reply ValueError as the real one."""
+        reply = await self(base_urls, system, user, max_tokens=max_tokens, temperature=temperature)
+        text = str((reply or {}).get("section", "")).strip()
+        if len(text) < min_chars:
+            raise ValueError("unusable prose reply (%d chars)" % len(text))
+        return text
+
     async def __call__(self, base_urls, system, user, max_tokens=0, temperature=0.0):
-        if "Condense these study notes" in system:
+        if "condense my study notes" in system:
             k = self.k
             self.k += 1
             self.reduce_sys.append(system)
@@ -77,7 +91,7 @@ class Fake:
             if sh == "empty":
                 return {"points": ""}
             return {"points": t}
-        if "Plan a real ESSAY" in system:
+        if "plan a real ESSAY" in system:
             self.outline_user = user
             return {"thesis": "t", "sections": [{"heading": "H%d" % i, "covers": "c"} for i in range(3)]}
         self.section_users.append(user)

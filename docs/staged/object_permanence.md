@@ -7,9 +7,9 @@
 
 ```plan-state
 stage: idea
-phase: Opened 2026-11-01 from T-0118/T-0119; L0 stopgap (out_of_sight reply) edited in, restart-gated; L1-L3 undesigned
-verified: 2026-11-18
-next: Phase 1 shadow belief ledger build (see job filed from J-4380)
+phase: L0 out_of_sight reply and Phase 1 shadow belief ledger built and booted (NASCENCE_BELIEF_LEDGER=1 in launcher, 5 rows 11-30 to 12-05); L2-L3 undesigned
+verified: 2026-12-08
+next: J-4398 gate read after 336 live hours (179 on 2026-12-08)
 cluster: 0
 ```
 
@@ -140,7 +140,10 @@ rides on Item D until its normalisation is redesigned.
   (`_observe_target` could not be located; treat willed looks as unverified).
 - Whether a "want" belongs in Du at all, versus attention only, is a founder question, not an engineering one.
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-01
+- **2026-12-01**: J-5348: NASCENCE_BELIEF_LEDGER=1 added to Control Panel launch block (D-1156); shadow-only, effective at next restart; J-4398 gate read follows.
+
+- **2026-11-30** (F-6150): 2026-11-30 audit PA-1: Phase 1 ledger built (core/belief_ledger.py) but flag NASCENCE_BELIEF_LEDGER never set; D-1156 asks the founder.
 - **2026-11-18**: 2026-11-18 (D-0853, J-4380): founder Q1-Q5 ruled (thin ledger by study_life key; fold into affect/pursuits; salience-only never a thought; full registry; staleness is a feature). Section 7 restaged with pre-registered metrics. Q2 conflict: affect Item D held (F-5088).
 
 - **2026-11-14** (F-4548): Phase 0 evidence read done (J-3811, F-4548): study objects named in 3.7% of outside-study thoughts (vs 22.1% inside); mix of implicit belief and present-tense perception of absent objects. Q1-Q5 still need the founder (J-3063).

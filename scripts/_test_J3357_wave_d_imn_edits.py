@@ -27,6 +27,11 @@ sys.path.insert(0, str(ROOT))
 import core  # noqa: E402  (BEFORE anything else)
 assert Path(core.__file__).resolve().parent.parent == ROOT, core.__file__
 from core import math_drill, plain_prose  # noqa: E402
+from core import activity_memory as _am  # noqa: E402
+ACTIVITY_RECORDS = []                                   # J-4745 / F-5527: the exec'd _math_drill calls activity_memory.record();
+_am.record = lambda *a, **k: ACTIVITY_RECORDS.append((a, k))   # stubbed so nothing reaches the live DB (enforce fence)
+from core import competence as _comp  # noqa: E402
+_comp.record_drill_accuracy = lambda *a, **k: None    # J-4745: would write data/capability_beliefs.json (path guard refused it)
 
 SRC = (ROOT / "nodes" / "inner_monologue_node.py").read_text(encoding="utf-8")
 TREE = ast.parse(SRC)
@@ -43,6 +48,7 @@ class _Log:
 
 
 class _Node:
+    _flow_lesson_text = lambda self, kind, payload, legacy: legacy
     def __init__(self, right):
         self.calls = 0
         self.right = right
@@ -67,12 +73,12 @@ async def run(level, right):
         return n_due["n"] <= 1
     math_drill.due = due
     math_drill.generate = lambda: probs[0]
-    math_drill.record = lambda lvl, ok: rec.append((lvl, ok))
+    math_drill.record = lambda lvl, ok, **_k: rec.append((lvl, ok))
     math_drill.log = lambda *a, **k: logged.append(a)   # J-4052: J-3830 passes item_id=
     math_drill.status = lambda: {"today_done": 1}
     math_drill.BATCH = 1
     math_drill.method_hint = lambda lvl: "HINT"
-    ns = {"asyncio": asyncio, "time": __import__("time"), "logger": _Log(), "store_fragment": lambda **k: None,
+    ns = {"after_thought_marked_work": lambda *a, **k: None, "asyncio": asyncio, "time": __import__("time"), "logger": _Log(), "store_fragment": lambda **k: None,
           "JOY_CROSSING": 0.0, "CognitiveState": object, "InnerMonologueNode": object}
     try:
         exec(code, ns)
@@ -84,7 +90,7 @@ async def run(level, right):
     return node.calls, rec, logged
 
 cap = math_drill.HINT_AUTHORED_MAX_LEVEL
-assert cap == 9, cap
+assert cap == 40, cap   # J-4745: was 9; J-4630 raised it to 17 after D-0913 approved the levels 10-17 hint text
 c, rec, lg = asyncio.run(run(cap, right=False))
 assert c == 2 and rec == [(cap, False)], (c, rec)            # authored level: taught re-attempt happens, ladder unaffected
 c, rec, lg = asyncio.run(run(cap + 1, right=False))

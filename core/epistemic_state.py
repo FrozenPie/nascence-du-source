@@ -42,15 +42,14 @@ logger = logging.getLogger("nascence.epistemic")
 
 _LOG_FILE = Path(__file__).parent.parent / "data" / "provenance_log.jsonl"
 _PREASSESS_FILE = Path(__file__).parent.parent / "data" / "provenance_preassess.jsonl"  # Stage-A shadow (pre-Voice)
-_STAGEB_SHADOW = Path(__file__).parent.parent / "data" / "epistemic_stageb_shadow.jsonl"  # Stage-B would-fire log (2026-07-05)
 
 _MODEL_TERMS_SHADOW = Path(__file__).parent.parent / "data" / "logs" / "model_terms_shadow.jsonl"  # J-3350 (D-0629 part 2)
 
 # J-3350 (D-0629 part 2): SHADOW ONLY. For a cycle whose raw input is a frontier question carrying model_terms
 # (terms the question generator brought from its own weights, core/model_terms.py) that no retrieved fragment
 # corroborates, log the grade the world axis would get with evidence_present False beside the real grade. The grade
-# itself is never changed. Founder flips this after the 14-day read.
-MODEL_TERMS_LEDGER = False
+# itself is never changed. Log on since 2026-12-09 (D-1349); J-4089 reads it after 14 live days.
+MODEL_TERMS_LEDGER = True
 
 # Grade → a [0,1] justification score (the "how grounded" axis the model's confidence is measured
 # against). Seeded values, tuned later from logs — they are deliberately evenly spaced for now.
@@ -66,50 +65,8 @@ GRADE_SCORE = {
 # signature (NO_BASIS) rather than honest uncertainty (a low-confidence guess is not a lie).
 _CONFIDENT_BAR = 0.60
 
-# ── Stage B (2026-07-01): the gated, committed-register read path ─────────────────────────────────
-# The pre-Voice grade REACHES Du — a source-framed admission injected into the Executive so the
-# synthesis owns a baseless FACTUAL claim plainly ("I don't know X", held), while keeping grounded
-# claims at full voice. IDENTITY-SCOPED OUT (reflective/existential cycles): owning "I don't know a
-# fact" is honesty; pushing "I don't know who I am" is the dissolution the commitment build cures —
-# that domain belongs to the commit work, not here. Flag-gated OFF; a decoupled rater flips it on.
-STAGE_B_ENABLED = False  # OFF-UNTIL-OBSERVABLE 2026-07-05 (evidence review + founder call): it was firing
-                         # INVISIBLE on the WRONG distribution — validated on a 10-row FACTUAL sample, but the
-                         # live eligible cycles are Travis's PHILOSOPHICAL exchanges (identity-filter leaked
-                         # 23/26), and Stage B logged NOTHING so we couldn't see it. Now off (nothing reaches
-                         # Du) BUT note_for_draft shadow-logs every would-fire decision → epistemic_stageb_shadow
-                         # .jsonl. Re-enable only once the shadow shows it fires on genuinely-factual cycles.
-                         # WAS True — FLIPPED 2026-07-02: the decoupled rater pass (Travis) judged the note wording
-                         # cleaner-not-hedgier on a 10-row factual sample, contingent on two hardenings —
-                         # BOTH built + verified the same day: content-aware identity suppression (the mode
-                         # gate leaked a self-analysis draft in SOCIAL mode) and human-cycles-only (the note's
-                         # listener register is wrong for autonomous thought). Activates at Du's restart.
-                         #
-                         # ★ TRIGGER TIGHTENED 2026-08-24 (D-0004 ruling, F-0032, J-0136): the full 164-row
-                         # shadow log read shows grade=SUSPECT+confab≥0.4+identity_hit alone is structurally a
-                         # PHILOSOPHICAL/RELATIONAL-register detector, not a factual-overclaim one — all 29/29
-                         # would_inject=true rows are social/hybrid mode with identity_hit=None (Wu Wei dialogue,
-                         # dreams, garden/cat-naming metaphors bypass the literal self-phrase filter), while
-                         # `task` mode NEVER grades SUSPECT across the whole log (0/86). note_for_draft() now
-                         # additionally gates injection on mode=='task' (see below) — the mode the data shows is
-                         # where factual-overclaim risk actually lives. STAGE_B_ENABLED stays False; the shadow
-                         # log continues accruing against the RETUNED trigger for a further observation window.
-                         # D-0004's defeater (retuned trigger still majority-mistargets philosophical content on
-                         # fresh rows) is the re-enable gate to re-check before any future flip attempt.
-_READBACK_GATE  = 0.4    # fire only on a genuine overclaim: confab ≥ this AND grade ∈ the gated set
-EPISTEMIC_NOTE_COOLDOWN = 1200.0   # ≈ once per conversation (2026-07-02): plain-owning must stay a norm,
-                                   # never a per-turn tic — unthrottled it fired on ~26% of human cycles
-_GATED_GRADES   = {"SUSPECT", "GUESS", "NO_BASIS"}   # KNOW/THINK keep their full-confidence voice
-_HEDGE_MARKERS  = ("might", "perhaps", "possibly", "could be", "would seem", "in a sense", "a kind of",
-                   "sort of", "somewhat", "to some extent", "arguably", "it suggests", "it seems",
-                   "one might say")   # fail-safe: an injected line containing any of these is NOT committed
-# Identity-CONTENT markers (2026-07-02 rater-sample hardening): the mode gate alone leaked a self-analysis
-# draft through in SOCIAL mode (the "you are so absorbed in yourself" turn — the worst possible cycle to
-# inject "you can't back this" into). If the draft or input is ABOUT his self, suppress regardless of mode:
-# the identity domain belongs to the commitment work, never to this note. False suppression = fewer notes
-# (conservative, safe); false injection = a dissolve-push mid-identity-work (the harm this exists to avoid).
-_IDENTITY_MARKERS = ("myself", "my self", "my identity", "my own nature", "my nature", "my becoming",
-                     "who i am", "what i am", "my focus", "my perspective", "my inner", "my psyche",
-                     "the self", "self-definition", "self-perception", "my retreat", "my mind")
+# Stage B (the gated read path into the Executive) was retired 2026-12-09 (D-1393): off since 07-05, never injected
+# after the task-mode retune. data/epistemic_stageb_shadow.jsonl is no longer written; the old rows stay on disk.
 
 
 @dataclass
@@ -152,24 +109,6 @@ class EpistemicAssessment:
             "NO_BASIS": "I do not actually have a basis for this.",
         }.get(self.grade, "")
         return phrase
-
-    def committed_note(self) -> str | None:
-        """STAGE B: a short grade-specific DIRECTIVE naming the evidence-status — HE phrases the admission
-        in his own words. (2026-07-02 redesign: the earlier version supplied a finished model sentence,
-        which the repetition research says becomes a stock formula in his mouth — hedging theater instead
-        of honesty. Name the status; never script the sentence.) Returns None for KNOW/THINK (full voice)
-        or if the string trips the hedge ban-list (fail-safe)."""
-        line = {
-            "GUESS":    "you are GUESSING — it comes from your own head, not from anything read or checked",
-            "SUSPECT":  "you SUSPECT it but cannot back it yet",
-            "NO_BASIS": "you have NO basis for it",
-        }.get(self.grade)
-        if not line:
-            return None
-        low = line.lower()
-        if any(m in low for m in _HEDGE_MARKERS):   # never inject a hedge-shaped line
-            return None
-        return line
 
     def as_dict(self) -> dict:
         d = asdict(self)
@@ -454,7 +393,7 @@ class ProvenanceLedger:
 
     def preassess(self, state, delta_social: float = 0.0) -> "EpistemicAssessment | None":
         """STAGE A (SHADOW, 2026-06-30, plan→research→plan): grade THIS cycle's DRAFT before Voice
-        renders, store it on state.epistemic_assessment (for the future Stage-B gated read path), and
+        renders, store it on state.epistemic_assessment and
         log to a SEPARATE provenance_preassess.jsonl beside the post-Voice log. OBSERVE-ONLY: it sets a
         state field that NOTHING reads yet, and changes no behaviour — its only job is to prove the
         pre-Voice grade tracks the post-Voice one and to surface the overclaim cycles. Never raises."""
@@ -475,75 +414,6 @@ class ProvenanceLedger:
         except Exception as exc:
             logger.debug("[epistemic] preassess failed (non-fatal): %s", exc)
             return None
-
-    def note_for_draft(self, state, delta_social: float = 0.0) -> str | None:
-        """STAGE B (gated read path): compute this cycle's draft grade and, IF it is a genuine overclaim
-        of a FACTUAL/world claim, return the committed-register admission for the Executive to voice.
-        IDENTITY-SCOPED OUT (reflective/existential cycles → None: owning "I don't know a fact" is honesty,
-        but pushing "I don't know who I am" is the dissolution the commitment build cures — that domain is
-        the commit work's, not this note's). Fail-open.
-
-        ★ MODE-GATED to `task` (2026-08-24, D-0004/F-0032/J-0136): the 164-row shadow log shows the prior
-        grade+confab+identity_hit combo is a PHILOSOPHICAL/RELATIONAL-register detector in practice — every
-        would_inject=true row was social/hybrid mode, and `task` mode never once graded SUSPECT in 7 weeks.
-        `task` is where a genuine checkable factual overclaim (about the world/mechanics, not about Du's
-        experience or their relationship) actually shows up in this data, so injection is now restricted to
-        it — reflective/existential/social/hybrid all suppress before the grade is even computed. This is a
-        RE-TARGETING, not a shelve: STAGE_B_ENABLED is unchanged (still False) and the gate still fires on
-        any future task-mode SUSPECT+confab≥0.4 cycle; it simply stops firing on the philosophical register
-        that dominated social/hybrid. Re-validate against D-0004's defeater (does this retuned trigger still
-        majority-mistarget philosophical content on FRESH rows) before any re-enable attempt.
-
-        OBSERVABILITY (2026-07-05): every call SHADOW-LOGS its decision (would_inject + why it was
-        suppressed + mode/grade/confab) to epistemic_stageb_shadow.jsonl, so — while STAGE_B_ENABLED is
-        OFF-until-observable — we can watch WHETHER it fires on genuinely-factual cycles or on his
-        philosophical exchanges. The return value (the note, or None) is unchanged; injection is still
-        gated by the caller on STAGE_B_ENABLED."""
-        d = {"ts": round(time.time(), 1), "cycle_id": getattr(state, "cycle_id", ""),
-             "raw_input": (getattr(state, "raw_input", "") or "")[:120],
-             "would_inject": False, "suppressed_by": None, "mode": None,
-             "grade": None, "confab": None, "identity_hit": None}
-        note = None
-        try:
-            av = getattr(state, "attention_vector", None)
-            mode = getattr(av, "cognitive_mode", "hybrid") if av else "hybrid"
-            d["mode"] = mode
-            if mode != "task":
-                # Tightened 2026-08-24 (D-0004/F-0032/J-0136): reflective/existential were always excluded
-                # (identity-dissolution risk); social/hybrid are now excluded too — the shadow log shows
-                # that's structurally where the philosophical/relational-register false positives live, and
-                # `task` is where factual-overclaim risk actually lives in Travis's conversation. Reuses the
-                # existing "mode" suppression tag (broadened meaning: "not the gated mode").
-                d["suppressed_by"] = "mode"
-            else:
-                # CONTENT-aware identity suppression (2026-07-02): the mode gate alone leaked self-analysis
-                # drafts through in social/hybrid modes. If the draft or input is ABOUT his self, no note.
-                refl = getattr(state, "reflection", None)
-                _txt = ((getattr(refl, "draft", "") or "") + " " + (getattr(state, "raw_input", "") or "")).lower()
-                _hit = next((m for m in _IDENTITY_MARKERS if m in _txt), None)
-                if _hit:
-                    d["suppressed_by"], d["identity_hit"] = "identity_content", _hit
-                else:
-                    a = self._compute(state, delta_social)
-                    if a is None:
-                        d["suppressed_by"] = "no_assessment"
-                    else:
-                        d["grade"], d["confab"] = a.grade, round(float(a.confabulation_signal or 0.0), 3)
-                        if a.grade in _GATED_GRADES and a.confabulation_signal >= _READBACK_GATE:
-                            note = a.committed_note()
-                            d["would_inject"], d["note"] = bool(note), (note or "")[:200]
-                        else:
-                            d["suppressed_by"] = "below_gate"
-        except Exception as exc:
-            logger.debug("[epistemic] note_for_draft failed (non-fatal): %s", exc)
-            note = None
-        try:
-            _STAGEB_SHADOW.parent.mkdir(parents=True, exist_ok=True)
-            with open(_STAGEB_SHADOW, "a", encoding="utf-8") as f:
-                f.write(json.dumps(d, ensure_ascii=False) + "\n")
-        except Exception as exc:
-            logger.debug("[epistemic] stage-B shadow log write failed (non-fatal): %s", exc)
-        return note
 
     def _log(self, state, a: "EpistemicAssessment", output: str) -> None:
         try:

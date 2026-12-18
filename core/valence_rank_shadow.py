@@ -8,9 +8,13 @@ order WOULD be with a bounded additive congruence term and logs the rank deltas 
 It never changes retrieve()'s output and never reaches Du. Flag VALENCE_RANK_SHADOW lives in core/memory/store.py
 (default OFF, restart-gated).
 
-Term (bounded, additive, boost-only so an opposite-valence item is never pushed below its own score):
-    bonus = MAX_WEIGHT * (1 - |v_query - v_frag| / 2)   in [0, MAX_WEIGHT]
+Term v2 (J-4940, F-5603; sign-sensitive, bounded, additive):
+    c = sign(v_query * v_frag) * min(|v_query|, |v_frag|)   in [-1, 1]; 0 when either is ~0 or v_frag is None
+    bonus = MAX_WEIGHT * c   in [-MAX_WEIGHT, MAX_WEIGHT]: same-sign fragments gain, opposite-sign lose, unvalenced 0.
     when v_query < 0 (dread query) the bonus is multiplied by NEG_CONGRUENCE_CAP so negative mood cannot spiral.
+v1 (boost-only 1-|d|/2) favoured every valenced fragment, opposite-sign included. v2 restarts the shadow evidence
+(rows carry "v": 2). Rows also carry score_rank / term_delta: retrieve()'s real order is not score-sorted, so
+"delta" (vs real rank) mixes the term with that reorder; "term_delta" isolates the term (score-only order vs shadow).
 Limitation: re-ranks only the already-selected set; it cannot show items the term would pull in from outside.
 """
 from __future__ import annotations
@@ -28,7 +32,10 @@ NEG_CONGRUENCE_CAP = 0.5
 
 
 def bonus(v_query: float, v_frag: float) -> float:
-    b = MAX_WEIGHT * (1.0 - min(2.0, abs(v_query - v_frag)) / 2.0)
+    if abs(v_query) < 1e-9 or abs(v_frag) < 1e-9:
+        return 0.0
+    c = min(1.0, abs(v_query), abs(v_frag)) * (1.0 if v_query * v_frag > 0 else -1.0)
+    b = MAX_WEIGHT * c
     return b * NEG_CONGRUENCE_CAP if v_query < 0 else b
 
 
@@ -43,6 +50,10 @@ def rerank(v_query: float, scored: list[tuple[float, str, float | None]]) -> lis
     for j, d in enumerate(order):
         d["shadow_rank"] = j
         d["delta"] = d["rank"] - j
+    for j, d in enumerate(sorted(items, key=lambda d: (-d["score"], d["rank"]))):
+        d["score_rank"] = j
+    for d in items:
+        d["term_delta"] = d["score_rank"] - d["shadow_rank"]
     return items
 
 
@@ -63,9 +74,10 @@ def observe(query_text: str, unique, connect, v_query=None, log_path: Path | Non
                 for r in conn.execute(f"SELECT fragment_id, valence FROM memory_fragments WHERE fragment_id IN ({q})", chunk):
                     vals[r[0]] = r[1]
         items = rerank(float(v_query), [(sc, row["fragment_id"], vals.get(row["fragment_id"])) for sc, row in unique])
-        rec = {"ts": time.time(), "query": (query_text or "")[:80], "mood_valence": round(float(v_query), 3),
+        rec = {"v": 2, "ts": time.time(), "query": (query_text or "")[:80], "mood_valence": round(float(v_query), 3),
                "n": len(items), "n_with_valence": sum(1 for d in items if d["valence"] is not None),
-               "changed": sum(1 for d in items if d["delta"] != 0), "items": items}
+               "changed": sum(1 for d in items if d["delta"] != 0),
+               "term_changed": sum(1 for d in items if d["term_delta"] != 0), "items": items}
         with open(log_path or _LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return rec

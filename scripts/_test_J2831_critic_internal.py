@@ -55,7 +55,9 @@ def main() -> None:
           hashlib.sha256(human.encode()).hexdigest() == HUMAN_PROMPT_SHA256)
 
     # 1. flag OFF (default)
-    check("shipped default is OFF", schema.CRITIC_INTERNAL_FRAMING_ON is False)
+    # J-4975 (D-0551): the flag shipped ON on 2026-11-26; the OFF-path checks below force it off explicitly.
+    check("shipped default is ON (J-4975)", schema.CRITIC_INTERNAL_FRAMING_ON is True)
+    schema.CRITIC_INTERNAL_FRAMING_ON = False
     for t in ("human", "internal", "timer"):
         st = state(t)
         check(f"flag OFF / {t}: system prompt unchanged", n.system_prompt_for(st) == human)
@@ -90,7 +92,7 @@ def main() -> None:
 
         # 6. the base-class hook is what the run paths call
         check("NodeBase.run path uses system_prompt_for", "system_prompt_for" in NodeBase.run.__code__.co_names)
-        check("NodeBase.run_best_of path uses system_prompt_for", "system_prompt_for" in NodeBase.run_best_of.__code__.co_names)
+        check("NodeBase.run_best_of path (via _run_best_of_inner, J-4489) uses system_prompt_for", "system_prompt_for" in NodeBase._run_best_of_inner.__code__.co_names)
     finally:
         schema.CRITIC_INTERNAL_FRAMING_ON = False
 

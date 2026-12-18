@@ -1,5 +1,6 @@
 """J-3048 step 3: score the replay rulings against the blind gold labels.  Pure reader: no model call, no write except stdout
-(and --md PATH, a table dump under the worktree).
+(and --md PATH, a table dump under the worktree). --data-dir (J-5572) reads another gold set, e.g. .../J-3048_data/v2;
+there V2/V3 are scored on the rows with a reliable tension id only, with V0/V1 repeated on those same rows beside them.
 
 Reads docs/lab/J-3048_data/{gold_pairs.jsonl,gold_labels.json,replay_gemma.jsonl,replay_falcon.jsonl}.
 gold: S (settles) is the positive class; R (restates) and U (unrelated) are both 'does not settle'.
@@ -20,7 +21,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 DATA = ROOT / "docs" / "lab" / "J-3048_data"
 VARIANTS = ("V0", "V1", "V2", "V3")
-NAMES = {"V0": "V0 live", "V1": "V1 no-prefix", "V2": "V2 +events", "V3": "V3 both"}
+NAMES = {"V0": "V0 live", "V1": "V1 no-prefix", "V2": "V2 +events", "V3": "V3 both",
+         "V0r": "V0 live (reliable rows)", "V1r": "V1 no-prefix (reliable rows)"}
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple:
@@ -54,8 +56,8 @@ def load(path: Path) -> list:
     return out
 
 
-def load_gold() -> dict:
-    labs = json.load(open(DATA / "gold_labels.json", encoding="utf-8"))["labels"]
+def load_gold(data_dir: Path = DATA) -> dict:
+    labs = json.load(open(data_dir / "gold_labels.json", encoding="utf-8"))["labels"]
     return {g: v for g, v in labs.items()}
 
 
@@ -145,12 +147,28 @@ def flips(base: dict, other: dict, gold: dict) -> tuple:
     return a, b, c, d
 
 
-def report(md: bool = False) -> str:
-    gold = load_gold()
-    pairs = [json.loads(l) for l in open(DATA / "gold_pairs.jsonl", encoding="utf-8")]
+def reliable_only(vm: dict, pairs: list) -> dict:
+    """Drop V2/V3 rulings on unreliable rows and add V0r/V1r: V0/V1 on the reliable rows, for a like-for-like reading."""
+    bad = {p["gid"] for p in pairs if p.get("tension_id_reliable", True) is False}
+    if not bad:
+        return vm
+    out = {}
+    for (arm, v), m in vm.items():
+        kept = {g: x for g, x in m.items() if g not in bad}
+        if v in ("V2", "V3"):
+            out[(arm, v)] = kept
+        else:
+            out[(arm, v)] = m
+            out[(arm, v + "r")] = kept
+    return out
+
+
+def report(data_dir: Path = DATA) -> str:
+    gold = load_gold(data_dir)
+    pairs = [json.loads(l) for l in open(data_dir / "gold_pairs.jsonl", encoding="utf-8")]
     source_of = {p["gid"]: p["source"] for p in pairs}
-    rows = {"gemma": load(DATA / "replay_gemma.jsonl"), "falcon": load(DATA / "replay_falcon.jsonl")}
-    vm = verdicts(rows)
+    rows = {"gemma": load(data_dir / "replay_gemma.jsonl"), "falcon": load(data_dir / "replay_falcon.jsonl")}
+    vm = reliable_only(verdicts(rows), pairs)
     lines = []
     ng = defaultdict(int)
     for g in gold.values():
@@ -180,7 +198,7 @@ def report(md: bool = False) -> str:
         lines.append(f"\n### arm: {arm}")
         lines.append("| variant | agree w/ gold | kappa | pass rate | false-keep | false-reject | closures still passed | refuted passed | no verdict | labeller-sure agree |")
         lines.append("|---|---|---|---|---|---|---|---|---|---|")
-        for v in VARIANTS:
+        for v in VARIANTS + tuple(x for x in ("V0r", "V1r") if (arm, x) in vm):
             m = vm.get((arm, v))
             if not m:
                 lines.append(f"| {NAMES[v]} | not run | | | | | | | | |")
@@ -204,8 +222,9 @@ def report(md: bool = False) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--md", default=None)
+    ap.add_argument("--data-dir", default=str(DATA))
     a = ap.parse_args()
-    text = report()
+    text = report(Path(a.data_dir))
     print(text)
     if a.md:
         Path(a.md).write_text(text, encoding="utf-8")

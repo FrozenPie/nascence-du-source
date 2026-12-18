@@ -128,8 +128,22 @@ def static_checks() -> None:
         if old.returncode == 0:
             old_src = old.stdout
             old_fn = {n.name: n for n in ast.parse(old_src).body if isinstance(n, ast.FunctionDef)}
-            check(_norm_j2677(ast.get_source_segment(old_src, old_fn["retrieve"])) == _norm_j2677(ret_src),
-                  f"store.retrieve() is byte-identical to {BASE_COMMIT}")
+            # J-4172 refresh: retrieve() has since gained OTHER jobs' observe-only probes (J-2677 pool stats, J-3714 phase
+            # timing, J-4277 LOD shadow, J-4403 valence shadow, J-4412 keyword shadow), so literal byte-identity no longer
+            # holds. What J-3310 promises is that IT changed nothing: every base line must survive in today's retrieve()
+            # except the three lines those later jobs rewrote in place (the _connect() with-statement and the two
+            # _log_retrieve_latency calls, which only gained pool_stats=), and key_shadow is not referenced (checked above).
+            _base_lines = [l.strip() for l in ast.get_source_segment(old_src, old_fn["retrieve"]).splitlines() if l.strip()]
+            _now_lines = {l.strip() for l in ret_src.splitlines() if l.strip()}
+            _removed = [l for l in _base_lines if l not in _now_lines]
+            _rewritten_by_later_jobs = {
+                "with _connect() as conn:",
+                "_log_retrieve_latency(0, 0, _elapsed_ms_sql, 0.0, path=_path_label)",
+                "_log_retrieve_latency(len(all_rows), _episodic_tier_n, _elapsed_ms_sql, _elapsed_ms_score, path=_path_label)",
+            }
+            check(set(_removed) <= _rewritten_by_later_jobs,
+                  f"store.retrieve() keeps every {BASE_COMMIT} line except {len(_rewritten_by_later_jobs)} rewritten by later jobs "
+                  f"(unexplained removals: {sorted(set(_removed) - _rewritten_by_later_jobs)})")
         else:
             print(f"  SKIP  base commit {BASE_COMMIT} not reachable from this tree")
     except Exception as exc:

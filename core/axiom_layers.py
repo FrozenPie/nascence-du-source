@@ -218,8 +218,9 @@ def compose_floor(data: dict) -> tuple[str, str]:
     _L5 = data.get("L5_working_self", {}) or {}
     _stance = (_L5.get("current_stance") or _L5.get("stance") or "").strip()
     if _stance:
+        from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
         parts.append("\n(passing stance — what has lately been on your mind; weather, not who you are: "
-                     + _stance[:200] + ")")
+                     + _stance + ")")
     # C3 (systems check 2026-06-22): the Self-Efficacy Court (first independent witness of demonstrated CAPABILITY)
     # was orphaned by the multilevel cutover — its identity_block lived only in the legacy load path. Wire it here
     # so it can testify when it has admissible evidence; it abstains (returns None) otherwise, so usually silent.

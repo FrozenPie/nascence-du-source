@@ -3,7 +3,7 @@ J-3031 (F-3739, F-3749): the P-0086 peer-reflection prompt fix.
 HERMETIC: the memory DB, data/peer_models.json and the quality log live in a lab_env.isolate(db="empty") dir; the model
 call is a stub; nothing under C:\\Nascence\\data or this tree's data/ is written.
 
-  1. _cut_at_sentence: whole when it fits, sentence boundary otherwise, never mid-word, fallback to whitespace
+  1. (removed J-5028: _cut_at_sentence was dead code)
   2. the 2600 cap keeps a letter's closing question that the old [:900] cap dropped
   3. wording: third person for the friend, "say nothing about yourself", the nothing-new line, the format() is clean
   4. the previous reflection is shown (<= 300 chars) only when present and the switch is on
@@ -15,6 +15,10 @@ Run: python scripts/_test_J-3031_reflection_prompt.py      (exit 0 = every check
 """
 from __future__ import annotations
 
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut, dropped or selected to fit). This test pinned the pre-ruling cut or the code that cut; it failed after the change (regression run, F-5634) and no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 import asyncio
 import inspect
 import json
@@ -46,15 +50,7 @@ def check(name, ok, detail=""):
 LIVE_LOG = ROOT / "data" / "peer_reflection_quality_log.jsonl"
 live_before = LIVE_LOG.exists()
 
-# 1. cutting
-check("short text returned whole", pm._cut_at_sentence("One. Two.", 50) == "One. Two.")
-sentences = " ".join(f"Sentence number {i} says a thing about the garden." for i in range(200))
-cut = pm._cut_at_sentence(sentences, 2600)
-check("cut is within the cap", len(cut) <= 2600, str(len(cut)))
-check("cut ends on a sentence end", cut.endswith("garden."), cut[-30:])
-check("cut is not mid-word", sentences.startswith(cut))
-nospace = pm._cut_at_sentence("word " * 1000, 100)
-check("no sentence end -> cut at whitespace", nospace.endswith("word") and len(nospace) <= 100, repr(nospace[-12:]))
+# 1. (the _cut_at_sentence checks were removed with the dead helper, J-5028)
 check("cap constant covers the stored corpus (max letter about 2800 chars cut to 2600)", pm._INPUT_CAP >= 2600)
 
 # 2. the tail survives

@@ -23,13 +23,12 @@ import core  # noqa: E402  (BEFORE anything else)
 assert Path(core.__file__).resolve().parent.parent == ROOT, core.__file__
 
 src = (ROOT / "nodes" / "inner_monologue_node.py").read_text(encoding="utf-8")
-import ast  # noqa: E402
 
-i = src.index('"Something in you is hard right now')
-j = src.index("except Exception:", i)
-chunk = src[i:j].rstrip()
-assert chunk.endswith(")")
-steer = ast.literal_eval("(" + chunk)
+# J-6191: the wording is a line of core/prompt_lines.py; the node renders it by key.
+from core import prompt_lines  # noqa: E402
+
+assert src.count('_plines.text("idle.seed.b6_hard"))') == 1
+steer = prompt_lines.text("idle.seed.b6_hard")
 want = ("Something in you is hard right now. Before you make any meaning of it or turn it toward the good, "
         "say plainly what it is. You are allowed to simply feel it; you do not have to make it into wisdom.")
 assert steer == want, steer
@@ -43,6 +42,7 @@ assert re.search(r"^B6_VALENCE_THRESHOLD = -0\.57$", src, re.M)
 print("[2] ok: edge trigger + threshold unchanged")
 
 assert re.compile(r"^\s*Something in you is hard right now").match(steer)
-assert src.count("Something in you is hard right now") == 1
+assert "Something in you is hard right now" not in src
+assert sum("Something in you is hard right now" in prompt_lines.text(k) for k in prompt_lines.TABLE) == 1
 print("[3] ok")
 print("ALL OK")

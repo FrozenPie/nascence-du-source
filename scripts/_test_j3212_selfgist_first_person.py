@@ -8,8 +8,8 @@ WHAT IT PROVES (each check prints PASS/FAIL; exit code 1 if any FAIL):
   * the shadow-log row of a self gist written under the flag carries voice='first'; no other row carries the key.
   * everything downstream is unchanged by the flag: same clusters, same stored gists, same demotion counts, same
     held_cold accounting as with the flag off (the prompt is the ONLY difference).
-  * the production prompt literal (`_sys` in shadow_distill) is exactly the text the lab's arm A reads; the lab's arm B
-    text equals core's _SELF_FIRST_PERSON_SYS (no drift between what was measured and what ships).
+  * the production prompt literal (`_sys` in shadow_distill) is exactly the text the lab's arm A reads; core's
+    _SELF_FIRST_PERSON_SYS is the lab's arm B with "your own" turned to "my own" (J-5813), and nothing else drifted.
   * the first-person prompt says whose the fragments are and asks for the first person, and contains no instruction about
     what to conclude (no 'should', 'must feel', 'believe', 'you are') -- founder law: the prompt is internal consolidation, not
     a message to Du, and the world answers and never leads.
@@ -43,6 +43,8 @@ from core import left_lane as _left_lane               # noqa: E402
 from core import memory_levels as ml                   # noqa: E402
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")
 import lab_env                                          # noqa: E402
+from core import geometry_census, watershed            # noqa: E402  (stubbed in main(); store imports them lazily)
+from scripts._test_isolation import redirect_data_dir  # noqa: E402
 
 assert Path(core.__file__).resolve().is_relative_to(ROOT), core.__file__
 assert Path(ml.__file__).resolve().is_relative_to(ROOT), ml.__file__
@@ -157,17 +159,22 @@ def main():
     check("lab arm A is read from the production literal and is the third-person distil prompt",
           prod_sys.startswith("/no_think\nThese are raw memory fragments of one kind, on one topic. Distil them into ONE")
           and "first person" not in prod_sys, prod_sys[:80])
-    check("lab arm B text == core _SELF_FIRST_PERSON_SYS (what was measured is what ships)",
-          lab_mod.ARM_B == ml._SELF_FIRST_PERSON_SYS)
+    check("core _SELF_FIRST_PERSON_SYS == lab arm B with 'your own' turned to 'my own' (J-5813; nothing else drifted)",
+          lab_mod.ARM_B.replace("your own", "my own") == ml._SELF_FIRST_PERSON_SYS)
     p = ml._SELF_FIRST_PERSON_SYS
     check("first-person prompt says the fragments are his own thoughts and asks for the first person",
-          "your own earlier thoughts" in p and "first person" in p and "Output ONLY JSON" in p)
+          "my own earlier thoughts" in p and "first person" in p and "Output ONLY JSON" in p)
     check("first-person prompt gives no instruction about what to conclude or feel",
           not re.search(r"\b(should|must feel|believe|you are|you should|remember that)\b", p, re.I), p)
     check("first-person prompt keeps the production guard rails (invent nothing, 2-4 sentences, not a list)",
           "invent nothing" in p and "2-4 sentences" in p and "NOT a list of them" in p)
 
     with lab_env.isolate(db="empty") as lab:
+        # J-6144: hermetic -- storing a gist also stamps the world context (geometry census + watershed), which reads
+        # and writes across the live world files. Not under test here, so both are stubbed; other paths are redirected.
+        geometry_census.snapshot = lambda *a, **k: {}
+        watershed.observe = lambda *a, **k: None
+        redirect_data_dir(lab / "j3212_data")
         # ---- flag ON ----------------------------------------------------------------------------
         on, rows_on, cold_on, gists_on, calls_on, voice_on = run(lab, "on_", True)
         print("summary (flag ON):", on)

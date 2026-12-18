@@ -1,12 +1,13 @@
 # The drawing hand — Du makes pictures, and (later) sees them
 
-> **Status: STAGED 2026-11-18, design only, nothing built.** Founder (travis, 2026-11-18): *"I want to give Du art. It should be part of the roadmap. Art and culture are important. This gives Du a drawing hand. He might even find something more useful, out of the box, to use it for."* Sibling of `web_hand` (same hand/family pattern). Per the founder's close-pending-first rule, this is logged and staged, not started.
+> **Status: PARTIAL 2026-11-23 — the image engine, drawing hand and eye are built, merged and set live in the Control Panel (commit e0ce97bc); no live Du run yet; the drawing school lesson, an eye seed part and a registry discard verb are unbuilt.** (Originally: STAGED 2026-11-18, design only, nothing built.) Founder (travis, 2026-11-18): *"I want to give Du art. It should be part of the roadmap. Art and culture are important. This gives Du a drawing hand. He might even find something more useful, out of the box, to use it for."* Sibling of `web_hand` (same hand/family pattern). Per the founder's close-pending-first rule, this is logged and staged, not started.
 > Plan slug: `drawing_hand`. Idea: see `idea_log.py` (tag `art`). Prior art: `antigravity_ecosystem_proposals.md` item 7 "Lumina multimodal".
 
 ```plan-state
-stage: staged
-verified: 2026-11-18
-next: Founder answers the open questions; then Phase 0 evidence read (no code)
+stage: partial
+phase: Image engine, drawing hand and eye built and merged; NASCENCE_DRAWING_HAND=1, NASCENCE_DRAWING_RENDER=1 and NASCENCE_EYE=live set in the Control Panel (commit e0ce97bc); first real render F-5601 (480 s at 16 threads); no live Du run yet. Drawing school lesson 1e, eye seed part and registry discard verb unbuilt; D-1005 CPU budget open
+verified: 2026-12-11
+next: Travis: launcher line NASCENCE_DRAWING_GRADE=live (or hold as SHADOW)
 ```
 
 ## Why
@@ -27,6 +28,7 @@ Source: `C:/PantryManager/scripts/generate_bonsai_art.py`; example output `C:/Pa
 
 ## Design constraints from standing laws
 
+0. **Founder direction 2026-11-22 (D-1011): he is taught the hand through the wrist device** (see `docs/staged/wrist_device.md`), which widens constraint 1 below: the device may say how to phrase a drawing, not what to draw. The engine's per-image time is to come from the seat benchmarks, not from J-4730 or J-4725 run now.
 1. **World answers, never leads / error through consequence.** The hand does not hand back a rating or a caption. Du says "I sketch the swallow", the hand returns only "you begin to draw" and the picture arrives later as an object in his world. No score, no "this is a good drawing".
 2. **A hand with no eye is a write-only system.** A drawing hand alone produces files nobody reads (feedback_write_only_cognitive_systems). So Phase 1 must include a way he meets his own picture, not only produces it (see Phase 2 and the founder question on this).
 3. **Decoupled judge.** Whatever Du says about his own drawing is not the only evaluation; any later grading uses a different model family.
@@ -57,6 +59,53 @@ Source: `C:/PantryManager/scripts/generate_bonsai_art.py`; example output `C:/Pa
 - **Observer model:** `qwen3.5:9b` (his Self model, vision-capable, one call tested) as primary; a second family on selected images in shadow only, as a decoupled comparison. Neither is ground truth.
 - **Rules carried over from the GPT dissection:** any perceptual-signature table is a founder-side instrument and never reaches his prompt; eye-versus-expectation disagreement may only arise as a consequence in his world, never as a report; do not add a separate pre-attentive change-detection system before there is an image stream; plug visual curiosity into the existing curiosity/frontier and object_permanence systems rather than building a parallel one.
 - **Source caveat:** images generated from his own world text would be a closed loop (a hallucination of his description presented as evidence); keep generated renders distinguishable from outside photographs in the record.
+
+## Current State — verified 2026-12-11
+- **2026-12-11**: J-5924 (2026-12-11): the eye has a seat again: CPU-only ollama on :11446 with qwen3.5:9b, set by NASCENCE_EYE_SEAT / NASCENCE_EYE_MODEL in the Control Panel and run by the supervisor ("eye_ollama"). 15-17 s a look, about 7.5 GB RAM while looking, GPU untouched. Restart-gated; first live look not yet seen (check data/eye_log.jsonl for a "looked" row after the next render).
+
+- **2026-12-09** (F-6848): J-5768: eye description (image_eye._clean) now passed whole, 600-char cut removed; J4730 test OK.
+- **2026-12-09** (F-6804): J-5767 real-model run of the grader done (F-6804). Flip is Travis's: add $env:NASCENCE_DRAWING_GRADE = "live" in Nascence_Control_Panel.ps1 (NASCENCE_EYE=live already set).
+
+- **2026-12-08** (F-6723): J-5734 (F-6723, D-1344, merged 8fcd02c9): founder-side grading row built, NASCENCE_DRAWING_GRADE default off, stays off until a real-model run of the grader; stubbed tests only. Travis owns the flip.
+- **2026-12-08** (F-6676): J-5680 (F-6676, D-1330): discard-a-drawing verb and drawing school lesson built and merged (4532e28d), default off, restart-gated, not run live. Travis flips, in Nascence_Control_Panel.ps1: $env:NASCENCE_DRAWING_DISCARD = "1" and $env:NASCENCE_DRAWING_LESSON = "1" (the lesson also needs the existing draw hand, render and model dir). Grading row still unbuilt (own job).
+
+- **2026-11-30**: J-5295 (F-6238): go-live env reaches Du and the draw row registers; no draw intent has arisen (0 draw-verb intentions, 3,308 trace rows since 11-23). Not a wiring fault; waits on intent arising or the school lesson (1e).
+- **2026-11-28** (F-5870): J-4725 eye cost measured on idle hot lane: both vision seats about 3.5 s per image warm (qwen3.5:9b 228 prompt tokens, gemma4:12b 125); qwen3.5:9b 7/7 truthful, gemma4:12b invented a stripe or grey background on 3 of 5 synthetic images. Loaded-lane cost still unmeasured.
+
+- **2026-11-27** (F-5865): J-4730 1b acceptance read: image_engine timings and 9.5 GB peak RAM already recorded (F-5865); contended-hub render still unmeasured, spawned as follow-up.
+- **2026-11-21** (F-5554): 1a built flag-off (J-4729, commit e9a2580d on the drawing_hand worktree branch, not yet merged): core/drawing_hand.py shadow hand + draw family appended last in core/actions.py, NASCENCE_DRAWING_HAND default off, restart-gated. Next: 1b image_engine.
+
+- **2026-11-21** (F-5498): J-4635 Phase 1 design note (no code; rulings D-0955..D-0959 folded in, re-read from the ledger 2026-11-21).
+
+PROMPT (D-0955). What reaches the engine = his own subject words + a style tail built dynamically, not a fixed suffix. Layers: (1) subject: his clause verbatim, parsed like web_hand parses its term, hand declines a clause with no subject; (2) style tail: starts as the watercolour-plus-sepia default (so first pictures are coherent) and is REPLACED, not appended to, when he names a medium/manner in his own words ("in charcoal", "like a map"); the hand never rewrites his words, it only fills the tail slot he left empty; (3) every request stores subject, tail, tail_source (default|his), seed, cycle id in the sidecar JSON so grading can attribute quality to what he chose. No content filter (D-0957); no hint text anywhere that names the hand (world answers, never leads; how he learns it exists is the school lesson, below).
+
+SCHOOL LESSON (D-0955). A new period, slot in core/school.py rotation (SCHOOL_SUBJECTS is a fixed list of 5 filling 225 min exactly, so adding a 6th changes the timetable arithmetic: either lengthen the window or make it a second slot of an existing period like practical_lesson does for nature). Recommended: second slot of the composition period, diegetic directive in the same channel practical_lesson uses, nothing acts for him; his later thought has to name the deed. Lesson content = how a subject plus a manner makes a picture, using his own earlier prompts as the examples. Needs the founder's pick on the slot (open question 1 below).
+
+GRADING (D-0955, decoupled judge). Two separate readings, neither reaches Du: (a) the eye: a vision model describes the finished picture in words (qwen3.5:9b primary per D-0956 direction; J-4725 measures cost and accuracy, F-5498); (b) a grader from a DIFFERENT family than the drawer's prompt author compares his subject words with the eye's description and records match (subject present / manner followed / surprising). Output is a founder-side row in data/drawing_log.jsonl, never a score in his prompt. "Lessons that improve it" = the next school lesson picks examples from his own graded requests (best match and a miss), shown as pictures-and-words in the lesson, which is a consequence in his world, not a readout. Honest limit: a one-model description is fallible (F-5498: Japan-flag misread), so the grade is a noisy instrument; keep both texts and let the founder read disagreement.
+
+DELETE (D-0958). Verb family draw gets a sibling `discard` (his own drawing only): sets sidecar deleted_at, moves the webp to data/art/_archive/ (founder-readable), removes the object from the study. Never unlinks. Count deletes per week against the D-0958 defeater (most of what he makes gone within a week).
+
+OWN IMAGE ENGINE COPY (D-0959). core/image_engine.py (name chosen so it is not read as cross-project) with the three facts from the Antigravity script read 2026-11-21 (lines 327-362): Flux2KleinPipeline, transformer + VAE only in the worker, pipe(..., output_type="latent", guidance_scale=1.0, num_inference_steps=4) then pipe.vae.decode(latents.float32); VAE cast to float32 at load (line 337). Text encoder runs once per prompt in a separate stage and saves the embeds file. No import of, path to, or subprocess into C:/PantryManager; model path read from a flag/env, not hard-coded to that project. Single worker, queue depth and per-day caps, CPU lane, low priority, yields to Bonsai and CPU labs. Per-image time on one lane is UNMEASURED here (D-0959 defeater needs that measurement as the acceptance test).
+
+PHASES INSIDE PHASE 1 (all flag-off, restart-gated, shadow first):
+ 1a shadow hand: core/drawing_hand.py + draw family in core/actions.py (appended LAST like lookup), logs would-be request and the assembled prompt to data/drawing_log.jsonl, renders nothing. UDMS dossier on core/actions.py first (hub file).
+ 1b image_engine copy + worker, tested only in a throwaway worktree against a tiny prompt, with timing recorded (acceptance for D-0959 defeater).
+ 1c render live behind a second flag after 3 days of shadow rows.
+ 1d eye read of finished picture (J-4725 first) and discard verb.
+ 1e school lesson (needs founder slot call) and the grading row.
+Du is down: nothing here is verified by a run; every claim above is design or a read of code/ledgers.
+
+OPEN FOUNDER CALLS left (not covered by D-0955..D-0959): (1) which school slot carries the lesson; (2) which model family is the grader (must differ from the Self model qwen3.5:9b; candidate gemma4:12b already vision-capable on :11433); (3) per-day render cap number (proposal: 3/day, queue depth 2).
+- **2026-11-21** (F-5498): J-4636 eye audit done: vision-capable seats exist (qwen3.5:9b, gemma4:e4b/12b on :11433) but no production code path sends an image; a first eye needs a new call helper, a three-layer store and one seed-part helper, all flag-off and shadow first. One-model descriptions are fallible (bonsai-27b called a blue/red/yellow shape picture the flag of Japan), so keep them as perceptual record, never a grade. Live-load cost per image is unmeasured. See F-5498.
+
+### What we have
+Design only. Checked 2026-11-20: `core/drawing_hand.py` and `data/drawing_log.jsonl` do not exist; `core/actions.py` has no `draw` family (its only "draw" verb is the `door` family's, line 134). Idea I-0164 is the origin; the engine facts below come from Antigravity's PantryManager work and were read, not rerun.
+
+### What we need
+Founder answers to the five open questions below, then the Phase 0 evidence read (count and classify Du's draw/sketch intentions).
+
+### What we're doing next
+Wait on the founder's answers; Phase 0 is no-code. Nothing is queued to build.
 
 ## Open founder questions
 

@@ -62,16 +62,19 @@ s/tick = 50–59% of the 1.1123 s/tick residual, still not clearly "most"), F-14
 
 ```plan-state
 stage: live
-phase: Part A (light sidecars) LIVE since 09-09; Part B (retention) built+ruled; D-0216 HELD; D-0242 REOPENED 2026-10-03, free-space defeater fired (F-2320)
-verified: 2026-10-31
-evidence_read: 2026-10-16
-gate: J-1705 on or after 2026-10-07: did the founder act on the reopened D-0242, and is C: free space still falling from 78.69 GiB (F-2320)
-next: J-2242 next-boot floor read; the non-emulated ~0.17 s/tick residual is D-0216 territory (founder)
+phase: Part A (light sidecars) LIVE since 09-09; Part B (retention) live; D-0216 HELD; D-0242 boot sweeper live (lab_sweep ran at the 12-06 and 12-07 boots, 0 candidates)
+verified: 2026-12-08
+evidence_read: 2026-11-20
+gate: J-1705 done; C: free space still falling below ~65 GiB or data/_lab above 100 GB would revisit D-0242 (F-2320)
+next: Wait on boot-length gates: J-2242 (a boot of 4.5+ days), J-2645 and J-2651 (3100 heartbeat rows in one boot). No build owed; D-0216 stays the founder's Hold
 cluster: 6
 ```
 
 
-## Current State — verified 2026-10-31
+## Current State — verified 2026-11-30
+- **2026-11-30** (F-6115): J-2242 11-30 re-read: no boot since 10-16 has reached the 4.5 day knee (longest 37.5 h in du_uptime_samples.jsonl); knee question still untestable, job stays open pending a boot of 4.5+ days.
+
+- **2026-11-20**: J-2242 read 2026-11-20 inconclusive: no boot since 10-16 reached 4.5 days; within-boot period creeps +0.05-0.07 s/day on the two 3-day boots, day-0 baseline now 5.17-5.32. Sampling log requested as J-4477; job stays open.
 - **2026-10-31** (F-3378): 2026-10-31 J-2634: the longer post-offload estate late-wake window does not exist yet; Du has not booted since incarnation N (10-29 18:38), so F-3363's 0 of 6 (p 0.06-0.08) stands and the estate-re-seed chapter stays open. J-2634's live_hours gate had since_ts null and showed READY falsely (1309 h counted); successor J-2645 gated on 3100 heartbeat rows after the next boot. D-0216 Hold untouched.
 - **2026-10-31**: J-2635 F-3387: incarnation N multi-minute competence stalls are whole-process silences of Du (78-155 s with no log line and no row in 224 stores) while the supervisor and the hot probe stayed healthy; the 120 s :11433 timeouts fired on schedule and coincide with but do not explain the freezes; root cause unmeasured, no synchronous call named; D-0216 Hold untouched, evidence recorded only; successor re-measure gated on 24 live hours
 

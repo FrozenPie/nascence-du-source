@@ -222,12 +222,12 @@ saw_thump = set()
 for _ in range(40):
     saw_thump.add(cat_sounds.line_for("cat_thump", False, "windowsill", "the cat", "", "garden"))
 check("T4 the quoted 'From the next room, the small thump' now reads as the house, outdoors",
-      "From somewhere in the house, the small thump of the cat coming off a windowsill." in saw_thump, str(saw_thump))
+      "From somewhere in the house, the small thump of something coming down off a windowsill." in saw_thump, str(saw_thump))
 saw_dem = {cat_sounds.line_for("cat_demand", True, "garden", "the cat", "", "garden") for _ in range(40)}
 check("T4 the quoted 'following you room to room' reads 'following you about' outdoors",
       "The cat repeats the same flat vowel at intervals, following you about." in saw_dem and not any("room to room" in l for l in saw_dem), str(saw_dem))
-saw_in = {cat_sounds.line_for("cat_thump", False, "windowsill", "the cat", "", "study") for _ in range(40)}
-check("T4 indoors the 'next room' line is kept as written", "From the next room, the small thump of the cat coming off a windowsill." in saw_in)
+saw_in = {cat_sounds.line_for("cat_thump", False, "windowsill", "the cat", "", "study") for _ in range(200)}
+check("T4 indoors the 'next room' line is kept as written", "From the next room, the small thump of something coming down off a windowsill." in saw_in)
 
 # tick() passes his place: drive one emission through the real tick() with the world stubbed
 cat_sounds.emissions = lambda state, now, dt: ["cat_thump"]

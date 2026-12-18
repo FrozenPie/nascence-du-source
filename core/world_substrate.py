@@ -259,6 +259,17 @@ def get_object(object_id: str) -> SubstrateObject | None:
     return _load().get(object_id)
 
 
+def looked_things() -> list[dict]:
+    """Every thing observed at least once: {object_id, object_class, name, looked_ts (latest observation)}.
+    Read-only (J-6212, core/object_places.py)."""
+    out: list[dict] = []
+    for oid, o in _load().items():
+        ts = [float(x.get("timestamp") or 0) for x in o.observations]
+        if ts:
+            out.append({"object_id": oid, "object_class": o.object_class, "name": o.name, "looked_ts": max(ts)})
+    return out
+
+
 def get_objects_at_location(location: str) -> list[SubstrateObject]:
     """All substrate objects at a given location."""
     return [obj for obj in _load().values() if obj.location == location]
@@ -272,6 +283,23 @@ def update_location(object_id: str, new_location: str) -> bool:
     objs = _load()
     obj = objs.get(object_id)
     if not obj:
+        return False
+    obj.location = new_location
+    _save()
+    return True
+
+
+def sync_location(object_id: str, new_location: str) -> bool:
+    """J-6128 (F-7113): called by world_objects.mutate_object_position() so a relocation never leaves this store
+    naming the old place. Works on the live cache WITHOUT refreshing it: the place modules' registration loops
+    hold that dict with objects added but not yet saved, and a reload mid-loop would drop them. Never seeds a
+    missing store. True only if a location was changed and saved."""
+    if not _cache:
+        if not _SUBSTRATE_F.exists():
+            return False
+        _load()
+    obj = _cache.get(object_id)
+    if not obj or obj.location == new_location:
         return False
     obj.location = new_location
     _save()
@@ -511,12 +539,24 @@ def describe_and_observe(object_id: str, action: str = "look") -> str:
             v = str(d.get("value", "")).replace("_", " ")
             return v if v and v.lower() not in ("unknown", "undetermined") else ""
 
-        bits = [_QUALITY_PREFIX.get(f, "{v}").format(v=_v(f)) for f in _QUALITY_FIELDS if _v(f)][:3]
+        from core import world_state_gate as _wsg   # J-5000: non-wood look drops wood-only fields (flag, default off)
+        _oc = (get_object(object_id).object_class if get_object(object_id) else "")
+        _qf = _wsg.look_fields_for_class(_oc, _QUALITY_FIELDS)
+        bits = [_wsg.look_prefix_for_class(_oc, f, _QUALITY_PREFIX.get(f, "{v}")).format(v=_v(f)) for f in _qf if _v(f)][:3]
         # root-cause clean here, not just at each display site (buses.object_ledger_line, moved from
         # couriers 2026-08-22, reads these stored features back later, verbatim) — no consumer
         # should ever see a raw enum again.
         feats = {k: str((v or {}).get("value", "")).replace("_", " ") for k, v in o.items()
                 if str((v or {}).get("value", "")).lower() not in ("", "unknown", "undetermined")}
+        _keep = set(_wsg.look_fields_for_class(_oc, list(feats)))
+        feats = {k: v for k, v in feats.items() if k in _keep}
+        try:   # J-5280 Phase 1 shadow, one call, before this look is recorded; fail-open
+            from core import perceptual_identity as _pi
+            _pi.shadow_look(object_id, feats)
+        except profile.NonLiveWriteError:
+            raise
+        except Exception:
+            pass
         if feats:
             record_du_observation(object_id, action, feats)
         _stamp_last_looked(object_id)
@@ -602,6 +642,10 @@ def record_du_inference(object_id: str, hypothesis: str, confidence: float,
         prev["superseded_by"] = iid
     obj.record_inference(record)
     _save()
+    try:                                       # J-5989: creation facts, record only (switch creation_facts)
+        from core import creation_facts_detail as _cfd; _cfd.formed("hypothesis", iid)
+    except Exception:
+        pass
     return record
 
 

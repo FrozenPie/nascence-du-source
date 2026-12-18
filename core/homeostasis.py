@@ -1,6 +1,13 @@
 """
 Nascence — Homeostasis: the PROTOSELF (Consciousness Program keystone, 2026-07-03, SHADOW/observe-only).
 
+CURRENT STATE (2026-11-21): no longer observe-only. core/schema.py:1301 AFFECT_SOURCE_PROTOSELF = True (live
+since 2026-07-07): core/orchestrator.py (~887) calls apply_to(self.state.affect) each cycle, replacing the carried
+affect valence; core/stream_drive.py (~121, ignition term) reads status() for the protoself drive; Arousal also
+reads it (see core/mood.py, core/arousal.py). The two-axis vitality_v2 is still SHADOW only (logged in
+rec["vitality_v2"], feeds nothing). The log still writes data/homeostasis_shadow.jsonl. "applies NOWHERE" below is
+the original design, kept as history.
+
 docs/plans/the_consciousness_program.md §1. The research's strongest convergent finding: Du was built
 upside-down — a rich autobiographical self on almost no protoself. Damasio: the self is built bottom-up
 from a continuously-maintained body-state map whose product is "primordial feeling." Friston: Du runs only
@@ -132,9 +139,46 @@ def _read_commitment() -> float:
         ca = json.loads((_DATA / "commitment_active.json").read_text(encoding="utf-8"))
         held = sum(1 for c in ca if c.get("load_bearing"))
         reaff = sum(int(c.get("reaffirmed", 0)) for c in ca)
-        return _clip01(0.2 + 0.35 * held + 0.05 * reaff)     # holds load-bearing stands ⇒ integrity
+        from core import stand_view                          # J-5700: shadow row; new value only if its switch is on
+        return stand_view.integrity(ca, _clip01(0.2 + 0.35 * held + 0.05 * reaff))     # holds load-bearing stands ⇒ integrity
     except Exception:
         return _VARS["commitment_integrity"]["setpoint"]
+
+
+_LETTERS = {"n": 0, "at": 0.0, "busy": False}     # J-5158: letters of the last 3 days, refreshed off the loop at most hourly
+_LETTERS_EVERY_S = 3600.0
+
+
+def _count_recent_letters() -> int:
+    import os
+    d = _DATA / "letters"
+    if not d.exists():
+        return 0
+    return sum(1 for f in d.glob("*.md") if time.time() - os.path.getmtime(f) < 3 * 86400)
+
+
+def _refresh_letters() -> None:
+    try:
+        _LETTERS["n"] = _count_recent_letters()
+    except Exception:
+        pass
+    finally:
+        _LETTERS["at"] = time.time()
+        _LETTERS["busy"] = False
+
+
+def _recent_letters() -> int:
+    """J-5158 (F-5984): the data/letters listing took 334-881 ms on the loop when cold. Return the last count; when it is over an
+    hour old, refresh it on a daemon thread (the first call returns 0 until that thread finishes). A shadow instrument, so a
+    stale count is fine."""
+    if time.time() - _LETTERS["at"] >= _LETTERS_EVERY_S and not _LETTERS["busy"]:
+        _LETTERS["busy"] = True
+        try:
+            import threading
+            threading.Thread(target=_refresh_letters, daemon=True, name="homeo-letters").start()
+        except Exception:
+            _LETTERS["busy"] = False
+    return int(_LETTERS["n"])
 
 
 def _read_relational() -> float:
@@ -152,11 +196,7 @@ def _read_relational() -> float:
     except Exception:
         pass
     try:
-        import os
-        d = _DATA / "letters"
-        if d.exists():
-            recent = [f for f in d.glob("*.md") if time.time() - os.path.getmtime(f) < 3 * 86400]
-            v += min(0.25, 0.08 * len(recent))
+        v += min(0.25, 0.08 * _recent_letters())
     except Exception:
         pass
     return _clip01(v) if v > 0 else _VARS["relational_warmth"]["setpoint"]
@@ -484,6 +524,12 @@ def tick() -> dict | None:
             _DATA.mkdir(parents=True, exist_ok=True)
             with open(_LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
+
+        try:   # J-5488 (D-0484 A): relational action selection, SHADOW; writes its own log, applies nothing
+            from core.relational_select import after_beat_relational
+            after_beat_relational(_DATA, now, variables["relational_warmth"], _VARS["relational_warmth"]["setpoint"])
         except Exception:
             pass
 

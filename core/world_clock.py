@@ -55,12 +55,32 @@ def _spring_factor(t: float) -> float:
 def tide(t: float | None = None) -> dict:
     """The tide as a pure function of time: level ∈ [0,1] (0=low, 1=high), rising/falling, phase word.
     +sin phase → high at phase 0.25 (matches the lived scene). CONSISTENCY is the whole point.
-    Amplitude now varies with lunar phase (spring/neap) — see _spring_factor above."""
+    Amplitude now varies with lunar phase (spring/neap) — see _spring_factor above.
+    With world_place.TIDE_MODE live (J-4617) level and rising come from the real-moon tide instead."""
     t = time.time() if t is None else t
+    real = _tide_real(t)
+    if real is not None:
+        return _tide_dict(real[0], real[1], t)
     ang = 2 * math.pi * (t % _TIDE_PERIOD_S) / _TIDE_PERIOD_S
     amp = _NEAP_AMP + (_SPRING_AMP - _NEAP_AMP) * _spring_factor(t)
     level = 0.5 + amp * math.sin(ang)
     rising = math.cos(ang) > 0                            # d(sin)/dt = cos → rising while cos>0
+    return _tide_dict(level, rising, t)
+
+
+def _tide_real(t: float) -> tuple[float, bool] | None:
+    """(level, rising) from the real-moon tide when it is switched on for t, else None (the old sine answers)."""
+    try:
+        from core import world_place as _wp
+        if not _wp.tide_live(t):
+            return None
+        from core import tide_lunitidal as _tl
+        return _tl.level_repinned(t)
+    except Exception:
+        return None                                       # fail-open to the old sine, never a crash
+
+
+def _tide_dict(level: float, rising: bool, t: float) -> dict:
     if level < 0.25:
         word = "out"
     elif level > 0.75:

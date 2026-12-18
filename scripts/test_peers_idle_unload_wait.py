@@ -15,6 +15,8 @@ stubs; all writes happen under lab_env.isolate.
 Run: python scripts/test_peers_idle_unload_wait.py   (exit 0 = all passed)
 """
 from __future__ import annotations
+import os as _os
+_os.environ["NASCENCE_JUDGE1_ENGINE"] = "12b"   # J-5940: written against the :11439 hub (the revert seat)
 import asyncio, json, sys
 from pathlib import Path
 
@@ -78,6 +80,7 @@ def main():
     real_mono = _t.monotonic
     try:
         with isolate(also=[(peers, ["_CORR_DIR", "_PEER_LETTER_QUALITY_LOG"])], db="empty"):
+            peers._IDLE_UNLOAD_HUB_IS_LAZY = True    # J-5253: production default is False (hub resident); tests cover the lazy path
             peers.compose_letter = fake_compose
             peers._retry_sleep = fake_sleep
             peers._choose_stance = lambda p: None
@@ -92,6 +95,14 @@ def main():
             check("40 s -> 330", f(peers._HUB_LLAMA, 40) == 330)
             check("400 s -> 70", f(peers._HUB_LLAMA, 400) == 70)
             check("other hub -> 0", f(peers._HUB_MISTRAL, 40) == 0)
+
+            print("[7] resident hub (J-5253 default): no wait")
+            peers._IDLE_UNLOAD_HUB_IS_LAZY = False
+            check("resident -> 0", f(peers._HUB_LLAMA, 40) == 0)
+            ok = go("twain", [BAD, GOOD], [40, 5])
+            check("resident: retry without wait", ok is True and sleeps == [] and
+                  not [x for x in rows() if x.get("event")])
+            peers._IDLE_UNLOAD_HUB_IS_LAZY = True
 
             print("[1] flagged then healthy on :11439")
             ok = go("twain", [BAD, GOOD], [40, 5])

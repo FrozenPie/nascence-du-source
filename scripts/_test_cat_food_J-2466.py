@@ -32,6 +32,7 @@ Run:  python scripts/_test_cat_food_J-2466.py   (from the worktree root)
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import tempfile
@@ -67,9 +68,15 @@ FP_BEFORE = _fingerprint()
 from core import cat, cat_sounds, cat_referent, provisions, supply, garden_life, life, life_traces  # noqa: E402
 from core import activity_memory, study_life, sensorium, garden, world_traces, locomotion, world_clock  # noqa: E402
 from core import world_substrate, world_objects  # noqa: E402
+from core import flow_switch  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="cat_food_J2466_"))
 print("isolated store dir:", TMP)
+# J-6020: the live data/flow_switches.json (and NASCENCE_FLOW_* env) must not decide what this harness tests --
+# `deed_once` on makes react() return None for a repeat of the same sentence within 15 s.
+flow_switch._SWITCH_F = TMP / "flow_switches.json"
+for _k in [k for k in os.environ if k.startswith(flow_switch.ENV_PREFIX)]:
+    del os.environ[_k]
 cat._STATE_F = TMP / "cat_state.json"
 cat._HUNT_LEDGER_F = TMP / "cat_hunt_ledger.jsonl"
 cat._FOUND_LEDGER_F = TMP / "cat_found_ledger.jsonl"

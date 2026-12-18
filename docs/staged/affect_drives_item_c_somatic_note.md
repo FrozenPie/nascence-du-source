@@ -1,29 +1,26 @@
 # Affect Drives Item C (+ drowsiness section 2 folded in): one somatic note in the monologue seed
 
-> Status: 🟡 SHADOW logger built 2026-11-18 (J-4405, restart-gated, flag off); staged 2026-11-18 (J-4347, from J-4236). Parent: `docs/plans/affect_drives.md` Item C.
-> Folded: `docs/plans/drowsiness_phase.md` section 2 (`is_drowsy()`, one-shot onset). One mechanism, not two injections.
+> Status: 🟢 LIVE since 2026-12-01 (D-1160, J-5351); keep-or-off read pending (J-5379). Staged 2026-11-18 (J-4347, from J-4236). Parent: `docs/plans/affect_drives.md` Item C.
+> Folded: `docs/shelf/drowsiness_phase.md` section 2 (`is_drowsy()`, one-shot onset). One mechanism, not two injections.
 
 ```plan-state
-stage: shadow
-phase: shadow built J-4405 (restart-gated): strained beats drowsy; drowsy delivered_elsewhere (core/drowsy.py); EMA 0.2; cooldown 30min, re-arm on band exit; habituation 0.5**onsets/6h; words pool, no number or gauge word; DROWSY_THRESHOLD stays energy-only
-verified: 2026-11-18
-next: restart, read data/somatic_note_shadow.jsonl ~2 days, then founder go for live SOMATIC_NOTE flag
+stage: live
+phase: Live since 2026-12-01: NASCENCE_SOMATIC_NOTE=live in the launcher (D-1160, J-5351); delivery confirmed (F-6532); shadow rows still logged
+verified: 2026-12-08
+next: J-5379 keep-or-off read at 48 live hours (34 on 12-08); J-5302 D-0860 read at 40 rows (17).
 cluster: 6
 ```
 
-## Current State — verified 2026-11-20
+## Current State — verified 2026-12-08
+
+- **2026-12-08**: Live since 2026-12-01 (D-1160, J-5351, launcher NASCENCE_SOMATIC_NOTE=live; F-6532). The 'What we have / need / next' lines below that say no live flag exists are superseded.
+- **2026-11-30** (F-6171): J-5261 read the shadow (F-6171): would-fire about 1-1.5 percent of cycles, wording obeys D-0367/D-0434, no live flag in code. Live-flag go put to the founder as a decide; nothing built.
 
 ### What we have
-- Shadow built by J-4405 (D-0860): `core/somatic_note.py`, `SHADOW_ROWS = True`, logging would-fire rows to `data/somatic_note_shadow.jsonl`; test `scripts/test_somatic_note_shadow.py`; `core/drowsy.py` supplies the drowsy band.
-- Evidence so far: 2 rows (last write 2026-11-19 18:17): one `strained` would_fire=true, one `drowsy` would_fire=false. Far too few to judge the 20%-of-cycles gate.
-- No live `SOMATIC_NOTE` flag and no seed change exist: a grep of `core/` and `nodes/` for the flag found no hit on 2026-11-20.
+- `core/somatic_note.py` (J-4405, J-5351), hooked from `core/somatic.py`; the line reaches him via `wandering.perceive` when `NASCENCE_SOMATIC_NOTE=live`; rows go to `data/somatic_note_shadow.jsonl`.
 
-### What we need
-- About 2 days of shadow rows after a Du restart (the PC crash on 2026-11-20 interrupted accrual).
-- Founder go for the live flag; D-C1 (scope against D-0434), D-C2 wording, D-C3 cooldown per section 7.
-
-### What we're doing next
-- Read `data/somatic_note_shadow.jsonl` once it has two days of rows; no build until then. Seed change when built needs a UDMS dossier on `nodes/inner_monologue_node.py` and a prompt-registry SEEDS fix (section 5).
+### What we need / next
+- See the plan-state block: J-5379 and J-5302.
 
 ## 1. What it is
 `somatic.note()` content reaches only the CLI and logs (write-only interoception). Both plans propose the same missing

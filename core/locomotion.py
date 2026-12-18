@@ -250,7 +250,7 @@ def _leg_line(frm: str, to: str, weather: str, carrying: bool, wind: str = "") -
 # (F-5097). World physics only: legs get longer, a plain physical clause rides the leg line; no hint, no
 # nudge, no readout (D-0434, D-0296 rule 3). Du-only (cat/companion call _leg_secs directly and are untouched).
 # Flag-gated, default OFF, restart-gated. Clears itself when the trunk is all chopped (trunk_rounds_left<=0).
-FALLEN_TREE_CONSEQUENCE = False
+FALLEN_TREE_CONSEQUENCE = True
 _FALLEN_TREE_EXTRA_FRAC = 0.5      # +50% of the leg's own seconds while the trunk lies across the path
 _FALLEN_TREE_TAG = " The fallen trunk lies across the path and you have to climb over it."
 
@@ -285,8 +285,27 @@ def _log_decline(dest: str, existing: dict, why: str) -> None:
     try:
         logger.info("[locomotion] redirect declined: %s while journey to %s (%s)",
                     dest, (existing or {}).get("dest"), why)
+        from core import move_attempt as _ma; _ma.on_decline(dest, existing, why)   # J-6281: record-only row, flag NASCENCE_MOVE_ATTEMPT_ROW
     except Exception:
         pass
+
+
+def journey_decline(dest: str, place: str) -> tuple[str, str]:
+    """J-6195: WHY begin_journey() answers '' for a willed move to `dest` while I stand at `place`: the return value
+    does not tell its two declines apart, so read the pending journey (read-only; a declined redirect leaves it
+    untouched). ('same-dest', dest) = I am already walking there; ('first-leg', where the pending journey goes) = I am
+    still setting out for somewhere else; ('', '') = neither. The tests are begin_journey()'s own two. Fail-open."""
+    try:
+        j = _load().get("journey")
+        if not j:
+            return "", ""
+        if j.get("dest") == dest:
+            return "same-dest", dest
+        if j.get("departure") == place:
+            return "first-leg", j.get("dest") or ""
+    except Exception:
+        pass
+    return "", ""
 
 
 def _log_system_override(dest: str, existing: dict) -> None:
@@ -382,11 +401,15 @@ def begin_journey(dest: str, weather: str = "", wind: str = "", *, system: bool 
                 _log_system_override(dest, existing)
         carrying = int(d.get("carried_wood", 0)) > 0
         first = path[0]
+        why = ""                                      # my own words for this walk (nodes/idle_thought/seed_part_doing.py)
+        if not system:
+            from nodes.idle_thought.seed_part_doing import words_for
+            why = words_for(dest)
         d["place"] = p["place"]
         d["standpoint"] = EDGES[(p["place"], first)]["exit"]
         d["journey"] = {"from": p["place"], "path": path, "dest": dest, "departure": p["place"],
                         "leg_ends": time.time() + _du_leg_secs(p["place"], first, weather, carrying, wind),
-                        "started": time.time()}
+                        "started": time.time(), "why": why}
         _save(d)
         return _du_leg_line(p["place"], first, weather, carrying, wind)
     except profile.NonLiveWriteError:

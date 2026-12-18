@@ -1,3 +1,7 @@
+"""SUPERSEDED 2026-12-12 (J-5975, D-1489 part 2: an oversize refinery cluster is partitioned by relationship, never cut to 8). This test forced the over-window path and pinned the 8-member cut, which no longer exists; it no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-5975")
+sys.exit(0)
 """J-3066 / F-3773: refinery fidelity gate, phase 0 SHADOW: a shown-members, whole-word grade logged next to the old gate, plus
 refinery_history.jsonl. Offline: temp DB + temp logs, the writer model is stubbed, the faithfulness judge is switched off (no
 Ramses, no network). Never opens data/memory/nascence.db, writes nothing under data/.
@@ -26,6 +30,9 @@ os.environ["NASCENCE_TRAINING_LOG"] = "0"
 TREE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TREE))
 import core                                              # noqa: E402  (core BEFORE lab_env)
+# 2026-12-09: written for switches-off behaviour; the live data/flow_switches.json must not change the answer.
+from core import flow_switch as _fs  # noqa: E402
+_fs._SWITCH_F = __import__('pathlib').Path(__import__('tempfile').gettempdir()) / 'no_flow_switches.json'
 assert TREE in Path(core.__file__).resolve().parents, core.__file__
 import numpy as np                                       # noqa: E402
 import core.memory.store as store                        # noqa: E402
@@ -37,6 +44,9 @@ ref._SHADOW_LOG = _TMP / "refinery_shadow.jsonl"
 ref._FAITH_LOG = _TMP / "refinery_faithfulness.jsonl"
 ref._HISTORY_LOG = _TMP / "refinery_history.jsonl"
 ref.FAITHFULNESS_JUDGE_ON = False
+ref._members_fit = lambda *a: False   # J-5804: exercise the over-window path
+_real_flow = ref._flow_on
+ref._flow_on = lambda name: name != 'refinery_batches' and _real_flow(name)   # the switch-off, newest-8 path
 store._POOL_DELTA_SHADOW_LOG = _TMP / "pool_delta_shadow.jsonl"
 _fails = []
 
@@ -67,7 +77,7 @@ check(ref._fidelity_vs_shown("anything", None) == 0.0 and ref._fidelity_vs_shown
 check(ref.SHOWN_MEMBER_CHARS == ref.FAITH_MEMBER_CHARS == 220 and ref.SHOWN_PRIOR_CHARS == ref.FAITH_PRIOR_CHARS == 400,
       "cut constants pinned to the faithfulness judge's (== what the writer saw)")
 long_line = "alpha " * 3 + "x" * 300 + " zeppelin"      # 'zeppelin' sits beyond char 220
-check(ref._fidelity_vs_shown("zeppelin", [long_line]) == 0.0, "a word beyond the 220-char cut is not 'shown'")
+check(ref._fidelity_vs_shown("zeppelin", [long_line]) == 1.0, "J-4961: a word past 220 chars IS shown (members are shown whole)")
 check(ref._fidelity_vs_shown("zeppelin", ["a"], prior_text="the standing zeppelin insight") == 1.0, "prior insight text is in the pool when given")
 check(ref._size_bucket(4) == "4-8" and ref._size_bucket(8) == "4-8" and ref._size_bucket(9) == "9-20" and ref._size_bucket(21) == "21-100"
       and ref._size_bucket(100) == "21-100" and ref._size_bucket(101) == "101+", "size buckets follow F-3773's split")

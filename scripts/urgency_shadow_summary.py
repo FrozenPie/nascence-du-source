@@ -1,7 +1,7 @@
 """
 urgency_shadow_summary.py -- the READER for data/training/urgency_shadow.jsonl (J-3402, D-0682).
 
-Compares, per consumer, what the DETERMINISTIC urgency (internal=low, human=moderate, time-pressure words or a human
+Compares, per consumer, what the DETERMINISTIC urgency (internal=low, human base 0.2 since D-1509 (0.45 before), time-pressure words or a human
 correction=high, both=pressing) would have produced against what the Salience node's MODEL urgency actually produced,
 and checks D-0682's defeater: does the deterministic urgency move attention bandwidth, somatic tension or the climate
 warp OUTSIDE the range the model produced (model range 0.0-0.4 for the bandwidth urgency term, human mean 0.084)?
@@ -51,6 +51,21 @@ def _rng(xs):
 
 def summarize(rows: list[dict]) -> dict:
     out: dict = {"rows": len(rows), "complete": sum(1 for r in rows if r.get("complete")), "by_type": {}}
+    # D-1509 defeater: rows made with `salience_retired` on have no model arm; report what the consumers got
+    live = [r for r in rows if r.get("model", {}).get("retired")]
+    rows = [r for r in rows if not r.get("model", {}).get("retired")]
+    if live:
+        out["after_flip"] = {}
+        for it in sorted({r.get("input_type") for r in live}):
+            rs = [r for r in live if r.get("input_type") == it]
+            bw = [r["bandwidth"] for r in rs if r.get("bandwidth")]
+            out["after_flip"][it] = {
+                "n": len(rs),
+                "bandwidth_urgency_term": _rng([b["model_urgency_term"] for b in bw]),
+                "bandwidth": _rng([b["model"] for b in bw]),
+                "somatic_target": _rng([r["somatic"]["model_target"] for r in rs if r.get("somatic")]),
+                "climate_warped": _rng([r["climate"]["model_warped"] for r in rs if r.get("climate", {}).get("applies")]),
+            }
     for it in ("human", "internal", "timer"):
         rs = [r for r in rows if r.get("input_type") == it]
         if not rs:
@@ -100,6 +115,8 @@ def main(argv: list[str]) -> int:
             for k in ("bandwidth_urgency_term", "bandwidth", "somatic_target", "climate_warped"):
                 print(f"  {k}: {d[k]}")
             print(f"  det values outside the model's own range: {d['det_outside_model_range']}")
+        for it, d in s.get("after_flip", {}).items():
+            print(f"\n[{it}, salience_retired on] {d}")
     return 0
 
 

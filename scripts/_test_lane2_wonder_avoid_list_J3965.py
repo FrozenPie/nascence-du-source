@@ -23,4 +23,39 @@ assert "tide, moon" in line and "?" not in line.split("wonder only")[0]
 assert L.wonder_avoid_line([]) == ""
 # metric sheet carries the per-arm block
 assert callable(L._wonder_metric_sheet)
+
+# J-4563 / D-0909 (A): the kill switch ships OFF; the per-tick addendum is then always empty and reads nothing.
+assert L.WONDER_AVOID_LIST is False, L.WONDER_AVOID_LIST
+_real_rows = L._wonder_recent_rows
+def _boom(*a, **k):
+    raise AssertionError("wonder log read with the switch off")
+L._wonder_recent_rows = _boom
+try:
+    for _ in range(50):
+        assert L.wonder_avoid_addendum(pt, now) == (False, [], "")
+        assert L.wonder_avoid_addendum(pt, now, rows) == (False, [], "")
+finally:
+    L._wonder_recent_rows = _real_rows
+
+# The ON path is still covered: switch on, arm forced both ways, rows passed in (no live read).
+_frac = L.WONDER_AVOID_ARM_FRAC
+L.WONDER_AVOID_LIST = True
+try:
+    L.WONDER_AVOID_ARM_FRAC = 1.1            # random() < 1.1 always: armed
+    arm, terms, text = L.wonder_avoid_addendum(pt, now, rows)
+    assert arm is True and terms == ["tide", "moon"] and text == line, (arm, terms, text)
+    assert L.wonder_avoid_addendum("PERCEPTS:\n- nothing", now, rows) == (True, [], "")
+    L.WONDER_AVOID_ARM_FRAC = 0.0            # control arm: never armed
+    assert L.wonder_avoid_addendum(pt, now, rows) == (False, [], "")
+    L.WONDER_AVOID_ARM_FRAC = 1.1            # fail-open when the row source breaks
+    L._wonder_recent_rows = _boom
+    assert L.wonder_avoid_addendum(pt, now) == (False, [], "")
+finally:
+    L.WONDER_AVOID_LIST = False
+    L.WONDER_AVOID_ARM_FRAC = _frac
+    L._wonder_recent_rows = _real_rows
+# tick() uses the helper and no longer carries its own copy of the switch
+import inspect
+_src = inspect.getsource(L.tick)
+assert "wonder_avoid_addendum(" in _src and "if WONDER_AVOID_LIST" not in _src
 print("ok")

@@ -113,11 +113,12 @@ def master_context(include_thought: bool = True) -> str:
         with _connect() as conn:
             r = _latest_of(conn, "inner_thought") if include_thought else None   # J-2436: bounded read; J-2883: the grounder omits it (cross-thought bleed, F-3549)
             if r and r["content"]:
-                bits.append(f"his latest thought: \"{' '.join(r['content'].split())[:160]}\"")
+                from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
+                bits.append(f"his latest thought: \"{' '.join(r['content'].split())}\"")
             d = _latest_of(conn, "dream")           # J-2436: bounded read, identical result
             if d and d["content"]:
                 _dc = re.sub(r"^\s*\[Dream[^\]]*\]\s*", "", d["content"])   # J-2883: drop the '[Dream dream_N, scene n/m]' header
-                _dc = _cut_words(_dc, 120) if not include_thought else " ".join(_dc.split())[:120]
+                _dc = " ".join(_dc.split())
                 bits.append(f"a recent dream of his: \"{_dc}\"")
     except Exception:
         pass
@@ -159,7 +160,7 @@ def standing_contradiction() -> str:
             if f.get("id") == "the_becoming" and f.get("self_image"):
                 # the short symbol he leads with — first clause of the becoming self-image
                 si = " ".join(str(f["self_image"]).split())
-                self_symbol = si.split(".")[0].split(",")[0][:80] or self_symbol
+                self_symbol = si.split(".")[0].split(",")[0] or self_symbol
                 break
     except Exception:
         pass

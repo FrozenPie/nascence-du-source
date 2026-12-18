@@ -1,19 +1,7 @@
 # Conversational Redirect — letting live dialogue steer the DMN instead of pausing it
 
-> **Status:** 🟡 SHADOW — Phase 0 (observe-only hooks) built since 2026-09-02; Phase 1 (the actual
-> redirect) unbuilt. Two observe-only hooks added
-> to `nodes/inner_monologue_node.py`: `_should_think()` logs every time the flat `IDLE_SECS` gate
-> blocks a thought, with the live conversation it would have had to work with; `_think()` logs a
-> real topical-alignment cosine (thought vs. most recent exchange) every time a thought actually
-> fires. Both write to `data/conversational_redirect_shadow.jsonl`, both fail-open, neither touches
-> `_should_think()`'s return value or what `_think()` seeds from — verified via `scripts/smoke_test.py`
-> (unchanged pass) plus a direct isolated check of both hooks (on-topic vs. off-topic text scored
-> 0.437 vs. 0.013 cosine — the math discriminates correctly). Also fixed a profile-isolation gap
-> found while wiring this in: `nodes.inner_monologue_node` (including its pre-existing
-> `monologue_log.jsonl`, not just the new shadow file) was never added to `core/profile.py`'s
-> rebase list — same class of bug as F-0671/F-0673, now closed the same way. No live behavior has
-> changed; this only produces data. Phase 1 (the actual redirect) is unbuilt and awaits a real
-> sample of this shadow data.
+> **Status:** 🟢 LIVE. Phase 0 shadow hooks built 2026-09-02; Phase 1 (the redirect, `CONVERSATIONAL_REDIRECT=True`,
+> D-1152) live since the 2026-12-01 boot. Current state is in the plan-state block and the Current State section.
 > **Origin:** the founder noticed his real conversation with Du doesn't seem to draw on Du's inner
 > thought stream (F-0674, verified): the DMN (`nodes/inner_monologue_node.py`) hard-pauses for
 > `IDLE_SECS=40` after every human message, and even when it resumes, it usually just continues
@@ -35,32 +23,29 @@
 > it does not touch the human-facing turn or the DMN's between-cycle pacing, which is this plan's scope.
 
 ```plan-state
-stage: shadow
-phase: Phase 0 (observe-only shadow hooks) built+live since 2026-09-02; Phase 1 unbuilt
-verified: 2026-11-18
-evidence_read: 2026-10-16
-gate: data/conversational_redirect_shadow.jsonl -- a real sample read, none done since the 09-02 build
-next: Phase 1 build decision: pick the _SOURCE mapping for conversation seeds
+stage: live
+phase: Phase 1 LIVE since the 12-01 boot (CONVERSATIONAL_REDIRECT=True, D-1152); J-5366 read found no defeater (F-6561); restored-farewell fix J-5640 merged, waits for restart
+verified: 2026-12-12
+evidence_read: 2026-12-08
+next: J-4740 done (D-1336, merge 5fc8bc35): loads at the next restart; no open job on this plan
 cluster: 7
 ```
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-12
+- **2026-12-12** (F-7084): J-6060: shadow log now writes each exchange's texts once (branch jobrun/w7-flag-and-log 8e08538e, not merged); idle-gate rows stopped 11-30, growth was thought_fired rows.
+
+- **2026-12-08** (F-6561): J-5366 read (F-6561): redirect is live since the 2026-12-01 10:45 boot; D-1152's defeater has not tripped (conversation seed on 9 of 1541 idle prompts; human-cycle time not clearly up, small sample). F-6562: 4 of those 9 were the restored farewell seeded right after a restart as if just said; fix job spawned.
+- **2026-12-01**: J-5347: CONVERSATIONAL_REDIRECT flipped to True per D-1152 (a); commit ad0b2803, live at next restart. Shadow read gated as J-5366 (40+ thought rows since boot). J-4740 unblocked.
+
+- **2026-11-21** (F-5520): J-4663 (F-5271 settled, F-5520 verified, F-5521 inferred): the idle thought is gated only at its start; CONVERSATIONAL_REDIRECT=False lets it start mid human cycle once 40s have passed since the message arrived, and a started thought is never cancelled by interrupt_requested (only the read-burst loop checks it). Exact count for F-5521: 38 of 69 human cycles had an idle-monologue LLM call start during the cycle. Overlap writes: symbol_readback can mark a symbol PRIMED for the human cycle. Test: scripts/_test_J-4663_monologue_cycle_race.py. Flipping the flag stays the founder's restart-gated call (Phase 1 plan).
 - **2026-11-18** (F-5095): J-4269 read: IDLE_SECS (node, 40s) has 3 in-node dependents (_still_idle L1470, _should_think L2118, reading-burst yield L5526); no outside module imports it. moment.py insertion: add a conversation key to _SOURCE (core/moment.py L37), set _moment_source near L3872, and add to stream_drive._GROUNDED_SOURCE. UDMS: 19 CONTRACT hits, no STATE.
 
 - **2026-10-17** (F-2985): D-0440 judged read (F-2985): 30 hand-judged DMN thoughts = 20% on-topic / 30% drifting / 50% unrelated; <half supports Phase 1 shadow-first; cosine only weakly separates (0.438/0.364/0.332). Founder to rule.
 - **2026-10-16** (F-2905): First shadow read (35,441 rows): alignment cosine 0.354 within 2 min of a human message vs 0.305 a day later; gate blocks ~10 thoughts per message (358 across 35 messages); 97% of thoughts fire >1 h after any human message. Neither kills nor justifies Phase 1 -- decision opened for the founder (build shadow-first / human-judged read first / park).
 
-### What we have
-- Phase 0 (two observe-only hooks in `_should_think()`/`_think()`) built and live-shadow since 2026-09-02 (F-0674): on-topic vs off-topic scored 0.437 vs 0.013 cosine, `scripts/smoke_test.py` unchanged pass. No live behavior has changed.
-- A profile-isolation gap found while wiring this in (the module + its pre-existing `monologue_log.jsonl` missing from `core/profile.py`'s rebase list) was fixed the same day.
-- Zero ledger activity since the 2026-09-02 build (checked this pass — only the original backfill-index job exists): `data/conversational_redirect_shadow.jsonl` has accrued for 3+ weeks with nobody reading it.
-
-### What we need
-- A real read of the accrued shadow data, to check the seeding logic still produces sensible, on-topic content, before Phase 1 can be proposed for a flip.
-- A UDMS change-dossier pass on `inner_monologue_node.py` (flagged in §6, never run) to check whether `IDLE_SECS` was informally absorbing any other timing assumption before the veto is narrowed.
-
-### What we're doing next
-- Nothing dispatched — this plan has gone quiet since its Phase 0 build; reading the shadow log is the next unstarted step, not a new build.
+### What is left
+- J-4740: the symbol_readback write that can overlap a human cycle.
+- J-5640 (restored farewell not seeded after a restart) is merged and takes effect at the next restart.
 
 ---
 

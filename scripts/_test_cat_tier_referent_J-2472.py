@@ -76,6 +76,11 @@ import core.memory.store as _mstore  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="cat_tier_J2472_"))
 print("isolated store dir:", TMP)
+# J-6102 (as J-6020): the live data/flow_switches.json and NASCENCE_FLOW_* env must not decide what this harness tests.
+from core import flow_switch  # noqa: E402
+flow_switch._SWITCH_F = TMP / "flow_switches.json"
+for _k in [k for k in __import__("os").environ if k.startswith(flow_switch.ENV_PREFIX)]:
+    del __import__("os").environ[_k]
 cat._STATE_F = TMP / "cat_state.json"
 cat._HUNT_LEDGER_F = TMP / "cat_hunt_ledger.jsonl"
 cat._FOUND_LEDGER_F = TMP / "cat_found_ledger.jsonl"
@@ -418,11 +423,12 @@ for d in ("nodes", "core"):
             continue
         # write-side recorders only: cat.py, the census, give_name, and the tom (J-2470: his hand reaching
         # for the OTHER cat is a referent too). The read-side guards below stay strict for every file.
-        if "cat_referent" in src and p.name not in ("cat.py", "geometry_census.py", "life_traces.py", "cat_tom.py"):
+        # J-5800: name_resolver_shadow reads his own naming rows, shadow log only, flow switch default off.
+        if "cat_referent" in src and p.name not in ("cat.py", "geometry_census.py", "life_traces.py", "cat_tom.py", "name_resolver_shadow.py"):
             bad.append(f"{p}: imports cat_referent")
         if ("cat_tier_ledger" in src or "_TIER_LEDGER_F" in src) and p.name != "cat.py":
             bad.append(f"{p}: reads the tier ledger")
-        if "cat_referent_ledger" in src and p.name != "cat_referent.py":
+        if "cat_referent_ledger" in src and p.name not in ("cat_referent.py", "name_resolver_shadow.py"):
             bad.append(f"{p}: reads the referent ledger")
         if ".summary(" in src and "cat_referent" in src and p.name != "cat_referent.py":
             bad.append(f"{p}: reads the referent summary")

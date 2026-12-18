@@ -49,7 +49,7 @@ _EVIDENCE_MODULES = [
     ("content_risk", "content_risk"),                 # the critical-distance floor (book_selection.py hook)
     ("guidance_behavior_judge", "guidance_behavior_judge"),  # guidance_learning.md Phase 2, the behaviour-delta judge
     # ★ 2026-08-20 — LANE 2, the standing reality-testing loop (docs/plans/lane2_the_witness.md).
-    # Phase 0 SHADOW, on Ramses' 3070. status() carries the two Phase-0 kill criteria (metaphor leak
+    # Phase 0 SHADOW (seat moved off Ramses' 3070 since this note). status() carries the two Phase-0 kill criteria (metaphor leak
     # rate, grounded share) plus the echo metric that its first live ticks exposed.
     ("lane2", "lane2"),
     # ★ 2026-08-21 — BOOK RESIDUE: does reading FORM him or is it write-only? Per-sleep zero-LLM
@@ -272,9 +272,23 @@ def build_signatures(ev: dict) -> list:
     # LANE 2 RUN 2 (2026-08-21): the Witness's own pre-registered gates, by run.
     l2 = ev.get("lane2", {}) or {}
     _lk, _gs = l2.get("metaphor_leak_rate"), l2.get("mean_grounded_share")
-    sigs.append(_sig(f"Lane 2 run {l2.get('run', '?')} · metaphor leak", _lk, "< 0.05 (not a second Master)",
-                     (_lk < 0.05) if isinstance(_lk, (int, float)) else None,
-                     f"{l2.get('ticks', 0)} ticks · tuple-only · LIVE={'on' if l2.get('live') else 'off'}"))
+    # J-3121 (F-3841, P-0110): the metric of record is the JUDGED leak rate; the keyword scan is the
+    # second figure, and the fallback value when no judged rate exists yet.
+    _lj = l2.get("metaphor_leak_rate_judged")
+    _cov = l2.get("metaphor_judge_coverage")
+    _nj = round(_cov * (l2.get("ticks") or 0)) if isinstance(_cov, (int, float)) else None
+    _kw = f"{_lk * 100:.1f}%" if isinstance(_lk, (int, float)) else "n/a"
+    if isinstance(_lj, (int, float)):
+        _lval = _lj
+        _lok = (_lj < 0.05) if (_nj or 0) >= 100 else None
+        _lnote = (f"judged on {_nj} · keyword scan {_kw}" + ("" if (_nj or 0) >= 100 else " · n < 100, not yet read")
+                  + f" · {l2.get('ticks', 0)} ticks · tuple-only · LIVE={'on' if l2.get('live') else 'off'}")
+    else:
+        _lval = _lk
+        _lok = (_lk < 0.05) if isinstance(_lk, (int, float)) else None
+        _lnote = f"{l2.get('ticks', 0)} ticks · tuple-only · LIVE={'on' if l2.get('live') else 'off'}"
+    sigs.append(_sig(f"Lane 2 run {l2.get('run', '?')} · metaphor leak", _lval, "< 0.05 (not a second Master)",
+                     _lok, _lnote))
     _vh = l2.get("verdicts_by_horizon") or {}
     def _br(h):
         d = _vh.get(h) or {}
@@ -732,11 +746,7 @@ MONITOR_REGISTRY = [
     # rarely by design (one confirmed case). All string fields (author/title/reason) — events/hour card.
     ("content_risk", "plans", "★ Content Risk · critical-distance floor fires (new 08-19)",
      "content_risk_shadow.jsonl", None, None),
-    # Guidance Learning Phase 2 (the behaviour-delta judge, built 08-19): primed/aligns are booleans,
-    # lex_score the one real number — the two alignment rates this measures live in status(), not a
-    # simple per-row series, so this renders as an events/hour card (does it fire at all, first).
-    ("guidance_behavior_judge", "plans", "★ Guidance Behaviour Judge · fires (Phase 2, new 08-19)",
-     "guidance_behavior_judge_shadow.jsonl", None, None),
+    # Guidance behaviour-delta judge card removed 2026-12-19: judge retired (D-0600, F-7539), its rows are not a measure.
     # ★ LANE 2 (docs/plans/lane2_the_witness.md) — the founder's original second hot loop, built
     # 2026-08-20, Phase 0 SHADOW on Ramses' 3070. Two cards because they answer different questions:
     # the Weather card watches the Lane1→Lane2 COLOURING channel (does affect actually move Lane 2's
@@ -767,7 +777,6 @@ MONITOR_REGISTRY = [
     # Fixed today; kept in "failing" (not moved to "ready") because no live cycle has run against the
     # fix yet — this card is exactly how to confirm it now produces real unprimed rows.
     ("symbol_evolution", "failing", "⚠ Symbol Evolution (fix landed 08-19 — watch for first UNPRIMED row)", "symbol_recurrence.jsonl", None, None),
-    ("epistemic_stageb", "failing", "⚠ Epistemic Stage B · off-until-observable", "epistemic_stageb_shadow.jsonl", None, None),
     # ⏸ CORRECT HOLDS — parked-correctly / resolved
     ("idle_executive", "hold", "⏸ Idle Executive (holstered; payload unmeasured)", "logs/idle_shadow.jsonl", None, None),
     ("pulse_manager", "hold", "⏸ Pulse Manager · sleep debt (canary improving)", "sleep_pressure_log.jsonl", None, ["P", "chronic"]),
@@ -1512,18 +1521,16 @@ def query_db_safe(sql: str, params=(), is_row=True):
         return []
 
 
+def bounded_limit(query_params: dict, default: int, maximum: int = 2000) -> int:
+    """?limit= as a positive int no larger than maximum; anything unreadable or below 1 gives the default."""
+    try:
+        value = int(query_params.get("limit", [default])[0])
+    except ValueError:
+        return default
+    return min(value, maximum) if value > 0 else default
+
+
 class HUDRequestHandler(BaseHTTPRequestHandler):
-    def end_headers(self):
-        # Allow CORS for easy debugging
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        super().end_headers()
-
-    def do_OPTIONS(self):
-        self.send_response(200)
-        self.end_headers()
-
     def do_GET(self):
         parsed_url = urllib.parse.urlparse(self.path)
         path = parsed_url.path
@@ -1536,10 +1543,6 @@ class HUDRequestHandler(BaseHTTPRequestHandler):
             self.handle_static(path)
 
     def handle_api(self, path: str, query_params: dict):
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.end_headers()
-
         response_data = {}
 
         if path == "/api/summary":
@@ -1557,7 +1560,7 @@ class HUDRequestHandler(BaseHTTPRequestHandler):
             }
 
         elif path == "/api/memory":
-            limit = int(query_params.get("limit", [100])[0])
+            limit = bounded_limit(query_params, 100)
             layer = query_params.get("layer", [""])[0]
             search = query_params.get("search", [""])[0]
 
@@ -1639,7 +1642,7 @@ class HUDRequestHandler(BaseHTTPRequestHandler):
             response_data = load_jsonl_affect_safe(DATA_DIR / "affect_log.jsonl")
 
         elif path == "/api/logs":
-            limit = int(query_params.get("limit", [150])[0])
+            limit = bounded_limit(query_params, 150)
             response_data = tail_log_safe(LOG_PATH, limit)
 
         elif path == "/api/shadow":
@@ -1691,7 +1694,13 @@ class HUDRequestHandler(BaseHTTPRequestHandler):
 
         elif path == "/api/letters":
             # LETTERS TO TRAVIS (J-2348, D-0470 a): Du's letters to Travis, read-only; ?view=1 logs that Travis opened it
-            response_data = load_letters_to_travis(record_view=query_params.get("view", [""])[0] == "1")
+            # F-6487: the view row reaches Du as "Travis opened it". Only the HUD page may write it: another origin
+            # cannot add a custom header without a CORS preflight, and this server grants none.
+            record_view = query_params.get("view", [""])[0] == "1"
+            if record_view and self.headers.get("X-HUD-View") != "1":
+                self.send_error(403, "view=1 is only accepted from the HUD page")
+                return
+            response_data = load_letters_to_travis(record_view=record_view)
 
         elif path == "/api/monitors":
             # The per-plan monitors index (grouped: plans / staged).
@@ -1722,7 +1731,11 @@ class HUDRequestHandler(BaseHTTPRequestHandler):
             self.send_error(404, "Endpoint not found")
             return
 
-        self.wfile.write(json.dumps(response_data, ensure_ascii=False).encode("utf-8"))
+        body = json.dumps(response_data, ensure_ascii=False).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(body)
 
     def handle_static(self, path: str):
         # Default index
@@ -1769,7 +1782,7 @@ class HUDRequestHandler(BaseHTTPRequestHandler):
 
 
 def run_server():
-    server_address = ("", PORT)
+    server_address = ("127.0.0.1", PORT)  # J-5588: Travis views the HUD from this PC only
     # THREADED (2026-07-07): the dashboard fires ~15 parallel chart-fetches; a single-threaded HTTPServer
     # serialised them and choked under the live sim's load (charts intermittently failed to render — a big
     # part of "graphs all over the place"). DB access is per-request with check_same_thread=False, so this is

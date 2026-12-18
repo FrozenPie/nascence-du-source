@@ -68,6 +68,7 @@ with tempfile.TemporaryDirectory() as d:
     assert jp_._LOG.parent == d and jp_.JUDGE_1.startswith("http://127.0.0.1") and jp_.TIEBREAK.endswith("11442")
     assert "LAN-HOST" not in jp_.JUDGE_1 + jp_.JUDGE_2 + jp_.TIEBREAK                 # never Ramses
     jp_._ask = fake_ask
+    jp_.REQUIRE_REFERENCED_TIEBREAK = False  # J-6216: replay mechanics with a stub seat, not the D-1530 rule
     res = asyncio.run(rp.rule_one(jp_, rp.sys_for("V0"), "u", "t"))
     assert res["how"] == "tiebreak" and res["verdict"] is False and len(calls) == 3, (res, calls)
     assert (d / "judge_panel_log.scratch.jsonl").exists()

@@ -56,7 +56,7 @@ Comparing high-level conceptual flowcharts with Graphify static AST analysis (5,
 ### Pre-Cortex Reflexes (Deterministic · No LLM)
 - **Thalamic Gate:** Embeds input vs last 6; near-verbatim repeat (cos ≥ 0.95) bypasses pipeline.
 - **Affective Prior:** Matches input against charged memory; leans carried affect before reasoning.
-- **Procedural Match:** Recognises learned approach (`procedural_skills`, sim ≥ 0.80).
+- **Procedural Match:** Retired (D-0676, D-1554): switch `T5_CONVERSATIONAL_COMPILE` off; `procedural_skills` rows kept, not matched.
 
 ### Hot Lane Nodes (Master · qwen3.5:9b on 1080 Ti)
 1. **Perception:** Classifies input (intent, domain, urgency, direct_request flag).

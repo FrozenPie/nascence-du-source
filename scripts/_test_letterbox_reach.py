@@ -263,7 +263,7 @@ S.state["location"] = "study"
 ans = D.dispatch("I will check the letterbox.", "", "world", "check the letterbox", cycle_id="t-study-look")
 la = next((a for f, a in ans if f == "look"), "")
 print("    look from study:", la[:120])
-check("garden gate" in la and "up in the study" in la, "a look in the letterbox from the study says where it is, not the box")
+check(la.startswith("You cannot see the letterbox from the study"), "a look in the letterbox from the study says he cannot see it, not where to go (J-6321)")
 LOCO._save({})
 S.state["location"] = "study"
 ans = D.dispatch("I want to go to the letterbox and see what came.", "", "move", "the letterbox", cycle_id="t-study-move")

@@ -23,6 +23,7 @@ import argparse
 import asyncio
 import os
 import sys
+import threading
 import time
 
 # 2026-08-23 (merged back from Ramses — see below): a fully detached/no-console launch (the
@@ -39,7 +40,8 @@ if sys.stderr is None:
 else:
     sys.stderr.reconfigure(encoding="utf-8")
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from typing import List, Optional
 
@@ -123,20 +125,161 @@ def _gen_kwargs(options: dict, fmt: Optional[str]) -> dict:
     return kw
 
 
+
+# ---- J-4706 / D-0925 part 2 / F-5359: drop abandoned requests --------------------------------------
+# Every hub serves one request at a time under get_gen_lock(). Before this, a client that timed out
+# (or a probe that was killed) still held its place in the queue and, once it reached the front, held
+# the lock for the whole generation: the logs held 1053 / 1314 ConnectionResetError tracebacks on
+# :11439 / :11440, each one a request nobody was waiting for. Two fixes, both server-side only:
+#   1. _acquire_or_drop: while queued for the lock, poll for client disconnect; a gone client leaves
+#      the queue without ever generating.
+#   2. _drain_*: generation runs through llama.cpp's own stream iterator in the executor thread, and a
+#      watcher sets a threading.Event on disconnect; the iterator stops at the next token (during the
+#      prompt read: at the next batch, J-6178) and the lock frees. The HTTP response stays non-streaming
+#      and the same shape (callers are unchanged).
+# eval_count: judge_panel reads eval_count == num_predict as "truncated", so a length stop reports
+# exactly max_tokens; any other stop reports the content-chunk count (one chunk per token).
+_DISCONNECT_POLL_S = 0.5
+
+
+async def _acquire_or_drop(request: Request) -> bool:
+    """Acquire the generation lock unless the client disconnects first. True = lock held (caller must
+    release it); False = client gone, lock NOT held, caller should drop the request."""
+    lock = get_gen_lock()
+    acq = asyncio.ensure_future(lock.acquire())
+    while True:
+        done, _ = await asyncio.wait({acq}, timeout=_DISCONNECT_POLL_S)
+        if done:
+            return True
+        try:
+            gone = await request.is_disconnected()
+        except Exception:
+            gone = False                      # cannot tell: keep waiting (old behaviour)
+        if gone:
+            acq.cancel()
+            await asyncio.gather(acq, return_exceptions=True)
+            if not acq.cancelled() and acq.exception() is None:
+                lock.release()                # acquired in the same instant: give it straight back
+            return False
+
+
+async def _run_cancellable(request: Request, fn):
+    """Run fn(cancel_event) in the executor; a watcher sets the event when the client disconnects."""
+    cancel = threading.Event()
+
+    async def _watch():
+        while not cancel.is_set():
+            await asyncio.sleep(_DISCONNECT_POLL_S)
+            try:
+                if await request.is_disconnected():
+                    cancel.set()
+            except Exception:
+                return
+
+    watcher = asyncio.ensure_future(_watch())
+    try:
+        return await asyncio.get_event_loop().run_in_executor(None, lambda: fn(cancel))
+    finally:
+        watcher.cancel()
+
+
+# J-6178 / F-7219: the per-chunk check in _drain is first reached after the whole prompt has been read, so a give-up
+# during the read left the hub busy to the end of it. Llama.eval is a Python loop over n_batch batches; it is fed one
+# batch at a time here, with the cancel event checked before each. A batch that was decoded stays counted in
+# llm.n_tokens / input_ids, so the next call's prefix match sees a consistent KV state.
+class _GivenUp(Exception):
+    pass
+
+
+_eval_cancel: "threading.Event | None" = None    # set by _drain; one generation at a time (get_gen_lock)
+
+
+def _make_eval_cancellable(model) -> None:
+    real = getattr(model, "eval", None)
+    if real is None:    # a test double; llama_cpp.Llama always has it
+        return
+
+    def eval_by_batch(tokens):
+        step = model.n_batch
+        for i in range(0, max(len(tokens), 1), step):
+            if _eval_cancel is not None and _eval_cancel.is_set():
+                raise _GivenUp()
+            real(tokens[i:i + step])
+
+    model.eval = eval_by_batch
+
+
+def _drain(stream, field: str, cancel: threading.Event, kw: dict, shape: str):
+    """Consume a llama.cpp stream, stopping early on cancel. Returns a dict shaped like the non-stream
+    response (choices/usage), or None if cancelled."""
+    global _eval_cancel
+    parts, n, finish = [], 0, None
+    _eval_cancel = cancel
+    try:
+        for ch in stream:
+            if cancel.is_set():
+                return None
+            c = (ch.get("choices") or [{}])[0]
+            piece = (c.get("delta") or {}).get("content") if field == "delta" else c.get("text")
+            if piece:
+                parts.append(piece)
+                n += 1
+            if c.get("finish_reason"):
+                finish = c["finish_reason"]
+    except _GivenUp:
+        return None
+    finally:
+        _eval_cancel = None
+        try:
+            stream.close()
+        except Exception:
+            pass
+    text = "".join(parts)
+    ec = int(kw.get("max_tokens", n)) if finish == "length" else n
+    try:
+        pc = max(0, int(llm.n_tokens) - ec)       # tokens now in context minus the generated ones
+    except Exception:
+        pc = 0
+    body = {"message": {"role": "assistant", "content": text}} if shape == "chat" else {"text": text}
+    return {"choices": [{**body, "finish_reason": finish}],
+            "usage": {"prompt_tokens": pc, "completion_tokens": ec}}
+
+
+def _drain_chat(msgs: list, kw: dict, cancel: threading.Event):
+    return _drain(llm.create_chat_completion(messages=msgs, stream=True, **kw), "delta", cancel, kw, "chat")
+
+
+def _drain_text(prompt: str, kw: dict, cancel: threading.Event):
+    return _drain(llm(prompt=prompt, echo=False, stream=True, **kw), "text", cancel, kw, "text")
+
+
+def _drop_log(kind: str, t0: float, where: str) -> JSONResponse:
+    print(f"[{_ts()}] [{kind}] client disconnected ({where}) after {time.time()-t0:.1f}s - request dropped")
+    return JSONResponse({"error": "client disconnected"}, status_code=499)
+
+
 @app.post("/api/chat")
-async def chat(req: ChatRequest):
+async def chat(req: ChatRequest, request: Request):
     options = req.options or {}
     kw = _gen_kwargs(options, req.format)
     msgs = [{"role": m.role, "content": m.content} for m in req.messages]
     t0 = time.time()
-    async with get_gen_lock():
+    if not await _acquire_or_drop(request):
+        return _drop_log("chat", t0, "queued")
+    try:
         loop = asyncio.get_event_loop()
         try:
             await loop.run_in_executor(None, _ensure_loaded)   # lazy hubs load here (cold ~30-90s)
-            resp = await loop.run_in_executor(
-                None, lambda: llm.create_chat_completion(messages=msgs, **kw))
+            resp = await _run_cancellable(request, lambda ev: _drain_chat(msgs, kw, ev))
         except Exception as exc:
+            print(f"[{_ts()}] [chat] inference failed (500): {ascii(exc)}", flush=True)   # J-5644
             raise HTTPException(status_code=500, detail=f"inference failed: {exc}")
+    finally:
+        global _last_used
+        _last_used = time.time()   # idle clock starts when generation ENDS, not when it began (unload/reload churn)
+        get_gen_lock().release()
+    if resp is None:
+        return _drop_log("chat", t0, "generating")
     content = (resp.get("choices") or [{}])[0].get("message", {}).get("content", "")
     print(f"[{_ts()}] [chat] {len(msgs)} msgs -> {len(content)} chars in {time.time()-t0:.1f}s "
           f"(json={req.format=='json'})")
@@ -147,19 +290,27 @@ async def chat(req: ChatRequest):
 
 
 @app.post("/api/generate")
-async def generate(req: GenerateRequest):
+async def generate(req: GenerateRequest, request: Request):
     options = req.options or {}
     kw = _gen_kwargs(options, req.format)
     kw.pop("response_format", None)        # completion path: JSON grammar unsupported, honest refusal
     t0 = time.time()
-    async with get_gen_lock():
+    if not await _acquire_or_drop(request):
+        return _drop_log("generate", t0, "queued")
+    try:
         loop = asyncio.get_event_loop()
         try:
             await loop.run_in_executor(None, _ensure_loaded)
-            resp = await loop.run_in_executor(
-                None, lambda: llm(prompt=req.prompt, echo=False, **kw))
+            resp = await _run_cancellable(request, lambda ev: _drain_text(req.prompt, kw, ev))
         except Exception as exc:
+            print(f"[{_ts()}] [generate] inference failed (500): {ascii(exc)}", flush=True)   # J-5644
             raise HTTPException(status_code=500, detail=f"inference failed: {exc}")
+    finally:
+        global _last_used
+        _last_used = time.time()
+        get_gen_lock().release()
+    if resp is None:
+        return _drop_log("generate", t0, "generating")
     text = (resp.get("choices") or [{}])[0].get("text", "")
     print(f"[{_ts()}] [generate] {len(req.prompt)} chars -> {len(text)} chars in {time.time()-t0:.1f}s")
     return {"model": ALIAS, "created_at": "now", "response": text, "done": True,
@@ -172,6 +323,34 @@ _last_used = 0.0
 _load_lock = None
 
 
+def _ram_guard_before_load() -> None:
+    """J-4350 / D-0761: defer a cold load while the box is RAM-starved (yi:34b is ~20 GB; loading it at 0.5-1.1 GB
+    ram_avail pushes hot_ollama/judges into the read timeouts the supervisor logged). --min-ram-load-gb 0 = off
+    (default); --ram-guard-shadow = log only, never defer. Polls up to --ram-wait-s, then raises so the caller's
+    existing fail-open path runs. Fail-open: no psutil / any error -> load as before."""
+    gb = getattr(_ARGS, "min_ram_load_gb", 0.0) or 0.0
+    if gb <= 0:
+        return
+    try:
+        import psutil
+        deadline = time.time() + float(getattr(_ARGS, "ram_wait_s", 30.0))
+        while True:
+            avail = psutil.virtual_memory().available / 2**30
+            if avail >= gb:
+                return
+            if getattr(_ARGS, "ram_guard_shadow", False):
+                print(f"[{_ts()}] [cpu-tier] {ALIAS} RAM-GUARD(shadow): ram_avail={avail:.1f}GB < {gb}GB, loading anyway")
+                return
+            if time.time() >= deadline:
+                print(f"[{_ts()}] [cpu-tier] {ALIAS} RAM-GUARD: load deferred, ram_avail={avail:.1f}GB < {gb}GB")
+                raise RuntimeError(f"load deferred: ram_avail={avail:.1f}GB < {gb}GB")
+            time.sleep(2.0)
+    except RuntimeError:
+        raise
+    except Exception:
+        return
+
+
 def _ensure_loaded() -> None:
     """Load the model if absent. RAM RULE (founder, 2026-08-15): 64GB total — the dreamer must not
     co-reside with everything at all times, so hubs support --lazy (load on first request) and
@@ -179,16 +358,39 @@ def _ensure_loaded() -> None:
     is natural). Synchronous — called under get_gen_lock()'s protection via the loading path."""
     global llm, _last_used
     if llm is None:
+        _ram_guard_before_load()
         _gl = getattr(_ARGS, "gpu_layers", 0)
         _cd = getattr(_ARGS, "cuda_device", None)
         print(f"[{_ts()}] [cpu-tier] loading {ALIAS} from {_ARGS.model} "
               f"(ctx={_ARGS.ctx}, t={_ARGS.threads}, gpu_layers={_gl}, "
               f"cuda_device={_cd if _cd is not None else 'unset'})…")
         t0 = time.time()
+        # J-5541 / F-6447 (2026-12-07): gemma4 with llama-cpp-python 0.3.22's default full-size SWA cache emitted
+        # garbage for every prompt over ~3000 tokens (3066: garbage, 6216: garbage; 10/10 garbage-free with
+        # flash_attn=True up to 7316 tokens; swa_full=False was WORSE: poisoned later replies). Only gemma needs it.
+        _fa = ALIAS.lower().startswith("gemma")
+        # J-5912: without n_threads_batch, llama-cpp-python prefills with every logical CPU (64 per hub here).
         llm = Llama(model_path=_ARGS.model, n_ctx=_ARGS.ctx, n_threads=_ARGS.threads,
-                    n_gpu_layers=_gl, verbose=False)
+                    n_threads_batch=_ARGS.threads, n_gpu_layers=_gl, verbose=False, flash_attn=_fa)
+        _make_eval_cancellable(llm)
         print(f"[{_ts()}] [cpu-tier] {ALIAS} loaded in {time.time()-t0:.0f}s")
     _last_used = time.time()
+
+
+def _teardown(holder: list) -> None:
+    """Close and free an unloaded model. Runs in an executor thread so /api/tags keeps answering (J-5834).
+    The model arrives in a list so that its last reference is dropped here, not on the event loop."""
+    old = holder.pop()
+    # 2026-08-16 (found by the ablation lab): llama_cpp's close() can raise AttributeError ('LlamaModel' has
+    # no attribute 'sampler') during teardown, which left the hub answering 500 forever. Guard the teardown;
+    # the reload path (_ensure_loaded) recovers cleanly afterwards.
+    try:
+        old.close()
+    except Exception as _exc:
+        print(f"[{_ts()}] [cpu-tier] teardown warning (non-fatal): {_exc}")
+    del old
+    import gc
+    gc.collect()
 
 
 async def _idle_unloader() -> None:
@@ -197,19 +399,13 @@ async def _idle_unloader() -> None:
         await asyncio.sleep(60)
         if llm is not None and _ARGS.idle_unload > 0 and time.time() - _last_used > _ARGS.idle_unload:
             async with get_gen_lock():
+                # J-5912: re-test under the lock. Waiting here can span a whole generation, whose end resets
+                # _last_used; without this the model unloads right after any reply longer than the idle limit.
+                if llm is None or time.time() - _last_used <= _ARGS.idle_unload:
+                    continue
                 print(f"[{_ts()}] [cpu-tier] {ALIAS} idle {_ARGS.idle_unload}s — unloading (RAM freed)")
-                # 2026-08-16 (found by the ablation lab): llama_cpp's close() can raise
-                # AttributeError ('LlamaModel' has no attribute 'sampler') during teardown,
-                # which left the hub answering 500 forever. Guard the teardown; the reload
-                # path (_ensure_loaded) recovers cleanly afterwards.
-                _old, llm = llm, None
-                try:
-                    _old.close()
-                except Exception as _exc:
-                    print(f"[{_ts()}] [cpu-tier] teardown warning (non-fatal): {_exc}")
-                del _old
-                import gc
-                gc.collect()
+                holder, llm = [llm], None
+                await asyncio.get_event_loop().run_in_executor(None, _teardown, holder)
 
 
 # J-1930 (2026-10-07, F-2555): the 'Exception in callback _ProactorBasePipeTransport._call_connection_lost()
@@ -274,6 +470,24 @@ async def _startup():
         asyncio.get_event_loop().create_task(_bg())
 
 
+def _declare_ctx(host: str, port: int, ctx: int, log_dir: Optional[str] = None) -> bool:
+    """J-5632: write the window this hub was launched with, for core/model_client.py's _hub_declared_ctx. Only when
+    the port is still free: a duplicate spawn that will fail to bind must not overwrite the serving hub's figure."""
+    try:
+        import json as _json
+        import socket
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            probe.bind((host, port))
+        d = log_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "logs")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, f"hub_ctx_{port}.json"), "w", encoding="utf-8") as f:
+            _json.dump({"ctx": ctx, "pid": os.getpid()}, f)
+        return True
+    except Exception as exc:
+        print(f"[cpu-tier] window not declared (non-fatal): {exc}")
+        return False
+
+
 def main() -> None:
     global ALIAS, _ARGS
     ap = argparse.ArgumentParser()
@@ -291,8 +505,13 @@ def main() -> None:
     # split we are avoiding, so prefer all-or-nothing.
     ap.add_argument("--gpu-layers", type=int, default=0, dest="gpu_layers",
                     help="layers to offload to GPU (0 = CPU-only, the default; 99 = all)")
-    ap.add_argument("--ctx", type=int, default=8192)
+    ap.add_argument("--ctx", type=int, default=8192)   # declared to the client by _declare_ctx (J-5632)
     ap.add_argument("--lazy", action="store_true", help="load on first request instead of at startup")
+    ap.add_argument("--min-ram-load-gb", type=float, default=0.0, dest="min_ram_load_gb",
+                    help="J-4350: defer a cold model load while available RAM is below this (0 = off)")
+    ap.add_argument("--ram-wait-s", type=float, default=30.0, dest="ram_wait_s")
+    ap.add_argument("--ram-guard-shadow", action="store_true", dest="ram_guard_shadow",
+                    help="log what the guard would do, never defer")
     ap.add_argument("--idle-unload", type=int, default=0, dest="idle_unload",
                     help="seconds of quiet after which the model is unloaded (0 = resident)")
     # --cuda-device added 2026-08-23, for Ramses running TWO GPU hubs (1650 Super + 3070). Without
@@ -336,6 +555,7 @@ def main() -> None:
     print(f"[cpu-tier] {ALIAS} on :{args.port} — {'LAZY' if args.lazy else 'eager'}"
           f"{', idle-unload ' + str(args.idle_unload) + 's' if args.idle_unload else ''} (port binds first)")
     import uvicorn
+    _declare_ctx(args.host, args.port, args.ctx)
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
 
 

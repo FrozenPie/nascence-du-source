@@ -277,3 +277,19 @@ actual runs. **Not yet exercised on a live running process** — Du was stopped 
 3. First restart is worth watching semi-closely — this touched the trigger, the material source, the
    downscale mechanism, and the recovery mechanism all in one night. Check `nascence.log` for the first
    `entering Sleep State` line and confirm it reports a real reason, not `reason=?`.
+
+
+---
+
+# History folded on 2026-11-21 from `docs\plans\sleep_dream_redesign.md` (plan-compact, 5 section(s), verbatim, original order)
+
+_Every J-/F-/D- id below is the canonical record; this file is the prose that once sat in the plan doc. Derived timeline: `plan_ledger.py sleep_dream_redesign`._
+
+- **2026-11-21**: 2026-11-21 J-3352 read (F-5525): V3 word reuse 21 to 8 pct (ok), opening 'A ' 47 pct over 68 sleeps, bar 40 pct, flat; D-0997 opened for option C; 8 non-nouns added to _NOT_NOUN in core/night_mind.py (restart-gated, test PASS).
+- **2026-11-21**: 2026-11-21 doc refresh: next was stale (J-2582 done, falsified F-3337). J-3352 gate met (404 v3 rows vs 84) but unrun. Kept stage live; no code changed.
+
+- **2026-10-30** (F-3337): J-2582 tag-capture fifth replay stratum built shadow, flag off, restart-gated (core/tag_capture_shadow.py); replay of 44 nights: one-hand dominance fixed (top family 21 pct) but non-selective, median capture rate 0.60 equals shift null 0.605, falsified; promotion not warranted
+- **2026-10-30** (F-3315): J-2529 tag-and-capture shadow read: 43 sleeps since 10-16, 4186 of 6277 low-salience fragments within 20 min before a deed, refusal or wager loss (rate 0.67), beats event-shift null (p95 3809) but only 1.18x and non-selective; zero corrections or retractions in window; top picks are one sow loop
+
+- **2026-10-15**: Cross-note from sleep_as_a_mode J-2064 (D-0407 B): a human message during a sleep now wakes Du (bounded hold in orchestrator.run_cycle, waking percept first via sensorium.scene_line) instead of being answered asleep and unaware (F-2614); night.end_if_open writes a ledger row for a sleep the shutdown cuts short. Restart-gated.
+- **History folded (J-1818, 2026-10-04):** F-2065's note (J-1511 declined to fold) is superseded: sections 0, 1 and 7 below were folded to `docs/plan_history/sleep_dream_redesign.md` to bring the doc under the plan-state cap.

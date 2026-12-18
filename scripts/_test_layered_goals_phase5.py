@@ -11,6 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.stdout.reconfigure(encoding="utf-8")
 
 from core import goals, goal_offer, goal_conflict   # noqa: E402
+from core import unread_judges  # noqa: E402
+unread_judges.off = lambda judge: False   # J-5809: test the judge itself, whatever the live switch says
 
 FAILS = []
 ROOT = Path(__file__).resolve().parent.parent

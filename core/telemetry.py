@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import collections
 import contextlib
+import contextvars
 import json
 import os
 import subprocess
@@ -107,6 +108,7 @@ def exit_lab_mode() -> None:
 
 
 _LAT = _DATA / "llm_latency.jsonl"        # per-call wall-clock (2026-08-21) — written by model_client
+_JSONSALVAGE = _DATA / "llm_json_salvage.jsonl"   # J-cap-watch: every salvaged (cut-off) reply, per caller
 _JSONFAIL = _DATA / "llm_json_parse_fail.jsonl"   # D-0354/J-1840: call_node_json parse failures per attempt
 _BREAKER = _DATA / "lane_breaker.jsonl"   # J-1832/F-2466: per-lane circuit-breaker transitions (open/half_open/
                                            # close/reopen), written by model_client.call_node_json. UNCAPPED
@@ -126,10 +128,28 @@ _STATIONS = _DATA / "thought_station_log.jsonl"   # persistent per-call model-at
                                            # script's scope today, same as every other live data/*.jsonl.
 
 
+# J-5816: item counts noted by a prompt builder, taken by the next model call in the same task. A builder that runs in
+# another thread than its call loses its note (the row then has no `it`).
+_ITEMS: "contextvars.ContextVar[dict | None]" = contextvars.ContextVar("nascence_prompt_items", default=None)
+_RAW_SIZE: "contextvars.ContextVar[int | None]" = contextvars.ContextVar("nascence_raw_prompt_chars", default=None)
+
+
+def note_items(site: str, shown: int, held: int) -> None:
+    _ITEMS.set({**(_ITEMS.get() or {}), str(site): [int(shown), int(held)]})
+
+
+def take_items() -> dict | None:
+    got = _ITEMS.get()
+    if got:
+        _ITEMS.set(None)
+    return got
+
+
 def log_llm_latency(model: str, node: str, caller: str, secs: float, ok: bool,
                     grammar: int | None = None, think: bool = False, pe: int | None = None,
                     pe_s: float | None = None, ec: int | None = None, ec_s: float | None = None,
-                    fn: str = "", raw_http: bool = False) -> None:
+                    fn: str = "", raw_http: bool = False, wq: float | None = None,
+                    pc: int | None = None, sc: int | None = None, items: dict | None = None) -> None:
     """One compact row per inference call with its DURATION (lane-slot wait + request + parse).
     Separate file from llm_calls.jsonl so job_status()/window_status() row counts are untouched.
     {ts, model, node(port), by(caller), s(seconds), ok[, g]}. `g` (D-0354 / J-1840) is present only on
@@ -140,7 +160,10 @@ def log_llm_latency(model: str, node: str, caller: str, secs: float, ok: bool,
     llama.cpp project hubs report only the counts so pe_s is absent there), `ec` = eval_count (generated
     tokens), `ec_s` = eval_duration in seconds. Each key is written ONLY when the reply carried it (missing =
     unknown, never 0); no existing key changes. Read by scripts/prefill_share_report.py and
-    prefill_share_status(). Fail-open; never raises into a call."""
+    prefill_share_status().
+    J-5816: `wq` = seconds waited for the lane slot (part of `s`), `pc`/`sc` = user/system prompt characters (a raw-HTTP
+    row carries the total as `pc`), `it` = {site: [items shown, items held]} noted by the prompt builder. Read by
+    scripts/prompt_timing_report.py. Fail-open; never raises into a call."""
     if _LAB_MODE:
         return
     try:
@@ -156,9 +179,12 @@ def log_llm_latency(model: str, node: str, caller: str, secs: float, ok: bool,
             row["g"] = 1 if grammar else 0
         if think:
             row["t"] = 1          # J-2852: System-2 (think=true) call; absent = think off (licensed vs plain comparable)
-        for _k, _v, _nd in (("pe", pe, None), ("pe_s", pe_s, 3), ("ec", ec, None), ("ec_s", ec_s, 3)):
+        for _k, _v, _nd in (("pe", pe, None), ("pe_s", pe_s, 3), ("ec", ec, None), ("ec_s", ec_s, 3),
+                            ("wq", wq, 2), ("pc", pc, None), ("sc", sc, None)):
             if _v is not None:
                 row[_k] = int(_v) if _nd is None else round(float(_v), _nd)
+        if items:
+            row["it"] = items
         with open(_LAT, "a", encoding="utf-8") as f:
             f.write(json.dumps(row) + "\n")
     except Exception:
@@ -177,15 +203,19 @@ RAW_HTTP_CALLER: "_contextvars.ContextVar[tuple | None]" = _contextvars.ContextV
 
 
 def caller_outside(*modules: str, depth: int = 14) -> tuple:
-    """(`module:line`, qualified function name) of the first frame whose module is not in `modules` and not asyncio.
-    ("", "") when none is found. Fail-open. Walks f_back, so it is meaningful only along an awaited chain."""
+    """(`module:line`, qualified function name) of the first frame whose module is not in `modules`.
+    ("", "") when none is found, or when the walk reaches asyncio first: that is a task boundary, and the frames
+    beyond it are the event loop's starter (`asyncio.run` in the launcher), not the caller (J-5452 / F-6399).
+    Fail-open. Walks f_back, so it is meaningful only along an awaited chain."""
     try:
         f = _sys._getframe(1)
         for _ in range(depth):
             if f is None:
                 break
             mod = f.f_globals.get("__name__", "")
-            if mod and mod != __name__ and mod not in modules and not mod.startswith("asyncio"):
+            if mod.startswith("asyncio"):
+                break
+            if mod and mod != __name__ and mod not in modules:
                 return (f"{mod}:{f.f_lineno}", getattr(f.f_code, "co_qualname", "") or f.f_code.co_name)
             f = f.f_back
     except Exception:
@@ -223,7 +253,7 @@ class raw_http_latency:
     async def __aexit__(self, exc_type, exc, tb):
         try:
             log_llm_latency(self._model, self._url, self._by, time.monotonic() - self._t0, exc_type is None,
-                            fn=self._fn, raw_http=True)
+                            fn=self._fn, raw_http=True, pc=_RAW_SIZE.get(), items=take_items())
         except Exception:
             pass
         return False
@@ -266,6 +296,22 @@ def prefill_share_status(window_rows: int = 5000, rows: list | None = None) -> d
                    "med_gen_s": _med(d["ec_s"]), "med_call_s": _med(d["s_all"]),
                    "prefill_share": round(sum(d["pe_s"]) / tot, 3) if tot > 0 else None}
     return {"rows": len(rows), "by_caller": res}
+
+
+def log_json_salvage(caller: str, fn: str, fields: list, reply_chars: int, max_tokens: int = 0) -> None:
+    """One row per reply that extract_json had to salvage (the model's output was cut off, usually by the
+    max_tokens cap). {ts, by, fn, fields, chars, max_tokens}: chars near max_tokens*~3.5 means the cap cut it.
+    Watch with: python scripts/salvage_watch.py. Telemetry only (no model reads it). Fail-open."""
+    if _LAB_MODE:
+        return
+    try:
+        _DATA.mkdir(parents=True, exist_ok=True)
+        with open(_JSONSALVAGE, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": round(time.time(), 1), "by": str(caller or ""), "fn": str(fn or ""),
+                                "fields": [str(x) for x in fields], "chars": int(reply_chars),
+                                "max_tokens": int(max_tokens or 0)}) + "\n")
+    except Exception:
+        pass
 
 
 def log_json_parse_fail(model: str, node: str, caller: str, attempt: int, grammar: int, fn: str = "") -> None:
@@ -364,6 +410,7 @@ def log_llm_call(model: str, node: str = "", *, prompt_chars: int | None = None,
 
     All fields optional and keyword-only — every existing caller keeps working unchanged. Fail-open.
     """
+    _RAW_SIZE.set(prompt_chars)    # J-5816: a raw-HTTP station's latency row reads its size from here
     if _LAB_MODE:
         return
     try:

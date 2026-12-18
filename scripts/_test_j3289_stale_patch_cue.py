@@ -114,6 +114,11 @@ with lab_env.isolate():
     # ---- [2] render rule ------------------------------------------------------------------------------
     E = {"ts": 1000.0, "place": "study", "tide": "low", "daylight": "day", "weather": "clear", "fire": "out"}
     N0 = dict(E, ts=1000.0 + 599.0)
+    # J-4221 (D-0821): the place clause is dropped by default; a long place dwell alone renders nothing
+    cl, *_ = spc.render(E, N0, "study", 1000.0 - 3000.0)
+    ok(cl == [] and spc.PLACE_CLAUSE is False and spc.V >= 2, "[2] J-4221: long place dwell alone -> no clause (place clause dropped)")
+    _pc = spc.PLACE_CLAUSE
+    spc.PLACE_CLAUSE = True                                            # the v1 rule, kept switchable for the legacy checks below
     cl, diff, ps, ts_ = spc.render(E, N0, "study", 1000.0 - 3000.0)   # place elapsed is long: that clause appears
     ok([c["clock"] for c in cl] == ["place_elapsed"], f"[2] only the place clause with long place dwell, got {[c['clock'] for c in cl]}")
     cl, diff, *_ = spc.render(E, N0, "study", 1000.0)                  # place dwell 599 s too
@@ -121,6 +126,9 @@ with lab_env.isolate():
     N1 = dict(E, ts=1000.0 + 600.0)
     cl, *_ = spc.render(E, N1, "study", 1000.0)
     ok([c["clock"] for c in cl] == ["place_elapsed", "topic_elapsed"], "[2] at exactly 10 minutes both elapsed clauses appear")
+    spc.PLACE_CLAUSE = _pc
+    cl, *_ = spc.render(E, N1, "study", 1000.0)
+    ok([c["clock"] for c in cl] == ["topic_elapsed"], "[2] J-4221: at 10 minutes only the topic clause appears")
     cl, diff, *_ = spc.render(E, dict(E, ts=1001.0, tide="high"), "study", 1000.0)
     ok(diff == ["tide"] and cl[0]["text"] == "When this line of thought began the tide was low; it is high now.", f"[2] tide clause: {cl}")
     cl, *_ = spc.render(E, dict(E, ts=1001.0, daylight="dusk"), "study", 1000.0)

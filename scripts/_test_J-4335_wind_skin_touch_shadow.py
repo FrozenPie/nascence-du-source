@@ -7,7 +7,7 @@ tmp = Path(tempfile.mkdtemp()); T._TOUCH_SHADOW = tmp / "t.jsonl"; T._DATA = tmp
 fails = []
 def chk(n, c):
     print(("ok  " if c else "FAIL"), n); (c or fails.append(n))
-chk("default flags off", T.WIND_SKIN_SHADOW is False and T.WIND_SKIN_DELIVER is False)
+chk("shipped flags: shadow on (J-5149), deliver off", T.WIND_SKIN_SHADOW is True and T.WIND_SKIN_DELIVER is False)
 chk("off = no-op", T._wind_skin_shadow("shore", "gale", 1000.0) is None and not T._TOUCH_SHADOW.exists())
 T.WIND_SKIN_SHADOW = True
 T._wstate.update(grade=None, place=None, last=0.0)

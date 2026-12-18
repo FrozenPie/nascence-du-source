@@ -72,12 +72,48 @@ def stage(family: str, obj: str, thought: str, reason: str, location: str = "", 
             if it["key"] == k:
                 it["renewed_ts"] = now; it["renewals"] = int(it.get("renewals", 0)) + 1; it["reason"] = reason
                 _save(d); _log({"event": "renewed", "key": k, "reason": reason}); return
-        d["open"].append({"key": k, "family": family, "object": (obj or "")[:60], "deed": (deed or "")[:70], "thought": (thought or "")[:160], "reason": reason,
+        d["open"].append({"key": k, "family": family, "object": (obj or ""), "deed": (deed or ""), "thought": (thought or ""), "reason": reason,
                           "location": location, "ts": now, "renewed_ts": now, "renewals": 0, "reminders": 0, "last_reminded": 0.0})
+        try:                             # J-6285: origin tag, record only (env NASCENCE_GOAL_ORIGIN_TAG)
+            from core import goal_origin as _go; _go.record("intention", k, "other", family)
+        except Exception:
+            pass
+        _note_cap_drop(d["open"], now)  # factory flow C-055: log only, and only while `deed_record` is on
         d["open"] = d["open"][-12:]
         _save(d); _log({"event": "staged", "key": k, "reason": reason, "thought": (thought or "")[:120]})
+        from core import satisfaction; satisfaction.record_new_caller("intention_formed", family)   # J-6014: a new one only, not a renewal
     except Exception:
         pass
+
+
+def _note_cap_drop(open_rows: list, now: float) -> None:
+    """Factory flow C-055 (switch `deed_record`, default off): the open list keeps 12. Until now a row that fell off
+    the front left no trace anywhere. This writes one `cap_dropped` log row per row about to fall off. It changes
+    nothing in the ledger itself and never raises."""
+    try:
+        if len(open_rows) <= 12:
+            return
+        from core import flow_switch
+        if not flow_switch.on("deed_record"):
+            return
+        for it in open_rows[:-12]:
+            _log({"event": "cap_dropped", "key": it.get("key", ""), "family": it.get("family", ""),
+                  "reason": it.get("reason", ""), "age_s": round(now - float(it.get("ts", now)))})
+    except Exception:
+        pass
+
+
+def resolve_from_latch(family: str, obj: str = "") -> bool:
+    """Factory flow C-084 (switch `deed_once`, default off): a legacy latch or `_route_act` finished a deed outside
+    the dispatcher. One call here ends the matching staged intention, so I am not reminded of a deed I already did.
+    Off: does nothing and returns False (today a latch never resolves). Never raises."""
+    try:
+        from core import flow_switch
+        if not flow_switch.on("deed_once"):
+            return False
+        return resolve(family, obj)
+    except Exception:
+        return False
 
 
 def resolve(family: str, obj: str = "") -> bool:

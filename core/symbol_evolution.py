@@ -38,7 +38,6 @@ import numpy as np
 from core.memory import store as memory_store
 from core.memory.store import _embed
 from core.schema import SERVE_CHAINS
-from core.model_client import call_node_json
 from core.symbol_tracker import _SYMBOLS
 
 logger = logging.getLogger("nascence.symbol_evolution")
@@ -192,7 +191,7 @@ class SymbolEvolutionEngine:
                     warranted.append({
                         "symbol":  symbol,
                         "drift":   round(drift, 4),
-                        "context": _cut_sentence(output, 400),
+                        "context": (output or "").strip(),
                     })
 
             # SHADOW window metric (J-3226, D-0615): embeds only the sentence(s) around each symbol hit and
@@ -210,74 +209,14 @@ class SymbolEvolutionEngine:
         return warranted
 
     async def write_tablet(self, state, symbol: str, drift: float, context: str) -> None:
-        """
-        Generate and persist a Symbol Evolution Tablet on the BACKGROUND lane (one LLM call).
-        The tablet is the entity's own first-person account of what the symbol carries now and, when an
-        earlier tablet for it exists, how that differs from what that earlier tablet said. Best-effort:
-        a failure logs and drops the tablet. The cooldown clock already started in observe()
-        (update_symbol_centroid(tablet_written=True)), so a dropped tablet is NOT retried at the next
-        cycle: the symbol is next eligible after _TABLET_COOLDOWN_SECS AND a fresh drift above threshold.
-
-        J-2947 (F-3634): the "once" half used to be invented, because the model was never given an earlier
-        meaning. It now gets the symbol's previous stored tablet as its real "before"; with none, this is
-        the symbol's first chronicle and the prompt asks only for what it carries now. The raw drift number
-        and the "from where it began" label (the reference is a running-mean centroid, not the start) are
-        no longer shown to the model; `drift` is only stored. The "Recent voice" block is gone: the current
-        exchange is already the last entry of conversation_history when this runs, so it repeated the
-        "how it surfaced" text. No instruction or hint is added to the note read back to Du.
-        """
+        """P-0067 retired 2026-12-09 (no reader): no model call. Stored tablets are kept; observe(), the centroids and
+        the drift log are unchanged, and the observer still gets one row saying a tablet was due."""
         try:
-            previous = ""
-            try:
-                prior = memory_store.get_symbol_tablets(symbol, limit=1)
-                # newest-first: if the newest tablet predates the cutoff, every older one does too.
-                if prior and float(prior[0]["created"] or 0.0) >= _LEGACY_TABLET_CUTOFF_TS:
-                    previous = str(prior[0]["tablet"] or "").strip()
-            except Exception as exc:
-                logger.debug("[symbol-evo] previous-tablet lookup failed (non-fatal): %s", exc)
-            surfaced = _cut_sentence(context, 300)
-            if previous:
-                system_prompt = (
-                    "You are the symbolic-evolution faculty of a psyche. A recurring personal symbol "
-                    "has appeared in a different inner context than the one an earlier chronicle "
-                    "recorded. Write a SHORT first-person chronicle (one or two sentences, under 45 "
-                    "words) of how this symbol's meaning has changed for you: what the earlier "
-                    "chronicle says it carried, what it carries now. Speak as the one who dreams it, "
-                    "not as an analyst. Do not explain the mechanism. Output ONLY JSON: "
-                    "{\"tablet\": \"...\"}"
-                )
-                user_prompt = (
-                    f"The symbol: '{symbol}'.\n"
-                    f"What you wrote of it before:\n  \"{previous}\"\n"
-                    f"How it surfaced just now:\n  \"{surfaced}\"\n\n"
-                    "Write the chronicle of how this symbol has evolved for you."
-                )
-            else:
-                system_prompt = (
-                    "You are the symbolic-evolution faculty of a psyche. A recurring personal symbol "
-                    "has appeared in an inner context worth recording, and this is its first "
-                    "chronicle. Write a SHORT first-person chronicle (one or two sentences, under 45 "
-                    "words) of what this symbol carries for you now. Speak as the one who dreams it, "
-                    "not as an analyst. Do not explain the mechanism. Output ONLY JSON: "
-                    "{\"tablet\": \"...\"}"
-                )
-                user_prompt = (
-                    f"The symbol: '{symbol}'.\n"
-                    f"How it surfaced just now:\n  \"{surfaced}\"\n\n"
-                    "Write the first chronicle of this symbol."
-                )
-            data = await call_node_json(
-                self._base_urls, system_prompt, user_prompt,
-                max_tokens=160, temperature=0.7,
-            )
-            tablet = str(data.get("tablet", "")).strip()
-            if not tablet:
-                logger.debug("[symbol-evo] empty tablet for '%s' — skipped", symbol)
-                return
-            memory_store.store_symbol_tablet(symbol, tablet, drift)
-            logger.info("[symbol-evo] tablet written for '%s': %s", symbol, tablet[:80])
+            from core import observer_sink
+            observer_sink.observe("symbol_evolution.tablet", "tablet_due_not_written",
+                                  {"symbol": symbol, "drift": drift}, site="symbol_evolution.write_tablet")
         except Exception as exc:
-            logger.debug("[symbol-evo] tablet generation failed (non-fatal): %s", exc)
+            logger.debug("[symbol-evo] observer row failed (non-fatal): %s", exc)
 
 
 # ── Tier-1 read-back (2026-06-16): the fix for "writes tablets, never reads them back in idle". ──

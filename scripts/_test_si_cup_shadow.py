@@ -13,6 +13,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from core import coupling_rides as cr   # noqa: E402  (import core BEFORE any lab_env use)
+from core import unread_judges as _uj_D1432; _uj_D1432.off = lambda judge: False   # D-1432/3/4: test the judge itself, whatever the live switch says
 from core import self_interrogation as si   # noqa: E402
 import core   # noqa: E402
 

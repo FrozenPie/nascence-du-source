@@ -565,11 +565,13 @@ def curiosity_observatory():
     diversity = len(tok) / (sum(tok.values()) or 1)
     basin = {t for t, _ in tok.most_common(8)}
     orbit = sum(1 for tk in per_q if tk & basin) / n
-    ignited = sum(1 for r in rows if r.get("ignited"))
+    # J-3535: since J-3475 (D-0607) "ignited" is True on every row that has a question, so a share of ignited rows
+    # reads ~100% and is no longer a signal. The line now counts rows that produced a question.
+    ignited = sum(1 for r in rows if r.get("questions"))
 
     shape = ("ORBITING the attractor" if orbit > 0.6
              else "escaping / branching" if orbit < 0.35 else "mixed")
-    print(f"   {len(rows)} firings · {len(all_q)} questions · {ignited} ignited a thought "
+    print(f"   {len(rows)} firings · {len(all_q)} questions · {ignited} produced a question "
           f"({100*ignited//max(1,len(rows))}%)")
     print(f"   vocabulary diversity: {diversity:.2f} (distinct tokens / total)")
     print(f"   basin (most-recurring question words): {', '.join(list(basin)[:8]) or '—'}")

@@ -366,7 +366,7 @@ def _atomic_write_json(path: Path, obj: Any) -> bool:
         tmp = path.with_suffix(path.suffix + f".tmp{os.getpid()}")
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"), default=str)
-        os.replace(tmp, path)
+        from core.store_persist import fsync_replace; fsync_replace(tmp, path, keep_prev=True)
         return True
     except Exception as e:
         _log("write_failed", path=str(path), error=repr(e))

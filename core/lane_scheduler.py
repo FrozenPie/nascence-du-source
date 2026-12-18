@@ -20,6 +20,7 @@ starvation for now), relevance-gated PREEMPTION, the sleep/wake PHASE GATE, and 
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import heapq
 import itertools
 import logging
@@ -42,15 +43,19 @@ _seq           = itertools.count()
 _NOOP          = object()           # token meaning "no slot held" (disabled / failed / fell through)
 _TOKEN         = object()           # token meaning "a slot is held — release it"
 _stats         = {"acquired": 0, "waited": 0, "timed_out": 0, "noop": 0}
+# J-5853: a call made from another thread's event loop (the seat shadow candidate) takes no slot; this module's
+# counter and waiter futures belong to one loop.
+BYPASS: "contextvars.ContextVar[bool]" = contextvars.ContextVar("nascence_lane_bypass", default=False)
 
 
 async def acquire(tier: int = TIER_IDLE):
     """Acquire a conscious-lane slot at `tier` priority; returns a token for release(). Fail-open: a disabled
     lane, any error, or a >MAX_WAIT_S wait all return a usable token and let the caller proceed."""
-    global _active
-    if not LANE_ENABLED:
+    global _active, _loop
+    if not LANE_ENABLED or BYPASS.get():
         return _NOOP
     try:
+        _loop = asyncio.get_running_loop()      # J-6095: remembered for thread_slot()
         if _active < MAX_CONCURRENT:
             _active += 1
             _stats["acquired"] += 1
@@ -103,6 +108,43 @@ class slot:
 
     async def __aexit__(self, *exc):
         release(self._tok)
+        return False
+
+
+_loop = None    # the event loop the slots live on; set by acquire()
+
+
+class thread_slot:
+    """J-6095: `with lane_scheduler.thread_slot(tier):` for a synchronous call made from a worker THREAD. The slot is taken and
+    released on the lane's own loop. Fail-open: no known running loop, or no answer in time, means the call proceeds unslotted.
+    Never use it on the loop thread itself (it would block the loop)."""
+
+    def __init__(self, tier: int = TIER_MONITOR):
+        self.tier = tier
+        self._tok = _NOOP
+        self._lp = None
+
+    def __enter__(self):
+        lp = _loop
+        if lp is None or not lp.is_running():
+            return self
+        fut = None
+        try:
+            fut = asyncio.run_coroutine_threadsafe(acquire(self.tier), lp)
+            self._tok = fut.result(MAX_WAIT_S + 5.0)
+            self._lp = lp
+        except Exception as exc:
+            logger.debug("[lane] thread acquire failed (non-fatal, proceeding direct): %s", exc)
+            if fut is not None and not fut.cancel():    # it finished after we gave up: hand the slot straight back
+                fut.add_done_callback(lambda f: f.cancelled() or f.exception() or lp.call_soon_threadsafe(release, f.result()))
+        return self
+
+    def __exit__(self, *exc):
+        if self._lp is not None:
+            try:
+                self._lp.call_soon_threadsafe(release, self._tok)
+            except Exception as e:
+                logger.debug("[lane] thread release failed (non-fatal): %s", e)
         return False
 
 

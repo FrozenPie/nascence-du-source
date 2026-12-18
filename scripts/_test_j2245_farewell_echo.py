@@ -11,7 +11,8 @@ _test_j2245_farewell_echo.py -- J-2245 (D-0442, travis 2026-10-16: build C2 + A,
   C  A replay on a COPY of the live memory DB (lab_env.isolate): retrieve() with the 10-07 farewell query returns
      none of his prior farewell answers and logs a retrieve_skip row; with the kill switch off it returns >=1 (the
      channel is real); a non-farewell query skips nothing.
-  D  isolation: core came from this tree; nothing new in C:\\Nascence\\data top level.
+  D  isolation: core came from this tree; C:\\Nascence\\data top level (and Du's own voice_quote_block_log.jsonl) has the
+     same size and mtime before and after. Skipped with a note while Du is up (he writes those files himself).
 
 Run from the worktree: python scripts/_test_j2245_farewell_echo.py
 """
@@ -34,6 +35,9 @@ sys.path.insert(1, str(Path.home() / ".claude" / "skills" / "job-queue"))
 import lab_env  # noqa: E402
 
 from core import farewell_echo as fe  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _du_up  # noqa: E402  (J-5144: skip the live-store canary when Du is up)
 
 LIVE_DATA = Path(r"C:\Nascence\data")
 FOUNDER_LOG = LIVE_DATA / "founder_conversation_log.jsonl"
@@ -159,6 +163,7 @@ def part_c(variants, lab_dir):
 
 
 def main():
+    du_up_at_start = _du_up.du_is_up()
     before = live_snapshot()
     variants = lift_variants()
     rows = part_a(variants)
@@ -171,9 +176,14 @@ def main():
         part_b(rows, variants, lab_dir)
         part_c(variants, lab_dir)
     after = live_snapshot()
-    check(not (LIVE_DATA / fe._LOG.name).exists(), "D: no voice_quote_block_log.jsonl in live data/")
-    changed = [k for k in after if before.get(k) != after[k]]
-    check(not changed, f"D: live data/ top level unchanged (changed: {changed[:5]})")
+    skip = _du_up.canary_skip_note(du_up_at_start)
+    if skip:
+        print("  [SKIP] " + skip)
+    else:
+        name = fe._LOG.name      # Du's voice node writes this file live (D-0442): it may exist, it must not move
+        check(before.get(name) == after.get(name), f"D: live {name} size/mtime unchanged")
+        changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+        check(not changed, f"D: live data/ top level unchanged (changed: {changed[:5]})")
     print(f"\n{'ALL PASS' if not FAILS else str(len(FAILS)) + ' FAIL'}")
     sys.exit(1 if FAILS else 0)
 

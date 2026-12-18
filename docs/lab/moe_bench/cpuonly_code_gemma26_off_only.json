@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "gguf": "gemma-4-26B-A4B-it-UD-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 99,
+  "threads": 24,
+  "ctx": 8192,
+  "hubs": "stopped"
+ },
+ "model": "gemma26",
+ "think": "off",
+ "passed": 4,
+ "n": 4,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "js_inventory",
+   "pass": true,
+   "wall_s": 14.73,
+   "prompt_tokens": 127,
+   "completion_tokens": 235,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "module.exports = {\n  craftable: function(inventory, recipes) {\n    const craftableItems = [];\n\n    for (const [product, recipe] of Object.entries(recipes)) {\n      let canCraft = true;\n      for (const [ingredient, amountNeeded] of Object.entries(recipe.needs)) {\n        const available = inventory[ingredient] || 0;\n        // A recipe is craftable if we have enough ingredients to produce at least 1 yield\n        // Since yields is a number, we need enough for 1 unit of the recipe's requirement\n        if (available < amountNeeded) {\n          canCraft = false;\n          break;\n        }\n      }\n      if (canCraft) {\n        craftableItems.push(product);\n      }\n    }\n\n    return craftableItems.sort();\n  }\n};\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": true,
+   "wall_s": 35.38,
+   "prompt_tokens": 116,
+   "completion_tokens": 583,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "/**\n * Finds the shortest path in a grid using Breadth-First Search.\n * @param {string[]} grid - Array of strings representing the grid.\n * @param {number[]} start - [row, col] starting position.\n * @param {number[]} goal - [row, col] goal position.\n * @returns {number} Minimum steps or -1.\n */\nfunction shortestPath(grid, start, goal) {\n  const rows = grid.length;\n  const cols = grid[0].length;\n  const [startR, startC] = start;\n  const [goalR, goalC] = goal;\n\n  // Check if start or goal are out of bounds or walls\n  if (\n    startR < 0 || startR >= rows || startC < 0 || startC >= cols ||\n    goalR < 0 || goalR >= rows || goalC < 0 || goalC >= cols ||\n    grid[startR][startC] === '#' || grid[goalR][goalC] === '#'\n  ) {\n    return -1;\n  }\n\n  if (startR === goalR && startC === goalC) return 0;\n\n  const queue = [[startR, startC, 0]];\n  const visited = new Set();\n  visited.add(`${startR},${startC}`);\n\n  const directions = [\n    [0, 1], [0, -1], [1, 0], [-1, 0]\n  ];\n\n  let head = 0;\n  while (head < queue.length) {\n    const [r, c, dist] = queue[head++];\n\n    for (const [dr, dc] of directions) {\n      const nr = r + dr;\n      const nc = c + dc;\n\n      if (\n        nr >= 0 && nr < rows &&\n        nc >= 0 && nc < cols &&\n        grid[nr][nc] === '.' &&\n        !visited.has(`${nr},${nc}`)\n      ) {\n        if (nr === goalR && nc === goalC) {\n          return dist + 1;\n        }\n        visited.add(`${nr},${nc}`);\n        queue.push([nr, nc, dist + 1]);\n      }\n    }\n  }\n\n  return -1;\n}\n\nmodule.exports = shortestPath;\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": true,
+   "wall_s": 11.84,
+   "prompt_tokens": 114,
+   "completion_tokens": 189,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "module.exports = function debounce(fn, ms, timers) {\n  let timeoutId = null;\n\n  const debounced = function(...args) {\n    if (timeoutId !== null) {\n      timers.clearTimeout(timeoutId);\n    }\n\n    timeoutId = timers.setTimeout(() => {\n      fn.apply(this, args);\n      timeoutId = null;\n    }, ms);\n  };\n\n  debounced.cancel = function() {\n    if (timeoutId !== null) {\n      timers.clearTimeout(timeoutId);\n      timeoutId = null;\n    }\n  };\n\n  return debounced;\n};\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": true,
+   "wall_s": 13.68,
+   "prompt_tokens": 163,
+   "completion_tokens": 211,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "async function mapLimit(items, limit, worker) {\n  const results = new Array(items.length);\n  let index = 0;\n\n  async function runNext() {\n    if (index >= items.length) return;\n    const currentIndex = index++;\n    results[currentIndex] = await worker(items[currentIndex]);\n    await runNext();\n  }\n\n  const workers = [];\n  const actualLimit = Math.min(limit, items.length);\n  for (let i = 0; i < actualLimit; i++) {\n    workers.push(runNext());\n  }\n\n  await Promise.all(workers);\n  return results;\n}\n\nmodule.exports = { mapLimit };\n"
+  }
+ ]
+}

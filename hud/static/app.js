@@ -1450,7 +1450,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!lettersCard.open) return;
             const list = document.getElementById("letters-travis-list");
             const sub = document.getElementById("letters-travis-sub");
-            fetch("/api/letters?view=1")
+            fetch("/api/letters?view=1", { headers: { "X-HUD-View": "1" } })
                 .then(r => r.json())
                 .then(d => {
                     if (sub) sub.textContent = `${d.total || 0} letters · ${d.pending || 0} not yet greeted a real conversation · read-only`;

@@ -184,7 +184,7 @@ def observe(r, target, place, outcome, line, rendered, answer=None) -> bool:
             would, exists, note = "", False, "place state unreadable"
         row = {"ts": round(time.time(), 1), "kind": "would_divert", "key": r.get("key"), "place": place, "target": str(target)[:60],
                "noun": noun, "shape": shape, "would_line": would, "nest_exists": exists, "nest": note,
-               "bird_outcome": outcome, "sighted": outcome == "sighting", "bird_line": str(line or "")[:160], "rendered": bool(rendered)}
+               "bird_outcome": outcome, "sighted": outcome == "sighting", "bird_line": str(line or ""), "rendered": bool(rendered)}
         if LIVE:     # D-0444 (J-2246): the ledger is now the record of live answers
             row["live"] = bool(answer)
             row["answer"] = str(answer or "")

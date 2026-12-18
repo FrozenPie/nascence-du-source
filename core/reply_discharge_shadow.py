@@ -38,7 +38,7 @@ from pathlib import Path
 
 logger = logging.getLogger("nascence.reply_discharge_shadow")
 
-REPLY_DISCHARGE_SHADOW = False    # flag OFF by default (shadow, restart-gated); flip to True to collect rows
+REPLY_DISCHARGE_SHADOW = True     # ON 2026-11-21 (founder: fix the missing log, J-2577 read needs rows); shadow-only, fail-open, restart-gated; set False to stop collecting
 
 _ROOT = Path(__file__).parent.parent
 _SHADOW = _ROOT / "data" / "logs" / "reply_discharge_shadow.jsonl"   # the ONE write target
@@ -74,7 +74,50 @@ should really maybe something always never still having right great thank thanks
 _WORD = re.compile(r"[a-z]+")
 
 _PENDING: dict | None = None
+_PENDING_LOADED = False           # the persisted pending prediction is read back once per process (D-1162 / J-5353)
+_PENDING_FILE = _ROOT / "data" / "logs" / "reply_discharge_pending.json"
 _LOCK = threading.Lock()
+
+
+def _is_stop_message(text) -> bool:
+    """D-1162 (a): the /quit farewell is not a reception of the prior reply. Same recogniser the farewell echo uses."""
+    try:
+        from core import farewell_echo
+        return bool(farewell_echo.is_farewell(text))
+    except Exception:
+        return False
+
+
+def _persist_pending(pend: dict | None) -> None:
+    """D-1162 (b): keep the one pending prediction across a restart. None clears it. Fail-open, shadow only."""
+    try:
+        from core import profile
+        target = Path(profile.guard_path(_PENDING_FILE))
+        if pend is None:
+            if target.exists():
+                target.unlink()
+            return
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(pend, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(target)
+    except Exception as exc:
+        logger.debug("[reply_discharge] pending persist failed (non-fatal): %s", exc)
+
+
+def _load_pending() -> None:
+    """Called under _LOCK. Reads the persisted pending prediction once, only when nothing is held in memory."""
+    global _PENDING, _PENDING_LOADED
+    if _PENDING_LOADED:
+        return
+    _PENDING_LOADED = True
+    try:
+        if _PENDING is None and _PENDING_FILE.exists():
+            d = json.loads(_PENDING_FILE.read_text(encoding="utf-8"))
+            if isinstance(d, dict) and isinstance(d.get("p"), dict) and "ts" in d:
+                _PENDING = d
+    except Exception as exc:
+        logger.debug("[reply_discharge] pending load failed (non-fatal): %s", exc)
 
 
 def _clamp(x: float, lo: float = 0.0, hi: float = 1.0) -> float:
@@ -141,6 +184,8 @@ def predict(state, assessment, *, input_type: str = "human") -> dict | None:
     try:
         if input_type != "human":
             return None
+        if _is_stop_message(getattr(state, "raw_input", "")):
+            return None                       # D-1162: the reply to the stop message does not replace the pending prediction
         v = getattr(state, "voice", None)
         reply = (getattr(v, "final", "") or "") if v is not None else ""
         if not reply.strip():
@@ -151,8 +196,10 @@ def predict(state, assessment, *, input_type: str = "human") -> dict | None:
                 "reply": reply[:TEXT_CAP], "_reply_words": sorted(_content_words(reply)),
                 "signals": sig, **pred}
         with _LOCK:
+            _load_pending()
             superseded = _PENDING
             _PENDING = pend
+        _persist_pending(pend)
         if superseded is not None:
             logger.debug("[reply_discharge] pending %s superseded unresolved", superseded.get("cycle_id"))
         return pend
@@ -193,8 +240,13 @@ def resolve(raw_input: str, *, social_spike: float = 0.0, cycle_id: str = "", ba
     if not REPLY_DISCHARGE_SHADOW:
         return None
     try:
+        if _is_stop_message(raw_input):
+            return None                       # D-1162: a stop message is never a resolution; the pending prediction stays
         with _LOCK:
+            _load_pending()
             pend, _PENDING = _PENDING, None
+        if pend is not None and not (cycle_id and pend.get("cycle_id") == cycle_id):
+            _persist_pending(None)
         if pend is None or (cycle_id and pend.get("cycle_id") == cycle_id):
             return None
         act = actual(raw_input, pend.get("_reply_words"), social_spike)

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "functions": {
-  "core/orchestrator.py::Orchestrator._run_cycle_impl": 1525,
-  "nodes/inner_monologue_node.py::InnerMonologueNode._think": 3601
+  "core/orchestrator.py::Orchestrator._run_cycle_impl": 1463,
+  "nodes/inner_monologue_node.py::InnerMonologueNode._think": 3544
  },
  "history": [
   {
@@ -43,6 +43,460 @@
      "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
      "from": 3600,
      "to": 3601
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-20T11:49:24+00:00",
+   "why": "J-4564: one-line call to seed_part helper for the D-0910 cup; cannot live outside _think",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3601,
+     "to": 3602
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-20T22:57:15+00:00",
+   "why": "F-5461: +9 lines in _think = early-rumination one-line call, _sysp wander append, two _train_vecs resets; all fixes inside existing blocks, logic lives in new helpers _early_rumination_retry/_with_wander_line",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3602,
+     "to": 3611
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-20T23:00:32+00:00",
+   "why": "F-5461: -1 line, removed dead _lt locals() line; create_task sites swapped for _spawn_bg in place (same line count)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3611,
+     "to": 3610
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-21T00:52:04+00:00",
+   "why": "J-4686: habituation seed block archived (-15 lines), shrink only",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3610,
+     "to": 3595
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-21T02:53:26+00:00",
+   "why": "J-3824: +1 line, one-line call to core.emotion_curiosity.attempt_emotion_curiosity_shadow (D-0730 live shadow arm, flag default OFF); the logic lives in the helper",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1525,
+     "to": 1527
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-22T08:41:27+00:00",
+   "why": "J-4900 (F-5580): one import line for core.letters.clip_at_sentence; the clip itself is an existing helper and replaces a raw [:500] slice inside the existing innate-knowledge block, so it could not live outside",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3595,
+     "to": 3596
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-26T10:22:57+00:00",
+   "why": "J-5041: one-line call to after_thought_capture_system_text helper (flag default OFF); could not live outside _think",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3596,
+     "to": 3597
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T04:13:17+00:00",
+   "why": "D-1188: +4 lines in _think, the import and call of seed_part_ask_history right after the deep-memory feed line; the helper owns all logic, the call has to sit inside the feed's try block where _dm and _bq exist",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3597,
+     "to": 3601
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-01T17:42:38+00:00",
+   "why": "J-5383 factory flow overnight build (docs/reviews/factory_flow/BUILD_PLAN.md): _think net +1 line; five one-line calls to helpers outside the function (seed gate, attempt reset, deed-fired break, after-latches, bind) minus four lines removed at the deep-memory append; all behind flow switches that default off; the logic lives in _flow_* wrapper methods and nodes/idle_thought helpers",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3601,
+     "to": 3602
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-02T09:05:40+00:00",
+   "why": "J-5397 and J-5408: +4 lines in _think, each a one-line call to a helper (three _flow_give_back calls before early returns, one _ask_back_seed seed part); the logic lives in nodes/idle_thought/attempt_give_back.py and after_thought_ask_back.py",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3602,
+     "to": 3606
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-07T10:27:32+00:00",
+   "why": "J-5535: _think shrank, dead ANNOUNCE_CHAPTERS seed branch removed (D-1267 Q1)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3606,
+     "to": 3595
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-07T16:09:06+00:00",
+   "why": "J-5553: +2 lines in _think, the import and one-line call to core/follow_line_settled_raw.after_thought_settled_raw (telemetry); logic lives outside",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3595,
+     "to": 3597
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-07T18:55:12+00:00",
+   "why": "J-5567: one-line call to core.scholar.restart_cooldown_if_failed after the deep-memory consult (D-1281)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3597,
+     "to": 3598
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-07T20:50:29+00:00",
+   "why": "J-5605: one-line calls (plus import) to core.noted_insights and seed_part_noted_insight; the code lives in those modules",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1527,
+     "to": 1530
+    },
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3598,
+     "to": 3600
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-08T03:02:01+00:00",
+   "why": "J-5578: one-line call to after_thought_teacher_answer (D-1225)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3600,
+     "to": 3601
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-08T04:33:34+00:00",
+   "why": "J-4642: one line in _think calling after_thought_train_fork_shadow at the thread-end close; all logic is in nodes/idle_thought",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3601,
+     "to": 3602
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-08T05:15:59+00:00",
+   "why": "J-5674: one-line call (plus its local import) to core/take_reads_state.record_after_cycle at the end of the cycle; the builder lives outside",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1530,
+     "to": 1533
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-08T05:19:17+00:00",
+   "why": "J-5675: one call line to nodes/idle_thought/seed_part_second_look.py (record only); the helper holds the logic",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3602,
+     "to": 3603
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-08T07:23:43+00:00",
+   "why": "J-5743: two lines in the nature observation branch import and call nodes/idle_thought/attempt_why_lesson (switch off); the lesson itself is the helper",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3603,
+     "to": 3605
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-09T00:18:38+00:00",
+   "why": "J-3748: one-line call to core/critic_internal_shadow.attempt_internal_critic_shadow (flag off)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1533,
+     "to": 1534
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-09T00:45:57+00:00",
+   "why": "D-1356/D-1358: prompt assembly moved to a helper and one musing call added; _think shrank",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3605,
+     "to": 3603
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-09T01:21:33+00:00",
+   "why": "J-5812: +2 lines, the import and one-line call to nodes/idle_thought/seed_part_travis_said.py",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3603,
+     "to": 3605
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-09T02:20:17+00:00",
+   "why": "source_record: one-line call to nodes/idle_thought/after_thought_sources right after the thought is stored (founder 2026-12-09)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3605,
+     "to": 3606
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-09T02:24:35+00:00",
+   "why": "D-1393: Stage B block removed from _run_cycle_impl",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1534,
+     "to": 1508
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-09T02:26:42+00:00",
+   "why": "J-5841: three one-line source_record calls in _think (seed_part_sources, two letter writes); logic is in nodes/idle_thought/after_thought_sources.py",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3606,
+     "to": 3609
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-11T05:23:30+00:00",
+   "why": "J-5942: take pause, orchestrator shrank by one line",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1508,
+     "to": 1507
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-11T17:46:22+00:00",
+   "why": "J-5960: one-line call to the new helper nodes/idle_thought/after_thought_ask_what_record beside literal_will.observe; the body lives outside _think",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3609,
+     "to": 3610
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-11T23:24:25+00:00",
+   "why": "J-5989: _think shrank 3 lines (unresolved-letter store moved to core/peers.py store_unresolved_inbound); one prompt_key kwarg on the existing call line",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3610,
+     "to": 3607
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-12T08:26:13+00:00",
+   "why": "J-6028: re-entry hooks removed, lower size locked in",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1507,
+     "to": 1462
+    },
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3607,
+     "to": 3597
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-12T08:27:46+00:00",
+   "why": "J-6033: one-line call to core/attention_no_pass helper (must sit after the recall-pass loop)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1462,
+     "to": 1463
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-13T10:06:39+00:00",
+   "why": "J-6145: one-line call to associative_recall.prewarm_if_stale at human arrival (before Perception); the logic lives in core/associative_recall.py, the call has to sit in the cycle's human-arrival block",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1463,
+     "to": 1464
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-14T22:11:22+00:00",
+   "why": "J-6191: idle seed wording moved to core/prompt_lines.py, _think shrank by 41 lines",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3597,
+     "to": 3556
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-15T02:08:07+00:00",
+   "why": "J-6207: comment about the dropped retreat verdict removed from _run_cycle_impl (-1 line)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "core/orchestrator.py::Orchestrator._run_cycle_impl",
+     "from": 1464,
+     "to": 1463
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-17T18:51:39+00:00",
+   "why": "J-6267: one-line call to nodes/idle_thought/seed_part_item_recall.py, the seed part itself lives outside _think (D-1567 A)",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3556,
+     "to": 3557
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-18T12:32:00+00:00",
+   "why": "J-6122: letter prompt literals moved to core/letter_voice.py",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3557,
+     "to": 3541
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-18T14:49:25+00:00",
+   "why": "J-6302: one line in _think passing the thought's about and intention to creation_facts_detail.thought_tags beside the commitment scan spawn",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3541,
+     "to": 3542
+    }
+   ]
+  },
+  {
+   "ts": "2026-12-18T22:30:08+00:00",
+   "why": "noticing_and_doing part 1: the two-line call to nodes/idle_thought/seed_part_doing.py",
+   "by": "claude",
+   "changes": [
+    {
+     "function": "nodes/inner_monologue_node.py::InnerMonologueNode._think",
+     "from": 3542,
+     "to": 3544
     }
    ]
   }

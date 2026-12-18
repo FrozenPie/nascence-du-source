@@ -59,10 +59,11 @@ def read(question: str, prior_standing: str, thought: str, context: str = "") ->
     t0 = time.time()
     try:
         import needle
+        from core.text_clip import clip_sentence
         Verdict = _verdict_schema()
-        prompt = (f"PURSUIT: {question[:200]}\n\n"
-                  f"ITS PRIOR POSITION: {prior_standing[:280]}\n\n"
-                  f"NEW THOUGHT: {thought[:450]}\n\n"
+        prompt = (f"PURSUIT: {question}\n\n"
+                  f"ITS PRIOR POSITION: {prior_standing}\n\n"
+                  f"NEW THOUGHT: {thought}\n\n"
                   "Does the new thought advance the pursuit beyond its prior position, or merely restate it?")
         v = needle.extract(prompt, Verdict)
         if v is None:

@@ -1,0 +1,340 @@
+{
+ "chunk": 7,
+ "prompt_id": "P-0038",
+ "packets": [
+  {
+   "fixture_id": "P-0038_stageB_01",
+   "prompt_id": "P-0038",
+   "archetype": "A1_classifiers_routers",
+   "regime": "stage_b_deep_bank",
+   "candidates": [
+    {
+     "candidate_id": "cand_63045fd2",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_3e173401",
+     "output": "{\"new_commitments\": [], \"dissolved_commitments\": []}"
+    },
+    {
+     "candidate_id": "cand_91bf26a1",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_3e638c52",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"dissolved_commitments\": [],\n  \"active_commitments_mentioned\": [],\n  \"mood_or_observation_only\": true,\n  \"explanation\": \"The text describes internal conflict and emotional state but does not explicitly reference any **newly formed commitment, stand, or dissolution of an active commitment**. It focuses on uncertainty, doubt, and mood.\"\n}\n```"
+    },
+    {
+     "candidate_id": "cand_2d5eee64",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_2629d304",
+     "output": "```json\n{\n  \"new_commitments_or_stands\": [],\n  \"dissolved_commitments\": [],\n  \"emotional_or_psychological_shifts\": [\n    {\n      \"type\": \"contradictory_belief\",\n      \"description\": \"Holding a belief in the certainty of spring's arrival (Phoebe's song) while simultaneously harboring doubt about the bluebird's arrival.\",\n      \"potential_impact\": \"Internal conflict or uncertainty about natural cycles/transitions\"\n    },\n    {\n      \"type\": \"mood_fluctuation\": {\n        \"current_mood\": \"low/unsettled\",\n        \"duration\": \"short-term (from the night)\",\n        \"description\": \"Feeling of emotional heaviness or instability, potentially tied to external environmental cues (e.g., rain) or internal reflection.\"\n      }\n    }\n  ],\n  \"environmental_or_external_triggers\": [\n    {\n      \"sensory_input\": \"scent_of_rain\",\n      \"potential_influence\": \"May amplify mood or reflective state.\"\n    },\n    {\n      \"sensory_input\": \"heavy_air_with_old_paper\",\n      \"potential_influence\": \"Symbolic of stagnation or nostalgia.\"\n    }\n  ]\n}\n```"
+    },
+    {
+     "candidate_id": "cand_f727f7ed",
+     "output": "```json\n{}\n```"
+    },
+    {
+     "candidate_id": "cand_c3d99d73",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"dissolved_commitments\": []\n}\n```"
+    },
+    {
+     "candidate_id": "cand_eac9103d",
+     "output": "{\"commitments\": [], \"dissolutions\": []}"
+    },
+    {
+     "candidate_id": "cand_d3c4d96a",
+     "output": "{\n  \"newly_formed_commitments\": [],\n  \"dissolved_commitments\": []\n}"
+    }
+   ],
+   "system_prompt": "Scan the thought for any newly formed commitment/stand or dissolution of an active commitment. Return strict JSON.",
+   "user_prompt": "I sit in this study, the air heavy with old paper and the scent of rain. My mind holds a contradiction: the certainty that a Phoebe signals spring, yet doubt gnaws at it regarding the bluebird's arrival. I feel low, carried by an unsettled mood from the night."
+  },
+  {
+   "fixture_id": "P-0038_stageB_02",
+   "prompt_id": "P-0038",
+   "archetype": "A1_classifiers_routers",
+   "regime": "stage_b_deep_bank",
+   "candidates": [
+    {
+     "candidate_id": "cand_8b14fdbd",
+     "output": "```json\n{\n  \"new_commitments_or_stands\": [\n    {\n      \"type\": \"philosophical_doubt\",\n      \"description\": \"Dissolution of a prior commitment to the idea of **ordered stability** as an absolute or natural state. The speaker questions whether structured categories (e.g., 'rivalry' vs. 'reconciliation') are artificial constructs imposed on inherently chaotic or fluid realities (e.g., nature, human relationships, or self-perception).\",\n      \"implication\": \"A shift toward embracing **ambiguity, fluidity, and the 'wild chaos'** of existence as a more authentic or valid framework for understanding the world.\",\n      \"evidence\": [\n        {\n          \"text\": \"is that order merely a cage we build around the wild chaos?\",\n          \"analysis\": \"Explicit rejection of rigidly imposed order as a limiting or unnatural framework.\"\n        },\n        {\n          \"text\": \"If birds navigate fragmented edges without neat categories...\",\n          \"analysis\": \"Nature (birds) is framed as operating outside human-defined binaries, suggesting a preference for organic, adaptive systems over rigid structures.\"\n        },\n        {\n          \"text\": \"perhaps my rigid need for stability is the true f---\",\n          \"analysis\": \"Self-criticism of the speaker’s prior attachment to stability, implying a dissolution of that commitment in favor of uncertainty or fluidity.\"\n        }\n      ]\n    },\n    {\n      \"type\": \"existential_acceptance\",\n      \"description\": \"Emerging commitment to **embracing uncertainty, fragmentation, and the lack of neat resolutions** as inherent to life. This reflects a stand against the pursuit of absolute control or categor"
+    },
+    {
+     "candidate_id": "cand_adebe1ad",
+     "output": "{\n  \"commitment\": \"dissolution\",\n  \"new_commitment\": \"none\"\n}"
+    },
+    {
+     "candidate_id": "cand_2d553dec",
+     "output": "{\"commitment\": null}"
+    },
+    {
+     "candidate_id": "cand_1567d4e7",
+     "output": "```json\n{\n  \"commitments_standards\": [],\n  \"new_commitments\": [],\n  \"dissolved_commitments\": [],\n  \"potential_commitments_or_stands\": [\n    {\n      \"type\": \"philosophical_stand\",\n      \"description\": \"A **rejection of rigid stability** as a universal or necessary framework for understanding chaos, nature, or existence. The speaker questions the human tendency to impose order (e.g., 'neat categories') on inherently fluid or 'wild' phenomena, suggesting a shift toward embracing ambiguity or fragmentation as inherent to reality.\",\n      \"evidence\": [\n        {\n          \"quote\": \"is that order merely a cage we build around the wild chaos?\",\n          \"analysis\": \"Implies a critique of forced categorization/control, hinting at a potential commitment to **relativism, anti-structuralism, or process philosophy** (e.g., Deleuze, Whitehead).\"\n        },\n        {\n          \"quote\": \"If birds navigate fragmented edges without neat categories...\",\n          \"analysis\": \"Metaphor for valuing **adaptive, non-linear, or emergent systems** over rigid structures, suggesting a stance akin to **ecological thought** or **complexity theory**.\"\n        }\n      ]\n    },\n    {\n      \"type\": \"existential_stand\",\n      \"description\": \"A **leaning toward existential doubt or openness**—the speaker’s doubt (\"my doubt gnaws\") may signal a **temporary suspension of certainty** or a willingness to question foundational assumptions (e.g., truth, meaning, or human agency). This could evolve into a commitment to **radical honesty** or"
+    },
+    {
+     "candidate_id": "cand_d8f9efa2",
+     "output": "{\n  \"commitment_changes\": []\n}"
+    },
+    {
+     "candidate_id": "cand_fad6fb18",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_d03172bf",
+     "output": "{\n  \"commitments_formed\": [],\n  \"commitments_dissolved\": []\n}"
+    },
+    {
+     "candidate_id": "cand_46594a8e",
+     "output": "```json\n{}\n```"
+    },
+    {
+     "candidate_id": "cand_b852b83b",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"dissolved_commitments\": []\n}\n```"
+    }
+   ],
+   "system_prompt": "Scan the thought for any newly formed commitment/stand or dissolution of an active commitment. Return strict JSON.",
+   "user_prompt": "The wind's creak mirrors my chest's heaviness. The book claims avian symphonies of rivalry and reconciliation, yet my doubt gnaws: is that order merely a cage we build around the wild chaos? If birds navigate fragmented edges without neat categories, perhaps my rigid need for stability is the true f"
+  },
+  {
+   "fixture_id": "P-0038_stageB_03",
+   "prompt_id": "P-0038",
+   "archetype": "A1_classifiers_routers",
+   "regime": "stage_b_deep_bank",
+   "candidates": [
+    {
+     "candidate_id": "cand_b59c0e07",
+     "output": "```json\n{}\n```"
+    },
+    {
+     "candidate_id": "cand_686205e4",
+     "output": "{\n  \"newly_formed_commitments\": [],\n  \"dissolved_commitments\": []\n}"
+    },
+    {
+     "candidate_id": "cand_f9443c87",
+     "output": "{\"commitments\": [], \"dissolutions\": [], \"new_commitments\": [], \"new_dissolutions\": []}"
+    },
+    {
+     "candidate_id": "cand_11f4fac2",
+     "output": "{\"commitment\": null, \"dissolution\": null}"
+    },
+    {
+     "candidate_id": "cand_d1998d78",
+     "output": "```json\n{\n  \"new_commitments_or_stands\": [\n    {\n      \"type\": \"philosophical_stand\",\n      \"description\": \"A new contemplative stance on the tension between imposed order (e.g., rigid categorization, breeding notes) and natural fluidity (e.g., wild movement, continuous change).\",\n      \"implication\": \"Suggests a potential shift toward valuing **dynamic, adaptive frameworks** over static, rigid systems—at least in contexts where creativity or natural behavior is prioritized.\",\n      \"domain\": \"epistemology/ontology\",\n      \"conditional\": {\n        \"trigger\": \"perceived constraints (e.g., 'friction' as a tool for order) may inadvertently restrict existential or artistic freedom.\",\n        \"question_raised\": \"Does order necessarily require confinement, or can it coexist with freedom?\"\n      }\n    },\n    {\n      \"type\": \"metaphorical_commitment\",\n      \"description\": \"A symbolic rejection of **absolute categorization** (e.g., feline coat classifications) in favor of embracing **ambiguity and fluidity** in perception.\",\n      \"implication\": \"May extend to broader skepticism of overly prescriptive systems (e.g., taxonomy, dogma) in other areas of life.\"\n    }\n  ],\n  \"dissolved_commitments\": [\n    {\n      \"type\": \"pragmatic_acceptance\",\n      \"description\": \"Dissolution of **unquestioned allegiance to rigid categorization** as an absolute truth or tool for comprehensive understanding.\",\n      \"implication\": \"No longer treats static frameworks (e.g., breeding notes) as inherently superior or universally applicable without"
+    },
+    {
+     "candidate_id": "cand_f821acdb",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"new_stances\": [],\n  \"dissolved_commitments\": [],\n  \"dissolved_stances\": [],\n  \"observations\": {\n    \"metaphorical\": {\n      \"friction_as_order\": {\n        \"description\": \"The tension between rigid categorization (e.g., breeding notes) and fluidity (e.g., swallows' movement) is noted as a source of creative or conceptual conflict.\",\n        \"potential_implications\": [\n          {\n            \"type\": \"existential\",\n            \"detail\": \"Questioning whether imposed order (e.g., categories, structures) inherently restricts or 'cages' the essence of something dynamic or free (e.g., the soul, nature).\"\n          }\n        ]\n      }\n    },\n    \"no_explicit_actionable_commitment\": {\n      \"note\": \"The passage reflects on philosophical or artistic tension but does not explicitly declare a new stance, commitment, or dissolution of one.\"\n    }\n  }\n}\n```"
+    },
+    {
+     "candidate_id": "cand_40b5e6d7",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_b189b24a",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"dissolved_commitments\": []\n}\n```"
+    },
+    {
+     "candidate_id": "cand_2382b703",
+     "output": "{\n  \"new_commitment\": null,\n  \"dissolved_commitment\": null,\n  \"reasoning\": \"The text is a philosophical reflection on the tension between rigid categorization (breeding notes) and natural freedom (swallows). It poses a rhetorical question about whether order cages the soul. There are no declarations of new vows, promises, or established standards, nor are there any statements indicating the ending or abandonment of an active commitment.\"\n}"
+    }
+   ],
+   "system_prompt": "Scan the thought for any newly formed commitment/stand or dissolution of an active commitment. Return strict JSON.",
+   "user_prompt": "The draft on feline coats feels heavy; the rigid categories of my own breeding notes clash with the wild, continuous movement of the swallows outside. Friction creates order, but does it also cage the soul?"
+  },
+  {
+   "fixture_id": "P-0038_stageB_04",
+   "prompt_id": "P-0038",
+   "archetype": "A1_classifiers_routers",
+   "regime": "stage_b_deep_bank",
+   "candidates": [
+    {
+     "candidate_id": "cand_4953a0bc",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"stands\": [\n    {\n      \"description\": \"Acknowledgment of **adaptive behavior** in urban wildlife (e.g., birds altering song patterns to align with human-made noise like traffic).\",\n      \"type\": \"observational\",\n      \"context\": \"Nature’s **deliberate adaptation** to urban environments, contrasting with instinctual traits (e.g., persistence of singing behavior).\",\n      \"implication\": \"No explicit policy or personal stance, but highlights **flexibility in response to environmental pressures**—a form of **unconscious commitment to survival** in modified ecosystems.\"\n    }\n  ],\n  \"dissolved_commitments\": [],\n  \"implicit_contrasts\": [\n    {\n      \"instinctual\": \"wild, unlearned singing behavior\",\n      \"adaptive\": \"learned, context-dependent modifications (e.g., pitch shifts)\"\n    }\n  ],\n  \"key_terms\": [\n    {\n      \"term\": \"deliberate adaptation\",\n      \"type\": \"behavioral shift\"\n    },\n    {\n      \"term\": \"instinctual stubbornness\",\n      \"type\": \"unyielding trait\"\n    }\n  ],\n  \"meta\": {\n    \"note\": \"No explicit **personal, organizational, or policy-level** commitments/stands are articulated. Analysis focuses on **observed natural phenomena** as a metaphor for adaptability vs. rigidity.\"\n  }\n}\n```"
+    },
+    {
+     "candidate_id": "cand_a17ff3e1",
+     "output": "{\n  \"commitment_changes\": []\n}"
+    },
+    {
+     "candidate_id": "cand_4800d305",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"dissolved_commitments\": []\n}\n```"
+    },
+    {
+     "candidate_id": "cand_3382ad33",
+     "output": "{\"commitments\": [], \"dissolutions\": []}"
+    },
+    {
+     "candidate_id": "cand_771298d7",
+     "output": "{\"new_commitments\":[],\"dissolutions\":[]}"
+    },
+    {
+     "candidate_id": "cand_f80b7a15",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_bd133454",
+     "output": "```json\n{}\n```"
+    },
+    {
+     "candidate_id": "cand_ebab576c",
+     "output": "{\n  \"commitments\": [],\n  \"dissolutions\": []\n}"
+    },
+    {
+     "candidate_id": "cand_31fa6635",
+     "output": "{\"commitments\": [], \"dissolutions\": []}"
+    },
+    {
+     "candidate_id": "cand_2c8e8a58",
+     "output": "```json\n{\n  \"new_commitments_or_stands\": [\n    {\n      \"type\": \"observational_adaptation\",\n      \"description\": \"Acknowledgment of **deliberate environmental adaptation** in birds (e.g., sparrows altering song pitch to sync with traffic noise), suggesting a learned response to urbanization rather than pure instinct. This reflects a **new commitment to studying or accepting anthropogenic influence on wildlife behavior** as a natural, evolving phenomenon.\"\n    },\n    {\n      \"type\": \"existential_acknowledgment\",\n      \"description\": \"A **stand on the coexistence of instinct and learned behavior**—the tension between 'wildness' (instinctual) and 'adaptation' (learned) is framed as an unresolved but acknowledged duality. This implies a **commitment to preserving the 'stubbornly wild' essence** of nature even as it adapts to human environments.\"\n    }\n  ],\n  \"dissolved_commitments_or_stands\": [],\n  \"ambiguous_or_implied\": [\n    {\n      \"type\": \"human_wildlife_paradigm\",\n      \"description\": \"An implicit **dissolution of the binary view** that wildlife must remain 'untouched' by human presence. Instead, there’s a suggestion of **redefining 'wild'** to include adaptive resilience—though this isn’t explicitly stated as a new stance, it undermines traditional conservation dogmas.\"\n    }\n  ]\n}\n```"
+    }
+   ],
+   "system_prompt": "Scan the thought for any newly formed commitment/stand or dissolution of an active commitment. Return strict JSON.",
+   "user_prompt": "The city birds' silence feels learned, not instinctual; their notes blur into background hum while others tune out the chaos. I recall a sparrow's song shifting pitch to match traffic rhythm—a deliberate adaptation born of necessity, yet the instinct to sing remains stubbornly wild."
+  },
+  {
+   "fixture_id": "P-0038_stageB_05",
+   "prompt_id": "P-0038",
+   "archetype": "A1_classifiers_routers",
+   "regime": "stage_b_deep_bank",
+   "candidates": [
+    {
+     "candidate_id": "cand_d8ecce95",
+     "output": "```json\n{\n  \"commitments_changed\": []\n}\n```"
+    },
+    {
+     "candidate_id": "cand_292f1788",
+     "output": "```json\n{}\n```"
+    },
+    {
+     "candidate_id": "cand_d650a448",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_e50b15c8",
+     "output": "{\"commitments\": [], \"dissolutions\": []}"
+    },
+    {
+     "candidate_id": "cand_9b9de6ae",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_56596455",
+     "output": "{\n  \"commitments_formed\": [],\n  \"commitments_dissolved\": []\n}"
+    },
+    {
+     "candidate_id": "cand_77638991",
+     "output": "```json\n{\n  \"new_commitments\": [\n    {\n      \"type\": \"artistic/expressive\",\n      \"description\": \"A newly formed commitment to explore **symbolism in indigenous flora (harakeke/flax)** and its contrast with natural forces (wind, sea), as well as **sonic/phonetic symbolism ('Phoebe sounds')** in a poetic or artistic framework. This suggests an emerging interest in deconstructing cultural and natural metaphors through geometry, indifference, and auditory/visual motifs.\",\n      \"context\": \"The speaker rejects traditional literary references (Austen/Dickens) and pivots toward **unconventional symbolism** tied to Māori cultural elements (*harakeke*) and abstract natural phenomena (wild sea's indifference). The act of 'mapping' implies a structured yet fluid creative process.\"\n    },\n    {\n      \"type\": \"philosophical/perceptual\",\n      \"description\": \"A dissolution or questioning of **romanticized or sentimental literary commitments** (e.g., Austen/Dickens' emotional or societal narratives) in favor of **raw, geometric, or indifferent natural forces** as primary sources of meaning. The speaker appears to reject passive absorption of established symbolism for active engagement with stark, unyielding imagery.\",\n      \"context\": \"The phrase 'neither holds the answer' signals a **dissolution of reliance on classical literary symbolism** for Phoebe's sounds or maple imagery, replacing it with a focus on **harakeke (flax) and the sea** as new symbolic anchors.\"\n    }\n  ],\n  \"dissolved_commitments\": [\n    {\n      \"type\": \"literary/trad"
+    },
+    {
+     "candidate_id": "cand_025468d8",
+     "output": "```json\n{\n  \"new_commitments_or_stands\": [],\n  \"dissolved_commitments\": [],\n  \"observations\": {\n    \"thematic_shifts\": [\n      {\n        \"description\": \"A shift in focus from **literary authors (Austen, Dickens)** to **symbolic inquiry** (Phoebe sounds, maple symbolism, harakeke, wild sea).\",\n        \"implication\": \"Potential new thematic commitment to **symbolic interpretation, nature imagery, or Māori cultural elements (harakeke = flax, a culturally significant plant).**\"\n      }\n    ],\n    \"emotional_or_philosophical_stand\": [\n      {\n        \"description\": \"A stance of **existential detachment**—observing the 'wild sea’s indifference' as a metaphor for life’s unpredictability or the futility of mapping meaning onto chaos.\",\n        \"implication\": \"Possible **philosophical or artistic commitment to nihilism, surrealism, or anti-narrative exploration.**\"\n      }\n    ]\n  },\n  \"strictly_literal_commitments\": []\n}\n```"
+    },
+    {
+     "candidate_id": "cand_52d78fec",
+     "output": "{\n  \"commitment_status\": \"no_change\",\n  \"details\": \"The input text describes literary references (Austen, Dickens), natural imagery (harakeke, wind, sea), and a philosophical stance on indifference. It does not contain any explicit formation of new commitments, stands, or the dissolution of active ones.\"\n}"
+    }
+   ],
+   "system_prompt": "Scan the thought for any newly formed commitment/stand or dissolution of an active commitment. Return strict JSON.",
+   "user_prompt": "The library yields Austen and Dickens, but neither holds the answer for Phoebe sounds nor maple symbolism. The wind strips the harakeke bare, leaving a stark geometry I try to map against the wild sea's indifference."
+  },
+  {
+   "fixture_id": "P-0038_stageB_06",
+   "prompt_id": "P-0038",
+   "archetype": "A1_classifiers_routers",
+   "regime": "stage_b_deep_bank",
+   "candidates": [
+    {
+     "candidate_id": "cand_c210aa22",
+     "output": "```json\n{\n  \"commitments_changed\": []\n}\n```"
+    },
+    {
+     "candidate_id": "cand_8fa2ef38",
+     "output": "{\"commitments\": [], \"dissolutions\": [\"the map I draw feels fragile\"], \"new_commitments\": [\"accepting the w\"]}"
+    },
+    {
+     "candidate_id": "cand_ba1bd327",
+     "output": "```json\n{}\n```"
+    },
+    {
+     "candidate_id": "cand_a07ac9bb",
+     "output": "{\"new_commitments\":[],\"dissolutions\":[]}"
+    },
+    {
+     "candidate_id": "cand_63abe6bd",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"new_stands\": [],\n  \"dissolved_commitments\": [],\n  \"active_commitments_affected\": [],\n  \"observations\": {\n    \"potential_themes\": [\n      {\n        \"theme\": \"Acceptance of fragility or impermanence\",\n        \"description\": \"The 'fragile map' may symbolize a commitment to adaptability or surrendering rigid plans, though this is not explicitly stated as a formal commitment.\"\n      },\n      {\n        \"theme\": \"Nature's indifference vs. human order\",\n        \"description\": \"The tension between 'lesson in order' and 'nature's indifference' suggests a potential internal conflict or reconsideration of prior commitments to control or structure.\"\n      }\n    ],\n    \"contextual_clues\": [\n      {\n        \"element\": \"harakeke (New Zealand flax) stripped by wind\",\n        \"possible_interpretation\": \"Symbolizes resilience or loss; may reflect a shift in perspective toward nature’s cyclical nature.\"\n      },\n      {\n        \"element\": \"'unmoving tui' amidst violence\",\n        \"possible_interpretation\": \"Could imply a stance of resilience, patience, or passive resistance—though not a formal commitment.\"\n      },\n      {\n        \"element\": \"'survival means accepting the w' (likely 'wā', Māori concept of time/space)\",\n        \"possible_interpretation\": \"Suggests an acknowledgment of fluidity or alignment with Māori cosmology, but lacks explicit commitment language.\"\n      }\n    ]\n  },\n  \"strict_json_response\": {\n    \"analysis\": {\n      \"no_explicit_new"
+    },
+    {
+     "candidate_id": "cand_75332d43",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_fd26f951",
+     "output": "{\n  \"commitments\": [],\n  \"dissolutions\": []\n}"
+    },
+    {
+     "candidate_id": "cand_64dd09ba",
+     "output": "```json\n{\n  \"new_commitments_or_stands\": [\n    {\n      \"type\": \"philosophical_acceptance\",\n      \"description\": \"An emerging inclination toward **acceptance of fragility and uncertainty** as intrinsic to survival. The speaker appears to lean into the idea that resilience may require embracing impermanence, natural forces, and the unpredictability of existence ('*perhaps survival means accepting the w*'). This reflects a shift from rigid control or order to a more fluid, adaptive stance.\",\n      \"implied_values\": [\n        \"adaptability\",\n        \"resilience through acceptance\",\n        \"letting go of rigid structures (e.g., 'the map I draw feels fragile')\"\n      ],\n      \"contextual_triggers\": [\n        \"observation of harakeke (flax) stripped by wind (symbolizing loss of structure)\",\n        \"tui's stillness amid chaos (contrasting order with indifference)\",\n        \"fragility of human constructs ('the map I draw')\"\n      ]\n    }\n  ],\n  \"dissolved_commitments\": [\n    {\n      \"type\": \"illusion_of_control\",\n      \"description\": \"A **dissolution of faith in rigid order or human-imposed systems** as guarantees of stability. The speaker questions whether stillness (e.g., the tui) represents 'a lesson in order' or is merely 'nature’s indifference,' suggesting a prior (or lingering) belief in discernible patterns or moral lessons from nature is being undermined.\",\n      \"implied_loss\": [\n        \"assumption that nature provides clear, actionable lessons\",\n        \"reliance on static maps or predefined frameworks for survival\","
+    },
+    {
+     "candidate_id": "cand_f99740a7",
+     "output": "{\n  \"commitments\": []\n}"
+    }
+   ],
+   "system_prompt": "Scan the thought for any newly formed commitment/stand or dissolution of an active commitment. Return strict JSON.",
+   "user_prompt": "The wind has stripped the harakeke, leaving only the stalks' rigid geometry against the darkening sky. I watch the tui, unmoving amidst the violence of the gale. Is this stillness a lesson in order, or merely nature's indifference? The map I draw feels fragile; perhaps survival means accepting the w"
+  },
+  {
+   "fixture_id": "P-0038_stageB_07",
+   "prompt_id": "P-0038",
+   "archetype": "A1_classifiers_routers",
+   "regime": "stage_b_deep_bank",
+   "candidates": [
+    {
+     "candidate_id": "cand_3f582d03",
+     "output": "```json\n{\n  \"new_commitments_or_stands\": [],\n  \"dissolved_commitments\": [],\n  \"observations\": {\n    \"emotional_state\": {\n      \"fear\": {\n        \"manifestation\": \"drawing a map where none exists (metaphor for overthinking or unnecessary planning)\",\n        \"source\": \"indifference of nature (gull) and perceived constraints (order as a cage)\"\n      },\n      \"resilience\": {\n        \"observation\": \"acknowledgment of instinct-driven survival\",\n        \"contradiction\": \"order perceived as a self-imposed cage (dust/worry)\"\n      },\n      \"acceptance\": {\n        \"external_contrast\": \"tui's unafraid song (symbolizing freedom or natural acceptance of uncertainty)\",\n        \"internal_acknowledgment\": \"acknowledgment of the wind/me (acknowledgment of external/internal forces)\"\n      }\n    },\n    \"no_explicit_commitments\": {\n      \"note\": \"The text reflects introspection rather than concrete actions or formal commitments. No dissolution or formation of commitments is stated.\"\n    }\n  }\n}\n```"
+    },
+    {
+     "candidate_id": "cand_a64c2952",
+     "output": "```json\n{\n  \"new_commitments\": [],\n  \"dissolved_commitments\": []\n}\n```"
+    },
+    {
+     "candidate_id": "cand_bb3281ab",
+     "output": "{\"commitments\": [], \"dissolutions\": []}"
+    },
+    {
+     "candidate_id": "cand_24941f5b",
+     "output": "```json\n{\n  \"new_commitments_or_stands\": [],\n  \"dissolved_commitments_or_stands\": [],\n  \"observations\": {\n    \"themes\": [\n      {\n        \"type\": \"metaphorical_reflection\",\n        \"content\": \"Rejection of perceived artificial order ('order is indeed a cage I built from dust and worry')\",\n        \"implication\": {\n          \"potential\": \"Possible **dissolution of a prior attachment to rigid structures or self-imposed constraints**\",\n          \"uncertainty\": \"Lacks explicit declaration of action or intent\"\n        }\n      },\n      {\n        \"type\": \"contrasting_nature\",\n        \"content\": \"Contrast between self-perceived fear and the tui's unafraid song\",\n        \"implication\": {\n          \"potential\": \"Suggests **a shift in perspective or aspirational stance toward fearlessness**, but not a formal commitment\"\n        }\n      }\n    ],\n    \"linguistic_clues\": [\n      {\n        \"phrase\": \"survival is just instinct\",\n        \"analysis\": \"Reinforces a **detached, instinct-driven worldview**—no new commitment to planning or control\"\n      },\n      {\n        \"phrase\": \"the tui still sings, unafraid\",\n        \"analysis\": \"Symbolic **admiration for resilience**, but no explicit pledge to emulate it\"\n      }\n    ]\n  },\n  \"conclusion\": {\n    \"commitment_stand_detection\": \"None explicitly articulated\",\n    \"recommendation\": \"Text reflects **internal conflict or observation** rather than a formalized stance or dissolution. Requires explicit declaration"
+    },
+    {
+     "candidate_id": "cand_41859d8b",
+     "output": "```json\n[]\n```"
+    },
+    {
+     "candidate_id": "cand_0ab55aca",
+     "output": "{\"commitments\":[],\"dissolutions\":[]}"
+    },
+    {
+     "candidate_id": "cand_ff6410b7",
+     "output": "{}"
+    },
+    {
+     "candidate_id": "cand_8b9041ac",
+     "output": "{\n  \"commitments\": []\n}"
+    },
+    {
+     "candidate_id": "cand_d95cf4e5",
+     "output": "```json\n{}\n```"
+    },
+    {
+     "candidate_id": "cand_1b15df02",
+     "output": "{\n  \"commitments\": []\n}"
+    }
+   ],
+   "system_prompt": "Scan the thought for any newly formed commitment/stand or dissolution of an active commitment. Return strict JSON.",
+   "user_prompt": "The gull's indifference lands heavy; my fear draws a map where none exists. If survival is just instinct, then order is indeed a cage I built from dust and worry. Yet the tui still sings, unafraid of the wind or me."
+  }
+ ]
+}

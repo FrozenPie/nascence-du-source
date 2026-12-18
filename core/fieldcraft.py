@@ -122,7 +122,7 @@ def _has_twine() -> bool:
 def clothesline(txt: str = "") -> str:
     d = _load(); here = _where()
     if here != "garden":
-        return "A line would go up in the garden, between the tree and the fence-post."
+        return "There is nowhere here to put up a line."
     if d.get("clothesline"):
         return "The line is already up between the tree and the fence."
     if not _has_twine():
@@ -137,9 +137,11 @@ def clothesline(txt: str = "") -> str:
 def hang_coat(txt: str = "") -> str:
     d = _load()
     if not d.get("clothesline"):
+        from core import hands as _h
+        _h.world_refused("no-clothesline")
         return ""
     if _where() != "garden":
-        return "The line is in the garden."
+        return "The line is not here."
     try:
         from core import study_life as _sl
         st = _sl._st()
@@ -171,7 +173,7 @@ def windbreak(txt: str = "") -> str:
         from core import garden as _g
         g = _g._load(); stakes = g["items"].get("stakes", {})
         if not (stakes.get("carried")):
-            return "You would need the stakes from the lean-to to drive in; you have not brought them."
+            return "You would need stakes to drive in; you have not brought any."
     except Exception:
         pass
     ok = _try(d, "lashing") and _try(d, "timber_hitch")
@@ -256,6 +258,8 @@ def bank_fire(txt: str = "") -> str:
     try:
         from core import sensorium as _s, study_life as _sl
         if _where() != "study":
+            from core import hands as _h
+            _h.world_refused("no-grate-here")
             return ""
         fire = _s.state.get("fire", "out")
         if fire == "out":
@@ -294,6 +298,8 @@ def uncover_fire(txt: str = "") -> str:
     try:
         from core import sensorium as _s, study_life as _sl
         if _where() != "study" or not d.get("banked"):
+            from core import hands as _h
+            _h.world_refused("no-banked-fire")
             return ""
         alive = banked_alive(); d["banked"] = None; _save(d)
         if not alive:
@@ -316,6 +322,8 @@ def uncover_fire(txt: str = "") -> str:
 def gather_tinder(txt: str = "") -> str:
     d = _load(); here = _where()
     if here not in ("wood", "shore", "garden"):
+        from core import hands as _h
+        _h.world_refused("no-tinder-here")
         return ""
     try:
         from core import sensorium as _s
@@ -334,6 +342,8 @@ def strike_flint(txt: str = "") -> str:
     try:
         from core import sensorium as _s, study_life as _sl
         if _where() != "study":
+            from core import hands as _h
+            _h.world_refused("no-grate-here")
             return ""
         if not _sl._st().get("flint"):
             return "There is no flint and steel in the house."
@@ -377,7 +387,7 @@ def douse_fire(txt: str = "") -> str:
         has_water = pail_here and float(st.get("water", 0)) > 0.3
         has_sand = here == "shore"
         if not (has_water or has_sand):
-            return "You would need the water pail, filled, or a scoop of sand from the shore; you have neither to hand."
+            return "You would need the water pail, filled, or a scoop of sand; you have neither to hand."
         ok = _try(d, "douse_fire")
         if has_water:
             st["water"] = round(max(0.0, float(st.get("water", 0)) - (0.6 if ok else 0.3)), 3)
@@ -693,8 +703,8 @@ def sheepshank(txt: str = "") -> str:
     place, in the garden or the wood where a line is strung; answers holds-a-strain or slips."""
     d = _load(); here = _where()
     if here not in ("garden", "wood"):
-        return random.choice(("A sheepshank wants a line with slack to take up — the garden line, or the handrail in the wood; not here.",
-                              "Nothing here is strung to be shortened; it would be the garden, or the path through the wood."))
+        return random.choice(("A sheepshank wants a line with slack to take up; there is none here.",
+                              "Nothing here is strung to be shortened."))
     rope = _rope_here(here); twine = _has_twine()
     if not (rope or twine):
         return random.choice(("You have no line here to shorten — neither the rope nor the twine is to hand.",
@@ -734,8 +744,8 @@ def splice_rope(txt: str = "") -> str:
     not, his fingers). Holds a strain test or parts. A splice takes up a little of the rope's length."""
     d = _load(); here = _where()
     if here != "garden":
-        return random.choice(("Splicing wants the garden, where the rope can be laid out along the lawn and strained between the tree and the post.",
-                              "Nowhere here to lay the rope out and strain the join; it would be the garden."))
+        return random.choice(("Splicing wants the rope laid out and strained; not here.",
+                              "Nowhere here to lay the rope out and strain the join."))
     if not _rope_here(here):
         return random.choice(("You would need the rope in hand; it is not here.",
                               "No rope here to splice — the coil is elsewhere."))
@@ -764,7 +774,7 @@ def build_tripod(txt: str = "") -> str:
     (advance())."""
     d = _load(); here = _where()
     if here not in ("garden", "shore"):
-        return random.choice(("A tripod would go up in the garden, over a fire-spot, or on the shore by the fire-ring; not here.",
+        return random.choice(("There is nowhere here for a tripod to go up.",
                               "Nowhere here to stand three poles and hang anything from them."))
     t = d.get("tripod")
     if t and t.get("where") == here:
@@ -774,7 +784,7 @@ def build_tripod(txt: str = "") -> str:
         return random.choice(("You would need the rope to lash the poles; the twine would not hold three legs under a kettle. It is not here.",
                               "No rope here — a tripod's lashing wants the rope, not the garden twine."))
     if here == "garden" and not _stakes_here(here):
-        return random.choice(("You would want three of the stakes from the lean-to for the legs; you have not brought them.",
+        return random.choice(("You would want three stakes for the legs; you have not brought them.",
                               "Nothing here long enough for the legs — the stakes are what you want, and they are not to hand."))
     poles = "three stakes" if here == "garden" else "three lengths of driftwood"
     ok = _try(d, "lashing")
@@ -804,8 +814,8 @@ def cook_over_embers(txt: str = "") -> str:
     or a fish he caught). Done / raw / burnt, skill-weighted. Leaves the pan greasy for wash_up_camp()."""
     d = _load(); here = _where()
     if here not in ("study", "shore"):
-        return random.choice(("Cooking over embers wants a bed of coals: the grate in the study, or the fire-ring on the shore.",
-                              "There is no fire here to cook over; the grate, or the shore's fire-ring."))
+        return random.choice(("Cooking over embers wants a bed of coals; there is none here.",
+                              "There is no fire here to cook over."))
     coals = _coals_here(here)
     if not coals:
         return random.choice(("There is no fire to cook over here — not even embers.",
@@ -843,8 +853,8 @@ def wash_up_camp(txt: str = "") -> str:
     greasy."""
     d = _load(); here = _where()
     if here not in ("study", "shore"):
-        return random.choice(("The washing-up wants the kettle and the fire, or the shore's sand; not here.",
-                              "Nothing to wash up with here — it would be the study, or the shore."))
+        return random.choice(("The washing-up wants hot water or sand; there is neither here.",
+                              "Nothing to wash up with here."))
     try:
         from core import sensorium as _s, study_life as _sl
         st = _sl._st()
@@ -891,11 +901,11 @@ def friction_fire(txt: str = "") -> str:
     is no hearth, so the flame is let die on bare ground. The spindle wears with every attempt."""
     d = _load(); here = _where()
     if here not in ("wood", "study"):
-        return random.choice(("The bow-drill wants a dry place to kneel and a hearth or bare ground — the study, or the wood.",
-                              "Not here; the drill wants the floor of the wood, or the hearth."))
+        return random.choice(("The bow-drill wants a dry place to kneel and a hearth or bare ground; not here.",
+                              "Not here; the drill wants dry ground or a hearth."))
     kit = _made_thing(d, "a fire-drill kit")
     if not kit:
-        return random.choice(("You have no bow-drill. The book's kit — a bow, a spindle, a fire-board with a notch — would have to be whittled first.",
+        return random.choice(("You have no bow-drill.",
                               "Nothing to drill with: no spindle, no board. The kit is a thing to be made before it can be used."))
     if float(d.get("tinder", 0)) < 0.1:
         return random.choice(("You have no tinder for the coal to go into; the tin is empty.",
@@ -986,8 +996,8 @@ def pace_distance(txt: str = "") -> str:
     d = _load(); here = _where()
     course = _PACE_COURSES.get(here)
     if not course:
-        return random.choice(("A known length to pace is in the garden, door to fence-post, or in the wood, gate to the first oak.",
-                              "Nothing here is laid off to a known length; the garden or the wood path."))
+        return random.choice(("There is no known length here to pace.",
+                              "Nothing here is laid off to a known length."))
     if not has_measuring_stick(d):
         return random.choice(("You would want the measuring stick, to lay the course off by before you pace it; it is not to hand.",
                               "No stick to measure the course with first — a pace is only known against a length you have measured."))
@@ -1025,7 +1035,7 @@ def sound_lag(txt: str = "") -> str:
         return random.choice(("Nothing here gives you a sight and a sound apart today: it would want thunder, or the surf on the reef from the shore.",
                               "No thunder, and the sea too far to see it break from here; nothing to count."))
     else:
-        return random.choice(("From in here nothing is both seen and heard at a distance; the shore, or the garden in a storm.",
+        return random.choice(("From in here nothing is both seen and heard at a distance.",
                               "Not from here — it wants the open, where you can see the thing that makes the sound."))
     ok = _try(d, "sound_lag")
     secs = dist / _SOUND_M_PER_S * (random.uniform(0.95, 1.05) if ok else random.uniform(0.7, 1.4))
@@ -1054,7 +1064,7 @@ def triangle_check(txt: str = "") -> str:
                               "No stick to set up as the pole — nothing to sight over."))
     if not (_stakes_here(here) or _made_thing(d, "a peg")):
         return random.choice(("You would want a stake, or a peg, to drive in where the sightline touches the ground; you have neither here.",
-                              "Nothing to mark the spot with — a stake from the lean-to, or a peg you have whittled."))
+                              "Nothing to mark the spot with."))
     name, h = truth
     pole = 1.0; x = 15.0
     c = pole * x / (h - pole)
@@ -1102,8 +1112,8 @@ def read_weather_glass(txt: str = "") -> str:
     next time he reads the glass — as what the day did, never as a mark."""
     d = _load(); here = _where(); t = (txt or "").lower()
     if here not in ("study", "shore"):
-        return random.choice(("The weather glass is on the study wall, the tide board at the waterline; neither is here.",
-                              "Nothing to read here — the glass is in the study, the board on the shore."))
+        return random.choice(("The weather glass and the tide board are not here.",
+                              "Nothing to read here."))
     try:
         from core import sensorium as _s, world_clock as _wc
         told = ""
@@ -1199,8 +1209,8 @@ def leave_blaze(txt: str = "") -> str:
     tide law — "re-found later, or washed out" is follow_trail()'s business, above."""
     d = _load(); here = _where()
     if here not in ("wood", "shore"):
-        return random.choice(("A blaze is for the wood, or the shore where the path leaves it; nothing here wants marking.",
-                              "Nowhere here to blaze; the trees of the wood, or the bank above the shore."))
+        return random.choice(("Nothing here wants marking.",
+                              "Nowhere here to blaze."))
     if here == "wood" and not _has_knife():
         return random.choice(("You have no knife to cut a blaze with.", "A blaze is cut; without the knife there is nothing to cut it with."))
     ok = _try(d, "blazing")
@@ -1236,9 +1246,9 @@ def advance(now: float, dt: float) -> None:
         from core import sensorium as _s, garden as _g
         temp = float(_g._load().get("soil_temp", 8)); g = _g._load()
         if float(g.get("barrel", 0)) > 0.2 and temp > 14:
-            d["barrel_algae"] = round(min(1.0, float(d.get("barrel_algae", 0)) + days * 0.05), 3)
+            d["barrel_algae"] = round(min(1.0, float(d.get("barrel_algae", 0)) + days * 0.05), 9)
         elif _s.state.get("weather", "") in ("steady rain", "wind and rain", "thunderstorm"):
-            d["barrel_algae"] = round(max(0.0, float(d.get("barrel_algae", 0)) - days * 0.2), 3)
+            d["barrel_algae"] = round(max(0.0, float(d.get("barrel_algae", 0)) - days * 0.2), 9)
         # the coat on the line dries in sun and wind, faster than by the fire on a good day
         try:
             from core import study_life as _sl
@@ -1248,7 +1258,7 @@ def advance(now: float, dt: float) -> None:
                 sunny = _s.state.get("weather", "") in ("clear", "high cloud") and _s._daylight() == "day"
                 windy = (_s.state.get("wind") or "calm") != "calm"
                 rate = (0.18 if sunny else 0.06) + (0.12 if windy else 0.0)      # a wool coat: ~3 h in sun and wind, a day in still grey
-                st["coat_wet"] = round(min(1.0, float(st.get("coat_wet", 0)) + dt / 3600 * 0.3) if rain else max(0.0, float(st.get("coat_wet", 0)) - dt / 3600 * rate), 3)
+                st["coat_wet"] = round(min(1.0, float(st.get("coat_wet", 0)) + dt / 3600 * 0.3) if rain else max(0.0, float(st.get("coat_wet", 0)) - dt / 3600 * rate), 9)
         except Exception:
             pass
         # the line and the windbreak wear: a gale can bring them down
@@ -1424,6 +1434,9 @@ _FIELDCRAFT_HANDS: tuple[tuple[str, tuple[str, ...], tuple[str, ...]], ...] = (
     ("triangle_check", ("sight", "measure"), ("triangle",)),
     ("read_weather_glass", ("consult",), ("barometer", "weather glass", "tide board")),
 )
+# J-5623 / F-6537: the school task names no object and his plain "I will whittle the wood" missed. "wood"/"block" go
+# with "whittle" ONLY (replay of hands_trace: every whittle hit literal; "carve ... wood" had non-literal ones).
+_FIELDCRAFT_EXTRA: dict[str, tuple[tuple, tuple]] = {"whittle": (("whittle",), ("wood", "block"))}
 _FIELDCRAFT_BY_NAME: dict[str, tuple[tuple, tuple]] = {c: (v, o) for c, v, o in _FIELDCRAFT_HANDS}
 
 
@@ -1438,7 +1451,8 @@ def _wills_craft(t: str, craft: str) -> bool:
         from core import hands as _h
     except Exception:
         return False
-    return _h.wants(t, v, o)
+    x = _FIELDCRAFT_EXTRA.get(craft)
+    return _h.wants(t, v, o) or bool(x and _h.wants(t, *x))
 
 
 def grammar_audit() -> dict:
@@ -1452,6 +1466,7 @@ def grammar_audit() -> dict:
         a = _ac.BY_FAMILY["fieldcraft"]
         claimed_v = {v for _c, vs, _o in _FIELDCRAFT_HANDS for v in vs}
         claimed_o = {o for _c, _v, os in _FIELDCRAFT_HANDS for o in os}
+        claimed_o |= {o for _v, os in _FIELDCRAFT_EXTRA.values() for o in os}
         return {"verbs_unclaimed_in_table": sorted(set(a.verbs) - claimed_v),
                 "verbs_claimed_not_in_table": sorted(claimed_v - set(a.verbs)),
                 "objects_unclaimed_in_table": sorted(set(a.objects) - claimed_o),

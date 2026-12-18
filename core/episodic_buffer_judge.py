@@ -57,7 +57,8 @@ READY_ROWS = 100            # the comparison with the buffer's own coherence is 
 STREAMS_CAP = 6000          # chars of the buffer's user prompt sent to the judge (row records streams_chars / truncated)
 SCENE_CAP = 900
 ENTRY_CAP = 240
-JUDGE_URLS = ["http://127.0.0.1:11439", "http://127.0.0.1:11440"]   # gemma4:12b, then falcon3:7b -- never the hot lane
+from core import dreamer_engine as _dreamer  # noqa: E402
+JUDGE_URLS = [_dreamer.judge1_url(), "http://127.0.0.1:11440"]   # D-1463: judge-1 seat, then falcon3:7b -- never the hot lane
 
 _SYSTEM = (
     "You audit one binding step of a mind. A STREAMS block lists what the mind was given for one moment (what was said, "
@@ -136,7 +137,7 @@ async def judge_scene(streams: str, scene: str, dissonance: list, served: dict |
     try:
         from core.model_client import call_node_json
         data = await call_node_json(JUDGE_URLS, _SYSTEM, build_user(streams, scene, dissonance),
-                                    max_tokens=160, temperature=0.0, timeout=180, retries=1, tier=3, served=served)
+                                    max_tokens=160, temperature=0.0, timeout=_dreamer.call_timeout(JUDGE_URLS[0], 180), retries=1, tier=3, served=served)
         return parse_verdict(data, len(dissonance or []))
     except Exception as exc:
         logger.debug("[ebuf-judge] judge call failed (non-fatal): %s", exc)
@@ -193,6 +194,21 @@ async def _judge_and_record(snap: dict, streams: str, dropped: int) -> None:
         _state["inflight"] = False
 
 
+def _save_instead(node, state, sc, cycle_id: str, passes: int) -> bool:
+    """J-3557: with `judge_off_episodic_buffer` on, no hub is called; the sampled input is saved to data/judge_pending/.
+    False (the judge runs as before) when the switch is off or unreadable."""
+    from core import unread_judges
+    if not unread_judges.off("episodic_buffer"):
+        return False
+    entries = [str(d) for d in (sc.dissonance or [])]
+    unread_judges.save("episodic_buffer", {"audit": _SYSTEM},
+                       build_user(node._build_prompt(state), str(sc.scene), entries),
+                       {"cycle_id": str(cycle_id or getattr(state, "cycle_id", "") or ""),
+                        "coherence": round(float(sc.coherence), 4), "passes": int(passes or 0),
+                        "scene": str(sc.scene), "dissonance": entries})
+    return True
+
+
 def on_scene_bound(node, state, cycle_id: str = "", passes: int = 0) -> bool:
     """Called once per cycle by the orchestrator after the re-bind loop, with the FINAL bound scene.  Synchronous and cheap:
     samples 1 cycle in SAMPLE_EVERY, drops the sample when a judgement is still in flight, otherwise snapshots the scene and
@@ -205,6 +221,8 @@ def on_scene_bound(node, state, cycle_id: str = "", passes: int = 0) -> bool:
             return False
         _state["seen"] += 1
         if (_state["seen"] - 1) % max(1, SAMPLE_EVERY) != 0:
+            return False
+        if _save_instead(node, state, sc, cycle_id, passes):
             return False
         if _state["inflight"]:
             _state["dropped_busy"] += 1
@@ -262,6 +280,26 @@ def _control_state() -> dict:
         return {"control": "not run"}
 
 
+def _within_entry_rows(valid: list) -> dict:
+    """J-3557: the comparison over rows that LISTED something.  A row with no dissonance entry cannot have an unsupported
+    one, and the buffer rates such rows highest, so the all-rows coherence figures fall by construction.  Also split by
+    judge model, because the positive control covers only the models named in control_detail."""
+    def per_entry(rs):
+        n = sum(len(r["dissonance_supported"]) for r in rs)
+        return {"rows": len(rs), "entries": n,
+                "unsupported": (round(sum(int(r.get("n_unsupported") or 0) for r in rs) / n, 3) if n else None)}
+    listed = [r for r in valid if r["dissonance_supported"]]
+    return {
+        "rows_with_no_entry": len(valid) - len(listed),
+        "per_entry_coh_ge_085": per_entry([r for r in listed if float(r["coherence"]) >= 0.85]),
+        "per_entry_coh_lt_085": per_entry([r for r in listed if float(r["coherence"]) < 0.85]),
+        "per_entry_by_judge_model": {m: per_entry([r for r in listed if str(r.get("judge_model")) == m])
+                                     for m in sorted({str(r.get("judge_model")) for r in listed})},
+        "corr_coherence_vs_n_entries": _pearson([float(r["coherence"]) for r in valid],
+                                                [float(len(r["dissonance_supported"])) for r in valid]),
+    }
+
+
 def compare(path: Path | None = None) -> dict:
     """The judge's unsupported rate beside the buffer's own coherence.  Valid rows only (fail_open rows counted, not used).
     Per-row 'unsupported' = any dissonance entry judged unsupported OR the scene judged to carry an invented detail.
@@ -301,6 +339,7 @@ def compare(path: Path | None = None) -> dict:
         "truncated_streams_rows": sum(1 for r in valid if r.get("streams_truncated")),
         "dropped_busy_total": sum(int(r.get("dropped_busy") or 0) for r in rows),
     }
+    figs.update(_within_entry_rows(valid))
     out["ready"] = len(valid) >= READY_ROWS and out["control"] == "passed"
     out["figures" if out["ready"] else "preview"] = figs
     return out

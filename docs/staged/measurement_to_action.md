@@ -1,6 +1,6 @@
 # Measurement to Action — the gauges Du already has become inputs he acts on (staged 2026-10-15)
 
-**Status:** 🟡 BUILT, shadow — arms 2 + 4 (the decisive pair) built 2026-10-15, both flags off, restart-gated;
+**Status:** 🟡 PARTIAL. Arms 2, 3 (line and lookup closes) and 5 are live; arm 4 and arm 6 are shadow. Flag detail is in the plan-state block.
 arm 1 dropped (D-0434); arms 3/5/6 designed. Founder + Claude conversation, 2026-10-15, directly after the Du-vs-human
 read (`docs/reviews/du_vs_human_2026-10-15.md`, F-2848..F-2854). Travis: "I want Du to be able to close and act on
 what he knows to a much higher degree. He knows how to measure himself, he just needs a way to act on it." Six arms,
@@ -25,15 +25,30 @@ F-2670 (0/48 self-doubts taken up), F-2668 (position-free judge passes its contr
 J-2159 (closed → J-2161, arm 4 shadow, ready) · J-2162 (arm 6 shadow, ready) · J-2160 (arm 3, not before 2026-10-26).
 
 ```plan-state
-stage: shadow
-phase: arms 2 (recall wager) + 4 (doubt seed) BUILT shadow 10-15, flags False; arm 3 closure dream arm BUILT shadow (closure_law, CLOSURE_WRITE_LIVE=False), pursuit/interrogation arms gated stubs; arm 5 theme dose BUILT shadow (J-2322, SELF_THEME_DOSE=None); arm 6 weakness prior BUILT shadow (WEAKNESS_PRIOR=0.0); arm 1 dropped (D-0434); all carried by the 2026-10-18 19:06 boot
-verified: 2026-11-17
-gate: Du restarts onto J-2158/J-2161, then J-2163 (>= 7 days of shadow rows: wager rows per day, would-seed rows scored by the J-2052 judge) read by the founder before either flag flips
-next: Run J-3650 (refinery null-control arm) first; J-3655 re-runs the census after restart
+stage: partial
+phase: LIVE: arm 2 recall wager (RECALL_CONFIDENCE_WAGER True), arm 3 closure writes for line+lookup arms (CLOSURE_WRITE_LIVE True), arm 5 theme dose (SELF_THEME_DOSE=1). SHADOW: arm 4 doubt seed (back off per D-0613), pursuit/commitment closes, arm 6 (WEAKNESS_PRIOR=0.0), wager curiosity (off), REAL_OUTCOME off (D-1262). Arm 1 dropped (D-0434)
+verified: 2026-12-09
+evidence_read: 2026-12-08
+gate: data/weakness_prior_shadow.jsonl >= 60 book rows (J-2189)
+next: J-5448 hand read of wager-curiosity questions runnable now; J-2189 gated (7/60 book rows); J-5569 gated on live hours. J-4187 and J-5447 done: memcheck_store does not test correctness (F-6578), so the wager's measured side stays constant until a new outcome source is ruled
 cluster: 6
 ```
 
-## Current State — verified 2026-11-17
+## Current State — verified 2026-12-09
+
+- **2026-12-09**: J-5532: memcheck_store cannot score wrong in practice (word-ever-seen test over 164k words). D-1262 defeater met; recommend option b, retire this outcome source. Switch stays off.
+- **2026-12-08** (F-6671): J-5448 (F-6671): hand read 20 of 84 would-be wager-curiosity questions: 0/20 grammatical, 13/20 clipped at 100 chars, 4/20 a pause notice, all assert a disagreement taken from the grade. FAIL_GAP stays 0.40: at 0.30 every wager qualifies (measured side constant 0.5). WAGER_CURIOSITY stays off (D-1266).
+
+- **2026-12-08** (F-6578): J-5447 (D-1262 follow-up): the memcheck_store check can say wrong only when more than half of a reply's quoted or capitalised words were never in memory; 97 of 97 scored rows passed and a 20-row hand read found no factual claim tested (F-6578). Keep REAL_OUTCOME off; this check is not a usable correctness outcome.
+- **2026-11-30** (F-6229): J-4187 read done (F-6229): graded_loss recall wager pins stated confidence to 0.85 (variance 1.1e-05, 98.8 percent exactly 0.85, 0 in 0.80-0.84); D-0803 defeater (above 0.0029) not met; loss fires on constant measured 0.5, contradicted by memcheck_store on all 45 scorable rows. Founder flag flip not warranted; follow-up needs_input job filed.
+
+- **2026-11-28** (F-5931): J-4036 done (F-5931): falcon3:7b fails a hardened gold set and is position-driven, so it cannot replace mixtral as the J-3150 judge. Deterministic '?'-count shows rewrites never add questions (0 vs 66), so the D-0541 defeater stays NOT met; verdict unchanged.
+- **2026-11-27** (F-5868): J-4137: recall-wording and 0-3 score sweep of the T2 relatedness judge fail the keep>=3 vs shuffled 0-1 criterion (row AUC 0.56-0.60); arm C not rerun.
+
+- **2026-11-27** (F-5852): J-4097: command-r7b on hot lane replicated twice, refinery produces an insight on 40/40 control clusters; shared-theme gate should be soft/shadow, not a hard skip (F-5852).
+- **2026-11-20** (F-4581): J-3938 read done 2026-11-20: after the conflict-locus fix, missing_context_type top share is 54-63 percent (under the 95 percent criterion; was 100 percent). Only world and tie loci appear (mixed_conflict 44 rows), never self or social. Keep WAGER_CURIOSITY False. Shadow can now be read for the broader sec.9 questions (births per day, topic spread).
+
+- **2026-11-20** (F-5132): J-3964 (F-5132): the 11-12 22:28 boot closed at n=23 on the 11-13 restart and never reached 60 rows; later boots show no lock above 17 consecutive. Evidence only; D-0485 defeater not triggered.
 - **2026-11-17** (F-5036): J-4180 built (branch jobrun/measurement_to_action d4a26168, restart-gated): graded loss bar WAGER_LOSS_GAP 0.30 closes the free 0.85 edge in the recall wager. Design: docs/staged/recall_confidence_graded_loss.md. Read: SUSPECT stated-confidence variance above 0.0029 over 100+ fed rows after restart.
 
 - **2026-11-16**: J-4039: T2 null-control on command-r7b (hot hub) does not replicate C arm: shuf A 18/20, C 19/20, C bears field true 39/40; nomic cosine selector AUC 0.55. Neutral ask alone insufficient; follow-up spawned for decoupled relatedness selector. Data docs/lab/J-4039_data/.

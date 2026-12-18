@@ -93,7 +93,7 @@ def main():
     rows = []
     for si, s in enumerate(d["sample"]):
         views = {}
-        for k, txt in (("seen", s.get("passage_seen") or s["passage"][:5000]), ("full", s["passage"])):
+        for k, txt in (("seen", s.get("passage_seen") or s["passage"][:5000]), ("full", s.get("passage") or s["passage_seen"])):
             sents = sentences(txt)
             views[k] = (txt, sents, [content_stems(x) for x in sents], content_stems(txt))
         wins = [" ".join(views["full"][1][i:i + 2]) for i in range(len(views["full"][1]))] if model else []

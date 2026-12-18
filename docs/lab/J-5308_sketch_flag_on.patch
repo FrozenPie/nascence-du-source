@@ -1,0 +1,57 @@
+diff --git a/core/spatial.py b/core/spatial.py
+index ffd7b5f6..b04f5946 100644
+--- a/core/spatial.py
++++ b/core/spatial.py
+@@ -210,7 +210,7 @@ def render(room: str = "study", standpoint: str | None = None) -> dict | None:
+ 
+ def _sketch_hook(room: str, r: dict | None) -> None:
+     """J-2661 (I-0129 rung 1 instrument, SHADOW): hand one produced render to the deterministic sketch store.
+-    Flag off (core.spatial_sketch.SKETCH_SHADOW_LIVE, default False) = one attribute read and return: the
++    Flag off (core.spatial_sketch.SKETCH_SHADOW_LIVE, on since J-5308) = one attribute read and return: the
+     render and everything Du reads are untouched either way. Fail-open: nothing here may ever raise."""
+     try:
+         from core import spatial_sketch as _sk
+diff --git a/core/spatial_sketch.py b/core/spatial_sketch.py
+index dcd5b9de..2e4464ba 100644
+--- a/core/spatial_sketch.py
++++ b/core/spatial_sketch.py
+@@ -21,7 +21,7 @@ bearings correctly only ~20 percent of the time. So the pose arithmetic and the
+ 
+ HARD LIMITS (D-0434, J-2485): nothing here is ever rendered into Du's prompt, no reach/step consequence
+ reads it, and there is no readout path to Du: the only readers are this module's own functions and offline
+-scripts. The flag is OFF by default; flag off = record() returns immediately and writes nothing. It does not
++scripts. The flag is ON since J-5308; flag off = record() returns immediately and writes nothing. It does not
+ decide whether render('study') goes on Du's prompt path (J-2485, founder call): it fills from wherever
+ render() / spatial.shadow() are really called, and the shadow rows say how often that is.
+ 
+@@ -47,7 +47,7 @@ _STORE = _DATA / "spatial_sketch.jsonl"
+ _SHADOW = _DATA / "spatial_sketch_shadow.jsonl"
+ _LOCK = threading.Lock()
+ 
+-SKETCH_SHADOW_LIVE = False       # J-2661: OFF. record() is a no-op until this is flipped (restart-gated).
++SKETCH_SHADOW_LIVE = True        # J-5308 (FQ-05 option A): ON, log-only, restart-gated. Rollback: False.
+ GRID_M = 0.1                     # the ideal decoder's grid pitch
+ MOVING = ("waterline",)          # features whose authored position moves with the tide: never scored
+ _SEP = " — "                # the renderer's clause separator (em dash)
+diff --git a/scripts/_test_spatial_sketch_J2661.py b/scripts/_test_spatial_sketch_J2661.py
+index 0577f746..1c19117e 100644
+--- a/scripts/_test_spatial_sketch_J2661.py
++++ b/scripts/_test_spatial_sketch_J2661.py
+@@ -44,6 +44,7 @@ assert Path(core.__file__).resolve().is_relative_to(ROOT.resolve()), f"core reso
+ from core import profile                                          # noqa: E402
+ from core import spatial as SPT                                   # noqa: E402
+ from core import spatial_sketch as SK                             # noqa: E402
++DEFAULT_FLAG = SK.SKETCH_SHADOW_LIVE                             # read before any case sets it
+ import spatial_map_ideal_decoder as IDEAL                         # noqa: E402  (imports the lab, which imports core.spatial)
+ import spatial_map_reconstruction_lab as LAB                      # noqa: E402
+ assert Path(SPT.__file__).resolve().is_relative_to(ROOT.resolve()), SPT.__file__
+@@ -175,7 +176,8 @@ for R in RENDERS:
+ check("the tideline is excluded from default scoring (it moves)", "the tideline" not in SK.truth_of("shore", LAYOUT["shore"]))
+ 
+ print("[4] flag off")
+-check("default flag is False", SK.SKETCH_SHADOW_LIVE is False)
++check("default flag is True (J-5308)", DEFAULT_FLAG is True)
++SK.SKETCH_SHADOW_LIVE = False
+ before_files = set(p.name for p in TMP.iterdir())
+ check("record() flag-off returns None", SK.record("study", "at_desk", {"x": 1, "y": 1, "facing_deg": 0},
+                                                   ["the fire is near, ahead"], store=TMP / "off.jsonl", shadow=TMP / "off_sh.jsonl") is None)

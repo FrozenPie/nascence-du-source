@@ -10,6 +10,8 @@ sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 import core.pursuit_close_shadow as pcs
+pcs.SHADOW_ENABLED = True   # retired by D-1273; this test exercises the ask path
+pcs.V3_PROMPT = False       # J-5708: checks the one-ask prompt shape; v3 (on since D-0786) is covered by _test_J-4012
 import core.done_when as dw
 import core.judge_panel as jp
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")

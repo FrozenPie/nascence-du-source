@@ -13,17 +13,20 @@
 ```plan-state
 stage: shadow
 phase: Phase 0 shadow live; multi-clause verdict fix ported+verified (J-0654); Phase 0->1 gate NO-GO on judge accuracy
-verified: 2026-11-18
+verified: 2026-12-08
 evidence_read: 2026-08-24
 gate: literal_will_retro_report.md judge correctness >= 80pct AND no stratum < 60pct (currently 66pct, several strata below 60)
-next: Label the 32 candidates in docs/reviews/literal_will_real_exemplar_candidates.md (founder or model second reader, D-0838), then add confirmed rows to corpus.jsonl
+next: J-5294 retro judge on the 48-row corpus and J-5091 judge-batch remainder (both lab, Du down), then re-read the gate; D-0021 Phase 0 hold untouched
 cluster: 1
 ```
 
 
 ---
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-11-30
+- **2026-11-30** (F-6181): J-5267: 32 candidates second-read by Claude (model-labelled, D-0838); 15 high-confidence rows added to corpus (now 48). Regex strata were mostly mis-fit (other_person only 2 true members). F-6181.
+
+- **2026-11-30**: PA-0 audit 2026-11-30: stale-check clean; the 32-candidate labelling had no job, now queued (D-0838 allows model second reader).
 - **2026-11-18** (F-5083): J-2198: D-0430 defeater read. Offline judge refused 24/78 (30.8 pct) of demoted GRAY rows, under the 50 pct defeater; not triggered. Proxy judge only (no live judge in loop).
 
 - **2026-11-14** (F-4487): J-2556 read: no judge verdict is recorded for agent_subject_fail GRAY rows (Phase 0 calls no judge live; audit log is dry-test only), so acceptance ratio is unmeasurable. 183 post-boot rows, 162 np_subject. Offline judge-batch job J-3888 spawned. D-0021 hold untouched.

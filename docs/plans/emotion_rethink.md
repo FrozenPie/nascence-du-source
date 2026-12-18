@@ -10,15 +10,36 @@
 
 ```plan-state
 stage: partial
-phase: Phase 0/1 protoself-sourced valence LIVE since 2026-07-07; Phase 2 constructed emotion plus regime-gated arousal SHADOW, restart-gated, flags still False
-verified: 2026-11-14
-evidence_read: 2026-11-07
-next: J-2252 2-3 live-day read after the boot (promoted shares, hint/symbol rates, 20-row check of judge resolutions)
+phase: Phase 0/1 protoself-sourced valence LIVE since 2026-07-07; Phase 2 constructed emotion in shadow (EMOTION_CONSTRUCTED False); arousal re-source moved to arousal_carried_affect_build (AFFECT_SOURCE_AROUSAL False)
+verified: 2026-12-17
+evidence_read: 2026-12-09
+next: waiting on the stage-2 restart flip of NASCENCE_EMOTION_PRIOR_CLEAN (D-1311, pending_restart.md) and the vitality_v2 gate (D-0776 B, D-1171). D-1505 done 12-12: TENSION_JUDGE_RESOLVES_SHADOW is off in code (274d70b9), loads at next start. No open jobs.
 cluster: 0
 ```
 
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-17
+
+- **2026-12-17** (F-7348): J-4982: 75 strict-confirmed now; Claude label ~65% false resolution (n=40), F-7348; unavailable 28% overall, ~0 since 12-07; drive-share defeater still tripped (100% completion_tension). D-0783 not ruled, founder call.
+- **2026-12-09** (F-6833): J-5718: granite tiebreak (strict system) said false on all 84 split rows; confirms nothing, keeps 0/35 S. Not a usable tiebreak; the 2+ words guard stays the only filter (F-6833).
+
+- **2026-12-09**: 2026-12-09 J-5718: granite tiebreak votes false on all 84 split rows; 0 confirmed, S kept 0; no separation, rejects everything.
+- **2026-12-08** (F-6652): J-5196: offline template guard on the J-5054 falcon votes cuts strict-judge false resolution only from 37 to 31 percent at best (S kept 31/38), far above the D-0783 10 percent line; reading-label rule is useless. core/tension_ledger.py unchanged. Granite tiebreak split to J-5718 (needs a model).
+
+- **2026-12-08** (F-6647): J-4126 closed: model-free replay on 2858 emotion.jsonl rows done; cleanup narrowed to storage tags so source labels stay (a95d4025). NASCENCE_EMOTION_PRIOR_CLEAN still off; flip is D-1311, J-5377 stage 2.
+- **2026-12-08** (F-6608): J-5307 evidence read (F-6608): the invented 'fear' covers most episodic prior candidates and also nudges carried fear. D-1311 (claude) keeps NASCENCE_EMOTION_PRIOR_CLEAN queued ON at restart stage 2 (J-5377); flag still off, launcher line not yet added; owner: the stage-2 flip batch.
+
+- **2026-11-30** (F-6211): PB-5 2026-11-30: J-4126 flag NASCENCE_EMOTION_PRIOR_CLEAN built, off, never flipped (J-5307 needs_input); D-0775 B live mood-word switch opened as D-1171
+- **2026-11-30** (F-6038): J-5054: strict tension judge gold replay (120 pairs): falcon-only false resolution 37 pct, S kept 32/38; mixtral/panel confirm 2, S kept 0/38; defeater D-0783 still tripped
+
+- **2026-11-26** (F-5807): J-4446: strict tension judge on 20-row check: falcon-only (live D-1039 seats) 8/13 false (62%), mixtral+falcon panel 0/4 false, 4/6 S kept; D-0783 defeater tripped for falcon-only
+- **2026-11-26**: J-2670: hedonic place preference read is flat to marginal (3 of ~23 cells above null 95th pct, chance level); no readout to Du
+
+- **2026-11-26** (F-5683): J-4447 first live read: strict judge 7 confirmed/66 refuted/62 unavailable; Claude-labelled false resolution 4/7 among confirmed (n tiny); 1 downgrade only
+- **2026-11-21** (F-5542): J-3824: D-0730 live curiosity shadow arm wired (commit 4a576052 on wt_emotion_rethink branch). Helper core.emotion_curiosity.attempt_emotion_curiosity_shadow called by one line in _run_cycle_impl; flag EMOTION_CURIOSITY_SHADOW stays False. To enable: set the flag True at a restart, then read shadow rows against D-0730 defeater (idle gap/loop lag, 200 rows). P-0115 now SHADOW.
+
+- **2026-11-20** (F-5220): 2026-11-20 J-4006 closed: valence-scaled joy shadow differs sharply from live pump (F-5220); D-0776 defeater not tripped, vitality_v2 gate stands; one-step counterfactual caveat.
+- **2026-11-20** (F-5163): J-4158 D-0783: tension judge tightened behind TENSION_JUDGE_STRICT (settling act + verbatim evidence span), RESOLVES_SHADOW kept; baseline 14/20 false resolutions (not blinded); replay J-4446, live read J-4447; restart-gated
 
 - **2026-11-14** (F-4661): D-0776 B gate (ruled travis 2026-11-14): EMOTION_CONSTRUCTED may not flip until the vitality replacement is in the drive and constructed joy has been re-read on the new valence. Shadow of a valence-scaled joy pump built (J-4003): schema.JOY_PUMP_VALENCE_SHADOW (default off, restart-gated) logs amount, live joy and max(0,valence)-scaled joy per _feel_joy call to data/joy_pump_shadow.jsonl; live pump unchanged. Defeater: vitality_v2 in the drive and constructed joy re-read, or shadow shows no difference from the live pump.
 - **2026-11-14**: J-4002 built D-0775 B shadow: core.mood.shadow_mood_words_no_vitality logs word and without-vitality word to data/mood_words_shadow.jsonl; flag schema.MOOD_WORDS_NO_VITALITY_SHADOW default off, restart-gated; live line, drive, logged valence, sleep untouched. Live switch is a separate founder step after a few days of rows.
@@ -53,17 +74,14 @@ cluster: 0
 - D-0274 (2026-09-23) ruled the arousal anti-correlation (F-0065) a between-group confound, not a
   real inversion (F-1841/F-1842), and approved a regime-gated re-source: J-1306 built it SHADOW ONLY
   (`core/arousal.py:apply_to()`), and J-1316 closed a related mood-cache gate gap (F-1871). Both
-  flags (`EMOTION_CONSTRUCTED`, `AFFECT_SOURCE_AROUSAL`) stay False; committed to a worktree branch,
-  not yet merged/restarted.
+  flags (`EMOTION_CONSTRUCTED`, `AFFECT_SOURCE_AROUSAL`) stay False. Merged and running in shadow.
 
 ### What we need
-- Live confirmation of the regime-gated arousal build once it actually runs — D-0274's own defeater
-  condition is only partially met (shipped to a branch, no stratified read from a live run yet).
 - More Experiment-C rows (mood-embedding + affective-retrieval) before that call can be founded.
+- The stratified arousal read has run and the human-turn correlation did not replicate (F-5737); further arousal work is in `arousal_carried_affect_build`.
 
 ### What we're doing next
-- After Du's next restart on the merged code: read `arousal.regime_shadow_status()` and the
-  stratified Experiment-B breakdown to see whether D-0274 can be re-ruled toward a live flip.
+- J-4126 lab replay, J-5196; flag flips stay with the restart queue (D-1311).
 
 ---
 

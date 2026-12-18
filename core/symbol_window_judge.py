@@ -20,7 +20,8 @@ from core.model_client import call_node_json
 
 logger = logging.getLogger("nascence.symbol_window_judge")
 
-_JUDGE_URLS = ["http://127.0.0.1:11439"]   # gemma4:12b, local CPU hub (single endpoint, see docstring)
+from core import dreamer_engine as _dreamer  # noqa: E402
+_JUDGE_URLS = [_dreamer.judge1_url()]   # D-1463: the judge-1 seat (single endpoint, see docstring)
 
 _SYSTEM = (
     "You judge one sentence written by a mind that keeps a few personal symbols. You are given a SYMBOL "
@@ -34,7 +35,8 @@ _SYSTEM = (
 
 
 def build_prompts(symbol: str, passage: str) -> tuple[str, str]:
-    return _SYSTEM, f"SYMBOL: {symbol}\nPASSAGE: \"{(passage or '')[:600]}\""
+    from core.text_clip import clip_sentence   # J-4954: the judge reads this passage; no mid-word cut
+    return _SYSTEM, f"SYMBOL: {symbol}\nPASSAGE: \"{passage or ''}\""
 
 
 async def judge_window(symbol: str, passage: str, urls: list[str] | None = None) -> dict | None:

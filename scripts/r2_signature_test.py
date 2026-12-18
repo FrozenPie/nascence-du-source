@@ -105,7 +105,7 @@ def main():
             seen = {}
             orig_gather = ev.gather
 
-            async def fake_gather(q, train_id=None, source="route2", dedupe=False):
+            async def fake_gather(q, train_id=None, source="route2", dedupe=False, exclude_own_works=False):   # J-5144: mirrors ev.gather (30167849 added exclude_own_works)
                 seen.update(q=q, train_id=train_id, source=source)
                 return {"episodes": [], "outcome": "empty"}
             ev.gather = fake_gather

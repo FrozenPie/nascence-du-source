@@ -50,7 +50,7 @@ def _atomic_write(data: dict, axiom: Path | None = None) -> None:
     tmp = axiom.with_suffix(".json.tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    os.replace(tmp, axiom)            # atomic
+    from core.store_persist import fsync_replace; fsync_replace(tmp, axiom, keep_prev=True)            # atomic
 
 
 def _ledger(data: dict, reason: str, meta: dict | None, log: Path | None = None) -> None:

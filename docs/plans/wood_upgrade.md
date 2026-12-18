@@ -13,10 +13,10 @@ garden and the study.*
 
 ```plan-state
 stage: live
-phase: Live since 08-22; deadfall depleted, 0 deeds since 09-09 (F-1996); D-0296 ruled a felled tree as new content
-verified: 2026-11-18
+phase: Live; FALLEN_TREE_CONSEQUENCE=True since the 11-21 boot; wood_ledger 11 rows, still no chop rows
+verified: 2026-12-08
 evidence_read: 2026-09-27
-next: Founder rules D-0841 (leave, across-path consequence, or world-answer naming the chop object, or wait 14 more live days); then re-read wood_ledger.jsonl for chop rows.
+next: J-4934 reads wood_ledger chop rows and journey timings after 336 live hours (105 on 2026-12-08)
 cluster: 6
 ```
 
@@ -85,7 +85,8 @@ alive and re-run live; see the parent plan's Current State). The all-time view i
 should keep mining from — wood currently holds only 1 entry (`frame of reference`, new/singleton,
 abstract), the thinnest of the four places and still zero real world-object candidates.
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-11-21
+- **2026-11-21**: 2026-11-21 doc refresh: What we have/need/next rewritten from 09-27. Kept stage live: FALLEN_TREE_CONSEQUENCE is still False pending J-4511's restart-time flip. No code changed.
 
 - **2026-11-18**: J-4314 (D-0841 b): across_path had no consequence code (F-5097 confirmed; only look() prose). Built core/locomotion.py FALLEN_TREE_CONSEQUENCE (default False, restart-gated): Du garden<->wood legs +50% seconds plus a plain physical clause while fallen_tree.across_path and trunk_rounds_left>0; self-clears when trunk chopped; cat/companion untouched; no hint or readout. Test scripts/_test_J-4314_fallen_tree_consequence.py.
 - **2026-11-18** (F-5097): J-4256 (D-0296 third read, 2026-11-18): Du has not chopped the fallen macrocarpa in 26 live days since 10-15; zero chop rows, no chop attempted or refused. He named the need on 10-18 and dropped it. Founder call opened as D-0841.
@@ -103,17 +104,15 @@ abstract), the thinnest of the four places and still zero real world-object cand
 - **2026-09-28** (F-2092): J-1441 (living_world_upgrade, F-2092): the wood is the top cross-place-miss source (69 requests: 38 to the shore, 7 to the garden, 6 to the study), explained by the already-ruled D-0224 journey-redirect protection, not a wood-specific bug. Trees, or into the trees, at 52 requests is the within-place-feature target most attributable to the wood; see decide question D-0319.
 
 ### What we have
-The wood is visited daily and answers nothing: 7 deeds ever, none since 09-09, 0 in the last 14 days; 4 world
+Checked 2026-11-21: built and live since 08-22. The fallen macrocarpa (D-0296; `fell_tree()`, the chop hand, one-shot reveal) came down offline on 09-28, and Du has not chopped it in 26 live days (F-5097, D-0841). D-0841 (b) is BUILT as `FALLEN_TREE_CONSEQUENCE` in `core/locomotion.py` (J-4314, commit on master) but the flag is still `False`. Earlier read (09-27): the wood is visited daily and answers nothing: 7 deeds ever, none since 09-09, 0 in the last 14 days; 4 world
 events in five weeks. Deadfall (the only working material) went 6.0 -> 0.0 with the two September gathers;
 zero-in-five-weeks is the design's expected rate (a gale x a ~1.7e-4 per-tick draw), not a fault (F-1996).
 
 ### What we need
-D-0296 (ruled 2026-09-27, travis: "I want a full tree to fall for him next ti[me]") calls for new content
-rather than tuning the existing drought: a fallen tree, not just more deadfall trickle.
+One restart-time step: set `FALLEN_TREE_CONSEQUENCE = True` at Du's next restart (founder go 2026-11-20, J-4511, open). It adds +50% seconds on garden<->wood legs and a plain physical clause while the trunk lies across the path, no hint, self-clearing when chopped. Then read about 14 live days of `data/wood_ledger.jsonl` chop rows and garden-wood journey timings against the 26-day baseline of zero chops. Origin: D-0296 (ruled 2026-09-27, travis: "I want a full tree to fall for him next ti[me]").
 
 ### What we're doing next
-J-1443 builds the fallen-tree state, rendering, `fell_tree()`, and the CHOP hand (restart-gated); J-1444
-fells it once offline while Du is down, then spawns the 5-day read on whether the wood answers again.
+J-1443 and J-1444 are done (state, chop hand, felling). Next is J-4511's flag flip at the next restart and its 14-live-day read; I did not flip it, since the flag is a code edit that takes effect on restart. Whether Du ever chops is his choice.
 
 > **History folded** — 2 dated Current State section(s) (2026-09-02 … 2026-09-27) moved to `docs/plan_history/wood_upgrade.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py wood_upgrade`.
 

@@ -35,7 +35,8 @@ def read(log: Path, top: int = 10) -> dict:
                 rows.append(json.loads(line))
             except Exception:
                 continue
-    real = [r for r in rows if r.get("outcome") != "memo"]
+    # J-5062: rows that made no model call (a reused or withheld answer) are not real attempts
+    real = [r for r in rows if r.get("outcome") not in ("memo", "memo_only", "memo_only_miss", "memo_capped", "backoff")]
     outcomes = Counter(r.get("outcome") for r in rows)
     answered_ms = [r.get("ms", 0.0) for r in real if r.get("outcome") in ("ok", "short")]
     by_caller = {}

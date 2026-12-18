@@ -6,13 +6,15 @@
 ```plan-state
 stage: designed
 phase: Atlas v1 with all first reads run 2026-11-14; M1 is the one unwritten match; side results: affect chain, judge agreement
-verified: 2026-11-15
-next: Founder rules D-0775 and D-0776; plan a clean model-swap test; re-read L1 when new drill levels are below ceiling
-open_decisions: D-0782
+verified: 2026-12-08
+next: J-4025 runs the pre-registered fit from 2027-01-02 on the amended window (2026-12-02 13:11 UTC onward, section 6.4 amendment)
 cluster: 6
 ```
 
-## Current State — verified 2026-11-15
+## Current State — verified 2026-12-08
+
+- **2026-12-08** (F-6660): J-5642: the original M1 window ends at the 2026-12-02 13:10 UTC boot (recall path changed) and cannot reach 3,000 events. Dated amendment in section 6.4, written before any December outcome was opened: new window 12-02 13:11 UTC to 2027-01-01, nothing else changed (D-1328).
+- **2026-12-08** (F-6564): J-4024 done 2026-12-08 (F-6564): cold-flag snapshot committed (782a195f), built from the 12-01 10:44 NZDT database backup, 2 h 16 min before the window opens, so the late run does not spoil the pre-registration (55 flags set since then are excluded). Open risk (F-6565): early-December restarts may trigger the clause that ends the window; settle that before J-4025.
 
 - **2026-11-15** (F-4712): J-3993: M1 mechanism read done (section 6.4). Nesting by source or chapter does not make the age slope; repeats make about a third, topic persistence about a third, use predicts use at 6.4x beyond a matched topic proxy; form is power plus floor, not exponential; the rise past 48 d is a standing-origin population plus cold-flag survivorship. Confirmatory run is pre-registered on December 2026 (no unread month exists before it); jobs J-4024 (snapshot on 12-01), J-4025 (the run), J-4026 (log real cue similarity).
 - **2026-11-14** (F-4708): J-3996: A-B-A hot-lane swap test designed in docs/shelf/model_swap_aba_test.md (design only, nothing run); founder go/no-go opened as a decision.
@@ -336,6 +338,38 @@ Scripts: `scripts/lab_m1_memory_reuse.py` and `scripts/lab_m1_mech.py` (read-onl
 - *Not covered by this run:* the real cue (still unlogged), and any claim across models: no co-recall data exists before
   2026-08-20.
 
+**Amendment 2026-12-08 (J-5642; written before any December served id was opened or any fit run; replaces the *Window* line).**
+
+Boots from the window open, from `data/nascence.log` boot lines (log is NZDT, UTC+13) and `git rev-list` at boot time:
+
+| Boot (UTC) | HEAD | Effect on the recency-off arm |
+|---|---|---|
+| 11-30 21:44 | a016a0b8 | running when the window opened; shut 12-01 19:26. The baseline. |
+| 12-02 13:10 | 498353ec | **changed** |
+| 12-06 03:27 and 05:09 | 498353ec | same as 12-02 |
+| 12-07 08:15 | 8d31459f | recall, chapter, memory-level and refinery files same as 12-02 |
+
+What changed at 12-02 13:10: `recall_fragments` grounded filter now admits `my_letter` and `work` (switch `own_origins` on);
+switches `lineage` and `obs_gist` on change which memories get cooled; `deed_memory` on adds new `action` rows; `whole_text`,
+`cycle_authorship`, `raw_thought` and `canon_whole` change the text stored, and so its vector. `recall_trail` (the ranking) did
+not change, and the two new origins stand where `peer` and `study` stood. We still count it as a retrieval change: the filter
+code is the function that makes `without_ids`, and what can be cooled or served changed with it.
+
+- **Original window end: 2026-12-02 13:10 UTC.** It holds at most 19.4 hours of running (12-01 00:00 to 19:26), about 250 events
+  at the earlier rate of about 300 a day (estimated, not counted). It cannot reach 3,000.
+- **New window: 2026-12-02 13:11 UTC to 2027-01-01 00:00 UTC**, with the same 3,000 floor and the one extension to 2027-01-15.
+  Nothing else changes: statistic, population (`action`, `my_letter` and `work` rows are in, as "all origins except the standing
+  set" already says), ages, predictions, failure rule.
+- **Snapshot:** the same `cold_snapshot_2026-12-01.csv.gz`. It is 1.6 days older than the new start; fragments created after it
+  take today's flag, as the script already does.
+- **What ends it early:** a boot or live switch flip that changes the ranking, the candidate filter, the activation thresholds,
+  the embedder, the model that writes his thoughts, which rows are made cold, dormant or chaptered, or adds a new kind of stored
+  memory. Code added up to 2026-12-08 (J-5538 vector check, flag off; J-5556 context column; teacher kind, switch off; level of
+  detail shadow off) does none of these while those stay off.
+- **Commands:** `python scripts/lab_m1_memory_reuse.py prereg 2026-12-02T13:11:00 2027-01-01 1000 docs/lab/j3993_data/cold_snapshot_2026-12-01.csv.gz`,
+  again with `heavy`; the use-dependence ratio on the first and second half of the window actually used.
+- Limit: a boot runs the working tree, which can hold edits not yet committed; HEAD at boot time is the record used here.
+
 ## 7. Risks
 
 - **A write-only document.** Guard: section 6 is the point; the table is only there to stop circular reads.
@@ -362,7 +396,7 @@ Scripts: `scripts/lab_m1_memory_reuse.py` and `scripts/lab_m1_mech.py` (read-onl
   measured need and switching distributions.
 - Ideas: I-0152 (this atlas), I-0148 (rule-explained null), I-0146 and I-0147 (lead-lag and hysteresis lenses),
   I-0142 (calibration), I-0139 and I-0140 (integration, judge evidence).
-- `docs/plans/gauge_rethink.md`, `docs/plans/cognitive_geometry.md` — neighbouring measurement work.
+- `docs/completed/gauge_rethink.md`, `docs/plans/cognitive_geometry.md` — neighbouring measurement work.
 
 ## 10. Auditor round 1 (2026-11-14)
 

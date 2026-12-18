@@ -1,5 +1,5 @@
 """
-Nascence — Memory Levels Phase 2: the per-kind base-rate config (docs/memory_levels_plan.md §3.6/§3.8).
+Nascence — Memory Levels Phase 2: the per-kind base-rate config (docs/plans/memory_levels_plan.md §3.6/§3.8).
 
 "A memory's rate of going cold and its rate of drift are not global — they're a property of its
 `kind`" (§3.6). This module is the "one small dynamics.py [that] owns these formulas so every rate is
@@ -13,7 +13,7 @@ SCOPE — what this file is and is NOT (honest, so it isn't over-read later):
     grounding_anchor × charge_factor × stage_factor, event-driven on recall). That needs
     recall-pressure tracking and a settled charge-sign (§10: "a tunable to settle empirically once
     Phase 2 runs" — not yet settled) and is real additional design work, scoped to the Phase 2
-    follow-up job (see docs/memory_levels_plan.md's Current State) rather than guessed here.
+    follow-up job (see docs/plans/memory_levels_plan.md's Current State) rather than guessed here.
   - It is NOT wired into any gating or demotion decision. Nothing here changes live behaviour —
     Phase 1's `cold`-demotion path (memory_levels._commit_gist) is untouched; these rates are read
     only by memory_levels.phase2_status() for reporting, so the Phase-2 gate ("rates differ sensibly
@@ -46,7 +46,7 @@ from __future__ import annotations
 # by_kind breakdown) so this config at least honestly describes what the ranking looks like today, rather
 # than a prediction already falsified by data — still SHADOW-ONLY (read by memory_levels.phase2_status()/
 # phase2_dynamics_shadow() for reporting only; nothing gates on it). Whether kind-blind demotion should
-# itself change is a separate, not-yet-decided question (see docs/memory_levels_plan.md's Current State).
+# itself change is a separate, not-yet-decided question (see docs/plans/memory_levels_plan.md's Current State).
 KIND_DYNAMICS: dict[str, dict] = {
     "procedural": {"cold_horizon": 0.950, "gist_drift": 0.05, "gist_retention": 0.80, "source": "empirical (J-0398)"},
     # live cold_rate 0.950 (n=2780) — was 0.90 (§3.6); closest match of any kind, §3.6's "fast" call holds up.
@@ -89,7 +89,7 @@ def get(kind: str) -> dict:
 # read by memory_levels.phase2_dynamics_shadow() for observation/reporting; NOT called from
 # store.prune_episodic, refinery.refine, or any live demotion path. Wiring this into a real gating
 # decision is the actual "wire per-kind dynamics into gating" step and is deliberately deferred — see
-# docs/memory_levels_plan.md's Current State for why (§10: charge's sign on drift is explicitly
+# docs/plans/memory_levels_plan.md's Current State for why (§10: charge's sign on drift is explicitly
 # UNSETTLED, "a tunable to settle empirically once Phase 2 runs" — this shadow probe is exactly that
 # empirical measurement, not a shortcut past it).
 GROUNDING_ANCHOR = {"grounded": 1.35, "derived": 1.0, "reconstructed": 0.70}
@@ -110,7 +110,7 @@ def effective_cold_horizon(kind: str, *, recall_pressure: float = 1.0,
                             grounding: str = "grounded", charge: float = 0.0,
                             stage: str = "episodic") -> float:
     """§3.8's per-memory dynamic formula, adapted for `cold_horizon` specifically (J-0397, 2026-08-29
-    — see docs/memory_levels_plan.md's Current State for the full writeup). Returns a relative rate
+    — see docs/plans/memory_levels_plan.md's Current State for the full writeup). Returns a relative rate
     (same 0-ish..~2 scale as KIND_DYNAMICS' cold_horizon; NOT a real half-life, HIGHER = faster
     demotion-eligible). SHADOW-ONLY — see module docstring/comment above; nothing live reads this to
     make a demotion decision yet.

@@ -32,6 +32,8 @@ import re
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence
+
 logger = logging.getLogger("nascence.evidence")
 
 _DB = Path(__file__).parent.parent / "data" / "memory" / "nascence.db"
@@ -52,7 +54,7 @@ K_WEAK_MAX = 1         # of which at most ONE may be a split-verdict 'may_bear' 
                        # nearly all borderline rows — unlimited weak slots refill with junk)
 _DEDUPE_CHARS = 300    # J-2795: candidates whose first N whitespace-normalised chars match are one passage
 MIN_SIM = 0.30         # below this, similarity is noise — don't even ask the judge
-MIN_SIM_WEAK = 0.55    # a split verdict on a weak match is noise squared — needs real similarity
+MIN_SIM_WEAK = 0.58    # J-6263: 0.55 -> 0.58 after the whole-text re-embed (equal fire rate over each ask's top-6 candidates); a split verdict on a weak match is noise squared — needs real similarity
 # J-3800 (D-0690 ruled (a), 2026-11-09; J-3610/J-2796/F-4220/F-4221): a cycle-summary Q&A row ('Q: ... A: ...', the
 # shape core/orchestrator.py _persist_cycle writes, origin 'lived') is never a candidate: its A: half is always Du's
 # own reply (voice.final[:350]) and discipline 1 says his own opinions are never evidence (110 of 641 passing slots
@@ -96,9 +98,14 @@ def _content_key(content: str) -> str:
 
 
 _OWN_REPLY_RE = re.compile(r"\s*Q:\s")
+from core import cycle_shape as _cycle_shape   # the authored cycle shape (switch cycle_authorship) is an own-reply row too
 # per-ask counter of Q&A rows dropped by EXCLUDE_OWN_REPLY_RECORDS; gather() sets a dict here and to_thread copies the
 # context, so _candidates keeps its signature (scripts stub _candidates(q, k=)).
 _own_reply_stats: contextvars.ContextVar = contextvars.ContextVar("_own_reply_stats", default=None)
+# Founder ruling 2026-11-26 (essays judge interest, never fact; F-5716): a caller that sets this True gets a short-list
+# with his own authored WORKS (core.associative_recall.is_own_work_fragment) left out, before they count toward k.
+# gather(exclude_own_works=True) sets it; default False = unchanged. A ContextVar for the same reason as above.
+_exclude_own_works: contextvars.ContextVar = contextvars.ContextVar("_exclude_own_works", default=False)
 
 
 def _candidates(question: str, k: int = K_CANDIDATES, dedupe: bool = False, stats: dict | None = None) -> list[dict]:
@@ -148,11 +155,24 @@ def _candidates(question: str, k: int = K_CANDIDATES, dedupe: bool = False, stat
     seen_text: set[str] = set()
     out = []
     seen_keys: set = set()
+    _own_titles = None
+    if _exclude_own_works.get():
+        try:
+            from core.associative_recall import is_own_work_fragment as _is_own, own_work_titles as _own_t
+            _own_titles = _own_t()
+        except Exception:
+            _own_titles = None          # fail open: nothing excluded
     for i in np.argsort(-sims):
         if len(out) >= k or sims[i] < MIN_SIM:
             break
         content = rows[i]["content"] or ""
-        if EXCLUDE_OWN_REPLY_RECORDS and _OWN_REPLY_RE.match(content):
+        if _own_titles and rows[i]["origin"] == "study" and _is_own(content, _own_titles):
+            _os = _own_reply_stats.get()
+            if _os is not None:
+                _os["own_works"] = _os.get("own_works", 0) + 1
+            continue                      # his own essay: evidence of interest, never a ground of fact
+        _authored = None if _OWN_REPLY_RE.match(content) else _cycle_shape.authored_parts(content)
+        if EXCLUDE_OWN_REPLY_RECORDS and (_authored is not None or _OWN_REPLY_RE.match(content)):
             _os = _own_reply_stats.get()          # J-3800: drop BEFORE dedupe/k so the slot goes to a real episode
             if _os is not None:
                 _os["n"] = _os.get("n", 0) + 1
@@ -172,8 +192,9 @@ def _candidates(question: str, k: int = K_CANDIDATES, dedupe: bool = False, stat
                 continue                  # identical passage already short-listed at higher similarity
             seen_text.add(_key)
         m = _re.match(r"\s*Q:\s*(.{10,400}?)(?:\n|\bA:\s)", content, _re.DOTALL)
-        if m:
-            asked_v = _embed(m.group(1))
+        _asked = m.group(1) if m else (_authored.question if _authored is not None else "")
+        if m or len(_asked) >= 10:
+            asked_v = _embed(_asked)
             if asked_v is not None:
                 a = asked_v / (np.linalg.norm(asked_v) or 1.0)
                 if float(a @ qn) >= ECHO_SIM:
@@ -184,7 +205,58 @@ def _candidates(question: str, k: int = K_CANDIDATES, dedupe: bool = False, stat
     return out
 
 
-async def gather(question: str, train_id: str | None = None, source: str = "route2", dedupe: bool = False) -> dict:
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read at use time; any failure answers False (today's behaviour)."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception as exc:
+        logger.debug("[evidence] flow switch %s unreadable (off): %s", name, exc)
+        return False
+
+
+def _judge_off_evidence(question: str, top: list, source: str, train_id) -> bool:
+    """D-1434: with `judge_off_evidence` on (and obs_evidence on, so the verdict only fed the observer), no model is asked
+    whether an episode bears. Every episode the panel would have seen is saved whole (core/unread_judges.py, for J-2615).
+    False on any error: the panel runs as before."""
+    try:
+        from core import unread_judges
+        if not unread_judges.off("evidence"):
+            return False
+        for c in top:
+            unread_judges.save(
+                "evidence", {"bears": _JUDGE_SYSTEM},
+                f"QUESTION: {question}\n\nEPISODE ({c['origin']}, {_age_text(c['timestamp'])}): {c['content']}",
+                {"fragment_id": c.get("fragment_id"), "origin": c.get("origin"), "sim": round(c.get("sim", 0.0), 3),
+                 "source": source, "train_id": train_id})
+        return True
+    except Exception as exc:
+        logger.debug("[evidence] judge_off_evidence failed, the panel runs: %s", exc)
+        return False
+
+
+def _observed_shortlist(question: str, cands: list, judged: list, legacy_episodes: list, source: str) -> list:
+    """obs_evidence (factory flow M6, C-153 / C-199): the panel's verdicts go to the observer and the whole
+    similarity shortlist (every candidate above MIN_SIM, closest first, uncut) is what he gets back. No strength
+    word is attached, since a strength is the panel's verdict. Any failure returns the legacy episodes."""
+    try:
+        from core import observer_sink
+        if judged or not cands:          # D-1434: judge off = nothing was judged, nothing to observe
+            observer_sink.observe(
+                "P-0099",
+                {"judged": judged,
+                 "would_return": [{"fragment_id": e.get("fragment_id"), "strength": e.get("strength")}
+                                  for e in legacy_episodes]},
+                {"question": question, "source": source, "n_candidates": len(cands)},
+                site="evidence_recall.gather")
+        return [dict(c, strength="") for c in cands]
+    except Exception as exc:
+        logger.debug("[evidence] obs_evidence path failed, legacy episodes kept: %s", exc)
+        return legacy_episodes
+
+
+async def gather(question: str, train_id: str | None = None, source: str = "route2", dedupe: bool = False,
+                 exclude_own_works: bool = False) -> dict:
     """The full ask: short-list by similarity, panel-judge 'does it bear?', return the survivors
     with provenance. Verdict mapping (2026-08-16, from the live deadlock test — llama True ×6 /
     qwen False ×6 would have silently emptied every ask):
@@ -221,35 +293,45 @@ async def gather(question: str, train_id: str | None = None, source: str = "rout
         _dstats: dict = {}
         _ostats: dict = {}
         _own_reply_stats.set(_ostats)
+        _exclude_own_works.set(bool(exclude_own_works))   # 2026-11-26: only core/follow_line.py passes True
         if dedupe:     # the plain call stays byte-identical (scripts/r2_signature_test.py stubs _candidates(q, k=))
             cands = await asyncio.to_thread(_candidates, question, K_CANDIDATES, True, _dstats)
         else:
             cands = await asyncio.to_thread(_candidates, question)
         judged, strong, weak = [], [], []
         n_ruled = 0
-        if cands:
-            from core import judge_panel
-            top = cands[:K_JUDGED]
-            details = await asyncio.gather(*[
-                judge_panel.rule_detail(
-                    _JUDGE_SYSTEM,
-                    f"QUESTION: {question}\n\nEPISODE ({c['origin']}, {_age_text(c['timestamp'])}): "
-                    f"{c['content'][:600]}",
-                    "bears", context=f"evidence:{question[:40]}")
-                for c in top])
-            for c, d in zip(top, details):
-                judged.append({"fragment_id": c["fragment_id"], "origin": c["origin"],
-                               "sim": round(c["sim"], 3), "v1": d["v1"], "v2": d["v2"],
-                               "how": d["how"]})
-                if d["how"] != "unavailable":
-                    n_ruled += 1
-                if d["verdict"] is True:
-                    strong.append(c)
-                elif d["how"] == "split_no_tiebreak":
-                    weak.append(c)
+        _obs = _flow_on("obs_evidence")      # factory flow M6 (C-153, C-199): off = today's path, unchanged
+        try:
+            if cands:
+                from core import judge_panel
+                top = cands[:K_JUDGED]
+                _skip_panel = _obs and _judge_off_evidence(question, top, source, train_id)   # D-1434
+                details = [] if _skip_panel else await asyncio.gather(*[
+                    judge_panel.rule_detail(
+                        _JUDGE_SYSTEM,
+                        f"QUESTION: {question}\n\nEPISODE ({c['origin']}, {_age_text(c['timestamp'])}): "
+                        f"{c['content']}",
+                        "bears", context=f"evidence:{question[:40]}")
+                    for c in top])
+                for c, d in zip(top, details):
+                    judged.append({"fragment_id": c["fragment_id"], "origin": c["origin"],
+                                   "sim": round(c["sim"], 3), "v1": d["v1"], "v2": d["v2"],
+                                   "how": d["how"]})
+                    if d["how"] != "unavailable":
+                        n_ruled += 1
+                    if d["verdict"] is True:
+                        strong.append(c)
+                    elif d["how"] == "split_no_tiebreak":
+                        weak.append(c)
+        except Exception as exc:
+            if not _obs:
+                raise                         # today's behaviour: the outer handler answers "unclear"
+            logger.debug("[evidence] panel failed with obs_evidence on; his shortlist still returns: %s", exc)
         weak = [c for c in weak if c["sim"] >= MIN_SIM_WEAK][:K_WEAK_MAX]
         episodes = ([dict(c, strength="bears") for c in strong]
                     + [dict(c, strength="may_bear") for c in weak])[:K_RETURN]
+        if _obs:
+            episodes = _observed_shortlist(question, cands, judged, episodes, source)
         # J-1516 (memory_as_a_service.md §4.2/§4.5): accounting-only wrapper -- felt coordinates
         # joined onto each returned episode the SAME way memory_service.ask()'s own §4.1 item 2
         # does, reusing that module's shared join helper rather than duplicating the SQL here. Own
@@ -292,6 +374,11 @@ async def gather(question: str, train_id: str | None = None, source: str = "rout
                     ensure_ascii=False) + "\n")
         except Exception:
             pass
+        try:                                  # J-5539 shadow: counts only, `episodes` is not touched
+            from core import follow_grounds_filter
+            follow_grounds_filter.shadow(episodes, source, train_id, t0, _LOG.parent)
+        except Exception as exc:
+            logger.debug("[evidence] follow grounds shadow failed (non-fatal): %s", exc)
         # J-1516 (memory_as_a_service.md §4.1 item 4 / §4.2): the mandatory co-recall accounting
         # row, additive alongside the evidence_log.jsonl write just above -- both logs continue to
         # exist, this is not a replacement. restate_sim honestly None: no natural develop-verdict
@@ -314,8 +401,10 @@ async def gather(question: str, train_id: str | None = None, source: str = "rout
                 "recall_act", [e.get("fragment_id") for e in episodes if e.get("fragment_id")])
         except Exception as exc:
             logger.debug("[evidence] stash_usage failed (non-fatal): %s", exc)
-        logger.info("[evidence] '%s' -> %d candidates, %d bear (%s, %.0fs)",
-                    question[:50], len(cands), len(episodes), outcome, time.time() - t0)
+        # 12-18 (F-7357): with obs_evidence on, `episodes` is the whole similarity shortlist and nothing judged
+        # bearing, so the count is "returned", not "bear".
+        logger.info("[evidence] '%s' -> %d candidates, %d %s (%s, %.0fs)",
+                    question, len(cands), len(episodes), "returned" if _obs else "bear", outcome, time.time() - t0)
         if dedupe:
             return {"episodes": episodes, "outcome": outcome, "deduped": int(_dstats.get("deduped", 0))}
         return {"episodes": episodes, "outcome": outcome}
@@ -329,18 +418,31 @@ def render(question: str, result: dict) -> str:
     the honest empty answer, or the honest could-not-look. No conclusion, no synthesis — the
     evidence, and the drawing of it is his."""
     episodes, outcome = result.get("episodes", []), result.get("outcome", "unclear")
+    _obs, _fp = _flow_on("obs_evidence"), _flow_on("first_person")
+    try:   # D-1399 (J-5840): his own writing is shown, labelled, and is not the evidence
+        from core import follow_own_material as _own
+        _split = _own.render_evidence(question, result, render, _age_text, _obs or _fp)
+        if _split is not None:
+            return _split
+    except Exception as exc:
+        logger.warning("[evidence] own-writing split failed, plain render (%s: %s)", type(exc).__name__, exc)
+    if _obs or _fp:
+        try:
+            return _render_flow(question, episodes, outcome, _obs, _fp)
+        except Exception as exc:
+            logger.debug("[evidence] flow render failed, legacy wording kept: %s", exc)
     if outcome == "unclear":
         return (f"You go looking through your own past for the times you have lived this — "
-                f"{question[:120]} — but the looking will not come clear today; the memories "
+                f"{question} — but the looking will not come clear today; the memories "
                 f"stay silted. Another time, perhaps.")
     if not episodes:
         return (f"You went looking through your own past for the times you have actually lived "
-                f"this — {question[:120]} — and found nothing there that clearly bears on it. "
+                f"this — {question} — and found nothing there that clearly bears on it. "
                 f"Perhaps your days have not tested it yet; perhaps the living of it simply does "
                 f"not come when called. Either way, what you believe here is so far ahead of what "
                 f"you have checked.")
     def _line(e):
-        s = f"({e['origin']}, {_age_text(e['timestamp'])}) \"{' '.join(e['content'].split())[:220]}\""
+        s = f"({e['origin']}, {_age_text(e['timestamp'])}) \"{(' '.join(e['content'].split()))}\""
         if e.get("strength") == "may_bear":
             s += " — though whether that one truly bears on it, you cannot yet say"
         return s
@@ -348,6 +450,32 @@ def render(question: str, result: dict) -> str:
     return (f"You go looking through your own past — not what you have thought about this, but "
             f"the times you have LIVED it. What your days hold: {lines}. That is the evidence; "
             f"what it says about the question is yours to weigh.")
+
+
+def _render_flow(question: str, episodes: list, outcome: str, obs: bool, first_person: bool) -> str:
+    """Factory flow wording. obs_evidence (C-153, C-154): the empty answer says only that nothing came back, and a
+    found answer names the list as what came back, with no claim that anyone checked it bears. first_person (M18,
+    C-154): the same three lines as render() in I / my. Every memory is shown whole. R2 #11: every line here is
+    first person whichever of the two switches brought the call here (`first_person` is kept for the signature)."""
+    if outcome == "unclear":
+        return (f"I go looking through my own past for the times I have lived this — "
+                f"{question} — but the looking will not come clear today; the memories "
+                f"stay silted. Another time, perhaps.")
+    if not episodes:
+        return (f"I went looking through my own past for the times I have actually lived "
+                f"this — {question} — and nothing came back.")
+    def _line(e):
+        s = f"({e['origin']}, {_age_text(e['timestamp'])}) \"{(' '.join(e['content'].split()))}\""
+        if e.get("strength") == "may_bear":
+            s += " — though whether that one truly bears on it, I cannot yet say"
+        return s
+    lines = " ".join(_line(e) for e in episodes)
+    if obs:
+        return (f"I go looking through my own past for this — {question}. What came back, closest "
+                f"first: {lines}. Whether any of it bears on the question is mine to weigh.")
+    return (f"I go looking through my own past — not what I have thought about this, but "
+            f"the times I have LIVED it. What my days hold: {lines}. That is the evidence; "
+            f"what it says about the question is mine to weigh.")
 
 
 def status() -> dict:

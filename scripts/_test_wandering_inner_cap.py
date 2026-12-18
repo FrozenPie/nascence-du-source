@@ -14,6 +14,7 @@ def mk(rows):
     c = sqlite3.connect(":memory:"); c.row_factory = sqlite3.Row
     c.execute("CREATE TABLE memory_fragments (fragment_id TEXT, content TEXT, origin TEXT, embedding BLOB, "
               "layer TEXT, chapter_id TEXT, timestamp REAL)")
+    c.execute("CREATE INDEX IF NOT EXISTS idx_timestamp ON memory_fragments(timestamp DESC)")  # live schema (core/memory/store.py); _recency_pool says INDEXED BY
     blob = np.ones(4, dtype=np.float32).tobytes()
     for i, (origin, ts) in enumerate(rows):
         c.execute("INSERT INTO memory_fragments VALUES (?,?,?,?,?,?,?)", (f"f{i}", f"c{i}", origin, blob, "episodic", None, ts))
@@ -69,6 +70,7 @@ w._trail.clear(); w._recently_visited.clear()
 rng = np.random.default_rng(0)
 c = sqlite3.connect(":memory:"); c.row_factory = sqlite3.Row
 c.execute("CREATE TABLE memory_fragments (fragment_id TEXT, content TEXT, origin TEXT, embedding BLOB, layer TEXT, chapter_id TEXT, timestamp REAL)")
+c.execute("CREATE INDEX IF NOT EXISTS idx_timestamp ON memory_fragments(timestamp DESC)")  # live schema (core/memory/store.py); _recency_pool says INDEXED BY
 for i in range(3000):
     v = rng.normal(size=8).astype(np.float32)
     c.execute("INSERT INTO memory_fragments VALUES (?,?,?,?,?,?,?)", (f"f{i}", f"c{i}", "inner_thought" if i % 5 < 3 else "reading", v.tobytes(), "episodic", None, 10000 - i))

@@ -21,14 +21,18 @@ import sys, os, json, re, argparse, statistics as st, collections, datetime as d
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-SCORECARD_VERSION = 1
-CHANGES = ["v1 2026-11-16: first version (T-0140)."]
+SCORECARD_VERSION = 3
+CHANGES = ["v1 2026-11-16: first version (T-0140).",
+           "v2 2026-12-08: soc_attrib is context only, its number being retired (D-1278, F-6452; J-5662).",
+           "v3 2026-12-18: calibration_r and pred_gap are computed within each domain; a domain whose measured side "
+           "has no variance in a period is left out, and a period with none left reads 'cannot say' (J-6311, J-6291)."]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 SNAP = os.path.join(ROOT, 'docs', 'humanity_scorecard.jsonl')
 REPORT = os.path.join(ROOT, 'docs', 'reviews', 'humanity_scorecard.md')
 START = dt.datetime(2026, 6, 1).timestamp()
+MIN_DOMAIN_N = 10   # fewer rows than this and a domain's r says nothing
 
 # key, wall, label, direction (+1 higher is more human-like, -1 lower is, 0 context only),
 # tolerance (a change smaller than this is "same"), minimum n for a cell to count, definition
@@ -55,10 +59,10 @@ MEASURES = [
 
     ('confidence_sd', 'confidence', 'Spread of stated recall confidence', +1, 0.02, 50,
      'population sd of recall_confidence in data/recall_provenance_log.jsonl; a constant gives 0'),
-    ('calibration_r', 'confidence', 'Predicted vs measured skill (r)', +1, 0.10, 30,
-     'Pearson r between predicted and measured over rows of data/prediction_error_log.jsonl; a belief that ignores results gives about 0, and a negative value means he is surer where he does worse; the factual_recall domain joined the log on 2026-10-29'),
-    ('pred_gap', 'confidence', 'Prediction gap, all domains', -1, 0.04, 30,
-     'mean |gap| over rows of data/prediction_error_log.jsonl'),
+    ('calibration_r', 'confidence', 'Predicted vs measured skill (r, within domain)', +1, 0.10, 30,
+     'Pearson r between predicted and measured inside each domain of data/prediction_error_log.jsonl, averaged by row count over the domains that have at least 10 rows and vary on both sides; with no such domain the cell reads cannot say. A negative value means that inside a domain he is surer where he does worse'),
+    ('pred_gap', 'confidence', 'Prediction gap, domains with a varying outcome', -1, 0.04, 30,
+     'mean |gap| over rows of data/prediction_error_log.jsonl, leaving out each domain whose measured value is the same on every row of the period'),
     ('competence_share', 'confidence', 'Competence in self-projection', +1, 0.02, 100,
      'share of rows in data/identity_projection_shadow.jsonl whose types list contains "competence"'),
 
@@ -75,8 +79,8 @@ MEASURES = [
      'share of rows in data/hands_trace.jsonl with a non-empty hands list'),
     ('soc_intent', 'social', 'Reply tracks the human intent', +1, 0.08, 20,
      'share true of tracks_intent in data/social_cognition_shadow.jsonl, dated by human_ts'),
-    ('soc_attrib', 'social', 'Claims about the human supported', +1, 0.08, 20,
-     'share true of attrib_supported in data/social_cognition_shadow.jsonl, dated by human_ts'),
+    ('soc_attrib', 'social', 'Claims about the human supported (retired)', 0, 0, 20,
+     'share true of attrib_supported in data/social_cognition_shadow.jsonl, dated by human_ts; context only: the number is RETIRED because it does not agree with hand labels (F-3268, F-6452, D-1278)'),
     ('integration', 'learning', 'Instruction integration events', 0, 0, 1,
      'sum of assimilated + accommodated + promoted over rows of data/guidance_integration_log.jsonl; context only, because it scales with how much the founder says'),
     ('gist_faithful', 'memory', 'Gist faithfulness', +1, 0.04, 50,
@@ -181,10 +185,12 @@ def collect():
         if isinstance(o.get('recall_confidence'), (int, float)):
             add('confidence_sd', o.get('ts'), o['recall_confidence'])
     for o in rows('prediction_error_log.jsonl'):
-        if isinstance(o.get('gap'), (int, float)):
-            add('pred_gap', o.get('ts'), abs(o['gap']))
-        if isinstance(o.get('predicted'), (int, float)) and isinstance(o.get('measured'), (int, float)):
-            add('calibration_r', o.get('ts'), (o['predicted'], o['measured']))
+        dom = str(o.get('domain') or '?')
+        pr, me, gap = o.get('predicted'), o.get('measured'), o.get('gap')
+        if isinstance(gap, (int, float)) and isinstance(me, (int, float)):
+            add('pred_gap', o.get('ts'), (dom, me, abs(gap)))
+        if isinstance(pr, (int, float)) and isinstance(me, (int, float)):
+            add('calibration_r', o.get('ts'), (dom, pr, me))
     for o in rows('identity_projection_shadow.jsonl'):
         add('competence_share', o.get('ts'), 1.0 if 'competence' in (o.get('types') or []) else 0.0)
 
@@ -233,7 +239,35 @@ def pearson(pairs):
     return sum((x - mx) * (y - my) for x, y in pairs) / (sx * sy) if sx and sy else 0.0
 
 
+def by_domain(v):
+    d = collections.defaultdict(list)
+    for row in v:
+        d[row[0]].append(row[1:])
+    return d
+
+
+def domain_r(v):
+    """{domain: (r or None when it cannot say, rows)} for calibration_r values (domain, predicted, measured)."""
+    out = {}
+    for dom, pairs in by_domain(v).items():
+        ok = len(pairs) >= MIN_DOMAIN_N and len({p[0] for p in pairs}) > 1 and len({p[1] for p in pairs}) > 1
+        out[dom] = (pearson(pairs) if ok else None, len(pairs))
+    return out
+
+
+def usable(key, v):
+    """The rows that can carry a value for this measure."""
+    if key == 'calibration_r':
+        good = {d for d, (r, _) in domain_r(v).items() if r is not None}
+        return [row for row in v if row[0] in good]
+    if key == 'pred_gap':
+        good = {d for d, rows_ in by_domain(v).items() if len({r[0] for r in rows_}) > 1}
+        return [row for row in v if row[0] in good]
+    return v
+
+
 def value(key, v):
+    v = usable(key, v)
     if not v:
         return None
     if key in ('active_hours', 'human_turns', 'internal_cycles', 'integration'):
@@ -241,7 +275,10 @@ def value(key, v):
     if key in ('confidence_sd', 'valence_sd'):
         return st.pstdev(v)
     if key == 'calibration_r':
-        return pearson(v)
+        cells = [(r, n) for r, n in domain_r(v).values() if r is not None]
+        return sum(r * n for r, n in cells) / sum(n for _, n in cells)
+    if key == 'pred_gap':
+        return sum(row[2] for row in v) / len(v)
     if key == 'topic_share':
         return st.median(v)
     return sum(v) / len(v)
@@ -253,7 +290,10 @@ def table(cols):
         out[key] = {}
         for p in cols:
             v = VALS[key].get(p, [])
-            out[key][p] = {'v': None if not v else round(value(key, v), 4), 'n': len(v)}
+            got = value(key, v)
+            out[key][p] = {'v': None if got is None else round(got, 4), 'n': len(usable(key, v))}
+            if got is None and v:
+                out[key][p]['cannot_say'] = len(v)
     return out
 
 
@@ -275,12 +315,25 @@ def verdict(key, tab, cols):
 
 def fmt(cell, key):
     if cell['v'] is None:
-        return '-'
+        return 'cannot say' if cell.get('cannot_say') else '-'
     if key in ('active_hours', 'human_turns', 'internal_cycles', 'integration'):
         return '%d' % cell['v']
     min_n = {m[0]: m[5] for m in MEASURES}[key]
     s = ('%.3f' % cell['v']) if abs(cell['v']) < 1 else ('%.2f' % cell['v'])
     return s + ('*' if cell['n'] < min_n else '')
+
+
+def render_domains(cols):
+    """One row per domain, so the pooled figures can be read against their parts."""
+    doms = sorted({row[0] for p in cols for row in VALS['calibration_r'].get(p, [])})
+    lines = ['| Domain (r, rows) | ' + ' | '.join(cols) + ' |', '|---|' + '---|' * len(cols)]
+    for d in doms:
+        cells = []
+        for p in cols:
+            r, n = domain_r(VALS['calibration_r'].get(p, [])).get(d, (None, 0))
+            cells.append('-' if not n else '%s (%d)' % ('cannot say' if r is None else '%.3f' % r, n))
+        lines.append('| %s | %s |' % (d, ' | '.join(cells)))
+    return lines
 
 
 def render(tab, cols, with_verdict=True):
@@ -361,6 +414,7 @@ def main():
         c = {k[1]: v for k, v in tally.items() if k[0] == wall}
         if c:
             head.append('- %s: %s' % (wall, ', '.join('%d %s' % (c[k], k) for k in ('better', 'same', 'worse', 'too') if k in c).replace('too', 'too little data')))
+    head += ['', '## Predicted vs measured skill by domain', ''] + render_domains(months)
     head += ['', '## Last 8 ISO weeks', ''] + wlines
     if drift:
         head += ['', '## Past months that changed since the last snapshot', ''] + ['- ' + n for n in drift]
@@ -371,6 +425,8 @@ def main():
     text = '\n'.join(head) + '\n'
 
     print('\n'.join(mlines))
+    print()
+    print('\n'.join(render_domains(months)))
     print()
     for wall in WALLS:
         c = {k[1]: v for k, v in tally.items() if k[0] == wall}

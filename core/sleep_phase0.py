@@ -79,6 +79,11 @@ STACK_PROBE_MAX_ROWS = 60          # per sleep
 STACK_PROBE_DEPTH = 14
 STALL_STACK_PROBE_LOG = _DATA / "night_stall_stack_probe.jsonl"
 
+# J-4973 (observe-only, restart-gated): at each stack-probe sample also name the asyncio task(s) executing and the
+# loop handle (core/sleep_task_probe.py) and append one row to STALL_ATTRIBUTION_LOG with kind "task_probe".
+# Sleep only (the heartbeat exists only in sleep). No asyncio debug mode, no loop scheduling. Kill switch below.
+STALL_TASK_PROBE = True
+
 _CURRENT: "SleepHeartbeat | None" = None
 
 
@@ -211,6 +216,10 @@ class SleepHeartbeat:
         try:
             import threading
             loop_tid = threading.get_ident()
+            try:
+                self._probe_loop_ref = asyncio.get_running_loop()
+            except Exception:
+                self._probe_loop_ref = None
             t = threading.Thread(target=self._probe_loop, args=(loop_tid,), name="sleep-stack-probe", daemon=True)
             self._probe_thread = t
             t.start()
@@ -258,8 +267,27 @@ class SleepHeartbeat:
                 from core import profile, shadow_log
                 if shadow_log.append(profile.guard_path(STALL_STACK_PROBE_LOG), row):
                     self._probe_rows += 1
+                self._task_probe_row(lf, now - due)
         except Exception as exc:     # includes NonLiveWriteError from a non-live importer
             logger.debug("[sleep_phase0] stack probe ended (non-fatal): %s", exc)
+
+    def _task_probe_row(self, loop_frame, overdue: float) -> None:
+        """J-4973: one task-attribution row beside the stack sample. Fail-open, observe-only."""
+        try:
+            loop = getattr(self, "_probe_loop_ref", None)
+            if not STALL_TASK_PROBE or loop is None:
+                return
+            from core import profile, shadow_log, sleep_task_probe
+            info = sleep_task_probe.sample(loop, loop_frame)
+            if not info:
+                return
+            row = {"ts": round(time.time(), 1), "kind": "task_probe", "sleep_kind": self.kind,
+                   "sleep_ts": round(self.sleep_ts, 1), "overdue_s": round(overdue, 2),
+                   "stage": self.stage_mark, "sub": self.sub_mark, "turns": self.turns}
+            row.update(info)
+            shadow_log.append(profile.guard_path(STALL_ATTRIBUTION_LOG), row)
+        except Exception as exc:
+            logger.debug("[sleep_phase0] task probe row failed (non-fatal): %s", exc)
 
     def _release(self) -> None:
         global _CURRENT

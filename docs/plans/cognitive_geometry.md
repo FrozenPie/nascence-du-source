@@ -8,9 +8,9 @@
 ```plan-state
 stage: shadow
 phase: P0 instruments live; P2s first sound-perception delivery (fire_crackle/cat_purr) live since 2026-07-05; the cross-space edge-layer hypothesis (P1/P2 investment) failed 3 realness tests but passed a 4th (co-evocation, F-0651) -- D-0123 keeps it open indefinitely rather than retired
-verified: 2026-11-14
-evidence_read: 2026-08-23
-next: J-2638 (audit co-recall source selection mechanisms and rerun realness on non-embedding-selected sources with exact-age matching) and J-2639 (30-pair decoupled-judge pilot, needs judge hubs up)
+verified: 2026-12-08
+evidence_read: 2026-11-20
+next: J-5106 (weather arm and two-family panel rerun, needs judge hubs free), J-2658 (gated read), J-5755 (founder yes/no: run the swap detector from Start-REPL), J-4614 (swap-continuity lab, waits on a real swap row; baseline exists since 2026-12-08). D-0123 keeps the edge-layer hypothesis open.
 cluster: 0
 ```
 
@@ -35,7 +35,12 @@ cluster: 0
 
 ---
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-08
+
+- **2026-12-08**: J-5691: hot-model swap baseline created (data/hot_model_swap_baseline.json, qwen3.5:9b). Nothing runs the detector after a start yet; the one-line launcher call in Start-REPL waits for the founder (J-5755). J-4614 stays gated on a real swap row.
+- **2026-11-28** (F-5898): J-2673: permuted-place negative control (n=40) still BEYOND DEPTH, D +0.26 (single-hub panel caveat); weather arm and real two-family panel pending.
+
+- **2026-11-20**: J-2664 closed 2026-11-20: provenance build 69849213 live, 6,069 id_slots rows, 63 descend_parent units (floor 40), co_recall shape unchanged; felt_recall matched_ids overlap only slightly above null (1.42% vs 0.56%). Part M v2 rerun needs an id_slots mode in the sweep script (J-4475).
 - **2026-11-14** (F-4703): J-4009: NASCENCE_CENSUS_PROJECT (load_rows stream-projection, 1448->605 MB) and NASCENCE_FRAGCTX_TAIL_SEEK (sync_fragment_context, 3.4s->0.05s) built flag-gated, default OFF, equivalence tests logged; commit 5c4be258 on jobrun worktree.
 
 - **2026-11-14** (F-4689): J-2674: measured the geometry tuple readers. Per-sleep only, 3-6 s each, load_rows 1.27 GB transient peak; RAM cache not built, follow-up J-4009.
@@ -75,13 +80,11 @@ cluster: 0
   new founder call D-0290 opened on how much weight this carries.
 
 ### What we need
-- D-0290 ruled (evidential weight of the confound-entangled swap retro-check).
-- J-0949 (in_progress): root-cause why the somatic/mood fallback cache goes invisible to
-  reading/inner_thought for hours at a time.
+- A real hot-model swap, so J-4614 (successor of J-1423) can run; D-0290 is ruled to wait on that result.
+- The weather arm and a two-family panel for the place negative control (J-5106).
 
 ### What we're doing next
-J-1423 (open) will pre-register and measure the same relational/dynamical continuity metrics
-prospectively across Du's next hot-model swap, fixing three design gaps J-1411 found the hard way.
+See the plan-state `next` line. J-0949 and J-1423 are closed.
 
 ---
 

@@ -200,8 +200,7 @@ async def commit() -> None:
             "Synthesise them into a first-person impression of that period as a distinct stretch of experience. "
             "Output ONLY valid JSON with exactly two fields: "
             '{"mood": "...", "impression": "..."}. '
-            "mood: 2–4 words naming the emotional quality of this time "
-            "(e.g. 'anxious precision', 'quiet expansion', 'restless circling'). "
+            "mood: 2–4 words naming the emotional quality of this time. "
             "impression: 1–2 sentences: what was this period actually about — "
             "its essential why and what, in first person."
         )

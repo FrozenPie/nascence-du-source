@@ -65,6 +65,15 @@ with tempfile.TemporaryDirectory() as td:
     pb.observe_assembly(PARTS, cycle_id="cdiv", source="t", user_prompt=UP + "\n\n(A different memory surfaces, unbidden: the harbour at dusk)", wandering=True)
     check("divergent tail kept", rows(pb._SAMPLES)[-1].get("divergent_tail", "").startswith("(A different memory surfaces, unbidden: the harbour"))
     check("no divergent_tail when absent", "divergent_tail" not in r0)
+    # J-5185 (D-1101 C): the system prompt text is stored whole beside its hash (observe-only), null when none was passed
+    check("system_prompt text stored beside its sha1", r0["system_prompt"] == "sys" and r0["system_prompt_sha1"])
+    BIG_SYS = "I am Du. " + "z" * 9000
+    pb._sample_n = 0
+    pb.observe_assembly(PARTS, system_prompt=BIG_SYS, cycle_id="csys", source="t", user_prompt=UP)
+    check("long system prompt stored WHOLE (no cut)", rows(pb._SAMPLES)[-1]["system_prompt"] == BIG_SYS)
+    pb._sample_n = 0
+    pb.observe_assembly(PARTS, cycle_id="cnosys", source="t", user_prompt=UP)
+    check("no system prompt -> null text and null sha1", rows(pb._SAMPLES)[-1]["system_prompt"] is None and rows(pb._SAMPLES)[-1]["system_prompt_sha1"] is None)
 
     print("[3] off switches")
     n0 = len(rows(pb._SAMPLES))

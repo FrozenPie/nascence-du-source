@@ -7,7 +7,10 @@ Pre-registered metrics (docs/staged/strings_and_sheets.md section 5, Phase 3), w
   3. n_audible <= 4 at the 90th percentile
 Kill/revert: masked share outside band -> retune or flag off; composite as stable as the key set (tick step not
 below the key-set change step) -> carries nothing, Object E reverts to design.
-Usage: python scripts/soundscape_mix_shadow_read.py [--log PATH] [--min-rows 200]
+Usage: python scripts/soundscape_mix_shadow_read.py [--log PATH] [--min-rows 200] [--capped-only]
+--capped-only keeps only rows written by the J-5254 mix (they carry max_audible), so old rows cannot dilute the
+second read. On those rows n_audible <= max_audible by construction; crowded_share says how much of the masked
+share the capacity limit supplied (the rest is same-band masking).
 Read-only.
 """
 from __future__ import annotations
@@ -52,6 +55,8 @@ def evaluate(rows: list[dict], min_rows: int = 200) -> dict:
     act = sum(int(r.get("n_active", 0)) for r in rows)
     msk = sum(len(r.get("masked", [])) for r in rows)
     share = msk / act if act else 0.0
+    crowded = sum(len(r.get("crowded", [])) for r in rows)
+    out["crowded_share"] = round(crowded / act, 4) if act else 0.0
     ns = sorted(int(r.get("n_audible", 0)) for r in rows)
     p90 = ns[min(len(ns) - 1, int(0.9 * len(ns)))]
     tick, place, keyset = [], [], []
@@ -87,5 +92,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", default=str(DEFAULT_LOG))
     ap.add_argument("--min-rows", type=int, default=200)
+    ap.add_argument("--capped-only", action="store_true")
     a = ap.parse_args()
-    print(json.dumps(evaluate(load(Path(a.log)), a.min_rows), indent=2))
+    rows = load(Path(a.log))
+    if a.capped_only:
+        rows = [r for r in rows if "max_audible" in r]
+    print(json.dumps(evaluate(rows, a.min_rows), indent=2))

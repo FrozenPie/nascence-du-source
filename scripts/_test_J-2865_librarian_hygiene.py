@@ -2,7 +2,7 @@
 _LOG points at a temp dir, no model call, no live data, no catalogue read.
     python scripts/_test_J-2865_librarian_hygiene.py
 """
-import sys, asyncio, json, tempfile
+import os, sys, asyncio, json, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -11,6 +11,8 @@ from core import librarian, library_hand  # core BEFORE lab_env
 tmp = Path(tempfile.mkdtemp(prefix="j2865_"))
 librarian._LOG = tmp / "librarian_log.jsonl"
 assert not str(librarian._LOG).startswith(str(ROOT / "data")), "log must be a temp path"
+
+os.environ.pop("NASCENCE_LIBRARIAN_WORD_RETRY", None)  # the launcher sets it; default path first
 
 fails = []
 def check(name, cond):
@@ -31,7 +33,7 @@ check("plain LCSH unchanged", nh(["Conduct of life", "Ethics"]) == ["Conduct of 
 calls = []
 def run(subjects, table, flag=False):
     async def fake_subjects(q): return subjects
-    def fake_search(subs, k=12, rank="downloads"):
+    def fake_search(subs, k=12, rank="downloads", whole_head=False):
         calls.append(list(subs))
         return table.get(tuple(subs), [])
     shown = []
@@ -79,6 +81,15 @@ check("flag default is OFF", librarian.ZERO_HIT_FALLTHROUGH is False)
 # no headings at all (hubs down)
 out, c, shown = run([], {})
 check("no headings: no search, honest line", c == [] and isinstance(out, str) and "empty-handed" not in out)
+
+# J-6129: word retry (launcher flag) and the words kept off the shelves
+os.environ["NASCENCE_LIBRARIAN_WORD_RETRY"] = "1"
+words = librarian.word_headings(["Avian behavior"])
+out, c, shown = run(["Avian behavior"], {tuple(words): [book]})
+check("word retry: whole-word headings searched and page shown", c[-1] == words and len(shown) == 1)
+os.environ.pop("NASCENCE_LIBRARIAN_WORD_RETRY")
+check("off-subject words give nothing", librarian.word_headings(
+    ["Character perspectives", "Habits", "Ethics", "Ethical"]) == [])
 
 # 3. stale wording gone from the module
 src = (ROOT / "core" / "librarian.py").read_text(encoding="utf-8")

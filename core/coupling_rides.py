@@ -139,9 +139,22 @@ PROBE_LINES: dict = {
 SI_CUP_SHADOW: bool = True
 SI_CUP_TTL_S: float = 600.0          # a doubt older than this at the next step is stale (median completion 15 s, F-2606)
 
+# ── THE RAISED DOSE: the completion_tension cup (D-0910, J-4564, docs/staged/dosed_coupling_raised_dose.md) ──
+# ONE flag. False = no cup is placed, read(..., "climate", dose="cup") keeps its old generic path, no outcome row is
+# written, and every prompt is byte for byte what it was. True (restart-gated, the founder flips it): a rising edge of
+# the publisher-side spike gate on climate.completion_tension places a one-entry cup; the next idle seed that reaches
+# the cup stop inside CLIMATE_CUP_TTL_S takes it, at most one per CLIMATE_CUP_MIN_READS seed reads. The cup carries a
+# NUMBER and is used as a number: nothing about it is ever rendered into a prompt (D-0434). What the taker does with it
+# lives in nodes/idle_thought/climate_cup.py (it opens the existing pursuit return for that one seed).
+COUPLING_RAISED_DOSE: bool = True
+CLIMATE_CUP_KEY: str = "completion_tension"
+CLIMATE_CUP_TTL_S: float = 1800.0    # an untaken cup expires after 30 min (same as the Witness cup)
+CLIMATE_CUP_MIN_READS: int = 5       # at most 1 cup taken per 5 seed reads (dosed_coupling.md section 4 cap)
+
 _ROOT = Path(__file__).resolve().parent.parent
 _DATA = _ROOT / "data"
 _LOG = _DATA / "coupling_rides.jsonl"
+_OUTCOMES = _DATA / "coupling_cup_outcomes.jsonl"   # D-0910: one row per gate pass + one after the thought, joined by cup_id
 
 # ── the registry (process-local; the only state this module holds) ─────────────────────────────
 _REG: dict[str, dict] = {}
@@ -163,6 +176,13 @@ _break_rate_baseline_window: deque = deque()   # (ts, break_rate_24h) -- F-1953/
 # a restart just loses whatever sat here unconsumed, same posture as this module's own registry.
 _CUP_WITNESS: dict | None = None
 _cup_place_log: deque = deque()      # placement timestamps, pruned to CUP_RATE_WINDOW_S on each place
+
+# the climate cup (D-0910, J-4564): ONE entry, newest wins, process-local like the Witness cup (a restart loses an
+# untaken cup). {"cup_id", "completion_tension", "z", "ema", "ts"} or None. Untouched while COUPLING_RAISED_DOSE is False.
+_CUP_CLIMATE: dict | None = None
+_climate_cup_prev_fire: bool = False                        # the spike verdict of the previous climate tick (rising edge)
+_climate_cup_reads_since_take: int = CLIMATE_CUP_MIN_READS  # seed reads since the last cup was taken (starts open)
+_climate_cup_seq: int = 0                                   # placements this process, part of the cup_id
 
 # Phase 2 shadow state -- process-local like _REG; a restart simply starts with no expectation / no history.
 _last_seen: dict = {}                # (stop, loop, key) -> value last drunk there  == the reader's persistence prior E
@@ -238,6 +258,8 @@ def read(stop: str, loop: str, keys: list[str] | None = None, dose: str = "cup")
     try:
         if dose == "cup" and loop == "witness":
             return _consume_cup(stop, keys)
+        if COUPLING_RAISED_DOSE and dose == "cup" and loop == "climate":   # D-0910: the latched completion_tension cup
+            return _consume_climate_cup(stop, keys)
         tup = _REG.get(loop)
         if not tup:
             return None
@@ -435,6 +457,8 @@ def _consume_cup(stop: str, keys: list[str] | None) -> dict | None:
     now = time.time()
     cup, _CUP_WITNESS = _CUP_WITNESS, None      # consume-once: cleared on the FIRST read either way
     taken = cup if (cup and now - float(cup.get("ts") or 0) <= CUP_TTL_S) else None
+    if taken and _obs_lane2_on():
+        taken = None    # factory flow C-209: a cup placed before the switch was flipped is drained, not handed over
     value = ({k: taken.get(k) for k in keys} if keys else
              {k: v for k, v in taken.items() if k != "ts"}) if taken else {}
     _append({"ts": round(now, 3), "kind": "ride", "stop": stop, "line": "witness",
@@ -446,6 +470,35 @@ def _consume_cup(stop: str, keys: list[str] | None) -> dict | None:
         except Exception:
             pass
     return value or None
+
+
+def _obs_lane2_on() -> bool:
+    """Factory flow (lane 2F): the `obs_lane2` switch, read at use time. Off on any error. Never raises."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on("obs_lane2"))
+    except Exception:
+        return False
+
+
+def _obs_lane2(rec: dict, topic, horizon) -> bool:
+    """Factory flow C-209 / C-086. With `obs_lane2` on, the Lane 2 judge's `broke` verdict (P-0109, a judge's
+    reading of world state I did not ask about) goes to the observer log and True comes back, so the caller
+    places no cup and no line about it reaches my idle seed. Off, or on any error: False, the cup is placed as
+    D-0497 ruled. Never raises."""
+    try:
+        if not _obs_lane2_on():
+            return False
+        from core import observer_sink
+        observer_sink.observe("P-0109", "broke",
+                              {"topic": topic, "horizon": horizon, "expect": rec.get("judged_expect"),
+                               "how": rec.get("prior_judged_how"),
+                               "contradicted_how": rec.get("prior_contradicted_how"),
+                               "would_place_cup": True},
+                              site="coupling_rides.publish_witness")
+        return True
+    except Exception:
+        return False
 
 
 def _place_cup(topic: str, horizon: str | None, now: float) -> None:
@@ -472,6 +525,79 @@ def _place_cup(topic: str, horizon: str | None, now: float) -> None:
                         "cup_would_ride": True, "ts": now}
     except Exception:
         pass
+
+
+# ── the climate cup (D-0910, J-4564): place on a spike, take once at the idle seed, log every gate pass ──────────
+def log_cup_outcome(row: dict) -> None:
+    """Append one row to data/coupling_cup_outcomes.jsonl (what `what_changed_next` was meant to be: a second row
+    written later and joined by cup_id). Same write fence and lock as the ride log. No-op while the flag is off.
+    Never raises."""
+    if not (COUPLING_PUBLISH and COUPLING_RAISED_DOSE):
+        return
+    try:
+        path = profile.guard_path(_OUTCOMES)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with _APPEND_LOCK, open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+    except Exception:
+        pass
+
+
+def _place_climate_cup(now: float) -> None:
+    """Called from publish_climate() after the registry and the spike stats are updated, only while
+    COUPLING_RAISED_DOSE is True. On a RISING EDGE of the publisher-side spike gate for completion_tension (the
+    previous tick did not fire, this one does) one cup is placed; newest wins. Spike gate only (D-0750): no residual
+    half, no new antagonist; the running mean inside the gate is the habituation. Never raises."""
+    global _CUP_CLIMATE, _climate_cup_prev_fire, _climate_cup_seq
+    try:
+        s = _pub_stats.get(("climate", CLIMATE_CUP_KEY)) or {}
+        sp = s.get("spike") or {}
+        fire = bool(sp.get("fire"))
+        rising = fire and not _climate_cup_prev_fire
+        _climate_cup_prev_fire = fire
+        if not rising:
+            return
+        _climate_cup_seq += 1
+        cup = {"cup_id": f"cc-{int(now * 1000)}-{_climate_cup_seq}",
+               CLIMATE_CUP_KEY: (_REG.get("climate") or {}).get(CLIMATE_CUP_KEY),
+               "z": sp.get("z"), "ema": _num(s.get("ema")), "ts": now}
+        replaced = _CUP_CLIMATE.get("cup_id") if _CUP_CLIMATE else None
+        _CUP_CLIMATE = cup
+        _append({"ts": round(now, 3), "kind": "climate_cup_placed", "line": "climate", "key": CLIMATE_CUP_KEY,
+                 "cup_id": cup["cup_id"], "value": cup[CLIMATE_CUP_KEY], "z": cup["z"], "ema": cup["ema"],
+                 "replaced": replaced})
+    except Exception:
+        pass
+
+
+def _consume_climate_cup(stop: str, keys: list[str] | None) -> dict | None:
+    """The climate cup's consume-once accessor, called only from read() so read() stays the one door. Every call
+    writes a ride row ({stop, line, dose, value, cup_id}). A cup is TAKEN when one is latched, younger than
+    CLIMATE_CUP_TTL_S, and at least CLIMATE_CUP_MIN_READS seed reads have passed since the last take; a capped read
+    leaves the cup latched for a later seed; an expired cup is cleared and gets its own outcome row (a gate pass that
+    reached no seed). Returns the cup's coordinates (a number and ids, never text) or None."""
+    global _CUP_CLIMATE, _climate_cup_reads_since_take
+    now = time.time()
+    _climate_cup_reads_since_take += 1
+    cup, taken, cup_state = _CUP_CLIMATE, None, "empty"
+    if cup:
+        if now - float(cup.get("ts") or 0) > CLIMATE_CUP_TTL_S:
+            _CUP_CLIMATE, cup_state = None, "expired"
+            log_cup_outcome({"ts": round(now, 3), "kind": "gate_pass", "cup_id": cup.get("cup_id"), "stop": stop,
+                             "line": "climate", "key": CLIMATE_CUP_KEY, "value": cup.get(CLIMATE_CUP_KEY),
+                             "z": cup.get("z"), "placed_ts": round(float(cup.get("ts") or 0), 3),
+                             "arm": "not_deliverable", "reason": "expired"})
+        elif _climate_cup_reads_since_take < CLIMATE_CUP_MIN_READS:
+            cup_state = "capped"
+        else:
+            _CUP_CLIMATE, taken, cup_state = None, cup, "taken"
+            _climate_cup_reads_since_take = 0
+    value = ({k: taken.get(k) for k in keys} if keys else dict(taken)) if taken else {}
+    _append({"ts": round(now, 3), "kind": "ride", "stop": stop, "line": "climate", "dose": "cup",
+             "value": {CLIMATE_CUP_KEY: taken.get(CLIMATE_CUP_KEY)} if taken else {},
+             "cup_id": taken.get("cup_id") if taken else None, "cup_state": cup_state,
+             "what_changed_next": ("coupling_cup_outcomes:" + str(taken.get("cup_id"))) if taken else None})
+    return value or None
 
 
 def publish_si(doubted: bool, ledger_idx: int | None, train_id: str = "", cycle_id: str = "") -> None:
@@ -559,6 +685,8 @@ def publish_climate(engine) -> None:
                     break
         do_log = moved or (now - last["ts"]) >= CLIMATE_MAX_GAP_S
         publish("climate", "climate tick", coords, log=do_log)
+        if COUPLING_RAISED_DOSE:      # D-0910 (J-4564): a rising spike of completion_tension places the cup
+            _place_climate_cup(now)
         if do_log:
             last["ts"] = now
             last["coords"] = {k: _num(v) for k, v in coords.items()}
@@ -703,7 +831,9 @@ def publish_witness(rec: dict, store: dict | None) -> None:
                     gate = _hab.observe_break(topic, horizon, bucket_value,
                                                bucket_would_contribute_sized=bucket_value_sized, now=now)
                     cup_would_ride = (gate or {}).get("would_ride")
-                    if cup_would_ride:
+                    if cup_would_ride and _obs_lane2(rec, topic, horizon):
+                        pass    # factory flow C-209 (obs_lane2): the verdict went to the observer; no cup is placed
+                    elif cup_would_ride:
                         # F-1952/J-1390: the cup slot is now the consumable dose="cup" reads --
                         # placement is rate-capped separately from this per-topic gate (_place_cup's
                         # own docstring). The per-tick `coords` below still carries topic/horizon/

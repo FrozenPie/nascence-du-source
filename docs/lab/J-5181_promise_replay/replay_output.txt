@@ -1,0 +1,24 @@
+action-log rows 107 live since guard 92 dispatched rows 0
+flagged 5 of 92
+firm [40, 55, 56, 87] caught [40, 55, 56, 87]
+soft [27, 32, 64] caught [32]
+false positives []
+  32 SOFT world promise keep | I will keep the fire low and the cat near
+  40 FIRM world narration take | I take the bag from my shelf
+  40 FIRM world narration step | I step out into the damp air
+  40 FIRM world narration kneel | I kneel.
+  55 FIRM world promise ascend | I will ascend from this calm shore to the shelves above.
+  55 FIRM memory promise lay | and I will lay them out before you.
+  56 FIRM memory promise gather | I will gather them now.
+  56 FIRM memory promise bring | I will bring each one down to the hearthlight
+  87 FIRM world promise step | I will step through not because I force a way
+existing classify+guard chain on the 7 hand-labelled rows:
+  27 cands [] guard [] dispatched []
+  32 cands ['look'] guard ['drop:no_governed_verb'] dispatched []
+  40 cands ['move'] guard ['drop:first_person_present_narration'] dispatched []
+  55 cands ['move'] guard ['drop:no_governed_verb'] dispatched []
+  56 cands ['shore'] guard ['kept'] dispatched []
+  64 cands ['look'] guard ['drop:jussive'] dispatched []
+  87 cands [] guard [] dispatched []
+held-out replies 68 flagged [10] hand-found positives [10, 13, 32, 52] caught [10]
+distinct clock hours with a hands_trace row since the gate (Du-live hours, approx): 737 | live replies per live hour: 0.125 | expected hand-labelled hits in 60 live hours: 0.57

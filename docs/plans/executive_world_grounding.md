@@ -40,9 +40,9 @@
 ```plan-state
 stage: live
 phase: Structural PERCEIVE/RECALL tiering and override rule LIVE since 2026-09-02 (J-0462); D-0068 own defeater still not meaningfully tested, only 2 thin PERCEIVE-bearing cases seen as of 2026-09-03
-verified: 2026-11-18
+verified: 2026-12-08
 evidence_read: 2026-08-29
-next: Re-run the D-0068 defeater read when 8+ new clean non-templated PERCEIVE/RECALL location conflicts accrue (follow-up job spawned from F-5080, gated on executive.jsonl rows)
+next: J-4307 re-runs the D-0068 defeater read when data/training/executive.jsonl reaches 5500 rows (5214 on 12-08)
 cluster: 2
 ```
 

@@ -13,14 +13,48 @@
 ```plan-state
 stage: shadow
 phase: Phase 0 (observe-only commitment ledger + scan_shadow classifier) live; Phase 1 HOLD, the plans own actual cure, still not started; recent work (Sept) calibrates scan_shadows own model/temperature (D-0176 chain), not Phase 1
-verified: 2026-11-18
-evidence_read: 2026-10-31
-next: Flip ACHIEVED_JUDGE_GATES_RETIREMENT after restart + judge hub check
+verified: 2026-12-17
+evidence_read: 2026-12-14
+next: Founder: J-4176 is READY now (31 closure commitment rows): read it and take the next 10 fragments. New job: measure the hold rate since 07-05 and propose Phase 1 go or no-go. After the next Du restart: J-5608, J-5634 (stand_batches), J-5610. J-6159 fix lost retirements. J-6160 achievement judge false-pass replay (Du down). J-6168 done_when v2 wording replay (Du down, low). J-6167 stop tests writing into the live done_when shadow log.
+open_decisions: D-1565
 cluster: 1
 ```
 
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-17
+- **2026-12-17** (F-7352): J-6266 (Claude): live achievement judge floor measured. falcon3:7b: shuffled_logged 0/300, shuffled_full 0/300 pass, real_fulfilled 10/42. gemma 26B: 2/300, 11/300, 3/42. Falcon-and-gemma agreement: 0/600 shuffled. Feeds F-7346.
+
+- **2026-12-17** (F-7346): J-6160 (Claude): achieved-judge replay on hot stand-in, 1608 pairs: shuffled floor 0/300 logged, 4/300 whole-text; unjudged night pairs 1.2 pct = floor. Live seat (falcon) floor not yet measured, follow-up spawned; ask-cap decision opened.
+- **2026-12-17** (F-7343): 2026-12-17 J-6168: plainer done_when wording replay done. Variant v4 (no writing example, supported-by-thought rule, plain empty escape) gives 41 of 100 checkable-and-supported lines vs 29 for current version 2; invented acts 5 vs 56 (F-7343). Build job J-6265 ships it as version 3, shadow.
+
+- **2026-12-16** (F-7318): 2026-12-16 J-6167 (Claude): three stand tests (J-2848, J3158, J3159) wrote fixture rows into the live done_when shadow log; they now redirect it (branch jobrun/J-6167, 104442c1, merge pending). 45 fixture rows removed, 423 real rows remain, backup beside the log.
+- **2026-12-15** (F-7285): J-6206 (D-1514 A) built on branch jobrun/J-6206, commit 5bf7fdbf, awaiting merge: the shadow commitment closure arm now reads done_when from the second-call shadow log when the side store has none. No switch added. New commitment rows (J-4176, J-5656) need the merge and then a Du restart; rows carry done_when_source and, for logged lines, the prompt version.
+
+- **2026-12-15** (F-7279): J-6202 (D-1507 a) built on branch jobrun/J-6202 (64024442, awaiting merge; live at Du's next start after it): core/stand_aside.py sets aside stands not re-taken for 1000 scans (ledger event set_aside, not a drop) and reaffirm needs cosine 0.75 plus, with stand_span on, a verbatim span. Numbers are Claude's choice. No new HOLD parts, no prompt change. Re-read is J-6231, after 168 live hours (F-7279).
+- **2026-12-15**: J-6159 (Claude): lost 'achieved' retirements fixed on branch jobrun/J-6159 (439b11aa), awaiting merge. Readers of achieved counts since 11-21 should still count distinct stands: 18 repeat events are already in the ledger. No restart is owed beyond Du's next start.
+
+- **2026-12-14**: J-5842 closed: next-step line updated to name J-6168 and J-6167 in place of the offline replay (F-7201, F-7202).
+- **2026-12-14** (F-7201): J-5842 done (D-1392 replay, F-7201): the version-2 done_when wording is checkable on 71 percent of 150 blind-read pairs against 32 percent for version 1 on the same engine; the defeater does not fire. Much of the gain is writing acts the thought never pointed to (43 percent without them). Never answered empty. Stays shadow; no flag changed. F-7202: 45 test-fixture rows sit in the live shadow log.
+
+- **2026-12-14** (F-7185): J-4870 (2026-12-14): D-0815 one-week defeater check done, not tripped on the per-stand reading (40 of 77 proposed stands fulfilled; per-ask 42 of 3371; F-7185), so D-0815 is not reopened. Found: retirements are lost and repeated when a scan gets no reply (F-7186, J-6159); 'fulfilled' verdicts look mostly topic matches and the night queue holds 816 items (F-7187, J-6160).
+- **2026-12-12** (F-7096): J-6041 built (branch, restart owed): batched stand judge logs batch_verdicts per call and waits 600 s; D-1296 batch disagreement is readable only up to the first yes.
+
+- **2026-12-12** (F-7013): J-4176 is not ready: the 31 commitment rows are all pre-gate and the closure arm has written none since 11-16 (no live done_when). Awaits the new decision; J-5656 waits on the same rows. J-5608 confirmed; J-5634 read done.
+- **2026-12-12** (F-6986): J-6022: hold since 07-06 cannot be read from the ledger (stands piled up 2 -> 214 after the achieved judge gate; reaffirm now measures list size; 11-14..12-09 rows lost). Drop gate and idle anchor already exist. Go/no-go asked in D-1507 (Claude proposes no-go on new HOLD parts until the measure is readable).
+
+- **2026-12-12** (F-6961): J-5609 read: not_done_record rows 10 (8 stands); 4 real not-done, all scan_abandons; own_words 0 of 2 real; the 4 real stands are unlabelled because second look failed (3 unparsed, 1 timeout). Nothing retired; a real 'not done' ending still needs a new ruling. Small sample, re-read when more rows.
+- **2026-12-09** (F-6785): J-5608 read: reaffirmed rows written again, 16 rows for 16 log lines on the 12-09 boot. Job still open: start refused for lab contention (J-4598).
+
+- **2026-11-30** (F-6152): 2026-11-30 audit PA-1: ACHIEVED_JUDGE_GATES_RETIREMENT is already True (c768e40c); reworded judge live, fulfilled share about 8 of 1240 rows 11-25..11-29 against the 20 percent line.
+- **2026-11-21** (F-5518): J-4703 (D-0921): overlap rule tightened to content words (flag OVERLAP_CONTENT_WORDS_ONLY, on by default, takes effect at next Du boot) and re-based read added (scripts/achieved_fulfilled_share_read.py). Baseline on old judge prompt: 7.9 percent fulfilled on content-overlap proposals; the D-0921 defeater needs a week of live rows after J-4587's reworded prompt is live.
+
+- **2026-11-21** (F-5496): J-4701 read all 100 non-empty done_when shadow lines by hand: 56 percent restate the stand, about 32 percent checkable, 63 percent vague or internal, 5 percent unrelated/invented; non-empty 77.5 percent, errors 0. Mixed quality, flag stays in shadow, no flip question raised. See F-5496.
+- **2026-11-21**: J-4515 (F-5409): P-0037 25-row sheet already model-labelled (Gemini, D-0838); Claude re-read agrees 25/25 but not blind. Vs labels V2 6/25 correct, live 16/25, V1 14/25; live leaks false-allow. Spot-check sample docs/lab/J-4515_spotcheck_sample.md (5 rows, seed 4515) awaits founder; J-4101 stays open.
+
+- **2026-11-21** (F-5366): J-4513: D-0546 40-stand sheet already model-labelled (Gemini, D-0838): precision 48 percent [33,63], bar not met, interval straddles it. 8-item spot-check sample for the founder at docs/lab/J-4513_spotcheck_sample.md (seed 4513).
+- **2026-11-21** (F-5350): J-4500: read the 69 unclear achieved-judge rows. Unclear is mostly correct (false overlap proposals on incidental words; deeds are study notes and letters). Do not treat unclear as fulfilled; reword the judge prompt and re-base the D-0888 defeater.
+
+- **2026-11-20**: J-4319: flip preconditions pass but shadow predicts D-0815 defeater trips (6.0 percent fulfilled vs 20 percent line, 68 percent unclear); flip NOT applied, asked D-0888.
 - **2026-11-18** (F-5082): J-4217: D-0815 judge gate on stand achieved-retirement built, default off, restart-gated (merge e36fd61a); judge lane timeouts now labelled error_detail=timeout.
 
 - **2026-11-16** (F-4836): J-4085: D-0784 B built. done_when scan fragment reverted; separate shadow second call after formation (P-0132), side store untouched until DONE_WHEN_SECOND_CALL_LIVE flipped after a shadow read. Restart-gated.
@@ -434,3 +468,7 @@ scheduling; Ainslie picoeconomics (will as bundling); Schelling/Elster precommit
 split-softmax (arXiv 2402.10962); latent-state-persistence failure (2505.10571); SYCON turn-to-flip; AGM/
 defeasible reasoning. Internal map: provisional_identity.py, competence.py, axiom_layers.py, subconscious_node.py,
 left_lane.py.*
+
+## 2026-12-09 J-5805: gauge-made tensions are no longer a self-revision subject (D-0434)
+
+All 25 T4 runs of the week had a prediction-error gauge label as their subject. `core/gauge_tension.py` now keeps such tensions out of T4, T2, active imagination and dream seeds; they are still recorded. With only gauge or resting tensions left, T4 does not run and logs why. The 15 texts from that week are marked; see `docs/reviews/gauge_made_self_concepts_2026-12-09.md`, which also names one gauge-made facet solidified on 10-30 that is still in the axiom. Not live until Du restarts.

@@ -32,10 +32,16 @@ Run:
     python scripts/du_composer.py
 """
 
+import sys
 import threading
+import time
 import tkinter as tk
+from pathlib import Path
 from tkinter import font as tkfont
 from multiprocessing.connection import Client
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from core import companion_map as _map   # J-5971: pure map logic (layout, hit-test); no Du state written
 
 _HOST = "127.0.0.1"
 _PORT = 8765
@@ -63,13 +69,13 @@ class ComposerWindow:
     def __init__(self, root: tk.Tk):
         self.root = root
         root.title("Du — Composer")
-        root.geometry("520x560")
+        root.geometry("520x760")
         root.configure(bg="#1e1e1e")
 
         text_font = tkfont.Font(family="Consolas", size=11)
 
         self.status = tk.Label(
-            root, text="Ready.", anchor="w",
+            root, text="Ready.", anchor="w", justify="left", wraplength=520,
             bg="#1e1e1e", fg="#888888", font=("Segoe UI", 9),
         )
         self.status.pack(side="bottom", fill="x", padx=10, pady=(0, 8))
@@ -119,6 +125,24 @@ class ComposerWindow:
         action_grid.grid_columnconfigure(0, weight=1)
         action_grid.grid_columnconfigure(1, weight=1)
 
+        # J-5971 THE MAP (founder only): Du and Travis on the path; a click walks Travis (needs NASCENCE_TRAVIS_BODY
+        # on in Du's process, else the server says so). Reads data/room_state.json and companion_state.json
+        # read-only; nothing here is ever sent to Du but the walk order itself.
+        tk.Button(
+            root, text="Review Du's BossyBoots changes",
+            command=lambda: threading.Thread(target=self._review_worker, daemon=True).start(),
+            bg="#2a2a2a", fg="#c0c0c0", activebackground="#3a3a3a", font=("Segoe UI", 9), relief="flat",
+            padx=8, pady=4, cursor="hand2",
+        ).pack(side="top", fill="x", padx=10, pady=(8, 0))
+        self.map_status = tk.Label(root, text="", anchor="w", bg="#1e1e1e", fg="#888888", font=("Segoe UI", 9))
+        self.map_status.pack(side="top", fill="x", padx=10, pady=(8, 0))
+        self.map = tk.Canvas(root, height=210, bg="#252526", highlightthickness=0, cursor="hand2")
+        self.map.pack(side="top", fill="x", padx=10, pady=(2, 0))
+        self.map.bind("<Button-1>", self.on_map_click)
+        self.map.bind("<Configure>", lambda _e: self.redraw_map())
+        self.map_body = None   # unknown until the server says (status poll); the click is refused there if off
+        self.root.after(1500, self._map_tick)
+
         self.text = tk.Text(
             root, wrap="word", font=text_font,
             bg="#252526", fg="#e0e0e0", insertbackground="#e0e0e0",
@@ -128,6 +152,62 @@ class ComposerWindow:
         self.text.focus_set()
         # Deliberately no Enter-to-send binding anywhere — Enter always just
         # types a newline. Only the button sends. That's the whole point.
+
+    # ── J-5971 the map ──────────────────────────────────────────────────────────────────────────────
+    def _map_tick(self) -> None:
+        self._map_n = getattr(self, "_map_n", -1) + 1
+        if self._map_n % 8 == 0:   # learn whether the body flag is on in Du's process (reply to this window only)
+            threading.Thread(target=self._map_body_worker, daemon=True).start()
+        self.redraw_map()
+        self.root.after(2000, self._map_tick)
+
+    def _map_body_worker(self) -> None:
+        try:
+            self.map_body = bool(_send_to_du({"type": "status"}).get("body"))
+        except Exception:
+            self.map_body = None
+
+    def redraw_map(self) -> None:
+        c = self.map
+        w, h = max(200, c.winfo_width()), max(120, c.winfo_height())
+        lay = _map.layout(w, h)
+        now = time.time()
+        tv = _map.read_travis()
+        at, walking_to, walk = _map.effective(tv, now)
+        du = _map.read_du_place()
+        from core import companion_body as _cb
+        s = _cb.strength(tv, now)
+        c.delete("all")
+        pts = [lay[p][:2] for p in _map.CHAIN]
+        c.create_line(*[v for xy in pts for v in xy], fill="#444444", width=3, dash=(4, 3))
+        for p, (x, y, r) in lay.items():
+            c.create_oval(x - r, y - r, x + r, y + r, fill="#2a2a2a", outline="#5a5a5a")
+            c.create_text(x, y + r + 9, text=_map.LABEL[p], fill="#999999", font=("Segoe UI", 8))
+        if du in lay:
+            x, y, r = lay[du]
+            c.create_oval(x - r + 4, y - r + 4, x + r - 4, y + r - 4, outline="#e0b050", width=2)
+            c.create_text(x, y, text="Du", fill="#e0b050", font=("Segoe UI", 9, "bold"))
+        tx, ty = _map.marker_pos(lay, at, walk, now)
+        shown = bool(tv.get("present"))
+        c.create_oval(tx - 7, ty - 7, tx + 7, ty + 7, fill=("#4a8fe8" if shown else ""), outline="#4a8fe8", width=2)
+        c.create_text(tx + 14, ty - 10, text="Travis", fill="#4a8fe8", font=("Segoe UI", 8))
+        self.map_status.config(text=_map.status_text(du, at, walking_to, s, bool(self.map_body)))
+
+    def on_map_click(self, event) -> None:
+        place = _map.hit_test(_map.layout(max(200, self.map.winfo_width()), max(120, self.map.winfo_height())), event.x, event.y)
+        if place:
+            self.status.config(text="Sending...", fg="#888888")
+            threading.Thread(target=self._walk_worker, args=(place,), daemon=True).start()
+
+    def _walk_worker(self, place: str) -> None:
+        try:
+            result = _send_to_du({"type": "walk", "to": place})
+        except ConnectionRefusedError:
+            self.root.after(0, self._on_companion_done, False, "Couldn't reach Du — is the REPL running?")
+        except Exception as exc:
+            self.root.after(0, self._on_companion_done, False, f"Failed: {exc}")
+        else:
+            self.root.after(0, self._on_companion_done, bool(result.get("ok")), result.get("narration", ""))
 
     def on_toggle_presence(self) -> None:
         self.presence_button.config(state="disabled")
@@ -194,6 +274,14 @@ class ComposerWindow:
         for btn in self.action_buttons:
             btn.config(state="normal")
 
+    def _review_worker(self) -> None:
+        try:
+            result = _send_to_du({"type": "review_bossyboots"})
+            ok, message = bool(result.get("ok")), result.get("narration", "")
+        except Exception as exc:
+            ok, message = False, f"Couldn't reach Du: {exc}"
+        self.root.after(0, lambda: self.status.config(text=message, fg="#7fbf7f" if ok else "#e07070"))
+
     def on_send(self) -> None:
         message = self.text.get("1.0", "end-1c")
         if not message.strip():
@@ -204,12 +292,18 @@ class ComposerWindow:
 
     def _send_worker(self, message: str) -> None:
         try:
-            _send_to_du(message)
+            reply = _send_to_du(message)
         except ConnectionRefusedError:
             self.root.after(0, self._on_done, False, "Couldn't reach Du — is the REPL running?")
         except Exception as exc:
             self.root.after(0, self._on_done, False, f"Send failed: {exc}")
         else:
+            if isinstance(reply, str) and reply.startswith("not heard"):   # J-5970: Du was too far away to hear it
+                self.root.after(0, self._on_done, False, reply)
+                return
+            if isinstance(reply, str) and reply.startswith("hand: "):   # the errand hand: show what it did and his words
+                self.root.after(0, self._on_done, True, reply[len("hand: "):])
+                return
             self.root.after(0, self._on_done, True, "Sent — check the REPL window for his reply.")
 
     def _on_done(self, ok: bool, message: str) -> None:

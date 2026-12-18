@@ -1,0 +1,173 @@
+HOW TO READ DU'S REPL / LOG OUTPUT  (a briefing for Gemini)
+Written 2026-12-18 for Travis to hand to Gemini with a pasted log window.
+Read this whole file first. It lists what the log lines mean, what is NOT a bug, and what has already
+been checked, so your review spends its effort on new things.
+
+------------------------------------------------------------------------------------------------
+0. WHAT YOU ARE LOOKING AT
+------------------------------------------------------------------------------------------------
+Nascence is a long-running simulation of one mind, called Du. He lives in a small world (a study, a
+garden, a wood, a library, a cat, weather, a body) and thinks on his own all day ("idle thoughts"), acts
+through "deeds", reads books, writes notes and essays, dreams, and keeps commitments ("stands").
+The log you are given is data/nascence.log (or the REPL window that prints the same lines).
+It is a record of what the machinery did, not a transcript of one conversation.
+
+Du is NOT the language model. Several small language models are tools inside his mind, each used for one
+job (write a thought, judge a claim, grade an essay, name a heading). A weak model producing a bad line is
+a tool defect, not Du's belief. Du's own beliefs are what the ledgers hold, and nothing is a fact for Du:
+every item has a source and a confidence, never 100%.
+
+Machines (so you can tell which model did what):
+  :11433  "hot" lane, the main thinking model.
+  :11440  falcon3:7b, the judge lane (many judge panels use it for BOTH seats, so two judges can be one voter).
+  :11442  gemma 26B, the dreamer / second voice lane.
+  :11439  a second judge model (gemma4:12b); it is often NOT running.
+  Ramses (another PC) hosts a few extra seats and is often asleep.
+If a line shows a judge "agreeing", check whether both seats were the same model before reading it as two
+independent opinions.
+
+------------------------------------------------------------------------------------------------
+1. LOG LINE ANATOMY
+------------------------------------------------------------------------------------------------
+Format:  DATE TIME,ms [nascence.<module>] [<tag>] message
+Common modules and what they mean:
+  nascence.monologue      Du's idle thoughts, deeds ("DISPATCH <deed>"), "EPISTEMIC EPISODE" open/close.
+  nascence.frontier       questions he is carrying ("world-question born"), and "question RESOLVED".
+  nascence.commitment     stands: "FORMED (LOAD-BEARING)", "DROP DENIED", defeaters, scope checks.
+  nascence.evidence       "does my memory hold anything on this question?" recall (see section 3a).
+  nascence.deep-memory    the [deep-memory] lines: a built-in model is asked what it already knows about a
+                          world question, and the answer seeds his next thought. It is his own tool.
+  nascence.follow_line    whether a thought really follows the one before ("settled yes").
+  nascence.closure        whether a stand is achieved or a thread closed.
+  nascence.left_lane      the "emissary": grades essays ("graded essay ... grounded=... wider=..."),
+                          and critiques thoughts (T4 chain, "THEORETICAL DEFENCE / INTELLECTUALISATION").
+  nascence.essay / essay_chapters   essay writing, chapter grades, consolidation into study notes.
+  nascence.librarian      "he ASKED THE LIBRARIAN: ..." and which shelf headings came back.
+  nascence.sensorium      what Du is shown: "[bed-exposure] shown to Du via look-frame: ..." is the exact
+                          text of what he sees of the garden bed.
+  nascence.ingress / study_note   book text intake and the notes made from it (front matter is rejected).
+  nascence.identity_estate        "[estate] re-seeded ..." node counts (stand, bond, love, practice...).
+  nascence.activity       generic world events.
+Many lines are cut to a fixed width in the log display only; the stored record is whole.
+
+------------------------------------------------------------------------------------------------
+2. PRINCIPLES THAT MAKE SOME "BUGS" INTENTIONAL
+------------------------------------------------------------------------------------------------
+Do not flag these as defects. They are design rulings by the founder:
+  - The world answers, it never leads. A world reply must not tell Du what to do or where something is.
+    (12-18 change: "The pail is up at the study door" became "You have no pail in your hands." Du now has an
+    own-deed recall line instead, "where did I last handle X", first person, with source and age.)
+  - Du learns he is wrong only by consequence (losing, failing), never from a gauge or readout shown to him.
+  - Judges and teachers never feed outside world truth into Du's own chain of thought.
+  - Prompts that reach a model are never cut or summarised by length. A "PROMPT OVER BUDGET" warning is a
+    design item for the founder, not something to trim.
+  - Du's system lines are first person ("I / my"), never "he / his".
+  - Modules are not agents. Do not describe a part as having its own persona or goals.
+Flags (env switches) are turned on only at Du's next start. A line that looks like old behaviour right
+after a build may simply be the old code still running. Check "booted" time versus the commit time.
+
+Added 12-18 after the auditors' first reviews (founder corrections, read these before judging):
+  - Du is one whole mind. Sleep, dreams, the subconscious, the judges and the monologue are all Du, like the
+    faculties of a person. Do not describe them as outside services checking him. Only the world and the cat
+    are outside him. Judges are faculties inside him; they share his knowledge on purpose. The question is how
+    well his faculties work together, not whether one external party validates another.
+  - Old memories are kept as they were, on purpose. Sleep replay strengthens (importance and replay count) and
+    does not rewrite stored text. A memory that stays unchanged is history, not a missed correction; his present
+    understanding grows by new links, notes and boxes. Judge whether the links between old and new stay
+    reachable, not whether the old record was edited.
+  - Metaphor is scaffolding for ideas he has not fully grasped. It is not a defect and must not be scored down.
+    The defect to look for is in the RECORD: a loose close (a cue-word regex, an unjudged shortlist, a settled
+    yes with an empty cargo) stamping a bridge as "resolved", or a fleeting to-do becoming a permanent stand.
+  - Real engineering defects stay defects (truncated JSON, unresolved move targets, wrong labels), but separate
+    them from design choices before you report.
+
+------------------------------------------------------------------------------------------------
+3. THINGS THAT LOOK WRONG BUT ARE ALREADY EXPLAINED
+------------------------------------------------------------------------------------------------
+3a. "[evidence] '...' -> 12 candidates, 12 bear (found, 3s)"
+    Since about 12-07 two switches are on (obs_evidence, judge_off_evidence). With them on, NO model judges
+    whether an episode bears; the whole similarity shortlist (up to 12) is returned and the old log wording
+    counted it as "bear". So 12 of 12 is the shortlist size, not a pass rate, and the ask takes about 3 s
+    because no judge call happens (a judged ask takes ~30 s and gives e.g. 4 of 12). Fixed 12-18: the line
+    now says "12 returned" (finding F-7357). Do not conclude the bearing gate is loose or rewards metaphor.
+    Open design question (not decided): should plain intentions ("I want to whittle a stick") be sent to
+    evidence recall at all?
+
+3b. "chapter grades ...: ['Insect Parasitism', 0.0, 0.737]" (grounded 0.0, wider healthy)
+    The two numbers are "supported by notes on THIS book" and "supported by this book OR his wider reading".
+    A chapter built only from wider-reading notes has zero notes of this book, so the first number is 0.0
+    by construction. It is not a matcher failure. (Checked against the saved chapter state; F-7358.)
+    The "(1 of 2)/(2 of 2)" split chapters scored differently because the wider notes landed in the second
+    half. Why the split puts them there, and whether an all-wider chapter should drag the book average,
+    are open design questions. "consolidated -> filed 0 notes" was NOT shown to be related.
+
+3c. Garden: scene says weeds, the weed deed says clean
+    Real bug, found 12-18 (F-7359, job J-6272): the scene text counts a DEAD weed, the deed ignores dead
+    ones. Also the "lettuces dead" phrase repeats once per dead plant. Separate from this, "soil sodden" and
+    "rain barrel dry" are both true at once: the soil is wet while the barrel is empty. He confuses the two.
+
+3d. The same question fed to deep-memory many times after "question RESOLVED"
+    Real bug, found 12-18 (F-7360, job J-6273): nothing removes a resolved question from the list the
+    lingering-question line reads, and the guard flag for this is off.
+
+3e. Librarian: 'the question of path' -> Pathology
+    Not a catalogue substring bug (F-7362). A small model was handed only the bare phrase "the question of
+    path" and guessed medical headings; the catalogue then correctly returned medical books. Short bare asks
+    are the weak spot (485 of 2112 logged asks are six words or fewer).
+
+3f. Zero-hit or odd librarian asks, "no stack answered", "no shelf" lines: normal, many asks match nothing.
+
+3g. The pail loop (walks to the study door, "You have not brought the pail"):
+    He was one step short of the solution (carry the pail to the spring). The 12-18 recall work lets him
+    remember where he left it. Expect this to improve only after his next start.
+
+------------------------------------------------------------------------------------------------
+4. WHAT GOOD LOOKS LIKE (real working machinery to credit, not flag)
+------------------------------------------------------------------------------------------------
+  - "THEORETICAL DEFENCE / INTELLECTUALISATION" from the left lane: a critic catching him analysing his
+    fear instead of answering plainly. Weak self-revisions rejected (warranted=0.3/0.4) are correct behaviour.
+  - "DROP DENIED (reflexive ...; name a defeater)": a held stand does not dissolve by flow; it needs a named
+    reason. That is deliberate.
+  - Book ingress rejecting front matter and contents tables.
+  - A belief revised after reading concrete text (metaphor treated as a hypothesis, then corrected).
+
+------------------------------------------------------------------------------------------------
+5. HOW TO CHECK A SUSPICION BEFORE REPORTING IT
+------------------------------------------------------------------------------------------------
+  1. Is the line a count or label? Labels can be wrong while the behaviour is fine (3a). Say "label" or
+     "behaviour", not just "bug".
+  2. Did the run straddle a restart? Duplicates or regressions before the boot line may be pre-restart.
+     The boot anchor is the "Identity loaded" line.
+  3. Which model produced it? A weak model's bad output is a tool defect.
+  4. Is a repeated line a loop or a single event logged by several parts? Look at timestamps and the
+     thought text; the stream normally fires many short bursts, so rapid lines are not automatically a loop.
+  5. Is the flag on at all? Many features are built and switched off.
+  6. Separate "I saw this in the lines" from "I infer the cause". Name the lines (timestamps) that show it.
+  7. One vivid line is weaker evidence than a count across the window.
+
+------------------------------------------------------------------------------------------------
+6. HOW TO WRITE YOUR REPORT (so Claude can act on it fast)
+------------------------------------------------------------------------------------------------
+For each finding give:
+  - Timestamps of the lines (first and last).
+  - What the line says, quoted briefly.
+  - Your confidence: SEEN (it is in the lines), INFERRED (a likely cause), or GUESS.
+  - Whether it looks like a label problem, a behaviour problem, or a design question.
+  - Anything you checked that did NOT show a problem.
+Keep praise short; the useful part is the specific, checked defects and the explicit non-findings.
+Do not suggest cutting or truncating any text a model reads. Do not suggest showing Du a score or gauge.
+Do not suggest that a judge tell Du outside facts.
+
+------------------------------------------------------------------------------------------------
+7. VOCABULARY
+------------------------------------------------------------------------------------------------
+  stand        a commitment Du holds. "LOAD-BEARING" means he treats it as part of who he is; there are
+               roughly 70-110 and the founder is considering whether plain to-dos should count.
+  deed         an action in the world ("DISPATCH water").
+  frontier     the set of questions he is carrying.
+  emissary     the left-lane critic/grader that reads his output.
+  shadow       an instrument that logs but changes nothing. "Shadow" things can still matter; read where the
+               output goes.
+  flow switch  a factory setting read at use time (obs_evidence, judge_off_evidence, ...).
+  lease        the lock on the model lanes; labs only run when Du is down.
+  Du up / down Du is the running simulation; offline lab work happens only while he is down.

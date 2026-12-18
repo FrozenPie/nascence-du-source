@@ -244,6 +244,16 @@ _WITNESS_STRAIN_WEIGHT   = 0.15
 _WITNESS_BUCKET_MIN_GAP_S = 60.0
 
 
+def _flow_obs_lane2() -> bool:
+    """Factory flow C-209 (lane W3): True when `obs_lane2` is on, so the Lane 2 Witness verdict stays with the observer
+    and adds nothing to world_model_strain. Read at use time (10 s cache in flow_switch). Off on any error."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on("obs_lane2"))
+    except Exception:
+        return False
+
+
 def witness_bucket_value(break_rate_24h) -> float | None:
     """Pure: what a Witness break_rate_24h WOULD add to world_model_strain at the current weight.
     Shared by the live read (_compute_field, gated by LANE2_LIVE) and the would-ride shadow log
@@ -478,6 +488,36 @@ def _shadow_age_weight(age_secs: float, legacy_weight: float) -> float:
     return legacy_weight
 
 
+def _live_clock_on_load(updated_ts) -> None:
+    """D-1150: record the stop between the last save and now (see core/live_clock.py). Never raises."""
+    try:
+        from .schema import DU_LIVE_CLOCK_ON
+        if DU_LIVE_CLOCK_ON:
+            from . import live_clock
+            live_clock.record_stop_on_load(float(updated_ts or 0.0))
+    except Exception:
+        pass
+
+
+def _live_intervals() -> list:
+    """D-1150: the down intervals to remove from event age, [] when the flag is off."""
+    try:
+        from .schema import DU_LIVE_CLOCK_ON
+        if DU_LIVE_CLOCK_ON:
+            from . import live_clock
+            return live_clock.load_intervals()
+    except Exception:
+        pass
+    return []
+
+
+def _live_age(ts: float, now: float, intervals: list) -> float:
+    if not intervals:
+        return max(0.0, now - ts)
+    from . import live_clock
+    return live_clock.live_age(ts, now, intervals)
+
+
 def _saturate(raw: float, k: float = _SAT_K) -> float:
     """Soft-knee map raw>=0 into [0,1). First evidence matters most."""
     r = max(0.0, float(raw))
@@ -577,6 +617,7 @@ class ClimateEngine:
                 refractory_secs  = float(d.get("refractory_secs", _REFRACTORY_SECS)),
             )
             self._ip_chronic = float(blob.get("ip_chronic", 0.0) or 0.0)
+            _live_clock_on_load(blob.get("updated", 0.0))
             logger.info("[climate] restored field + dissonance (value=%.3f)", self.dissonance.value)
         except Exception as exc:
             logger.debug("[climate] load failed (non-fatal, fresh start): %s", exc)
@@ -667,9 +708,10 @@ class ClimateEngine:
         strain_num = strain_den = 0.0
         try:
             rows = memory_store.get_shadow_events(limit=200, unresolved_only=True)
+            _down = _live_intervals()   # D-1150: Du-live age, a stop is not a quiet
             for r in rows:
                 ts  = float(r["timestamp"])
-                age = max(0.0, now - ts)
+                age = _live_age(ts, now, _down)
                 w   = 0.5 ** (age / _ACTIVATION_HALFLIFE_SECS)
                 shadow_score_legacy += w          # 6 h weight: what the D-0332 re-knee view is sized on
                 shadow_score += _shadow_age_weight(age, w)   # D-0363 (B): live shadow_activation's own decay
@@ -812,7 +854,7 @@ class ClimateEngine:
         # (fail-safe small, per _trailing_break_rate_baseline's own docstring).
         try:
             from core import lane2 as _l2_wms
-            if _l2_wms.LANE2_LIVE:
+            if _l2_wms.LANE2_LIVE and not _flow_obs_lane2():   # C-209 (W3): under obs_lane2 the bucket does not read the Witness verdict
                 if now - self._witness_bucket["ts"] >= _WITNESS_BUCKET_MIN_GAP_S:
                     from core import coupling_rides as _cpl_wms
                     _w = _cpl_wms.read("climate tick", "witness",

@@ -1,6 +1,14 @@
 # Mineness self-voice centroid authorship signal (shadow only)
 
-**Status:** STAGED (design only, 2026-11-18). Nothing built. Source job J-4372, from J-4104; founder chose option A in chat 2026-11-18 (stage the design, shadow only, keep `_READBACK_TAU` 0.62 live until it reads).
+**Status:** DESIGNED (design only, 2026-11-18). Nothing built. Source job J-4372, from J-4104; founder chose option A in chat 2026-11-18 (stage the design, shadow only, keep `_READBACK_TAU` 0.62 live until it reads).
+
+```plan-state
+stage: designed
+phase: design only; replay lab not run
+verified: 2026-12-12
+next: J-5279 replay lab (CPU embeddings on a DB copy, no model calls; Du-down only preferred), then shadow fields in core/mineness.py, then a 14 Du-up-day read (F-6158)
+```
+
 
 ## Why
 `core/mineness.py` computes `error = 1 - max(sim_to_recent_groove(8), sim_to_basin)`. It is a recency/groove-proximity score, not an authorship test. F-4863 (`docs/lab/J-3701_authorship.py`, output `docs/lab/J-3701_data/authorship_out.txt`, 300 pairs): the identical vector scored as SELF, SELF_PAST or OTHER gives max diff 0.000000; his own Aug thoughts score 0.535 (17% felt_mine) against 0.536 for a topic-matched library passage (paired diff +0.0004), while a contemporary Nov thought scores 0.259. So `authorship` is only a label from `seed_kind`, and his own old voice reads as foreign as library text. The floor drop Jul->Oct is mostly groove tightening (86-92%).
@@ -25,3 +33,16 @@ Keep `arrival_note` at `_READBACK_TAU` 0.62 live until the shadow read. **Defeat
 
 ## Build jobs (to spawn on go)
 1. Replay lab on held-out Aug thoughts (Du-down ok, needs fragment DB copy). 2. Shadow fields in `core/mineness.py` (restart-gated). 3. Read job after 14 Du-up days.
+
+## Current State — verified 2026-12-12
+
+- **2026-12-12** (F-6844): J-6070: shadow fields built (core/mineness_voice.py, commit 12eb1ba8, branch w8-web-and-mineness; record only, loads at Du's next start after merge). 30-day k=1 centroids, in memory, no npz. Read is J-6119, gated 14 voice_epoch days.
+- **2026-12-09** (F-6844): J-5279 replay run 2026-12-09: PASS, voice_sim AUC 0.87, margin 0.94 (F-6844). Next: shadow-fields build (restart-gated), then 14 Du-up-day read.
+
+- **2026-12-08** (F-6630): Harness built and merged: docs/lab/J-5279_voice_replay.py (5a979dda), synthetic --selftest passes; NOT run on real data (Du up, lab block kept). Remaining, Du down: backup data/memory/nascence.db (mode=ro source) to a scratch copy; run with --db copy --shadow data/mineness_shadow.jsonl --out docs/lab/J-5279_data; write report + finding; follow-up jobs per briefing, judging voice_sim and lib_only beside voice_margin (F-6630). No model and no core import, so lab_env isolate is not needed.
+### What we have
+- Design only; checked 2026-11-20: no `voice_sim` field in core/mineness.py. Evidence base is F-4863 (docs/lab/J-3701_data/authorship_out.txt). `_READBACK_TAU` 0.62 stays live.
+### What we need
+- Replay lab on held-out Aug thoughts (needs fragment DB copy, Du-down ok), then shadow fields (restart-gated), then a read after 14 Du-up days.
+### What we're doing next
+- Replay lab first; defeater is no SELF_PAST vs library separation in `voice_margin` after 14 Du-up days.

@@ -81,6 +81,8 @@ try:
     br = st["bar_result"]
     check("tracks_intent bar is read (MEETS/BELOW), refs and supported are UNREAD",
           br["tracks_intent"] in ("MEETS", "BELOW") and br["refs_earlier"].startswith("UNREAD") and br["attrib_supported_given_attributes"].startswith("UNREAD"))
+    check("refs bar is RETIRED, citing D-1533, and the rulings are still counted",
+          br["refs_earlier"].startswith("UNREAD (RETIRED") and "D-1533" in br["refs_earlier"] and r_["n"] == 9)
     check("raw comparison kept in bar_raw", set(st["bar_raw"]) == set(br) and all(v in ("MEETS", "BELOW") for v in st["bar_raw"].values()))
     v = st["verdict"]
     check("verdict is no longer the blanket line", "BELOW BAR / PARTIAL" not in v and "MEETS BAR" not in v)
@@ -119,8 +121,9 @@ try:
     v4log = tmp / "v4.jsonl"
     v4log.write_text("\n".join(json.dumps(dict(v4row(f"q{i}", [(True, True)]))) for i in range(9)), encoding="utf-8")
     st4 = S.status(v4log, prompt_v=S.PROMPT_V4, conv_path=conv)
-    check("v4 status: supported bar UNREAD with the v4-not-validated reason",
-          "v4 not yet validated" in st4["bar_result"]["attrib_supported_given_attributes"])
+    r4 = st4["bar_result"]["attrib_supported_given_attributes"]
+    check("v4 status: supported bar UNREAD and RETIRED, citing D-0519 option B and F-6452",
+          r4.startswith("UNREAD (RETIRED") and "D-0519 option B" in r4 and "F-6452" in r4)
 
     # ---- a COPY of the live log (if readable) must not break and must agree with an independent recount
     live = pathlib.Path("C:/Nascence/data/social_cognition_shadow.jsonl")

@@ -55,13 +55,23 @@ def kappa(pairs: list) -> float:
     return float("nan") if pe == 1 else (po - pe) / (1 - pe)
 
 
-def load(prefix: str = "replay_single"):
+def contested_gids(second: str) -> set:
+    """Pairs where gold_labels.json and the second label file disagree on A vs non-A (J-3717)."""
+    a = json.load(open(DATA / "gold_labels.json", encoding="utf-8"))["labels"]
+    b = json.load(open(DATA / second, encoding="utf-8"))["labels"]
+    return {g for g in a if g in b and (a[g]["label"] == "A") != (b[g]["label"] == "A")}
+
+
+def load(prefix: str = "replay_single", labels: str = "gold_labels.json", drop_contested: str = ""):
     gold = {}
     for l in open(DATA / "gold_pairs.jsonl", encoding="utf-8"):
         r = json.loads(l)
         gold[r["gid"]] = r
-    labs = json.load(open(DATA / "gold_labels.json", encoding="utf-8"))["labels"]
-    for g, r in gold.items():
+    labs = json.load(open(DATA / labels, encoding="utf-8"))["labels"]
+    if drop_contested:
+        for g in contested_gids(drop_contested):
+            gold.pop(g, None)
+    for g, r in list(gold.items()):
         r["gold"], r["unsure"] = labs[g]["label"], labs[g]["unsure"]
     res = defaultdict(dict)       # variant -> gid -> row (last non-excluded wins)
     for p in sorted(DATA.glob(f"{prefix}*.jsonl")):
@@ -133,8 +143,16 @@ def score(gold: dict, res: dict) -> str:
 
 
 def main() -> int:
-    prefix = sys.argv[1] if len(sys.argv) > 1 else "replay_single"      # replay_single (gemma4:12b alone) | replay_results (panel)
-    gold, res = load(prefix)
+    # usage: [prefix] [--labels FILE] [--drop-contested FILE]   (J-3717: second label set, contested pairs)
+    args = sys.argv[1:]
+    labels, drop = "gold_labels.json", ""
+    if "--labels" in args:
+        i = args.index("--labels"); labels = args[i + 1]; del args[i:i + 2]
+    if "--drop-contested" in args:
+        i = args.index("--drop-contested"); drop = args[i + 1]; del args[i:i + 2]
+    prefix = args[0] if args else "replay_single"      # replay_single (gemma4:12b alone) | replay_results (panel)
+    gold, res = load(prefix, labels, drop)
+    print(f"labels: {labels}; contested dropped vs: {drop or 'no'}")
     print(f"source files: {prefix}*.jsonl")
     print(f"gold {len(gold)} pairs: {dict(Counter(r['gold'] for r in gold.values()))}; "
           f"by source {dict(Counter((r['source'], r['gold']) for r in gold.values()))}")

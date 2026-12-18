@@ -512,7 +512,7 @@ def advance(now: float, dt: float) -> None:
         dry = (0.06 if fire == "burning" else 0.02 if fire == "embers" else 0.0) * days * 4
         wet = days * (0.04 + (0.03 if raining else 0.0) + (0.04 if st["window_open"] and raining else 0.0)) * (1.5 if phase == "night" else 1.0)
         st["damp"] = round(max(0.0, min(1.0, st["damp"] + wet - dry)), 3)
-        st["dust"] = round(min(1.0, st["dust"] + days * 0.03), 3)
+        st["dust"] = round(min(1.0, st["dust"] + days * 0.03), 9)
         # CONDENSATION / FROST on the glass: cold clear dawns; the fire and an open window clear it
         try:
             from core import thermal as _th
@@ -581,6 +581,12 @@ def advance(now: float, dt: float) -> None:
 
 
 # ── what the channels read ───────────────────────────────────────────────────────────────────────
+# cat_hole Phase 1 (J-4877, D-0991): leak through the gap under the cupboard when the door is shut. GUESSES, kept for
+# the first shadow read (docs/staged/cat_hole.md section 4); applied only when life_flags.json cat_hole_live is true.
+GAP_DRAUGHT_BASE = 0.015
+GAP_DRAUGHT_WINDY = 0.015
+
+
 def draught() -> float:
     """Thermal: an open door or window in the wind costs warmth."""
     try:
@@ -592,6 +598,11 @@ def draught() -> float:
             d += 0.08 + (0.06 if windy else 0.0)
         if st["window_open"]:
             d += 0.05 + (0.05 if windy else 0.0)
+        try:   # cat_hole (J-4877): 0.0 unless cat_hole_live; a shadow row otherwise
+            from core import cat_hole as _ch
+            d += _ch.draught_extra(bool(st["door_open"]), windy)
+        except Exception:
+            pass
         return d
     except profile.NonLiveWriteError:
         # J-0772: same shape as can_read()/can_write() above (J-0752) -- this function's own _st()
@@ -648,7 +659,7 @@ def _read_light_gate() -> str:
                 # twice willed "fetch the candles from the box" — which dispatch read as the carrier's BOX at the
                 # garden gate ('collect') and staged there. Same fact, the study's own nouns, no collision. Not a
                 # hint: it says where the room's things are, not what to do.
-                return "It is too dark to read; the lamp is dry. There are candles on the east shelf, and the match tin on the mantel."
+                return "It is too dark to read; the lamp is dry."
             return "It is too dark to read, and there is nothing left to light."
         return "It is too dark out here to read the page."
     except profile.NonLiveWriteError:
@@ -680,6 +691,8 @@ def book_gate_lack() -> str:
             return ""
         if _where() == "study" and place == "desk":
             return ""
+        if _where() != "study":
+            return "The book is not here."
         return ("The book is on your desk in the study." if place == "desk"
                 else "The book is on the shelf in the study.")
     except profile.NonLiveWriteError:
@@ -1122,12 +1135,12 @@ def act(action: str, what: str = "", family: str = "") -> str | None:
         if family in (None, "", "wear") and _wills_study(t, "coat_on"):
             if st.get("coat_on_line"):
                 if here != "garden":
-                    return "The coat is out on the line in the garden."
+                    return "The coat is not here."
                 st["coat_on_line"] = False; st["items"]["coat"]["place"] = "study"
                 if float(st.get("coat_wet", 0)) > 0.3:
                     return "You take the coat off the line — still damp through at the seams — and pull it on anyway."
             elif here != "study" and not st["items"]["coat"].get("carried"):
-                return "The coat is on its hook in the study."
+                return "The coat is not here."
             st["coat_on"] = True; _log(_LEDGER, {"deed": "coat_on"}); return "You take the coat from the hook and pull it on; the collar is cold against your neck, then not."
         if family in (None, "", "wear") and _wills_study(t, "coat_off"):
             st["coat_on"] = False; st["items"]["coat"]["place"] = here
@@ -1189,15 +1202,15 @@ def act(action: str, what: str = "", family: str = "") -> str | None:
         # "lantern" for the judge; the hands are distinct: the lantern is the light he takes OUT.
         if family in (None, "", "lamp") and _wills_study(t, "lantern_light"):
             if st.get("lantern_lit"): return "The lantern is already lit."
-            if not _need_here(st, "lantern"): return "The lantern is not to hand; it hangs by the study door."
+            if not _need_here(st, "lantern"): return "The lantern is not to hand."
             # The tin FIRST (2026-09-04, J-0540 / F-0733): with matches 0 the oil line told him he struck a match
             # he does not have. Both facts, truthfully, when both hold.
             if st.get("matches", 0) <= 0:
                 if float(st.get("lantern_oil", 0)) <= 0.03:
-                    return "You reach for the match tin — empty. And the lantern is dry besides; it wants oil from the can, and a light."
+                    return "You reach for the match tin — empty. And the lantern is dry besides; it wants oil, and a light."
                 return "You shake the match tin — empty. There is no way to light it."
             if float(st.get("lantern_oil", 0)) <= 0.03:
-                return "You open the little door and strike a match — the wick catches and dies. The lantern is dry; it wants oil from the can."
+                return "You open the little door and strike a match — the wick catches and dies. The lantern is dry."
             st["matches"] -= 1; st["lantern_lit"] = True; _log(_LEDGER, {"deed": "lantern_lit"})
             return _graded("lamp", "You strike a match inside the lantern's door and the wick takes; the glass warms and a small square of light stands in your hand, ready to go where you go.", here)
         if family in (None, "", "lamp") and _wills_study(t, "lantern_blowout"):
@@ -1302,15 +1315,15 @@ def act(action: str, what: str = "", family: str = "") -> str | None:
         if family in (None, "", "tea") and _wills_study(t, "kettle_on"):
             _cross("at_the_hearth")
             from core import sensorium as _s
-            if st["water"] < 0.15: return "You lift the kettle — light, empty. The pail is empty too. It wants filling at the barrel."
+            if st["water"] < 0.15: return "You lift the kettle — light, empty. The pail is empty too."
             if _s.state.get("fire") != "burning": return "You set the kettle on the hob, but the grate is cold under it. It wants a fire."
             if st.get("kettle_on_ts"): return "The kettle is on already" + (" and boiled." if st["kettle_boiled"] else "; not yet singing.")
             st["water"] = max(0.0, st["water"] - 0.2); st["kettle_on_ts"] = now; st["kettle_boiled"] = False
             _log(_LEDGER, {"deed": "kettle_on"}); return "You fill the kettle from the pail and set it on the fire. It ticks as it warms; it will be a while."
         if family in (None, "", "tea") and _wills_study(t, "make_tea"):
-            if not st.get("kettle_on_ts"): return "The kettle is not on. Water first, then the fire, then the pot."
+            if not st.get("kettle_on_ts"): return "The kettle is not on."
             if not st["kettle_boiled"]: return "The kettle has not boiled yet; it is only beginning to murmur."
-            if st.get("dirty_pot"): return "The pot is still full of yesterday's leaves, gone sour. It wants washing out first."
+            if st.get("dirty_pot"): return "The pot is still full of yesterday's leaves, gone sour."
             from core import sensorium as _s
             picked = (_s.state.get("garden") or {}).get("picked", {})
             try:
@@ -1338,7 +1351,7 @@ def act(action: str, what: str = "", family: str = "") -> str | None:
         if family in (None, "", "tea") and st.get("pot") and _wills_study(t, "drink_tea"):
             p = st["pot"]
             if p["cups"] <= 0: st["pot"] = None; return "The pot is empty; you tip the dregs into the basin."
-            if st.get("dirty_cups", 0) >= 2: return "Both cups are dirty, standing in the basin. You would have to wash one."
+            if st.get("dirty_cups", 0) >= 2: return "Both cups are dirty, standing in the basin."
             p["cups"] -= 1; st["cup"] = {"what": p["what"], "temp": p["temp"]}; st["dirty_cups"] = st.get("dirty_cups", 0) + 1
             st["warm_drink_until"] = now + 25 * 60 if p["temp"] > 0.4 else st.get("warm_drink_until", 0)
             _log(_LEDGER, {"deed": "drink_tea", "what": p["what"], "hot": p["temp"] > 0.4})
@@ -1442,7 +1455,7 @@ def fill_pail_at_barrel() -> str:
         from core import garden as _g
         g = _g._load()
         if not _need_here(st, "water_pail") and not st["items"]["water_pail"].get("carried"):
-            return "The pail is up at the study door."
+            return "You have no pail in your hands."   # 12-18: says what he lacks, never where the pail is (world answers, never leads)
         b = float(g.get("barrel", 0))
         if b < 0.1:
             return "You hold the pail under the barrel's tap — a trickle, then nothing. It is dry."
@@ -1540,7 +1553,7 @@ def take(txt: str = "") -> str:
         if it.get("carried"):
             return f"You already have {it['name'].split(',')[0]} in hand."
         if not _need_here(st, key):
-            return f"{it['name'].split(',')[0].capitalize()} is not here; it is in the {it.get('place')}."
+            return f"{it['name'].split(',')[0].capitalize()} is not here."   # 12-18: no longer names where it is; he goes by what he remembers
         it["carried"] = True
         it.setdefault("history", []).append({"ts": time.time(), "event": f"picked_up_by_du_at_{here}"})
         _log(_LEDGER, {"deed": "take", "item": key, "place": here})
@@ -1608,7 +1621,7 @@ def take_book(txt: str = "") -> str:
         if prev == "with_him":
             return f"You already have '{title}' with you."
         if here != "study":
-            return f"'{title}' is {_where_book(prev)}."
+            return f"'{title}' is not here."
         bp[key] = "with_him"; it["carried"] = True; st["book_last_taken"] = key
         it.setdefault("history", []).append({"ts": time.time(), "event": f"taken_by_du_from_{prev}"})
         _log(_LEDGER, {"deed": "take_book", "item": key, "title": title, "from": prev, "place": here})
@@ -1644,12 +1657,12 @@ def put_book(txt: str = "") -> str:
                 return ""
             title = _book_display(it.get("title") or key)
             if bp.get(key) != "with_him":
-                return f"'{title}' is not in your hand; it is {_where_book(bp.get(key))}."
+                return f"'{title}' is not in your hand" + (f"; it is {_where_book(bp.get(key))}." if here == "study" else ".")
         else:
             if not carried:
                 cur_it = st["items"].get(cur) if cur else None
                 if cur_it:
-                    return f"There is no book in your hand; '{_book_display(cur_it.get('title') or cur)}' lies on the desk in the study."
+                    return "There is no book in your hand." if here != "study" else f"There is no book in your hand; '{_book_display(cur_it.get('title') or cur)}' lies on the desk in the study."
                 return "There is no book in your hand."
             key = st.get("book_last_taken") if st.get("book_last_taken") in carried else carried[-1]
             it = st["items"][key]
@@ -1731,7 +1744,8 @@ def _look_books(st: dict, t: str) -> str:
             bits.append(f"'{ct}' " + ("lies on the desk, open at your place" if bp[cur] == "desk" else "is with you"))
         others = [k for k in order if bp.get(k) == "with_him" and k != cur]
         if others:
-            bits.append("with you too: " + ", ".join(f"'{_book_display(items[k].get('title') or k)}'" for k in others[:3]))
+            from core import count_limits as _cl   # D-1389..D-1391 (switch count_limits_off)
+            bits.append("with you too: " + ", ".join(f"'{_book_display(items[k].get('title') or k)}'" for k in _cl.first(others, 3, "study.books_with_you")))
         return ("You look for the book: " + "; ".join(bits) + ".") if bits else ""
     return ""
 
@@ -1797,7 +1811,7 @@ def draw_ash_pan(txt: str = "") -> str:
         if not _need_here(st, "ash_pan"):
             return "The ash pan is not to hand."
         if st.get("ash_bucket_full"):
-            return "The bucket is already full of ash; it wants tipping on the garden before the pan will go into it."
+            return "The bucket is already full of ash; the pan will not go into it."
         if not _need_here(st, "ash_bucket"):
             return "You would need the ash bucket to tip the pan into."
         have = float(st.get("ash", 0) or 0)
@@ -1868,7 +1882,7 @@ def kettle_ready() -> str:
     try:
         st = _st()
         if st["water"] < 0.15:
-            return "You lift the kettle — light, empty. There is no water in the pail either. It wants filling at the barrel."
+            return "You lift the kettle — light, empty. There is no water in the pail either."
         st["water"] = max(0.0, st["water"] - 0.25)
         return ""
     except profile.NonLiveWriteError:

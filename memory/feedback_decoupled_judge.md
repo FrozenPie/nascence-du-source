@@ -5,6 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 012323c4-3fb7-4445-b78f-150a4e0a1404
+  modified: 2026-12-01T03:08:46.117Z
 ---
 
 **THE DECOUPLED JUDGE** — the single design principle that has survived every auditor round of the
@@ -26,6 +27,8 @@ self-evaluation."*
 **Why:** a generator that grades itself optimises the GRADE, not the goal (Goodhart). It learns to ask easy
 questions / restate instead of integrate / echo-suppress everything / call survival importance. Self-evaluation
 is the master failure mode — deeper and more reliable than any particular metric the project has tried.
+
+**Scope ruled 2026-12-01 (D-1180, Travis, option a):** NOT required for reading Du's intent from his words/thoughts (deed reading, conversation actions): same family may read, Travis's labels test the reader offline. It was never a founder rule; it stays my heuristic for self-scored metrics. Do not cite it as "your rule" to Travis.
 
 **How to apply:** every subsystem must be evaluated by **something other than itself.** When designing OR
 auditing any Nascence organ, ask: *who grades this, and is it the same thing that produced it?* If yes, that's

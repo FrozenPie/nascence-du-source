@@ -8,12 +8,14 @@ must not touch. Run from the worktree:  python scripts/stand_deed_link_test.py  
 """
 import asyncio
 import json
+import os
 import sqlite3
 import sys
 import tempfile
 import time
 from pathlib import Path
 
+os.environ["NASCENCE_DREAMER_ENGINE"] = "gemma"    # before any core import: the model label is read at import
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -106,6 +108,7 @@ con.close()
 with open(cl._LEDGER, "w", encoding="utf-8") as f:
     for e in ({"event": "formed", "ts": HELD, "id": "s1", "statement": STAND["statement"]},
               {"event": "drop_denied", "ts": NOW - 900, "id": "s1", "why": "", "kind": "reflexive"},    # no named pull
+              {"event": "drop_denied", "ts": NOW - 850, "id": "s1", "why": "defeater"},                # J-4449: a bare tag
               {"event": "reaffirmed", "ts": NOW - 800, "id": "s1", "n": 1},                            # not a choice
               {"event": "drop_denied_judge", "ts": NOW - 300, "id": "s1",
                "why": "the garden needs tending more than a letter does"},
@@ -119,8 +122,8 @@ async def drain():
 
 
 async def main():
-    # ---- 1. flag OFF (rollback state): nothing happens at all. J-4448: shipped default is now True.
-    check("flag ships True (J-4448 shadow on)", dl.STAND_DEED_LINK_SHADOW is True)
+    # ---- 1. flag OFF (ships ON since D-1536, J-6218): nothing happens at all.
+    check("flag ships True (J-6218, D-1536 resume)", dl.STAND_DEED_LINK_SHADOW is True)
     dl.STAND_DEED_LINK_SHADOW = False
     reset_state()
     launched = dl.attempt_deed_link_shadow([dict(STAND)], "c1")
@@ -138,7 +141,7 @@ async def main():
     check("off: scan returns as before, no deed-link log, no model call",
           r == {"new_commitment": None, "dissolutions": []} and not dl._LOG.exists() and not CALLS)
 
-    # ---- 2. flag ON, direct: up to 3 candidates, newest first, judged one by one on judge_mixtral
+    # ---- 2. flag ON, direct: up to 3 candidates, newest first, judged one by one on judge_deed_link
     dl.STAND_DEED_LINK_SHADOW = True
     reset_state()
     check("on: a batch is launched", dl.attempt_deed_link_shadow([dict(STAND)], "c2") is True)
@@ -157,14 +160,16 @@ async def main():
           and sum(x["candidate_type"] == "choice" for x in rs) == 1)
     check("choice row names its competing demand", rs[0]["competing_demand"].startswith("the garden needs tending"))
     check("verdicts parsed, lane+model recorded",
-          all(x["verdict"] == "linked" and x["error"] is None and x["lane"] == "judge_mixtral"
-              and x["model"] == "mixtral:8x7b" for x in rs))
+          all(x["verdict"] == "linked" and x["error"] is None and x["lane"] == "judge_deed_link"
+              and x["model"] == "gemma-4-26b-a4b" for x in rs))
     check("overlap_fired logged for deeds (letter fires the overlap rule), None for the choice",
           rs[0]["overlap_fired"] is None and rs[1]["overlap_fired"] is True)
     kinds = [c[0] for c in CALLS]
     check("only the deed-link reached the model", kinds == ["deedlink"] * 3)
     _, lane, _sys, user, kw = CALLS[1]
-    check("lane is SERVE_CHAINS['judge_mixtral']", lane == schema.SERVE_CHAINS["judge_mixtral"])
+    check("lane is SERVE_CHAINS['judge_deed_link'], the :11442 seat",
+          lane == schema.SERVE_CHAINS["judge_deed_link"] == ["http://127.0.0.1:11442"])
+    check("a call may wait behind a dream on :11442", kw.get("timeout") == 900)
     check("call params: temperature 0, max_tokens 150, tier 3",
           kw.get("temperature") == 0.0 and kw.get("max_tokens") == 150 and kw.get("tier") == 3)
     check("judge sees stand + one candidate, never overlap words, never the monologue",
@@ -220,15 +225,28 @@ async def main():
     st3 = dict(STAND, id="s3")
     reset_state()
     REPLY["v"] = {"verdict": "not_linked", "why": "only shares words"}
-    saved = schema.SERVE_CHAINS.pop("judge_mixtral")
+    saved = schema.SERVE_CHAINS.pop("judge_deed_link")
     try:
         dl.attempt_deed_link_shadow([st3], "c5")
         await drain()
     finally:
-        schema.SERVE_CHAINS["judge_mixtral"] = saved
+        schema.SERVE_CHAINS["judge_deed_link"] = saved
     r5 = [x for x in rows(dl._LOG) if x["stand_id"] == "s3"]
     check("lane absent -> rows say lane_unavailable, verdict unclear, and no model call on any lane",
           r5 and all(x["error"] == "lane_unavailable" and x["verdict"] == "unclear" for x in r5) and not CALLS)
+
+    # ---- 5b. :11442 serving yi instead of Gemma: not the ruled seat, no call
+    st3b = dict(STAND, id="s3b")
+    reset_state()
+    os.environ["NASCENCE_DREAMER_ENGINE"] = "yi"
+    try:
+        dl.attempt_deed_link_shadow([st3b], "c5b")
+        await drain()
+    finally:
+        os.environ["NASCENCE_DREAMER_ENGINE"] = "gemma"
+    r5b = [x for x in rows(dl._LOG) if x["stand_id"] == "s3b"]
+    check("yi on :11442 -> lane_unavailable rows and no model call",
+          r5b and all(x["error"] == "lane_unavailable" for x in r5b) and not CALLS)
 
     # ---- 6. through the real seam with the flag on: one scan spawns the batch, the scan result is unchanged
     # a stand the word-overlap achievement rule will NOT retire (no shared words with the deeds), so it stays held
@@ -245,7 +263,8 @@ async def main():
     check("seam: the held stand is untouched apart from the usual scan counter",
           len(active) == 1 and active[0]["id"] == "s4" and set(active[0]) == set(st4))
 
-    # ---- 6b. a stand the word-overlap rule retires THIS scan is still judged (the F-5040 population)
+    # ---- 6b. a stand the word-overlap rule only PROPOSES (D-0815: the judge gates retirement, read in sleep): it is held
+    # and queued for the night judge, and its deeds are still judged with overlap_fired logged
     st5 = dict(STAND, id="s5")
     reset_state()
     cl._ACTIVE.write_text(json.dumps([st5]), encoding="utf-8")
@@ -253,8 +272,28 @@ async def main():
     await drain()
     r6b = [x for x in rows(dl._LOG) if x["stand_id"] == "s5"]
     achieved = [e for e in rows(cl._LEDGER) if e.get("event") == "achieved" and e.get("id") == "s5"]
+    queued = [p for p in (DATA / "commitment_night").rglob("*.json")
+              if '"s5"' in p.read_text(encoding="utf-8")]
+    check("seam: an overlap-proposed stand is held until judged (queued for the night) AND its deeds are judged, "
+          "overlap_fired logged",
+          cl.ACHIEVED_JUDGE_GATES_RETIREMENT is True and not achieved and len(queued) == 1
+          and [c["id"] for c in json.loads(cl._ACTIVE.read_text(encoding="utf-8"))] == ["s5"]
+          and len(r6b) == 3 and any(x["overlap_fired"] is True for x in r6b))
+
+    # ---- 6c. gate off: a stand the overlap rule retires THIS scan is still judged (the F-5040 population)
+    st6 = dict(STAND, id="s6")
+    reset_state()
+    cl._ACTIVE.write_text(json.dumps([st6]), encoding="utf-8")
+    cl.ACHIEVED_JUDGE_GATES_RETIREMENT = False
+    try:
+        await cl.scan_shadow(scan_null, ["u"], "x" * 60, "c6c")
+        await drain()
+    finally:
+        cl.ACHIEVED_JUDGE_GATES_RETIREMENT = True
+    r6c = [x for x in rows(dl._LOG) if x["stand_id"] == "s6"]
+    achieved = [e for e in rows(cl._LEDGER) if e.get("event") == "achieved" and e.get("id") == "s6"]
     check("seam: an overlap-retired stand is retired as before AND its deeds are judged, overlap_fired logged",
-          len(achieved) == 1 and len(r6b) == 3 and any(x["overlap_fired"] is True for x in r6b))
+          len(achieved) == 1 and len(r6c) == 3 and any(x["overlap_fired"] is True for x in r6c))
 
     # ---- 7. no running loop: never raises
     dl.STAND_DEED_LINK_SHADOW = True

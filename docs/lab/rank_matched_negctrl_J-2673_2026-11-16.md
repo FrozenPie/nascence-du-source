@@ -44,3 +44,8 @@ opened `mode=ro` only. Canary recorded in the results JSON; top-level data/ file
 
 ---
 ## RESULTS (appended after the run; the sheet above is unchanged)
+
+### Run 2026-11-28 (J-2673 agent, place arm only)
+Deviations, declared before the run: (1) n = 40 queries, not 75, because 150 rulings at the measured 20-40 s each fit the 75 minute budget and 255 per arm do not; weather arm NOT run (follow-up job). (2) The live DB grew since the sheet, so the item-set sha256 differs from the sheet (n=40 place: 539b16a0a768e381984d48ffa3f347959093e5e67c9a96d182d1c81e842f60d2); the 40 items are the first 40 of the rebuilt 75. Fresh cache, no index-keyed reuse. (3) Du was down for the run. Lab dir in scratchpad, live DB opened mode=ro; canary size/mtime unchanged before and after.
+Result (data: rank_matched_negctrl_J-2673_results_place_n40.json, cache .jsonl): permuted place coordinate, mean D = +0.2625, bootstrap CI [+0.137, +0.400], label-swap p = 0.0006, verdict BEYOND DEPTH. Pert rate 0.40 vs rank-matched control 0.1375. Random control rate 0.10 (G1 passes). Under the sheet's pre-registered reading this is the FAIL branch: an arm BEYOND DEPTH with D at or above +0.15 means the J-2663 place effect is not shown to depend on the real coordinate (re-ranking artefact not excluded).
+Caveat that limits it: ALL 150 rulings were served by hub 11440 for both panel seats (hubs_used 11440/11440: 150, v1==v2 in 100 percent, kappa 1.0, no tiebreak). The panel was effectively falcon3:7b twice, not the two-family mixtral+falcon3 panel of J-2663. So the comparison to J-2663 is confounded by the judge. Confidence: inferred only. No bearing on D-0083 / D-0088 beyond a caution; no ruling made.

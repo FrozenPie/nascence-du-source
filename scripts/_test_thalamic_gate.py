@@ -25,6 +25,10 @@ from core.schema import CognitiveState
 from core.orchestrator import (
     Orchestrator, _HABITUATION_ACKS, HABITUATION_WINDOW,
 )
+from core import live_clock  # noqa: F401  (imported lazily by ClimateEngine; load it so it is redirected)
+from scripts._test_isolation import redirect_data_dir
+
+redirect_data_dir(Path(tempfile.mkdtemp(prefix="thalamic_")))   # J-6144: hermetic, no store under data/ is touched
 
 results = []
 def check(name, cond):

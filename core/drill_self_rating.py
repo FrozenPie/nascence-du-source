@@ -2,7 +2,8 @@
 Drill self-rating (J-3830, founder ruling D-0736, 2026-11-09; plan the_consciousness_program).
 
 A LOG-ONLY step before each math / music-theory drill item: Du states how likely he is to get THIS item right
-(a probability 0-1). The rating is NEVER shown back to him, never enters any later prompt, and nothing in the
+(a probability 0-1). Since 2026-12-09 (D-1380) the question carries his last marked attempts of that kind and
+level (core/marked_work.py), so rows before and after that date are not one series. The rating is NEVER shown back to him, never enters any later prompt, and nothing in the
 runtime reads it -- it exists so the thick-introspection test (scripts/thick_introspection_read.py, per-item mode)
 can compare his per-item P(correct) with an item-difficulty-only baseline from the deterministic grader.
 Before this, his logged confidence was one stored number per drill batch (F-4223 / F-4224).
@@ -33,8 +34,11 @@ def new_item_id() -> str:
     return uuid.uuid4().hex[:12]
 
 
-def rating_user_prompt(problem_text: str) -> str:
-    return f"The exercise you will be asked to work: {problem_text}\nHow likely are you to get it right?"
+def rating_user_prompt(problem_text: str, domain: str = "", level: int | None = None) -> str:
+    """D-1380 / self_rating_redesign: my last marked attempts of the same kind and level come first, whole."""
+    from core import marked_work
+    past = marked_work.recent("arithmetic" if domain == "mathematics" else domain, level) if domain else ""
+    return (past + "\n\n" if past else "") + f"The exercise you will be asked to work: {problem_text}\nHow likely are you to get it right?"
 
 
 def parse(data) -> float | None:

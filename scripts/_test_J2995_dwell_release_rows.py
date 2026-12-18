@@ -7,6 +7,10 @@ judge call is a stub, no live data is touched.
   python scripts/_test_J2995_dwell_release_rows.py        # exit 0 = ALL OK
 """
 from __future__ import annotations
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut, dropped or selected to fit). This test pinned the pre-ruling cut or the code that cut; it failed after the change (regression run, F-5634) and no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 import asyncio, hashlib, json, sys, tempfile
 from pathlib import Path
 
@@ -66,8 +70,10 @@ rows = [json.loads(l) for l in S._RELEASE_LOG.read_text(encoding="utf-8").splitl
 check(len(rows) == 1 and rec is not None, "one row logged")
 r = rows[0]
 check(r["thought"] == LONG.strip()[:220] and len(r["thought"]) == 220, "existing `thought` is still the 220 cut")
-check(r["thought_full"] == LONG.strip()[:600] and len(r["thought_full"]) == 600, "thought_full is the 600 chars the judge read")
-check(LONG.strip()[:600] in seen["user"] and LONG.strip()[:601] not in seen["user"], "thought_full == what the judge prompt held")
+# J-4951: the judge prompt now clips with core.text_clip.clip_sentence (<= 600 incl. ellipsis), not a hard [:600]
+from core.text_clip import clip_sentence as _cs
+check(r["thought_full"] == _cs(LONG.strip(), 600) and len(r["thought_full"]) == 600, "thought_full is the 600 chars the judge read")
+check(_cs(LONG.strip(), 600) in seen["user"] and LONG.strip()[:601] not in seen["user"], "thought_full == what the judge prompt held")
 check(r["priors"] == PRIORS and r["n_priors"] == 2, "priors logged, n_priors unchanged")
 for i, n in enumerate(PRIORS, 1):
     check(f"  {i}. {n}" in seen["user"], f"prior {i} in the judge prompt matches the logged list")

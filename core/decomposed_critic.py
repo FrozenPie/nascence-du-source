@@ -29,6 +29,9 @@ _ALONGSIDE = Path(__file__).parent.parent / "data" / "logs" / "critic_shadow_alo
 # runaway draft cannot bloat the log. Old rows keep their 200-char drafts.
 _ALONGSIDE_DRAFT_CAP = 2000
 _ALONGSIDE_RAW_CAP = 600
+# J-5934 (D-1458, founder 2026-12-11): the live shadow call is paused; code and rows are kept. Resume if the critic is
+# redesigned or a sample can be reached. Only shadow_alongside reads it: evaluate() stays usable offline.
+SHADOW_ALONGSIDE_ON = False
 
 # Deterministic request-mode signals (moved out of the LLM — the orchestrator already proved the 8B
 # can't apply these conditionally). Grouped by the violation each one legitimises.
@@ -95,11 +98,14 @@ async def shadow_alongside(draft: str, raw_input: str, *, legacy_approved: bool,
     """SHADOW-ALONGSIDE (advanced 2026-06-16 after the offline gate PASSED: recall 0.92 / FP 0 on the ground
     truth). Run the decomposed critic on the SAME live draft the legacy critic just judged, and log its verdict
     next to the legacy one — the live-cycle agreement evidence needed before promoting it to the governing
-    critic. Observe-first: the legacy critic still governs this cycle; this only logs. Fire-and-forget; never raises."""
+    critic. Observe-first: the legacy critic still governs this cycle; this only logs. Fire-and-forget; never raises.
+    Paused (SHADOW_ALONGSIDE_ON False): returns None, with no model call and no row."""
+    if not SHADOW_ALONGSIDE_ON:
+        return None
     out = await evaluate(draft, raw_input, urls=urls, log=False, cycle_id=cycle_id, input_type=input_type)
     rec = {"ts": time.time(), "cycle_id": cycle_id,
-           # J-3668: so J-3090 can split human vs internal rows (a row without the field is a human cycle:
-           # the orchestrator only calls this on input_type == "human").
+           # J-3668: so J-3090 can split human vs internal rows (a row without the field is a human cycle;
+           # internal rows come only from core/critic_internal_shadow.py, flag OFF).
            "input_type": input_type or "human",
            "legacy_approved": bool(legacy_approved), "decomposed_approved": out["approved"],
            "agree": bool(legacy_approved) == out["approved"],
@@ -118,14 +124,15 @@ async def shadow_alongside(draft: str, raw_input: str, *, legacy_approved: bool,
     return rec
 
 
-def alongside_stats(since_ts: float = 0.0) -> dict:
+def alongside_stats(since_ts: float = 0.0, input_type: str = "human") -> dict:
     """du_pulse gauge for the shadow-alongside stage: agreement with the legacy critic on live drafts +
     each one's reject rate, over rows with judge_ok True only (n_valid; n_unknown = rows logged before the
     field existed; n_failed = judge_ok False). NOTE: do not promote on agreement alone (precision 0/50 on
     2026-07-05, re-grade pending)."""
     try:
         rows = [json.loads(l) for l in _ALONGSIDE.read_text(encoding="utf-8").splitlines() if l.strip()]
-        rows = [r for r in rows if r.get("ts", 0) >= since_ts]
+        rows = [r for r in rows if r.get("ts", 0) >= since_ts
+                and r.get("input_type", "human") == input_type]   # J-3748: internal rows never mix into the human gauge
     except Exception:
         return {"n": 0}
     n = len(rows)
@@ -211,7 +218,8 @@ async def evaluate(draft: str, raw_input: str, *, name: str = "渡", urls=None,
     # is down, the transport error hits the honest fail-open below. Latency is fine: this is an async
     # background task, not the reply path. (model, station) strikes again — a 0.812 judge on the simple
     # bench failed a harder contract a 1.000 judge held.
-    urls = urls or ["http://127.0.0.1:11439"]
+    from core import dreamer_engine as _dreamer
+    urls = urls or [_dreamer.judge1_url()]   # D-1463
     modes = resolve_requested_modes(raw_input)
     out = {"approved": True, "violations": [], "requested_modes": sorted(modes), "raw": None}
     try:

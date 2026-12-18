@@ -402,6 +402,17 @@ _SCOPE_SYSTEM = (
 # NOT `:11437` (granite, the real live TIEBREAK).
 CANDIDATE_TIEBREAK_URL = "http://127.0.0.1:11439"   # gemma4:12b, local CPU tier -- see comment above
 
+# WHO DECIDES a split on the SECOND (scope_only) call (J-4633, D-0946, ruled by Travis 2026-11-20: "flip now").
+# "gemma4": gemma4:12b's arm (c) answer is the verdict; no answer from it means no verdict (-> 'objected', the
+# existing fail-conservative path), never a fall back to granite. ONE-STEP ROLLBACK: set to "granite" and
+# `_disprove()` behaves as before (granite decides, gemma only logged). rule_detail() still asks granite in both
+# settings, so its vote stays in the shadow log beside gemma's; under "gemma4" the judge-panel log row for that
+# call still shows granite's vote, which did not decide. The seat in the log row says which one did.
+# The statements above about gemma being shadow-only describe the "granite" setting.
+# D-0946 DEFEATER: revisit if gemma's true share stays above about 93% (a new certainty pole; it was 42/45 =
+# 93.3% in shadow, F-2875), or if its why-texts are found to disagree with its bool.
+SCOPE_TIEBREAK_SEAT = "gemma4"
+
 # A NEW, dedicated shadow log -- never the real `judge_panel_log.jsonl`, never read by anything that
 # decides a real merge status, purely an accrual instrument for the founder's own next read. A plain
 # module-level Path global, resolved the SAME way `core.judge_panel._LOG`/`core.trains._LOG` already are
@@ -454,7 +465,7 @@ async def _shadow_observe_candidate_tiebreak_seat(claim: str, scope_user: str, l
           "live_hub": "TIEBREAK(granite3.1-moe:3b, core.judge_panel.TIEBREAK, unmutated)",
           "live_key": "scope_only", "live_verdict": live_verdict, "live_why": live_why,
           "shadow_hub": f"CANDIDATE(gemma4:12b, {CANDIDATE_TIEBREAK_URL})",
-          "shadow_key": "narrower_claim_earned",
+          "shadow_key": "narrower_claim_earned", "seat": SCOPE_TIEBREAK_SEAT,
           "shadow_verdict": None, "shadow_why": None, "shadow_err": None, "shadow_elapsed_s": None}
     try:
         async with aiohttp.ClientSession() as session:
@@ -470,7 +481,7 @@ async def _shadow_observe_candidate_tiebreak_seat(claim: str, scope_user: str, l
         with open(_SHADOW_TIEBREAK_LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     except Exception:
-        return None
+        pass   # a failed log write must not lose gemma's answer, which may be the deciding one
     return row
 
 
@@ -672,12 +683,18 @@ async def _disprove(claim: str, support: list) -> dict:
     # try/except on top of `_shadow_observe_candidate_tiebreak_seat()`'s own internal fail-open: this
     # line must never be able to change `scope_verdict`/`scope_how`/`scope_why` below, or anything this
     # function returns -- it is read for nothing past its own log write.
-    if scope_how == "tiebreak":
+    if scope_how == "tiebreak" or (scope_how == "split_no_tiebreak" and SCOPE_TIEBREAK_SEAT == "gemma4"):
         try:
-            await _shadow_observe_candidate_tiebreak_seat(claim, scope_user, scope_verdict, scope_why,
-                                                           context="lab:J-1311_shadow_tiebreak_seat")
+            seat_row = await _shadow_observe_candidate_tiebreak_seat(claim, scope_user, scope_verdict, scope_why,
+                                                                      context="lab:J-1311_shadow_tiebreak_seat")
         except Exception:
-            pass   # the shadow instrument must never affect the real disprove verdict, ever
+            seat_row = None   # under "granite" nothing below reads it
+        # J-4633 / D-0946: gemma4 holds the seat -- see the comment above SCOPE_TIEBREAK_SEAT.
+        if SCOPE_TIEBREAK_SEAT == "gemma4":
+            answer = (seat_row or {}).get("shadow_verdict")
+            scope_verdict = answer if isinstance(answer, bool) else None
+            scope_why = (seat_row or {}).get("shadow_why") if scope_verdict is not None else None
+            scope_how = "tiebreak" if scope_verdict is not None else "split_no_tiebreak"
 
     if scope_verdict is True:
         narrower = scope_why or "(narrower claim earned; no why-text returned)"
@@ -850,6 +867,8 @@ async def _replay_one(idx: int, window: str, close_row: dict, claim_row: dict, l
 # for any status that never displays why-text at all -- held/UNDETERMINED always carry an empty
 # `objection` list, so there is nothing to caveat there regardless of how).
 _TIEBREAK_WHY_CAVEAT = (
+    "[TIEBREAK-decided (gemma4:12b, D-0946) -- one judge's vote on a split panel]"
+    if SCOPE_TIEBREAK_SEAT == "gemma4" else
     "[TIEBREAK-decided (granite3.1-moe:3b) -- per F-1271, this judge's own why-text disagrees "
     "with its own verdict ~88% of the time; read this quote with that in mind]"
 )
@@ -1081,6 +1100,21 @@ def _write_lab_report(summary: dict, report_stem: str = None, intro_note: str = 
     print(f"[step2-lab] raw records -> {jsonl_path}")
 
 
+def _seat_true_share(log_path) -> str:
+    """D-0946's defeater read: gemma's true share over the split scope_only calls in `log_path`."""
+    votes = []
+    if log_path.exists():
+        for line in log_path.read_text(encoding="utf-8").splitlines():
+            v = json.loads(line).get("shadow_verdict") if line.strip() else None
+            if isinstance(v, bool):
+                votes.append(v)
+    if not votes:
+        return "gemma scope_only tiebreak: no answered split calls"
+    share = sum(votes) / len(votes)
+    flag = " -- ABOVE about 93%: D-0946 defeater, revisit if it stays there" if share > 0.93 else ""
+    return f"gemma scope_only tiebreak true share {sum(votes)}/{len(votes)} = {share:.1%}{flag}"
+
+
 async def _run_step2_lab(n_per_window: int = 8, job_tag: str = "j0562",
                          report_stem: str = None, intro_note: str = "") -> dict:
     import core.trains as _trains
@@ -1196,6 +1230,7 @@ async def _run_step2_lab(n_per_window: int = 8, job_tag: str = "j0562",
         "control_check": control_results,
         "records": records,
     }
+    print(f"[step2-lab] {_seat_true_share(_SHADOW_TIEBREAK_LOG)} (control-check calls included)")
     _write_lab_report(summary, report_stem=report_stem, intro_note=intro_note,
                       scratch_label=f"train_split_merge_{job_tag}")
     return summary

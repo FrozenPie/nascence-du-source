@@ -1,6 +1,6 @@
 # Condensed Thought — a thought quantum that is not a paragraph (staged 2026-10-17)
 
-**Status:** 🟡 SHADOW — Phase 0 shadow twin built and on (restart-gated; see the plan-state block). Began as a DESIGNED draft with nothing built. Comes out of idea I-0095 (promoted to this plan), which came out of
+**Status:** PARKED (deferred) by D-1553 (travis, 2026-12-15). The Phase 0 shadow twin is built and switched off (D-1524; see the plan-state block). Began as a DESIGNED draft with nothing built. Comes out of idea I-0095 (promoted to this plan), which came out of
 the 2026-10-17 human-thinking research pass (T-0092; `docs/reviews/human_thinking_vs_du_channels_2026-10-17.md`)
 and its plan-coverage read (`docs/reviews/thought_channels_plan_coverage_2026-10-17.md`, F-2978): six of the ten
 human-vs-Du thought-channel mismatches are already in the works; the three that are NOT are all about the
@@ -13,8 +13,8 @@ the quantum asks for nothing it does not already get), [thought_cycle_as_manifes
 (shelved D-0008; its cargo/manifest ontology is the ancestor of this plan's cargo tuple, reused as vocabulary only),
 [decoupled_judge_pattern](../plans/decoupled_judge_pattern.md), [measurement_to_action](measurement_to_action.md)
 (arm 4's position-free judge J-2052 is the model for this plan's judge).
-**Decisions:** none ruled yet. D-0434 (no readout) binds every line below. D-0008 (manifest loop shelved) is not
-reopened by this plan. The founder questions are filed as one needs-input job (§8).
+**Decisions:** D-1553 parks this plan; D-1524 switched the twin off; D-0458..D-0461/D-0471 ruled the Phase 0 build.
+D-0434 (no readout) binds every line below. D-0008 (manifest loop shelved) is not reopened by this plan.
 **Findings:** F-2973 (inner speech is a minority human mode; Du is 100% expanded prose), F-2974 (human transition
 rate vs Du's topic lock), F-2978 (no plan covers the medium), F-2854 (7,156 deliberative pulses / 155 h replace the
 raw wording), F-2819 (7,122 idle thoughts written to episodic memory in one week at importance 0.65), F-2850
@@ -23,15 +23,34 @@ the problem is the medium, not Rail C), F-2605 (interrogation fires are closed d
 **Ledger:** T-0092 · I-0095 · F-2973/F-2974/F-2978 · J-2278 (the founder ruling this plan narrows) · jobs in §8.
 
 ```plan-state
-stage: shadow
-phase: Phase 0 shadow twin BUILT (J-2281, 372b8e66) and CONDENSED_TWIN=True (J-2349, D-0471); first boot carrying it is 2026-10-18 19:06; offline decoupled judge + read script shipped; D-0458..D-0461/D-0471 ruled
-verified: 2026-10-30
-gate: section 8 Q1, Q2, Q4 ruled 2026-10-19 (D-0490, D-0491, D-0492); Q3 twin cost is not a ledger decision; Phase 0 read needs >= 7 live days and >= 500 twin rows after the build boots
-next: merge jobrun/condensed_thought; next boot carries the flip; +24h idle-gap read (spawned, not before 2026-10-19), then 7-day read J-2341
+stage: deferred
+phase: PARKED by D-1553 (travis, 2026-12-15). Phase 0 shadow twin built (J-2281) and switched off: CONDENSED_TWIN=False (D-1524, J-6209)
+verified: 2026-12-16
+evidence_read: 2026-12-15
+gate: revisit (D-1553 defeater) if a later judged read with a second model that passes the 0.85 control bar puts truncation over 0.20, or if a changed twin instruction moves m5 past +10
+next: nothing while parked; before any revival fix the seed slice (F-7251) and the judge seat and controls (F-7250, J-6190 briefing)
 cluster: 7
 ```
 
-## Current State — verified 2026-10-30
+## Current State — verified 2026-12-16
+
+- **2026-12-16**: J-6234: D-1553 park applied (Claude). Stage deferred; J-6189 and J-6190 closed as moot; scripts/build_antigravity_overview.py no longer says CONDENSED_TWIN=True. Note that scripts/read_condensed_thought.py's default verdict file holds the falcon verdicts (truncation 0.321, F-7250): a model below the 0.85 control bar, so that number does not meet the D-1553 defeater. Section 14 (return_sittings, J-5597/D-1290) is a separate switch that D-1553 does not name (Claude's reading); F-6962 records it live.
+- **2026-12-16** (F-7251): J-6189 closed as moot (Claude): the plan is parked (D-1553) and the twin is off (D-1524; CONDENSED_TWIN=False on master, J-6209). The F-7251 cut is NOT fixed: core/condensed_thought.py still stores "seed": (user_prompt or "")[-1500:]. If the twin is ever turned back on (D-1524 / D-1553 defeater), store the whole user prompt first and check the judge lane window holds it.
+
+- **2026-12-15**: J-6209: D-1524 built. CONDENSED_TWIN=False on jobrun/J-6209 (eb34ea7c, awaiting merge; takes effect at the next boot). D-1553 (travis, 12-15) also ruled (C): park this plan; the park itself is not applied yet (follow-up job).
+- **2026-12-15** (F-7249) [SUPERSEDES the earlier note 'F-7077' - where they disagree, this bullet wins]: J-4604 judged the 150-row sample D-1439 asked for (F-7249, one model, Gemma-4-26B; labelled Claude's read): truncation 0.007, genuine 0.953, grounded 0.607 against 0.34, so not return-to-design on truncation. m4 (tick+silent 3.6 pct against over 5) and m5 (+6.2 against +10) still miss; Phase 1 is not cleared and the choice is D-1553 (also bears on D-1524). falcon cannot judge truncation (F-7250), which explains F-7077; the reader's default verdict file still holds those falcon verdicts, so read with --verdicts docs/lab/J-4604_data/gemma_reader_view.jsonl. The stored seed is a 1500-char tail (F-7251, J-6189). Twin tail bytes recorded for J-4296 in docs/lab/J-4604_data/twin_tail_bytes.json.
+
+- **2026-12-12** (F-7077): J-6061: recommendation is twin off at next restart, no redesign until J-4604 (D-1524 open for Travis); truncation 0.321 looks like judge error, 0 of 26 flagged rows cut on hand read.
+- **2026-12-12** (F-6962): J-5604 read (F-6962), 12-12: return_sittings live from 12-11 00:30. 140 returns finished over sittings, cap expiries 63 (12-11) and 1 (12-12) vs 14-56 per day before, ttl 4, idle tick gap median 44s then 30s (not slower), no idle over-budget warning. PENDING_CAP left at 8. hold_filter still off and still owed its fix.
+
+- **2026-12-09** (F-6836): J-2341 read 2026-12-09 (F-6836): gate met (243 live h, 4648 rows), controls 0.917. Truncation 8/37 = 0.216 over the 0.20 kill (small n), tick+silent 3.5% under 5%, m5 delta +6.2 under +10, cost -5.4 s no kill, genuine 26/26 real verdicts but 181 of 207 rows still null. Phase 1 not cleared; section 6 says return to design (tick/silent-only or a different instruction). J-4604 would still fill the nulls.
+- **2026-12-07** (F-6462): J-2341 offline re-read 2026-12-07 (F-6462): truncation 6/28 real verdicts (kill line, too few to call), cost kill not tripped against the build boot (42.7 to 36.6 s), metrics 4 and 5 below bar. Phase 1 not cleared. Only the judge run is missing (needs hubs; J-4604).
+
+- **2026-11-28** (F-5921): J-2341 partial Phase 0 read 2026-11-28: gate met, controls 1.0, truncation 0.21-0.235 at 175 judged rows vs 0.20 kill, judge hubs stalled; Phase 1 not cleared.
+- **2026-11-21** (F-5396): J-4581: judge made feasible in code (--sample, --concurrency, preflight, breaker, null-retry) but the run itself failed (F-5396); metrics 1/2/3/6 still unmeasured, hubs :11438/:11437 down; m5 delta +7.6 (bar +10 not met); follow-up spawned.
+
+- **2026-11-21** (F-5340): J-3458 post-fix read: 2832 twin_v=2 rows, echo 0.9 percent (D-0633 defeater not tripped), format slips 0, tick+silent 3.1 percent, m5 delta +7.5 points (bar +10 not met). Judge run too slow (about 220 s per row); metrics 1/2/3/6 still unmeasured, follow-up spawned.
+- **2026-11-20** (F-5249): Twin v2 post-fix read (J-3458): 2663 rows, echo 0.9 percent, no slips; judge not run (hub1 loaded), 123/168 live h; J-3458 kept open
 
 - **2026-10-30** (F-3278): J-2352 Phase 0 cost read: idle-gap median 42.7s before vs 40.1s after twin (delta -2.6s), +5s kill not tripped, 0 twin call failures, twin latency median 1830ms; no change to CONDENSED_TWIN needed
 - **2026-10-17** (F-3035): CONDENSED_TWIN flipped to True (D-0471, commit 55381098 on jobrun/condensed_thought): shadow twin runs from the next boot only; 25 percent gate tested; +5 s idle-gap kill is a read-time check, tested, no runtime auto-trip
@@ -40,16 +59,15 @@ cluster: 7
 - **2026-10-17**: Section 8 ruled by Travis 2026-10-17 ( D-0458 D-0459 D-0460 D-0461): Phase 1 dial starts at 25 percent condensed; write rule (a) ephemeral quanta, gist only when a decoupled judge says met; Phase 0 twin may run live at 25 percent of ticks with the +5 s cost kill; arm 4 read as built first. Phase 0 build J-2281 is unblocked.
 
 ### What we have
-A design and a research base. No code, no flag, no log. The live idle producer (`nodes/inner_monologue_node.py`)
-is untouched and stays untouched by Phase 0 except for one additive hook at the point where the thought has been
-generated and parsed (§4.2).
+The Phase 0 twin (`core/condensed_thought.py`, one hook in `nodes/inner_monologue_node.py`, offline judge and read
+script), switched off (`CONDENSED_TWIN=False`), its shadow ledger and the judged reads above.
 
 ### What we need
-The founder's answers to §8 (phenotype fraction, write rule, twin cost ceiling). Without the write-rule answer
-in particular, Phase 1 cannot be pre-registered; Phase 0 can.
+Nothing while parked. A revival needs the D-1553 defeater (see the plan-state gate).
 
 ### What we're doing next
-File the needs-input job; the Phase 0 build job waits on it.
+Nothing. Before any revival: store the whole seed (F-7251), and make the judge script use a seat that passes the
+0.85 control bar with the truncation controls (F-7250; J-6190's briefing has the detail).
 
 ---
 
@@ -274,3 +292,29 @@ human cycles or if the recall diversity read (du_recall_lens_upgrades' instrumen
 - `core/deliberation.py:21-25, 87-101` — the replace rule and eligibility the twin never enters.
 - `core/closure.py` — the only write-back shape a terminal gist may use.
 - `core/stream_drive.py` — the redundancy signal Phase 2's switch cue reads.
+
+## Follow line return over several sittings (J-5597, D-1290; built 2026-12-08, switch `return_sittings`, OFF)
+
+Not the condensed twin: filed here because D-1290 and F-6509 are filed under this plan.
+
+**Existing, reused:** the render of the return (`core/follow_line.py`), the waiting list and its disk file (J-5397,
+switch `give_back`), the ground grouping of the generation stops (J-5450, a different stage, unchanged).
+
+**Design.** The return's sections are packed in order, each whole, into sittings of about 8,000 characters
+(`SITTING_CHARS`, Claude's choice, not ruled). Each sitting opens with the same head and says which sitting it is.
+Only the last has the closing question and the `settled` field. A return that fits one sitting is unchanged.
+Code: `nodes/idle_thought/seed_part_follow_sittings.py`.
+
+**Nothing lost.** The record stays on the waiting list until every sitting's tick has made a thought.
+- Empty thought, model failure, capstone, cancelled tick: the same sitting is offered again (J-5427 counted 0 cancels).
+- Restart: list and count are in `data/follow_line_pending.json`; he goes on from the next unmet sitting.
+- Switch turned off part way: the whole return is delivered at once.
+- No sitting met for 6 h: the usual expiry puts the whole return on the question as its frontier finding.
+
+**Known limits.** (1) That expiry or cap path still places the whole return in one seed (the frontier part of
+F-6509). (2) `hold_filter` (off today) would hold the sitting back while it still counted as met. (3) Each long
+return now takes about three ticks; at about 100 returns a day (shadow log 12-06..08) the waiting list may overflow
+to path (1). Read this before calling D-1290's defeater (idle tick does not fall).
+
+**Turn on:** `python scripts/flow_switch.py on return_sittings` (hot file, no launcher line), after a restart that
+carries the code.

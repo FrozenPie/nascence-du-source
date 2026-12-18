@@ -1,0 +1,191 @@
+{
+ "dux1_manifest": 1,
+ "runs": [
+  {
+   "run_id": "r3-1-schema",
+   "writer_version": "0.1",
+   "format": 1,
+   "schema": "du-0",
+   "finished": 1797107023.352256,
+   "sources": {
+    "schema": {
+     "store": "docs/lab/geometry_retests_2026-12-02/R3_run.py (live db read-only)"
+    }
+   },
+   "volumes": {
+    "schema": {
+     "file": "schema.dux1",
+     "first_seq": 1,
+     "last_seq": 14,
+     "records": 14,
+     "run_records": 14,
+     "end_offset": 3199,
+     "sha256": "faa920b15e89aec408e783398f96341f0dc52764a5e99aae4f3132c3bb1db4d5"
+    }
+   },
+   "stats": {
+    "changes": {
+     "new": 13,
+     "rev": 0,
+     "tombstone": 0,
+     "unchanged": 0,
+     "quarantined_tail": 0
+    }
+   },
+   "completed": true
+  },
+  {
+   "run_id": "r3-1-r3_texts",
+   "writer_version": "0.1",
+   "format": 1,
+   "schema": "du-0",
+   "finished": 1797107023.7490263,
+   "sources": {
+    "r3_texts": {
+     "store": "docs/lab/geometry_retests_2026-12-02/R3_run.py (live db read-only)"
+    }
+   },
+   "volumes": {
+    "r3_texts": {
+     "file": "r3_texts.dux1",
+     "first_seq": 1,
+     "last_seq": 2311,
+     "records": 2311,
+     "run_records": 2311,
+     "end_offset": 1563241,
+     "sha256": "0cc6642f9a106cf0bd942fe4638cc424caa97df10a3f80dc02ff94b957a62683"
+    },
+    "schema": {
+     "file": "schema.dux1",
+     "first_seq": null,
+     "last_seq": 14,
+     "records": 14,
+     "run_records": 0,
+     "end_offset": 3199,
+     "sha256": "faa920b15e89aec408e783398f96341f0dc52764a5e99aae4f3132c3bb1db4d5"
+    }
+   },
+   "stats": {
+    "changes": {
+     "new": 2310,
+     "rev": 0,
+     "tombstone": 0,
+     "unchanged": 0,
+     "quarantined_tail": 0
+    }
+   },
+   "completed": true
+  },
+  {
+   "run_id": "r3-1-r3_labels",
+   "writer_version": "0.1",
+   "format": 1,
+   "schema": "du-0",
+   "finished": 1797107024.795326,
+   "sources": {
+    "r3_labels": {
+     "store": "docs/lab/geometry_retests_2026-12-02/R3_run.py (live db read-only)"
+    }
+   },
+   "volumes": {
+    "r3_labels": {
+     "file": "r3_labels.dux1",
+     "first_seq": 1,
+     "last_seq": 5401,
+     "records": 5401,
+     "run_records": 5401,
+     "end_offset": 4273993,
+     "sha256": "a214c7babbf635eb2f53db7ba1ed20a77864590bd14f8ba8fc38c9fcee6bee90"
+    },
+    "r3_texts": {
+     "file": "r3_texts.dux1",
+     "first_seq": null,
+     "last_seq": 2311,
+     "records": 2311,
+     "run_records": 0,
+     "end_offset": 1563241,
+     "sha256": "0cc6642f9a106cf0bd942fe4638cc424caa97df10a3f80dc02ff94b957a62683"
+    },
+    "schema": {
+     "file": "schema.dux1",
+     "first_seq": null,
+     "last_seq": 14,
+     "records": 14,
+     "run_records": 0,
+     "end_offset": 3199,
+     "sha256": "faa920b15e89aec408e783398f96341f0dc52764a5e99aae4f3132c3bb1db4d5"
+    }
+   },
+   "stats": {
+    "changes": {
+     "new": 5400,
+     "rev": 0,
+     "tombstone": 0,
+     "unchanged": 0,
+     "quarantined_tail": 0
+    }
+   },
+   "completed": true
+  },
+  {
+   "run_id": "r3-1-r3_scores",
+   "writer_version": "0.1",
+   "format": 1,
+   "schema": "du-0",
+   "finished": 1797107026.2484608,
+   "sources": {
+    "r3_scores": {
+     "store": "docs/lab/geometry_retests_2026-12-02/R3_run.py (live db read-only)"
+    }
+   },
+   "volumes": {
+    "r3_scores": {
+     "file": "r3_scores.dux1",
+     "first_seq": 1,
+     "last_seq": 1802,
+     "records": 1802,
+     "run_records": 1802,
+     "end_offset": 1970305,
+     "sha256": "330fc88a1fe906255f4bf2175f14c51b37e3342fa2b23ac213585b121bf31541"
+    },
+    "r3_labels": {
+     "file": "r3_labels.dux1",
+     "first_seq": null,
+     "last_seq": 5401,
+     "records": 5401,
+     "run_records": 0,
+     "end_offset": 4273993,
+     "sha256": "a214c7babbf635eb2f53db7ba1ed20a77864590bd14f8ba8fc38c9fcee6bee90"
+    },
+    "r3_texts": {
+     "file": "r3_texts.dux1",
+     "first_seq": null,
+     "last_seq": 2311,
+     "records": 2311,
+     "run_records": 0,
+     "end_offset": 1563241,
+     "sha256": "0cc6642f9a106cf0bd942fe4638cc424caa97df10a3f80dc02ff94b957a62683"
+    },
+    "schema": {
+     "file": "schema.dux1",
+     "first_seq": null,
+     "last_seq": 14,
+     "records": 14,
+     "run_records": 0,
+     "end_offset": 3199,
+     "sha256": "faa920b15e89aec408e783398f96341f0dc52764a5e99aae4f3132c3bb1db4d5"
+    }
+   },
+   "stats": {
+    "changes": {
+     "new": 1801,
+     "rev": 0,
+     "tombstone": 0,
+     "unchanged": 0,
+     "quarantined_tail": 0
+    }
+   },
+   "completed": true
+  }
+ ]
+}

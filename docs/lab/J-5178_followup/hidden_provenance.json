@@ -1,0 +1,5668 @@
+{
+ "seed": "J-5182",
+ "pool_rule": "up to 3 from A (BM25), 2 from B (embedding), 2 from D_hold (time+diffusion+bridge, family answer edges removed), then random fillers of the same record type up to 10; de-duplicated; shuffled with Random(seed+'shuf'+query_id). SU: all other 8 hypotheses. If total text > 9000 chars, fillers then last picks are dropped down to 8 candidates (never shortened). Question order: sha256 rank of seed+'ord'+query+family.",
+ "questions": [
+  {
+   "q": "Q001",
+   "family": "SU",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1794159745_3",
+   "rule": "NEW. Hypothesis that is either end of a SUPERSEDES edge (Du revised or replaced a hypothesis); asks which other hypotheses revise, replace or continue it. Pool is the other 8 hypotheses (all of them; there are only 9).",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1793858329_1",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794339815_4",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "hyp:inf_garden_plant_rosemary_1794175189_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "hyp:inf_garden_item_possum_trap_1792427864_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794112909_2",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1793672682_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "hyp:inf_garden_item_possum_trap_1792428180_1",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "hyp:inf_garden_item_compost_heap_1794049170_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q002",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:54db44da-6156-4f2e-95ff-20bf420e207f",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:aa9cbcd3-cf07-4109-9f90-9fc2bade9337",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:33df92a3-b348-4472-8767-c20766ec4691",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:2a41c51f-de2b-41c2-866c-6ba95d9b1583",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:2c1d6dcf-148b-4018-bb3b-0f20482fb416",
+     "found_by": {
+      "B": 1,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:fe31f157-51fc-4157-825c-4dc9d4eb2673",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:e49dcb03-b452-4bca-a298-323a8808f5b6",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:d0856edd-c105-47b5-84a5-3790216ae6e3",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:6241ba3c-a2d7-4ee0-9c32-1afe7c65f8c4",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:02b924d1-3905-4108-a550-cf62ec16abd9",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:ed28d535-27d4-47f4-831b-900f88a2950a",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q003",
+   "family": "HO",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1794159745_3",
+   "rule": "NEW. Hypothesis with a HYPOTHESIS_ABOUT edge to an object that has >=3 stored OBSERVATION_OF observations; query = the hypothesis; asks for observations of that object. 6 of the qualifying hypotheses chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_study_item_book_A_Room_with_a_View_1793754650",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794158927",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_driftwood_ec5091_1788300754",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_wood_deadfall_wood_574a79_1795079899",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_possum_trap_1792426464",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_study_item_book_The_Napoleon_Gallery_or_Illustrations_of_the_life_and_times_1795982913",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794158801",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_item_twine_1791423978",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_wood_deadfall_wood_574a79_1795066147",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794237247",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q004",
+   "family": "DP",
+   "is_control": false,
+   "query_id": "frag:924ebdc4-e0aa-4be4-ad06-b0be92ba6777",
+   "rule": "J-5178 frozen question Q30: other fragments with a PART_OF edge to the same dream (dream:dream_1794907834)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:d7b101fa-12ab-413b-8b84-0b6cd1db45ff",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:18c539af-e24d-4b69-ac2a-3942c7b8436a",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:0f2889a9-3e6e-4f8e-b8f0-ae85532845c9",
+     "found_by": {
+      "A": 3,
+      "B": 5
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:87715475-8b25-476d-ad7a-bbcb24ee34c8",
+     "found_by": {
+      "A": 1,
+      "B": 1,
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:05cadb5c-6fdc-419e-bbe0-f2729f4bdb7f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:59f584a9-7ea1-4d18-b594-f88f8692d013",
+     "found_by": {
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:457ab77d-2923-4f66-9ee1-a95f93528038",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:1842cff3-14d8-4481-a9d1-d7117662ae4a",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:b537e950-7151-4973-a777-2016be89ec52",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:132f7c11-56e3-49e6-8363-5f0f823024fa",
+     "found_by": {
+      "A": 2,
+      "B": 3,
+      "D_hold": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q005",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:69e95d5b-a2c2-42f0-bedf-e1f3e2159193",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "A": 2,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:fe799938-f7b2-45e3-8096-827735ca7767",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:4a07aacf-72e8-4feb-871d-96b75117d195",
+     "found_by": {
+      "A": 3,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:400d3e9e-59d9-4190-b928-8f39c73e701f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:c66d6746-deb0-4467-9989-dfd7c0473747",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:edeb4d59-8cc8-4bb2-86af-e00c2e8b7ef8",
+     "found_by": {
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+     "found_by": {
+      "A": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q006",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:8a58b1a2-b453-4085-b48f-df655905ebcc",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:f56244be-83b2-4cff-97da-eadf4c73b604",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:21e8a468-5105-404a-84df-47dfa1b9aa2d",
+     "found_by": {
+      "A": 1,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:c5a80cf5-9681-4ca3-9f09-3fbe85622430",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:6022ec53-f25c-40c4-b8ec-c2829c65af8e",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:137223ce-1870-46bf-bf04-3e201aaef211",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:3c253741-eb39-4af9-a960-18629269a9c5",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:fcf945da-10b0-4609-bfc2-26688c2a8ffb",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:9368d4a2-22f9-4294-9778-6252d7a07834",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:a17c4826-e55d-4ba7-9603-604921d66cc9",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:0b854566-181a-4e96-827f-620adb6ba035",
+     "found_by": {
+      "A": 2
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q007",
+   "family": "OK",
+   "is_control": false,
+   "query_id": "obs:obs_shore_sea_glass_ae99af_1788632151",
+   "rule": "NEW. Observation of an object whose id kind prefix 'obj:shore_sea_glass' (object id minus trailing hex/number) is shared by >=3 distinct objects with stored observations; asks for observations of OTHER objects of the same kind. One query per kind, 10 kinds chosen by sha256 rank of the kind, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_shore_bone_0f61a5_1788635709",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_study_item_book_My_First_Summer_in_the_Sierra_1794066491",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_bottle_623fb6_1787982769",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_bottle_623fb6_1790079717",
+     "found_by": {
+      "B": 5
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_shore_shell_0c2d66_1787904134",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_bottle_623fb6_1794075639",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_bottle_623fb6_1789204541",
+     "found_by": {
+      "A": 3,
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_bottle_623fb6_1790014389",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_bottle_623fb6_1788012431",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_thyme_1791508332",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q008",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:11396074-cdc0-4216-b1b6-a3c1eb051566",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:5ecbd3ce-4f80-4167-b95c-eecfb0d87c76",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:7da09ace-f9e8-4ba0-baec-35663a027e25",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:1d4acec7-5b14-4000-880d-2f2f3b0dd03f",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:fc182641-ccb4-43db-9f57-a9c971be0814",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:9745d88d-40a5-40b0-a5a1-d5a4be24ba16",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:a632325c-3593-436a-ace3-df576e92790c",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:cc12cb13-29e5-4ca6-b009-a4aec8c722e3",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:c8e92007-ffca-4c39-8e36-1583cb12b205",
+     "found_by": {
+      "B": 2
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q009",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+   "rule": "J-5178 frozen question Q11: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1795202212)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:69e95d5b-a2c2-42f0-bedf-e1f3e2159193",
+     "found_by": {
+      "B": 2,
+      "D_hold": 5
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:4a0d4c4c-2868-4f6d-920b-d71499c77dfe",
+     "found_by": {
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:401486e2-56e3-49c0-9135-a9adcc10eb37",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:4a07aacf-72e8-4feb-871d-96b75117d195",
+     "found_by": {
+      "A": 3,
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+     "found_by": {
+      "B": 1,
+      "D_hold": 6
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "A": 2,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+     "found_by": {
+      "A": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q010",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+   "rule": "J-5178 frozen question Q16: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1795082423)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:69e95d5b-a2c2-42f0-bedf-e1f3e2159193",
+     "found_by": {
+      "B": 2,
+      "D_hold": 5
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:4a0d4c4c-2868-4f6d-920b-d71499c77dfe",
+     "found_by": {
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:401486e2-56e3-49c0-9135-a9adcc10eb37",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:4a07aacf-72e8-4feb-871d-96b75117d195",
+     "found_by": {
+      "A": 3,
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+     "found_by": {
+      "B": 1,
+      "D_hold": 6
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "A": 2,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+     "found_by": {
+      "A": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q011",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+   "rule": "J-5178 frozen question Q18: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1795121348)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:69e95d5b-a2c2-42f0-bedf-e1f3e2159193",
+     "found_by": {
+      "B": 2,
+      "D_hold": 5
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:4a0d4c4c-2868-4f6d-920b-d71499c77dfe",
+     "found_by": {
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:401486e2-56e3-49c0-9135-a9adcc10eb37",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:4a07aacf-72e8-4feb-871d-96b75117d195",
+     "found_by": {
+      "A": 3,
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+     "found_by": {
+      "B": 1,
+      "D_hold": 6
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "A": 2,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+     "found_by": {
+      "A": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q012",
+   "family": "HO",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1793672682_0",
+   "rule": "NEW. Hypothesis with a HYPOTHESIS_ABOUT edge to an object that has >=3 stored OBSERVATION_OF observations; query = the hypothesis; asks for observations of that object. 6 of the qualifying hypotheses chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_study_item_book_A_Room_with_a_View_1794174563",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793640372",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_thyme_1791508332",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_stone_682963_1788461780",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793642522",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_item_twine_1787683160",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_lettuce_5ea9_1789170395",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_plant_lettuce_5ea9_1789592308",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_possum_trap_1792199341",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_item_possum_trap_1788418433",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q013",
+   "family": "SU",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1793858329_1",
+   "rule": "NEW. Hypothesis that is either end of a SUPERSEDES edge (Du revised or replaced a hypothesis); asks which other hypotheses revise, replace or continue it. Pool is the other 8 hypotheses (all of them; there are only 9).",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794339815_4",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794159745_3",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "hyp:inf_garden_item_possum_trap_1792428180_1",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "hyp:inf_garden_item_possum_trap_1792427864_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "hyp:inf_garden_item_compost_heap_1794049170_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794112909_2",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1793672682_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "hyp:inf_garden_plant_rosemary_1794175189_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q014",
+   "family": "OK",
+   "is_control": false,
+   "query_id": "obs:obs_shore_kelp_bf239b_1789178805",
+   "rule": "NEW. Observation of an object whose id kind prefix 'obj:shore_kelp' (object id minus trailing hex/number) is shared by >=3 distinct objects with stored observations; asks for observations of OTHER objects of the same kind. One query per kind, 10 kinds chosen by sha256 rank of the kind, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_shore_shell_b59a55_1789181102",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_driftwood_17_1789176422",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_kelp_530eea_1787064029",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_shell_0c2d66_1788502034",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_shore_kelp_530eea_1787037264",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_stone_682963_1788326333",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_kelp_530eea_1787064042",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_kelp_530eea_1787064078",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_kelp_bf239b_1789188408",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_study_item_book_Bird_Stories_from_Burroughs_Sketches_of_Bird_Life_Taken_from_1791135327",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q015",
+   "family": "SU",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_item_possum_trap_1792428180_1",
+   "rule": "NEW. Hypothesis that is either end of a SUPERSEDES edge (Du revised or replaced a hypothesis); asks which other hypotheses revise, replace or continue it. Pool is the other 8 hypotheses (all of them; there are only 9).",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794112909_2",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1793858329_1",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794159745_3",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "hyp:inf_garden_item_compost_heap_1794049170_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1793672682_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "hyp:inf_garden_plant_rosemary_1794175189_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "hyp:inf_garden_item_possum_trap_1792427864_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794339815_4",
+     "found_by": {
+      "all_hyps": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q016",
+   "family": "DP",
+   "is_control": false,
+   "query_id": "frag:53a3c070-21f5-47a7-93c7-ef5f17a7a7ba",
+   "rule": "J-5178 frozen question Q32: other fragments with a PART_OF edge to the same dream (dream:dream_1795082423)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:1a851631-1da7-4c4b-9234-80c45586566a",
+     "found_by": {
+      "A": 1,
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:3ed5c2ff-43ef-49af-94fc-5f3a89831ef6",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:d8acdf6b-df54-41fa-aeee-75a785b5b3e8",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:e22284ee-eebc-4d0f-b8f0-081ea6d6af6c",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:3ff956ad-91b9-402a-9a29-f25d99c71149",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:73d85579-38ac-483a-bb9c-017603ff76bc",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:98e70c3f-428a-42b3-819a-b4e023773019",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:81b95d66-e10b-4bec-a2d2-c3fd1abc5a8e",
+     "found_by": {
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:70cda409-440a-4939-900c-b3db80f8a988",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:bf0334ea-2ead-46b4-9ea3-5e80f54088f9",
+     "found_by": {
+      "A": 2,
+      "B": 2,
+      "D_hold": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q017",
+   "family": "DP",
+   "is_control": false,
+   "query_id": "frag:7764ff5d-813f-4001-8cc4-956eae9185c4",
+   "rule": "J-5178 frozen question Q37: other fragments with a PART_OF edge to the same dream (dream:dream_1794743907)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:223fe474-a5d6-4908-82a8-453bcc5fb96d",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:340661c9-0f44-4cdc-a673-5da3d6e84bee",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:055b3d37-2c00-4232-9a38-021729799046",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:62e1ec69-a02f-484a-be92-365a53a97405",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:d3e53a51-ffd8-489a-b32a-470028b596dc",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:5cffec2c-130b-44e1-84d8-6a31cce0689a",
+     "found_by": {
+      "A": 2,
+      "B": 2,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:f8f46f5a-3989-42b5-a603-81f4b12f7749",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:364c9886-93c2-45a1-a910-d3d4b01671f7",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:f5e57aba-09d6-488c-81c9-1370120625bf",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:e2b0a1eb-76cf-4819-bc16-8f1ea00e2059",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q018",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:87b928bd-d84f-4677-9759-b84f1cc6c991",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:5848b004-a5da-4c2a-9b40-4ad481ab9229",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:b8658802-2625-4d33-8e03-aaa99c3fb8c5",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:d75afa13-ae59-472f-bf47-6ef8619eb802",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:bf71ad32-8116-4514-b34c-4b4c7c62e439",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:94bee092-4304-4043-9643-e3163743ff46",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:2abfd784-f7ce-459d-8aaa-bff2d21573f4",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:b56b5127-bd0f-4326-b777-cc0864aa9415",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:d1b7d98f-be8e-4463-9182-ac56c30fa65c",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:ad29345a-0954-4b59-9e64-05a48c94b662",
+     "found_by": {
+      "A": 1,
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:4812ace0-7133-4f2f-94e1-d1878e0e23b4",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q019",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:c66d6746-deb0-4467-9989-dfd7c0473747",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:c9080011-86ce-4b1c-a80d-50faefbccf76",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "B": 1,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:77dea97a-ca1c-40a6-9e2c-fcac07a386a4",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:b35dd81d-5cea-41f5-918a-43e12f437bad",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:f450b665-4904-42d0-a392-c14aed457ae7",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q020",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_item_possum_trap_1792427864_0",
+   "rule": "J-5178 frozen question Q02: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_study_item_book_The_Rain_Cloud_or_An_Account_of_the_Nature_Properties_Danger_1791654930",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_driftwood_ec5091_1787618261",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_item_possum_trap_1792429214",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794279020",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_twine_1788453958",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_stone_36d383_1794251018",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_birch_042_1787038266",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794071376",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_possum_trap_1792426464",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_thyme_1789004945",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q021",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:19d4e1d1-0b75-4a96-973f-d7bb8fde2b89",
+   "rule": "J-5178 frozen question Q20: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794661416)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:64a31b48-a5f0-4976-b209-a1e142851d21",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:2907240f-5857-47a1-a727-493677ea239c",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:bf71ad32-8116-4514-b34c-4b4c7c62e439",
+     "found_by": {
+      "A": 2,
+      "B": 4
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:42d1f36c-21f1-4723-b8e8-88fd5c6e5df9",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:4ac45849-6b14-4694-bed0-561044a45f11",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:dc286eb9-46c3-4e01-a04b-36cea5b366f2",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:f33be3b4-fcfd-411c-8ad3-4104cd066541",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:67ee2895-c38b-4ee2-b14f-f96b7b51e089",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:bf99cd55-6113-42a9-bd0c-b6ed37420e7a",
+     "found_by": {
+      "A": 1,
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:5aa07498-0c3e-4392-a8f0-606f3ca5651e",
+     "found_by": {
+      "B": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q022",
+   "family": "OB",
+   "is_control": false,
+   "query_id": "obs:obs_garden_plant_strawberries_1795527078",
+   "rule": "J-5178 frozen question Q40: other observations with OBSERVATION_OF to the same object (obj:garden_plant_strawberries)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_study_item_almanac_1787785630",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_wood_deadfall_wood_574a79_1788539011",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_item_bird_bath_1788389125",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_sea_glass_5e60b2_1788036984",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_bird_bath_1788580837",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_study_item_almanac_1787784054",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_item_possum_trap_1788460271",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_item_bird_bath_1789230861",
+     "found_by": {
+      "A": 3,
+      "B": 5
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_driftwood_ec5091_1787096306",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_thyme_1792171881",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q023",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:26071bcf-ee12-4bfc-8a6f-ecbcffd60c05",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:7cc7390f-46ac-4679-b706-d227f9cf3d28",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:c3ba6650-4097-40a1-be89-b934b3563572",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:b860cebf-2d2d-4198-af76-9d81a724a714",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:9898fba8-de34-47c1-a693-ed6762f5ec6c",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:f1d4e013-ad19-4f69-8dd2-87a8f6073ee1",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:54caf31a-2752-4124-91b1-b2d4c82af629",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:1c8d5a34-64ea-4ce2-bef5-da9d39dd755f",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:e1a781f3-c850-4439-a5a3-69ded23957e6",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:2aec554b-fd36-450e-a5cf-d714e9925b9f",
+     "found_by": {
+      "A": 3,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:136fc436-3e6c-4a69-ada1-4a0f24d7d9a5",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q024",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:69e95d5b-a2c2-42f0-bedf-e1f3e2159193",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:77dea97a-ca1c-40a6-9e2c-fcac07a386a4",
+     "found_by": {
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:4a0d4c4c-2868-4f6d-920b-d71499c77dfe",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:fdfaf53c-6191-48a4-88d5-5aa85b15f106",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:72fa5b83-5797-444c-8e59-1d051c1039ad",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:b35dd81d-5cea-41f5-918a-43e12f437bad",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:a1d5feff-d82a-488b-bec0-844b39bd4f80",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q025",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:77dea97a-ca1c-40a6-9e2c-fcac07a386a4",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:4a0d4c4c-2868-4f6d-920b-d71499c77dfe",
+     "found_by": {
+      "A": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:b35dd81d-5cea-41f5-918a-43e12f437bad",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:72fa5b83-5797-444c-8e59-1d051c1039ad",
+     "found_by": {
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:6b4070bb-79ba-49e3-b305-64ab6af4fc2f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:a3ff06d1-9932-4384-99f2-63df78329c22",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:bdc9af4f-5407-42f4-9fee-d7bfccda6490",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:ec8a7311-6364-4e23-b025-8705c5db358e",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:69e95d5b-a2c2-42f0-bedf-e1f3e2159193",
+     "found_by": {
+      "B": 1,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "B": 2
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q026",
+   "family": "OB",
+   "is_control": false,
+   "query_id": "obs:obs_garden_shell_cfe92f_1787784869",
+   "rule": "J-5178 frozen question Q42: other observations with OBSERVATION_OF to the same object (obj:garden_shell_cfe92f)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_plant_thyme_1791801247",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_stone_682963_1788068641",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_shell_1ab977_1791770707",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_driftwood_ec5091_1787784811",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_study_item_book_Bird_Stories_from_Burroughs_Sketches_of_Bird_Life_Taken_from_1791655361",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_shell_1ab977_1790451123",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_shell_b59a55_1789181102",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_shell_cfe92f_1787037831",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_shell_d56354_1787784811",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_shell_cfe92f_1788302325",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q027",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_item_possum_trap_1792428180_1",
+   "rule": "J-5178 frozen question Q03: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_item_twine_1791727245",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_study_item_book_Time_and_Tide_A_Romance_of_the_Moon_1793327227",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_kelp_c6e13d_1789958846",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_kelp_c6e13d_1790520019",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_possum_trap_1788460271",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_kelp_c6e13d_1789590133",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_stone_df28a7_1788026763",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_item_possum_trap_1792426464",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_possum_trap_1792429214",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_thyme_1791566486",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q028",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:87b928bd-d84f-4677-9759-b84f1cc6c991",
+   "rule": "J-5178 frozen question Q12: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794511748)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:5848b004-a5da-4c2a-9b40-4ad481ab9229",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:b872e3f9-fa5f-49c8-9c5f-d4472f90dd12",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:d75afa13-ae59-472f-bf47-6ef8619eb802",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:bf71ad32-8116-4514-b34c-4b4c7c62e439",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:2abfd784-f7ce-459d-8aaa-bff2d21573f4",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:b56b5127-bd0f-4326-b777-cc0864aa9415",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:ad29345a-0954-4b59-9e64-05a48c94b662",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:4840fff1-a456-445d-b194-45a1c7422e54",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q029",
+   "family": "OB",
+   "is_control": false,
+   "query_id": "obs:obs_shore_shell_fb8e9a_1792211924",
+   "rule": "J-5178 frozen question Q39: other observations with OBSERVATION_OF to the same object (obj:shore_shell_fb8e9a)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_shore_shell_0c2d66_1787037264",
+     "found_by": {
+      "B": 5
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_shell_0c2d66_1787037234",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793340754",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_thyme_1794323761",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_shore_bottle_623fb6_1792212545",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_shell_fb8e9a_1792044261",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_shell_fb8e9a_1792191271",
+     "found_by": {
+      "A": 3,
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_item_possum_trap_1792335249",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_bottle_623fb6_1792212633",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_shell_fb8e9a_1792044075",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q030",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:c9080011-86ce-4b1c-a80d-50faefbccf76",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:b35dd81d-5cea-41f5-918a-43e12f437bad",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:c66d6746-deb0-4467-9989-dfd7c0473747",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:6b656834-2782-440a-98a4-af58792f28b1",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:92afca59-a159-4ed1-a3fc-cab34563903e",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:9b7176b1-2e41-4a4a-bf55-cbbb8989d280",
+     "found_by": {
+      "A": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q031",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1794159745_3",
+   "rule": "J-5178 frozen question Q07: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_study_item_book_A_Room_with_a_View_1793754650",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794158927",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_driftwood_ec5091_1788300754",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_wood_deadfall_wood_574a79_1795079899",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_possum_trap_1792426464",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_study_item_book_The_Napoleon_Gallery_or_Illustrations_of_the_life_and_times_1795982913",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794160673",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_item_twine_1791423978",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_wood_deadfall_wood_574a79_1795066147",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794237247",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q032",
+   "family": "DP",
+   "is_control": false,
+   "query_id": "frag:348f09c4-2094-406d-b746-ebf402fb1471",
+   "rule": "J-5178 frozen question Q36: other fragments with a PART_OF edge to the same dream (dream:dream_1794926626)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:afa5880d-af9e-4104-bae4-d3abd3bac43a",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:83fb934d-1346-4df0-8286-042cc24a763b",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:2456dd37-81ca-4a02-a60e-c334a8802027",
+     "found_by": {
+      "A": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:33892842-856c-47bc-aadc-17bff1a3b1ee",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:22ba5f28-61fa-4fcb-aabe-277bf916704a",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:93abd9b1-e792-4c0d-b76a-61d77daa6e87",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:dd881708-daa9-452c-9d1e-e8d1710b8c65",
+     "found_by": {
+      "A": 2,
+      "B": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:719903a7-dd8c-4dac-bfc7-729bc9ed34d9",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:dd98bd7b-bcba-471c-87c5-5ead73b57560",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:132f7c11-56e3-49e6-8363-5f0f823024fa",
+     "found_by": {
+      "A": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q033",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:51de9ed7-238b-4dcb-8278-c5f6b5282380",
+   "rule": "J-5178 frozen question Q21: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794984311)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:deeab726-f5b7-4691-b980-ad9aa3c0c598",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:0b854566-181a-4e96-827f-620adb6ba035",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:8173446e-91ed-4354-b389-d4c5c44e482e",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:8059a8ce-5b7a-4075-8227-aadce1e70508",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:98a6497f-26cb-452d-88fc-be19678ee8a1",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:0592289e-7a1b-48f4-ae06-2602fe1d6ff8",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:0e8aa04b-160c-48e9-91af-a2e787ecddf2",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:5730b398-7f9e-4330-8077-5b0b3c0fabcd",
+     "found_by": {
+      "A": 2,
+      "B": 4
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q034",
+   "family": "HO",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1793858329_1",
+   "rule": "NEW. Hypothesis with a HYPOTHESIS_ABOUT edge to an object that has >=3 stored OBSERVATION_OF observations; query = the hypothesis; asks for observations of that object. 6 of the qualifying hypotheses chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_shore_shell_0c2d66_1788390766",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_item_bird_bath_1794593826",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793858159",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793857152",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_shore_shell_d41ed3_1791878290",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793758367",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_made_stick_fe81_1794626743",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_shell_d41ed3_1791908831",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_stone_e04a03_1788409068",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_shell_0c2d66_1787983681",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q035",
+   "family": "SU",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1794339815_4",
+   "rule": "NEW. Hypothesis that is either end of a SUPERSEDES edge (Du revised or replaced a hypothesis); asks which other hypotheses revise, replace or continue it. Pool is the other 8 hypotheses (all of them; there are only 9).",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794112909_2",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "hyp:inf_garden_item_compost_heap_1794049170_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1793672682_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794159745_3",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "hyp:inf_garden_item_possum_trap_1792428180_1",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1793858329_1",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "hyp:inf_garden_plant_rosemary_1794175189_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "hyp:inf_garden_item_possum_trap_1792427864_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q036",
+   "family": "HO",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_item_possum_trap_1792428180_1",
+   "rule": "NEW. Hypothesis with a HYPOTHESIS_ABOUT edge to an object that has >=3 stored OBSERVATION_OF observations; query = the hypothesis; asks for observations of that object. 6 of the qualifying hypotheses chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_item_twine_1791727245",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_study_item_book_Time_and_Tide_A_Romance_of_the_Moon_1793327227",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_kelp_c6e13d_1789958846",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_kelp_c6e13d_1790520019",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_possum_trap_1788460271",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_kelp_c6e13d_1789590133",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_stone_df28a7_1788026763",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_item_possum_trap_1792425909",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_possum_trap_1792426464",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_thyme_1791566486",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q037",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:2f4f2fd0-03e8-4a7a-b619-7e6293b60088",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:7ab87689-6c0c-4ea5-a5ba-152f0d5ba622",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:213f223f-0432-4c50-8ef8-edf39d98e1ff",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:5de37880-da51-45f4-89c3-113791bd755f",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:25fca05c-d2f1-4abb-936a-e579e5e7db50",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:9745d88d-40a5-40b0-a5a1-d5a4be24ba16",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:ce79deb3-f486-4baf-87e3-ba7c20ee5c43",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:1c3f3a4b-0cda-4e56-978c-6d669d2995d5",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:fd0330d0-6b97-47c7-b32f-7a4e3af613a0",
+     "found_by": {
+      "B": 2
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q038",
+   "family": "DP",
+   "is_control": false,
+   "query_id": "frag:1f7ed956-d734-4a2e-ba78-112d836ba3b4",
+   "rule": "J-5178 frozen question Q34: other fragments with a PART_OF edge to the same dream (dream:dream_1794645810)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:17eab725-1706-4d89-8609-3c880a074c04",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:8fe87bc4-7b18-4eb5-be0a-bb4359ef4da7",
+     "found_by": {
+      "A": 2,
+      "B": 3,
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:695496f9-335b-4cf1-9fbd-43c838a33123",
+     "found_by": {
+      "D_hold": 6
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:340661c9-0f44-4cdc-a673-5da3d6e84bee",
+     "found_by": {
+      "A": 1,
+      "B": 2,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:48ff2057-bb6e-4837-8638-8b96eb22c671",
+     "found_by": {
+      "D_hold": 5
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:8252729e-119b-413b-b8d9-362ee4f7bf88",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:6ab73fbe-e297-4340-b00e-a0d5d4348e4a",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:24401a4b-efb0-4dca-90fe-1e73d4ecd47a",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:35531366-4326-437d-92a9-137d1a802d96",
+     "found_by": {
+      "B": 1,
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:d30b6845-70c8-42de-b0e1-348e219c1871",
+     "found_by": {
+      "A": 3,
+      "D_hold": 2
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q039",
+   "family": "HO",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1794339815_4",
+   "rule": "NEW. Hypothesis with a HYPOTHESIS_ABOUT edge to an object that has >=3 stored OBSERVATION_OF observations; query = the hypothesis; asks for observations of that object. 6 of the qualifying hypotheses chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794339256",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_stone_e04a03_1788032490",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_driftwood_ec5091_1788306927",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_item_twine_1794112909",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794338710",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_stone_e04a03_1788407396",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_kelp_530eea_1787064042",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_kelp_530eea_1787064029",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_stone_e04a03_1788406042",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_stone_682963_1788119591",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q040",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:90177f07-bb99-4c48-9cde-e885c9e03502",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:e26b9c28-2a53-45ad-badc-a3856ab4266f",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:693e4b42-8fc7-48fa-b862-b729bff39b7f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:27904b0d-a4a9-4d8a-b408-58e67c1da30f",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:9d0ca64e-13d2-4ca2-8ec6-76bcbd8dbcca",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:08e91247-fac6-472a-85a6-a723b8eea055",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:7859dc1c-398e-47d2-87d9-3dafd4f577e8",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:fb1d3577-3509-4a62-afbf-d7c21a336532",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:9fecd2f3-6f67-46ef-95ef-2c0e661eb694",
+     "found_by": {
+      "A": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q041",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:b935b018-c332-4510-91f8-f62eb494e629",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:b1d2b48e-1d2e-4583-a922-b27e264c7962",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:37eaf483-6dc7-492b-9bf7-6ff1e8e636aa",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:58835619-27bc-4f87-b6a5-fff9fc11014e",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:bf7c7337-4ee0-4c19-bc52-a26e8d48df1e",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:c55aedb8-41a4-41f9-a2a7-6e39cbe4e04a",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:b9a0f7a0-2ac6-4dab-87b8-f0d948bb493c",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:5d5cc080-2d3c-43bd-8d56-bcc421eb0930",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:5eac3d1b-b4c5-4129-89c4-1b6322051d5f",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:2e528a8f-4f25-4ab5-a484-9b3b57891594",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:c1afa3f7-6f41-4505-b712-a3122b4f1ffe",
+     "found_by": {
+      "A": 1,
+      "B": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q042",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:7a7eddfc-4871-420c-9f61-f989d8d3805a",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:9b7176b1-2e41-4a4a-bf55-cbbb8989d280",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:5d7335ec-dece-47a0-abc2-1ed23dd294c9",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:4a0d4c4c-2868-4f6d-920b-d71499c77dfe",
+     "found_by": {
+      "A": 1,
+      "B": 2,
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:b35dd81d-5cea-41f5-918a-43e12f437bad",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:198d34bf-4749-48e7-8503-969cd19b6764",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:77dea97a-ca1c-40a6-9e2c-fcac07a386a4",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+     "found_by": {
+      "A": 2,
+      "B": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q043",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:edeb4d59-8cc8-4bb2-86af-e00c2e8b7ef8",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:52516fd0-f9c4-4e39-bd40-e3d7c8929736",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:4a07aacf-72e8-4feb-871d-96b75117d195",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:fbd688a4-251b-463f-9268-b0b914ba8dd5",
+     "found_by": {
+      "A": 1,
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:f212d28b-5ff8-4f85-8966-0f8f87816037",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:4918af66-69ed-4e22-b8d8-a988b51ca951",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:c9080011-86ce-4b1c-a80d-50faefbccf76",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:22944143-469e-4ca2-80c3-475cece2dfeb",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:b4fd8dbf-46ee-4bb7-a44d-93d2975c6da9",
+     "found_by": {
+      "B": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q044",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:58c0cfaf-06f9-4d27-86f1-528b91106812",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:d66abdf8-28b3-41bc-aa9e-b6a1d8ef4e26",
+     "found_by": {
+      "A": 3,
+      "B": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:6d01cb31-a3c0-4f89-b346-ad2d24cb4b32",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:6babce1b-b033-4d0c-bc00-3ccb5f664d14",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:4f596f2a-09c4-41dd-b25b-219ef059b2d7",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:70ed016e-f5c6-471b-a561-68decc9a7c92",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:37212c3b-bfdd-4a35-bb17-02a9750eb555",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:0a355813-fa86-4736-a592-459fb7a267e9",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:65870a32-decd-407c-99a4-13ac323f937b",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:1bfcbbb7-f289-4096-9582-49cd73145949",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:6e40723c-4f6a-44a8-82cd-6264c4605e36",
+     "found_by": {
+      "B": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q045",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_item_compost_heap_1794049170_0",
+   "rule": "J-5178 frozen question Q01: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_stone_36d383_1787280350",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794327158",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_item_twine_1791737084",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_item_twine_1792374405",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_bird_bath_1788389125",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_item_possum_trap_1792241435",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794049447",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_item_bird_bath_1788580837",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_compost_heap_1794048749",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_item_twine_1794288896",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q046",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:7c8a1f14-6933-455e-8c33-6990150eefb8",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:19d4e1d1-0b75-4a96-973f-d7bb8fde2b89",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:c66d6746-deb0-4467-9989-dfd7c0473747",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:69066253-7cd1-4c44-bfbd-9427dbbaf496",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:f212d28b-5ff8-4f85-8966-0f8f87816037",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+     "found_by": {
+      "A": 1,
+      "B": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:69e95d5b-a2c2-42f0-bedf-e1f3e2159193",
+     "found_by": {
+      "A": 3,
+      "B": 4
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q047",
+   "family": "DP",
+   "is_control": false,
+   "query_id": "frag:62e1ec69-a02f-484a-be92-365a53a97405",
+   "rule": "J-5178 frozen question Q31: other fragments with a PART_OF edge to the same dream (dream:dream_1794750262)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:356ba8f3-e6ee-4c22-b497-ace293ea4546",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:d72bd8d2-b91c-4897-b97b-bcf3ee40c7b6",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:7be45b1c-67ea-47ae-9609-743c8c1312f6",
+     "found_by": {
+      "A": 1,
+      "B": 4,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:5a94a5b8-0463-4993-b6eb-94b45fb0d68b",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:37f73ac2-24cd-4051-9d51-118ed4ddb301",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:8648ed6f-183b-4185-8987-90a8912732d5",
+     "found_by": {
+      "A": 2,
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:a3ecd4fa-ce2e-4868-a933-5360abf283ae",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:0065d4b8-3e59-477d-adfb-e502787a9a47",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:364c9886-93c2-45a1-a910-d3d4b01671f7",
+     "found_by": {
+      "D_hold": 5
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:597191e4-f6dd-47b2-8c78-1eae57c95404",
+     "found_by": {
+      "A": 3,
+      "D_hold": 4
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q048",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_rosemary_1794175189_0",
+   "rule": "J-5178 frozen question Q09: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_item_twine_1795282507",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_item_twine_1793639785",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_thyme_1791572632",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793766920",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_plant_thyme_1790680031",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_kelp_bf239b_1789178805",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_rosemary_1794175632",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_plant_thyme_1790705959",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_kelp_bf239b_1789188408",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_rosemary_1794175166",
+     "found_by": {
+      "D_hold": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q049",
+   "family": "OB",
+   "is_control": false,
+   "query_id": "obs:obs_garden_plant_thyme_50d1_1793313321",
+   "rule": "J-5178 frozen question Q41: other observations with OBSERVATION_OF to the same object (obj:garden_plant_thyme_50d1)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_item_bird_bath_1789966787",
+     "found_by": {
+      "B": 5
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_item_bird_bath_1789966763",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_item_bird_bath_1789230861",
+     "found_by": {
+      "A": 3,
+      "B": 3
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793524612",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_bird_bath_1788389125",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_item_seed_tin_1787930435",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793718879",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_plant_rosemary_1792318939",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_bird_bath_1788580837",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_item_possum_trap_1792335730",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q050",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1794112909_2",
+   "rule": "J-5178 frozen question Q06: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794112348",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_kelp_c6e13d_1789958846",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_thyme_1791524192",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_bottle_623fb6_1787982769",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_stone_36d383_1794251018",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_kelp_530eea_1787249542",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794112860",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_bottle_623fb6_1788012431",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_kelp_c6e13d_1789590133",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_driftwood_17_1787038266",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q051",
+   "family": "HO",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_item_possum_trap_1792427864_0",
+   "rule": "NEW. Hypothesis with a HYPOTHESIS_ABOUT edge to an object that has >=3 stored OBSERVATION_OF observations; query = the hypothesis; asks for observations of that object. 6 of the qualifying hypotheses chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_study_item_book_The_Rain_Cloud_or_An_Account_of_the_Nature_Properties_Danger_1791654930",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_driftwood_ec5091_1787618261",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_item_possum_trap_1792426464",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794279020",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_twine_1788453958",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_stone_36d383_1794251018",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_birch_042_1787038266",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794071376",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_possum_trap_1792425909",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_thyme_1789004945",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q052",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:11cfee47-86a6-4bb9-8492-52ec58fcfde4",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:c2a005e2-ce3b-47da-8731-9c98515f4754",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:d305ffc1-b4af-41c8-929e-1ed3034ad34b",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:c02c5228-d7a6-479f-a47b-5ddcaa96419c",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:c7d1dcc2-80c6-410f-a46a-2522fd70e533",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:89b5f4e0-51df-40cc-8379-b819dc7abe7d",
+     "found_by": {
+      "A": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:a039c2e3-4bed-42e9-916c-d7af9ee3249d",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:d6df9737-fafd-4090-b52d-2869fc0f5c1f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:bc6f0be8-d43b-4e23-a1b2-1a19e3f8b22a",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:1fb89306-454a-4dd8-b699-983b76f9709e",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:d955c410-6e81-4870-abf2-7393866b352b",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q053",
+   "family": "CTL",
+   "is_control": true,
+   "query_id": "frag:63a9681a-d991-4175-920d-634bd4a236f2",
+   "rule": "CONTROL. Fragment with no stored edge of any kind, so no stored link answers it; chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:7e21003d-bcaf-42ea-96be-5dcf427dd291",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:1c5c08be-58d3-490a-b46d-f575454d4a5b",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:1a4fcb39-d611-4120-b204-700d4c9cb8ef",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:bbed5b03-c8ca-4dd7-abdf-99e5912e5ee9",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:a041089e-c77d-4963-b09b-fbbb02291497",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:1302daaa-e075-443d-80ed-ddc808dd6847",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:4f596f2a-09c4-41dd-b25b-219ef059b2d7",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:6a8f97b1-5153-428e-9ab4-ea6efe3140f1",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:32b94e53-65fe-423d-832f-f50594052a77",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:1939d400-c148-4159-b876-a42e71e4d9ea",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q054",
+   "family": "OK",
+   "is_control": false,
+   "query_id": "obs:obs_shore_shell_fb8e9a_1792211924",
+   "rule": "NEW. Observation of an object whose id kind prefix 'obj:shore_shell' (object id minus trailing hex/number) is shared by >=3 distinct objects with stored observations; asks for observations of OTHER objects of the same kind. One query per kind, 10 kinds chosen by sha256 rank of the kind, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_shore_shell_0c2d66_1787037264",
+     "found_by": {
+      "B": 5
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_shell_0c2d66_1787037234",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793340754",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_thyme_1794323761",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_shore_bottle_623fb6_1792212545",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_shell_fb8e9a_1792044261",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_shell_fb8e9a_1792191271",
+     "found_by": {
+      "A": 3,
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_item_possum_trap_1792335249",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_bottle_623fb6_1792212633",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_shell_fb8e9a_1792044075",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q055",
+   "family": "OB",
+   "is_control": false,
+   "query_id": "obs:obs_garden_plant_chickweed_8064_1788310037",
+   "rule": "J-5178 frozen question Q43: other observations with OBSERVATION_OF to the same object (obj:garden_plant_chickweed_8064)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_shore_driftwood_ec5091_1788309908",
+     "found_by": {
+      "D_hold": 4
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_plant_thyme_1791748320",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_lettuce_5ea9_1789592308",
+     "found_by": {
+      "B": 5
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_chickweed_8064_1788310136",
+     "found_by": {
+      "A": 3,
+      "B": 3,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_study_item_almanac_1789744140",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_plant_chickweed_8064_1787621940",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_item_possum_trap_1792088455",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_plant_lettuce_5ea9_1789170395",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_shell_d56354_1788309933",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_chickweed_8064_1788310106",
+     "found_by": {
+      "A": 2,
+      "B": 2,
+      "D_hold": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q056",
+   "family": "OB",
+   "is_control": false,
+   "query_id": "obs:obs_garden_plant_nasturtium_0614_1795875401",
+   "rule": "J-5178 frozen question Q45: other observations with OBSERVATION_OF to the same object (obj:garden_plant_nasturtium_0614)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_plant_rosemary_1788302952",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_plant_lettuce_5ea9_1789170395",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_lettuce_d0c8_1795878314",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_mint_1795516815",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_plant_thyme_1791855989",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_plant_lettuce_5ea9_1789592308",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_chickweed_8064_1787621940",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_plant_chickweed_8064_1788310037",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_plant_rosemary_1794795081",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_plant_chickweed_8064_1788310106",
+     "found_by": {
+      "A": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q057",
+   "family": "OB",
+   "is_control": false,
+   "query_id": "obs:obs_shore_sea_glass_107e22_1787129400",
+   "rule": "J-5178 frozen question Q44: other observations with OBSERVATION_OF to the same object (obj:shore_sea_glass_107e22)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_item_rain_barrel_1789952469",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_bottle_623fb6_1790014389",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_shell_d56354_1787128549",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_bottle_623fb6_1787982769",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_shore_shell_d56354_1787701768",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_driftwood_ec5091_1787128819",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_bottle_623fb6_1790079717",
+     "found_by": {
+      "B": 5
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_bottle_623fb6_1788012431",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_plant_rosemary_1792339904",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_bottle_623fb6_1789204541",
+     "found_by": {
+      "A": 3,
+      "B": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q058",
+   "family": "DP",
+   "is_control": false,
+   "query_id": "frag:37f73ac2-24cd-4051-9d51-118ed4ddb301",
+   "rule": "J-5178 frozen question Q35: other fragments with a PART_OF edge to the same dream (dream:dream_1794736921)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:2aec554b-fd36-450e-a5cf-d714e9925b9f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:a1b4c991-8068-4737-8bdc-156e85da82a3",
+     "found_by": {
+      "A": 2,
+      "B": 3,
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:e7cd76e4-649e-4a13-ba21-2ae3fe004893",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:2e0e9fcc-5b6c-4d7c-b7be-4a7c4027074f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:055b3d37-2c00-4232-9a38-021729799046",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:f515908e-9cde-4fbd-b501-1022740b50b1",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:7529b6d8-7a8e-412c-9d2f-efeb83a91fec",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:055f32d8-3098-43d2-bb31-4ed53ca7c75c",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:d5b5b75c-ed4f-4de6-812f-31794fa0292e",
+     "found_by": {
+      "A": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:3f99f57c-140d-4011-a30b-0475c8000cee",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q059",
+   "family": "OK",
+   "is_control": false,
+   "query_id": "obs:obs_garden_stone_74051f_1787988047",
+   "rule": "NEW. Observation of an object whose id kind prefix 'obj:garden_stone' (object id minus trailing hex/number) is shared by >=3 distinct objects with stored observations; asks for observations of OTHER objects of the same kind. One query per kind, 10 kinds chosen by sha256 rank of the kind, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_stone_74051f_1787988095",
+     "found_by": {
+      "A": 1,
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_shell_0c2d66_1787904333",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_mint_1794243660",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_shell_c46f4c_1788139187",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_twine_1787991465",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_stone_74051f_1788013693",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_shell_c46f4c_1788123321",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_bottle_623fb6_1787982769",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_twine_1787987673",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_sea_glass_107e22_1788942196",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q060",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1794339815_4",
+   "rule": "J-5178 frozen question Q08: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794339256",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_stone_e04a03_1788032490",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_driftwood_ec5091_1788306927",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_item_twine_1794112909",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_plant_dandelion_b443_1794338710",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_stone_e04a03_1788407396",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_kelp_530eea_1787064042",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_kelp_530eea_1787064029",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_stone_e04a03_1788406042",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_stone_682963_1788119591",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q061",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1793858329_1",
+   "rule": "J-5178 frozen question Q05: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_shore_shell_0c2d66_1788390766",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_item_bird_bath_1794593826",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793858159",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793858578",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_shore_shell_d41ed3_1791878290",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793758367",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_made_stick_fe81_1794626743",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_shell_d41ed3_1791908831",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_stone_e04a03_1788409068",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_shell_0c2d66_1787983681",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q062",
+   "family": "OK",
+   "is_control": false,
+   "query_id": "obs:obs_shore_stone_682963_1787775960",
+   "rule": "NEW. Observation of an object whose id kind prefix 'obj:shore_stone' (object id minus trailing hex/number) is shared by >=3 distinct objects with stored observations; asks for observations of OTHER objects of the same kind. One query per kind, 10 kinds chosen by sha256 rank of the kind, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_plant_thyme_1792210759",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_bone_0f61a5_1787775226",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_shore_stone_682963_1787756340",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_garden_item_rain_barrel_1793435433",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_shore_stone_682963_1787753741",
+     "found_by": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_shore_stone_682963_1787776716",
+     "found_by": {
+      "B": 5,
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_stone_682963_1787758081",
+     "found_by": {
+      "A": 3,
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_stone_682963_1787775279",
+     "found_by": {
+      "B": 4,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_shore_shell_0c2d66_1788390682",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_stone_682963_1787776723",
+     "found_by": {
+      "D_hold": 4
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q063",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:0b3ca8ed-ccce-425f-9f56-f23ae0179911",
+   "rule": "J-5178 frozen question Q17: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794985909)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:de2963ff-b066-4bb9-9087-b04ccd0a16ee",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:b3a9ebc9-1cfd-4274-8223-bb6994ec545e",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:27931fbc-da97-45b2-87fb-938e551bd097",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:50e187a8-49f3-4568-b2ba-1d032383d4f5",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:3ab0d8ec-9248-4f49-a542-2ad542b68efd",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:59378fb3-2d0f-40d4-828f-8c27334fcc45",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:7c10d2e2-c577-4f90-8fa2-c467d6673086",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:432ed302-a2bf-47ec-86c5-06bfea9f0b57",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:bff8ee34-9b8e-40b4-8191-226495b4b864",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:918d5da6-c2ee-4046-be9a-d5b3051b849e",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q064",
+   "family": "OB",
+   "is_control": false,
+   "query_id": "obs:obs_garden_stone_74051f_1787988047",
+   "rule": "J-5178 frozen question Q38: other observations with OBSERVATION_OF to the same object (obj:garden_stone_74051f)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_garden_stone_74051f_1787988095",
+     "found_by": {
+      "A": 1,
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_shore_shell_0c2d66_1787904333",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_mint_1794243660",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_shell_c46f4c_1788139187",
+     "found_by": {
+      "B": 4
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_item_twine_1787991465",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_stone_74051f_1788013693",
+     "found_by": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_shore_shell_c46f4c_1788123321",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_shore_bottle_623fb6_1787982769",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_twine_1787987673",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_shore_sea_glass_107e22_1788942196",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q065",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:158c358f-2fb9-401f-951e-c1bc7aa9f8b7",
+   "rule": "J-5178 frozen question Q10: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794907834)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:d84b6b59-8144-494f-8851-2ae96dcccdf4",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:4920f900-af44-4a2c-ab94-dd9cd6cde80f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:53c2624f-00d8-40fe-9aea-3b67da7715a8",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:968da6f6-6ef8-49e7-a4a9-6f9426601f0d",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:30068f47-c990-4a3f-a9f7-805bbe5903ea",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:38e45251-9449-4620-9915-82902c05b4c4",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:89ee4ff0-edd7-4171-81f6-b4df468eaaaa",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:4812ace0-7133-4f2f-94e1-d1878e0e23b4",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:3b5e168f-1eb5-4011-98cc-fff0a97c3690",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:04c36521-07d2-4b65-a754-9ba96f2465c8",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q066",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:158c358f-2fb9-401f-951e-c1bc7aa9f8b7",
+   "rule": "J-5178 frozen question Q14: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794939620)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:d84b6b59-8144-494f-8851-2ae96dcccdf4",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:4920f900-af44-4a2c-ab94-dd9cd6cde80f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:53c2624f-00d8-40fe-9aea-3b67da7715a8",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:968da6f6-6ef8-49e7-a4a9-6f9426601f0d",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:30068f47-c990-4a3f-a9f7-805bbe5903ea",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:38e45251-9449-4620-9915-82902c05b4c4",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:89ee4ff0-edd7-4171-81f6-b4df468eaaaa",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:4812ace0-7133-4f2f-94e1-d1878e0e23b4",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:3b5e168f-1eb5-4011-98cc-fff0a97c3690",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:04c36521-07d2-4b65-a754-9ba96f2465c8",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q067",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:158c358f-2fb9-401f-951e-c1bc7aa9f8b7",
+   "rule": "J-5178 frozen question Q19: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794943801)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:d84b6b59-8144-494f-8851-2ae96dcccdf4",
+     "found_by": {
+      "A": 3,
+      "B": 2
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:4920f900-af44-4a2c-ab94-dd9cd6cde80f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:53c2624f-00d8-40fe-9aea-3b67da7715a8",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:968da6f6-6ef8-49e7-a4a9-6f9426601f0d",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:30068f47-c990-4a3f-a9f7-805bbe5903ea",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:38e45251-9449-4620-9915-82902c05b4c4",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:89ee4ff0-edd7-4171-81f6-b4df468eaaaa",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:4812ace0-7133-4f2f-94e1-d1878e0e23b4",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:3b5e168f-1eb5-4011-98cc-fff0a97c3690",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:04c36521-07d2-4b65-a754-9ba96f2465c8",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q068",
+   "family": "DP",
+   "is_control": false,
+   "query_id": "frag:11e5838e-c093-4e58-931a-55645475d499",
+   "rule": "J-5178 frozen question Q33: other fragments with a PART_OF edge to the same dream (dream:dream_1794661416)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:85056f6d-dcda-4119-984d-8ab401ea9d34",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:695496f9-335b-4cf1-9fbd-43c838a33123",
+     "found_by": {
+      "A": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:2c3b4a0a-0f37-40ba-81cd-1b52dad96447",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:67ee2895-c38b-4ee2-b14f-f96b7b51e089",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:b7d1fd5b-9b3c-44ab-86ef-8726d2917988",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:8fe87bc4-7b18-4eb5-be0a-bb4359ef4da7",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:9496972e-29ee-4a05-a63a-c5db77474e93",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:e0918d87-af17-4d62-9e99-e85c16dfc245",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:35531366-4326-437d-92a9-137d1a802d96",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:2f60b239-f60a-4da6-9402-b0a8752a54ae",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q069",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+   "rule": "J-5178 frozen question Q13: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794757165)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "A": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:c9080011-86ce-4b1c-a80d-50faefbccf76",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:4a07aacf-72e8-4feb-871d-96b75117d195",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:c66d6746-deb0-4467-9989-dfd7c0473747",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:6b6e7a46-7df8-4134-9d4c-cb46b6726ad7",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:92ca5473-10d5-41a4-87f5-60fb5b89fe6b",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:9b7176b1-2e41-4a4a-bf55-cbbb8989d280",
+     "found_by": {
+      "A": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q070",
+   "family": "DR",
+   "is_control": false,
+   "query_id": "frag:bd05150e-4a07-4eda-8f3b-67ff441fcd0a",
+   "rule": "J-5178 frozen question Q15: other fragments sharing a DREAMT_FROM dream with the query fragment (seed dream dream:dream_1794750262)",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "A": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:c9080011-86ce-4b1c-a80d-50faefbccf76",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:4a07aacf-72e8-4feb-871d-96b75117d195",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:c66d6746-deb0-4467-9989-dfd7c0473747",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:6b6e7a46-7df8-4134-9d4c-cb46b6726ad7",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:68cafff0-b07b-4b06-9672-e242df90b3d4",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:92ca5473-10d5-41a4-87f5-60fb5b89fe6b",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:9b7176b1-2e41-4a4a-bf55-cbbb8989d280",
+     "found_by": {
+      "A": 3
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q071",
+   "family": "CT",
+   "is_control": false,
+   "query_id": "frag:bf99cd55-6113-42a9-bd0c-b6ed37420e7a",
+   "rule": "NEW. Fragment with a CORRESPONDENCE_WITH or WROTE_TO edge to person:travis (a message between Du and Travis); asks for other fragments in the same exchange with that person. 10 of the 17 such fragments chosen by sha256 rank, seed J-5182.",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "frag:699064fe-c48b-420a-9a82-a5de275e5bc7",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "frag:810368d0-4ad2-45d2-8cf1-2865021b79eb",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "frag:3d411c79-aaa5-47b5-9bd7-b881ea1e428d",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c4",
+     "id": "frag:6bddc198-5e38-420c-aafd-0dd9e22e1633",
+     "found_by": {
+      "B": 3
+     }
+    },
+    {
+     "c": "c5",
+     "id": "frag:ad29345a-0954-4b59-9e64-05a48c94b662",
+     "found_by": {
+      "D_hold": 3
+     }
+    },
+    {
+     "c": "c6",
+     "id": "frag:19d4e1d1-0b75-4a96-973f-d7bb8fde2b89",
+     "found_by": {
+      "A": 1,
+      "B": 1,
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "frag:41176c56-cf8f-455b-9044-918e99c597ff",
+     "found_by": {
+      "A": 3
+     }
+    },
+    {
+     "c": "c8",
+     "id": "frag:57e3f3b3-eabf-40e7-97e3-3be289f63c3f",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c9",
+     "id": "frag:9b7176b1-2e41-4a4a-bf55-cbbb8989d280",
+     "found_by": {
+      "A": 2
+     }
+    },
+    {
+     "c": "c10",
+     "id": "frag:87b928bd-d84f-4677-9759-b84f1cc6c991",
+     "found_by": {
+      "D_hold": 2
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q072",
+   "family": "SU",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1793672682_0",
+   "rule": "NEW. Hypothesis that is either end of a SUPERSEDES edge (Du revised or replaced a hypothesis); asks which other hypotheses revise, replace or continue it. Pool is the other 8 hypotheses (all of them; there are only 9).",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "hyp:inf_garden_item_possum_trap_1792428180_1",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "hyp:inf_garden_item_possum_trap_1792427864_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794339815_4",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794112909_2",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "hyp:inf_garden_item_compost_heap_1794049170_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c6",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1793858329_1",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "hyp:inf_garden_plant_rosemary_1794175189_0",
+     "found_by": {
+      "all_hyps": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "hyp:inf_garden_plant_dandelion_b443_1794159745_3",
+     "found_by": {
+      "all_hyps": 1
+     }
+    }
+   ]
+  },
+  {
+   "q": "Q073",
+   "family": "H",
+   "is_control": false,
+   "query_id": "hyp:inf_garden_plant_dandelion_b443_1793672682_0",
+   "rule": "J-5178 frozen question Q04: SUPPORTS edges (by=du): observation -> this hypothesis",
+   "candidates": [
+    {
+     "c": "c1",
+     "id": "obs:obs_study_item_book_A_Room_with_a_View_1794174563",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c2",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793674087",
+     "found_by": {
+      "D_hold": 1
+     }
+    },
+    {
+     "c": "c3",
+     "id": "obs:obs_garden_plant_thyme_1791508332",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c4",
+     "id": "obs:obs_shore_stone_682963_1788461780",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c5",
+     "id": "obs:obs_garden_plant_dandelion_b443_1793323002",
+     "found_by": {
+      "D_hold": 2
+     }
+    },
+    {
+     "c": "c6",
+     "id": "obs:obs_garden_item_twine_1787683160",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c7",
+     "id": "obs:obs_garden_plant_lettuce_5ea9_1789170395",
+     "found_by": {
+      "B": 1
+     }
+    },
+    {
+     "c": "c8",
+     "id": "obs:obs_garden_plant_lettuce_5ea9_1789592308",
+     "found_by": {
+      "B": 2
+     }
+    },
+    {
+     "c": "c9",
+     "id": "obs:obs_garden_item_possum_trap_1792199341",
+     "found_by": {
+      "filler": 1
+     }
+    },
+    {
+     "c": "c10",
+     "id": "obs:obs_garden_item_possum_trap_1788418433",
+     "found_by": {
+      "filler": 1
+     }
+    }
+   ]
+  }
+ ]
+}

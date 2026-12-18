@@ -1,8 +1,9 @@
 # TRAIN SPLIT / MERGE — the Idle Line gets IDs, junctions, and a disprove branch (2026-08-22)
 
-**Founder + Claude, same evening as the train-length investigation. Status: ⚪ PARTIAL — STEP 1 SHIPPED + GATE MET (F-0773) · STEP 2 (i)+(ii) BUILT + replayed at n=16 then n=80 (J-0562, J-0643, both 2026-09), same verdict at 5x the sample, then disprove RETARGETED to the claim's support chain per D-0168 and re-replayed at n=80 (J-0702, 2026-09-07): D-0168's defeater answered NO (no longer near-zero) but the number swung to 90% objected, right at kill criterion #2's own collapse line. D-0181 (is that itself a concern) was RULED 2026-09-08 (fix Lane 1's own PROVE prompt, not disprove) — J-0802 (same day) built and ran that fix: prove measurably stopped self-assertively restating (banned-word share in support text 22.7%→6.2%), but the disprove-objection rate did NOT drop (90.0%→95.0%, including on the byte-identical window-A claims, 85.0%→95.0%) — D-0181's own named defeater fired, so it is REOPENED for a fresh founder read on whether disprove itself now needs recalibrating (F-1182) — (iii) founder read next, now with both prove and disprove evidence in hand.** *(Reflowed onto one line 2026-08-29, J-0406: the prior mid-sentence line-wrap here made the plan-index tooling's Status-line parser truncate at "SHIPPED," silently dropping the "Step 2 DESIGNED" qualifier — this doc's own words were never wrong, just line-wrapped in a way the parser couldn't see past. ROADMAP's own ⚪ PARTIAL for this plan is confirmed correct and left as-is.)*
+**Founder + Claude, same evening as the train-length investigation. Status: ⚪ PARTIAL — STEP 1 SHIPPED + GATE MET (F-0773) · STEP 2 (i)+(ii) BUILT + replayed at n=16 then n=80 (J-0562, J-0643, both 2026-09), same verdict at 5x the sample, then disprove RETARGETED to the claim's support chain per D-0168 and re-replayed at n=80 (J-0702, 2026-09-07): D-0168's defeater answered NO (no longer near-zero) but the number swung to 90% objected, right at kill criterion #2's own collapse line. D-0181 (is that itself a concern) was RULED 2026-09-08 (fix Lane 1's own PROVE prompt, not disprove) — J-0802 (same day) built and ran that fix: prove measurably stopped self-assertively restating (banned-word share in support text 22.7%→6.2%), but the disprove-objection rate did NOT drop (90.0%→95.0%, including on the byte-identical window-A claims, 85.0%→95.0%) — D-0181's own named defeater fired, so it is REOPENED for a fresh founder read on whether disprove itself now needs recalibrating (F-1182) — (iii) was then ruled: D-0181 recalibrate disprove, D-0964 approve step (iv) as a record-only live shadow, built 2026-12-08 (J-4642), switch OFF; the plan-state block below is current.** *(Reflowed onto one line 2026-08-29, J-0406: the prior mid-sentence line-wrap here made the plan-index tooling's Status-line parser truncate at "SHIPPED," silently dropping the "Step 2 DESIGNED" qualifier — this doc's own words were never wrong, just line-wrapped in a way the parser couldn't see past. ROADMAP's own ⚪ PARTIAL for this plan is confirmed correct and left as-is.)*
 
-## Current State — verified 2026-10-16 (stamp was frozen at 09-04 despite 40+ dated entries landing since — see the 2026-09-24 evidence-backlog note near the end of this section)
+## Current State — verified 2026-12-08 (stamp was frozen at 09-04 despite 40+ dated entries landing since — see the 2026-09-24 evidence-backlog note near the end of this section)
+- **2026-12-08** (F-6606): J-4633 built (D-0946): gemma4:12b holds the scope_only tiebreak seat in the offline replay script (merge 89d80135, rollback SCOPE_TIEBREAK_SEAT = granite). It is not in Du's live loop; it acts on the next replay run, not on a restart. Defeater: gemma true share staying above about 93%, now printed by the replay.
 
 - **2026-10-16** (F-2879): J-1852 (J-1206 successor) ran: on 160 open-context prompts gemma4:e4b opened 0.806 vs qwen3.5:9b 0.438, swing +0.369 [+0.275,+0.462]; real next step 0.537. J-0724's +0.65 closing-context swing does not survive at that size (swing real, ~0.37). Evidence only; D-0165 Hold unchanged.
 - **2026-10-16** (F-2875): J-1853 (F-2875): real n=80 replay accrued 45 gemma4:12b scope_only-TIEBREAK shadow rows; gemma true_share 93.3% (CI 82-98) vs offline 85.4%, granite 0/45 true, agree 3/45; 80% unanimous-match not re-measurable on split events. D-0213 defeater (a) has data; founder decides, nothing flipped.
@@ -14,16 +15,16 @@ J-0530 read that closed the gate — read the last dated entry for the current v
 
 ```plan-state
 stage: partial
-phase: Step 1 shipped and gate met; Step 2 (i)+(ii) built, replay in progress (J-1317, gemma4:12b shadow-TIEBREAK data for D-0213 defeater); D-0181 reopened awaiting a founder read
-verified: 2026-10-16
+phase: Step 2 (iv) built as a record-only live shadow (J-4642, merge 7247c98a), flow switch train_fork_shadow OFF; gemma4:12b holds the scope_only tiebreak in the offline replay (J-4633)
+verified: 2026-12-08
 evidence_read: 2026-09-24
-gate: D-0213's own defeater (UNDETERMINED share) re-measured once J-1317's replay lands
-next: Finish J-1317's replay, then bring both prove and disprove evidence back to the founder for D-0181's re-ruling (step iii)
+gate: Du restart and the switch (J-5673)
+next: J-5673: Travis restarts onto 7247c98a, switches train_fork_shadow on, then the fork log is read
 history: docs/plan_history/train_split_merge.md
 cluster: 6
 ```
 
-**Related (backfilled 2026-10-03, J-0566/F-2269):** `docs/plans/train_courier_cargo_ids.md` adds `product_type` (the 19-value
+**Related (backfilled 2026-10-03, J-0566/F-2269):** `docs/completed/train_courier_cargo_ids.md` adds `product_type` (the 19-value
 station taxonomy, `core/cargo_types.py`) to every record in this plan's `core/trains.py` registry — a different field from
 this plan's `cargo` bundle, kept non-overlapping by the module docstring. Its open D-0320 would wire ~17 more producers into
 `trains.open()`; those rows share `data/trains_log.jsonl` with the Idle Line trains this plan's step-2 gate and replays read,

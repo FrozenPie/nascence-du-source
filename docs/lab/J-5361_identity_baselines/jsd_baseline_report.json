@@ -1,0 +1,76 @@
+{
+ "since": "2026-09-16",
+ "window_days": 14,
+ "qualifying_days": 55,
+ "first_day": "2026-09-16",
+ "last_day": "2026-12-01",
+ "excluded_by_hand": [],
+ "features": {
+  "wandering_origin": {
+   "n_items": 140187,
+   "days_with_data": 55,
+   "consecutive": {
+    "n_rolling": 28,
+    "n_disjoint": 1,
+    "min": 0.005337581777243017,
+    "median": 0.00644032960422012,
+    "p90": 0.01062000400391568,
+    "max": 0.014369936394720914
+   },
+   "aba": {
+    "n_rolling": 14,
+    "n_disjoint": 1,
+    "min": 0.0018651768677699942,
+    "median": 0.0030150665880421803,
+    "p90": 0.004646133991190288,
+    "max": 0.004775861339555364
+   }
+  },
+  "wandering_place": {
+   "n_items": 0,
+   "days_with_data": 0,
+   "consecutive": null,
+   "aba": null
+  },
+  "curiosity_words": {
+   "n_items": 56314,
+   "days_with_data": 55,
+   "consecutive": {
+    "n_rolling": 28,
+    "n_disjoint": 1,
+    "min": 0.34389333630991475,
+    "median": 0.4888085835188505,
+    "p90": 0.5406641818411133,
+    "max": 0.5796838356925644
+   },
+   "aba": {
+    "n_rolling": 14,
+    "n_disjoint": 1,
+    "min": 0.34777359902078014,
+    "median": 0.38292564665323714,
+    "p90": 0.49128658388618396,
+    "max": 0.5060740175479517
+   }
+  },
+  "dream_symbols": {
+   "n_items": 2761,
+   "days_with_data": 55,
+   "consecutive": {
+    "n_rolling": 28,
+    "n_disjoint": 1,
+    "min": 0.6240413271325503,
+    "median": 0.7190199200014997,
+    "p90": 0.7539860874892326,
+    "max": 0.7775523211741402
+   },
+   "aba": {
+    "n_rolling": 14,
+    "n_disjoint": 1,
+    "min": 0.6189547902605462,
+    "median": 0.6759350353831729,
+    "p90": 0.7070048519955916,
+    "max": 0.7101369715637701
+   }
+  }
+ }
+}

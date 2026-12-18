@@ -13,7 +13,7 @@ ORIGINAL = {
  "seed": "Core memory (inherited)", "lived": "Our conversation", "consolidation": "My own reflection",
  "subconscious_synthesis": "Self-observation (subconscious)", "active_imagination": "Private contemplation",
  "dream": "Dream", "session_summary": "Session record", "inner_thought": "My inner thought",
- "parametric_library": "Consulted reference (the library — unverified, weigh it)",
+ "parametric_library": "My own deep memory (half remembered, may be wrong, not checked)",
  "reading": "A book I am reading (ANOTHER author's words — not my own writing)",
  "study": "My own study note (my work, about the world)",
  "research": "Something I looked up (external fact - Wikipedia)",

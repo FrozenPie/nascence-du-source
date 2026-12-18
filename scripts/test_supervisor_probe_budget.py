@@ -24,6 +24,8 @@ Run:  python scripts/test_supervisor_probe_budget.py   (from the tree under test
 """
 from __future__ import annotations
 import contextlib, http.server, importlib.util, io, shutil, socket, sys, tempfile, threading, time
+import os
+os.environ["NASCENCE_JUDGE1_ENGINE"], os.environ["NASCENCE_EYE_ENGINE"] = "12b", "qwen"   # J-5940: this test reads the old specs too
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -91,7 +93,9 @@ try:
     check("HOT_READ_TIMEOUT 10.0", sup.HOT_READ_TIMEOUT == 10.0)
     hot = sup.SERVERS["hot_ollama"]
     check("hot_ollama: connect budget 3.0 (health_timeout), read budget 10.0 (read_timeout)", hot.get("health_timeout") == 3.0 and hot.get("read_timeout") == 10.0)
-    cpu = [s_ for n, s_ in sup.SERVERS.items() if n != "hot_ollama"]
+    cpu = [s_ for n, s_ in sup.SERVERS.items() if n not in ("hot_ollama", "eye_ollama")]
+    eye = sup.SERVERS["eye_ollama"]
+    check("eye_ollama (J-5924): CPU only on :11446, health_timeout 10.0, GGML_BACKEND_PATH dropped", eye["port"] == 11446 and eye["health_timeout"] == 10.0 and eye["env"]["OLLAMA_VULKAN"] == "0" and eye["env"]["CUDA_VISIBLE_DEVICES"] == "-1" and "GGML_BACKEND_PATH" in eye["env_drop"])
     check("the four CPU hubs (3 lazy + the D-0539 resident take hub): health_timeout 10.0 (D-0194), no read_timeout", len(cpu) == 4 and all(s_.get("health_timeout") == 10.0 and s_.get("read_timeout") is None for s_ in cpu))
     check("2-consecutive rule still the constant in sweep() (source text)", "if fail_count[name] >= 2:" in SRC.read_text(encoding="utf-8"))
     buf = io.StringIO()

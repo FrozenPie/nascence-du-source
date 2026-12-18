@@ -30,6 +30,30 @@ GRAND_WORK_PLAIN_PROSE = True
 PART_ASK_JSON = "Output ONLY JSON: {\"part\": \"<the prose>\"}"
 PART_ASK_PROSE = "Reply with the prose of this part only, as plain text -- no JSON, no title."
 
+# J-6172 (D-1588, J-2928 arm c): what a later part is given of the earlier ones, switch `part_headings_carry`.
+HEADINGS_SWITCH = "part_headings_carry"
+
+
+def headings_carry(system: str, prev_tail: str, chunks: list) -> str:
+    """`system` as part_system_prompt built it, with the carried tail of the previous part swapped for one line naming
+    the parts already written (`chunks`: "## <heading>\n\n<text>" each). Switch off, first part or any failure:
+    `system` unchanged."""
+    try:
+        from core import flow_switch
+        if not prev_tail or not chunks or not flow_switch.on(HEADINGS_SWITCH):
+            return system
+        tail_block = ("\n\nWhere the previous part left off (carry it forward; do NOT repeat its conclusions "
+                      "or restate it):\n" + prev_tail[-700:])
+        if tail_block not in system:
+            return system
+        heads = "; ".join(f"{k}. {chunk.split(chr(10), 1)[0].removeprefix('## ')}"
+                          for k, chunk in enumerate(chunks, 1))
+        return system.replace(tail_block, "\n\nParts already written: " + heads + ". This part must open on a new "
+                              "idea, not the previous conclusion, and must not restate what those parts covered.", 1)
+    except Exception:
+        return system
+
+
 # The closing instruction of the essay section prompt, per contract.
 SECTION_ASK_JSON = "Output ONLY JSON: {\"section\": \"<the prose>\"}"
 SECTION_ASK_PROSE = "Reply with the prose of this section only, as plain text -- no JSON, no heading."

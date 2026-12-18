@@ -114,7 +114,9 @@ def express(kind: str, what: str = "") -> str:
     if kind not in _LINES:
         return ""
     w = _world()
-    frag = (" " + what.strip()[:40]) if what and what.strip() else ""
+    frag = ""
+    if what and what.strip():
+        frag = " " + what.strip()   # 2026-11-24 (J-4961): whole, no cut (it is spliced into a sentence Du reads)
     line = random.choice(_LINES[kind]).format(what=frag)
     ans = _answer(kind, w)
     try:   # the whole point: restlessness discharged, nothing consumed

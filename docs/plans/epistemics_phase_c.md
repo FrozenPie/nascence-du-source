@@ -8,38 +8,38 @@
 
 ```plan-state
 stage: shadow
-phase: C0 Path 1 contradiction-triggered BUILT and wired into start_background, restart-gated, zero live cycles yet; C1 and Path 2 remain design-only
-verified: 2026-11-07
-evidence_read: 2026-09-25
+phase: C0 Path 1 contradiction-triggered BUILT and wired into start_background; 47 rows in accuracy_observations.jsonl, 5 tier3_model (gate needs >=50, unmet); C1 and Path 2 remain design-only
+verified: 2026-12-12
+evidence_read: 2026-12-08
 gate: data/accuracy_observations.jsonl source=tier3_model >= 50 rows
-next: Once Du restarts: let C0 Path 1 accrue real accuracy_observations.jsonl rows (source tier3_model), then re-run bootstrap_report.py; Path 2 stays gated on measuring real 3070 VRAM headroom
+next: J-5243 reads D-0532's defeater (60 live days after the J-3106 fix, gated by live hours); J-2581 is a passive trigger (D-1508, 5 retracted rows, no date expected); C1 and Path 2 stay design-only.
 cluster: 2
 ```
 
 
 > **History folded** — 1 dated Current State section(s) (2026-09-24 … 2026-09-24) moved to `docs/plan_history/epistemics_phase_c.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py epistemics_phase_c`.
 
-## Current State — verified 2026-11-07
+## Current State — verified 2026-12-12
+- **2026-12-12** (F-7053): J-5997: Tier-3 probe not broken, never triggered. No opening correction or confirmation cue in 59 human turns since the J-3106 fix; knowledge stabilities 0.73-0.89 so confirmation cannot trigger. The 50-row gate will not fill at current usage; J-5243 reads D-0532's defeater.
+
+- **2026-12-12** (F-6993): J-5999: the 6-retraction gate is unreachable (no retraction since 07-07; 3 testable even replaying error_records, needs 5). D-1508 keeps J-2581 as a passive trigger at 5 rows with status retracted, no date expected.
+- **2026-11-30** (F-6126): Block next was wrong: J-2581 is the causal-debt re-run (retractions gate, 1 of 6 rows), not the tier3_model gate. tier3_model rows stuck at 5 since 2026-11-01; D-0532 defeater read now owned by J-5243 (F-6126).
 
 - **2026-11-07** (F-4344): UNFIRED (J-3469, F-4344): the bridge from shadow-event and competence sources into the provenance ledger was never crossed: source_model.source_of_event and verification_of_competence_source (core/source_model.py:138,143) have zero callers, so no code reads source tier3_model. D-0532 keeps the Tier-3 probe gathering. Wire-or-retire is D-0700.
 - **2026-10-30** (F-3314): Causal debt read J-2533: scripts/causal_debt_read.py; only 405 of 934 standing conclusions walkable, all leaves are shadow events, median grounded share 0.0, top ungrounded leaf under 183 insights; test unrunnable (1 retraction); sibling of F-3248 d07
 
 ### What we have
 - C0 Path 1 (contradiction-triggered Tier-3 witness probe) BUILT in `core/competence.py`, wired into
-  `orchestrator.start_background()` (J-1343, 2026-09-25) — restart-gated, verified only via isolated
-  unit tests (27/27 checks), never run against live Du.
+  `orchestrator.start_background()` (J-1343, 2026-09-25) — live since a later restart; it has written `tier3_model` rows.
 - Uses a dedicated `command-r7b` endpoint (`:11441`), deliberately bypassing the shared failover
   chain to stay non-circular with the model being witnessed.
 
 ### What we need
-- A real Du restart before this code executes even once; no `accuracy_observations.jsonl` rows with
-  `source=tier3_model` exist yet on the live store.
-- C1 (calibration consumption) and Path 2 (proactive sampling) remain fully design-only, gated on
-  resolving the 3070's real VRAM headroom (measured at 96.6% used pre-build).
+- The `source=tier3_model` gate is unmet: 5 rows of 50, none since 2026-11-01 (47 rows in total, read 2026-12-08).
+- C1 and Path 2 remain design-only.
 
 ### What we're doing next
-- Once Du restarts: let C0 Path 1 accrue real rows, then re-run `bootstrap_report.py` (current
-  baseline: n=12, stability does NOT predict accuracy) with the new tier3_model evidence folded in.
+J-5243 (D-0532 defeater read, live-hours gated); J-2581 (gated on retractions).
 
 Parent design: `docs/archive/epistemics_plan.md` (consolidated 2026-06-07). This document proposes
 how to build Tier 3 — which the parent plan designed but never implemented — now that the

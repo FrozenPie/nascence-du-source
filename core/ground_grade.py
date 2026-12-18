@@ -1,11 +1,12 @@
 """
 GROUND GRADE SHADOW (J-2890, finding F-3558, prompt row P-0088; log-only, observe-only).
 
-The P-0088 grounder (core/left_lane.py ground_thought, mixtral:8x7b on Ramses :11438) is checked by exactly one thing:
+The P-0088 grounder (core/left_lane.py ground_thought; written when it was mixtral:8x7b on Ramses :11438, and since 2026-11-25, D-1039, it is falcon3:7b on :11440, the same model as JUDGE_2 below, F-6896) is checked by exactly one thing:
 a title-leak regex. That measures a vocabulary slip, not whether a grounding is true or useful, and nothing else reads a
 grounding (F-3558). This module is the missing evaluator: for about 1 in 20 successful groundings it asks ONE model from a
 different family than the grounder (falcon3:7b / TII on the local CPU hub :11440, the judge_panel JUDGE_2 hub; not
-mixtral, not Ramses, which is the founder's gaming machine) two blind questions over (raw thought, grounding), and appends
+mixtral, not Ramses, which is the founder's gaming machine. CAVEAT since 2026-11-25: the grounder now runs on that same
+falcon3:7b :11440, so this grade is no longer cross-family; see F-6896) two blind questions over (raw thought, grounding), and appends
 one row to data/ground_grade_shadow.jsonl:
 
   Q1 adds_detail      does the grounding name a concrete detail (an object, place, person, file or number) that the raw
@@ -14,8 +15,8 @@ one row to data/ground_grade_shadow.jsonl:
                       cause), or does it only restate or interpret the thought?
 
 The model call goes through judge_panel's own single-judge primitive (judge_panel._ask against judge_panel.JUDGE_2), not a new
-HTTP client. judge_panel.rule()/rule_detail() are deliberately NOT used: they always include JUDGE_1, which is mixtral, the
-grounder's own family, and the decoupled-judge law forbids a mixtral vote on a mixtral output.
+HTTP client. judge_panel.rule()/rule_detail() are deliberately NOT used: they always include JUDGE_1, which was mixtral (the
+grounder's own family) when this was written, and is now falcon3:7b too (D-1039), and the decoupled-judge law forbids a mixtral vote on a mixtral output.
 
 OBSERVE-ONLY BY CONSTRUCTION (founder laws: nothing is fed back; no system acts later on its own):
   * schedule() returns None always, takes only immutable strings, and its only write is one append per graded grounding to
@@ -120,7 +121,14 @@ def families_differ() -> bool:
 
 def build_user(thought: str, grounding: str) -> str:
     """The judge's user prompt. Pure. Blind: no model names, no hint of what is expected."""
-    return f"THOUGHT:\n{str(thought)[:_THOUGHT_CAP]}\n\nGROUNDING:\n{str(grounding)[:_GROUNDING_CAP]}"
+    # Factory flow M7 (C-221, lane 2D): switch `whole_text` off (default) = the two caps as before; on = both whole.
+    try:
+        from core import flow_switch
+        _t = flow_switch.legacy_cut(str(thought), _THOUGHT_CAP, "ground_grade.build_user.thought")
+        _g = flow_switch.legacy_cut(str(grounding), _GROUNDING_CAP, "ground_grade.build_user.grounding")
+    except Exception:
+        _t, _g = str(thought)[:_THOUGHT_CAP], str(grounding)[:_GROUNDING_CAP]
+    return f"THOUGHT:\n{_t}\n\nGROUNDING:\n{_g}"
 
 
 def verify_quote(quote: str, thought: str, grounding: str) -> dict:

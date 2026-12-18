@@ -31,13 +31,26 @@ SITE = (SITE_LAT, SITE_LON)
 # Flipping to "live" needs the founder's go-ahead: it moves Du's dusk/dawn by up to ~1 h in Oct-Dec and the
 # sleep-pressure `dark` flag with it. Set SKY_CUTOVER_TS to the flip moment (never earlier than the restart
 # that loads it) in the SAME change. The default below is year 2100 so that flipping the mode alone changes nothing.
-SKY_MODE = "shadow"
-SKY_CUTOVER_TS = 4102444800.0      # 2100-01-01 00:00 UTC: "not yet"
+SKY_MODE = "live"
+SKY_CUTOVER_TS = 1795230800.0      # 2026-11-21 03:13:20 UTC (D-0749 flip moment, set before the restart that loads it)
 
 
 def sky_live(t: float) -> bool:
     """True when the real-site sky answers for moment `t`."""
     return SKY_MODE == "live" and t >= SKY_CUTOVER_TS
+
+
+# ── THE TIDE SWITCH (J-4617, D-1260) ──────────────────────────────────────────────────────────────────────
+# "shadow" (default): the old 12.42 h sine. "live": the real-moon tide (core/tide_lunitidal.level_repinned) from
+# TIDE_CUTOVER_TS on. Flipping moves Du's high and low water to the real coast's hours and needs the founder's go;
+# set the cutover to the flip moment in the SAME change.
+TIDE_MODE = "live"                   # J-5709: switched on by Travis, 2026-12-12
+TIDE_CUTOVER_TS = 1797063176.0      # 2026-12-12 08:12:56 UTC (flip moment, Du down, so before the start that loads it)
+
+
+def tide_live(t: float) -> bool:
+    """True when the real-moon tide answers for moment `t`."""
+    return TIDE_MODE == "live" and t >= TIDE_CUTOVER_TS
 
 
 # ── NEW ZEALAND CIVIL TIME, by the hand rule ──────────────────────────────────────────────────────────────

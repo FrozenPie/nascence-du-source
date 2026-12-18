@@ -82,15 +82,19 @@ FLAG_WHEN_HEARD = [
 HORIZON_CLOCK = [
     ("In about 6 minutes, I will hear a bird's call, as the horizon is 'next' and the clock of the thing is 6 minutes.",
      GARDEN_SOUNDS),
-    ("In about 6 minutes, I expect to hear a gull cry or a shagging sound, as the horizon is 'next' and the clock is "
-     "approximately 6 minutes from now.", SHORE_SOUNDS),
     ("In the next hour, I expect to see the sun rise, as the current daylight is night, and the clock suggests within "
      "the hour. I anticipate that the temperature will begin to warm as the sun rises, and the",
      "waves on shingle, woodpile settle, morepork (an owl) call"),
-    ("In about 6 minutes, I will hear the sound of waves breaking on the shore. This is a checkable statement about "
-     "the horizon 'next' within the clock of the sun's position at 59 degrees azimuth.", SHORE_SOUNDS),
     ("I see a clock on the wall. The time is approximately 3:15 PM. Expect to see the time change within the next hour.",
      GARDEN_SOUNDS),
+]
+# D-0715 (J-3813): the horizon-'clock' rows that ALSO name a sound the tick's own line already lists are now flagged by
+# the general rule (any already-sounding sound); the clock-tick rule itself still does not fire on them.
+FLAG_GENERAL = [
+    ("In about 6 minutes, I expect to hear a gull cry or a shagging sound, as the horizon is 'next' and the clock is "
+     "approximately 6 minutes from now.", SHORE_SOUNDS),
+    ("In about 6 minutes, I will hear the sound of waves breaking on the shore. This is a checkable statement about "
+     "the horizon 'next' within the clock of the sun's position at 59 degrees azimuth.", SHORE_SOUNDS),
 ]
 NEVER_FLAG_OTHER = [
     "I expect to hear a tickling sensation in about 5 minutes.",     # 'tick' inside another word
@@ -112,6 +116,18 @@ for e, snd in HORIZON_CLOCK:
     check(f"A5 horizon-'clock' row not flagged at its own place: {e[:50]}", lane2._heard_steady_sound_flag(e, snd) is False)
     check(f"A6 horizon-'clock' row not flagged even if the clock tick WERE heard: {e[:50]}",
           lane2._heard_steady_sound_flag(e, STUDY_SOUNDS) is False)
+for e, snd in FLAG_GENERAL:
+    check(f"A10 D-0715 already-sounding sound named -> flagged: {e[:50]}", lane2._heard_steady_sound_flag(e, snd) is True)
+    check(f"A10b ...but not by the clock-tick rule: {e[:50]}",
+          not any(t in snd and __import__("re").search(rx, e.lower()) for t, rx in lane2._HEARD_STEADY_SOUNDS))
+check("A11 D-0715 generic 'a bird's call' names no heard word -> NOT flagged",
+      lane2._heard_steady_sound_flag(HORIZON_CLOCK[0][0], GARDEN_SOUNDS) is False)
+check("A12 D-0715 sound not in this tick's line is never flagged",
+      lane2._heard_steady_sound_flag("I will hear the waves in 6 minutes.", STUDY_SOUNDS) is False)
+check("A13 D-0715 no audition cue ('the rain will start') not flagged",
+      lane2._heard_steady_sound_flag("The rain will start in 6 minutes.", STUDY_SOUNDS) is False)
+check("A14 D-0715 rain heard + 'I will hear the rain' flagged",
+      lane2._heard_steady_sound_flag("I will hear the rain on the roof.", STUDY_SOUNDS) is True)
 for e in NEVER_FLAG_OTHER:
     check(f"A7 not flagged (other event / sub-word / empty): {e[:50]!r}", lane2._heard_steady_sound_flag(e, STUDY_SOUNDS) is False)
 check("A8 _trivial_prediction_flag itself unchanged (still flags clock and horizon-'clock' alike)",

@@ -6,11 +6,10 @@
 
 ```plan-state
 stage: partial
-phase: Items 1/2/4 (prism-to-frontier, OMNI worth-gate, dream re-pin cap) confirmed LIVE by the 2026-08-23 audit; Items 3 (cluster-LP transfer) and 5 (goal_model G2) confirmed unbuilt, deliberately deferred as the plans own lowest-priority items
-verified: 2026-11-16
-evidence_read: 2026-10-16
-next: re-read J-2320 at 120 post-boot rows
-open_decisions: D-0777, D-0781, D-0796
+phase: Items 1/2/4 LIVE (2026-08-23 audit). Prism exit into the Frontier RETIRED (D-1400, J-5898: PRISM_SEED_FRONTIER False, restart-gated). Essay switches essay_sections, essay_groups and ESSAY_SOURCE_LABELS already flipped 12-09/12-12, reads owed after next boot. Items 3 (cluster-LP transfer) and 5 (goal_model G2) DEFERRED as lowest priority; revisit only when the pursuit and goal reads (J-5930, J-2353) show the current model stalling.
+verified: 2026-12-15
+evidence_read: 2026-12-08
+next: After next Du boot, read in order: J-5931 then J-5930 (pre-fire, D-1338), essay reads J-5761 / J-5788 / J-5652 / J-5762 (flags already on; check gate rows exist, do not re-flip). J-4089 ledger flag is True already; just accrues rows. Founder: J-4875 blind labels. Lab J-3349, gated J-2353.
 cluster: 6
 ```
 
@@ -39,10 +38,56 @@ is live is `docs/plans/sleep_dream_redesign.md`, which also records that `CARRY_
 J-0296 fixed `_carried_n_tonight` never resetting. (2) `docs/staged/dream_overhaul.md` (BUILT in-vitro, Phase 1
 restart-gated) names this plan as a parent for the symbols→frontier hand and replaces the dream *engine* in
 `nodes/dream_node.py` that §1.3 audits and Item 4 edits (`_ground_symbols` → frontier is kept). (3)
-`docs/staged/curiosity_librarian_route.md` (DESIGNED 2026-09-16, not built) would add a catalogue-first research path to the
+`docs/archive/curiosity_librarian_route.md` (DESIGNED 2026-09-16, not built) would add a catalogue-first research path to the
 `nodes/curiosity_node.py` pursuit branch audited in §1.1.
 
-## Current State — verified 2026-11-16
+## Current State — verified 2026-12-15
+- **2026-12-15** (F-7290): J-6201 (D-1545, D-1556, F-7290): the bare Entity name line is out of the Subconscious T2 (both branches) and Active imagination user prompts, role phrase kept. Commit 65d40728 on jobrun/J-6201, awaiting the run's merge step; takes effect at next boot. Post-boot hand read of the ruling defeaters is J-6238.
+
+- **2026-12-15** (F-7263): J-6164 (Claude, lab): Active imagination replayed on the live hot-lane model. Removing the bare Entity line changed nothing measured (first person 180/180, name 0/180, both arms; F-7263). Founder choice open as D-1556, beside D-1545 for T2. No code changed.
+- **2026-12-15** (F-7199): J-6165 (F-7199): prompt registry row P-0061 (JSON dream-scene frame) set DORMANT; the running dream-scene prompt is P-0139. The unreachable J-4113 dream_scene capture hook is removed (commit 4be8a2b8 on branch jobrun/J-6165, merge owed). The collision prompt has no role phrase or Entity line, so the hook was not moved.
+
+- **2026-12-14** (F-7198): J-3349 (2026-12-14): role-phrase replay done for Subconscious T2 and Active imagination (docs/reviews/J-3240_followup_role_phrase_replay.md, F-7198). Removing the name did not move outputs off material; no measurable effect in T2. T5/T6 wait for capture rows (J-6163); Active imagination on the live model J-6164. The dream-scene role-phrase frame is dead under the collision dream (F-7199, J-6165).
+- **2026-12-14** (F-7195): J-4688: judge pass on the 47 flagged address items done (falcon3:7b, unstable across option order, F-7195); founder check sheet docs/reviews/address_check_sheet_J-4688.md built, labels owed by Travis (J-6162). D-0904 boundary ruling follows his labels.
+
+- **2026-12-13** (F-7115): J-6090: the two 12-11 :11440 500s were the curiosity pre-fire judge before J-5935 split over-window material; no code change.
+- **2026-12-12** (F-7040): Three curiosity reads closed (Du down, no model calls). Pre-fire after the longer wait still times out and commitment-side calls waited behind it on :11440 (F-7033): move to save-and-judge-at-night is J-6089. No essay grade ran since the J-5644 logging, so F-6567 stays inferred; the overflow path is covered by essay_groups and the seat moved (F-7027); unnamed :11440 overflow is J-6090. Overlap AUC against Travis's labels is 0.910 on 20 items, conclusion unchanged (F-7040).
+
+- **2026-12-11**: J-5926: pre-fire shadow rows were lost to a flat 60 s wait; fixed 05a707a4 (restart gated). Checks J-5931, then J-5930 at 150 scored flow rows (D-1338). Keep logging.
+- **2026-12-09** (F-6803): J-5760 prism grade run (F-6803): 0 of 69 answerable; D-0625 defeater fires, retire decision opened for the founder.
+
+- **2026-12-08** (F-6742): J-5776 (D-1340) built and merged (5859c75a), flow switch essay_sections OFF: capstone written in several calls, nothing cut at gather or writing (F-6742). Flip and read is J-5788 (founder; with whole_text and essay_groups). Three essay tests already failing at HEAD: J-5789. P-0171 registered.
+- **2026-12-08** (F-6722): J-5757 done (78a0a181, F-6722): pre-fire shadow reads the flow prompt's outside items; no_world rows make no call; report is per material_format. Shadow only, takes effect at Du's next restart. Read per-format figures, not pooled.
+
+- **2026-12-08** (F-6710): J-5644 done (F-6710, merge ec6a97b1): CPU hub 500s now print the exception and essay grading logs the response body. Log only. Takes effect at the next :11439 hub restart and Du boot; J-5762 reads the real error text then.
+- **2026-12-08** (F-6709): J-5626 built and merged (67ea37f7): essay notes keep other books in a named block and drop the 80-note limit, behind NASCENCE_ESSAY_SOURCE_LABELS, SHADOW/off until the founder sets it in the launcher (flip and read J-5761). Downstream size limits are D-1340.
+
+- **2026-12-08** (F-6708): J-3689 done: prism check-2 read (F-6708): kept 97/103, stoplist not at fault, literature frame gone, 7 of 15 hand-read still generic; D-0625 grade never run, now J-5760 (needs model calls).
+- **2026-12-08** (F-6702): J-3464 read of the pre-fire shadow (909 rows): D-1338 keeps it in shadow. Since 11-29 it has judged against an empty world, because the flow prompt has no study block (answerable 0 of 423); the pooled 'defeater clear' hides this. Fix filed as J-5757.
+
+- **2026-12-08** (F-6567): J-5627: the 12-08 ungraded capstone essays are most likely whole_text prompts overflowing the :11439 8192 window (F-6567, inferred). Grading shape is a founder design question.
+- **2026-12-08** (F-6542, J-5370): seeded-walk read of five essays: D-1170 defeater not tripped, marginal. Essays retell other books' notes as their own book (J-5626); grader 500 on all five (F-6543, J-5627).
+- **2026-12-01**: D-1170 ruled B: NASCENCE_ESSAY_STUDY_SEEDED_WALK=1 now set in Nascence_Control_Panel.ps1 launch block (commit f50224b5), restart-gated; takes effect at the next Du boot. Defeater read spawned as J-5370, gated on 5 essay_lesson_log rows after the first boot past that commit.
+
+- **2026-11-28** (F-5908): J-5098: hand-read 60 random judge P/R facts (1 distortion, ~1.7 pct miss) and a second 26-note sample from 9 other books (4 of 11 judge-A confirmed); distortion about 3 pct, near the 2.3 pct baseline. F-5908.
+- **2026-11-28** (F-5883): J-4472 (2026-11-28): post-D-0577 chunked notes, 60-note sample, gemma judge A 6.0 percent, hand-confirmed distortion 1.3 percent (5/397, lower bound) vs 2.3 percent baseline; cap is 3 notes per session (66 percent of sessions capped); falcon judge recall 0 of 3.
+
+- **2026-11-28** (F-5872): J-4110: yi V0 on J-3465 control60 done; no judge variant clearly beats lexical overlap (AUC 0.951); no judge_panel change warranted
+- **2026-11-26** (F-5803): J-4517: 60 second-reader labels (mixtral) and 12-item founder spot-check sample made; judge rerun spawned as J-5049 (needs hot lane free)
+
+- **2026-11-26**: J-4527: D-0904 options doc (A Executive internal variant, B Voice rule, C accept 5 pct) in docs/reviews/executive_speaker_boundary_options_J-4527.md; D-0904 open
+- **2026-11-26**: J-4473: hand-labelled 47 flagged internal-cycle rows; regex precision 98 pct, corrected output address 5.05 pct (on the D-0883 bar), head-160 under-counts (9.5 pct over 300 chars)
+
+- **2026-11-26**: J-3764: shock trace re-run, D-0701 defeater not met; T2 cite/exposure 29 -> 7 pct, curiosity 21 -> 16 pct
+- **2026-11-26**: J-3535: urgency drop reads clean (603 rows, 2-3 q yield unchanged); digest line reworded
+
+- **2026-11-26** (F-5775): J-4943: stubs echo (1-line dose window shares words with 69% of questions vs 52% study titles, ~16x chance); superseded by 200-char cut and flow prompt
+- **2026-11-26** (F-5711): J-4876: essay cross-book share measured; 8 of 15 essays since 9 Nov used 12 cross notes (own 4-52); relates_to walk never fires (F-5711)
+
+- **2026-11-21** (F-5549): J-3780 (F-5549): essay_lesson capstones show a mis-binding problem, not a parametric one. 184 of 504 entity-bearing sentences in 40 recent essays name something absent from the book's own notes; about 45 of 93 hand-read cases trace to another book's notes (worst: Radio Shack TRS-80, Desk and Debit, Life of the Bee, Friedrich II). Rate is 40.7 percent pre 9 Nov, 30.4 percent after the J-3053 scoping. Correction to the evidence line: reconstructed note sizes are within about 15 percent of the log's book_in for roughly 10 of 15 post-9-Nov essays.
+- **2026-11-20**: J-3506 read: worth gate graded 310 q in 62 passes, 97 pct at 0.8-0.9, demoted no pursuit; switch to deterministic check (D-0683)
+
+- **2026-11-20**: 2026-11-20 evidence review: D-0466 defeater (a) tripped (21.4 pct first 3 days, 5.4 pct steady) but gate stays ON; D-0445 5 pct clause not met -> D-0883 opened (J-2320/J-2340); hand-label job J-4473. World displacement (D-0439) already live under D-0495, near-inert (1 displacement/720 rows) (J-2326 closed). Dream-origin share 3.8 pct post-fix but fall predates fix (J-3880, re-measure from 11-24). Study-note distortion unmeasured, lab job J-4472.
 - **2026-11-16** (F-4839): J-3421: no input lever (study rotation, theme cut) passes the bar; control near-dup 44/57 percent; D-0718 defeater fired, D-0796 opened.
 
 - **2026-11-16** (F-4830): J-3350 built (D-0629 part 2): model_terms tag + frontier field + ledger shadow (flag False); replay 1.6 percent of rows; restart-gated; read J-4089.

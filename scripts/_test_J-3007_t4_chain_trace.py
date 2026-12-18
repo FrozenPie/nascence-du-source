@@ -51,6 +51,15 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 # ---- stubs -----------------------------------------------------------------------------------------------------
+# J-6364: the live file exists once Du has run, so [8] compares it before and after.
+LIVE = ROOT / "data" / "logs" / "t4_chain_trace.jsonl"
+
+
+def _stat(p):
+    return (p.stat().st_size, p.stat().st_mtime_ns) if p.exists() else None
+
+
+LIVE_BEFORE = _stat(LIVE)
 sn._T4_CHAIN_TRACE_LOG = LOG
 sn.recent_world_material = lambda limit=6: []
 import core.memory_edges as _me  # noqa: E402
@@ -205,8 +214,7 @@ check("[7] show_run renders every stage's full text", all(t in txt for t in ("EV
 check("[7] reader tolerates a missing file", rd.load(TMP / "nope.jsonl") == [])
 
 # [8] isolation
-live = ROOT / "data" / "logs" / "t4_chain_trace.jsonl"
-check("[8] live trace file untouched", not live.exists())
+check("[8] live trace file untouched", _stat(LIVE) == LIVE_BEFORE)
 
 print("\nALL OK" if not FAILS else f"\nFAILED: {FAILS}")
 sys.exit(0 if not FAILS else 1)

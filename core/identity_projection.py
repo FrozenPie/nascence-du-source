@@ -17,7 +17,7 @@ import json
 import time
 from pathlib import Path
 
-from core import profile
+from core import identity_copyflag_shadow, profile
 
 IDENTITY_PROJECT_LIVE = True           # ★ P2 FLIPPED 2026-08-15 (founder-approved after the evidence read:
                                        # post-reseed shadow = 136 projections · 54 distinct nodes · top-1
@@ -93,6 +93,14 @@ def _projectable() -> list:
     except Exception:
         return []
     sig = str(len(raw))
+    claimed = None                     # D-1574: None = switch off, the estate's competence nodes as seeded
+    try:
+        from core import deed_claims
+        if deed_claims.on():
+            claimed = deed_claims.claims(_ESTATE_F.parent)
+            sig += "|deeds:" + ";".join(claimed.values())
+    except Exception:
+        pass
     if _cache["sig"] == sig and _cache["nodes"] is not None:
         return _cache["nodes"]
     est = json.loads(raw)
@@ -106,6 +114,8 @@ def _projectable() -> list:
             continue
         _seen.add(n.get("id"))
         nodes.append(n)
+    if claimed is not None:
+        nodes = deed_claims.competence_nodes(nodes, claimed)
     embs = {}
     try:
         from core.memory.store import _embed
@@ -149,7 +159,7 @@ def _becoming_floor():
     return _becoming_floor_cache["floor"]
 
 
-def project(context: str, k: int = 5, *, commit: bool = True) -> dict:
+def project(context: str, k: int = 5, *, commit: bool = True, exclude=()) -> dict:
     """The relevant few of him for THIS moment: score each projectable node by context-relevance + standing
     weight, greedily pick k under a per-type cap, and compose a first-person block framed by the L0 floor.
     Deterministic, read-only. Returns {block, nodes:[...], scored:n}.
@@ -157,8 +167,12 @@ def project(context: str, k: int = 5, *, commit: bool = True) -> dict:
     `commit` (J-2119, D-0424 A, 2026-10-15): False skips the rotation-memory update below — a WOULD-BE
     projection for a shadow read (core/identity_estate_ask.py on an internal cycle, which has no live
     projection of its own) must not advance `_recency` and so change what the next real projection picks.
-    Every pre-existing caller omits it and gets exactly the old path."""
+    Every pre-existing caller omits it and gets exactly the old path.
+
+    `exclude` (J-5547): node ids left out of this pick, for the log-only copy-flag shadow."""
     nodes = _projectable()
+    if exclude:
+        nodes = [n for n in nodes if n["id"] not in exclude]
     floor = _floor()
     if not nodes:
         return {"block": floor, "nodes": [], "scored": 0}
@@ -242,6 +256,7 @@ def live_axiom(context: str, base_axiom: str, cycle_id=None) -> str | None:
     try:
         if not IDENTITY_PROJECT_LIVE or not (context or "").strip():
             return None
+        identity_copyflag_shadow.observe(context, cycle_id)   # J-5547 (D-0679 b): log-only, never raises
         p = project(context)
         block = (p or {}).get("block") or ""
         if not block:

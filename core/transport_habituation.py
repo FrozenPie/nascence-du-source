@@ -157,11 +157,12 @@ def observe_and_log(candidates: list, real_winner, dispatch_threshold: float, no
             weights_detail[c.line_id] = {"kind": c.kind, "raw_weight": round(c.weight, 4),
                                           "b": round(b_decayed[c.line_id], 4),
                                           "discounted_weight": round(discounted, 4)}
+            # J-6154: same order as dispatch_tick() -- the bar is applied before the max.
+            if c.kind != "novelty" and discounted < dispatch_threshold:
+                continue
             if discounted > best_discounted:
                 best_discounted = discounted
                 would_winner = c
-        if would_winner is not None and would_winner.kind != "novelty" and best_discounted < dispatch_threshold:
-            would_winner = None
 
         real_line = real_winner.line_id if real_winner is not None else None
         for lid in touched_ids:

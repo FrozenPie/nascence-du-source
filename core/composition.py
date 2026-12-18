@@ -34,6 +34,7 @@ no scene at all, so he invented a driveway and a kitchen: F-3636, F-0873, F-3635
 Readers of the new log columns: the lesson picker (topic repeats, rung) and the one-month check in D-0639's defeater.
 """
 from __future__ import annotations
+
 import json
 import random
 import re
@@ -94,7 +95,7 @@ def _excerpt(text: str, off: int, span: int = 800) -> str:
     end = max(seg.rfind(". "), seg.rfind(".\n"), seg.rfind('."'), seg.rfind("!"), seg.rfind("?"))
     if end > len(seg) // 2:
         seg = seg[: end + 1]
-    return re.sub(r"\s+", " ", seg).strip()[:MATERIAL_MAX]
+    return (re.sub(r"\s+", " ", seg).strip())   # J-4961: whole sentences
 
 
 _PG_COLLECTION = re.compile(r"^(?:the\s+)?(?:complete|entire)\s+project\s+gutenberg\s+collection\s+of\s+", re.I)
@@ -118,6 +119,37 @@ def _book_title(stem: str) -> str:
     return (t[:1].upper() + t[1:]) if t else str(stem).replace("_", " ")
 
 
+def _flow_on(name: str) -> bool:
+    """True when the named flow switch is on (factory flow, lane 2D). Never raises; any failure reads as off."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _scene_line(sensorium) -> str:
+    """sensorium.scene_line() as before. With `earned_only` on this lesson only PEEKS (C-111): it does not spend the
+    said-once clauses written for his idle thought. Any failure of the peek falls back to the plain call."""
+    if _flow_on("earned_only"):
+        try:
+            return sensorium.scene_line(peek=True)
+        except profile.NonLiveWriteError:
+            raise
+        except Exception:
+            pass
+    return sensorium.scene_line()
+
+
+def _observe_grade(kind: str, score, feedback: str, payload: dict) -> None:
+    """M6 (obs_grades): the Emissary's grade and note (P-0090) go to the observer sink, whole. Never raises."""
+    try:
+        from core import observer_sink
+        observer_sink.observe("P-0090", {"score": score, "feedback": feedback}, payload, site=kind)
+    except Exception:
+        pass
+
+
 def _live_scene() -> str:
     """What is actually before him right now, chosen the way nature_study._scene() chooses it (where he stands
     decides the view; in the study he looks OUT of the window). The world answers; nothing is added or hinted.
@@ -131,7 +163,7 @@ def _live_scene() -> str:
         elif loc == "shore":
             sc = sensorium.look("pools") or sensorium.look("shore")
         else:
-            sc = sensorium.look("window") or sensorium.scene_line()
+            sc = sensorium.look("window") or _scene_line(sensorium)
         return re.sub(r" {2,}", " ", str(sc or "")).strip()
     except profile.NonLiveWriteError:
         raise
@@ -178,7 +210,7 @@ def _src_place() -> dict | None:
         return {"source": "place", "topic": f"place:{loc}:{weather}:{wind}:{light}",
                 "material": (f"You are in the {loc}. The weather is {weather}; the wind is {wind}. "
                              f"The light is {light}." + NL + "What is before you:" + NL + scene
-                             )[:MATERIAL_MAX + 600]}
+                             )}   # J-4961: the live scene is shown whole
     except profile.NonLiveWriteError:
         raise
     except Exception:
@@ -228,7 +260,7 @@ def _src_day() -> dict | None:
         r = rows[-1]
         return {"source": "day", "topic": f"day:{int(r['ts'])}",
                 "material": "Earlier today, in your nature study, you wrote (your own words):\n"
-                            + str(r["observation"]).strip()[:MATERIAL_MAX]}
+                            + str(r["observation"]).strip()}   # J-4961: whole
     except Exception:
         return None
 
@@ -258,10 +290,10 @@ def _src_wiki() -> dict | None:
             return None
         chain.reverse()                                   # oldest first = the order he followed
         names = " -> ".join(f"{t} (you asked about '{ph}')" for _, t, ph, _ in chain)
-        last = chain[-1][3].strip()[:600]
+        last = (chain[-1][3].strip()) # J-4961: whole units, never a cut
         return {"source": "wiki", "topic": f"wiki:{chain[0][1].lower()}:{int(chain[0][0])}",
                 "material": f"Pages you asked Wikipedia for, in order: {names}.\nWikipedia's words on "
-                            f"'{chain[-1][1]}' (Wikipedia's, not yours):\n{last}"[:MATERIAL_MAX + 200]}
+                            f"'{chain[-1][1]}' (Wikipedia's, not yours):\n{last}"}   # J-4961: `last` is already whole sentences
     except profile.NonLiveWriteError:
         raise
     except Exception:
@@ -279,12 +311,14 @@ def _step(rung: int, history: list[dict]) -> int:
     if not history or history[-1].get("rung") != rung:
         return rung
     # J-2992 (F-3691): an ungraded lesson (score None, the grader was unavailable) is neither good nor bad evidence
-    at = [e for e in history if e.get("rung") == rung and e.get("score") is not None][-CLIMB_RUN:]
+    # J-5578 (D-1224): with `teacher_grade` on, only the teacher's mark moves the rung
+    key = "teacher_score" if _flow_on("teacher_grade") else "score"
+    at = [e for e in history if e.get("rung") == rung and e.get(key) is not None][-CLIMB_RUN:]
     if len(at) < CLIMB_RUN:
         return rung
-    if all(float(e.get("score", 0) or 0) >= CLIMB_AT for e in at) and rung < MAX_RUNG:
+    if all(float(e.get(key, 0) or 0) >= CLIMB_AT for e in at) and rung < MAX_RUNG:
         return rung + 1
-    if all(float(e.get("score", 0) or 0) < DROP_AT for e in at) and rung > 0:
+    if all(float(e.get(key, 0) or 0) < DROP_AT for e in at) and rung > 0:
         return rung - 1
     return rung
 
@@ -324,11 +358,11 @@ async def run(call_json, base_urls) -> dict:
     if not les:
         return {}                     # every topic on offer was used in the last 10 lessons: skip, never repeat
     kind, task = les["kind"], les["instruction"]
-    _sys = ("You are doing your WRITING lesson — composition. Write to the task plainly and well, in your own "
-            "voice: clear, concrete, about the world, every sentence earning its place. Do NOT pad, and do NOT "
-            "drift into metaphor or musing about yourself. Output ONLY JSON: {\"writing\": \"your piece\"}")
+    _sys = ("I am doing my WRITING lesson — composition. I write to the task plainly and well, in my own "
+            "voice: clear, concrete, about the world, every sentence earning its place. I do NOT pad, and do NOT "
+            "drift into metaphor or musing about myself. Output ONLY JSON: {\"writing\": \"my piece\"}")
     try:
-        d = await call_json(base_urls, _sys, "Your task:\n" + task + "\n\n" + les["material"],
+        d = await call_json(base_urls, _sys, "My task:\n" + task + "\n\n" + les["material"],
                             max_tokens=500, temperature=0.6)
     except Exception:
         return {}
@@ -336,37 +370,56 @@ async def run(call_json, base_urls) -> dict:
     if len(piece) < 40:
         return {}
     score, feedback, graded = None, "", False   # J-2992 (F-3691): None = ungraded, never a neutral 0.6 placeholder
+    _fb_whole = ""                              # R2 #12: the grader's note uncut, for the observer only
     try:
         from core import left_lane
         res = await left_lane.grade_work(task, les["material"], piece, rubric="composition")
         if res:
             score = max(0.0, min(1.0, float(res.get("grounded", 0.6))))
-            feedback = str(res.get("feedback", ""))[:240]
+            _fb_whole = str(res.get("feedback", ""))
+            feedback = _fb_whole
             graded = True
     except Exception:
         pass
+    _taught: dict = {}
+    if _flow_on("obs_grades") or _flow_on("teacher_grade"):
+        # M6 (C-172 / C-193): the score and the note go to the observer FIRST and stay there. The lesson is then
+        # recorded ungraded (R2 #1), so the grade is not in the state history and does not step the rung; the
+        # caller is told "ungraded", so no teacher's note is shown to him and his joy is not scaled by a grade.
+        _observe_grade("composition.run", score, _fb_whole,
+                       {"kind": kind, "task": task, "material": les.get("material", ""), "piece": piece,
+                        "rung": les["rung"], "source": les["source"], "topic": les["topic"]})
+        _judge = {"score": score, "feedback": _fb_whole}
+        score, feedback, graded = None, "", False
+        if _flow_on("teacher_grade"):                # J-5578: my teacher's own word, from his own seat
+            from core import teacher
+            _taught = await teacher.visit(call_json, "writing", task, les["material"], piece, judge=_judge)
     _record(kind, task, piece, score, feedback, rung=les["rung"], source=les["source"], topic=les["topic"],
-            graded=graded)
+            graded=graded, material=les.get("material", ""), teacher_score=_taught.get("rung_score"))
     return {"kind": kind, "task": task, "piece": piece, "score": score, "feedback": feedback,
-            "rung": les["rung"], "source": les["source"], "topic": les["topic"]}
+            "rung": les["rung"], "source": les["source"], "topic": les["topic"],
+            **({"teacher": _taught["lines"]} if _taught.get("lines") else {})}
 
 
 def _record(kind: str, task: str, piece: str, score: float | None, feedback: str, rung: int = 0, source: str = "",
-            topic: str = "", graded: bool = True) -> None:
+            topic: str = "", graded: bool = True, material: str = "", teacher_score: float | None = None) -> None:
     # D-0179 write fence: both targets resolved before any side effect (same shape as nature_study._record).
     state_path = profile.guard_path(_STATE)
     log_path = profile.guard_path(_LOG)
     try:
         from core.memory.store import store_fragment
         from core import mood as _mood
-        store_fragment(content=f"[My writing lesson — {kind}] {piece[:600]}", layer="episodic",
+        from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
+        fid = store_fragment(content=f"[My writing lesson — {kind}] {piece}", layer="episodic",
                        relevance=0.7, importance=0.7, keywords=["composition", "writing", kind],
                        origin="composition", emotion_embedding=_mood.current_vec(),
                        valence=_mood.current_valence(), felt=_mood.current_felt())
+        from core import source_record as _srec   # the material has no store id; its lesson topic names it
+        _srec.fragment(fid, [("lesson_material", topic)] if topic else [])
     except Exception:
         pass
     try:
-        if score is not None:        # J-2992: an ungraded lesson is not an accuracy observation
+        if score is not None and not (_flow_on("obs_grades") or _flow_on("teacher_grade")):   # J-2992: ungraded = no accuracy observation; M6: nor a judge's
             from core import competence
             competence.record_drill_accuracy("writing", score)
     except Exception:
@@ -374,15 +427,27 @@ def _record(kind: str, task: str, piece: str, score: float | None, feedback: str
     d = _load()
     d["history"].append({"ts": time.time(), "kind": kind, "score": None if score is None else round(score, 2),
                          "feedback": feedback[:120],
-                         "rung": rung, "source": source, "topic": topic})
+                         "rung": rung, "source": source, "topic": topic,
+                         **({} if teacher_score is None else {"teacher_score": teacher_score})})
     d["history"] = d["history"][-50:]
-    d["rung"] = _step(_state_rung(d), d["history"])
+    _was = _state_rung(d)
+    d["rung"] = _step(_was, d["history"])
+    d.setdefault("rung_watch_ts", time.time())     # J-5660 (D-1224): observer only, read by scripts/teacher_checks.py
+    if d["rung"] != _was:
+        d["rung_moved_ts"] = time.time()
     _save(d, state_path)
+    row = {"ts": time.time(), "kind": kind, "score": None if score is None else round(score, 2),
+           "feedback": feedback[:160], "piece": piece[:300], "rung": rung, "source": source,
+           "topic": topic, "graded": graded, "task": task[:160]}
+    if source in ("place", "sumner") and material:
+        # J-4479 (J-3624, F-5224): instrument only. The scene the lesson was given, so object-absence in the piece
+        # can be checked afterwards. Log-only; never read back into the lesson or the grader.
+        import hashlib
+        row["material_sha"] = hashlib.sha256(material.encode("utf-8")).hexdigest()[:16]
+        row["material_head"] = material[:400]
     try:
         with open(log_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": time.time(), "kind": kind, "score": None if score is None else round(score, 2),
-                                "feedback": feedback[:160], "piece": piece[:300], "rung": rung, "source": source,
-                                "topic": topic, "graded": graded, "task": task[:160]}, ensure_ascii=False) + "\n")
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
     except Exception:
         pass
 

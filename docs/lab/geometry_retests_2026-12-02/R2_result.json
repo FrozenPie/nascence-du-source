@@ -1,0 +1,330 @@
+{
+ "n_windows": 300,
+ "missing_labels": [],
+ "bad_labels": [],
+ "confusion_A_rows_B_cols": {
+  "ruminating": {
+   "ruminating": 153,
+   "moving": 17,
+   "unclear": 8
+  },
+  "moving": {
+   "ruminating": 22,
+   "moving": 61,
+   "unclear": 18
+  },
+  "unclear": {
+   "ruminating": 12,
+   "moving": 6,
+   "unclear": 3
+  }
+ },
+ "kappa_3class": 0.4771,
+ "raw_agreement": 0.7233,
+ "label_counts": {
+  "A": {
+   "ruminating": 178,
+   "moving": 101,
+   "unclear": 21
+  },
+  "B": {
+   "ruminating": 187,
+   "moving": 84,
+   "unclear": 29
+  }
+ },
+ "kappa_2class_both_decided": {
+  "n": 253,
+  "kappa": 0.6449
+ },
+ "primary_both_agree": {
+  "n_scored": 214,
+  "n_train": 150,
+  "n_test": 64,
+  "test_pos": 36,
+  "test_neg": 28,
+  "train_pos": 117,
+  "train_neg": 33,
+  "T": {
+   "auc_test": 0.5645,
+   "ci95": [
+    0.4208,
+    0.6979
+   ],
+   "perm_p_one_sided": 0.1925,
+   "auc_train": 0.5177,
+   "auc_all": 0.5265,
+   "auc_test_direction_from_train": 0.5645
+  },
+  "curl_capped": {
+   "auc_test": 0.5645,
+   "ci95": [
+    0.4209,
+    0.699
+   ],
+   "perm_p_one_sided": 0.195,
+   "auc_train": 0.5177,
+   "auc_all": 0.5265,
+   "auc_test_direction_from_train": 0.5645
+  },
+  "neg_gradient": {
+   "auc_test": 0.4772,
+   "ci95": [
+    0.3322,
+    0.626
+   ],
+   "perm_p_one_sided": 0.619,
+   "auc_train": 0.359,
+   "auc_all": 0.4142,
+   "auc_test_direction_from_train": 0.5228
+  },
+  "B1": {
+   "auc_test": 0.6984,
+   "ci95": [
+    0.5611,
+    0.8225
+   ],
+   "perm_p_one_sided": 0.002,
+   "auc_train": 0.7581,
+   "auc_all": 0.7124,
+   "auc_test_direction_from_train": 0.6984
+  },
+  "B2": {
+   "auc_test": 0.7877,
+   "ci95": [
+    0.6705,
+    0.8959
+   ],
+   "perm_p_one_sided": 0.0,
+   "auc_train": 0.8332,
+   "auc_all": 0.7945,
+   "auc_test_direction_from_train": 0.7877
+  },
+  "gap_T_minus_B1_test": {
+   "gap": -0.1339,
+   "ci95": [
+    -0.3734,
+    0.1029
+   ]
+  },
+  "gap_T_minus_best_baseline_test": -0.2232,
+  "T_youden_threshold_train": 0.7161,
+  "T_test_accuracy_at_threshold": 0.5312,
+  "test_majority_rate": 0.5625,
+  "governor_throttle_rate": 0.9673,
+  "governor_decision_accuracy_all": 0.6822,
+  "means_by_class_all": {
+   "T": {
+    "ruminating": 0.7001,
+    "moving": 0.7042
+   },
+   "B1": {
+    "ruminating": 0.5982,
+    "moving": 0.5375
+   },
+   "B2": {
+    "ruminating": 0.5274,
+    "moving": 0.4574
+   },
+   "neg_gradient": {
+    "ruminating": -0.1384,
+    "moving": -0.1252
+   }
+  }
+ },
+ "reader_A_alone": {
+  "n_scored": 279,
+  "n_train": 198,
+  "n_test": 81,
+  "test_pos": 40,
+  "test_neg": 41,
+  "train_pos": 138,
+  "train_neg": 60,
+  "T": {
+   "auc_test": 0.603,
+   "ci95": [
+    0.4785,
+    0.7253
+   ],
+   "perm_p_one_sided": 0.0575,
+   "auc_train": 0.4876,
+   "auc_all": 0.5268,
+   "auc_test_direction_from_train": 0.397
+  },
+  "curl_capped": {
+   "auc_test": 0.603,
+   "ci95": [
+    0.4811,
+    0.7255
+   ],
+   "perm_p_one_sided": 0.057,
+   "auc_train": 0.4876,
+   "auc_all": 0.5268,
+   "auc_test_direction_from_train": 0.397
+  },
+  "neg_gradient": {
+   "auc_test": 0.4927,
+   "ci95": [
+    0.3673,
+    0.6194
+   ],
+   "perm_p_one_sided": 0.562,
+   "auc_train": 0.3884,
+   "auc_all": 0.4305,
+   "auc_test_direction_from_train": 0.5073
+  },
+  "B1": {
+   "auc_test": 0.6238,
+   "ci95": [
+    0.4969,
+    0.743
+   ],
+   "perm_p_one_sided": 0.0255,
+   "auc_train": 0.7095,
+   "auc_all": 0.6549,
+   "auc_test_direction_from_train": 0.6238
+  },
+  "B2": {
+   "auc_test": 0.7244,
+   "ci95": [
+    0.6075,
+    0.8315
+   ],
+   "perm_p_one_sided": 0.0,
+   "auc_train": 0.7603,
+   "auc_all": 0.722,
+   "auc_test_direction_from_train": 0.7244
+  },
+  "gap_T_minus_B1_test": {
+   "gap": -0.0208,
+   "ci95": [
+    -0.241,
+    0.202
+   ]
+  },
+  "gap_T_minus_best_baseline_test": -0.1214,
+  "T_youden_threshold_train": 0.7161,
+  "T_test_accuracy_at_threshold": 0.5926,
+  "test_majority_rate": 0.5062,
+  "governor_throttle_rate": 0.9749,
+  "governor_decision_accuracy_all": 0.6129,
+  "means_by_class_all": {
+   "T": {
+    "ruminating": 0.7026,
+    "moving": 0.7061
+   },
+   "B1": {
+    "ruminating": 0.5877,
+    "moving": 0.5408
+   },
+   "B2": {
+    "ruminating": 0.5179,
+    "moving": 0.4626
+   },
+   "neg_gradient": {
+    "ruminating": -0.1364,
+    "moving": -0.1251
+   }
+  }
+ },
+ "reader_B_alone": {
+  "n_scored": 271,
+  "n_train": 191,
+  "n_test": 80,
+  "test_pos": 48,
+  "test_neg": 32,
+  "train_pos": 139,
+  "train_neg": 52,
+  "T": {
+   "auc_test": 0.5417,
+   "ci95": [
+    0.4156,
+    0.6786
+   ],
+   "perm_p_one_sided": 0.2595,
+   "auc_train": 0.495,
+   "auc_all": 0.5095,
+   "auc_test_direction_from_train": 0.4583
+  },
+  "curl_capped": {
+   "auc_test": 0.5417,
+   "ci95": [
+    0.4118,
+    0.6717
+   ],
+   "perm_p_one_sided": 0.274,
+   "auc_train": 0.495,
+   "auc_all": 0.5095,
+   "auc_test_direction_from_train": 0.4583
+  },
+  "neg_gradient": {
+   "auc_test": 0.4466,
+   "ci95": [
+    0.314,
+    0.5815
+   ],
+   "perm_p_one_sided": 0.784,
+   "auc_train": 0.3835,
+   "auc_all": 0.4096,
+   "auc_test_direction_from_train": 0.5534
+  },
+  "B1": {
+   "auc_test": 0.6934,
+   "ci95": [
+    0.5727,
+    0.8089
+   ],
+   "perm_p_one_sided": 0.001,
+   "auc_train": 0.7356,
+   "auc_all": 0.7086,
+   "auc_test_direction_from_train": 0.6934
+  },
+  "B2": {
+   "auc_test": 0.7754,
+   "ci95": [
+    0.6691,
+    0.8728
+   ],
+   "perm_p_one_sided": 0.0,
+   "auc_train": 0.788,
+   "auc_all": 0.7699,
+   "auc_test_direction_from_train": 0.7754
+  },
+  "gap_T_minus_B1_test": {
+   "gap": -0.1517,
+   "ci95": [
+    -0.3614,
+    0.0699
+   ]
+  },
+  "gap_T_minus_best_baseline_test": -0.2337,
+  "T_youden_threshold_train": 0.7123,
+  "T_test_accuracy_at_threshold": 0.5,
+  "test_majority_rate": 0.6,
+  "governor_throttle_rate": 0.9742,
+  "governor_decision_accuracy_all": 0.6642,
+  "means_by_class_all": {
+   "T": {
+    "ruminating": 0.7024,
+    "moving": 0.7079
+   },
+   "B1": {
+    "ruminating": 0.5919,
+    "moving": 0.5342
+   },
+   "B2": {
+    "ruminating": 0.5214,
+    "moving": 0.4599
+   },
+   "neg_gradient": {
+    "ruminating": -0.136,
+    "moving": -0.1241
+   }
+  }
+ },
+ "agreed_ruminating_share_by_time_third": [
+  0.754,
+  0.795,
+  0.597
+ ]
+}

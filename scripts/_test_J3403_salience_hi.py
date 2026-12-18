@@ -30,7 +30,7 @@ def check(cond, msg):
 check(hi.lab.ARMS == ("A1", "A2", "U") and ("A1", "A2") in hi.lab.PAIRS and ("A1", "U") in hi.lab.PAIRS, "arms A1/A2/U only")
 check(set(hi.lab.JUDGES) == {"falcon"} and "11440" in hi.lab.JUDGES["falcon"][0], "judge is falcon3 on the local :11440 only")
 check(all("LAN-HOST" not in u for u, _ in hi.lab.JUDGES.values()) and "LAN-HOST" not in hi.lab.HOT, "no Ramses")
-check(hi.lab.DATA == ROOT / "docs" / "lab" / "J-3403_data" and hi.MIN_CYCLES == 60, "own data dir, gate 60")
+check(hi.lab.DATA == ROOT / "docs" / "lab" / "J-3787_data" and hi.MIN_CYCLES == 60, "own data dir, gate 60")
 
 
 def row(cid, word, it="internal"):

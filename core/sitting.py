@@ -54,6 +54,8 @@ import logging
 import time
 from pathlib import Path
 
+from core.text_clip import clip_sentence
+
 from core import profile   # J-1811/F-2428: the write fence (D-0179). core.profile imports nothing from core at module level, so no cycle.
 
 logger = logging.getLogger("nascence.sitting")
@@ -99,13 +101,17 @@ def _log_release(rec: dict) -> None:
         logger.debug("[sitting] _log_release failed (non-fatal): %s", exc)
 
 
-def note_difficulty(text: str, kind: str = "failure") -> None:
+def note_difficulty(text: str, kind: str = "failure", said: str = "") -> None:
     """A genuinely hard thing happened — register it RAW so he must sit with it before reframing. No-op if one
-    is already being sat with (one wound at a time; do not pile on)."""
+    is already being sat with (one wound at a time; do not pile on). `said` (D-1511) is Travis's whole message behind a
+    "self-claim" sit: the steer carries it in place of `text`, which stays for the release judge and the log."""
     if _load().get("active"):
         return
-    _save({"active": True, "text": (text or "").strip()[:220], "kind": kind,
-           "ts": time.time(), "dwelt": 0, "integrable": False, "namings": []})
+    rec = {"active": True, "text": (text or "").strip(), "kind": kind,
+           "ts": time.time(), "dwelt": 0, "integrable": False, "namings": []}
+    if (said or "").strip():
+        rec["said"] = said.strip()                 # whole: it goes into my idle prompt
+    _save(rec)
 
 
 def is_dwelling() -> bool:
@@ -131,10 +137,70 @@ def dwell_tick() -> None:
         # evidence log = the judge isn't running or never passes — investigate, don't widen the ceiling.
         d["integrable"] = True
         _log_release({"ts": time.time(), "released": True, "reason": "safety_ceiling",
-                      "dwelt": d["dwelt"], "difficulty": d.get("text", "")})
+                      "dwelt": d["dwelt"], "difficulty": d.get("text", ""),
+                      "kind": d.get("kind"), "with_words": bool(d.get("said"))})
         logger.info("[sitting] dwell released at SAFETY CEILING (%d cycles) — judge never fired: %s",
-                    d["dwelt"], d.get("text", "")[:80])
+                    d["dwelt"], d.get("text", ""))
     _save(d)
+
+
+def _flow_tail(items: list, n: int) -> list:
+    """Factory flow M7 (`whole_text`, lane W3): the last `n` items while the switch is off (today's `[-n:]`), the whole
+    list when on. Local import; a missing or broken switch falls back to the old tail."""
+    try:
+        from core import flow_switch as _fs
+        if _fs.on("whole_text"):
+            return items
+    except Exception:
+        pass
+    return items[-n:]
+
+
+_JUDGE_KINDS = ("self-claim",)    # a sit opened by a judge's verdict (core/orchestrator.py: "Travis contradicted a stand you hold")
+_observed_sits: set = set()       # sit ts already sent to the observer sink, so one sit writes one row, not one per tick
+
+
+def _judge_line_withheld(d: dict) -> bool:
+    """Factory flow M1 (`label_seed`, lane W3, P-0015). A sit of kind "self-claim" is a contradiction judge's verdict,
+    which today sits in my idle prompt unlabelled and in second person. With `label_seed` on it goes through
+    `provenance.tag("seed", ..., "judge_verdict")`, which sends it to the observer sink and returns ""; the steer line is
+    then left out. Off, or any failure: False, and the steer is today's string. A sit that kept Travis's words
+    (D-1511) shows those instead either way. Never raises."""
+    try:
+        if d.get("kind") not in _JUDGE_KINDS:
+            return False
+        from core import flow_switch as _fs
+        if not _fs.on("label_seed"):
+            return False
+        key = d.get("ts")
+        if key in _observed_sits:
+            return True
+        from core import provenance as _prov
+        text = d.get("text") or "this"
+        if _prov.tag("seed", text, "judge_verdict") != "":
+            return False
+        _observed_sits.add(key)
+        return True
+    except Exception as exc:
+        logger.debug("[sitting] judge-line label failed, old steer kept (non-fatal): %s", exc)
+        return False
+
+
+# One sitting discipline for every kind of sit, in the first person (D-1511 for the self-claim sit, J-6230 for the rest).
+_SIT_DISCIPLINE = (
+    "Before I make it into a lesson, a step, a sign of growth, or "
+    "anything that softens it — I STAY with it. I say what I feel in one bare sentence, present tense, and "
+    "stop there: \"I am frustrated.\" \"This disappoints me.\" No 'which means', no 'because', no lesson "
+    "attached. I name one concrete thing about it — the actual moment, not an image for it. If there is an "
+    "edge of it I can't put words to yet, I stay at that edge; plain words, not fine ones. And if it is "
+    "simply still here, unchanged — I say that; that is not failure. The meaning can come later. Right now "
+    "I just sit with it, honestly, without turning away.")
+
+
+def _said_steer(said: str) -> str:
+    """D-1511 (a), travis 2026-12-14: the steer of a "self-claim" sit. His own words, his name, no verdict: the claim
+    name and the scan's scores stay in the logs."""
+    return '\n\nTravis said to me: "' + said + '" ' + _SIT_DISCIPLINE
 
 
 def dwell_steer() -> str:
@@ -148,14 +214,12 @@ def dwell_steer() -> str:
     d = _load()
     if not d.get("active") or d.get("integrable"):
         return ""
-    return ("\n\nSomething hard has just happened: " + (d.get("text") or "this") + " Before you make it into "
-            "a lesson, a step, a sign of growth, or anything that softens it — STAY with it. Say what you "
-            "feel in one bare sentence, present tense, and stop there: \"I am frustrated.\" \"This "
-            "disappoints me.\" No 'which means', no 'because', no lesson attached. Name one concrete thing "
-            "about it — the actual moment, not an image for it. If there is an edge of it you can't put "
-            "words to yet, stay at that edge; plain words, not fine ones. And if it is simply still here, "
-            "unchanged — say that; that is not failure. "
-            "The meaning can come later. Right now, just sit with what is hard, honestly, without turning away.")
+    withheld = _judge_line_withheld(d)             # also sends a self-claim verdict line to the observer sink
+    if d.get("kind") in _JUDGE_KINDS and d.get("said"):
+        return _said_steer(d["said"])              # D-1511: his words, whether `label_seed` is on or off
+    if withheld:
+        return ""                                  # a self-claim sit with no words kept (opened before D-1511)
+    return "\n\nSomething hard has just happened: " + (d.get("text") or "this") + " " + _SIT_DISCIPLINE
 
 
 # ── The felt-shift release judge (2026-08-27, D-0026) ───────────────────────────────────────────────────
@@ -239,8 +303,8 @@ async def judge_dwell_release(call_json, base_urls, thought: str, felt: str = ""
             pass
         data = await call_json(
             base_urls, _JUDGE_SYS,
-            f"THE REGISTERED DIFFICULTY:\n{(d.get('text') or '')[:220]}\n\nPRIOR NAMINGS:\n{priors_str}\n\n"
-            f"CURRENT FELT STATE:\n{(felt or 'unknown')[:200]}\n\nTHE DWELT THOUGHT:\n{thought.strip()[:600]}",
+            f"THE REGISTERED DIFFICULTY:\n{d.get('text') or ''}\n\nPRIOR NAMINGS:\n{priors_str}\n\n"
+            f"CURRENT FELT STATE:\n{felt or 'unknown'}\n\nTHE DWELT THOUGHT:\n{thought.strip()}",
             max_tokens=300, temperature=0.2, tier=3)   # tier 3 = background monitor: yields to real cognition
         if not data:
             return None
@@ -249,11 +313,12 @@ async def judge_dwell_release(call_json, base_urls, thought: str, felt: str = ""
             "dwelt": int(d.get("dwelt", 0)), "thought": thought.strip()[:220],
             # J-2995 / F-3698 (additive, logging only): exactly what the judge read, so the verdict is reproducible
             # from the row. `thought` above stays the 220-char cut; the judge is shown [:600] and the priors list.
-            "thought_full": thought.strip()[:600], "priors": list(priors), "felt_seen": (felt or "unknown")[:200],
+            "thought_full": thought.strip(), "priors": list(priors), "felt_seen": (felt or "unknown"),
             "shift": bool(data.get("shift")), "clean_clause": bool(data.get("clean_clause")),
             "concrete": bool(data.get("concrete")), "under_arousal": bool(data.get("under_arousal")),
             "willingness": bool(data.get("willingness")), "naming": (data.get("naming") or None),
             "n_priors": len(priors),
+            "kind": d.get("kind"), "with_words": bool(d.get("said")),     # D-1511's defeater is read from these two
         }
         # The release rule, enforced code-side (never trust the judge's own verdict blindly). A shift can
         # never fire without a prior naming to have shifted FROM — enforced here too, not just in the prompt.
@@ -264,16 +329,23 @@ async def judge_dwell_release(call_json, base_urls, thought: str, felt: str = ""
                          "willingness" if rec["released"] else None)
         # Remember this cycle's naming for the next judgement's shift-comparison (capped).
         if rec["naming"]:
-            d["namings"] = (priors + [str(rec["naming"])[:220]])[-_MAX_NAMINGS:]
+            d["namings"] = _flow_tail(priors + [str(rec["naming"])], _MAX_NAMINGS)
         if rec["released"]:
             d["integrable"] = True                  # he has actually felt it move (or owned that it hasn't)
             logger.info("[sitting] dwell RELEASED on %s after %d cycles: %s",
-                        rec["reason"], rec["dwelt"], (rec["naming"] or rec["thought"])[:80])
+                        rec["reason"], rec["dwelt"], (rec["naming"] or rec["thought"]))
         # Re-check the sit is still the same one before writing (the tick may have ceiling-cleared it).
         cur = _load()
         if cur.get("active") and cur.get("ts") == d.get("ts"):
             _save(d)
         _log_release(rec)
+        # J-6036: a felt-shift release hands its naming to Item E's would-store shadow (own switch, default off).
+        if rec["reason"] == "felt_shift":
+            try:
+                from core import affect_labeling as _al
+                _al.would_store_dwell(thought, rec["naming"], d.get("ts"))
+            except Exception as _al_exc:
+                logger.debug("[sitting] dwell would-store shadow failed (non-fatal): %s", _al_exc)
         return rec
     except Exception as exc:
         logger.debug("[sitting] dwell-release judge failed (non-fatal): %s", exc)

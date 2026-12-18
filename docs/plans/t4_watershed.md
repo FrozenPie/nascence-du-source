@@ -2,10 +2,10 @@
 
 ```plan-state
 stage: partial
-phase: D-0664 (full watershed) and D-0745 (estate node dose/gate) ruled; keystone check retired (D-0665); toll removed, two-judge redesign live; estate-node writer/projection built and merged but flag-off (core/becoming_nodes.py), restart-gated
-verified: 2026-11-20
+phase: D-0664/D-0745 ruled; keystone check retired (D-0665); two-judge redesign live; estate-node writer shadow-only (ENABLED True, WRITE/SEED/PROJECT False), no solidify since it was enabled; Phase 0.5 promotion scan parked (D-0605, kept by D-1263)
+verified: 2026-12-16
 evidence_read: 2026-09-14
-next: Founder-approved (J-4272) shadow-flag enable plus Du restart not yet applied; then gated jobs J-4121, J-4011, J-3917, J-3864, J-3879, J-3661 read live evidence; Du-down labs J-4364, J-4365 can run now
+next: J-5533 re-measure the parked classifier (J-3864 cannot fill until a resume); J-3661 after a restart and 150 hearing rows (J-5683 writer merged); gated J-4121 (5 theme-aware verdicts of 30, all revert), J-3917 (238 of 720 live h), J-3879; J-5102 lab needs Du down
 history: docs/plan_history/t4_watershed.md
 cluster: 1
 ```
@@ -24,7 +24,24 @@ flag exists anywhere in the live codebase yet, and old slot-T4 still holds Du's 
 identity. See "Build order" below for what's still genuinely unbuilt, and the 2026-09-14 note
 (J-0927, F-1310) for the full per-claim evidence trail cross-checked directly against live code.
 
-## Current State — verified 2026-11-16 (J-0927, F-1310)
+## Current State — verified 2026-12-16 (J-0927, F-1310)
+
+- **2026-12-16** (F-7309): J-6179 (Claude, lab): gemma-4-26B judge1 on 41 probations x 3 arms. Real yes 54%, 5d control 39% (p 0.33), control2 32% (p 0.078); falcon3 no separation (78 vs 80-83%); two-leg rule 49% vs 37%/29% (p 0.41/0.12). Weak lean toward real, not significant. Data docs/lab/J-6179_data. F-7309.
+- **2026-12-14** (F-7222): J-5102 (by Claude): second SOLIDIFY control (7+ days earlier, no same-theme overlap) on falcon: real 32/41 vs control 34/41, so falcon does not discriminate and overlap is not why; without overlap the old gemma12b two-leg split is 8 vs 2 of 26 (post-hoc, small). Falcon flips 12/41 verdicts when thoughts go whole instead of cut at 240 (F-7222, F-7223). The current 26B judge1 is unmeasured: J-6179.
+
+- **2026-12-14** (F-7189): J-6137 (by Claude): the one-leg claim-test fix is in master, 3 one-leg rejections were un-judged in the live promotion state (308 to 305, backup in data/backups), and D-1263 was re-ruled by Claude: WATERSHED_PROMOTE_SCAN stays parked, not retired. Revisit when something beyond the pulse line will read would_promote, or the founder asks. J-3864 cannot fill while parked.
+- **2026-12-13** (F-7133): J-6137 part 1 built on branch jobrun/w12-watershed-oneleg (adc8c64c, not merged): a one-leg claim-test verdict is now unjudged and retried. Scan stays parked; D-1263 not re-ruled. F-7133: 3 live entries were rejected on one leg.
+
+- **2026-12-08**: J-5683: per-hearing T4 evidence record built and merged (8257a566), log only, writes from the next restart; D-0664 hold read as lifted (J-3835 design names the record; D-0745 ruled). J-3661 counts kind=hearing rows; its --hearings reader is still to be written there.
+- **2026-11-28** (F-5897): J-5070: delta ablation judge half done; removing the delta line lowers warranted 0.386 -> 0.286 (n22), 2 admission flips at 0.6 (F-5897).
+
+- **2026-11-28** (F-5892): J-5072 (F-5892): SOLIDIFY control arm two-family result, 35 probations: both-true real 9 vs control 4; gemma 11 vs 4; falcon 26 vs 29 (no discrimination). Gate discrimination rests on gemma alone.
+- **2026-11-27** (F-5825): J-4365 SOLIDIFY control arm (F-5825): on the falcon3 leg alone, the theme-aware judge said integrated for 26 of 36 real probation windows and 30 of 36 control windows taken 5 days earlier, so that leg does not tell a probation's window from an unrelated one. The gemma leg was not run (judge-1 hub returned garbage, F-5824, J-5071); the two-family answer waits on the successor job. The 10-30 commit fails on falcon3 in its real window and passes on the control.
+
+- **2026-11-27** (F-5823): J-4364 delta-stage ablation, synthesis half (F-5823): on 22 logged authored chain runs replayed offline, stage 3 authors with or without the delta line; the 'no longer' opener appears 14 of 22 with the delta and 12 of 22 without, so the template is not inherited from the delta alone; trigram distance between the two arms (0.326) equals the resampling floor (0.324). Judge half (mean warranted per arm, admission flips) not run because the judge-1 hub was saturated; successor job grades the 44 saved candidates. Lab data: docs/lab/J-4364_data/.
+- **2026-11-21** (F-5545): J-4332 (founder approved): BECOMING_NODES_ENABLED flipped True, shadow only; WRITE, SEED and PROJECT stay False per D-0745 (nothing live until the claim test passes its controls). Takes effect at next Du restart; confirm data/logs/becoming_nodes_shadow.jsonl gains rows after it.
+
+- **2026-11-21** (F-5327): J-4011: legacy gradeable path read - 1 legacy judged row since 11-14 (0.4, not admitted), well under D-0550's 2/day; rest-filter gap confirmed in code, decision opened.
 - **2026-11-16**: J-3339 (F-4783): option-1 world second pool FAILS criteria (margin +0.21, agreement 0.46; bearing set mostly own action/activity/lived rows). Recommend archive; genuine reading/study-only variant looked strong (0.71 vs 0.28) but covers 9/30 tensions, n small.
 
 - **2026-11-14** (F-4694): J-3162 built D-0550 (commit 85b8f936 on jobrun/J-3162): legacy T4 author's lived material is now the evidence for the judge and weak filter, flag T4_LEGACY_EVIDENCE, same 0.6 bar, restart-gated. Pre-ship replay cleared 1 of 38 (about 0.3 a day, under the 2-a-day defeater).

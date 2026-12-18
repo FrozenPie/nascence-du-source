@@ -21,6 +21,12 @@ Usage (from the worktree):
     python -u scripts/j3048_tension_gold_replay.py --dry
     python -u scripts/j3048_tension_gold_replay.py --hub falcon      # resumable; writes docs/lab/J-3048_data/replay_falcon.jsonl
     python -u scripts/j3048_tension_gold_replay.py --hub gemma --order V0,V2,V1,V3
+    python -u scripts/j3048_tension_gold_replay.py --hub falcon --data-dir docs/lab/J-3048_data/v2
+
+--data-dir (J-5572) picks the gold set; the replay_<hub>.jsonl goes into the same folder, so the v1 outputs stay. The v1
+folder keeps the field slices it was run with. Any other folder is sent WHOLE, as core/tension_ledger does now (J-4961).
+A row with tension_id_reliable=false has no member events, so V2/V3 are not asked for it.
+The system prompt here is the legacy one; the live judge since J-4158 is tension_ledger._STRICT_SYSTEM.
 """
 from __future__ import annotations
 
@@ -64,19 +70,25 @@ def strip_prefix(label: str) -> str:
     return _PREFIX.sub("", label or "", count=1)
 
 
-def user_for(variant: str, r: dict) -> str:
+def user_for(variant: str, r: dict, whole: bool = False) -> str:
     label = strip_prefix(r["label"]) if variant in ("V1", "V3") else r["label"]
-    head = f"TENSION: {label[:200]}\n\nTHOUGHT: {r['thought'][:600]}"
+    lab_cap, thought_cap = (None, None) if whole else (200, 600)     # None = the whole text
+    head = f"TENSION: {label[:lab_cap]}\n\nTHOUGHT: {r['thought'][:thought_cap]}"
     if variant in ("V2", "V3"):
-        ev = "\n".join(f"- {e['text'][:200]}" for e in (r.get("events") or [])[:3])
+        ev = "\n".join(f"- {e['text'][:None if whole else 200]}" for e in (r.get("events") or [])[:None if whole else 3])
         if ev:
             head += f"\n\nWHAT FORMED THE TENSION (its most recent member events):\n{ev}"
     return head + "\n\nDoes the thought resolve the tension?"
 
 
-def load_gold() -> list:
-    rows = [json.loads(l) for l in open(DATA / "gold_pairs.jsonl", encoding="utf-8")]
-    labs = json.load(open(DATA / "gold_labels.json", encoding="utf-8"))["labels"]
+def asks(variant: str, r: dict) -> bool:
+    """V2/V3 add the member events; a row whose tension id is not reliable has none to add."""
+    return variant in ("V0", "V1") or r.get("tension_id_reliable", True) is not False
+
+
+def load_gold(data_dir: Path = DATA) -> list:
+    rows = [json.loads(l) for l in open(data_dir / "gold_pairs.jsonl", encoding="utf-8")]
+    labs = json.load(open(data_dir / "gold_labels.json", encoding="utf-8"))["labels"]
     for r in rows:
         r["gold"] = labs[r["gid"]]["label"]
         r["unsure"] = labs[r["gid"]]["unsure"]
@@ -113,8 +125,10 @@ async def ask_one(jp, url: str, system: str, user: str) -> dict:
 
 async def main_async(args) -> int:
     SCRATCH.mkdir(parents=True, exist_ok=True)
-    out_path = DATA / f"replay_{args.hub}.jsonl"
-    rows = load_gold()
+    data_dir = Path(args.data_dir).resolve()
+    whole = data_dir != DATA.resolve()
+    out_path = data_dir / f"replay_{args.hub}.jsonl"
+    rows = load_gold(data_dir)
     done = set()
     if out_path.exists():
         for l in open(out_path, encoding="utf-8"):
@@ -126,16 +140,16 @@ async def main_async(args) -> int:
                 pass
     order = tuple(args.order.split(",")) if args.order else VARIANTS
     assert set(order) <= set(VARIANTS), order
-    todo = [(r, v) for v in order for r in rows if (r["gid"], v) not in done]      # variant-major
+    todo = [(r, v) for v in order for r in rows if asks(v, r) and (r["gid"], v) not in done]      # variant-major
     print(f"hub {args.hub} {HUBS[args.hub]}: {len(rows)} pairs x {len(VARIANTS)} variants -> {len(todo)} to run ({len(done)} done)")
     if args.dry:
         r, v = todo[0] if todo else (rows[0], "V3")
-        print("--- SYSTEM\n", SYS_LIVE, "\n--- USER", v, "\n", user_for(v, r))
+        print("--- SYSTEM\n", SYS_LIVE, "\n--- USER", v, "\n", user_for(v, r, whole))
         return 0
     jp = _redirect(SCRATCH)
     t0 = time.time()
     for k, (r, v) in enumerate(todo, 1):
-        user = user_for(v, r)
+        user = user_for(v, r, whole)
         res = await ask_one(jp, HUBS[args.hub], SYS_LIVE, user)
         row = {"gid": r["gid"], "variant": v, "hub": args.hub, "source": r["source"], "gold": r["gold"],
                "v": res["v"], "err": res["err"], "why": res["why"], "secs": res["secs"], "attempts": res["attempts"],
@@ -150,9 +164,13 @@ async def main_async(args) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--data-dir", default=str(DATA), help="gold set folder; outputs are written there")
     ap.add_argument("--hub", choices=tuple(HUBS), required=True)
+    ap.add_argument("--url", default=None, help="override the hub's base url (J-5572: the gemma seat is gemma-4-26B on :11442 now)")
     ap.add_argument("--order", default=None, help="comma list of variants to run, in order (default V0,V1,V2,V3); the slow hub runs V0,V2,V1")
     a = ap.parse_args()
+    if a.url:
+        HUBS[a.hub] = a.url
     return asyncio.run(main_async(a))
 
 

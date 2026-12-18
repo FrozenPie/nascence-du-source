@@ -112,14 +112,40 @@ def get(seed_kind: str, seed_id: str) -> dict | None:
     return None
 
 
+def second_call_line(stand_id: str) -> dict | None:
+    """D-1514 (A): the first non-empty done_when the second call logged for this stand, or None. It does NOT feed get():
+    only the shadow commitment closure arm reads it, so the achieved match and the side store are unchanged."""
+    try:
+        for line in Path(SHADOW_LOG).read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            if r.get("stand_id") == str(stand_id) and r.get("done_when"):
+                return r
+    except FileNotFoundError:
+        pass
+    except Exception as exc:
+        logger.debug("[done_when] second-call read failed (non-fatal): %r", exc)
+    return None
+
+
 # ---- the second call (D-0784 B / J-4085): asked AFTER a commitment has formed, never inside the scan ----------------
-SECOND_CALL_SYS = ("A mind just formed a stand (a commitment) while thinking. Give \"done_when\": one short line, in the mind's "
-                   "OWN words where it said so, of what would count as this stand being fulfilled (\"\" if the thought gives "
-                   "no hint). Output ONLY a JSON object: {\"done_when\": \"...\"}")
+# D-1392 (2026-12-09): asks for something another record could see happen (F-5496: 56 percent of the old lines restated
+# the stand). Still shadow. Log rows carry SECOND_CALL_PROMPT_VERSION so old and new wording are never pooled.
+SECOND_CALL_PROMPT_VERSION = 3
+# J-6265 (F-7343, J-6168 replay): version 3 wording (lab arm V4) beat version 2 on 100 pairs: checkable-and-supported 41 vs 29,
+# invented acts 5 vs 56. Only a happening the thought itself names; "" if none. Still shadow.
+SECOND_CALL_SYS = ("I just formed a stand (a commitment) while thinking. I give \"done_when\": one short line naming something "
+                   "another record could see happen if I fulfilled it, such as a place I go, words I say to someone, something I "
+                   "find, or an act I take, but only a happening that my thought itself names or clearly points to. I do not add "
+                   "an act my thought never mentions. I do not say the stand again, and I do not name a feeling or an understanding "
+                   "that only I could tell I had. If my thought does not point to such a happening, I give \"\". "
+                   "I output ONLY a JSON object: {\"done_when\": \"...\"}")
 
 
 def second_call_user(thought: str, statement: str) -> str:
-    return (f"THOUGHT:\n{(thought or '').strip()[:700]}\n\n"
+    return (f"THOUGHT:\n{(thought or '').strip()}\n\n"
             f"STAND FORMED: {str(statement or '').strip()}")
 
 
@@ -127,7 +153,8 @@ async def second_call(call_json, base_urls, thought: str, statement: str, cid: s
     """One call, same lane as the scan (the lab, F-4753, used the hot lane at T=0). Shadow: appends one row to SHADOW_LOG;
     writes the side store ONLY when DONE_WHEN_SECOND_CALL_LIVE. Returns the parsed line ("" if none). Never raises."""
     row = {"ts": round(time.time(), 1), "stand_id": str(cid), "cycle_id": cycle_id, "statement": str(statement)[:300],
-           "done_when": "", "error": None, "live": bool(DONE_WHEN_SECOND_CALL_LIVE)}
+           "done_when": "", "error": None, "live": bool(DONE_WHEN_SECOND_CALL_LIVE),
+           "prompt_version": SECOND_CALL_PROMPT_VERSION}
     t0 = time.time()
     out = ""
     try:

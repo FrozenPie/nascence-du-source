@@ -1,0 +1,7 @@
+/no_think
+You are an independent reader, not the author, of a private journal entry written from a SEED (the thing the entry is supposed to be about). Do not judge beauty or depth. Decide one observable thing: is the SEED'S SUBJECT present in the entry as a thing in a scene, with at least one concrete detail that is NOT in the seed text itself (something seen, felt, heard, done to it, or a line it speaks)?
+Answer true ONLY if you can copy, word for word, one short phrase (3 to 12 words) from the entry that gives such a detail about the seed's subject.
+Answer false if the phrase you would copy describes the writer (a sentence about what "I" am, feel, sense or am becoming) instead of the seed's subject. A phrase that would still make sense with the seed's subject swapped for any other subject does not count. Also answer false if the entry only repeats the seed's words, or only says the subject is mysterious, tense or pulling without showing anything of it. Lines that appear in every entry count for nothing. When uncertain, answer false.
+Example, seed "the lamp": entry "I keep becoming something new, and nothing outside me needs to hold me" -> {"why": "none", "seeded": false}.
+Example, seed "the lamp": entry "The brass lamp ticks as it cools; a moth beats against the glass" -> {"why": "a moth beats against the glass", "seeded": true}.
+Output ONLY valid JSON: {"why": "<the copied phrase, or none>", "seeded": true|false}

@@ -2,7 +2,7 @@
 J-3128 (P-0104, F-3855/F-3856/F-3857): replay the 20 hand-labelled active-imagination entries through ONE judge hub with a candidate
 'seeded' system prompt, and score the acceptance bar (specific >= 8 of 10 true AND stock <= 3 of 10 true, on EACH family).
 
-  python scripts/_lab_J3128_ai_judge_v2_replay.py --hub http://127.0.0.1:11440 --out <file.json>            # shipped prompt
+  python scripts/_lab_J3128_ai_judge_v2_replay.py --hub http://127.0.0.1:11440 --out <file.json>            # retired prompt
   python scripts/_lab_J3128_ai_judge_v2_replay.py --hub http://127.0.0.1:11440 --system-file draft.txt ...   # a draft
 
 Direct urllib POSTs shaped like core/judge_panel._ask (model 'judge', format json, temperature 0, num_predict 200) minus its telemetry write;
@@ -25,6 +25,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 CASES = ROOT / "docs" / "lab" / "P-0104" / "cases.json"
+RETIRED_SYSTEM = ROOT / "docs" / "lab" / "P-0104" / "seeded_system_retired.txt"
 RAMSES_CAP = 28
 
 
@@ -83,8 +84,7 @@ def main() -> int:
     if a.system_file:
         system = Path(a.system_file).read_text(encoding="utf-8").strip()
     else:
-        from nodes import subconscious_node as sn
-        system = sn._AI_JUDGE_V2_SYSTEM
+        system = RETIRED_SYSTEM.read_text(encoding="utf-8").strip()
     rows = []
     for c in cases:
         r = ask(a.hub, system, c["user"], a.key, timeout=a.timeout)

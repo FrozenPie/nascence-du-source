@@ -18,6 +18,9 @@ def check(n, c):
 LIVE = Path(r"C:\Nascence\data")
 CAN = [LIVE / "frontier.json", LIVE / "frontier.light.json", LIVE / "logs" / "follow_line_shadow.jsonl"]
 DEF = (fl.CONSEQUENCE_DAILY_QUOTA, fl.CONSEQUENCE_QUOTA_MODE)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _du_up   # J-5144: skip the live-store canary when Du is up (he writes those files himself)
+_DU_UP_AT_START = _du_up.du_is_up()
 before = [_hash_file(p) for p in CAN]
 qlog_live = LIVE / "logs" / "follow_line_consequence_quota.jsonl"
 existed = qlog_live.exists()
@@ -60,6 +63,10 @@ with isolate(also=[(fr, ["_F", "_SEM_SHADOW_LOG"]), (fl, ["SHADOW_LOG", "CONS_QU
     check("off: all board, nothing logged, nothing counted", all(bool(g) for g in got) and len(rows(fl.CONS_QUOTA_LOG)) == before_n and not fl._cons_log)
 check("module defaults are quota 48, enforce", DEF == (48, "enforce"))
 after = [_hash_file(p) for p in CAN]
-check("CANARY: live stores byte-identical", before == after)
-check("CANARY: live quota log not created", qlog_live.exists() == existed)
+_skip = _du_up.canary_skip_note(_DU_UP_AT_START)
+if _skip:
+    print("  [SKIP] " + _skip)
+else:
+    check("CANARY: live stores byte-identical", before == after)
+    check("CANARY: live quota log not created", qlog_live.exists() == existed)
 print("\nALL PASS" if ok else "\nFAILURES"); sys.exit(0 if ok else 1)

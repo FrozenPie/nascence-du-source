@@ -73,87 +73,18 @@ n_between = gbj._skipped_between(OLD_CURSOR, cand[-1]["timestamp"])
 assert n_between == 250, n_between   # idle0..idle249 lie between the old cursor and the oldest row read (idle250)
 print("candidates: idle thoughts only, newest first, bounded; skip count =", n_between)
 
-# 2. sweep: cursor jumps to the present, skipped range logged, no backfill, only idle rows judged
-judged_ids, ruled = [], []
-gl.injection_times = lambda: []
-gl._best_belief = lambda text, mode=None: ({"id": "gTEST", "principle": "p", "domain": "self"}, 0.5) if "number" in text else None
+# 2. retired (D-0600, F-7539): sweep() makes no model call and status() carries no count or rate
+async def _no_call(*a, **k):
+    raise AssertionError("retired judge reached a model")
 
 
-async def fake_rule(system, user, key, context="", **kw):
-    ruled.append(user)
-    return True
-
-
-async def fake_rule_detail(system, user, key, context="", **kw):
-    return {"verdict": await fake_rule(system, user, key, context), "how": "agreed", "v1": True, "v2": True, "why": "mock why"}
-
-
-jp.rule_detail = fake_rule_detail
-gbj.SCAN_MAX = 200
-gbj._STATE.write_text(json.dumps({"last_ts": OLD_CURSOR}), encoding="utf-8")
-out = asyncio.run(gbj.sweep(max_items=15))
-assert out["scanned"] == 200 and out["matched"] == 200 and out["judged"] == 15 and out["skipped"] == 100, out
-log = [json.loads(l) for l in gbj._LOG.read_text(encoding="utf-8").splitlines()]
-skips = [r for r in log if r.get("skip") == "newest-first-skip"]
-assert len(skips) == 1 and skips[0]["n_skipped"] == 100 and skips[0]["cursor_lag_s"] > 39 * 86400, skips
-aligned_rows = [r for r in log if "aligns" in r]
-assert len(aligned_rows) == 15 and all(r["scope"] == "idle_v2" and r["fragment_id"].startswith("idle") for r in aligned_rows)
-newest_ids = {f"idle{i}" for i in range(299, 284, -1)}
-assert {r["fragment_id"] for r in aligned_rows} == newest_ids, "must judge the NEWEST idle thoughts first"
-assert all("Travis" not in u and "letter" not in u for u in ruled), "no lived/letter text may reach the judge"
-st = json.loads(gbj._STATE.read_text(encoding="utf-8"))
-assert st["last_ts"] == cand[0]["timestamp"] and st["scope"] == "idle_v2", st
-# the letters (newer than the last idle thought) were not read: origin-restricted, not merely ordered
-assert not any(r["fragment_id"].startswith(("letter", "lived")) for r in log if "fragment_id" in r)
-out2 = asyncio.run(gbj.sweep(max_items=15))
-assert out2["scanned"] == 0 and out2["judged"] == 0, out2
-# J-3095: rule_detail's why/votes logged, cursor lag reported, whole thought shown, origin recorded, answer half only
-assert out["cursor_lag_s"] > 39 * 86400, out
-assert all(r["why"] == "mock why" and r["how"] == "agreed" and r["v1"] is True and r["origin"] == "inner_thought"
-           and r["cursor_lag_s"] > 39 * 86400 and r["text_truncated"] is False for r in aligned_rows), aligned_rows[0]
-assert gbj._THOUGHT_CAP >= 2000 and gbj.build_user("p", "x" * 1500).count("x") == 1500
-assert gbj.answer_half("Q: Travis says name the cat A: I would call him Ash") == "I would call him Ash"
-assert gbj.answer_half("Q: only a question") == "" and gbj.answer_half("a plain idle thought") == "a plain idle thought"
-print("sweep: cursor jumped to the present, 100 older idle thoughts logged as skipped (not scored), newest 15 judged, nothing re-scored")
-
-# 3. status gate
+jp.rule = jp.rule_detail = _no_call
+assert asyncio.run(gbj.sweep())["retired"] is True and asyncio.run(gbj.sweep())["judged"] == 0
+assert not gbj._STATE.exists() and not gbj._LOG.exists()
+st = gbj.status()
+assert set(st) == {"retired", "verdict"} and st["verdict"].startswith("RETIRED"), st
+print("retired: no model call, nothing written, no number in status()")
 fp, panel = gbj.prompt_fingerprint(), gbj._panel_now()
-legacy = {"ts": 1.0, "fragment_id": "old", "aligns": True, "primed": False}   # pre-J-3211 row: no scope
-with open(gbj._LOG, "a", encoding="utf-8") as f:
-    f.write(json.dumps(legacy) + "\n")
-s0 = gbj.status()
-assert s0["verdict"].startswith("unvalidated") and s0["rates_withheld"] and s0["legacy_rows_excluded"] == 1, s0
-assert "prompted_alignment_rate" not in s0 and "unprompted_alignment_rate" not in s0 and s0["judged"] == 15, s0
-assert "INTERNALIZED" not in json.dumps(s0)
-assert s0["n_by_origin"] == {"inner_thought": 15}, s0
-GOOD = {"enacted": 1.0, "echoed": 0.0, "ignored_topical": 0.0, "ignored_unrelated": 0.0}
-res_ok = {"passed": True, "rates": GOOD, "coverage": 1.0, "repeats": 3, "n_cases": 32, "how": {}}
-gc.record_result(res_ok, panel, fp)
-s1 = gbj.status()
-assert s1["control"]["valid"] and "unprompted_alignment_rate" in s1 and not s1["verdict"].startswith("unvalidated"), s1
-assert s1["unprompted_n"] == 15 and s1["verdict"].startswith("UNPROMPTED RATE ONLY"), s1
-# a failing control keeps it closed, and a hand-edited passed flag cannot open it
-BAD = {"enacted": 1.0, "echoed": 1.0, "ignored_topical": 0.0, "ignored_unrelated": 0.0}
-gc.record_result({**res_ok, "passed": True, "rates": BAD}, panel, fp)   # claims passed, rates say otherwise
-s2 = gbj.status()
-assert not s2["control"]["valid"] and s2["verdict"].startswith("unvalidated") and "echoed" in s2["control"]["reason"], s2
-# stale fingerprint, changed panel
-gc.record_result(res_ok, panel, "deadbeefdeadbeef")
-assert "DIFFERENT prompt" in gbj.status()["control"]["reason"]
-gc.record_result(res_ok, {**panel, "tiebreak": "http://elsewhere:1"}, fp)
-assert "DIFFERENT judge panel" in gbj.status()["control"]["reason"]
-gc.CONTROL_PATH.write_text("{not json", encoding="utf-8")
-assert gbj.status()["verdict"].startswith("unvalidated")
-gc.CONTROL_PATH.unlink()
-assert "never run" in gbj.status()["control"]["reason"]
-# a prompt change moves the fingerprint (so the gate would close by itself)
-old_sys = gbj._SYSTEM
-gbj._SYSTEM = old_sys + " "
-assert gbj.prompt_fingerprint() != fp
-gbj._SYSTEM = old_sys
-assert gbj.prompt_fingerprint() == fp
-print("status gate: unvalidated until the control passes (no control / failed / stale prompt / changed panel / corrupt file);",
-      "legacy rows excluded; hand-edited flag cannot open it; validated shows rates ->", s1["verdict"])
 
 # 4. the control harness
 assert len(gc.CASES) == 32 and {c["cls"] for c in gc.CASES} == set(gc.CLASSES)
@@ -197,6 +128,6 @@ print("harness: a panel that mostly returns no verdict does not pass (coverage b
 # 5. record/read round trip on a temp path through the real runner's building blocks
 rr = asyncio.run(gc.run_control(cases["perfect"][0], repeats=3))
 gc.record_result(rr, panel, fp)
-assert gbj.status()["control"]["valid"]
+assert gc.control_status(fp, panel)["valid"]
 assert Path(gc.CONTROL_PATH).parent == TMP
 print("OK")

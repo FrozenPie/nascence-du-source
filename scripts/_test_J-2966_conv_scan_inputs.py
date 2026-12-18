@@ -2,11 +2,12 @@
 
 Offline, stubbed model call, temp-pathed log, no live data. Asserts:
   1. system prompt no longer lists FELT STATE nor asks for plain_difficulty; no first-person/third-person
-     contradictory example remains; directness + retreat_in_draft + contradicts + contradicted_claim still asked.
+     contradictory example remains; contradicts + contradicted_claim still asked, directness + retreat_in_draft not (J-6207 / D-1516).
   2. the user prompt sent to the model has no FELT STATE line and no 'valence' raw number, even when `felt`
      carries one (the argument is accepted but not sent).
   3. the logged row keeps every key (incl. plain_difficulty) but plain_difficulty is None even if a model emits one;
-     contradicts / contradicted_claim / directness / retreat_in_draft are recorded as before.
+     contradicts / contradicted_claim are recorded as before; directness / retreat_in_draft are not logged, even
+     if a model still emits them.
   4. signature unchanged; orchestrator source no longer builds f"(valence {...})" and uses mood.emotion_words, and
      emotion_words yields no digits.
   5. contradicts rule untouched (the sentence 'Be conservative' and the claim list instruction still there).
@@ -43,8 +44,10 @@ S = si._CONV_SYS
 check("FELT STATE" not in S, "system prompt still mentions FELT STATE")
 check("plain_difficulty" not in S, "system prompt still asks for plain_difficulty")
 check("first-person" not in S and "self-absorption'" not in S, "old plain_difficulty spec/example remains")
-for k in ("contradicts", "contradicted_claim", "directness", "retreat_in_draft"):
+for k in ("contradicts", "contradicted_claim"):
     check(k in S, f"{k} no longer in the system prompt")
+for k in ("directness", "retreat_in_draft"):
+    check(k not in S, f"{k} still in the system prompt")
 check("Be conservative" in S, "contradicts rule changed")
 
 # 4 signature + orchestrator source
@@ -78,11 +81,12 @@ check("FELT STATE" not in sent["user"] and "valence" not in sent["user"] and "-0
 check("DU'S DRAFT REPLY:" in sent["user"] and "HELD SELF-CLAIMS" in sent["user"] and "TRAVIS'S WORDS" in sent["user"],
       "user prompt lost a required section")
 row = json.loads(si._CONV_LOG.read_text(encoding="utf-8").strip().splitlines()[-1])
-for k in ("ts", "cycle_id", "source", "human_input", "contradicts", "contradicted_claim", "directness",
-          "retreat_in_draft", "plain_difficulty", "n_claims"):
+for k in ("ts", "cycle_id", "source", "human_input", "contradicts", "contradicted_claim",
+          "plain_difficulty", "n_claims"):
     check(k in row, f"log row lost key {k}")
 check(row["plain_difficulty"] is None, "plain_difficulty not nulled")
-check(row["contradicts"] is True and row["directness"] == 0.83 and row["retreat_in_draft"] is True
+check("directness" not in row and "retreat_in_draft" not in row, f"dropped fields still logged: {row}")
+check(row["contradicts"] is True
       and row["contradicted_claim"] == "I choose the middle path", f"judged fields changed: {row}")
 check(si._CONV_LOG.parent == tmp, "log not temp-pathed")
 

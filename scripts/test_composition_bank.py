@@ -21,6 +21,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env (F-2423)
+# 2026-12-09: written for switches-off behaviour; the live data/flow_switches.json must not change the answer.
+from core import flow_switch as _fs  # noqa: E402
+_fs._SWITCH_F = __import__('pathlib').Path(__import__('tempfile').gettempdir()) / 'no_flow_switches.json'
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 sys.path.insert(1, str(Path.home() / ".claude" / "skills" / "job-queue"))
 import lab_env
@@ -152,7 +155,7 @@ with lab_env.isolate(also=[(co, ["_STATE", "_LOG", "_NATURE_LOG"])], db="empty")
     try:
         res = asyncio.run(co.run(cj2, ["x"]))
         check("a lesson ran from the place source at rung 0", res.get("kind") == "describe" and res["rung"] == 0 and res["source"] == "place")
-        check("writer saw instruction and material", "Your task:" in seen_args["user"] and "You are in the garden" in seen_args["user"])
+        check("writer saw instruction and material", "My task:" in seen_args["user"] and "You are in the garden" in seen_args["user"])
         check("grader task is the instruction only; reference is the material; composition rubric",
               seen_args["task"] == co._INSTRUCTION["describe"] and seen_args["ref"].startswith("You are in the garden")
               and seen_args["rubric"] == "composition")

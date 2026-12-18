@@ -20,3 +20,24 @@ sidecar_trace.jsonl
 *.log
 # Stray DB copies (backfill artifacts)
 scripts/_backfill_copy_*.db
+# Generated / local-only artefacts (2026-11-21): crash-recovery ledger copies, DuX1 (formerly jsondu) Phase 0 lab volumes and exports,
+# ledger lock files, and a commercial mp3 that must stay out of any repo
+docs/ledger_backups_20261117/
+docs/lab/jsondu_phase0/volumes/
+docs/lab/jsondu_phase0/export/
+docs/lab/jsondu_phase0/sample_pin.json
+docs/lab/dux1_phase0/volumes/
+docs/lab/dux1_phase0/export/
+docs/lab/dux1_phase0/sample_pin.json
+docs/*.jsonl.lock
+docs/**/*.md.lock
+docs/*.mp3
+docs/lab/J-5177_data/*.dux1
+docs/lab/J-5177_data/*.f32
+
+# runtime window-claim and job-steward state (changes every session)
+docs/claims.json
+docs/claims.json.lock
+docs/job_steward_status.json
+docs/lab/dux1_cat_mirror/
+docs/lab/dux1_cat_mirror_backup/

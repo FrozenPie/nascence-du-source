@@ -1,9 +1,16 @@
 """J-4371 (D-0849): faded-row archive sidecar + restore-on-match. Temp-path stores only."""
 import os, sys, json, tempfile, time
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from core import profile  # noqa: F401  (import core before anything else)
-from core import frontier as fr
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import core  # noqa: E402  (import core first, and check it is this tree's)
+assert Path(core.__file__).resolve().is_relative_to(ROOT), core.__file__
+from core import profile  # noqa: E402
+from core import frontier as fr  # noqa: E402
+import types  # noqa: E402
+# J-4455: note_question births call satisfaction.record, which writes data/ -- stub it
+sys.modules["core.satisfaction"] = types.SimpleNamespace(record=lambda *a, **k: None)
+core.satisfaction = sys.modules["core.satisfaction"]
 
 
 def _setup(tmp):
@@ -16,7 +23,7 @@ def _setup(tmp):
 def run():
     with tempfile.TemporaryDirectory() as tmp:
         _setup(tmp)
-        os.environ.pop("NASCENCE_FRONTIER_ARCHIVE", None)
+        os.environ["NASCENCE_FRONTIER_ARCHIVE"] = "off"       # J-4892: the code default is now on
         q = "why do migrating geese fly in a V formation across lakes?"
         assert fr.note_question(q, "t")
         d = fr._load(); d["questions"][0]["status"] = "faded"; fr._save(d)

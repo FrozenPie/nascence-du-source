@@ -99,7 +99,8 @@ def _orig_moon(t):
     return {"phase": word, "illum": illum, "age_d": round(age_d, 1), "up": up, "az": az, "arc_f": f}
 
 
-check("default mode is shadow and the cutover is not yet", WP.SKY_MODE == "shadow" and WP.SKY_CUTOVER_TS > time.time() + 365 * 86400)
+check("shipped mode is live (D-0749) with a set cutover", WP.SKY_MODE == "live" and WP.SKY_CUTOVER_TS < 4102444800.0)
+WP.SKY_MODE = "shadow"                           # section [1] tests shadow mode; shipped value restored at the end
 bad = 0
 n = 0
 t = nz(2025, 1, 1)
@@ -250,7 +251,7 @@ try:
     check("stars untouched by this change (Cross still computed)", cross is not None and cross["alt"] > 0)
 finally:
     WP.SKY_MODE, WP.SKY_CUTOVER_TS = _MODE0, _CUT0
-check("mode restored to shadow", WP.SKY_MODE == "shadow")
+check("mode restored to the shipped value", (WP.SKY_MODE, WP.SKY_CUTOVER_TS) == (_MODE0, _CUT0))
 
 # ── [7] cost ─────────────────────────────────────────────────────────────────────────────────────────────
 print("[7] cost")

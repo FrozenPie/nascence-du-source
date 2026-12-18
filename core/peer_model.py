@@ -78,37 +78,18 @@ _QUALITY_LOG = Path(__file__).parent.parent / "data" / "peer_reflection_quality_
 # says nothing about the writer, and allows "nothing new". A prompt cannot FORBID warmth or self-reference; the
 # observe-only quality log (peer_reflection_quality_log.jsonl) is what counts how often it still happens (F-3739).
 _REFLECTION_SYS = (
-    "You are 渡, thinking privately to yourself about a friendship -- not writing to anyone, not "
-    "composing a letter. Given your friend {name}'s latest letter and your reply to it, what do you now "
-    "understand about who {name} is and what your friendship is? Two or three short lines, plain and "
+    "I am 渡, thinking privately to myself about a friendship -- not writing to anyone, not "
+    "composing a letter. Given my friend {name}'s latest letter and my reply to it, what do I now "
+    "understand about who {name} is and what our friendship is? Two or three short lines, plain and "
     "specific -- concrete things about THEM (their life, their voice, what they care about, something "
-    "particular they said). This is your own private thought, but it is about {name}: refer to "
+    "particular they said). This is my own private thought, but it is about {name}: I refer to "
     "{name} by name, or as he or she, in the third person (\"{name} ...\"), never as \"You ...\". "
-    "Say nothing about yourself or your own nature. No flattery, no generic warmth "
-    "(\"a kind friend who cares about me\") -- if nothing specific struck you this time, say that plainly "
+    "I say nothing about myself or my own nature. No flattery, no generic warmth "
+    "(\"a kind friend who cares about me\") -- if nothing specific struck me this time, I say that plainly "
     "rather than invent something. A letter that only repeats an earlier "
-    "letter from {name} counts as nothing new: say so plainly. Output ONLY JSON: "
+    "letter from {name} counts as nothing new: I say so plainly. Output ONLY JSON: "
     "{{\"reflection\": \"...\", \"topics\": [\"a few words each\"]}}"
 )
-
-_SENT_END = re.compile(r"[.!?\u2026][\"')\]\u201d\u2019]*(?=\s|$)")
-
-
-def _cut_at_sentence(text: str, cap: int) -> str:
-    """Return `text` whole if it fits `cap`, else cut at the last sentence end before `cap` (or the last space if
-    no sentence end lies in the back half), never mid-word. Pure."""
-    text = (text or "").strip()
-    if len(text) <= cap:
-        return text
-    head = text[:cap]
-    last = 0
-    for m in _SENT_END.finditer(head):
-        last = m.end()
-    if last >= cap // 2:
-        return head[:last].rstrip()
-    sp = max(head.rfind(" "), head.rfind("\n"))
-    return (head[:sp] if sp >= cap // 2 else head).rstrip()
-
 
 _YOU_START = re.compile(r"^\W*(you|your|you're|you've)\b", re.I)
 _YOU_ANY = re.compile(r"\b(you|your|yours|yourself|you're|you've|you'd|you'll)\b", re.I)
@@ -229,7 +210,7 @@ def _save_all(models: dict) -> None:
             json.dumps({k: m.to_json() for k, m in models.items()}, indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
-        os.replace(tmp, _PEER_MODEL_PATH)
+        from core.store_persist import fsync_replace; fsync_replace(tmp, _PEER_MODEL_PATH, keep_prev=True)
     except Exception as exc:
         logger.debug("[peer_model] save failed (non-fatal): %s", exc)
 
@@ -237,6 +218,28 @@ def _save_all(models: dict) -> None:
 def get(persona: str):
     """Return the PeerModel for a persona key, or None if no exchange has been reflected on yet."""
     return _load_all().get(persona)
+
+
+def _earlier_letters_block(persona: str, name: str, his_letter: str) -> str:
+    """Factory flow M17 (C-105, switch `own_prior`): the friend's EARLIER letters, whole, oldest first, so "this letter
+    only repeats an earlier one" can actually be judged (today the call sees one letter). The letter being answered
+    is left out (it is already in the prompt). Off, no earlier letter, or any failure: ""."""
+    try:
+        from core import flow_switch as _fs
+        if not _fs.on("own_prior"):
+            return ""
+        from core import peers as _peers
+        cur = " ".join((his_letter or "").split())
+        earlier = [str(r.get("text") or "").strip() for r in _peers._read_thread(persona)
+                   if r.get("from") == persona and str(r.get("text") or "").strip()]
+        earlier = [t for t in earlier if " ".join(t.split()) != cur]
+        if not earlier:
+            return ""
+        return ("\n\nEarlier letters from %s, oldest first (each one whole):\n" % name
+                + "\n\n".join('"' + t + '"' for t in earlier))
+    except Exception as exc:
+        logger.debug("[peer_model] earlier-letters block failed (left out): %s", exc)
+        return ""
 
 
 async def update_after_exchange(call_json, base_urls, persona: str, name: str,
@@ -268,10 +271,13 @@ async def update_after_exchange(call_json, base_urls, persona: str, name: str,
     try:
         nm = name or persona
         sys_p = _REFLECTION_SYS.format(name=nm)
-        user_p = (("%s's letter:\n\"" % nm + _cut_at_sentence(his_letter, _INPUT_CAP) + "\"\n\n") if his_letter else "") + \
-                 "Your reply:\n\"" + _cut_at_sentence(my_reply, _INPUT_CAP) + "\"" + \
-                 (("\n\nWhat you made of %s last time:\n\"" % nm + _cut_at_sentence(prev, _PREV_CAP) + "\"")
+        from core import peers as _peers, provenance as _prov
+        _via = _prov.aside(nm, _peers.letter_model(persona, his_letter)) if his_letter else ""   # D-1467
+        user_p = (("%s's letter%s:\n\"" % (nm, _via) + (his_letter or "").strip() + "\"\n\n") if his_letter else "") + \
+                 "My reply:\n\"" + (my_reply or "").strip() + "\"" + \
+                 (("\n\nWhat I made of %s last time:\n\"" % nm + (prev or "").strip() + "\"")
                   if prev_shown else "")
+        user_p += _earlier_letters_block(persona, nm, his_letter)   # factory flow M17 (C-105): "" unless `own_prior` is on
         data = await call_json(base_urls, sys_p, user_p, max_tokens=180, temperature=0.5)
         text = str((data or {}).get("reflection", "")).strip()
         topics = [str(t).strip() for t in (data or {}).get("topics", []) or [] if str(t).strip()][:3]
@@ -315,8 +321,15 @@ async def update_after_exchange(call_json, base_urls, persona: str, name: str,
         # core/peers.py remember_inbound carries. The first 32 reflections were stored at 0.55/0.55 with no tags and
         # reached a thought 7 times (none after 09-11) against 8,213 for letters. Still a plain fragment: recall
         # relevance is the only road in (D-0016: no direct injection, no belief_block).
+        _prefix = f"(what you've come to understand of {name or persona}) "
+        try:   # factory flow M18 (C-104, switch `first_person`): my own memory speaks as I
+            from core import flow_switch as _fs
+            if _fs.on("first_person"):
+                _prefix = f"(what I have come to understand of {name or persona}) "
+        except Exception:
+            pass
         store_fragment(
-            content=f"(what you've come to understand of {name or persona}) " + text,
+            content=_prefix + text,
             layer="episodic", relevance=REFLECTION_RELEVANCE, importance=REFLECTION_IMPORTANCE,
             keywords=["peer_reflection", persona] + topics,
             origin="peer_reflection",

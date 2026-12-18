@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import re
 import shutil
@@ -97,6 +98,12 @@ def load_items(holdout: bool = False) -> list[dict]:
     return items
 
 
+def load_second() -> list[dict]:
+    """J-5049: the 60 second-reader-labelled questions (J-4517; labeller mixtral:8x7b, ids R00-R59). A third set,
+    run with arms a and r only. The four constructed controls are shared with the main set (their runs are reused)."""
+    return json.loads((ROOT / "docs" / "lab" / "J-4517_data" / "second_reader_labelled.json").read_text(encoding="utf-8"))["items"]
+
+
 def _norm(q: str) -> str:
     return " ".join((q or "").lower().split())[:80]
 
@@ -144,7 +151,7 @@ def cmd_agendas(_a) -> None:
     cp = tmp / "frontier.json"
     shutil.copyfile(LIVE_FRONTIER, cp)                       # copy first; never open the live file for anything else
     fq = json.loads(cp.read_text(encoding="utf-8"))["questions"]
-    items = load_items(holdout=True)
+    items = load_items(holdout=True) + load_second()          # J-5049: second-reader set added (additive, id prefix R)
     prev = json.loads((OUT / "agendas.json").read_text(encoding="utf-8")) if (OUT / "agendas.json").exists() else None
     if prev:                                                  # additive: never change an already-frozen agenda/sibling set
         ag, sib = prev["agenda"], prev["siblings"]
@@ -257,7 +264,7 @@ def done_keys(path: Path) -> set:
 
 
 def cmd_run(a) -> None:
-    items = load_items(holdout=a.holdout)                      # default: main set only (pairwise design is built on it)
+    items = load_second() if a.second else load_items(holdout=a.holdout)   # default: main set only (pairwise design is built on it)
     byid = {it["id"]: it for it in items}
     ag = json.loads((OUT / "agendas.json").read_text(encoding="utf-8"))
     path = OUT / f"runs_{a.judge}.jsonl"
@@ -286,7 +293,7 @@ def cmd_run(a) -> None:
                 n += 1
         print(f"[{a.judge}] arm {arm} done, {n} calls, {time.time()-t0:.0f}s", flush=True)
     if "b" in arms:
-        assert not a.holdout, "pairwise design is defined on the main set only"
+        assert not a.holdout and not a.second, "pairwise design is defined on the main set only"
         pairs = pair_design([it["id"] for it in items], a.k)
         for j, (x, y) in enumerate(pairs):
             key = f"b2|{x}|{y}"
@@ -430,6 +437,13 @@ def cmd_analyze(_a) -> None:
                     rp = analyze_arm(judge, arm, items + hold, tag="pooled(main+holdout)")
                     if rp:
                         rows.append(rp)
+    sec = load_second()
+    ctl0 = [i for i in items if i["label"] == "control"]
+    for judge in JUDGES:                                       # J-5049: second-reader set, arms a and r (controls from the main run)
+        for arm in ("a", "r"):
+            rs = analyze_arm(judge, arm, sec + ctl0, tag="second-reader(mixtral labels)")
+            if rs and rs["n_good"] and rs["n_bad"]:
+                rows.append(rs)
     det = deterministic_features(items, ag["agenda"])
     det_h = deterministic_features(hold + [i for i in items if i["label"] == "control"], ag["agenda"]) if hold else []
     rep = {"prereg": PREREG, "counts": {l: sum(1 for i in items if i["label"] == l) for l in ("good", "bad", "borderline", "control")},
@@ -505,11 +519,26 @@ def main() -> None:
     r.add_argument("--repeats", type=int, default=1)
     r.add_argument("--k", type=int, default=5)
     r.add_argument("--holdout", action="store_true", help="also run on the 40-item hold-out set (arms a, r only)")
+    r.add_argument("--second", action="store_true", help="J-5049: run on the 60-item second-reader set (arms a, r only)")
+    r.add_argument("--allow-contention", action="store_true", help="run even if another window holds the cpu lab lease")
+    r.add_argument("--session", default=None, help="your session uuid (default: lab-<pid>)")
     r.set_defaults(fn=cmd_run)
     sub.add_parser("analyze").set_defaults(fn=cmd_analyze)
     sub.add_parser("diag").set_defaults(fn=cmd_diag)
     a = ap.parse_args()
-    a.fn(a)
+    if a.cmd != "run":
+        a.fn(a)
+        return
+    # S-0350: model-running entry point goes through the shared lab lease (exit 4 if another window holds it)
+    sys.path.insert(0, str(Path.home() / ".claude" / "skills" / "job-queue"))
+    import claims as _cl
+    sid = a.session or f"lab-{os.getpid()}"
+    held = _cl.lab_guard(sid, ("cpu",), a.allow_contention, "lab_worth_judge run")
+    try:
+        a.fn(a)
+    finally:
+        if held:
+            _cl.lab("release", sid, ("cpu",))
 
 
 if __name__ == "__main__":

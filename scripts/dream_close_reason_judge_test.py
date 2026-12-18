@@ -34,6 +34,7 @@ import core.memory_service as memsvc
 import core.dream_probe as dprobe
 import core.memory_edges as medges
 import core.night as night_mod
+import core.flow_switch as flow_switch
 
 ok_all = True
 def check(name, cond):
@@ -45,6 +46,7 @@ tmp = Path(tempfile.mkdtemp(prefix="j1847_"))
 dn._RESOLUTION_SHADOW_LOG = tmp / "dream_resolution_shadow.jsonl"
 dn._DREAM_LOG = tmp / "dream_log.jsonl"
 dn._DREAM_STATE_LOG = tmp / "dream_state.jsonl"
+flow_switch._SWITCH_F = tmp / "flow_switches.json"   # J-5934: test the judge itself, whatever the live switches say
 
 # ---------------------------------------------------------------------------------------------
 print("\n[1] _judge_close_reason truth table")
@@ -125,7 +127,10 @@ check("judge unavailable -> self-report's close_reason stands, judge_decided Fal
 asyncio.run(run("", None))
 check("judge unavailable + self empty core -> 'resolved' (fail-open to self-report)", captured["arc_close"] == "resolved")
 
+_collision = dn.DREAM_COLLISION_ON
+dn.DREAM_COLLISION_ON = False      # J-4980: a collision dream is always 4 scenes and never stalls; test the stalled path
 asyncio.run(run("unfaced", True, stalled=True))
+dn.DREAM_COLLISION_ON = _collision
 row = last_row()
 check("stalled arc: judge still runs (agreement measure) but close_reason stays 'stalled'",
       captured["judge_called"] and captured["arc_close"] == "stalled" and row["close_reason_final"] == "stalled" and row["judge_decided"] is False)

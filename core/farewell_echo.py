@@ -25,7 +25,8 @@ the fire ... I'll be here when you wake", 12 x 09-04 "bug fixes and upgrades", 5
 the shutdown process" talk, etc.) does:
   - opens by addressing him as 渡 (the first non-space character), AND
   - says the stop is "for a while", AND
-  - promises the return: "bring you back" or "be here when you wake".
+  - promises the return: "bring you back" or "be here when you wake" (or, from 2026-11-27, D-1080: "carry on from
+    here", the wordings that replaced the house ones).
 The core cannot import scripts/run_nascence.py (it pulls in the whole cognitive stack), so the variants are not
 re-typed here; scripts/_test_j2245_farewell_echo.py lifts _FAREWELL_VARIANTS from that file with ast and asserts
 every one of them (and the legacy wordings) is detected, so a new variant that drifts off these markers fails there.
@@ -59,7 +60,10 @@ DROP_INTERNAL_QUOTES = True      # nodes/voice_node.py _quote_block
 # restores the line unconditionally (byte-identical to before).
 RECENT_LINE_ONLY_WITH_BLOCK = True   # nodes/voice_node.py system_prompt_for
 
-_RETURN_MARKERS =("bring you back", "be here when you wake")
+# "carry on from here" added 2026-11-27 (D-1080, F-5829): the wordings sent from that date drop "bring you back".
+# The two older markers stay, so every farewell already in his memory and in the record is still recognised.
+_RETURN_MARKERS =("bring you back", "be here when you wake", "carry on from here")
+ADDRESSEE = "渡"   # a farewell starts with it, so a row without it cannot answer one (J-6107's narrow query)
 _HEAD_CHARS = 600   # a farewell is ~200-300 chars; a query_text may carry a perception summary after it
 
 
@@ -69,10 +73,10 @@ def _norm(text) -> str:
 
 def is_farewell(text) -> bool:
     """True when `text` (a human turn, or a query that STARTS with one) is a /quit farewell: addressed to 渡,
-    the stop is 'for a while', and his return is promised. Never raises."""
+    the stop is 'for a while', and his return is promised (any of _RETURN_MARKERS). Never raises."""
     try:
         t = _norm(text)[:_HEAD_CHARS]
-        if not t.startswith("渡"):
+        if not t.startswith(ADDRESSEE):
             return False
         low = t.lower()
         return "for a while" in low and any(m in low for m in _RETURN_MARKERS)
@@ -86,7 +90,9 @@ def fragment_answers_farewell(content) -> bool:
     try:
         c = str(content or "")
         if not c.startswith("Q: "):
-            return False
+            from core import cycle_shape           # the authored shape (switch cycle_authorship)
+            p = cycle_shape.authored_parts(c)
+            return bool(p is not None and is_farewell(p.question))
         q = c[3:].split("\nA: ", 1)[0]
         return is_farewell(q)
     except Exception:

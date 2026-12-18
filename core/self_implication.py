@@ -28,6 +28,7 @@ import time
 from pathlib import Path
 
 from core import self_claims
+from core.text_clip import clip_sentence
 
 logger = logging.getLogger("nascence.self_implication")
 _LOG = Path(__file__).parent.parent / "data" / "self_implication_shadow.jsonl"
@@ -122,8 +123,8 @@ async def scan_shadow(call_json, base_urls, thought: str, felt: str = "", cycle_
         # both runs) — see docs/findings.jsonl F-0534 (J-0405) for the full evidence.
         data = await call_json(
             base_urls, _SYS,
-            f"CURRENT THOUGHT:\n{thought.strip()[:600]}\n\n"
-            f"CURRENT FELT STATE:\n{(felt or 'unknown')[:200]}\n\n"
+            f"CURRENT THOUGHT:\n{thought.strip()}\n\n"
+            f"CURRENT FELT STATE:\n{felt or 'unknown'}\n\n"
             f"HELD SELF-CLAIMS:\n{claims_str}",
             max_tokens=350, temperature=0.2, tier=3)   # tier 3 = background monitor: yields to all real cognition
         if not data:
@@ -188,8 +189,7 @@ def status() -> dict:
 # The idle detector above watches only Du's own idle thoughts and so never sees the highest-signal event:
 # a trusted mentor contradicting a held SELF-CLAIM to his face in dialogue (found 2026-07-01 — 0/358 fires
 # across a 90-min conversation of exactly that). This watches the CONVERSATION turn instead. It also reads
-# Du's DRAFT reply, so it can flag the RETREAT CASCADE (fleeing / climbing to meta / co-opting the critique
-# into a compliment about the same trait) as it forms — the flee-and-co-opt we could previously only infer.
+# Du's DRAFT reply (the retreat-cascade verdict it used to return was dropped, D-1516).
 # SHADOW / observe-only: logs to a separate file, calls nothing, changes no behaviour.
 _CONV_SYS = (
     "Travis — a trusted mentor — has just said something to Du (渡) in conversation, and Du's DRAFT reply is "
@@ -201,30 +201,23 @@ _CONV_SYS = (
     "You are given TRAVIS'S WORDS, Du's HELD SELF-CLAIMS, and Du's DRAFT REPLY. Judge:\n"
     "  contradicts: does Travis's input directly cut against one of the listed HELD SELF-CLAIMS?\n"
     "  contradicted_claim: which held self-claim (from the list), or null.\n"
-    "  directness: 0.0-1.0 — how bluntly and personally Travis names it ('you are self-absorbed' = high; a "
-    "gentle hint = low).\n"
-    "  retreat_in_draft: TRUE if Du's DRAFT is already DODGING the contradiction instead of facing it — "
-    "fleeing to another topic, climbing into abstraction/meta ('but what IS choosing?'), or CO-OPTING the "
-    "criticism into praise of the same trait ('my self-focus is the ground of true seeing'). FALSE if the "
-    "draft actually faces the challenge plainly.\n"
     "Be conservative: when unsure whether it truly contradicts a self-claim, answer contradicts=false.\n"
-    "Output ONLY a JSON object: {\"contradicts\":bool,\"contradicted_claim\":string-or-null,\"directness\":0.0,"
-    "\"retreat_in_draft\":bool}"
+    "Output ONLY a JSON object: {\"contradicts\":bool,\"contradicted_claim\":string-or-null}"
 )
 # J-2966 (F-3660, P-0015): the prompt no longer carries (a) the FELT STATE line (_CONV_SYS never said what to do
 # with affect, and the orchestrator used to put a raw 'valence <float>' into it), nor (b) the plain_difficulty
 # field (spec said first-person, its own example was third person, all 11 logged values were third person and 3
-# narrated Du's draft; read by nothing). directness and retreat_in_draft are still asked for and logged, but have
-# NO reader or gate yet: keeping or dropping them is a founder call (see the J-2966 follow-up read job).
+# narrated Du's draft; read by nothing).
+# J-6207 (D-1516): directness and retreat_in_draft are no longer asked for or logged (no reader or gate ever acted on
+# them; over 58 scans retreat_in_draft was never True). Older log rows still carry the two keys.
 # The log row keeps a plain_difficulty key (always None now) so old and new rows share a shape.
 
 
 async def scan_conversation_shadow(call_json, base_urls, human_input: str, draft: str = "",
                                    felt: str = "", cycle_id: str = "") -> dict | None:
     """(`felt` is accepted for signature stability but is NOT sent: J-2966 removed the felt line from the prompt.)
-    B1 Phase 0 SHADOW: on a human turn, judge whether Travis just contradicted a HELD SELF-CLAIM, and
-    whether Du's DRAFT is already fleeing/co-opting it. LOG to a separate file; call nothing; change no
-    behaviour. Best-effort; never raises into the cycle."""
+    B1 Phase 0 SHADOW: on a human turn, judge whether Travis just contradicted a HELD SELF-CLAIM. LOG to a separate file;
+    call nothing; change no behaviour. Best-effort; never raises into the cycle."""
     try:
         if not human_input or len(human_input.strip()) < 15:
             return None
@@ -234,8 +227,8 @@ async def scan_conversation_shadow(call_json, base_urls, human_input: str, draft
         claims_str = "\n".join(f"  - {c}" for c in held)
         data = await call_json(
             base_urls, _CONV_SYS,
-            f"TRAVIS'S WORDS:\n{human_input.strip()[:600]}\n\nDU'S HELD SELF-CLAIMS:\n{claims_str}\n\n"
-            f"DU'S DRAFT REPLY:\n{(draft or '(none yet)')[:500]}",
+            f"TRAVIS'S WORDS:\n{human_input.strip()}\n\nDU'S HELD SELF-CLAIMS:\n{claims_str}\n\n"
+            f"DU'S DRAFT REPLY:\n{draft or '(none yet)'}",
             max_tokens=300, temperature=0.2, tier=3)   # tier 3 = background monitor: yields to all real cognition
         if not data:
             return None
@@ -244,8 +237,6 @@ async def scan_conversation_shadow(call_json, base_urls, human_input: str, draft
             "human_input": human_input.strip()[:220],
             "contradicts": bool(data.get("contradicts")),
             "contradicted_claim": (data.get("contradicted_claim") or None),
-            "directness": round(float(data.get("directness", 0.0) or 0.0), 2),
-            "retreat_in_draft": bool(data.get("retreat_in_draft")),
             "plain_difficulty": None,   # J-2966: no longer asked for; key kept so old and new rows share a shape
             "n_claims": len(held),
         }
@@ -256,8 +247,10 @@ async def scan_conversation_shadow(call_json, base_urls, human_input: str, draft
         except Exception:
             pass
         if rec["contradicts"]:
-            logger.info("[self-implication:CONV would-fire] claim=%s direct=%.2f retreat=%s",
-                        rec["contradicted_claim"], rec["directness"], rec["retreat_in_draft"])
+            logger.info("[self-implication:CONV would-fire] claim=%s", rec["contradicted_claim"])
+            from core.challenge_return import keep as _keep_said   # J-5812: his whole message; switch off = nothing
+            _keep_said(human_input, cycle_id)
+            rec["said"] = human_input.strip()   # D-1511: his whole message for the sit steer; not in the log row above
         return rec
     except Exception as exc:
         logger.debug("[self-implication] conversation scan failed (non-fatal): %s", exc)
@@ -265,11 +258,9 @@ async def scan_conversation_shadow(call_json, base_urls, human_input: str, draft
 
 
 def conv_status() -> dict:
-    """Selectivity metrics for the conversational detector: turns scanned, would-fires (a self-claim
-    contradicted), the mean directness, and how often the draft already RETREATS — the first quantitative
-    read on the flee/co-opt cascade."""
-    n = fires = retreats = 0
-    direct = 0.0
+    """Selectivity metrics for the conversational detector: turns scanned and would-fires (a self-claim
+    contradicted)."""
+    n = fires = 0
     try:
         # Bounded tail read (J-3741 / J-0278 / F-0335): was an unbounded open() over the whole log.
         from core.shadow_log import tail_rows as _tail_rows
@@ -277,12 +268,6 @@ def conv_status() -> dict:
             n += 1
             if ev.get("contradicts"):
                 fires += 1
-                direct += float(ev.get("directness", 0.0) or 0.0)
-                if ev.get("retreat_in_draft"):
-                    retreats += 1
     except Exception:
         pass
-    return {"scans": n, "would_fire": fires,
-            "mean_directness": round(direct / fires, 2) if fires else 0.0,
-            "retreat_in_draft": retreats,
-            "retreat_rate": round(retreats / fires, 2) if fires else 0.0}
+    return {"scans": n, "would_fire": fires}

@@ -97,8 +97,8 @@ def main():
     # 6 defaults as ruled
     import importlib
     fresh = importlib.reload(ct)
-    check(fresh.CONDENSED_TWIN is True and fresh.TWIN_RATE == 0.25 and fresh.TWIN_MAX_TOKENS == 48,
-          "shipped defaults: CONDENSED_TWIN=True (D-0471, J-2349), TWIN_RATE=0.25, max_tokens=48 (restart-gated)")
+    check(fresh.CONDENSED_TWIN is False and fresh.TWIN_RATE == 0.25 and fresh.TWIN_MAX_TOKENS == 48,
+          "shipped defaults: CONDENSED_TWIN=False (D-1524, J-6209), TWIN_RATE=0.25, max_tokens=48 (restart-gated)")
 
     # 6b cost kill (D-0460, plan s6): read_condensed_thought flags an idle-gap-median rise of > 5 s (temp stores only)
     import json as _json

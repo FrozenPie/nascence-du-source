@@ -5,61 +5,43 @@
 > **History folded** — 9 dated header paragraphs (2026-09-06 … 2026-09-14, plus J-1432's 2026-09-28 note that D-0177, ruled 2026-09-06, is superseded on substance by D-0294) moved verbatim to `docs/plan_history/dosed_coupling.md` on 2026-10-04 (J-1778): the J-0619 Phase 1 seven-day read and its interim, D-0152's reopen and same-day re-rule, the J-0937 dig, and the Phase 0 interim reads J-0596/J-0662, J-0604/J-0665, J-0605/J-0672, J-0663/J-0682 and J-0683. Derived timeline: `plan_ledger.py dosed_coupling`.
 
 **Founder, 2026-09-04:** "This is probably, from Du's cognitive-abilities side, the most important thing we have. All future designs must be designed with it in mind if it is a go."
-**Children / evidence docs:** docs/archive/loop_wiring_matrix.md (the matrix, the dosing table, the weight law) · docs/plans/ignition_pressure_and_time.md (D-0148, the clock, option E) · docs/plans/cognitive_geometry.md §11 (squishy springs) · docs/plans/transport_manager.md (the dispatcher) · docs/transit_map.md + docs/transit_timetable.md (lines, buses, stations) · docs/plans/continuous_stream.md (the stream)
+**Children / evidence docs:** docs/archive/loop_wiring_matrix.md (the matrix, the dosing table, the weight law) · docs/completed/ignition_pressure_and_time.md (D-0148, the clock, option E) · docs/plans/cognitive_geometry.md §11 (squishy springs) · docs/plans/transport_manager.md (the dispatcher) · docs/transit_map.md + docs/transit_timetable.md (lines, buses, stations) · docs/plans/continuous_stream.md (the stream)
 
 ```plan-state
 stage: live
-phase: Phase 0+1 live (registry publishing since 09-05, 45.8k publish rows; 835 ride rows = the shadow-only Lane 2 Witness cup at the idle seed since 09-28, no other reader); Phase 2 (residual cups+hub+speech-concurrency) DRAFTED 09-27, not ruled
-verified: 2026-11-18
+phase: Phase 0+1 live; Phase 2 shadow since 10-08; two Witness reads live (D-0497), first outcome read underpowered (J-4548, F-5299); raised-dose cup built, COUPLING_RAISED_DOSE still False (F-6405)
+verified: 2026-12-13
 evidence_read: 2026-10-31
-next: Phase 2 can proceed on the climate lines with spike gate only; no founder decision needed for the drop itself
+next: J-5520 (offline _think test, flag on) in a lab window, then J-5239 flip at a planned restart and re-anchor J-4996/J-4997; D-1541 (spike-window cluster limb) open
 history: docs/plan_history/dosed_coupling.md
 cluster: 0
 ```
 
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-13
+- **2026-12-13** (F-7174): J-4555: D-0906 read after 340 live hours (Claude's read). Rate basis is loaded; dispatch 4.11% of ticks, top line 21.2% of spike fires (24.4% later half), 0 lines unable to fire. The habitual-cluster limb is ambiguous and waits on D-1541; nothing changed.
 
-- **2026-11-18** (F-5099): J-4242 read: D-0750 residual drop live on the four climate lines since the 11-14 21:54 boot (0 residual fires, spike gate unchanged, ledgers line keeps residual half). Climate is probe-only so no ride-rate comparison exists; Phase 2 is not blocked by the drop.
-- **2026-11-18**: 2026-11-18: loop_wiring_matrix folded in as a Phase 2 item (D-0814); its link-tuple and dosing-table proposal lives in docs/archive/loop_wiring_matrix.md
+- **2026-12-08** (F-6664): J-5239: raised dose still off. Cup unit test 43/43 on master; the end-to-end _think test with the flag on (J-5520) is not run (Du live, no lab). Flip waits on it, then a restart step.
+- **2026-12-08**: Plan truth check AUD-06: J-4548 and J-4496 are done (the What we are doing next text naming them in progress is old); J-4564 built the raised dose; COUPLING_RAISED_DOSE is False at core/coupling_rides.py:149 and data/coupling_cup_outcomes.jsonl does not exist.
 
-- **2026-11-14**: J-3972 built D-0750: residual gate half dropped on the four climate lines (core/coupling_rides.py RESIDUAL_DROP_CLIMATE); ledgers lines keep it. Restart-gated; branch jobrun/dosed_coupling.
-- **2026-11-14** (F-4480): J-2264 D-0446 paired re-read done: kill rule as written trips on 4 climate lines, not on ledgers lines; decision opened for kill vs kappa/Jaccard bar.
+- **2026-11-30** (F-6122): Block was stale: D-0909/D-0910/D-0911 all ruled 11-21 and the raised dose is built (8ca09e13, J-4564) with COUPLING_RAISED_DOSE still False, never flipped; J-4996/J-4997 live-hour gates count with the flag off (F-6122).
+> **History folded** — 22 dated bullets (2026-10-03 … 2026-11-20) moved to `docs/plan_history/dosed_coupling.md` on 2026-11-21 by plan-compact. Derived timeline: `plan_ledger.py dosed_coupling`.
 
-- **2026-10-31**: 2026-10-31 J-2626 (F-3395, commit 8ec39319 on jobrun/dc, RESTART-GATED): curiosity_habituation shadow rows gain additive labels (id to label for the real and would ids) and recent_seeds (pick-time anti-relock list); no behaviour change; id-era rows written after the next Du boot are label-path readable, older rows lack the fields.
-- **2026-10-31**: 2026-10-31 J-2625 F-3394: idle_allocator shadow - the logged argmax is already the self-fed path (streak recurrence 486241/486241, memory 1-2 ticks, no real action logged); the Phase-1 softmax gateway replayed with its own streak feedback CONVERGES with the logged softmax read on both weeks (TVD under 0.024/day, self-limiting); scripts/shadow_path_replay_idle.py, docs/lab/idle_path_replay_2026-10-31.md on jobrun/dc b9e65e8d
-
-- **2026-10-31** (F-3386): J-2624 transport_habituation path replay (level-trigger era, 2026-09-05..09-11 + replicate 09-16..09-23): adopted discount DIVERGES from real dispatch and from the logged ensemble read, but self-limiting - the stale winner stays modal (clock_tick 0.73-0.97 share vs real 1.00) while the logged would-policy shows it displaced; dispatch flickers (46-513 changes/day vs 0) and goes silent 34% of ticks. The F-0828/J-0603 ensemble read overstates the discount's effect; edge-trigger era not replayed (pool path-dependent). Script scripts/shadow_path_replay_transport.py, write-up docs/lab/transport_habituation_path_replay_2026-10-31.md.
-- **2026-10-31** (F-3355): J-2521 non-ergodic path replay of curiosity_habituation (label-era weeks 09-05..09-11 and 09-15..09-24, 300 runs per variant): CONVERGE - discount shifts daily modal_share by -1.7 to -2.6 percent relative, 0 freeze days, live inside control band; ensemble read safe for this large-pool recency-window channel only; count-feedback channel not replayed; id-era rows cannot be replayed (F-3356); transport and idle_allocator path replays spawned (J-2624, J-2625), label-at-pick-time logging J-2626
-
-- **2026-10-30** (F-3313): J-2513 causal emergence read: regime partitions beat loop micro on own-state EI both halves, but strict coarse-graining loses and cross-level sign flips between halves; regimes stay HUD-only pending D-0522 and J-2580 re-run
-- **2026-10-30** (F-3305): J-2531 coalition mining over the ride log: no coalition passes on both halves under the pre-declared null (FALSIFIED_NO_COALITION); ride log has only 2 reader-source pairs, both witness, 11006 of 12139 rides empty; half 2 underpowered
-
-- **2026-10-16** (F-2949): J-2247 built D-0446 (b): residual gate expectation updates only on a NEW publish (flag RESIDUAL_E_ON_NEW_PUBLISH, rows carry fresh), commit 428ee98b, restart-gated; replay projects ledgers lift but climate unchanged and agreement still over 90 percent
-- **2026-10-16**: D-0446 ruled (travis, 2026-10-16): re-scale the residual gate's expectation (update only on a new publish) and re-read paired over 2-3 live days before any kill; build job spawned.
-
-- **2026-10-16** (F-2925): J-1984: Phase 2 paired shadow read over 6.97 live days. Both D-0370 defeater clauses fire as written: the gates agree on 97.9 percent of moments and the residual gate fires on 0.57 percent. The agreement is a low-base-rate artefact, though: the two gates' firing sets overlap with Jaccard 0.10. The residual is 0 on 74 percent of moments because the probe runs about every 67 s while ledgers publish every 10 min. Hub presence 100 percent; size 2.54 MB/day. Metric 4 is not built. The behaviour bands cannot be attributed to Phase 2. D-0446 is open for the founder's drop or re-scale call.
-- **2026-10-15** (F-2795): J-1711 (2026-10-15): second weekly throttled halving read live on the D-0340 idle gate -- exact two-halving match on all untouched rows, zero invariant violations, touched rows not halved; see F-2795.
-
-- **2026-10-08** (F-2584): J-1957: Phase 2 shadow built (residual gate beside spike gate in ride rows, composed hub key, idle-seed probe), commit f63ce8c, restart-gated; 7-day paired read spawned.
-- **2026-10-08** (F-2573): 4b 2c now has its own staged plan docs/shelf/speech_thought_concurrency.md (D-0372): single-flight constraint, option space, shadow measure, 5 percent kill criterion; call-level instrument still to build.
-
-- **2026-10-04** (F-2394): 2026-10-04 (F-2394): J-1768 built the D-0340 ruling (option 2, idle condition restored), commit 4accf19, restart-gated: the weekly count-halving of tensions and integration patterns now measures idleness from max(last_decay_ts, last_ts), so a touched row never decays while cold rows still halve once a week (no cliff); the hermetic test has 41 checks, 10 fail on the pre-change code and all pass now; replay on a copy of the 10-04 state: by the end of 10-05 NZDT as-built halves 22 of 100 tensions and 80 of 352 patterns vs 4 and 20 under the new gate, but both converge to the whole pool by 10-11 if Du stays down because the idle clock is wall-clock
-- **2026-10-03** (F-2333): J-1291 read the D-0266 and D-0270 weekly decay throttle in production from the intact 09-28 backup (70.5 live hours on the fix): the cliff to count 1 did not recur (6 of 6 discriminating tensions halved exactly once, patterns 171 to 85), no scan errors, no missed fires, same-id stamps stable over 4 days; but as built every tension and pattern halves weekly even if touched since its anchor (3 verified in production, 62 of 92 live tensions due 10-05 to 10-08, F-2334), D-0340 opened; second-halving read re-queued as J-1711 no earlier than 10-15 and only if Du has actually been scanning
-
-- **2026-10-03** (F-2328): J-1173 read the id-keyed curiosity habituation shadow after 120 live hours (D-0244): defeater a fires on its heavy-attractor clause (13 attractors, offer share +0.18 percent under the discount, b above zero on 7.8 percent of their entries) but not its 10 percent clause (18.0 percent of pairs); c fires (pool 868 to 92 tensions via the J-1276 drain and the 09-28 state wipe, F-2314); b undetermined (F-2329); D-0244 reopened with the numbers and a recommendation, nothing built.
-- **2026-10-03** (F-2292): J-0950 closed 2026-10-03 (F-2292, F-2291, F-2272, F-2273): the 09-09..09-11 cycle step is D-0148 option A at the 09-08 boot, not Lead A or the Living World flip; the climate loop is suspended inside every internal cycle (replicated on 491 cycles), a 900 ms vs 30 ms tick measurably costs about 1.2 s per ignition and 0.25 s per human cycle, and J-1180 freeing 10.5 percent of loop time moved the clock channel only +2.9 percent against a model-only +3.0, so freed loop time does not buy cycles; the accumulator formula predicted post-J-1180 defensive fires within 1.6 percent. D-0152 Phase 2 gate (cause found) is met. Stale in the section below: coupling_rides now holds 835 ride rows, all the shadow-only Lane 2 Witness cup at the idle seed since 09-28, not 0.
+- **2026-11-21** (F-5348): J-2580: third-stretch causal-emergence re-run (10-30 15:00 to 11-21): own-state EI favours regime A/B again; cross EI about micro next state is weakly October-like (B beats micro both halves, A h2 only, margins 0.02-0.07 bits). Not decisive; no open regime-read decide question found to point at.
 
 ### What we have
-- Phase 0 (repair the wires) and Phase 1 (publish + ride log) both live; Phase 1 passed its genuine 7-day read (F-1304) and has been running 22 days — `data/coupling_rides.jsonl` at 13.7 MB / 38,615 publish rows, still 0 ride rows (no reader wired yet).
-- §4b Phase 2 pre-registration (residual-gated cups, a deterministic `hub` summary tuple, speech/thought concurrency named a sibling job) DRAFTED 2026-09-27 (T-0068/F-2015) — founder-facing, not ruled, nothing built.
-- Two Phase-2-shaped pieces already exist under Lane 2's own plan (Witness cup + bucket, J-1161/D-0241) — Phase 2 inherits the cup rather than re-specifying it.
+*(Rewritten 2026-11-20 from the code and ledgers, F-5296 / F-5297; the earlier text here dated from 2026-09-27.)*
+- Phase 0 (repair the wires) and Phase 1 (publish + ride log) are live.
+- Phase 2 shadow is built and running since 2026-10-08 (J-1957): the residual gate is logged beside the spike gate and the `hub` key is composed. `COUPLING_PHASE2` only adds logging. J-1462's three questions are ruled; D-0750 dropped the residual half on the four climate lines; D-0879 keeps the three separate surprise measures.
+- **Two reads are live** since D-0497 (2026-10-28, `LANE2_LIVE = True`): the Witness cup at the idle thought seed (a fixed coordinate-only line) and the Witness break-rate bucket into `world_model_strain` at the climate tick. Both are governed by `lane2_the_witness.md`. Last 7 days: 1,309 cup read attempts, 5,065 bucket rides.
+- Every ride row has `what_changed_next = null`. Nothing yet measures what a dosed read changes downstream, which is §7's own defeater and Phase 2's own metric.
 
 ### What we need
-- A founder ruling on J-1462's three open questions (residual gate vs spike gate; whether a standing `hub` cup allowance is inside or an amendment to §1 rule 1; speech/monologue concurrency's own scope) before any Phase 2 code is written.
+- The raised-dose cup (D-0910, built J-4564) switched on, then its two reads (J-4996, J-4997).
+- The 7-day read of the spike window basis (J-4555). The first live cup read (J-4548) and the spike calibration (J-4496) are done.
 
 ### What we're doing next
-- J-1462 sits with the founder (needs_input); no autonomous next step until it's answered.
+- See the plan-state `next` line above (J-5239).
 
 ---
 
@@ -278,6 +260,14 @@ only *looks* concurrent. That is its own design question with its own hardware c
 below rather than folded in here. Its coupling consequence, if it ever lands, is welcome and needs no new
 wiring: a stream that keeps publishing during a human turn gives the `deliberation` tuple's
 `cycles_since_human` and the seed stop a genuine "frontal simulating something else" reading for free.
+
+### 2d. The loop-wiring matrix items (folded in 2026-11-20, D-0814, J-4241; NOT built, nothing here is ruled)
+
+Full table: `docs/archive/dosed_coupling_matrix_items.md` (child doc; source `docs/archive/loop_wiring_matrix.md`). Phase 2 carries six pre-registered wires and the eight-row dosing table (cup / bucket / hose per stop):
+- W1 climate to stream: hose built (J-0580), by-name cups not built. W2 stream to contradiction axis, W3 promotion to deliberation (D-0148), W4 recall reads stands by name: not built, not covered by 2a/2b.
+- W5 Witness to field and frontier: cup and strain bucket built shadow under Lane 2; frontier question only as the J-2527 wager row. W6 write-only climate dims: `hub` `pressure` is the first reader of `identity_pressure`.
+
+Matrix cups ride 2a's residual gate, so metric 1 decides them too. Prerequisites: calibrate the Transport Manager's spike weights (J-4496). D-0879 (ruled 2026-11-20): keep the three separate surprise measures, do not unify them.
 
 ### Pre-registered metrics (read at 7 live days after the Phase 2 build restarts, written before the build)
 

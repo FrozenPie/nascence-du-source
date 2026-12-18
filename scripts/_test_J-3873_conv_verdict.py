@@ -6,6 +6,6 @@ from scripts.conv_status_verdict import verdict
 assert verdict({"scans": 0}).startswith("NO DATA")
 assert verdict({"scans": 5, "would_fire": 1}).startswith("INSUFFICIENT")
 assert verdict({"scans": 40, "would_fire": 0}).startswith("SILENT")
-v = verdict({"scans": 40, "would_fire": 4, "mean_directness": 0.7, "retreat_in_draft": 2, "retreat_rate": 0.5})
-assert "10.0%" in v and "2/4" in v, v
+v = verdict({"scans": 40, "would_fire": 4})
+assert "40 scans, 4 would-fire" in v and "10.0%" in v, v
 print("OK")

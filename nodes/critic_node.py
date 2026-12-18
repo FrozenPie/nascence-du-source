@@ -284,6 +284,8 @@ class CriticNode(NodeBase):
                 "Approve any response that genuinely addresses what was asked.]\n"
             )
 
+        # J-4422 (B2s): shadow tap, observe-only; peeks the broadcast buffer, injects nothing.
+        from core import broadcast_tap_shadow as _bts; _bts.tap("critic_prompt", state)
         return "\n".join(lines)
 
     @staticmethod
@@ -328,3 +330,5 @@ class CriticNode(NodeBase):
             identity_consistent = bool(data.get("identity_consistent", bool(data.get("approved", True)))),
             corrections         = self._normalize_corrections(data.get("corrections", [])),
         )
+        from core import critic_reply_log   # J-5892: log-only row per reply
+        critic_reply_log.record(state, state.critic)

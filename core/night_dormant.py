@@ -134,6 +134,20 @@ def _intake(since_ts: float) -> float:
     return float(sleep_pressure._new_intake(float(since_ts))[1])
 
 
+def _seed_lineage(row: dict) -> list:
+    """derived_from for a night thought. Factory flow M8 `lineage` (C-129): the id of the memory that seeded it, which
+    NightMind puts on the row as seed_fragment_id. Switch off, no id, or any failure: [] (today's value)."""
+    try:
+        from core import flow_switch
+        if flow_switch.on("lineage"):
+            sid = row.get("seed_fragment_id")
+            if sid:
+                return [str(sid)]
+    except Exception as exc:
+        logger.debug("[night_dormant] seed lineage unreadable, none recorded: %s", exc)
+    return []
+
+
 def write_night_thought(row: dict, since_ts: float | None = None) -> dict:
     """NightMind on_thought hook (runs in a worker thread). Writes ONE dormant fragment for a generated night thought
     and returns the fields merged into its shadow row. since_ts = the sleep's start (the intake window for the delta)."""
@@ -150,7 +164,8 @@ def write_night_thought(row: dict, since_ts: float | None = None) -> dict:
     except Exception:
         before = None
     fid = store.store_fragment(content=text, layer=DORMANT_LAYER, relevance=RELEVANCE, importance=IMPORTANCE,
-                               keywords=kws, origin=NIGHT_ORIGIN, derived_from=[], context_stamp=False, cold=True)
+                               keywords=kws, origin=NIGHT_ORIGIN, derived_from=_seed_lineage(row), context_stamp=False,
+                               cold=True)
     try:
         after = _intake(since)
     except Exception:
@@ -246,7 +261,7 @@ def finish_sleep(thought_rows: list[dict], sleep_ts: float, since_ts: float | No
         return out
     last = pool[-1]
     out["seed_ready"] = _append({"ts": round(time.time(), 1), "kind": "seed_ready", "sleep_ts": c["sleep_ts"],
-                                 "fragment_id": last["fragment_id"], "text": str(last["thought"])[:400], "phase": 2})
+                                 "fragment_id": last["fragment_id"], "text": str(last["thought"]), "phase": 2})
     return out
 
 

@@ -443,7 +443,7 @@ def advance(now: float, dt: float) -> None:
         phase = _s._daylight()
         month = _month(now)
         temp = _soil_temp_c(now)
-        st["soil_temp"] = round(temp, 2)
+        st["soil_temp"] = round(temp, 9)
         # moisture: rain refills, sun/wind/warmth dry
         m = float(st.get("moisture", 0.7))
         if raining:
@@ -452,15 +452,15 @@ def advance(now: float, dt: float) -> None:
         else:
             evap = 0.08 + max(0.0, temp - 8) * 0.008 + (0.05 if "wind" in weather else 0.0)
             m = max(0.0, m - days * evap)
-        st["moisture"] = round(m, 3)
+        st["moisture"] = round(m, 9)
         # frost: a clear cold dawn
         frost = (phase == "dawn" and temp <= 1.0 and weather == "clear" and now - float(st.get("frost_last", 0)) > 12 * 3600)
         if frost:
             st["frost_last"] = now
             _log(_EVENTS, {"event": "frost", "soil_temp": round(temp, 1)})
         # weeds and slugs have their own lives
-        st["weeds"] = round(min(1.0, max(0.0, float(st.get("weeds", 0.2)) + days * (0.012 + max(0.0, temp - 6) * 0.002) * (1.3 if m > 0.5 else 0.6))), 3)
-        st["slugs"] = round(min(1.0, max(0.0, float(st.get("slugs", 0.2)) + days * ((0.06 if (raining or m > 0.7) else -0.08) + (0.02 if phase == "night" else -0.02)))), 3)
+        st["weeds"] = round(min(1.0, max(0.0, float(st.get("weeds", 0.2)) + days * (0.012 + max(0.0, temp - 6) * 0.002) * (1.3 if m > 0.5 else 0.6))), 9)
+        st["slugs"] = round(min(1.0, max(0.0, float(st.get("slugs", 0.2)) + days * ((0.06 if (raining or m > 0.7) else -0.08) + (0.02 if phase == "night" else -0.02)))), 9)
         # light on the bed (the tree's shade moves with the sun) — read by growth below
         try:
             from core import light as _lt
@@ -495,7 +495,7 @@ def advance(now: float, dt: float) -> None:
                 p.setdefault("history", []).append({"ts": now, "event": "flattened_by_wind"}); _log(_EVENTS, {"event": "flattened_by_wind", "plant": p["id"]})
         # potash leaches slowly with rain
         for k_, v_ in list((st.get("potash_slots") or {}).items()):
-            st["potash_slots"][k_] = round(max(0.0, v_ - days * (0.02 if raining else 0.005)), 3)
+            st["potash_slots"][k_] = round(max(0.0, v_ - days * (0.02 if raining else 0.005)), 9)
         # the carrier (supply) comes on his day; the box at the gate is announced once by the world-arrival law
         try:
             from core import supply as _sup
@@ -594,7 +594,7 @@ def _advance_disease(p: dict, cat: dict, now: float, days: float, temp: float, m
                 pass
     else:
         d = max(0.0, d - 0.02 * days)
-    p["disease"] = round(d, 4)
+    p["disease"] = round(d, 9)
     if d > 0:
         p["disease_name"] = name or p.get("disease_name", "")
 
@@ -623,9 +623,9 @@ def _advance_plant(p: dict, now: float, days: float, temp: float, m: float, mont
     # DEATH MECHANISMS (J-0507): disease, rot and age are drains of their own; a heavy infestation drains a tender annual faster (D-0140)
     _advance_disease(p, cat, now, days, temp, m, month)
     if m > 0.96:
-        p["rot"] = round(min(1.0, float(p.get("rot", 0.0)) + 0.03 * days), 4)      # weeks of standing water
+        p["rot"] = round(min(1.0, float(p.get("rot", 0.0)) + 0.03 * days), 9)      # weeks of standing water
     else:
-        p["rot"] = round(max(0.0, float(p.get("rot", 0.0)) - 0.04 * days), 4)
+        p["rot"] = round(max(0.0, float(p.get("rot", 0.0)) - 0.04 * days), 9)
     _life_d = _LIFESPAN_D.get(p["species"])
     _aged = bool(_life_d) and float(p.get("age_days", 0)) > _life_d
     _pest_extra = (0.06 if (float(p.get("pests", 0)) > 0.6 and cat["tender"] and cat["life"] in ("annual", "biennial")) else 0.0)
@@ -703,7 +703,7 @@ def _advance_plant(p: dict, now: float, days: float, temp: float, m: float, mont
                             _life.activity(_rows["bumblebee"], "garden", now) if "bumblebee" in _rows else 0.0)
             except Exception:
                 _bees = 0.5
-            p["pollination"] = round(min(1.0, float(p.get("pollination", 0.0)) + days * 0.12 * (0.15 + 0.85 * _bees)), 4)
+            p["pollination"] = round(min(1.0, float(p.get("pollination", 0.0)) + days * 0.12 * (0.15 + 0.85 * _bees)), 9)
         if cat["seed"] and month in cat["seed"] and since >= 14:
             if cat.get("needs_bees"):
                 _q = float(p.get("pollination", 0.5))
@@ -732,7 +732,7 @@ def _advance_plant(p: dict, now: float, days: float, temp: float, m: float, mont
             _set_stage(p, "shoot", now, "new_shoots_from_the_crown")
     # height follows stage and vigour
     target = {"seed": 0, "shoot": 0.08, "leaf": 0.35, "established": 0.85, "flowering": 1.0, "seeding": 1.0, "dormant": 0.1, "dead": 0.3}[p["stage"]]
-    p["height"] = round(p["height"] + (cat["height"] * target * max(0.3, p["vigour"]) - p["height"]) * min(1.0, days * 0.15), 1)
+    p["height"] = round(p["height"] + (cat["height"] * target * max(0.3, p["vigour"]) - p["height"]) * min(1.0, days * 0.15), 9)
     # regrowth after a cut
     if p.get("cut_back") and now - float(p.get("last_cut_ts", 0)) > cat["cut_regrow_days"] * 86400:
         p["cut_back"] = False
@@ -794,13 +794,14 @@ def _b4_bind_death(p: dict, st: dict, now: float) -> None:
         return
     try:
         from core import sitting as _sit
+        from core.text_clip import clip_sentence  # J-4953: no mid-word cut in a prompt
         _sit.note_difficulty(
-            f"the {p['species'].replace('_', ' ')} you sowed has died back for good, from neglect — it "
-            f"won't come back. That sits against something you've said about yourself: \"{claim[:120]}\".",
+            f"the {p['species'].replace('_', ' ')} I sowed has died back for good, from neglect — it "
+            f"won't come back. That sits against something I've said about myself: \"{claim}\".",
             kind="loss")
         st["_b4_last_bind"] = now
         _log(_EVENTS, {"event": "b4_bound", "plant": p["id"], "species": p["species"], "claim": claim[:120]})
-        logger.info("[b4] sit-with-it gate FIRED on plant death bound to self-claim: %s", claim[:60])
+        logger.info("[b4] sit-with-it gate FIRED on plant death bound to self-claim: %s", claim)
     except profile.NonLiveWriteError:
         # J-0726: unlike this function's other two _log() calls above (unwrapped, already raise),
         # THIS branch (a claim was found and sitting.note_difficulty ran) wraps its own _log() call
@@ -869,9 +870,9 @@ def _advance_rack(st: dict, days: float) -> None:
         warmth = 0.0
     rate = 0.08 + 0.45 * warmth
     for b in st["rack"]:
-        b["dry"] = round(min(1.0, b.get("dry", 0) + days * rate), 3)
+        b["dry"] = round(min(1.0, b.get("dry", 0) + days * rate), 9)
         if b["dry"] < 0.6 and warmth == 0.0:
-            b["mould"] = round(min(1.0, b.get("mould", 0) + days * 0.03), 3)
+            b["mould"] = round(min(1.0, b.get("mould", 0) + days * 0.03), 9)
 
 
 # ── NETTING DISCOVERABILITY (2026-09-25, D-0278, J-1350; F-1764 is the predecessor evidence) ───────
@@ -991,18 +992,43 @@ def _wname(p: dict) -> str:
         return "a weed"
 
 
+_COUNT_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+
+
+def _collapse_dead_phrases(items: list) -> list:
+    """J-6272: items = [(is_dead, phrase)] in slot order. Identical dead phrases are said once, "... , four of them"."""
+    counts: dict = {}
+    for dead, ph in items:
+        if dead and ph:
+            counts[ph] = counts.get(ph, 0) + 1
+    out, seen = [], set()
+    for dead, ph in items:
+        if not ph:
+            continue
+        if dead and counts.get(ph, 0) > 1:
+            if ph in seen:
+                continue
+            seen.add(ph)
+            out.append(f"{ph}, {_COUNT_WORDS.get(counts[ph], str(counts[ph]))} of them")
+        else:
+            out.append(ph)
+    return out
+
+
 def bed_summary() -> str:
     """Truth-gated: a line exists only because the state does. Replaces sensorium._bed_summary when healthy."""
     try:
         st = _load()
         inbed = [p for p in st["plants"].values() if p.get("slot") is not None and p["stage"] != "seed"]
-        weeds = [p for p in inbed if CATALOGUE[p["species"]]["kind"] == "weed"]
+        # J-6272 (F-7359): dead weeds are not "getting in" (weed() skips them too); a repeated dead crop is said once with a count.
+        weeds = [p for p in inbed if CATALOGUE[p["species"]]["kind"] == "weed" and p["stage"] != "dead"]
         crops = [p for p in inbed if CATALOGUE[p["species"]]["kind"] != "weed"]
-        parts = [x for x in (_stage_phrase(p) for p in sorted(crops, key=lambda q: q.get("slot", 9))) if x]
+        parts = _collapse_dead_phrases([(p["stage"] == "dead", _stage_phrase(p)) for p in sorted(crops, key=lambda q: q.get("slot", 9))])
         line = ("In the raised bed: " + "; ".join(parts) + "." if parts else "The raised bed is bare, dark earth resting.")
         w = float(st.get("weeds", 0))
         if weeds or w > 0.5:
-            line += " " + ("Weeds are getting in — " + ", ".join(_wname(p) for p in weeds[:2]) + "." if weeds
+            from core import count_limits as _cl   # D-1389..D-1391 (switch count_limits_off)
+            line += " " + ("Weeds are getting in — " + ", ".join(_wname(p) for p in _cl.first(weeds, 2, "garden.bed_weeds")) + "." if weeds
                            else "Weeds are coming through the bare patches.")
         m = float(st.get("moisture", 0.5))
         if m < 0.2:
@@ -1040,7 +1066,11 @@ def bed_summary() -> str:
             pass
         try:
             from core import smell as _sm
-            _sm.emit("wet_earth", 0.5, "garden") if m > 0.6 else None
+            # J-5186 (D-1106 B): with the standing source on (smell.WET_EARTH_STANDING), smell.advance() keeps moist
+            # soil smelling on its own slow clock, so building this summary (the world manifest does, every tick)
+            # has no smell side effect. False = the old per-call emit.
+            if m > 0.6 and not _sm.WET_EARTH_STANDING:
+                _sm.emit("wet_earth", 0.5, "garden")
         except Exception:
             pass
         return line
@@ -1106,6 +1136,7 @@ def look(target: str, raw: str = "") -> str:
                         _ev = _gk.evidence_for(p["id"], p["species"])
                         if _ev:
                             hist += " " + _ev
+                            from core import plant_cause_shadow as _pcs; _pcs.note_evidence(p["id"], p["species"], cat["names"])   # J-5657 shadow, switch off
                         # J-1524/F-2082: garden_knowledge.bind() had zero callers anywhere in the repo --
                         # CAUSE's authoring half was never wired, only its confirmation half (revise(),
                         # already called from advance() on real frost/slug/bird events). `raw or target`
@@ -1298,6 +1329,45 @@ def harvest(txt: str) -> str:
             f"bundle to hang by the hearth.{slow}")
 
 
+# ── seed names as he says them (D-1510, Travis 12-14, option b) ──────────────────────────────────
+# The everyday singular, plural and spaced forms of each CATALOGUE key; the key itself always counts.
+_SEED_FORMS: dict[str, tuple[str, ...]] = {
+    "chives": ("chive",), "radish": ("radishes",), "lettuce": ("lettuces",),
+    "silverbeet": ("silver beet", "silverbeets", "silver beets"), "peas": ("pea",), "broad_beans": ("broad bean",),
+    "tomatoes": ("tomato",), "beans": ("bean",), "potatoes": ("potato",), "strawberries": ("strawberry",),
+    "sunflowers": ("sunflower",), "calendula": ("calendulas",), "nasturtium": ("nasturtiums",), "poppies": ("poppy",),
+    "swan_plant": ("swan plants",), "cabbage": ("cabbages",), "nettle": ("nettles",), "kumara": ("kūmara", "kumaras"),
+    "dandelion": ("dandelions",),
+}
+# how the refusal says a plural key ("no sunflower seed")
+_SEED_SINGULAR = {"chives": "chive", "peas": "pea", "broad_beans": "broad bean", "tomatoes": "tomato", "beans": "bean",
+                  "potatoes": "potato", "strawberries": "strawberry", "sunflowers": "sunflower", "poppies": "poppy",
+                  "swan_plant": "swan plant"}
+_SEED_BY_FORM = {f: sp for sp in CATALOGUE for f in (sp, sp.replace("_", " "), *_SEED_FORMS.get(sp, ()))}
+# longest first, so "broad beans" is never read as "beans"
+_SEED_NAME = r"(?<![\w-])(?:" + "|".join(re.escape(f) for f in sorted(_SEED_BY_FORM, key=len, reverse=True)) + r")(?![\w-])"
+_SEED_FILL = (r"(?:(?:the|a|an|some|my|this|that|these|those|more|another|few|couple|of|out|handful|pinch|row|line|"
+              r"packet|seeds?|little|fresh|new|first|last|rest|remaining)\s+)*")
+_SEED_LIST = rf"{_SEED_NAME}(?:(?:\s*,\s*|\s+and\s+|\s+or\s+){_SEED_FILL}{_SEED_NAME})*"
+_SEED_ASKED = tuple(re.compile(rx) for rx in (
+    rf"\b(?:sow|sows|sowing|plant|planting|put in|putting in)\s+{_SEED_FILL}(?P<n>{_SEED_LIST})",
+    rf"\bpacket of\s+{_SEED_FILL}(?P<n>{_SEED_NAME})",
+    rf"\b(?:take|get|fetch|find|choose|pick|open|shake out)\s+{_SEED_FILL}(?P<n>{_SEED_NAME})(?=\s+(?:seeds?|packet)\b)",
+))
+
+
+def _seeds_named(t: str) -> list[str]:
+    """Every catalogue species the words mention, in the order said."""
+    return list(dict.fromkeys(_SEED_BY_FORM[m] for m in re.findall(_SEED_NAME, t.replace("-", " "))))
+
+
+def _seeds_asked(t: str) -> list[str]:
+    """The species he names AS the seed to sow (not one that is only scenery in the same thought)."""
+    t = t.replace("-", " ")
+    hits = sorted((m.start("n"), m.group("n")) for rx in _SEED_ASKED for m in rx.finditer(t))
+    return list(dict.fromkeys(sp for _, names in hits for sp in _seeds_named(names)))
+
+
 def sow(txt: str) -> str:
     _cross("at_the_bed")
     """Sow from a packet in the tin. Needs: the tin to hand (here or carried), a species in the packet, the soil
@@ -1312,7 +1382,15 @@ def sow(txt: str) -> str:
     packs = st.get("packets", [])
     if not packs:
         return "The tin is empty; nothing left to sow."
-    named = [x for x in packs if x["species"].replace("_", " ") in t or x["species"] in t]
+    asked = _seeds_asked(t)
+    if asked:
+        named = [x for sp in asked for x in packs if x["species"] == sp]
+        if not named:   # D-1510: a named seed the tin lacks is said so, and nothing is sown
+            what = " or ".join(_SEED_SINGULAR.get(sp, sp) for sp in asked)
+            return f"You have no {what} seed — it is not in the tin, so you sow nothing."
+    else:
+        mentioned = _seeds_named(t)
+        named = [x for x in packs if x["species"] in mentioned]
     pk = named[0] if named else None
     if not pk:
         lab = [x for x in packs if x["labelled"]]
@@ -1322,7 +1400,7 @@ def sow(txt: str) -> str:
     month = _month()
     free = [i for i in range(12) if not any(p.get("slot") == i and p["stage"] not in ("dead",) for p in st["plants"].values())]
     if not free:
-        return "There is no room in the bed — every slot has something in it. You would have to clear one first."
+        return "There is no room in the bed — every slot has something in it."
     if month not in cat["sow"]:
         return (f"You shake out a few seeds of {pk['species'].replace('_', ' ') if pk['labelled'] else 'something unlabelled'} "
                 f"into your palm, but this is not their season; you fold the packet and put it back.")
@@ -1397,7 +1475,7 @@ def fill_barrel_from_spring(txt: str = "") -> str:
         elif has_can:
             vessel, amount, word = "watering_can", 0.15, "can"
         else:
-            return "You have nothing to carry water in — the bucket and the can are both back at the garden."
+            return "You have nothing to carry water in — you have neither the bucket nor the can."
         try:
             from core import sensorium as _s
             _s._cross("at_the_spring", "")
@@ -1481,7 +1559,8 @@ def _wills_dig(t: str) -> bool:
         if _RESTLESS_IDIOM.search(cl):
             continue
         if _h2.wants(cl, _dig.verbs, _dig.objects):
-            return True
+            from core import sentence_veto as _sv
+            return not _sv.garden(t, "dig")
     return False
 
 
@@ -1496,7 +1575,8 @@ def _wills(t: str, family: str, *, loose: bool = True) -> bool:
         a = _ac.BY_FAMILY[family]
     except Exception:
         return False
-    return _h2.wants(t, a.verbs, a.objects) or (loose and _wants_loose(t, a.verbs, a.objects))
+    from core import sentence_veto as _sv
+    return (_h2.wants(t, a.verbs, a.objects) or (loose and _wants_loose(t, a.verbs, a.objects))) and not _sv.garden(t, family)
 
 
 # The trap family is one row in the table but three hands here (check / set / spring). This is the ONLY thing
@@ -1530,7 +1610,8 @@ def _wills_trap(t: str) -> str | None:
         return None
     for sub, _ in _TRAP_HANDS:
         if _h2.wants(t, _trap_verbs(sub), objs):
-            return sub
+            from core import sentence_veto as _sv
+            return None if _sv.garden(t, "trap") else sub
     return None
 
 
@@ -1569,7 +1650,8 @@ def _wills_tool(t: str) -> str | None:
         return None
     for sub, _ in _TOOL_HANDS:
         if _h2.wants(t, _tool_verbs(sub), objs):
-            return sub
+            from core import sentence_veto as _sv
+            return None if _sv.garden(t, "tool") else sub
     return None
 
 
@@ -1606,13 +1688,13 @@ def _wills_compost(t: str) -> str | None:
     scoped it; 'turn' then gets the table's full object row. The verb VOCABULARY comes only from the table;
     this narrowing is the one thing still declared locally, same shape as trap's sub-hand partition."""
     try:
-        from core import actions as _ac, hands as _h2
+        from core import actions as _ac, hands as _h2, sentence_veto as _sv
     except Exception:
         return None
     if _h2.wants(t, _compost_verbs("spread"), ("compost",)) and "heap" not in t.split("compost")[-1][:12]:
-        return "spread"
+        return None if _sv.garden(t, "compost") else "spread"
     if _h2.wants(t, _compost_verbs("turn"), _ac.BY_FAMILY["compost"].objects):
-        return "turn"
+        return None if _sv.garden(t, "compost") else "turn"
     return None
 
 
@@ -1631,10 +1713,11 @@ def _wills_water_fill_wood(t: str) -> str | None:
         objs = _ac.BY_FAMILY["water_fill"].objects
     except Exception:
         return None
+    from core import sentence_veto as _sv
     if _h2.wants(t, verbs, ("barrel",)):
-        return "barrel"
+        return None if _sv.garden(t, "water_fill") else "barrel"
     if _h2.wants(t, verbs, tuple(o for o in objs if o != "barrel")):
-        return "pail"
+        return None if _sv.garden(t, "water_fill") else "pail"
     return None
 
 
@@ -1728,7 +1811,8 @@ def weed(txt: str = "") -> str:
     except Exception:
         pass
     _save(force=True)
-    names = ", ".join(_wname(p) for p in weeds[:3])
+    from core import count_limits as _cl   # D-1389..D-1391 (switch count_limits_off)
+    names = ", ".join(_wname(p) for p in _cl.first(weeds, 3, "garden.pulled_weeds"))
     return (f"You work along the bed on your knees pulling {names or 'the small weeds'} out by the root, and pile them at the "
             f"edge. The soil round the plants is bare and open again.")
 
@@ -1743,6 +1827,8 @@ def take(txt: str) -> str:
             if it.get("carried"):
                 return f"You already have {it['name']} with you."
             if it["place"] != _where():
+                from core import hands as _h
+                _h.world_refused("item-not-here")
                 return ""
             try:
                 from core import garden_life as _gl
@@ -1787,6 +1873,9 @@ def put(txt: str) -> str:
             _log(_LEDGER, {"deed": "put", "item": key, "where": here})
             _save(force=True)
             return f"You set {it['name']} down here."
+    if any(w in t for key in _CARRYABLE for w in _WORDS.get(key, ())):
+        from core import hands as _h
+        _h.world_refused("not-carried")
     return ""
 
 
@@ -2057,7 +2146,7 @@ def set_trap(txt: str = "") -> str:
             return "The trap is not out here."
         tr = _trap_st(st)
         if tr.get("caught"):
-            return "The trap is sprung and not empty. Deal with what is in it first."
+            return "The trap is sprung and not empty."
         if tr.get("armed"):
             return "The trap is already set; the plate is up and the jaws are open. Best not to fiddle with it."
         tr.update({"armed": True, "set_ts": time.time(), "where": "under_the_tree" if it.get("carried") else "by_the_wall", "bait_taken": False})
@@ -2119,11 +2208,11 @@ def check_trap(txt: str = "") -> str:
             if sp == "hedgehog":
                 line = ("The trap has sprung on the wrong animal. A hedgehog lies in it, curled as far as the jaws let it, quite dead; it must have "
                         "come along the wall for the bait in the night. You set the trap for the possum. You did not set it for this.")
-                diff = ("the trap you set under the tree has killed the hedgehog — the one that worked the hedge bottom at night — not the possum you set it for")
+                diff = ("the trap I set under the tree has killed the hedgehog — the one that worked the hedge bottom at night — not the possum I set it for")
             else:
                 line = ("The trap has sprung. A possum lies in it, grey and heavy, the jaws across its neck; it is cold and stiff. Its claws are "
                         "full of bark. There are stripped buds under the tree from before it found the bait.")
-                diff = "the trap you set under the tree has killed a possum — your hand did this, in the night, while you slept"
+                diff = "the trap I set under the tree has killed a possum — my hand did this, in the night, while I slept"
             try:
                 from core import sitting as _sit
                 _sit.note_difficulty(diff, kind="deed")

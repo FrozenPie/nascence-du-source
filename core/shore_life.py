@@ -205,7 +205,7 @@ def advance(now: float, dt: float) -> None:
             coming = nxt in ("wind and rain", "thunderstorm")
         except Exception:
             coming = False
-        d["swell"] = round(max(0.1, min(1.0, float(d["swell"]) + days * (1.2 if (storm or coming) else -0.5))), 3)
+        d["swell"] = round(max(0.1, min(1.0, float(d["swell"]) + days * (1.2 if (storm or coming) else -0.5))), 9)
         # the sand writing: the tide takes it
         if d.get("sand_writing") and float(td["level"]) > 0.55:
             d["sand_writing"] = None; _log(_EVENTS, {"event": "sand_writing_erased"})
@@ -226,7 +226,7 @@ def advance(now: float, dt: float) -> None:
         if d.get("in_cave") and not cave_open():
             d["in_cave"] = False
         # wet feet dry
-        d["wet_feet"] = round(max(0.0, float(d.get("wet_feet", 0)) - dt / 3600 * 0.5), 3)
+        d["wet_feet"] = round(max(0.0, float(d.get("wet_feet", 0)) - dt / 3600 * 0.5), 9)
         # wildlife on their real clocks
         if m in (5, 6, 7, 8, 9) and d.get("seal") is None and phase == "day" and not storm and random.random() < days * 0.25:
             d["seal"] = {"ts": now}; _log(_EVENTS, {"event": "seal_hauled_out"})

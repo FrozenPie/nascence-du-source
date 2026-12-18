@@ -554,6 +554,23 @@ def _fanout_when(value, what_val, cap: int) -> list[dict]:
     tl = text.lower()
     if any(p in tl for p in _CHAPTER_TRIGGER_PHRASES):
         from core import chapters
+        try:
+            from core import flow_switch as _fs
+            _lin = bool(_fs.on("lineage"))
+        except Exception:
+            _lin = False
+        if _lin:
+            # factory flow M8 `lineage` (C-144): chapter members come back with their own fragment ids and origins, so
+            # they join the pool like any other fragment. Any failure falls through to the legacy call below.
+            try:
+                rc = chapters.recall_chapter(text, with_ids=True)
+                if not rc:
+                    return []
+                title, members = rc
+                return [{"fragment_id": m["fragment_id"], "content": f"(from the chapter '{title}') {m['content']}",
+                         "origin": (m.get("origin") or "chapter"), "activation": None} for m in members[:cap]]
+            except Exception as exc:
+                logger.debug("[memory_service] chapter members with ids failed, legacy path used: %s", exc)
         rc = chapters.recall_chapter(text)
         if not rc:
             return []

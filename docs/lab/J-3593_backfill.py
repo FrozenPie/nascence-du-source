@@ -70,6 +70,10 @@ async def main():
     t0 = time.monotonic()
     n = ok = 0
     for t in todo:
+        sys.path.insert(0, str(ROOT / "docs/reviews/overnight_2026-12-18"))
+        from night_stop import should_stop   # J-5107 overnight: stop file / 07:30
+        if should_stop():
+            print("night stop"); break
         if a.budget_s and time.monotonic() - t0 > a.budget_s:
             print("budget stop"); break
         n += 1

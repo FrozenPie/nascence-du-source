@@ -12,7 +12,7 @@ What it pins, ON THE REAL STORE COPIES (data/garden.json, data/wood_life.json an
 are copied into a temp dir and read from there -- the live files are never written; a hash canary proves it):
   [1]  each place's default look names EXACTLY the resting carryable items the stores hold for that place -- the set
        computed here independently from the copies (place == here, not carried, key in the module's own _CARRYABLE) --
-       and nothing else; the wood's live case is the seed tin (garden.json items.seed_tin, place=wood since 2026-08-29).
+       and nothing else; the wood's case is the seed tin, placed in the wood in the temp copy (not taken from live).
   [2]  a carried item (today: the trowel, the watering can, the axe, the candles) never appears in any place's default
        look; an item lying elsewhere never appears (the tin is not named in the garden; the bow-saw and the barrow are
        not named in the wood); the shore, holding nothing, gets no clause at all.
@@ -127,6 +127,12 @@ from core import study_life as SL                        # noqa: E402
 shutil.copy(LIVE / "garden.json", TMP / "garden_f.json")          # G._F already points here (redirect above)
 shutil.copy(LIVE / "wood_life.json", TMP / "wood_life_f.json")    # WL._F likewise
 assert G._F == TMP / "garden_f.json" and WL._F == TMP / "wood_life_f.json"
+# The cases below need the tin resting in the wood and the hand fork in the garden. Where they lie in the live world
+# changes (F-7002 put the tin back in the garden), so set both in the temp copy (J-6237).
+_fixture = json.loads((TMP / "garden_f.json").read_text(encoding="utf-8"))
+_fixture["items"]["seed_tin"].update(place="wood", carried=False)
+_fixture["items"]["hand_fork"].update(place="garden", carried=False)
+(TMP / "garden_f.json").write_text(json.dumps(_fixture, ensure_ascii=False), encoding="utf-8")
 G._state = None
 _STUDY_ITEMS = json.loads((LIVE / "room_state.json").read_text(encoding="utf-8")).get("study", {}).get("items", {})
 GARDEN_COPY = json.loads((TMP / "garden_f.json").read_text(encoding="utf-8"))
@@ -218,7 +224,7 @@ for src, car in ((GARDEN_COPY["items"], G._CARRYABLE), (WOOD_COPY["items"], WL._
             all_short[k] = S._resting_short_name(k, it["name"])
 print("  short names:", sorted(set(all_short.values())))
 check("seed_tin" in expected("wood") and expected("wood")["seed_tin"] == "a dented tin",
-      "the live case: garden.json's seed_tin rests in the wood and is named 'a dented tin'")
+      "the wood case: the copy's seed_tin rests in the wood and is named 'a dented tin'")
 check(not expected("shore"), "today nothing carryable rests on the shore")
 
 for place in ("wood", "garden", "shore"):

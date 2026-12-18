@@ -1,0 +1,257 @@
+{
+ "cohort": 125910,
+ "cohort_emotion_filled": 115428,
+ "eligible_queries": 53464,
+ "queries": 600,
+ "pairs": 1800,
+ "skipped": {
+  "short": 0,
+  "too_long": 0
+ },
+ "numeric_sd": {
+  "warmth": 0.15914308909076036,
+  "valence": 0.3391385500545999,
+  "arousal": 0.03261269553145654,
+  "season": 0.07652496278994503,
+  "tod": 0.25
+ },
+ "features": {
+  "semantic_sim": {
+   "fill": 1.0,
+   "distinct": 1795,
+   "sd": 0.07011137724434732,
+   "mean": 0.7181740879515807,
+   "modal_share": 0.0011111111111111111,
+   "dead": false
+  },
+  "recency": {
+   "fill": 1.0,
+   "distinct": 1723,
+   "sd": 0.30613553559561907,
+   "mean": 0.6189516404313536,
+   "modal_share": 0.0033333333333333335,
+   "dead": false
+  },
+  "affect_match": {
+   "fill": 1.0,
+   "distinct": 1604,
+   "sd": 0.08984237378553783,
+   "mean": 0.9724897541271316,
+   "modal_share": 0.0077777777777777776,
+   "dead": false
+  },
+  "salience": {
+   "fill": 1.0,
+   "distinct": 151,
+   "sd": 0.10894567300702564,
+   "mean": 0.2421049651606794,
+   "modal_share": 0.15555555555555556,
+   "dead": false
+  },
+  "abstraction": {
+   "fill": 1.0,
+   "distinct": 4,
+   "sd": 0.04002127173589096,
+   "mean": 0.3342055555555556,
+   "modal_share": 0.9883333333333333,
+   "dead": true
+  },
+  "provenance": {
+   "fill": 1.0,
+   "distinct": 5,
+   "sd": 0.03283788039580035,
+   "mean": 0.5990833333333332,
+   "modal_share": 0.9511111111111111,
+   "dead": false
+  },
+  "m_place": {
+   "fill": 1.0,
+   "distinct": 2,
+   "sd": 0.4428011286189014,
+   "mean": 0.7322222222222222,
+   "modal_share": 0.7322222222222222,
+   "dead": false
+  },
+  "m_weather": {
+   "fill": 1.0,
+   "distinct": 2,
+   "sd": 0.4855234543164295,
+   "mean": 0.6194444444444445,
+   "modal_share": 0.6194444444444445,
+   "dead": false
+  },
+  "m_fire": {
+   "fill": 1.0,
+   "distinct": 2,
+   "sd": 0.3837240359978368,
+   "mean": 0.8205555555555556,
+   "modal_share": 0.8205555555555556,
+   "dead": false
+  },
+  "m_cat_at": {
+   "fill": 1.0,
+   "distinct": 2,
+   "sd": 0.2772211088821999,
+   "mean": 0.9161111111111111,
+   "modal_share": 0.9161111111111111,
+   "dead": false
+  },
+  "m_daylight": {
+   "fill": 1.0,
+   "distinct": 2,
+   "sd": 0.4738960530916063,
+   "mean": 0.6594444444444445,
+   "modal_share": 0.6594444444444445,
+   "dead": false
+  },
+  "m_warmth": {
+   "fill": 1.0,
+   "distinct": 169,
+   "sd": 0.2763802051560632,
+   "mean": 0.8093229907828164,
+   "modal_share": 0.41333333333333333,
+   "dead": false
+  },
+  "m_valence": {
+   "fill": 1.0,
+   "distinct": 661,
+   "sd": 0.3102255990171314,
+   "mean": 0.7233417237393877,
+   "modal_share": 0.015,
+   "dead": false
+  },
+  "m_arousal": {
+   "fill": 1.0,
+   "distinct": 132,
+   "sd": 0.3076118691643816,
+   "mean": 0.8117540414542741,
+   "modal_share": 0.25,
+   "dead": false
+  },
+  "m_season": {
+   "fill": 1.0,
+   "distinct": 630,
+   "sd": 0.19762955325039244,
+   "mean": 0.8927177157665197,
+   "modal_share": 0.15666666666666668,
+   "dead": false
+  },
+  "m_tod": {
+   "fill": 1.0,
+   "distinct": 1318,
+   "sd": 0.28751825364365907,
+   "mean": 0.7540701888977059,
+   "modal_share": 0.008888888888888889,
+   "dead": false
+  }
+ },
+ "dead": [
+  "abstraction"
+ ],
+ "live_n": 15,
+ "participation_ratio": 9.69807237134556,
+ "eigenvalues": [
+  3.423611968054895,
+  1.6484261553534592,
+  1.3044284758850482,
+  1.1171760439692953,
+  1.0246309358119299,
+  1.0119472147415058,
+  0.9089345670672594,
+  0.8215094067237356,
+  0.7573816019440529,
+  0.6884058904831057,
+  0.6695735071909676,
+  0.5730674674884925,
+  0.48823185479824244,
+  0.3723353340697731,
+  0.19033957641823698
+ ],
+ "query_emotion_filled": 600,
+ "query_emotion_pairwise_cos": {
+  "mean": 0.9717233136296273,
+  "p05": 0.938981831073761,
+  "p95": 0.9990176439285279
+ },
+ "cand_origin": {
+  "active_imagination": 10,
+  "consolidation": 1,
+  "dream": 5,
+  "essay": 2,
+  "gist": 27,
+  "inner_thought": 1696,
+  "journal": 4,
+  "letter": 1,
+  "lived": 7,
+  "nature": 1,
+  "peer": 1,
+  "reading": 15,
+  "study": 17,
+  "subconscious_synthesis": 1,
+  "understanding": 11,
+  "understanding_from_guidance": 1
+ },
+ "cand_emotion_filled": 1786,
+ "feature_mean_by_source": {
+  "word": {
+   "semantic_sim": 0.7647890297571818,
+   "recency": 0.5134796561544669,
+   "affect_match": 0.9647352948784829,
+   "salience": 0.216708331827856,
+   "abstraction": 0.33105,
+   "provenance": 0.6014166666666666,
+   "m_place": 0.6516666666666666,
+   "m_weather": 0.4866666666666667,
+   "m_fire": 0.7816666666666666,
+   "m_cat_at": 0.8983333333333333,
+   "m_daylight": 0.5183333333333333,
+   "m_warmth": 0.7258284875282912,
+   "m_valence": 0.6467804148154027,
+   "m_arousal": 0.77132654662025,
+   "m_season": 0.7796290664896681,
+   "m_tod": 0.6853400438284909
+  },
+  "euclid": {
+   "semantic_sim": 0.7212356546521187,
+   "recency": 0.5389736085893336,
+   "affect_match": 0.9750773724913597,
+   "salience": 0.2602294719456282,
+   "abstraction": 0.3404500000000001,
+   "provenance": 0.5956666666666667,
+   "m_place": 0.56,
+   "m_weather": 0.4166666666666667,
+   "m_fire": 0.6816666666666666,
+   "m_cat_at": 0.8766666666666667,
+   "m_daylight": 0.5,
+   "m_warmth": 0.7185677879973191,
+   "m_valence": 0.6214656709190677,
+   "m_arousal": 0.7377708452838985,
+   "m_season": 0.9372886891732393,
+   "m_tod": 0.6204239393289729
+  },
+  "tuple": {
+   "semantic_sim": 0.6684975794454415,
+   "recency": 0.8044016565502603,
+   "affect_match": 0.9776565950115522,
+   "salience": 0.24937709170855413,
+   "abstraction": 0.33111666666666667,
+   "provenance": 0.6001666666666666,
+   "m_place": 0.985,
+   "m_weather": 0.955,
+   "m_fire": 0.9983333333333333,
+   "m_cat_at": 0.9733333333333334,
+   "m_daylight": 0.96,
+   "m_warmth": 0.9835726968228391,
+   "m_valence": 0.9017790854836925,
+   "m_arousal": 0.9261647324586738,
+   "m_season": 0.961235391636652,
+   "m_tod": 0.9564465835356544
+  }
+ },
+ "rank_cos_median_by_source": {
+  "word": 1.0,
+  "euclid": 6.0,
+  "tuple": 84.0
+ },
+ "written": 1796203253.8358197
+}

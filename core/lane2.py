@@ -39,6 +39,8 @@ Ramses is a documented single point of failure that sleeps: EVERY path here is f
 """
 from __future__ import annotations
 
+from core.gauge_lines import hide_in_payload as _hide_in_payload
+from core import prompt_call_provenance as _pcp   # J-6157: hash-only row per raw send
 import asyncio
 import json
 import logging
@@ -47,6 +49,7 @@ import re
 import time
 from pathlib import Path
 from core import telemetry as _tel_lat   # J-3761: raw-HTTP latency rows
+from core.text_clip import clip_sentence   # J-4949: prompt text is clipped at a sentence/word end, never mid-word
 
 logger = logging.getLogger("nascence.lane2")
 
@@ -416,7 +419,10 @@ def _wonder_recent_rows(n: int = 2000) -> list:
 # (`avoid_arm`, `avoid_terms`) so the 7-day re-read compares the two arms like for like instead of trusting a
 # before/after across a restart. `_SYSTEM` is byte-identical; the extra text is payload-side only. Nothing
 # here reaches frontier (the wonder field is shadow-only). Kill switch: WONDER_AVOID_LIST = False.
-WONDER_AVOID_LIST = True
+# J-4563 / D-0909 (A), founder ruling 2026-11-21: OFF. F-5309: asks carrying the avoid line failed the first
+# call 92% of the time (n=172) and the retry carried the same line. The avoid list goes back for a redesign
+# that does not sit in the model prompt. True restores the J-3965 A/B arm exactly.
+WONDER_AVOID_LIST = False
 WONDER_AVOID_ARM_FRAC = 0.5      # share of ticks that carry the avoid line (the rest are the control arm)
 WONDER_AVOID_WINDOW_S = 86400.0  # recent-wonder window the over-used words are counted over
 WONDER_AVOID_MIN_COUNT = 2       # a word must appear in at least this many recent wonders to be listed
@@ -452,6 +458,23 @@ def wonder_avoid_line(terms: list) -> str:
             ". If the PERCEPTS above offer something else, I wonder about that instead.)")
 
 
+def wonder_avoid_addendum(percept_text: str, now: float, rows: list | None = None) -> tuple:
+    """(armed, terms, payload_text) for one tick. J-4563: the block that used to sit inline in `tick()`, moved
+    here unchanged so the kill switch can be tested on both settings. With WONDER_AVOID_LIST False this is
+    always (False, [], "") and reads nothing. `rows` is for tests; None reads the recent wonder log.
+    Fail-open: any problem gives (False, [], "")."""
+    try:
+        if not WONDER_AVOID_LIST:
+            return False, [], ""
+        import random as _random
+        if not (_random.random() < WONDER_AVOID_ARM_FRAC):
+            return False, [], ""
+        terms = wonder_avoid_terms(percept_text, _wonder_recent_rows() if rows is None else rows, now)
+        return True, terms, wonder_avoid_line(terms)
+    except Exception:
+        return False, [], ""
+
+
 def parse_json_loose(raw: str) -> dict | None:
     """Extract a JSON object from a model reply that may be wrapped or prefixed.
 
@@ -478,13 +501,18 @@ def parse_json_loose(raw: str) -> dict | None:
         if i < 0:
             return None
         s = s[i:]
-    if not s.endswith("}"):
+    # raw_decode stops at the end of the first complete object, so trailing prose containing "}" no
+    # longer corrupts the slice (Gemini review 2026-11-21, F-5460). The old rfind slice is the fallback.
+    try:
+        o, _end = json.JSONDecoder().raw_decode(s)
+        return o if isinstance(o, dict) else None
+    except Exception:
+        pass
+    try:
         j = s.rfind("}")
         if j < 0:
             return None
-        s = s[:j + 1]
-    try:
-        o = json.loads(s)
+        o = json.loads(s[:j + 1])
         return o if isinstance(o, dict) else None
     except Exception:
         return None
@@ -607,6 +635,7 @@ def push_hint(kind: str, topic: str) -> dict:
         return {"ok": False, "reason": "unreachable-at-push"}
     try:
         d = _prune_hints(_load_hints(), now)
+        _save_hints(d)   # J-5592: a rejected push must keep the prune, or the same expiry is logged again
         queue = d.get("queue") or []
         if len(queue) >= HINT_MAX_QUEUE:
             _log({"ts": round(now, 1), "kind": "hint_rejected", "reason": "queue-full",
@@ -693,6 +722,14 @@ def _hint_reachable(topic: str, percepts: dict) -> bool:
     if src == "available":
         return ref in (percepts.get("available") or [])
     return False
+
+
+def _hint_row(hint: dict | None, now: float) -> dict | None:
+    """The `hint` value a shadow-log row carries (tick rows, and J-6131 no-output skip rows)."""
+    if not hint:
+        return None
+    return {"tag": hint.get("tag"), "kind": hint.get("kind"), "topic": hint.get("topic"),
+            "age_s": round(now - float(hint.get("pushed_ts") or now), 1)}
 
 
 def _consume_hint(percepts: dict, now: float) -> dict | None:
@@ -1134,7 +1171,8 @@ _SYSTEM = (
 # only what data/lane2_shadow.jsonl records. It takes effect once Du next restarts.)
 # D-0599 (2) (2026-11-06, J-3209): the lane2:coherence key ALSO passes this seat now (see `_coherence_check`). Of the
 # five Lane 2 judge keys, only lane2:notice (retired, `NOTICE_JUDGE_RETIRED`) no longer asks any tiebreak.
-_TIEBREAK_LANE2 = "http://127.0.0.1:11439"   # gemma4:12b, local Threadripper/Bonsai CPU tier
+from core import dreamer_engine as _dreamer  # noqa: E402
+_TIEBREAK_LANE2 = _dreamer.judge1_url()      # D-1463: the 26B on :11442 (data/judge1_engine.txt "12b" = gemma4:12b :11439)
 
 
 # J-3099 / F-3815 / P-0109 (2026-11-06): tell the two `_judge_prior` asks WHEN the expectation was made. Before this
@@ -1167,11 +1205,27 @@ JUDGE_MADE_LINE = False
 # already re-examines every tick. DEFAULT OFF (founder law: a change to live scoring behaviour ships dark): flip to
 # True, then read `status()['judge_retry_24h']` / `judge_retry_resolved_24h` / `judge_retry_lost_24h`. With it off
 # nothing below changes, byte for byte.
-JUDGE_RETRY_ON_TIMEOUT = False
+JUDGE_RETRY_ON_TIMEOUT = True
 JUDGE_RETRY_MAX = 1
 _MADE_TOLERANCE_SENTENCE = ("A number or clock reading that differs from the claimed one, at or after the "
                             "time the expectation was due, contradicts it (tolerance: 1 degree of azimuth, "
                             "2 minutes of clock). ")
+
+
+# A claimed figure the tolerance can apply to: a clock reading (10:05) or an azimuth in degrees. A bare digit is not
+# enough: every 'in about 6 minutes' claim carries one, and that is a duration, not a reading.
+_MADE_FIGURE_RE = re.compile(r"\d{1,2}:\d{2}|\d+(?:\.\d+)?\s*(?:°|degrees?)", re.I)
+
+
+def _made_tolerance_for(expect, made) -> str:
+    """J-5097 / F-5882: the tolerance sentence only for an expectation that states a number or clock reading
+    (a clock reading or degrees figure in it). The live-panel replay moved three vague non-numeric claims unsettled->broke with the
+    sentence in; none of those judges cited a tolerance, so the sentence is not offered where there is no figure
+    to compare. Empty when `made` is empty. Pure, never raises."""
+    try:
+        return _MADE_TOLERANCE_SENTENCE if (made and _MADE_FIGURE_RE.search(str(expect or ""))) else ""
+    except Exception:
+        return ""
 
 
 def _fmt_span(seconds: float) -> str:
@@ -1193,7 +1247,7 @@ def _made_line(age_s, horizon, pred_place) -> str:
         if age_s is not None:
             parts.append(f"about {_fmt_span(float(age_s))} ago")
         if pred_place:
-            parts.append(f"in the {str(pred_place)[:40]}")
+            parts.append(f"in the {str(pred_place)}")
         if horizon:
             due = HORIZONS.get(horizon)
             parts.append(f"stated horizon '{horizon}'" + (f" (due after about {_fmt_span(due)})" if due else ""))
@@ -1209,6 +1263,56 @@ def _prediction_age_s(rec: dict, now: float):
         return round(float(now) - float(rec["ts"]), 1)
     except Exception:
         return None
+
+
+# J-4435 / F-5143 (2026-11-21): a deterministic guard on the `broke` arm of `_judge_prior`. Of the post-10-19 broke
+# rows, 9 of 24 were overcalls of three classes: (1) a numeric near-miss counted as a contradiction (sun az 301.1
+# vs 298.6; warmth 0.32 vs 0.39), (2) a sound that was simply not heard counted as ruled out (an owl heard against a
+# bird or cricket expectation), (3) the judge's own 'why' saying the thing is already there ('multiple bird songs
+# are already heard') while the verdict said broke. A guarded broke becomes `unsettled`, the same level-down the
+# second ask already uses, so it is excluded from the broke share like `cannot_tell`. Offline replay of the 24 rows:
+# scripts/lane2_broke_guard_replay_J4435.py (removes 8 of 9 overcalls, loses 0 of 15 clear rows). DEFAULT OFF
+# (founder law: a change to live scoring ships dark); with it off `_judge_prior` is byte-identical to before.
+JUDGE_BROKE_GUARD = True     # on since 2026-12-09 (D-1349, D-1256). Rollback: False.
+_BROKE_AZ_TOL = 5.0        # degrees of azimuth
+_BROKE_WARMTH_TOL = 0.1
+_PERSIST_WORDS = ("still", "continue", "keep ", "remain", "stay", "persist")
+
+
+def _broke_guard_reason(expect: str, obs: str, why) -> str:
+    """Why a `broke` verdict should be downgraded to `unsettled`, or "" to let it stand. Pure, never raises.
+    'numeric_tolerance' | 'absence' | 'why_says_present'."""
+    try:
+        import re as _re
+        e = (expect or "").lower()
+        o = (obs or "").lower()
+        w = (why or "").lower()
+        # (1) every numeric claim we can check against a percept is within tolerance (and at least one is checkable)
+        checks = []
+        m = _re.search(r"(-?\d+(?:\.\d+)?)\s*degrees", e)
+        if m and "sun" in e:
+            mo = _re.search(r"sun az:\s*(-?\d+(?:\.\d+)?)", o)
+            if mo:
+                d = abs(float(m.group(1)) - float(mo.group(1))) % 360.0
+                checks.append(min(d, 360.0 - d) <= _BROKE_AZ_TOL)
+        m = _re.search(r"(\d?\.\d+)\s*warmth|warmth[^0-9]{0,20}(\d?\.\d+)", e)
+        if m:
+            mo = _re.search(r"warmth:\s*(\d?\.\d+)", o)
+            if mo:
+                v = float(m.group(1) or m.group(2))
+                checks.append(abs(v - float(mo.group(1))) <= _BROKE_WARMTH_TOL + 1e-9)
+        if checks and all(checks):
+            return "numeric_tolerance"
+        # (2) an expectation of HEARING something: not hearing it is silence on the point, not a refutation,
+        # unless the expectation said the sound would persist
+        if _re.search(r"\bhear", e) and not any(p in e for p in _PERSIST_WORDS):
+            return "absence"
+        # (3) the judge's own why says the thing is already there / present
+        if _re.search(r"\balready\b|\b(?:is|are) (?:now )?(?:present|heard|audible)\b", w):
+            return "why_says_present"
+        return ""
+    except Exception:
+        return ""
 
 
 async def _judge_prior(expect: str, percepts: dict, age_s=None, horizon=None, pred_place=None) -> dict:
@@ -1280,13 +1384,13 @@ async def _judge_prior(expect: str, percepts: dict, age_s=None, horizon=None, pr
     one is given; otherwise the strings are byte-identical to before (see the comment above `JUDGE_MADE_LINE`)."""
     try:
         from core import judge_panel as _jp
-        obs = percept_lines(percepts)[:600]
+        obs = percept_lines(percepts)
         made = _made_line(age_s, horizon, pred_place) if JUDGE_MADE_LINE else ""
         sysmsg = ("You judge whether a prior expectation about the immediate physical world came true, "
                   "given ONLY what is now observed. If the observation does not settle it either way, "
                   "answer false. Output ONLY JSON: {\"held\": true|false, \"why\": \"<one short clause>\"}")
-        usr = (f"PRIOR EXPECTATION: {expect[:200]}\n\n" + (made + "\n\n" if made else "")
-               + f"WHAT IS OBSERVED NOW: {obs[:600]}\n\nDid it hold?")
+        usr = (f"PRIOR EXPECTATION: {expect}\n\n" + (made + "\n\n" if made else "")
+               + f"WHAT IS OBSERVED NOW: {obs}\n\nDid it hold?")
         d1 = await _jp.rule_detail(sysmsg, usr, "held", context="lane2:prediction",
                                    tiebreak_url=_TIEBREAK_LANE2)
         v1 = d1.get("verdict")
@@ -1301,19 +1405,27 @@ async def _judge_prior(expect: str, percepts: dict, age_s=None, horizon=None, pr
                        "it. If the observation is silent on the point, ambiguous, or simply consistent "
                        "with the expectation not having happened YET, answer false: only answer true "
                        "if the observation rules the expectation out. "
-                       + (_MADE_TOLERANCE_SENTENCE if made else "")
+                       + _made_tolerance_for(expect, made)
                        + "Output ONLY JSON: "
                        "{\"contradicted\": true|false, \"why\": \"<one short clause>\"}")
-            usr2 = (f"PRIOR EXPECTATION: {expect[:200]}\n\n" + (made + "\n\n" if made else "")
-                    + f"WHAT IS OBSERVED NOW: {obs[:600]}\n\n"
+            usr2 = (f"PRIOR EXPECTATION: {expect}\n\n" + (made + "\n\n" if made else "")
+                    + f"WHAT IS OBSERVED NOW: {obs}\n\n"
                     "Does it definitely contradict the expectation?")
             d2 = await _jp.rule_detail(sysmsg2, usr2, "contradicted",
                                        context="lane2:prediction_contradicted",
                                        tiebreak_url=_TIEBREAK_LANE2)
             v2 = d2.get("verdict")
             verdict = "broke" if v2 is True else "unsettled"
-            return {"verdict": verdict, "how": d1.get("how"), "why": d1.get("why"),
-                    "contradicted_how": d2.get("how"), "contradicted_why": d2.get("why")}
+            guard = ""
+            if verdict == "broke" and JUDGE_BROKE_GUARD:    # J-4435 / F-5143, default off
+                guard = _broke_guard_reason(expect, obs, d2.get("why"))
+                if guard:
+                    verdict = "unsettled"
+            out = {"verdict": verdict, "how": d1.get("how"), "why": d1.get("why"),
+                   "contradicted_how": d2.get("how"), "contradicted_why": d2.get("why")}
+            if guard:
+                out["broke_guard"] = guard
+            return out
         # J-3100 / F-3818: unavailable BECAUSE a seat timed out (a transient the hub recovers from) is the one case
         # worth asking again; tick() owns the cap (one retry per prediction). Flag-gated, default off.
         if (JUDGE_RETRY_ON_TIMEOUT and d1.get("how") == "unavailable"
@@ -1449,8 +1561,9 @@ async def _ask(payload_text: str) -> tuple[dict | None, float | None, str | None
         pass
     t0 = time.perf_counter()
     try:
+        _pcp.observe_payload(body, BASE_URL)
         async with aiohttp.ClientSession() as s:
-            async with _tel_lat.raw_http_latency(BASE_URL, body.get("model", "judge")), s.post(BASE_URL + "/api/chat", json=body,
+            async with _tel_lat.raw_http_latency(BASE_URL, body.get("model", "judge")), s.post(BASE_URL + "/api/chat", json=_hide_in_payload(body),
                               timeout=aiohttp.ClientTimeout(total=TIMEOUT_S)) as r:
                 r.raise_for_status()
                 d = await r.json()
@@ -1613,6 +1726,24 @@ _METAPHOR_PASSAGE_CAP_V2 = 1500
 _METAPHOR_PASSAGE_FIELDS = (("NOTICE", "notice"), ("UNCERTAIN", "uncertain"), ("EXPECTS", "expect_next"))
 
 
+def _flow_cut(text: str, n: int, site: str) -> str:
+    """Factory flow (lane 2F): the one door for a cut on text a judge reads. `text[:n]` while `whole_text` is
+    off (and on any error), the whole text when it is on. Never raises."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(text, n, site)
+    except Exception:
+        return text[:n]
+
+
+def _flow_whole_text() -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on("whole_text"))
+    except Exception:
+        return False
+
+
 def _metaphor_passage(out: dict) -> tuple:
     """(passage_sent_to_judge, full_passage_length, was_cut) for `_judge_metaphor`. Pure, never raises.
     Flag off (V1): the three fields joined with bare spaces, cut at 500 -- byte-identical to the pre-J-3119 text.
@@ -1626,9 +1757,23 @@ def _metaphor_passage(out: dict) -> tuple:
         else:
             full = " ".join(str(out.get(k) or "") for _lbl, k in _METAPHOR_PASSAGE_FIELDS)
             cap = _METAPHOR_PASSAGE_CAP_V1
-        return full[:cap], len(full), len(full) > cap
+        sent = _flow_cut(full, cap, "lane2._metaphor_passage")   # factory flow C-210: whole with `whole_text` on
+        return sent, len(full), len(full) > len(sent)
     except Exception:
         return "", 0, False
+
+
+def _judge_off_save(judge: str, systems: dict, user: str, out: dict, fields: tuple) -> bool:
+    """D-1433: True when `judge_off_<judge>` is on; the whole input is then saved (core/unread_judges.py) and the caller
+    asks no model. False on any error (the judge runs as before)."""
+    try:
+        from core import unread_judges
+        if not unread_judges.off(judge):
+            return False
+        unread_judges.save(judge, systems, user, {k: str(out.get(k) or "") for k in fields})
+        return True
+    except Exception:
+        return False
 
 
 async def _judge_metaphor(out: dict) -> dict:
@@ -1693,6 +1838,9 @@ async def _judge_metaphor(out: dict) -> dict:
                   "mood-painting territory. Output ONLY JSON: {\"metaphor\": true|false, \"why\": "
                   "\"<one short phrase>\"}")
         usr = f"PASSAGE: {passage}"
+        _off = _judge_off_save("lane2_metaphor", {"metaphor": sysmsg}, usr, out, ("notice", "uncertain", "expect_next"))
+        if _off:                              # D-1433: gated off, no model called, whole input saved
+            return {"verdict": "cannot_tell", "how": "judge_off"}
         d = await _jp.rule_detail(sysmsg, usr, "metaphor", context="lane2:metaphor",
                                   tiebreak_url=_TIEBREAK_LANE2)
         v = d.get("verdict")
@@ -1746,7 +1894,9 @@ def _figurative_flags(out: dict, out_fields: tuple = ("notice", "uncertain", "ex
     wonder block below) -- not wired to wonder by this job, since this job's own fixture-tested scope
     is kill criterion #1's notice/uncertain/expect_next register, not wonder's separate D-0282 scope."""
     said = " ".join(str(out.get(k) or "") for k in out_fields).lower()
-    return [m for m in _FIGURATIVE if m in said]
+    # Leading word boundary only (Gemini review 2026-11-21, F-5460): "dance" no longer fires inside
+    # "abundance"/"avoidance", but inflections ("whispers", "embracing") still match as before.
+    return [m for m in _FIGURATIVE if re.search(r"\b" + re.escape(m), said)]
 
 
 # ── Invention-rate check (§5 metric #2, J-0126 — the plan's own pre-registered instrument) ─────────
@@ -2172,7 +2322,7 @@ def _coherence_history(recent: list, budget: int | None = None) -> tuple:
             kept.append(e)
             used += cost
         elif not kept:
-            kept.append(_cut_at_word(e, budget))    # the newest alone is too long: keep its start, whole words
+            kept.append(e)                          # the newest alone is over the budget: keep it WHOLE (J-4961: never cut)
             used = budget
             break
         else:
@@ -2201,6 +2351,50 @@ def _coherence_moved(store: dict, place, standpoint):
         return "same"
     except Exception:
         return None
+
+
+# J-5704 (2026-12-15, F-6628) -- switch `lane2_coherence_move_line`, default OFF. With both seats on falcon3:7b the
+# coherence judge called 73 of 98 ordinary place / standpoint moves incoherent. This wording plus one code-computed line
+# saying whether the observer moved flagged 2 of 98 on the same stored pairs, but caught 14 of 20 planted day/night
+# contradictions on move ticks (production wording: 20 of 20, while flagging most moves anyway). docs/lab/J-5704_data/.
+_COHERENCE_SYSMSG_MOVED = (
+    "You judge whether a NEW observation is PLAUSIBLE given a short RECENT RECORD of observations from the SAME "
+    "observer, close together in time. Each entry (the record and the new observation) is labelled "
+    "[place/standpoint] where known: that is where the observer was. The observer walks around. When the new label "
+    "differs from the latest label in the record, the observer has moved, and different surroundings (other sights, "
+    "sounds, smells, warmth, objects, animals) are EXPECTED there and are NOT a contradiction, even if nothing in "
+    "the record mentions them. Flag it implausible only for something that walking there cannot explain: it flatly "
+    "contradicts the record about what is true everywhere at once (day or night, the weather in the sky), it "
+    "contradicts itself, or it reverses something about the SAME place that does not change that fast. Detail that "
+    "is merely new or missing is NOT a contradiction. Ordinary, gradual change over time is NOT implausible. Output "
+    "ONLY JSON: {\"coherent\": true|false, \"why\": \"<one short clause>\"}")
+
+
+def _coherence_move_line(recent: list, place, standpoint) -> str:
+    """The one line saying whether the observer moved since the latest record that has a notice. "" when either
+    position is unknown (never claims "not moved" for an unknown place). Pure."""
+    prev = next((r for r in reversed(recent) if r.get("notice")), None)
+    if prev is None:
+        return ""
+    a = _place_label(prev.get("place"), prev.get("standpoint")).strip()
+    b = _place_label(place, standpoint).strip()
+    if not a or not b:
+        return ""
+    if a == b:
+        return f"\n\nSINCE THE LATEST RECORD the observer has not moved: still {b}."
+    return f"\n\nSINCE THE LATEST RECORD the observer has moved from {a} to {b}."
+
+
+def _coherence_after_move_wording(sysmsg: str, usr: str, recent: list, place, standpoint) -> tuple:
+    """(system, user) for the coherence judge: unchanged unless `lane2_coherence_move_line` is on. Never raises."""
+    try:
+        from core import flow_switch
+        if not flow_switch.on("lane2_coherence_move_line"):
+            return sysmsg, usr
+        head, sep, tail = usr.partition("\n\nNEW OBSERVATION: ")
+        return _COHERENCE_SYSMSG_MOVED, head + _coherence_move_line(recent, place, standpoint) + sep + tail
+    except Exception:
+        return sysmsg, usr
 
 
 async def _coherence_check(out: dict, store: dict, percepts: dict | None = None) -> dict:
@@ -2239,7 +2433,9 @@ async def _coherence_check(out: dict, store: dict, percepts: dict | None = None)
         # (`_coherence_history`) and then shown oldest-first, instead of being joined oldest-first and cut at 600
         # characters from the NEW end (which hid the newest record on about 46 percent of production ticks).
         if _COHERENCE_NEWEST_FIRST:
-            history, hist_dropped = _coherence_history(recent)
+            # factory flow (whole_text): no entry is dropped to fit; off, the budget is the default as before
+            history, hist_dropped = (_coherence_history(recent, budget=10 ** 9) if _flow_whole_text()
+                                     else _coherence_history(recent))
             hist_cap, obs_cap = _COHERENCE_HISTORY_BUDGET, _COHERENCE_NEW_OBS_CAP
         else:
             history = " / ".join(
@@ -2264,12 +2460,16 @@ async def _coherence_check(out: dict, store: dict, percepts: dict | None = None)
                   "over time is NOT implausible — new detail noticed for the first time is NOT "
                   "implausible. Output ONLY JSON: {\"coherent\": true|false, \"why\": "
                   "\"<one short clause>\"}")
-        usr = f"RECENT RECORD (oldest first): {history[:hist_cap]}\n\nNEW OBSERVATION: {new_obs[:obs_cap]}"
+        usr = (f"RECENT RECORD (oldest first): {_flow_cut(history, hist_cap, 'lane2._coherence_check.history')}"
+               f"\n\nNEW OBSERVATION: {_flow_cut(new_obs, obs_cap, 'lane2._coherence_check.new_obs')}")
+        sysmsg, usr = _coherence_after_move_wording(sysmsg, usr, recent, cur_place, cur_standpoint)   # J-5704, off by default
         # D-0599 (2) (founder, 2026-11-02; J-3209, built 2026-11-06; F-3744/F-2012): the coherence tiebreak is the
         # lane2 gemma4:12b seat (`_TIEBREAK_LANE2`), as for prediction ("held"/"contradicted") and metaphor, not the
         # shared granite TIEBREAK: JUDGE_1 mixtral said coherent 243 of 245 (pegged), so every "incoherent" (13%) was
         # falcon's dissent upheld by granite, the tiebreak D-0298/J-1581 found unfit on the other Lane 2 keys, and
         # incoherent verdicts reproduce on reask only 33% (F-2012). judge_panel's shared TIEBREAK is untouched.
+        if _judge_off_save("lane2_coherence", {"coherent": sysmsg}, usr, out, ("notice",)):
+            return {"verdict": "cannot_tell", "how": "judge_off"}     # D-1433: gated off, whole input saved
         d = await _jp.rule_detail(sysmsg, usr, "coherent", context="lane2:coherence",
                                   tiebreak_url=_TIEBREAK_LANE2)
         v = d.get("verdict")
@@ -2334,9 +2534,9 @@ async def _judge_notice(notice: str, percepts: dict) -> dict:
         notice = (notice or "").strip()
         if not notice:
             return {"verdict": "cannot_tell", "how": "empty"}
-        obs = percept_lines(percepts)[:600]
+        obs = percept_lines(percepts)
         sysmsg = _NOTICE_JUDGE_SYSMSG
-        usr = f"PERCEPT LINES: {obs}\n\nNOTICE: {notice[:300]}"
+        usr = f"PERCEPT LINES: {obs}\n\nNOTICE: {notice}"
         d = await _jp.rule_detail(sysmsg, usr, "contradicts", context="lane2:notice")
         v = d.get("verdict")
         return {"verdict": ("contradiction" if v is True else "consistent" if v is False else "cannot_tell"),
@@ -2364,6 +2564,7 @@ def _notice_checked(notice: str, percepts: dict) -> dict:
         if r.get("verdict") == "contradiction":
             out["n_flags"] = r.get("n_flags", 0)
             out["n_solid"] = r.get("n_solid", 0)
+            out["verdict_solid"] = r.get("verdict_solid")      # J-3774 (checker VERSION 4): without the weak class
             out["flags"] = [{k: v for k, v in f.items() if k in ("kind", "said", "listed", "weak")}
                             for f in (r.get("flags") or [])[:4]]
         return out
@@ -2496,7 +2697,31 @@ def _trivial_prediction_flag(expect_next: str) -> bool:
     # uses to also match "tides" above, just needed here because of that one spelling rule.
     if any(w in said for w in ("clock", "remain", "continu", "still")):
         return True
-    return bool(re.search(r"\bazimuth\b|\d+\.\d+\s*(?:degrees?|°)", said))
+    if re.search(r"\bazimuth\b|\d+\.\d+\s*(?:degrees?|°)", said):
+        return True
+    # J-4582 (F-5344): integer-degree and bare sun-position claims, in a helper (below).
+    return _trivial_sun_claim_flag(said)
+
+
+# J-4582 / F-5344 (2026-11-26): the decimal-degree regex above missed "the sun will be at 17 degrees" and
+# "the sun's position will be within the horizon" -- readings of the sun's current place that cannot
+# really break. Checked against data/lane2_shadow.jsonl: a sentence-level pattern alone also caught
+# held, multi-claim predictions (a bird call plus a sun figure), so the flag fires only when EVERY
+# sentence of the prediction is about the sun; "the sun will reach the horizon" is a real, breakable
+# claim (24 judged broke) and is deliberately NOT matched. COMPARABILITY: this widens
+# `trivial_prediction`, so `trivial_prediction_rate` rows written after the restart that loads this
+# are not like-for-like with earlier rows (the rate will read higher for the same behaviour).
+_SUN_FIGURE_RE = r"\bsun\b[^.!?]{0,60}?\b\d+(?:\.\d+)?\s*(?:degrees?|°)"
+_SUN_POSITION_RE = r"\bsun(?:'s|s)?\s+position\b[^.!?]{0,30}\b(?:at|within|on)\s+the\s+horizon\b"
+
+
+def _trivial_sun_claim_flag(said: str) -> bool:
+    """`said` is the lower-cased prediction. True when it is nothing but a bare sun-figure or
+    sun-position-at-the-horizon claim (every sentence mentions the sun, at least one matches)."""
+    sentences = [x for x in re.split(r"[.!?]+", said or "") if x.strip()]
+    if not sentences or not all(re.search(r"\bsun\b", x) for x in sentences):
+        return False
+    return any(re.search(_SUN_FIGURE_RE, x) or re.search(_SUN_POSITION_RE, x) for x in sentences)
 
 
 # ── Plan-shaped expectations are not predictions (F-1956, J-1394, 2026-09-27) ───────────────────────
@@ -2551,6 +2776,15 @@ _HEARD_STEADY_SOUNDS = (
 )
 
 
+def _surprisal_prior_shadow(expect_next: str):
+    """Shadow-only wrapper (core/lane2_surprisal_prior.py): never raises, never gates. Local import by convention."""
+    try:
+        from core.lane2_surprisal_prior import surprisal_prior_for
+        return surprisal_prior_for(expect_next)
+    except Exception:
+        return None
+
+
 def _heard_steady_sound_flag(expect_next: str, sounds) -> bool:
     """True when `expect_next` predicts a sound from `_HEARD_STEADY_SOUNDS` AND this tick's own percept
     sounds already name it. `sounds` is the tick's `world['sounds']` list (identifiers like 'clock_tick')
@@ -2567,7 +2801,41 @@ def _heard_steady_sound_flag(expect_next: str, sounds) -> bool:
     else:
         heard = str(sounds)
     heard = heard.lower().replace("_", " ")
-    return any(tok in heard and re.search(rx, said) for tok, rx in _HEARD_STEADY_SOUNDS)
+    if any(tok in heard and re.search(rx, said) for tok, rx in _HEARD_STEADY_SOUNDS):
+        return True
+    return _names_heard_sound(said, heard)
+
+
+# D-0715 (travis 2026-11-09, J-3813): the gate above covered only 'clock tick'; 592 of 598 held verdicts naming a
+# sound (J-3210, F-3926) were for a sound ALREADY sounding at prediction time. Generalised: the expectation is
+# audition-shaped (hear/sound/listen/noise/audible) AND names a distinctive word of a sound this tick's own
+# sounds line already lists. Still lexical and conservative: a generic 'a bird's call' names no heard word, so it
+# is stored and judged as before; a sound not in this tick's sounds line can never match (nothing heard, nothing
+# dropped). Known accepted limit (same as the clock gate): 'I will hear the wind drop' is flagged whole.
+_STEADY_AUDITION_RX = r"\b(?:hear|hears|hearing|heard|sound|sounds|listen|listening|noise|noises|audible)\b"
+_STEADY_GENERIC = frozenset((
+    "call", "calls", "cry", "cries", "sound", "sounds", "noise", "an", "a", "the", "on", "in", "of", "and", "at",
+    "by", "from", "with", "to", "drag", "settle", "wingbeats", "wingbeat",
+    "clock"))   # 'clock' is also the horizon word (F-2932); the explicit clock-tick rule above owns that sound
+
+
+def _names_heard_sound(said: str, heard: str) -> bool:
+    """D-0715 helper for `_heard_steady_sound_flag`: see the comment above. Pure, never raises."""
+    import re
+    try:
+        if not re.search(_STEADY_AUDITION_RX, said):
+            return False
+        said_words = {w.rstrip("s") for w in re.findall(r"[a-z]+", said)}
+        for item in heard.split(","):
+            item = re.sub(r"\([^)]*\)", lambda m: " " + m.group(0).strip("()") + " ", item)
+            for w in re.findall(r"[a-z]+", item):
+                if w in _STEADY_GENERIC or len(w) < 4:
+                    continue
+                if w.rstrip("s") in said_words:
+                    return True
+        return False
+    except Exception:
+        return False
 
 
 # ── Judge a prediction only where it was made (F-1958, J-1396, 2026-09-27) ─────────────────────────
@@ -2976,18 +3244,14 @@ async def tick() -> dict | None:
         # J-1709 (F-2331/F-2332) -- the payload text is held in a local (same expression, same evaluation order,
         # same string handed to `_ask`) so the no-output branch below can log exactly what was sent.
         _percept_text = percept_lines(percepts)
+        try:                                 # J-5483 / I-0074: SHADOW log only; the live percept is unchanged
+            from core import lane2_self_sound_shadow as _self_shadow
+            _self_shadow.after_percepts_self_sound(percepts, percept_lines, _LOG.with_name(_self_shadow.LOG_NAME))
+        except Exception:
+            pass
         _hint_text = hint_line(hint)
         # J-3965 / D-0429(b): wonder avoid-list, A/B armed, fail-open (see `wonder_avoid_terms`).
-        _avoid_arm, _avoid_terms, _avoid_text = False, [], ""
-        try:
-            if WONDER_AVOID_LIST:
-                import random as _random
-                _avoid_arm = _random.random() < WONDER_AVOID_ARM_FRAC
-                if _avoid_arm:
-                    _avoid_terms = wonder_avoid_terms(_percept_text, _wonder_recent_rows(), now)
-                    _avoid_text = wonder_avoid_line(_avoid_terms)
-        except Exception:
-            _avoid_arm, _avoid_terms, _avoid_text = False, [], ""
+        _avoid_arm, _avoid_terms, _avoid_text = wonder_avoid_addendum(_percept_text, now)
         _ask_payload = _percept_text + _hint_text + _avoid_text
         gen_task = _ask_with_retry(_ask_payload, _retry_payload(_percept_text, _hint_text + _avoid_text))   # J-2164 / D-0414(b)
         if due_judgeable:
@@ -3008,6 +3272,7 @@ async def tick() -> dict | None:
             out, gen_s, cause = await gen_task
             judged = {"verdict": "none", "how": None}
         _retry_fields = _consume_retry()      # J-2164: retried / retry_variant / retry_cause / retry_gen_s
+        from core import second_look; second_look.record_after_prediction(percepts)   # J-5675 (switch off = nothing); own task, never awaited
 
         # F-1958/J-1396 — `due_resolved` is whichever of `due_judgeable`/`due_expired` actually fired
         # this tick (never both; see the branch above). A `due` that is merely WAITING is deliberately
@@ -3040,6 +3305,8 @@ async def tick() -> dict | None:
                 due_resolved["verdict"] = judged.get("verdict", "cannot_tell")
                 due_resolved["judged_ts"] = round(now, 1)
                 due_resolved["judged_how"] = judged.get("how")
+                if judged.get("broke_guard"):   # J-6045: keep why a `broke` was taken down to `unsettled` (D-1256)
+                    due_resolved["broke_guard"] = judged["broke_guard"]
 
         if not out or not isinstance(out, dict):
             # F-1937/J-1379 — `cause` (see `_ask`'s own docstring: "timeout"/"http"/"parse"/
@@ -3056,7 +3323,8 @@ async def tick() -> dict | None:
             # a gen-failed-but-judged tick stays auditable from lane2_shadow.jsonl alone instead of
             # vanishing from it. Every no-output row with no due prediction in play is unchanged byte
             # for byte: these three keys are added only when `due_resolved` is truthy.
-            detail = {"cause": cause, "elapsed_s": gen_s, "had_percepts": percepts.get("available")}
+            detail = {"cause": cause, "elapsed_s": gen_s, "had_percepts": percepts.get("available"),
+                      "tick_ts": round(now, 1), "hint": _hint_row(hint, now)}   # J-6131 (F-7120): joins to hint_consumed
             # F-2331/F-2332 (J-1709) -- ADDITIVE failure evidence, observability only: `cause` can now also be
             # "empty" (a reply that parsed to `{}`, see `_ask`'s docstring), and for cause empty / parse / timeout
             # the row also carries the payload actually sent plus, for empty / parse, a bounded sample of the raw
@@ -3080,6 +3348,8 @@ async def tick() -> dict | None:
                 detail["prior_contradicted_how"] = judged.get("contradicted_how")
                 detail["prior_contradicted_why"] = judged.get("contradicted_why")
                 detail["prior_judgeability"] = judgeability
+                if judged.get("broke_guard"):
+                    detail["prior_broke_guard"] = judged["broke_guard"]     # J-6045: only when the guard fired
                 # J-3160 (D-0548) -- ADDITIVE: where/how the judged prediction was made, so the cup artefact
                 # test (`cup_artefact_report`) can read a break that landed on a no-output skip row exactly as
                 # it reads one on a tick row. Same names the "tick" row carries.
@@ -3266,8 +3536,8 @@ async def tick() -> dict | None:
                "percept_lines": percept_lines(percepts)[:600],
                "weather": weather, "gain": gain,
                "notice": str(out.get("notice") or "")[:NOTICE_LOG_CAP],
-               "uncertain": str(out.get("uncertain") or "")[:300],
-               "expect_next": str(out.get("expect_next") or "")[:200],
+               "uncertain": str(out.get("uncertain") or ""),
+               "expect_next": str(out.get("expect_next") or ""),
                "horizon": horizon,
                "horizon_overridden": horizon_overridden,  # 2026-08-22 fix — see _correct_horizon
                # F-1934/J-1376 (2026-09-26) — ADDITIVE: which of the branches fired (see
@@ -3326,6 +3596,9 @@ async def tick() -> dict | None:
                # F-1934/J-1376 — the cannot-fail-class flag (§ above `_trivial_prediction_flag`);
                # `status()`'s `trivial_prediction_rate` is the metric of record this job pre-registers.
                "trivial_prediction": trivial_prediction,
+               # 2026-11-21 (tiny_bonsai_tricks_benchmark Phase 4) -- ADDITIVE, SHADOW ONLY: past-outcome held-rate of
+               # the nearest earlier expectations for THIS expect_next (None = no index/any error). Gates nothing.
+               "surprisal_prior": _surprisal_prior_shadow(expect_next_text),
                "grounding": grounding,
                # D-0284 (J-1413) — SHADOW-FIRST only; see the computation above (right before this
                # tick's `rec` is built) for exactly what this compares, why it is scoped the way it
@@ -3369,8 +3642,7 @@ async def tick() -> dict | None:
                # J-0165 — the discrete coupling channel: which hint (if any) reached this tick,
                # so a later read can build §5 metric #5 (nominated-vs-self-found divergence) by
                # comparing hinted ticks against unhinted ones.
-               "hint": ({"tag": hint.get("tag"), "kind": hint.get("kind"), "topic": hint.get("topic"),
-                        "age_s": round(now - float(hint.get("pushed_ts") or now), 1)} if hint else None),
+               "hint": _hint_row(hint, now),
                # D-0285 (2026-09-27) — step 3's own shadow-only requirement: "log which regularities
                # WOULD have been shown to the generator; do not actually surface anything to the
                # prompt yet." Computed above (before this dict existed) from `knowledge_now`, itself
@@ -3386,6 +3658,8 @@ async def tick() -> dict | None:
             rec["prior_judge_retries"] = due_resolved.get("judge_retries")
             if judge_retry_now:
                 rec["prior_judge_err1"], rec["prior_judge_err2"] = judged.get("err1"), judged.get("err2")
+        if due_resolved and judged.get("broke_guard"):
+            rec["prior_broke_guard"] = judged["broke_guard"]     # J-6045: only when the guard fired
         _log(rec)
         # Dosed Coupling Phase 1 (D-0152, 2026-09-05): publish the Witness tuple; Lane 2 stays shadow.
         try:
@@ -3469,6 +3743,9 @@ async def tick() -> dict | None:
                              "topic_asked_today": wonder_repeat["topic_asked_today"],
                              # J-3965: A/B arm marker (False = control arm, or flag off)
                              "avoid_arm": _avoid_arm, "avoid_terms": _avoid_terms})
+                # D-1066 option B / J-5061: flag-gated (default OFF), shadow-only re-ask on a repeat wonder.
+                from core import lane2_wonder_reask as _wr
+                _wr.after_wonder_schedule_reask(percepts, wonder_text, would_ask, would_ask_reason, now)
         except Exception as exc:
             logger.debug("[lane2] wonder block failed (non-fatal): %s", exc)
 
@@ -3476,7 +3753,7 @@ async def tick() -> dict | None:
             # F-1933 (J-1375, 2026-09-26) — ADDITIVE: `standpoint`/`place` so `_coherence_check` can
             # label each record `[place/standpoint]` instead of handing the panel bare notice text
             # blind to whether the observer moved between records (see its own docstring).
-            {"ts": rec["ts"], "notice": rec["notice"][:200], "sources": percepts.get("available"),
+            {"ts": rec["ts"], "notice": rec["notice"], "sources": percepts.get("available"),
              "standpoint": rec.get("standpoint"), "place": rec.get("place")})
         pending = [r for r in store.get("prediction") or [] if r.get("verdict") is None]
         # F-1956/J-1394 (2026-09-27) — ADDITIVE third guard alongside `expect_is_question` above: a

@@ -92,7 +92,9 @@ def prior(script):
 
 
 # ── PART A: _judge_prior alone ─────────────────────────────────────────────────────────────────────────────
-check("A0 shipped default is OFF", lane2.JUDGE_RETRY_ON_TIMEOUT is False and lane2.JUDGE_RETRY_MAX == 1)
+# D-0892 / J-4503: flag shipped ON since 2026-11-26 (commit 2d24f2e6); A1 below tests the OFF path explicitly.
+check("A0 shipped default is ON (D-0892)", lane2.JUDGE_RETRY_ON_TIMEOUT is True and lane2.JUDGE_RETRY_MAX == 1)
+lane2.JUDGE_RETRY_ON_TIMEOUT = False
 
 OLD_CANNOT = {"verdict": "cannot_tell", "how": "unavailable", "why": None,
               "contradicted_how": None, "contradicted_why": None}

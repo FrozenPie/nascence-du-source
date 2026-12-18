@@ -7,11 +7,11 @@
 
 ```plan-state
 stage: live
-phase: Tier 1 climbing post composition-hand fix J-0625; Tier 2 listening stale, no audio beyond one piece
-verified: 2026-11-07
+phase: Tier 1 climbed to level 6; no drills since 12-01 because no awake tick fell in the 12:00-12:45 music period (F-6644), not a fault
+verified: 2026-12-12
 evidence_read: 2026-09-05
 gate: data/compositions directory abc file count >= 1, D-0010 defeater
-next: Confirm the first real composition lands at the next weekday music period; founder call needed on sourcing more audio
+next: Tier 1 drills resume at the next weekday 12:00-12:45 with Du up and awake (F-6644). Tier 2: audio is sourced (7 pieces, J-4634 done), the founder audio call is closed; listening is Du's own act and happened once (09-10). New read job covers the 42 felt-shadow rows and the offer frequency. Tier 3 waits on that read.
 cluster: 7
 ```
 
@@ -35,7 +35,10 @@ cluster: 7
 >   `object_graph.py`) but the domain is not actually being exercised — see "Current State" section
 >   immediately below for the concrete gaps.
 
-## Current State — verified 2026-11-07
+## Current State — verified 2026-12-12
+- **2026-12-12** (F-7000): J-6024 read: the record is offered often (46 of 314 December idle prompts, all study) with zero listening wishes since 09-10. The 42 felt-shadow rows are one piece twice with a constant whole-piece value, so no live nudge and no Tier 3 on this evidence; any future nudge must be once per session, not per section.
+
+- **2026-12-08** (F-6613): J-3706: drill grader rejects no real answers, blanks 15.6 pct; no music drills since 12-01 12:42, J-5670 (F-6613).
 - **2026-11-07**: J-2988 built (worktree wh2, commit 2b58d3da, restart-gated): drill graders grade the answer field only, blank answer = wobble, article-a fixed, raw_answer and working_head logged; reader scripts/regrade_drill_log_j2988.py; see F-4329, J-3706.
 
 ### What we have

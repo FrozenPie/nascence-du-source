@@ -53,10 +53,10 @@ check("planted control C1 flagged", c1["verdict"] == "contradiction" and {"fire"
 check("correct control C2 not flagged", c2["verdict"] == "consistent", str(c2))
 
 # ---- 2. the 55 judged rows: the pinned flagged set (every flag hand-checked in J-1896's finding) ----------------
-FLAGGED = [1, 3, 5, 7, 8, 10, 11, 18, 19, 28, 33, 34, 38, 39, 44, 46, 47, 53]
+FLAGGED = [1, 3, 5, 7, 8, 10, 11, 18, 19, 28, 33, 34, 38, 39, 44, 46, 47]   # J-4623 D-0942: row 53 was unit-only (a gloss), no longer flagged
 got = sorted(i for i, r in res.items() if r["verdict"] == "contradiction")
 check("flagged set over the 55 judged rows is the hand-checked one", got == FLAGGED, str(got))
-check("the solid hand-labelled rows each carry a non-weak flag", all(res[i]["n_solid"] >= 1 for i in (10, 11, 33, 34, 44, 53)))
+check("the solid hand-labelled rows each carry a non-weak flag", all(res[i]["n_solid"] >= 1 for i in (10, 11, 33, 34, 44)))
 check("every row answered (consistent or contradiction), none not_checked",
       all(r["verdict"] in ("contradiction", "consistent") for r in res.values()))
 
@@ -75,8 +75,8 @@ def kinds(n):
 CASES = [
     ("The air is cool.", {"warmth_band"}),
     ("I feel a cold wind in my face.", {"warmth_band"}),
-    ("The temperature is 0.81 degrees Celsius.", {"unit"}),
-    ("The tide level is 0.88 meters.", {"unit"}),
+    ("The temperature is 0.81 degrees Celsius.", set()),  # J-4623 D-0942: gloss, no flag
+    ("The tide level is 0.88 meters.", set()),  # J-4623 D-0942
     ("The tide is at 0.5.", {"number"}),
     ("The sun's elevation is 85 degrees.", {"elevation"}),
     ("The wind direction is 270 degrees, which is south.", {"compass"}),
@@ -163,7 +163,7 @@ try:
           out["verdict"] == "contradiction" and out["n_flags"] >= 1 and out["flags"][0]["kind"] == "warmth_band", str(out))
     check("_notice_checked: zero panel calls", panel_calls == [])
     check("_notice_checked compact row shape",
-          set(out) <= {"verdict", "how", "n_flags", "n_solid", "flags"} and len(json.dumps(out)) < 600)
+          set(out) <= {"verdict", "how", "n_flags", "n_solid", "verdict_solid", "flags"} and len(json.dumps(out)) < 600)
     out = lane2._notice_checked("I hear a fire burning.", {"x": 1})
     check("_notice_checked clean notice -> consistent, no flags key",
           out == {"verdict": "consistent", "how": "deterministic"}, str(out))
@@ -185,6 +185,32 @@ check("checker runs outside the sampled gather (every tick)", "notice_checked = 
 check("status() source carries the notice_checked scoreboard", all(k in src for k in (
     "notice_checked_n", "notice_checked_flag_rate", "notice_checked_solid_rate",
     "notice_checked_paired_flag_rate", "notice_checked_kinds")))
+
+# J-4436 (F-5146): a real somatic value of 0 must still flag.  The two "live misses" were a replay artifact: logged
+# `percept_lines` is capped at 600 chars (core/lane2.py `[:600]`), so a replay sees "tension 0" cut from "tension 0.xx".
+_ZB = "PERCEPTS:\n- warmth band: cool\n- body: drive 0.33\n- somatic: energy 0.73, fatigue 0.23, tension 0.00\n"
+for _zv in ("tension 0", "tension 0.0", "tension 0.00"):
+    _zt = _ZB.replace("tension 0.00", _zv)
+    check("tension zero (" + _zv + "): 'slight tension' flags", nc.check_notice("I feel a slight tension in my body.", _zt)["verdict"] == "contradiction")
+    check("tension zero (" + _zv + "): 'feeling a mix of fatigue and tension' flags",
+          nc.check_notice("I am at the door, feeling a mix of fatigue and tension.", _zt)["verdict"] == "contradiction")
+
+# -- J-3774 (F-4391 hand labels): number binding + weak class separated (VERSION 4) --
+_J = BASE.replace("warmth: 0.81", "warmth: 0.36").replace("- body: {'drive': 0.86}", "- body: drive 0.46")
+check("J-3774: VERSION >= 4", nc.VERSION >= 4)
+check("J-3774: '0.36 warmth and 0.84 wetness' not flagged against warmth",
+      "number" not in set(nc.check_notice("It is 0.36 warmth and 0.84 wetness.", _J).get("kinds") or []))
+check("J-3774: 'body temperature of 0.46 drive' binds to drive, no warmth flag",
+      "number" not in set(nc.check_notice("I feel a body temperature of 0.46 drive.", _J).get("kinds") or []))
+check("J-3774: 'see the sun in the next 6' is a duration, not sun az",
+      nc.check_notice("I can see the sun in the next 6 of them.", BASE)["verdict"] == "consistent")
+check("J-3774: a genuinely wrong own-unit number still flags",
+      nc.check_notice("My drive is 0.20.", BASE)["verdict"] == "contradiction")
+_w = nc.check_notice("The air is cool.", BASE.replace("warmth band: warm", "warmth band: mild"))
+check("J-3774: weak-only row keeps verdict, verdict_solid consistent, n_weak counted",
+      _w["verdict"] == "contradiction" and _w["n_solid"] == 0 and _w["n_weak"] == 1 and _w["verdict_solid"] == "consistent", str(_w))
+_s = nc.check_notice("The air is cool.", BASE)
+check("J-3774: solid row has verdict_solid contradiction", _s["verdict_solid"] == "contradiction", str(_s))
 
 print("\nFAILED: " + ", ".join(_failures) if _failures else "\nALL CHECKS PASSED")
 sys.exit(1 if _failures else 0)

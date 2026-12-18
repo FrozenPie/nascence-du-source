@@ -5,7 +5,7 @@ Deterministic, no model call, no self-judge: it only counts words. Two measures 
 (that is all the model is shown, core/journal.py write_observation):
 
   impulse leak     content words (>= 5 letters) that are in the impulse but NOT in the scene, and that the entry
-                   repeats. Leaked if >= 2 such words ("loose"), reported with the >= 1 rate as well.
+                   repeats. Function words (STOPWORDS, J-4469) never count. Quote the ge2 rate; ge1 is reported but weak.
   ungrounded kinds colour words and animal-kind words that the entry names but the scene does not
                    (the F-3687 "ginger tabby" case).
 
@@ -37,6 +37,22 @@ ANIMALS = {
     "butterfly", "bee", "fly", "horse", "cow", "sheep", "goat", "pig", "squirrel", "otter", "lizard", "frog",
     "tabby", "wolf", "bear", "duck", "swan", "goose", "wren", "finch", "starling", "pigeon", "dove",
 }
+# J-4469 (F-from-J-3680): function words of >= 5 letters are not impulse leaks; counting them made "12/34 ge1" a
+# coincidence floor. Only content words count, and the headline number is the ge2 rate.
+STOPWORDS = {
+    "about", "above", "after", "again", "against", "along", "also", "always", "among", "another", "around", "because",
+    "been", "before", "being", "below", "between", "both", "cannot", "could", "doing", "down", "during", "each",
+    "either", "enough", "even", "ever", "every", "from", "further", "going", "great", "have", "having", "here",
+    "however", "into", "itself", "just", "keep", "know", "less", "like", "little", "might", "more", "most", "much",
+    "must", "myself", "never", "next", "often", "once", "only", "other", "others", "otherwise", "ought", "over",
+    "perhaps", "quite", "rather", "really", "same", "shall", "should", "since", "some", "something", "still",
+    "such", "than", "that", "their", "theirs", "them", "themselves", "then", "there", "these", "they", "thing",
+    "things", "think", "this", "those", "though", "through", "thus", "together", "toward", "towards", "under",
+    "until", "upon", "very", "want", "were", "what", "whatever", "when", "whenever", "where", "whether", "which",
+    "while", "whose", "will", "with", "within", "without", "would", "yourself", "maybe", "nothing", "anything",
+    "everything", "someone", "anyone", "everyone", "toward", "feel", "feels", "felt", "seem", "seems", "seemed",
+    "almost", "already", "across", "behind", "beside", "beyond", "inside", "outside", "onto", "unless", "although",
+}
 _WORD = re.compile(r"[a-z]+")
 
 
@@ -47,7 +63,7 @@ def words(text: str) -> set:
 def leak_words(row: dict) -> list:
     """Words the entry repeats from the impulse that the shown scene does not contain."""
     scene = words((row.get("scene") or "")[:SCENE_SHOWN])
-    imp = {w for w in words(row.get("impulse")) if len(w) >= 5} - scene
+    imp = {w for w in words(row.get("impulse")) if len(w) >= 5 and w not in STOPWORDS} - scene
     return sorted(imp & words(row.get("entry")))
 
 

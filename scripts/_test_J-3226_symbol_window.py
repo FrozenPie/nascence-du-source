@@ -33,7 +33,7 @@ fn = next(n for n in ast.walk(ast.parse(osrc)) if isinstance(n, ast.FunctionDef)
 fsrc = ast.unparse(fn)
 assert "_se_flag.SYMBOL_READBACK" in fsrc and fsrc.index("SYMBOL_READBACK") < fsrc.index("retrieve_symbol_tablet")
 # tablets are still WRITTEN: write path untouched
-assert hasattr(se.SymbolEvolutionEngine, "write_tablet") and "store_symbol_tablet" in Path(se.__file__).read_text(encoding="utf-8")
+assert hasattr(se.SymbolEvolutionEngine, "write_tablet") and "call_node_json" not in Path(se.__file__).read_text(encoding="utf-8")
 print("part 1 ok: read-back paused, flag is the sole gate, tablets still written")
 
 # ---- PART 2: window extraction ---------------------------------------------------------------

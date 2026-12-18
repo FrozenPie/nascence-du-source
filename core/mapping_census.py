@@ -53,7 +53,7 @@ SPACES = ["place", "weather", "fire", "cat_mood", "cat_activity", "cat_location"
 def _project_enabled() -> bool:
     """J-4009 (F-4689): flag-gated stream-projection of rows. Default OFF (legacy whole-row load) until the
     equivalence test (scripts/_test_load_rows_project_J4009.py) is logged; env NASCENCE_CENSUS_PROJECT=1 turns it on."""
-    return os.environ.get("NASCENCE_CENSUS_PROJECT", "0").strip().lower() in ("1", "true", "on", "yes")
+    return os.environ.get("NASCENCE_CENSUS_PROJECT", "1").strip().lower() in ("1", "true", "on", "yes")
 
 
 def _project_row(row: dict) -> dict:

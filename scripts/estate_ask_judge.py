@@ -93,8 +93,13 @@ def _ro(db: Path) -> sqlite3.Connection:
 
 def split_qa(content: str) -> tuple[str, str] | None:
     """'Q: <q>\\nA: <a>[\\nTensions: ...]' -> (q, a). None if not that shape."""
-    if not content or not content.startswith("Q: "):
+    if not content:
         return None
+    if not content.startswith("Q: "):
+        # the authored shape (switch cycle_authorship on): "<label>: <q>\nI answered: <a>" (core/cycle_shape.py)
+        from core import cycle_shape as _cs
+        p = _cs.authored_parts(content)
+        return (p.question, p.answer) if p is not None and p.answer else None
     body = content[3:]
     i = body.find("\nA: ")
     if i < 0:
@@ -123,6 +128,28 @@ def find_reply(db: Path, question: str, ts: float | None) -> dict | None:
                 "SELECT fragment_id, content, timestamp, origin FROM memory_fragments "
                 "WHERE substr(content, 1, ?) = ? ORDER BY timestamp DESC LIMIT 1",
                 (len(prefix), prefix)).fetchall()
+        if not rows:
+            # no old-shape row: look for the authored shape of the same turn (core/cycle_shape.py). The LIKE is a
+            # pre-filter on the opening words; the question itself is matched in Python.
+            from core import cycle_shape as _cs
+            pats = tuple(p for p in _cs.like_patterns() if p != _cs.OLD_LIKE)
+            want = question[:200].strip()
+            if pats and want:
+                clause = "(" + " OR ".join("content LIKE ?" for _ in pats) + ")"
+                if ts is not None:
+                    cur = c.execute(
+                        "SELECT fragment_id, content, timestamp, origin FROM memory_fragments "
+                        f"WHERE {clause} AND timestamp >= ? AND timestamp <= ? ORDER BY timestamp",
+                        (*pats, ts - 5.0, ts + REPLY_WINDOW_S))
+                else:
+                    cur = c.execute(
+                        "SELECT fragment_id, content, timestamp, origin FROM memory_fragments "
+                        f"WHERE {clause} ORDER BY timestamp DESC", pats)
+                for cand in cur:
+                    p = _cs.authored_parts(cand["content"])
+                    if p is not None and p.question.startswith(want):
+                        rows = [cand]
+                        break
     if not rows:
         return None
     r = rows[0]
@@ -239,10 +266,12 @@ async def judge_replies(db: Path, out: Path, limit: int | None, since: float | N
     from core import identity_estate_ask as iea
     from core import identity_projection as _ip
     done = _done_keys(out)
+    from core import cycle_shape as _cs
+    _clause, _pats = _cs.like_clause("content")          # old "Q: " rows and the authored shape
     with _ro(db) as c:
-        q = ("SELECT fragment_id, content, timestamp FROM memory_fragments WHERE substr(content,1,3)='Q: ' "
+        q = (f"SELECT fragment_id, content, timestamp FROM memory_fragments WHERE {_clause} "
              + ("AND timestamp >= ? " if since else "") + "ORDER BY timestamp DESC")
-        rows = c.execute(q, ((since,) if since else ())).fetchall()
+        rows = c.execute(q, (*_pats, *((since,) if since else ()))).fetchall()
     n, judged = 0, 0
     for r in rows:
         if limit is not None and n >= limit:

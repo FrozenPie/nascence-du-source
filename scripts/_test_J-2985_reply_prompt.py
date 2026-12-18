@@ -27,6 +27,8 @@ import core  # noqa: E402,F401  (core BEFORE lab_env / anything else)
 assert Path(core.__file__).resolve().parent.parent == ROOT, core.__file__
 from nodes import inner_monologue_node as imn  # noqa: E402
 from core import peers  # noqa: E402
+from core import flow_switch, letter_voice  # noqa: E402
+flow_switch.on = lambda name: False   # J-6122: the wording checked here is the switch-off voice
 
 FAILS = []
 BS = chr(92)   # one literal backslash, spelled out so no editor or shell layer can halve it
@@ -48,7 +50,7 @@ check("[1] exactly one _rsys assignment", len(rs), 1)
 
 # [1]
 for pk, per in peers.PERSONAS.items():
-    rsys = eval(compile(ast.Expression(rs[0].value), "<rsys>", "eval"), {"_nm": per["name"]})
+    rsys = eval(compile(ast.Expression(rs[0].value), "<rsys>", "eval"), {"_nm": per["name"], "_voice": letter_voice})
     low = rsys.lower()
     for bad in ("breeze", "gust", "sea air", "retire it", "stock formula", "arrived like"):
         check(f"[1] {pk}: no named image/formula {bad!r}", bad in low, False)
@@ -64,9 +66,10 @@ check("[2] cap holds the longest letter seen (3189)", imn._REPLY_LETTER_CAP >= 3
 check("[2] max tokens constant", imn._REPLY_MAX_TOKENS, 700)
 call = src[src.index("_rd = await call_node_json(self.conscious_urls, _rsys,"):]
 call = call[:call.index("_reply = ")]
-check("[2] call uses the cap", "_last[:_REPLY_LETTER_CAP]" in call and "[:1200]" not in call, True)
+# Re-pin: the slice became _flow_cut (factory flow C-091), which hands the letter back whole under `whole_text`.
+check("[2] call uses the cap", 'self._flow_cut(_last, _REPLY_LETTER_CAP, "im.reply.their_letter")' in call and "[:1200]" not in call, True)
 check("[2] call uses max tokens const", "max_tokens=_REPLY_MAX_TOKENS" in call, True)
-check("[2] user prompt names the friend", "+ _nm + \"'s letter to you:" in call and "His letter" not in call, True)
+check("[2] user prompt names the friend", "+ _peers.letter_heading(_pk, _lr)" in call and "His letter" not in call, True)
 
 # [3]
 c = imn._clean_reply_letter
@@ -94,10 +97,10 @@ tail = tail[:tail.index("# Writing FIRST to a friend")]
 check("[4] reply cleaned at the call site", '_reply = _clean_reply_letter((_rd or {}).get("letter", ""))' in src, True)
 check("[4] record_reply gets the cleaned _reply", "_peers.record_reply(_pk, _reply" in tail, True)   # J-3025: now also route="reply"
 # J-4052 re-pin: J-3656 raised the stored-fragment cap 1300 -> _STORED_LETTER_CAP (3600); the shape is otherwise the same.
-check("[4] fragment shape untouched", 'f"(my letter to {_nm}) " + _reply[:_STORED_LETTER_CAP], layer="episodic",' in tail
+check("[4] fragment shape untouched", 'f"(my letter to {_nm}) " + self._flow_cut(_reply, _STORED_LETTER_CAP, "im.reply.stored"), layer="episodic",' in tail
       and "relevance=0.75, importance=0.8" in tail, True)
-check("[4] J-3184 real-present block present", '_rpresent += "What was on your mind just now' in src, True)
-check("[4] write-first prompt untouched", "Share the \"\n                                 \"thing that moved you to write" in src, True)
+check("[4] J-3184 real-present block present", '_rpresent += _voice.say("on_mind")' in src, True)
+check("[4] write-first prompt untouched", "Share the thing that moved you to write" in letter_voice.say("write_first_system", name="Ada"), True)
 mc = (ROOT / "core" / "model_client.py").read_text(encoding="utf-8")
 check("[4] model_client untouched (no _clean_reply_letter there)", "_clean_reply_letter" in mc, False)
 

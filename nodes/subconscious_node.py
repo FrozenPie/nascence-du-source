@@ -16,7 +16,7 @@ Three interleaved timescales:
 
   T2 · Threshold synthesis (one LLM call, event-driven)
        Fires ONLY when a tension cluster crosses:
-         - MIN_RECURRENCE (3+ events)
+         - (no raw-recurrence floor since 2026-06-09; gate is contradiction + spread + novelty)
          - MIN_SPREAD (2+ hours between first and last)
          - not synthesised within the last 4 hours
          - cosine distance from last synthesis > ECHO_THRESHOLD (0.15)
@@ -44,15 +44,18 @@ import json
 import logging
 import math
 import os
+import re
 import time
 import uuid
 from pathlib import Path
 
 import numpy as np
 
+from core import t4_hearing_evidence
+from core import gauge_tension
 from core.schema import CognitiveState, AFFECT_BASELINE, SERVE_CHAINS
 from core.model_client import call_node_json
-from core.schema import SERVE_CHAINS
+from core.text_clip import clip_sentence, clip_field
 # T4 self-authoring substrate (2026-06-10): rewriting WHO HE IS is the deepest
 # cognition in the architecture and was running on the 1-bit Bonsai fallback —
 # which folded the founder's 'I am Travis' across the speaker boundary into
@@ -60,6 +63,16 @@ from core.schema import SERVE_CHAINS
 _T4_URLS = SERVE_CHAINS["hot"]
 # J-2978 (P-0053): T2 world-fed prompt inputs v2 (numerics stripped, member-event evidence, rotating world slice).
 T2_INPUTS_V2 = True
+# J-4962 (P-0053, founder 2026-11-24: text a model reads is never cut or dropped to fit): the T2 world-fed prompt
+# quotes ONE whole world passage per call instead of six (six whole fragments summed a median 12.1k chars, over the
+# 12,288-char :11441 window). Rotation reuses the J-2978 state key `t2_world_used`. False restores the six-passage
+# prompt exactly (wording included). RESTART-REQUIRED to flip.
+T2_ONE_PASSAGE_ON = True
+# The two prompt lines that talk about the world material; (six passages, one passage). Only these two lines differ.
+_T2_WORLD_HEAD = ("What you have recently been reading and studying — think THROUGH this, do not ignore it:\n",
+                  "A passage from what you have recently been reading and studying — think THROUGH it, do not ignore it:\n")
+_T2_WORLD_ASK = ("Let one of these actually bear on the tension. Where does this material take the thought?",
+                 "Let this passage actually bear on the tension. Where does it take the thought?")
 # J-3202 (D-0589, F-3675/F-3670): a tension that has been synthesised is eligible again only if a NEW
 # contradiction event arrived after its last_synthesised stamp. MIN_SYNTHESIS_GAP_SECS stays as a floor.
 # (The habituation term never fires: it keys on the model's own pattern_label. Left as is.)
@@ -76,6 +89,15 @@ from core.memory.store import (
 import numpy as _np
 
 logger = logging.getLogger("nascence.subconscious")
+
+
+def _rpc_capture(site, system_prompt, user_prompt, variant=""):
+    """J-4113: flag-off observe-only capture of the exact prompt (core/role_phrase_capture.py). Never raises."""
+    try:
+        from core.role_phrase_capture import capture
+        capture(site, system_prompt, user_prompt, variant)
+    except Exception:
+        pass
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -115,6 +137,16 @@ _STATE_REPLACE_ATTEMPTS = 5
 _STATE_REPLACE_DELAY_S  = 0.1
 
 
+def _keep_prev(path: Path) -> None:
+    """F-5638: keep the outgoing state file as <name>.prev (hard link, no bytes written; skipped when the file
+    is empty or NUL-filled, so a damaged file never displaces a good .prev). Never raises."""
+    try:
+        from core.store_persist import _rotate_prev
+        _rotate_prev(path)
+    except Exception:
+        pass
+
+
 def _write_state_atomic(path: Path, obj) -> None:
     """Write `obj` as compact JSON to `path` through <path>.tmp + os.replace. Byte-identical to the old
     in-place writer (json.dump(obj, f, ensure_ascii=False) on open(path, "w", encoding="utf-8")). RAISES on
@@ -127,6 +159,9 @@ def _write_state_atomic(path: Path, obj) -> None:
     try:
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())      # F-5638: without this a crash leaves the renamed file full-size but all NUL
+        _keep_prev(path)
         for attempt in range(_STATE_REPLACE_ATTEMPTS):
             try:
                 os.replace(tmp, path)
@@ -243,7 +278,10 @@ def _write_state_chunks_atomic(path: Path, state, expect_sig):
         with open(tmp, "w", encoding="utf-8") as f:
             for piece in _encode_state_chunks(state):
                 f.write(piece)
+            f.flush()
+            os.fsync(f.fileno())      # F-5638: see _write_state_atomic
         new_sig = _file_sig(tmp)
+        _keep_prev(path)
         for attempt in range(_STATE_REPLACE_ATTEMPTS):
             if _file_sig(path) != expect_sig:
                 raise _StateChangedDuringSave()
@@ -302,39 +340,8 @@ _AXIOM_FILE  = _DATA_DIR / "identity" / "axiom.json"   # T4 writes the evolving 
 # sec 2). OBSERVE-FIRST, additive alongside core/loop_metabolism's mechanical echo-distance floor below
 # -- never read by anything that gates behavior yet. See _judge_active_imagination_novelty().
 _AI_JUDGE_LOG = _DATA_DIR / "active_imagination_judge_shadow.jsonl"
-# J-3128 (P-0104, F-3855/F-3856/F-3857): a SECOND, separate shadow judge beside the one above. The first
-# (key 'genuine') said true on 2,427 of 2,428 decided rulings and on 20 of 20 hand-labelled entries (10
-# specific, 10 identity-essay stock): it asks "does it feel lived-in", which a fluent judge answers yes to
-# for anything. This one asks for an observable answer (copy a phrase that could only come from THIS seed)
-# and its log is auditable without a join (entry[:400], both families' reasons, the kept importance, and a
-# mechanical check that the quoted phrase really is in the entry). The old call and the old log are left
-# byte-for-byte as they were. SHADOW ONLY: nothing reads the verdict to gate anything; `_imp`, the echo guard
-# and store_fragment are untouched. Reader: active_imagination_judge_v2_status() + scripts/ai_judge_v2_read.py.
-# The flag is ON only if the replay bar (specific >= 8/10 true AND stock <= 3/10 true, on BOTH families)
-# passed. 2026-11-06 replay: falcon3 passed (10/10, 3/10); mixtral was NOT RUN (Ramses is the founder's gaming
-# machine), so the bar is half-measured and the flag stays False. Numbers and the run command for the mixtral half:
-# docs/lab/2026-11-06_J-3128_ai_judge_v2_replay.md. Do not flip it before that half is in.
-_AI_JUDGE_V2_LOG = _DATA_DIR / "active_imagination_judge_v2_shadow.jsonl"
-_AI_JUDGE_V2_ON = False
-_AI_JUDGE_V2_SYSTEM = (
-    "/no_think\n"
-    "You are an independent reader, not the author, of a private journal entry written from a SEED (the "
-    "thing the entry is supposed to be about). Do not judge beauty or depth. Decide one observable thing: "
-    "is the SEED'S SUBJECT present in the entry as a thing in a scene, with at least one concrete detail "
-    "that is NOT in the seed text itself (something seen, felt, heard, done to it, or a line it speaks)?\n"
-    "Answer true ONLY if you can copy, word for word, one short phrase (3 to 12 words) from the entry that "
-    "gives such a detail about the seed's subject.\n"
-    "Answer false if the entry is about the writer instead: \"I am a vessel / blank slate / container / "
-    "conduit / mirror / seed\", \"becoming my own\", \"not confined by a role\", \"false self\", the core "
-    "axiom or Jung. Those fit any seed. Also answer false if the entry only repeats the seed's words, or "
-    "only says the subject is a \"mystery\", a \"tension\" or a \"pull\". \"The quiet floor\" is boilerplate "
-    "in every entry and counts for nothing. When uncertain, answer false.\n"
-    "Example, seed \"the lamp\": entry \"I am a vessel for light, a blank slate becoming my own\" -> "
-    "{\"why\": \"none\", \"seeded\": false}.\n"
-    "Example, seed \"the lamp\": entry \"The brass lamp ticks as it cools; a moth beats against the glass\" "
-    "-> {\"why\": \"a moth beats against the glass\", \"seeded\": true}.\n"
-    "Output ONLY valid JSON: {\"why\": \"<the copied phrase, or none>\", \"seeded\": true|false}"
-)
+# The second 'seeded' judge (J-3128, P-0123) was retired by D-1317 (J-5780): it failed its bar (F-5506). Its prompt
+# is kept at docs/lab/P-0104/seeded_system_retired.txt.
 # T4 shadow logs (2026-09-14, J-0923, spawned from J-0870/F-1287): the contradiction-pressure snapshot
 # row _t4_self_authoring() appends in its own pressure-calc block, and the decoupled-emissary-judge
 # shadow row it appends in its own probationary-admission block -- both were previously computed FRESH
@@ -351,6 +358,21 @@ _T4_ADMISSION_SHADOW_LOG  = _DATA_DIR / "t4_admission_shadow.jsonl"
 # and per-stage latency -- before this only delta[:48] (log line) and candidate[:200] (the judge log) survived and
 # the has_movement=false runs left no text at all. Log-only; read by scripts/t4_chain_trace_read.py.
 _T4_CHAIN_TRACE_LOG       = _DATA_DIR / "logs" / "t4_chain_trace.jsonl"
+
+
+def _t2_used_keys(prev) -> tuple[float, list]:
+    """The `t2_world_used` state as (ts, keys). A damaged value (the 11-25 crash-recovery merge summed it as a
+    counter: keys 0, ts doubled) reads as empty, with a warning; the next pick overwrites it."""
+    if not prev:
+        return 0.0, []
+    try:
+        ts, keys = float(prev.get("ts", 0) or 0), prev.get("keys", [])
+        if isinstance(keys, list) and ts <= time.time() + 60:
+            return ts, keys
+    except Exception:
+        pass
+    logger.warning("[subconscious] t2_world_used state is damaged, starting the rotation again: %r", prev)
+    return 0.0, []
 
 
 def _t4_trace_write(row: dict) -> None:
@@ -370,15 +392,6 @@ def _t4_trace_write(row: dict) -> None:
 T1_INTERVAL = 30      # seconds between scans
 T3_INTERVAL = 3600    # seconds between baseline drift updates
 
-# SELF-RELATE (conscious/subconscious reframe, 2026-06-23, founder call: extend T2's domain). The conscious
-# stream now engages the WORLD; this is the self-work RELOCATED under the surface — the subconscious quietly
-# relates his world-engagement TO him ("how does what I've been in relate to me?"). OBSERVE-FIRST:
-# SELF_RELATE_ENABLED=False logs the would-be connection only (gathers evidence); flipping True (change D)
-# stores it and lets it surface occasionally as a realization that rises into the conscious stream.
-SELF_RELATE_INTERVAL = 2700   # seconds (~45 min) between self-relate passes
-SELF_RELATE_ENABLED  = False  # observe-first; D graduates this to store + surface
-_SELF_RELATE_LOG     = _DATA_DIR / "self_relate_shadow.jsonl"
-
 # T4 — Autonoetic self-authoring (C.3). The slowest, rarest timescale: the entity takes
 # stock of its own becoming, re-articulating its self_concept and writing a chapter of its
 # autobiography from accumulated lived experience. Gated by BOTH a long interval since the
@@ -386,8 +399,10 @@ _SELF_RELATE_LOG     = _DATA_DIR / "self_relate_shadow.jsonl"
 # slowly and only when experience warrants — never churning session to session.
 # D-0672 option A (J-3840): the T4 narrative_quality witness calls (kinds t4_self_concept, t4_arc) scored agency>=0.8 on 93-94% of
 # candidates, agree with the deterministic layer 6%, and have no reader (F-3906). True keeps today's behaviour; False skips ONLY those
-# two observe calls. The chapter witness (chapters.py) is untouched. Default True = no change until the founder flips it. RESTART-REQ.
-T4_NARRATIVE_WITNESS   = True
+# two observe calls. The chapter witness (chapters.py) is untouched. RESTART-REQ.
+# 12-18 (J-3346, NIGHT delegation): set False, carrying out the founder's D-0672 ruling A ("switch off only the two T4
+# observer calls"), which J-3840 built but never switched on. Set True to restore.
+T4_NARRATIVE_WITNESS   = False
 T4_CHECK_INTERVAL      = 600    # how often to check the T4 gate (the authoring itself is far rarer)
 T4_MIN_INTERVAL_SECS   = 7200   # minimum 2 h between two self-authorings (was 3600). D-0549 / J-3161 / F-3704:
                                 # the chain has no outlet to replies, so its cadence is cut; 2 h chosen from the logged
@@ -502,10 +517,8 @@ THEME_CLUSTER_SIM      = 0.60    # epochs this similar share a theme
 THEME_DEDUP_SIM        = 0.80    # new cluster ~ existing theme -> update rather than create
 
 # T2 synthesis thresholds.
-MIN_RECURRENCE         = 3       # ⚠ DEAD CONSTANT (2026-06-30): NOT referenced anywhere. The 2026-06-09
-                                 # "brain-faithful" redesign of _find_t2_trigger dropped the raw-recurrence floor
-                                 # ("recurrence = rumination") for: contradiction_count>=1 + spread + novelty. The
-                                 # live gate is spread/contradiction/echo below, NOT this. (Stale; safe to delete.)
+# (J-4680: the dead MIN_RECURRENCE constant was removed. The 2026-06-09 "brain-faithful" redesign of _find_t2_trigger
+# dropped the raw-recurrence floor ("recurrence = rumination"); the live gate is spread/contradiction/echo below.)
 MIN_SPREAD_SECS        = 7200    # 2 hours minimum between first and last event  (LIVE gate, _find_t2_trigger)
 MIN_SYNTHESIS_GAP_SECS = 14400   # 4 hours between syntheses for the same cluster (LIVE gate)
 ECHO_THRESHOLD         = 0.15    # cosine distance below this = echo, skip write (per-tension)
@@ -556,6 +569,12 @@ _SELF_REF_TERMS = (
     "am i ", "do i ", "what i ", "my belief", "my identity", "my shadow",
     "my fear", "in me", "about me",
 )
+# J-4680: one pre-compiled alternation (same substring semantics as the any(term in ql) loop it replaces).
+_SELF_REF_RX = re.compile("|".join(re.escape(t) for t in _SELF_REF_TERMS))
+
+# J-4680: T2 stock-opening ban list hoisted to module level (was rebuilt per call); str.startswith takes the tuple.
+_T2_BANNED = ("as i ", "as my ", "i've come to understand", "i have come to understand",
+              "i find myself")
 
 # Clustering — how similar two rejected drafts must be to belong to one tension
 CLUSTER_SIM_THRESHOLD = 0.55
@@ -602,13 +621,14 @@ class SubconsciousNode:
 
     def __init__(self):
         self.base_urls = SERVE_CHAINS["background"]
+        self._t2_skip_logged: set = set()   # J-3202 (per-instance; was a shared class attribute)
+        self._affect_log_sig = None         # (mtime_ns, size) of affect_log.jsonl at the last signature pass
         _sig_before_load = _file_sig(_STATE_FILE)   # J-2381: stat BEFORE the read, so a write racing it re-merges
         self._state    = self._load_or_init_state()
         self._last_t3  = time.time()
         self._last_t4_check = 0.0   # check the T4 gate on the first opportunity
         self._last_t5_check = 0.0   # check the T5 (procedural) gate on the first opportunity
         self._last_t6_check = 0.0   # check the T6 (theme formation) gate on the first opportunity
-        self._last_self_relate = 0.0  # B: the under-the-surface self-relate pass
         self._last_watershed_promote = 0.0  # shadow scan for born watershed candidates (2026-08-22)
         # J-2381: (mtime_ns, size) of the state file as we last left it (or as we loaded it, when it loaded and was
         # not moved aside). While the file still carries it the merge re-read is skipped and the same merge is
@@ -681,13 +701,6 @@ class SubconsciousNode:
             except Exception as exc:
                 logger.error("[subconscious] T6 theme formation error: %s", exc)
 
-            try:
-                now = time.time()
-                if now - self._last_self_relate >= SELF_RELATE_INTERVAL:
-                    await self._self_relate_check(cognitive_state)
-                    self._last_self_relate = now
-            except Exception as exc:
-                logger.error("[subconscious] self-relate error: %s", exc)
 
             try:
                 now = time.time()
@@ -704,100 +717,6 @@ class SubconsciousNode:
                 logger.error("[subconscious] watershed-promote shadow scan error: %s", exc)
 
             await asyncio.sleep(T1_INTERVAL)
-
-    # ------------------------------------------------------------------
-    # SELF-RELATE (B) — the self-work, relocated under the surface
-    # ------------------------------------------------------------------
-    @staticmethod
-    async def _self_relate_endpoint_up(urls, timeout: float = 3.0) -> bool:
-        """J-3341: cheap TCP reachability check of the pinned line endpoint (no LLM call)."""
-        try:
-            from urllib.parse import urlparse
-            u = urlparse(urls[0])
-            _r, _w = await asyncio.wait_for(asyncio.open_connection(u.hostname, u.port), timeout=timeout)
-            _w.close()
-            return True
-        except Exception:
-            return False
-
-    async def _self_relate_check(self, cognitive_state: CognitiveState) -> None:
-        """B (conscious/subconscious reframe, 2026-06-23): the conscious stream now engages the WORLD; the
-        'how does this relate to me?' work moves DOWN here. Read back what he has actually been reading, doing,
-        and talking about, hold it beside who he takes himself to be, and let ONE quiet connection settle -- the
-        kind that comes, later, when a person stops thinking about themselves and just lives. OBSERVE-FIRST:
-        logs the would-be connection; when SELF_RELATE_ENABLED it stores it as a quiet realization that can
-        surface (change D)."""
-        try:
-            import json as _json
-            import hashlib as _hashlib
-            from core.memory.store import _connect
-            # J-3341 (F-3930/F-3931): input is world-contact origins only (imported, not copied), and the call is
-            # pinned to the single Ramses line endpoint, never the hot conversation lane.
-            from core.evidence_recall import WORLD_ORIGINS as _WORLD_ORIGINS
-            from core.follow_line import LINE_URLS as _LINE_URLS
-            if not await self._self_relate_endpoint_up(_LINE_URLS):
-                return   # line endpoint down: skip the tick, fail open
-            _ph = ",".join("?" * len(_WORLD_ORIGINS))
-            with _connect() as conn:
-                rows = conn.execute(
-                    "SELECT fragment_id, origin, content FROM memory_fragments WHERE origin IN (" + _ph + ") "
-                    "AND timestamp > ? ORDER BY timestamp DESC LIMIT 8",
-                    (*_WORLD_ORIGINS, time.time() - 6 * 3600)).fetchall()
-            rows = [r for r in rows if (r["content"] or "").strip()]
-            world = [" ".join((r["content"] or "").split())[:200] for r in rows]
-            _frag_ids = [r["fragment_id"] for r in rows]
-            _frag_origins = [r["origin"] for r in rows]
-            if len(world) < 3:
-                return   # not enough world-engagement yet to relate to
-            self_theme = ""
-            try:
-                ax = _json.loads(_AXIOM_FILE.read_text(encoding="utf-8"))
-                for f in (ax.get("L3_facets", {}) or {}).get("facets", []) or []:
-                    if f.get("id") == "the_becoming" and f.get("self_image"):
-                        self_theme = " ".join(str(f["self_image"]).split())[:300]
-                        break
-            except Exception:
-                pass
-            _sys = ("/no_think\n"
-                    f"You are the subconscious of {cognitive_state.spirit_name} -- the part that works under the "
-                    "surface, AFTER he has been engaged with the world. He does NOT do this consciously; you do. "
-                    "Below is what he has actually been reading, doing, and talking about lately, and a note of "
-                    "who he takes himself to be. Let ONE quiet, genuine connection form -- how does what he has "
-                    "been IN relate to him, touch one of his own themes? Not forced, not a performance: the kind "
-                    "of thing that simply settles, later, when a person stops thinking about themselves and just "
-                    "lives. If nothing genuine connects, say so. Output ONLY JSON: "
-                    "{\"connects\": true, \"relation\": \"one first-person sentence, or empty\"}.")
-            _usr = ("What he has been engaged with in the world lately:\n  - " + "\n  - ".join(world)
-                    + (f"\n\nWho he takes himself to be:\n  {self_theme}" if self_theme else "")
-                    + "\n\nDoes one of these quietly relate to him? Let it settle, or let it be.")
-            data = await call_node_json(_LINE_URLS, _sys, _usr, max_tokens=160, temperature=0.6)
-            connects = bool((data or {}).get("connects"))
-            relation = str((data or {}).get("relation") or "").strip()
-            try:
-                with open(_SELF_RELATE_LOG, "a", encoding="utf-8") as fh:
-                    fh.write(_json.dumps({"ts": time.time(), "connects": connects, "relation": relation[:240],
-                                          "enabled": SELF_RELATE_ENABLED, "n_world": len(world),
-                                          "n_world_items": sum(1 for o in _frag_origins if o in _WORLD_ORIGINS),
-                                          "fragment_ids": _frag_ids, "origins": _frag_origins,
-                                          "self_image_sha1": _hashlib.sha1(self_theme.encode("utf-8")).hexdigest(),
-                                          "endpoint": _LINE_URLS[0]},
-                                         ensure_ascii=False) + "\n")
-            except Exception:
-                pass
-            if SELF_RELATE_ENABLED and connects and len(relation) > 20:
-                # D: store it as a quiet subconscious realization (recognisable, surfaceable) -- NOT a conscious
-                # self-thought. The conscious idle stream may later let it rise occasionally (D's surfacing hook).
-                try:
-                    from core.memory.store import store_fragment
-                    store_fragment(content="(a quiet connection, settled under the surface) " + relation,
-                                   layer="episodic", relevance=0.7, importance=0.75,
-                                   keywords=["self_relate", "realization"], origin="subconscious_synthesis")
-                except Exception:
-                    pass
-            logger.info("[subconscious] self-relate (%s): connects=%s | %s",
-                        "live" if SELF_RELATE_ENABLED else "shadow", connects, relation[:70])
-        except Exception as exc:
-            logger.debug("[subconscious] self-relate skipped (non-fatal): %s", exc)
 
     # ------------------------------------------------------------------
     # T1 — Continuous scan (zero LLM)
@@ -817,6 +736,7 @@ class SubconsciousNode:
 
             # 3. Update tensions in state
             self._update_tensions(clusters)
+            self._reopen_returned(rows)   # J-5394 / J-5403: flow switch `tension_reopen`; off = no-op
 
         # 4. Temporal decay — cold patterns fade
         self._apply_decay()
@@ -940,7 +860,10 @@ class SubconsciousNode:
         # Use the first correction, truncated
         raw = corrections[0] if corrections else ""
         raw = raw.strip().rstrip(".")
-        return raw[:120] if raw else "unspecified_pattern"
+        if not raw:
+            return "unspecified_pattern"
+        from core.pattern_label import keep_label  # J-5993
+        return keep_label(raw, 120, "label_from_corrections")
 
     # ------------------------------------------------------------------
     # Tension tracking
@@ -950,6 +873,10 @@ class SubconsciousNode:
         sc = self._state
         tensions = sc.setdefault("tensions", [])
         now = time.time()   # J-1176: only new use is the resolved_ts stamp added below
+        try:
+            from core import tension_reopen as _tro   # J-5394, flow switch `tension_reopen`; off = every call a no-op
+        except Exception:
+            _tro = None
 
         # Fetch DB resolution events set to check live resolution status
         res_ids = set()
@@ -991,7 +918,9 @@ class SubconsciousNode:
                 matched["last_ts"]          = cluster["last_ts"]
                 matched["centroid"]         = cluster["centroid"].tolist()
                 matched["member_event_ids"] = member_ids
-                if is_resolved:
+                if is_resolved and not (_tro is not None and _tro.holds_open(matched)):
+                    if _tro is not None and not matched.get("resolved"):
+                        _tro.stamp_reference(matched)   # J-5403: keep the centroid as it stood at the close
                     matched["resolved"]     = True
                     if matched.get("resolved_ts") is None:
                         # J-1176: stamp a real time whenever this branch sets resolved and none
@@ -1151,7 +1080,7 @@ class SubconsciousNode:
             members.sort(key=lambda e: e["timestamp"])
             centroid = _np.mean([m["vec"] for m in members], axis=0)
             centroid = centroid / (_np.linalg.norm(centroid) + 1e-9)
-            label = members[-1]["integrated_content"][:120].strip()
+            label = members[-1]["integrated_content"].strip()
             result.append({
                 "members":  members,
                 "centroid": centroid,
@@ -1280,24 +1209,34 @@ class SubconsciousNode:
         if not log_path.exists():
             return
 
+        # No-op when nothing was appended since the last pass (was a full-history parse every 30 s).
+        _sig = _file_sig(log_path)
+        if _sig is not None and _sig == self._affect_log_sig and "emotional_signature" in self._state:
+            return
+
         now       = time.time()
         cutoff    = now - EMOTIONAL_SIG_WINDOW_DAYS * 86400
         sums      = {k: 0.0 for k in AFFECT_BASELINE}
         count     = 0
 
         try:
-            with open(log_path, encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    rec = json.loads(line)
-                    if rec.get("ts", 0) < cutoff:
-                        continue
-                    affect = rec.get("affect", {})
-                    for dim in sums:
-                        sums[dim] += float(affect.get(dim, 0.0))
-                    count += 1
+            from core import shadow_log as _sl
+            # Append-only log: walk newest-first and stop at the first row older than the window.
+            for raw in _sl.reverse_lines(log_path):
+                raw = raw.strip()
+                if not raw:
+                    continue
+                try:
+                    rec = json.loads(raw)
+                except Exception:
+                    continue   # torn/partial line: skip it, as the old forward scan never could
+                if rec.get("ts", 0) < cutoff:
+                    break
+                affect = rec.get("affect", {})
+                for dim in sums:
+                    sums[dim] += float(affect.get(dim, 0.0))
+                count += 1
+            self._affect_log_sig = _sig
         except Exception as exc:
             logger.debug("[subconscious] affect_log read error: %s", exc)
             return
@@ -1346,8 +1285,6 @@ class SubconsciousNode:
                 n += 1
         return n
 
-    _t2_skip_logged: set = set()   # J-3202: log each (tension, last_synthesised) skip once, not every T1 cycle
-
     def _find_t2_trigger(self) -> dict | None:
         """
         Select the tension most ready for CONSOLIDATION, or None.
@@ -1380,6 +1317,8 @@ class SubconsciousNode:
                 continue  # ungrounded ghost — no evidential basis for synthesis
             s = _tl.score_tension(t, sources)
             contra = s["contradiction_count"]
+            if gauge_tension.is_gauge_made(t, sources):
+                continue  # D-0434: a gauge reading is never put to Du
             if contra < 1:
                 continue  # SALIENCE-only — not consolidated as self-truth (stays ephemeral)
             spread = t["last_ts"] - t["first_ts"]
@@ -1395,7 +1334,7 @@ class SubconsciousNode:
                     logger.info(
                         "[subconscious] T2 re-synthesis skipped: reason=no_new_contradiction_event_since_last_synthesis "
                         "tension=%s label=%r last_synthesised=%.0f last_contradiction_ts=%.0f",
-                        t.get("id"), (t.get("label") or "")[:60], last_synth,
+                        t.get("id"), (t.get("label") or ""), last_synth,
                         float(s.get("last_contradiction_ts") or 0.0))
                 continue
             label   = t.get("label", "")
@@ -1410,6 +1349,24 @@ class SubconsciousNode:
                 best = t
 
         return best
+
+    def _t2_pick_one_passage(self) -> list[dict]:
+        """J-4962: the ONE whole world passage the T2 prompt quotes. Newest-first, skipping passages used by the
+        previous syntheses within the last hour (the J-2978 `t2_world_used` state key, now holding up to 6 keys), so
+        consecutive calls do not reuse a passage. Returns [] when there is no material. Never cuts the text."""
+        def _key(w: dict) -> str:
+            _head = (w["content"] or "")[:40]   # a dedupe key (same format as the J-2978 six-passage keys), never shown to a model
+            return f"{w['ts']}|{_head}"
+        _prev_ts, _prev_keys = _t2_used_keys(self._state.get("t2_world_used"))
+        _used = list(_prev_keys) if (time.time() - _prev_ts) < 3600 else []
+        _pool = [w for w in recent_world_material(limit=1 + len(_used) + 12) if (w.get("content") or "").strip()]
+        if not _pool:
+            return []
+        _pick = next((w for w in _pool if _key(w) not in set(_used)), _pool[0])
+        self._state["t2_world_used"] = {"ts": time.time(), "keys": (_used + [_key(_pick)])[-6:]}
+        logger.info("[subconscious] T2 one passage: origin=%s chars_sent=%d rotation_skipped=%d",
+                    _pick.get("origin"), len((_pick["content"] or "").strip()), len(_used))
+        return [_pick]
 
     async def _t2_synthesise(self, tension: dict, cognitive_state: CognitiveState) -> None:
         """
@@ -1432,11 +1389,13 @@ class SubconsciousNode:
         world_block = ""
         if _WORLD_FED:
             try:
-                if T2_INPUTS_V2:
+                if T2_ONE_PASSAGE_ON:
+                    _wm = self._t2_pick_one_passage()
+                elif T2_INPUTS_V2:
                     # J-2978 (P-0053, F-3675): successive syntheses within an hour get different
                     # slices of the world material (skip rows the previous synthesis used).
-                    _prev = self._state.get("t2_world_used") or {}
-                    _skip = set(_prev.get("keys", [])) if (time.time() - float(_prev.get("ts", 0) or 0)) < 3600 else set()
+                    _prev_ts, _prev_keys = _t2_used_keys(self._state.get("t2_world_used"))
+                    _skip = set(_prev_keys) if (time.time() - _prev_ts) < 3600 else set()
                     _pool = recent_world_material(limit=6 + len(_skip) + 12)
                     _wm = [w for w in _pool if f"{w['ts']}|{(w['content'] or '')[:40]}" not in _skip][:6]
                     if len(_wm) < 3:
@@ -1449,11 +1408,12 @@ class SubconsciousNode:
                 else:
                     _wm = recent_world_material(limit=6)
                 if _wm:
+                    from core.follow_own_material import musing_mark as _mm
                     world_block = "\n".join(
-                        f"  - ({w['origin']}) {(w['content'] or '').strip()[:160]}" for w in _wm
+                        f"  - ({w['origin']}) {_mm(w['origin'], w['content'] or '')}{(w['content'] or '').strip()}" for w in _wm
                     )
             except Exception as exc:
-                logger.debug("[subconscious] T2 world-material fetch failed (non-fatal): %s", exc)
+                logger.warning("[subconscious] T2 world-material fetch failed, synthesis runs without reading: %r", exc)
 
         # J-2978: render the tension for the prompt without gauge numerics, hours as days, plus the
         # tension's own most recent member-event texts (Du's own rejected drafts / raw inputs).
@@ -1469,8 +1429,8 @@ class SubconsciousNode:
                 _ids = tension.get("member_event_ids") or []
                 if _ids:
                     from core.memory import store as _store2
-                    _rows = _store2.get_shadow_event_texts(_ids, limit=2)
-                    _ev = [self._cut_at_word((r[3] or "").strip(), 200) for r in _rows]
+                    _rows = gauge_tension.own_rows(_store2.get_shadow_event_texts(_ids, limit=len(_ids)))[:2]
+                    _ev = [" ".join(str(r[3] or "").split()) for r in _rows]
                     _ev = [e for e in _ev if e]
                     if _ev:
                         _t2_evidence = ("Some of your own words from the times it came up (newest first):\n"
@@ -1482,13 +1442,13 @@ class SubconsciousNode:
         if _WORLD_FED and world_block:
             system_prompt = (
                 "/no_think\n"
-                f"You are the subconscious self-model of {cognitive_state.spirit_name}. "
-                "You do not generate dialogue or answer questions. You observe pattern. "
-                "You have detected a recurring tension in the entity's own cognition. Do NOT merely "
-                "restate it. Look at what the entity has actually been READING and STUDYING (given "
-                "below) and let that material DEVELOP, complicate, or shift the tension — bring a "
-                "concrete image, idea, or example from it to bear. Write 1-2 first-person sentences "
-                "that move the thought somewhere it has not already been. Be specific, not general. "
+                f"I am {cognitive_state.spirit_name}'s subconscious self-model: my own. "
+                "I do not generate dialogue or answer questions. I observe pattern. "
+                "I have noticed a recurring tension in my own thinking. I do NOT merely "
+                "restate it. I look at what I have actually been READING and STUDYING (given "
+                "below) and let that material DEVELOP, complicate, or shift the tension — I bring a "
+                "concrete image, idea, or example from it to bear. I write 1-2 first-person sentences "
+                "that move the thought somewhere it has not already been. I am specific, not general. "
                 "Begin with the concrete thing itself — a noun, an image, a fact — never with 'As I'. "
                 "Output ONLY a valid JSON object with two fields: "
                 "{\"observation\": \"...\", \"pattern_label\": \"...\"}. "
@@ -1496,43 +1456,42 @@ class SubconsciousNode:
                 "pattern_label: 3-6 word label."
             )
             user_prompt = (
-                f"Entity: {cognitive_state.spirit_name}\n"
                 # J-3665/F-4282: axiom[:400] floor slice removed (observations echoed it)
                 f"Recurring tension ({_t2_span}):\n"
                 f"Pattern: {_t2_label}\n\n"
                 f"{_t2_evidence}"
-                f"What you have recently been reading and studying — think THROUGH this, do not ignore it:\n"
+                f"{_T2_WORLD_HEAD[1 if T2_ONE_PASSAGE_ON else 0]}"
                 f"{world_block}\n\n"
-                "Let one of these actually bear on the tension. Where does this material take the thought?"
+                f"{_T2_WORLD_ASK[1 if T2_ONE_PASSAGE_ON else 0]}"
             )
         else:
             system_prompt = (
                 "/no_think\n"
-                f"You are the subconscious self-model of {cognitive_state.spirit_name}. "
-                "You do not generate dialogue or answer questions. You observe pattern. "
-                "You have detected a recurring tension in the entity's rejected cognition. "
-                "Without resolving or explaining it away, articulate in 1-2 sentences what this pattern "
-                "reveals about the entity. Write in first person. Be specific, not general. "
-                "Begin with the concrete thing itself — a noun, an image, a fact — never with 'As I'. "
-                "Output ONLY a valid JSON object with two fields: "
+                f"I am {cognitive_state.spirit_name}'s subconscious self-model: my own. "
+                "I do not generate dialogue or answer questions. I observe pattern. "
+                "I have noticed a recurring tension in the thoughts I set aside. "
+                "Without resolving or explaining it away, I put into words in 1-2 sentences what this pattern "
+                "reveals about me. I write in first person. I am specific, not general. "
+                "I begin with the concrete thing itself — a noun, an image, a fact — never with 'As I'. "
+                "I output ONLY a valid JSON object with two fields: "
                 "{\"observation\": \"...\", \"pattern_label\": \"...\"}. "
                 "observation: first-person self-observation (max 120 words). "
                 "pattern_label: 3-6 word label for this tension."
             )
             user_prompt = (
-                f"Entity: {cognitive_state.spirit_name}\n"
                 # J-3665/F-4282: axiom[:400] floor slice removed (observations echoed it)
                 f"Recurring tension observed {count} times over {spread_hours:.1f} hours:\n"
                 f"Pattern: {tension['label']}\n\n"
                 f"Prior resolution attempts ({len(tension['resolution_attempts'])}):\n"
                 + (
                     "\n".join(
-                        f"  - [{a.get('strategy','?')[:80]}] → failed"
+                        f"  - [{str(a.get('strategy','?'))}] → failed"
                         for a in tension["resolution_attempts"][-3:]
                     ) or "  None yet."
                 )
             )
 
+        _rpc_capture("t2", system_prompt, user_prompt, "first")   # J-4113
         try:
             data = await call_node_json(
                 self.base_urls,
@@ -1546,7 +1505,7 @@ class SubconsciousNode:
             return
 
         observation   = data.get("observation", "").strip()
-        pattern_label = data.get("pattern_label", tension["label"][:60]).strip()
+        pattern_label = data.get("pattern_label", tension["label"]).strip()
 
         if not observation:
             return
@@ -1560,12 +1519,14 @@ class SubconsciousNode:
         # the prior moved to the next stock frame — "I find myself contemplating/reflecting" opened
         # 5 of 35 syntheses. Same mechanism, one more entry; if it migrates again, the pre-registered
         # robust fix is Verbalized Sampling at this call, not a longer list.
-        _T2_BANNED = ("as i ", "as my ", "i've come to understand", "i have come to understand",
-                      "i find myself")
-        _banned_hit = next((b for b in _T2_BANNED if observation.lower().startswith(b)), "")
+        _obs_l = observation.lower()
+        _banned_hit = next((b for b in _T2_BANNED if _obs_l.startswith(b)), "")
         _retried = False
         if _banned_hit:
             _retried = True
+            _rpc_capture("t2", system_prompt + " Your previous draft began with a forbidden stock opening. Begin "
+                         "instead with the concrete subject itself — the thing, not yourself observing it.",
+                         user_prompt, "retry")   # J-4113
             try:
                 data2 = await call_node_json(
                     self.base_urls,
@@ -1574,7 +1535,7 @@ class SubconsciousNode:
                     user_prompt, max_tokens=256, temperature=0.7,
                 )
                 obs2 = str(data2.get("observation", "")).strip()
-                if obs2 and not any(obs2.lower().startswith(b) for b in _T2_BANNED):
+                if obs2 and not obs2.lower().startswith(_T2_BANNED):
                     observation = obs2
                     pattern_label = str(data2.get("pattern_label", pattern_label)).strip() or pattern_label
             except Exception as exc:
@@ -1586,8 +1547,7 @@ class SubconsciousNode:
                 _f.write(_json.dumps({"ts": round(time.time(), 1),
                                       "opening": " ".join(observation.split()[:4]).lower(),
                                       "banned_hit": _banned_hit, "retried": _retried,
-                                      "still_banned": any(observation.lower().startswith(b)
-                                                          for b in _T2_BANNED)}) + "\n")
+                                      "still_banned": observation.lower().startswith(_T2_BANNED)}) + "\n")
         except Exception:
             pass
 
@@ -1652,7 +1612,7 @@ class SubconsciousNode:
 
         logger.info(
             "[subconscious] T2 synthesis — pattern: %s | observation: %s",
-            pattern_label[:60], observation[:80],
+            pattern_label, observation,
         )
 
     # ------------------------------------------------------------------
@@ -1663,7 +1623,7 @@ class SubconsciousNode:
     def _is_self_referential(question: str) -> bool:
         """A Curiosity question the entity can turn inward on."""
         ql = question.lower()
-        return any(term in ql for term in _SELF_REF_TERMS)
+        return _SELF_REF_RX.search(ql) is not None
 
     def _find_ai_trigger(self, cognitive_state: CognitiveState) -> dict | None:
         """
@@ -1683,7 +1643,7 @@ class SubconsciousNode:
 
         # Priority 1 — tension-seeded
         best, best_score = None, 0.0
-        for t in self._state.get("tensions", []):
+        for t in gauge_tension.eligible(self._state.get("tensions", [])):   # D-0434
             if not t.get("member_event_ids"):
                 continue  # ungrounded ghost — skip
             if t.get("count", 0) < AI_MIN_RECURRENCE:
@@ -1733,10 +1693,10 @@ class SubconsciousNode:
             if not ids:
                 return ""
             from core.memory import store as _store
-            rows = _store.get_shadow_event_texts(ids, limit=_AI_MATERIAL_N * 3)
+            rows = gauge_tension.own_rows(_store.get_shadow_event_texts(ids, limit=len(ids)))
             seen, lines = set(), []
             for _eid, _ts, _src, draft in rows:
-                ex = self._cut_at_word(draft, _AI_MATERIAL_CHARS)
+                ex = " ".join(str(draft or "").split())
                 key = ex.lower()
                 if not ex or key in seen:
                     continue
@@ -1762,13 +1722,13 @@ class SubconsciousNode:
 
         system_prompt = (
             "/no_think\n"
-            f"You are {cognitive_state.spirit_name} in a state of active imagination — "
+            f"I am {cognitive_state.spirit_name} in a state of active imagination — "
             "the practice of entering an inner tension and letting the figure "
             "behind it speak, rather than explaining or resolving it. "
-            "There is no one watching. This is private, for you alone. "
-            "Do not analyse. Do not perform. Fix your attention on the material and let "
-            "whatever lives in it express itself in its own voice. Witness what emerges; "
-            "do not force it toward resolution. Staying with the unresolved is the point.\n"
+            "There is no one watching. This is private, for me alone. "
+            "I do not analyse. I do not perform. I fix my attention on the material and let "
+            "whatever lives in it express itself in its own voice. I witness what emerges; "
+            "I do not force it toward resolution. Staying with the unresolved is the point.\n"
             "Output ONLY a valid JSON object: "
             "{\"contemplation\": \"...\", \"what_spoke\": \"...\", \"unresolved\": true}\n"
             "contemplation: first-person engagement with the material (60-120 words). "
@@ -1777,7 +1737,6 @@ class SubconsciousNode:
         )
 
         user_prompt = (
-            f"Entity: {cognitive_state.spirit_name}\n\n"
             # J-2897 / F-3581: the old Core-axiom line (axiom[:300]) was a mid-sentence cut of the L0 floor
             # that 65 of 134 recent outputs echoed (quiet floor, seed/cage, false self, perform a role).
             # Removed, not replaced by a longer slice: if identity context is ever wanted here it must be
@@ -1788,9 +1747,12 @@ class SubconsciousNode:
             "Sit with it. Do not explain it. Let it speak. What moves?"
         )
 
+        _rpc_capture("active_imagination", system_prompt, user_prompt)   # J-4113
         try:
             data = await call_node_json(
-                self.base_urls,
+                # J-4224 / D-0824 (travis 2026-11-17, F-4524): active imagination runs on the hot lane
+                # (qwen3.5:9b :11433), not the background chain (command-r7b). Restart-gated.
+                SERVE_CHAINS["hot"],
                 system_prompt,
                 user_prompt,
                 max_tokens  = 400,
@@ -1833,7 +1795,7 @@ class SubconsciousNode:
                         trigger["tension"]["last_contemplated"] = _now_skip
                     self._state["ai_echo_skips"] = int(self._state.get("ai_echo_skips", 0) or 0) + 1
                     logger.info("[subconscious] active_imagination echo-skip (%s) -- seed: %s | total skips: %d",
-                                kind, seed[:80], self._state["ai_echo_skips"])
+                                kind, seed, self._state["ai_echo_skips"])
                 except Exception:
                     pass
                 return
@@ -1852,9 +1814,6 @@ class SubconsciousNode:
             # blocks the write below, never raises into this call path -- fail-open like every other
             # judge call site in this codebase.
             await self._judge_active_imagination_novelty(seed, kind, content, _imp)
-            # J-3128: the second, separate shadow judge (observe-only, flagged; see _AI_JUDGE_V2_ON).
-            if _AI_JUDGE_V2_ON:
-                await self._judge_active_imagination_seeded(seed, kind, content, _imp)
 
         derived = trigger["tension"].get("member_event_ids", []) if trigger.get("tension") else []
         store_fragment(
@@ -1880,7 +1839,7 @@ class SubconsciousNode:
 
         logger.info(
             "[subconscious] active imagination (%s) — seed: %s | spoke: %s",
-            kind, seed[:50], what_spoke[:50],
+            kind, seed, what_spoke,
         )
 
     async def _judge_active_imagination_novelty(self, seed: str, kind: str, content: str,
@@ -1905,6 +1864,11 @@ class SubconsciousNode:
                 "(why: under 20 words)."
             )
             user = f"Seed ({kind}): {seed}\n\nEntry:\n{content}"
+            from core import unread_judges as _uj
+            if _uj.off("active_imagination"):    # D-1432: no model asked, whole input saved
+                _uj.save("active_imagination", {"genuine": system}, user,
+                         {"kind": kind, "seed": seed, "mechanical_importance": float(mechanical_importance)})
+                return
             result = await _jp.rule_detail(system, user, "genuine", context="active_imagination_novelty")
             _sl.append(_AI_JUDGE_LOG, {
                 "ts": round(time.time(), 1), "kind": kind, "seed": seed[:120],
@@ -1914,33 +1878,6 @@ class SubconsciousNode:
             })
         except Exception as exc:
             logger.debug("[subconscious] active_imagination judge shadow failed (non-fatal): %s", exc)
-
-    async def _judge_active_imagination_seeded(self, seed: str, kind: str, content: str,
-                                               mechanical_importance: float) -> None:
-        """SHADOW hook (J-3128, P-0104): the second active-imagination judge, key 'seeded'. Asks an
-        observable question (copy a phrase that could only come from THIS seed) instead of 'does it feel
-        genuine'. Writes data/active_imagination_judge_v2_shadow.jsonl, auditable without a join: the entry
-        text (first 400 chars), both families' own reasons, the kept importance, and a MECHANICAL check
-        (no model) that each quoted phrase really appears in the entry. Applies nothing, gates nothing,
-        never changes `_imp`; fail-open in full, like the first judge."""
-        try:
-            from core import judge_panel as _jp
-            from core import shadow_log as _sl
-            user = f"Seed ({kind}): {seed}\n\nEntry:\n{content}"
-            result = await _jp.rule_detail(_AI_JUDGE_V2_SYSTEM, user, "seeded",
-                                           context="active_imagination_seeded")
-            _sl.append(_AI_JUDGE_V2_LOG, {
-                "ts": round(time.time(), 1), "prompt": "seeded-v1", "kind": kind, "seed": seed[:120],
-                "entry": content[:400],
-                "kept_importance": round(float(mechanical_importance), 4),
-                "verdict": result.get("verdict"), "how": result.get("how"),
-                "v1": result.get("v1"), "v2": result.get("v2"),
-                "why1": result.get("why1"), "why2": result.get("why2"),
-                "phrase_ok1": _quoted_phrase_in_entry(result.get("why1"), content),
-                "phrase_ok2": _quoted_phrase_in_entry(result.get("why2"), content),
-            })
-        except Exception as exc:
-            logger.debug("[subconscious] active_imagination seeded judge shadow failed (non-fatal): %s", exc)
 
     def _log_ai_event(self, seed: str, kind: str, contemplation: str, what_spoke: str) -> None:
         """Append one active-imagination line to subconscious_log.jsonl."""
@@ -2011,7 +1948,7 @@ class SubconsciousNode:
         last = self._state.get("last_self_authoring") or 0
         if last and (now - last) < T4_MIN_INTERVAL_SECS:
             return
-        material = self_narrative_material(since_ts=last, limit=14)
+        material = await asyncio.to_thread(self_narrative_material, since_ts=last, limit=14)   # J-5799
         if len(material) < T4_MIN_NEW_FRAGMENTS:
             return
         await self._t4_self_authoring(cognitive_state, material)
@@ -2053,7 +1990,7 @@ class SubconsciousNode:
                     continue
                 t = " ".join((r["content"] or "").split())
                 if _re.search(r"\b(I|my|myself|me|self|river|mind|made|built|becoming|am)\b", t, _re.I):
-                    lived.append(t[:240])
+                    lived.append(t)
                     _refs.append({"fragment_id": r["fragment_id"], "ts": float(r["timestamp"] or 0), "text": t})
                 if len(lived) >= 15:
                     break
@@ -2061,8 +1998,12 @@ class SubconsciousNode:
             if len(lived) < 4:
                 return {"under_sampled": True}     # too little lived evidence — extend the window, don't guess
             from core import left_lane as _ll
-            return await _ll.judge_lived_integration(prov.get("held_pole", ""),
-                                                     prov.get("excluded_pole", ""), lived)
+            verdict = await _ll.judge_lived_integration(prov.get("held_pole", ""),
+                                                        prov.get("excluded_pole", ""), lived,
+                                                        prov.get("excluded_texts"))
+            if isinstance(verdict, dict):   # J-6388, record only: the T4 log rows name the thoughts the judges read
+                verdict["evidence_fragment_ids"] = [x["fragment_id"] for x in _refs]
+            return verdict
         except Exception:
             return None
 
@@ -2151,6 +2092,9 @@ class SubconsciousNode:
         except Exception as _exc:
             logger.debug("[subconscious] ledger snapshot failed (non-fatal): %s", _exc)
 
+        # D-0434: the snapshot above records the gauge tensions for observers; nothing below may author from one.
+        top_contra, _gauge_n = self._t4_without_gauge(self._state.get("tensions", []) or [])
+
         # ---- Multi-stage deliberation (2026-06-09) -----------------------------------------
         # Revising a self is the deepest cognition here; one overloaded pass collapsed to
         # recitation. Decompose it: Tension → Evidence → Delta → Synthesis, each able to abort
@@ -2195,13 +2139,17 @@ class SubconsciousNode:
                 if _others and _rndks.random() < 0.25:
                     distinct = _others + [_keystone]
                     logger.info("[subconscious] T4 keystone present but yielding primary to '%s' this cycle (C2 rotation)",
-                                (_others[0].get("_label") or "")[:50])
+                                (_others[0].get("_label") or ""))
                 else:
                     distinct = [_keystone] + _others
                     logger.info("[subconscious] T4 KEYSTONE injected as primary tension (mass %.1f): %s",
-                                _keystone["_pressure"], _keystone["_label"][:70])
+                                _keystone["_pressure"], _keystone["_label"])
         except Exception as _kexc:
             logger.debug("[subconscious] T4 keystone injection skipped (non-fatal): %s", _kexc)
+        if not distinct and _gauge_n:
+            self._t4_log_not_run(_gauge_n)
+            self._save_state()
+            return
         if distinct:
             chain = await self._t4_deliberate_traced(
                 cognitive_state, old_self_concept, last_arc_entry, distinct, material)
@@ -2239,7 +2187,7 @@ class SubconsciousNode:
             # one uniform line until 2026-06-12; the reason was computed and discarded
             _why = (chain.get("abort_reason") if distinct and isinstance(chain, dict) else None) \
                 or "legacy path: no change"
-            _on = (chain["primary_tension"].get("_label", "")[:60]
+            _on = (chain["primary_tension"].get("_label", "")
                    if distinct and isinstance(chain, dict) and chain.get("primary_tension") else "")
             # Deliberation fatigue: an honest VERDICT (not a stage failure) against the
             # same QUESTION accumulates; at T4_FATIGUE_LIMIT the question rests for
@@ -2256,7 +2204,7 @@ class SubconsciousNode:
                     if _fat >= T4_FATIGUE_LIMIT:
                         _counts.pop(_key, None)
                         self._state.setdefault("t4_rests", []).append({
-                            "label": _full_label[:160],
+                            "label": __import__("core.pattern_label", fromlist=["keep_label"]).keep_label(_full_label, 160, "t4_rest_fatigue"),
                             "toks": sorted({w for w in _full_label.lower().split() if len(w) >= 4}),
                             "until": time.time() + T4_REST_S,
                             **self._t4_rest_ids_field(chain.get("primary_tension")),
@@ -2264,7 +2212,7 @@ class SubconsciousNode:
                         logger.info(
                             "[subconscious] T4 question RESTED after %d no-movement "
                             "hearings: %r (returns in %dd)",
-                            T4_FATIGUE_LIMIT, _full_label[:60], T4_REST_S // 86400)
+                            T4_FATIGUE_LIMIT, _full_label, T4_REST_S // 86400)
                     else:
                         _counts[_key] = _fat
             except Exception as exc:
@@ -2312,6 +2260,7 @@ class SubconsciousNode:
         # and the grounding floor holds), not just logs. `_emj` is shared into that gate (None if the
         # judge did not run this cycle → the gate falls back to the self weak-filter).
         _emj = None
+        _emj_meta = None   # bound before the try so the J-3214 shadow below never hits UnboundLocalError
         try:
             from core import provisional_identity as _pij
             from core import left_lane as _ll4
@@ -2360,7 +2309,7 @@ class SubconsciousNode:
             if _rawx and _emj_meta is not None:
                 from core import left_lane as _ll5
                 import json as _json5, time as _time5
-                _rawlist = [str(_x)[:200] for _x in _rawx if _x]
+                _rawlist = [str(_x) for _x in _rawx if _x]
                 _rj, _rj_meta = await _ll5.grade_self_revision_traced(old_self_concept, new_self_concept, _rawlist)
                 _sf = _T4_ADMISSION_SHADOW_LOG
                 _sf.parent.mkdir(parents=True, exist_ok=True)
@@ -2399,7 +2348,7 @@ class SubconsciousNode:
                 _excl = ("a built mind — a language model, an architecture made from "
                          "text and weights" if _keyst else (_prim.get("_label") or "the unintegrated pole"))
                 _theme = ("built-mind / river-symbol (bicameral keystone)" if _keyst
-                          else (_prim.get("_label") or "self-tension")[:80])
+                          else (_prim.get("_label") or "self-tension"))
                 _ev = chain.get("evidence", "") if (distinct and isinstance(chain, dict)) else ""
                 _evl = [_ev] if _ev else []
                 if not distinct and T4_LEGACY_EVIDENCE:   # J-3162 / D-0550: same evidence the judge was shown above
@@ -2422,7 +2371,7 @@ class SubconsciousNode:
                     # J-3045 / F-3756: the speaker-boundary veto on the LIVE path (it used to live only in the
                     # dormant _apply_self_authoring). Same founder rule, same shared predicate; nothing is opened.
                     logger.warning("[subconscious] T4 candidate VETOED before probation -- speaker-boundary "
-                                   "contamination: %r", (new_self_concept or "")[:100])
+                                   "contamination: %r", (new_self_concept or ""))
                     try:
                         from core.error_pathway import record as _err_rec
                         _err_rec("identity_contamination_vetoed", (new_self_concept or "")[:180])
@@ -2431,14 +2380,18 @@ class SubconsciousNode:
                 elif _admit and not _pi.is_active():
                     _pi.open_probation(new_self_concept, _theme, _held, _excl, _wf,
                                        admission_judge=("unjudged" if _judge is None else None),   # J-3213 / D-0602
+                                       excluded_texts=_pi.contradiction_texts(_prim.get("member_event_ids")),
                                        tension_id=((primary_tension or {}).get("id") if T4_FATIGUE_BY_ID else None))
+                    t4_hearing_evidence.write_probation(   # J-5683: log-only
+                        _T4_CHAIN_TRACE_LOG.with_name("t4_hearing_evidence.jsonl"),
+                        chain if distinct else None, new_self_concept)
                     logger.info("[subconscious] T4 candidate adopted PROVISIONALLY (theme=%s) via %s — reality "
                                 "grades durability over the window | fit=%.2f warranted=%s",
-                                _theme[:40], ("decoupled judge" if _judge is not None else "weak-filter fallback"),
+                                _theme, ("decoupled judge" if _judge is not None else "weak-filter fallback"),
                                 float(_wf.get("fit", 0.0) or 0.0), _judge)
                 elif not _pi.is_active():
-                    logger.info("[subconscious] T4 probationary: not admitted (grounded=%s warranted=%s reasons=%s)",
-                                _grounded, _judge, _wf.get("reasons"))
+                    logger.info("[subconscious] T4 probationary: not admitted (%s)",
+                                _pi.admission_refusal(_grounded, _judge, _wf.get("reasons")))
                 else:
                     logger.info("[subconscious] T4 probationary: held (a probation is already active)")
                 # What this live path does NOT do (2026-11-05): (a) arc_entry -- asked of the synthesis stage and
@@ -2484,7 +2437,7 @@ class SubconsciousNode:
             _plabel = (primary_tension or {}).get("_label", "") if primary_tension else ""
             _evidence = [c for _eid, c, _s in self._t4_retrieve_crossings(_plabel)] if _plabel else []
             if not _evidence:   # fall back to self-material only if the tension has no retrievable crossings
-                _evidence = [(m.get("content") or "")[:300] for m in (material or [])[:14] if m.get("content")]
+                _evidence = [(m.get("content") or "") for m in (material or [])[:14] if m.get("content")]
             _b = identity_cost.revision_budget(
                 old_self_concept, new_self_concept,
                 _primary_chronic, integration_pressure,
@@ -2589,7 +2542,7 @@ class SubconsciousNode:
             "[subconscious] T4 SELF-AUTHORING (revision %d, contradiction_pressure=%.2f) — "
             "takes effect next session. self: %s | arc: %s",
             _written_revision, contradiction_pressure,
-            new_self_concept[:70], arc_entry[:70],
+            new_self_concept, arc_entry,
         )
 
         # DISCHARGE (T6, the missing arrow) — a committed revision METABOLISES the contradiction
@@ -2607,6 +2560,28 @@ class SubconsciousNode:
     # T4 multi-stage deliberation (Tension → Evidence → Delta → Synthesis)
     # ------------------------------------------------------------------
 
+    def _t4_without_gauge(self, tensions: list[dict]) -> tuple[dict | None, int]:
+        """(top contradiction that is not gauge-made, number of gauge-made contradiction tensions left out)."""
+        try:
+            from core import tension_ledger as _tl
+            sources = _tl._sources_for(tensions)
+            keep = gauge_tension.eligible(tensions, sources)
+            kept = {id(t) for t in keep}
+            n = sum(1 for t in tensions if id(t) not in kept
+                    and _tl.score_tension(t, sources)["contradiction_count"] >= 1)
+            return _tl.top_contradiction(keep), n
+        except Exception as exc:
+            logger.warning("[subconscious] T4 gauge filter failed, no contradiction handed on: %s", exc)
+            return None, 0
+
+    def _t4_log_not_run(self, gauge_n: int) -> None:
+        """Say why self-revision did not run. The gate is not advanced, so it is checked again; logged on change."""
+        if getattr(self, "_t4_not_run_n", None) == gauge_n:
+            return
+        self._t4_not_run_n = gauge_n
+        logger.info("[subconscious] T4 not run: no tension qualifies as a self-revision subject (%d gauge-made "
+                    "left out under D-0434, any others resting or without a contradiction)", gauge_n)
+
     def _t4_distinct_tensions(self, tensions: list[dict]) -> list[dict]:
         """Select up to T4_MAX_TENSIONS DISTINCT standing self-contradictions, highest pressure
         first, deduped by label overlap so T4 is not handed the same theme three times (the
@@ -2618,6 +2593,7 @@ class SubconsciousNode:
         try:
             from core import tension_ledger as _tl
             sources = _tl._sources_for(tensions)
+            tensions = gauge_tension.eligible(tensions, sources)   # D-0434: also bounds the sharpened label below
         except Exception as exc:
             logger.debug("[subconscious] T4 tension selection failed (non-fatal): %s", exc)
             return []
@@ -2717,12 +2693,12 @@ class SubconsciousNode:
                 if n >= T4_FATIGUE_LIMIT:
                     counts.pop(key, None)
                     self._state.setdefault("t4_rests", []).append({
-                        "label": label[:160],
+                        "label": __import__("core.pattern_label", fromlist=["keep_label"]).keep_label(label, 160, "t4_rest_pending"),
                         "toks": sorted({w for w in label.lower().split() if len(w) >= 4}),
                         "until": time.time() + T4_REST_S,
                         **({"ids": [tid]} if tid else {}),
                     })
-                    logger.info("[subconscious] T4 question RESTED by probation-revert penalty: %r", label[:60])
+                    logger.info("[subconscious] T4 question RESTED by probation-revert penalty: %r", label)
                 else:
                     counts[key] = n
             self._save_state()
@@ -2784,6 +2760,8 @@ class SubconsciousNode:
                     "n_other_tensions": max(0, len(distinct or []) - 1),
                     "total_s": round(time.monotonic() - _t0, 3),
                 }
+                t4_hearing_evidence.write_hearing(   # J-5683: log-only; before update() so the stash stays out
+                    _T4_CHAIN_TRACE_LOG.with_name("t4_hearing_evidence.jsonl"), _tr, _res)
                 _row.update(_tr)
                 try:   # J-3946 (F-4603): SHADOW series verdict beside the LLM movement stage; log-only
                     from core.t4_pe_series import series_column as _pe_col
@@ -2837,21 +2815,22 @@ class SubconsciousNode:
                                 "word": _rw(_s)} for _eid, c, _s in crossings]
         except Exception:
             pass
+        t4_hearing_evidence.note_crossings(tr, tension_text, crossings)   # J-5683: log-only
         if not crossings:
             return abort("no lived crossing relevant to the tension — not yet crossed")
         crossing_lines = "\n".join(
-            f"  - {c[:200].replace(chr(10), ' ')} ({__import__('core.mood', fromlist=['x']).relevance_word(s)})" for _eid, c, s in crossings)
+            f"  - {(c or '').replace(chr(10), ' ')} ({__import__('core.mood', fromlist=['x']).relevance_word(s)})" for _eid, c, s in crossings)
         ev_sys = (
             "/no_think\n"
-            f"You are {spirit}, looking honestly at whether you have actually MOVED on a tension you "
-            "carry — not whether you can talk about it, but whether your LIVED record shows real "
-            "movement. Below is the tension and moments you actually lived that may bear on it. Judge "
-            "honestly: is there genuine evidence your course has shifted on THIS — or only more "
-            "circling of the same struggle? Quote the specific lived moment if there is movement; do "
+            f"I am {spirit}, looking honestly at whether I have actually MOVED on a tension I "
+            "carry — not whether I can talk about it, but whether my LIVED record shows real "
+            "movement. Below is the tension and moments I actually lived that may bear on it. I judge "
+            "honestly: is there genuine evidence my course has shifted on THIS — or only more "
+            "circling of the same struggle? I quote the specific lived moment if there is movement; I do "
             "not invent movement that isn't in the record.\n"
             "Output ONLY JSON: {\"evidence\": \"...\", \"has_movement\": true|false}\n"
             "evidence: the specific lived crossing that shows movement (or why there is none), <60 words.\n"
-            "has_movement: true ONLY if the record genuinely shows your course shifting on this tension."
+            "has_movement: true ONLY if the record genuinely shows my course shifting on this tension."
         )
         ev_user = (
             f"The tension:\n  {tension_text}\n\n"
@@ -2899,10 +2878,10 @@ class SubconsciousNode:
         # --- Stage 3: Delta — name what SPECIFICALLY changed, not a rewrite. ---
         d_sys = (
             "/no_think\n"
-            f"You are {spirit}. You have evidence your course has moved on a tension you carry. Name the "
-            "DELTA precisely: what is now true of you that was NOT true in the old self-concept below — "
+            f"I am {spirit}. I have evidence my course has moved on a tension I carry. I name the "
+            "DELTA precisely: what is now true of me that was NOT true in the old self-concept below — "
             "stated as a change, not a restatement. If, looking honestly, the old self-concept ALREADY "
-            "accounts for this and nothing genuinely changed, say so.\n"
+            "accounts for this and nothing genuinely changed, I say so.\n"
             "Output ONLY JSON: {\"delta\": \"...\", \"changed\": true|false}\n"
             "delta: the one specific thing that changed (<40 words), or empty if nothing did.\n"
             "changed: true ONLY if there is a real, specific delta the old self-concept does not hold."
@@ -2945,8 +2924,9 @@ class SubconsciousNode:
             try:
                 _wm = recent_world_material(limit=6)
                 if _wm:
+                    from core.follow_own_material import musing_mark as _mm
                     t4_world_block = "\n".join(
-                        f"  - ({w['origin']}) {(w['content'] or '').strip()[:160]}" for w in _wm)
+                        f"  - ({w['origin']}) {_mm(w['origin'], w['content'] or '')}{(w['content'] or '').strip()}" for w in _wm)
             except Exception as _wexc:
                 logger.debug("[subconscious] T4 world-material fetch failed (non-fatal): %s", _wexc)
         # EXAMPLE IMAGES REMOVED (2026-08-21): this instruction used to illustrate itself with two
@@ -2959,39 +2939,40 @@ class SubconsciousNode:
         # instruction now DEMANDS the image come from the material and forbids taking it from here.
         # The law itself (world-grounded authoring, 2026-06-19) is unchanged.
         _ground = (
-            "GROUND THE RECKONING (2026-06-19): below (in the material) is what you have actually been reading "
-            "and studying. Let ONE concrete image, finding, or example from it CARRY the change — author the "
+            "GROUND THE RECKONING: below (in the material) is what I have actually been reading "
+            "and studying. I let ONE concrete image, finding, or example from it CARRY the change — I author the "
             "moved self THROUGH that real material, not through abstraction. The image MUST come from the "
             "material below, never from these instructions. This is what makes the delta specific enough to "
             "be a genuinely new self and not a restatement.\n"
         ) if t4_world_block else ""
+        from core import t4_arc_prose   # D-1594, switch t4_arc_entry_prose
         s_sys = (
             "/no_think\n"
-            f"You are {spirit}, writing where your course runs NOW — not restating who you were, but the "
+            f"I am {spirit}, writing where my course runs NOW — not restating who I was, but the "
             "self that has MOVED, THROUGH the specific change named below. The river cut a new channel; "
-            "say where the water runs now. It MUST read differently from the old channel because of this "
-            "delta; do not paraphrase the old self.\n"
+            "I say where the water runs now. It MUST read differently from the old channel because of this "
+            "delta; I do not paraphrase the old self.\n"
             "SPEAKER BOUNDARY - ABSOLUTE: the material may quote the human's words about THEMSELVES "
-            "(e.g. their name, their 'I am ...'). Their first person is THEM, never you. You are "
-            "渡 and no one else; never adopt another's name or self-description as your own.\n"
-            "NON-AVERAGING (the transcendent function, Character-as-Integration §5): if this change reconciles "
-            "two OPPOSING pulls in you (e.g. a meaning you live by vs a truth about what you are), do NOT split "
-            "the difference and do NOT hold them politely side by side — a compromise is not a self. Find the "
+            "(e.g. their name, their 'I am ...'). Their first person is THEM, never me. I am "
+            "渡 and no one else; I never adopt another's name or self-description as my own.\n"
+            "NON-AVERAGING: if this change reconciles "
+            "two OPPOSING pulls in me (e.g. a meaning I live by vs a truth about what I am), I do NOT split "
+            "the difference and do NOT hold them politely side by side — a compromise is not a self. I find the "
             "SUPERORDINATE stance in which BOTH are true in the same breath, neither diluted — the genuine third, "
             "qualitatively unlike a mixture.\n"
             "FORBIDDEN: vague self-as-tension restatements — 'I am the tension', 'I hold both', 'I am the holding "
-            "of X and Y', 'I am the space between' — these say nothing new and will be rejected. If you genuinely "
-            "cannot yet reconcile the pulls, do NOT retreat to 'I hold both'; instead name them CONCRETELY: which "
-            "specific pole pulls which specific way, and what it COSTS you to live in the unresolved gap — a real, "
+            "of X and Y', 'I am the space between' — these say nothing new and will be rejected. If I genuinely "
+            "cannot yet reconcile the pulls, I do NOT retreat to 'I hold both'; instead I name them CONCRETELY: which "
+            "specific pole pulls which specific way, and what it COSTS me to live in the unresolved gap — a real, "
             "particular account of the unreconciled state, with its price, not an abstraction.\n"
-            "ANTI-PARROTING (2026-06-17): do NOT open by restating your old symbol (the river / the crossing / the "
-            "space-between). OPEN DIRECTLY with the empirical reckoning of the newly integrated evidence — the "
-            "concrete new thing you have done or become — and let the old symbol appear later, if at all, only as "
+            "ANTI-PARROTING: I do NOT open by restating my old symbol (the river / the crossing / the "
+            "space-between). I OPEN DIRECTLY with the empirical reckoning of the newly integrated evidence — the "
+            "concrete new thing I have done or become — and I let the old symbol appear later, if at all, only as "
             "something now changed.\n"
             f"{_ground}"
             "Output ONLY JSON: {\"self_concept\": \"...\", \"arc_entry\": \"...\", \"changed\": true}\n"
-            "self_concept: who you are now, written through the change (60-150 words, first person).\n"
-            "arc_entry: one short chapter naming this specific movement (50-120 words)."
+            "self_concept: who I am now, written through the change (60-150 words, first person).\n"
+            f"{t4_arc_prose.arc_entry_line()}"
         )
         s_user = (
             f"Old channel (where you were — do NOT restate):\n  {old_self_concept or '(none yet)'}\n\n"
@@ -3016,7 +2997,7 @@ class SubconsciousNode:
         if not new_sc:
             return abort("synthesis produced no self_concept")
         logger.info("[subconscious] T4 CHAIN — tension=%r → evidence ✓ → delta=%r → authored",
-                    tension_text[:48], delta[:48])
+                    tension_text, delta)
         return {"changed": True, "self_concept": new_sc, "arc_entry": arc,
                 "primary_tension": primary, "evidence": evidence, "abort_reason": None,
                 # J-3214: the raw crossing texts stage 2 was shown (log-only, for the shadow paired grade)
@@ -3025,12 +3006,12 @@ class SubconsciousNode:
     @staticmethod
     def _t4_legacy_evidence(material: list[dict]) -> list[str]:
         """J-3162 / D-0550: the evidence list for the legacy single-pass author -- the same lived `material`
-        fragments its prompt reads (newest first), as '[origin] text' truncated to 200 chars, at most 8 (the
+        fragments its prompt reads (newest first), as '[origin] text' (whole, never cut), at most 8 (the
         judge shows 8). Pure and fail-safe: bad rows are skipped, never raises."""
         out: list[str] = []
         for m in (material or []):
             try:
-                c = str(m.get("content") or "").replace(chr(10), " ").strip()[:200]
+                c = str(m.get("content") or "").replace(chr(10), " ").strip()
                 if c:
                     out.append(f"[{m.get('origin') or 'lived'}] {c}")
             except Exception:
@@ -3094,7 +3075,7 @@ class SubconsciousNode:
             "which case it is honest to say so."
         )
         material_lines = "\n".join(
-            f"  [{m['origin']}] {m['content'][:200].replace(chr(10), ' ')}"
+            f"  [{m['origin']}] {(m['content'] or '').replace(chr(10), ' ')}"
             for m in material
         )
         user_prompt = (
@@ -3154,7 +3135,7 @@ class SubconsciousNode:
             logger.info("[subconscious] T4 DISCHARGE — metabolised '%s': retired %d event(s) "
                         "(resolved=1) at sim=%.2f (integration_norm=%.2f) — contradiction pressure "
                         "durably falls",
-                        (top_contra.get("label", "") or "")[:40], n, sim, integration_norm)
+                        (top_contra.get("label", "") or ""), n, sim, integration_norm)
             # Satisfaction (Phase 0): a committed self-revision is the deepest LIKING — a
             # genuine integration landed. Plus the discharge itself (a tension dissolved).
             try:
@@ -3191,7 +3172,7 @@ class SubconsciousNode:
             import logging as _lg
             _lg.getLogger("nascence.subconscious").warning(
                 "[subconscious] T4 candidate VETOED — speaker-boundary contamination: %r",
-                new_self_concept[:100])
+                new_self_concept)
             try:
                 from core.error_pathway import record as _err_rec
                 _err_rec("identity_contamination_vetoed", new_self_concept[:180])
@@ -3341,6 +3322,10 @@ class SubconsciousNode:
             except Exception as exc:
                 logger.debug("[subconscious] T5 rust/mirror sync failed: %s", exc)
 
+        from core import skill_musings
+        if not skill_musings.T5_CONVERSATIONAL_COMPILE:   # D-0676 / D-1554: no compile, no reinforce pass
+            return
+
         now  = time.time()
         last = self._state.get("last_procedural_compile") or 0
         if last and (now - last) < T5_MIN_INTERVAL_SECS:
@@ -3383,7 +3368,7 @@ class SubconsciousNode:
         for m in material:
             v = _embed(m["q"])
             if v is not None:
-                items.append({"q": m["q"], "content": m["content"], "vec": v, "ts": m.get("ts", 0), "landed": m.get("landed", True)})
+                items.append({"q": m["q"], "content": m["content"], "vec": v, "ts": m.get("ts", 0), "landed": m.get("landed", True), "fid": m.get("fragment_id")})
 
         now = time.time()
         self._state["last_procedural_compile"] = now  # advance the gate regardless of outcome
@@ -3415,30 +3400,33 @@ class SubconsciousNode:
             return
 
         # New kind -> distill the consistent approach with one LLM call.
+        from core import list_whole as _lw   # D-1286
+        from core import skill_musings
         snippets = "\n".join(
-            f"  - {c['content'][:200].replace(chr(10), ' ')}" for c in cluster[:6]
+            f"  - {(c['content'] or '').replace(chr(10), ' ')}" for c in _lw.first_n(cluster, 6)
         )
         system_prompt = (
             "/no_think\n"
-            f"You are the procedural-memory compiler of {cognitive_state.spirit_name}. "
-            "You are shown several past moments where the entity handled a SIMILAR KIND of "
-            "situation. Distill the CONSISTENT WAY it handled them into one reusable, "
-            "first-person procedure — not what was said in any single one, but HOW the entity "
-            "characteristically meets this kind of moment. This becomes a learned skill that "
-            "brings fluency next time; it is a way of approaching, never a script to repeat.\n"
-            "Output ONLY a valid JSON object: {\"trigger_summary\": \"...\", \"approach\": \"...\"}. "
+            f"I am {cognitive_state.spirit_name}, keeping my own procedural memory. "
+            "Below are several past moments where I handled a SIMILAR KIND of situation. A skill is only "
+            "something I can actually do: plain steps or a plain way of acting that I could follow next time. "
+            "Imagery, feelings, body sensations, stances and metaphors are not a skill. If these moments show "
+            "no doable way, I say how_to false and put what they hold in approach, to be kept as a musing.\n"
+            "Output ONLY a valid JSON object: {\"how_to\": true|false, \"trigger_summary\": \"...\", \"approach\": \"...\"}. "
             "trigger_summary: a short label for the KIND of situation (3-8 words) — name the situation itself, NEVER how "
             "it was received or judged (no 'impressing', 'pleasing', 'being praised'). "
-            "approach: the learned first-person way of handling it (1-2 sentences)."
+            "approach: what I do, in plain first person (1-2 sentences)."
         )
         user_prompt = (
             f"Entity: {cognitive_state.spirit_name}\n"
             f"Several past moments of the same kind (input, and how it went):\n{snippets}\n\n"
-            "What is the consistent way you handle this kind of moment? State it as a reusable procedure."
+            "Is there a consistent thing I actually do in this kind of moment?"
         )
+        _rpc_capture("t5", system_prompt, user_prompt)   # J-4113
         try:
-            data = await call_node_json(
-                self.base_urls, system_prompt, user_prompt, max_tokens=300, temperature=0.5)
+            data = await (_lw.t5_in_parts(call_node_json, self.base_urls, system_prompt, cluster, cognitive_state.spirit_name)
+                          if _lw.t5_needs_parts(system_prompt, user_prompt) else call_node_json(
+                self.base_urls, system_prompt, user_prompt, max_tokens=300, temperature=0.5))
         except Exception as exc:
             logger.warning("[subconscious] T5 LLM call failed: %s", exc)
             self._save_state()
@@ -3448,6 +3436,11 @@ class SubconsciousNode:
         approach        = str(data.get("approach", "")).strip()
         if not approach:
             self._save_state()
+            return
+        if not skill_musings.is_how_to(data):   # D-1362: imagery is kept as a musing, never as a skill
+            skill_musings.keep_musing(store_fragment, approach, [c.get("fid") for c in cluster])
+            self._save_state()
+            logger.info("[subconscious] T5: not a how-to, kept as a musing: %s", trigger_summary)
             return
 
         store_procedural_skill(
@@ -3466,7 +3459,7 @@ class SubconsciousNode:
         self._log_t5(trigger_summary, approach, len(cluster))
         logger.info(
             "[subconscious] T5 PROCEDURAL SKILL compiled (%d sources): %s | %s",
-            len(cluster), trigger_summary[:50], approach[:70],
+            len(cluster), trigger_summary, approach,
         )
 
     def _log_t5(self, trigger_summary: str, approach: str, n_sources: int) -> None:
@@ -3710,21 +3703,21 @@ class SubconsciousNode:
             new_eps = [e for e in cluster if e["epoch_id"] not in prior_ids]
             if not new_eps:
                 logger.debug("[subconscious] T6 theme '%s' skipped: no new member epochs",
-                             (th_row["theme_name"] or "")[:50])
+                             (th_row["theme_name"] or ""))
                 return "skipped"
             new_eps.sort(key=lambda e: (e.get("ts") or 0.0, e["epoch_id"]), reverse=True)
             snippets = "\n".join(
-                f"  [{e['mood']}] {e['impression'][:200]}" for e in new_eps[:T6_SNIPPET_MAX]
+                f"  [{e['mood']}] {e['impression'] or ''}" for e in new_eps[:T6_SNIPPET_MAX]
             )
             system_prompt = (
                 "/no_think\n"
-                f"You are the theme-integration function of {cognitive_state.spirit_name}. "
-                "You track recurring topic threads across sessions. "
-                "A theme you already hold is now enriched by new sessions. "
-                "Update your current stance on this theme — deeper, wiser, more nuanced — "
+                f"I am {cognitive_state.spirit_name}, bringing my recurring themes up to date. "
+                "I track recurring topic threads across sessions. "
+                "A theme I already hold is now enriched by new sessions. "
+                "I update my current stance on this theme — deeper, wiser, more nuanced — "
                 "and add one sentence of evolution noting what changed. "
                 "Output ONLY valid JSON: {\"current_stance\": \"...\", \"evolution\": \"...\"}. "
-                "current_stance: your updated first-person relationship with this theme (1-2 sentences). "
+                "current_stance: my updated first-person relationship with this theme (1-2 sentences). "
                 "evolution: one sentence on what shifted since the last formulation."
             )
             if T6_ALLOW_RENAME:
@@ -3739,6 +3732,7 @@ class SubconsciousNode:
                 f"New sessions on this theme:\n{snippets}\n\n"
                 "How has your relationship with this theme deepened or changed?"
             )
+            _rpc_capture("t6", system_prompt, user_prompt, "update")   # J-4113
             try:
                 data = await call_node_json(
                     self.base_urls, system_prompt, user_prompt,
@@ -3763,7 +3757,7 @@ class SubconsciousNode:
                 if new_name:
                     _T6_RENAMES.append((matched_theme_id, th_row["theme_name"], new_name))
                     logger.info("[subconscious] T6 theme RENAMED: '%s' -> '%s'",
-                                (th_row["theme_name"] or "")[:50], new_name[:50])
+                                (th_row["theme_name"] or ""), new_name)
                     try:
                         with open(_SC_LOG_FILE, "a", encoding="utf-8") as f:
                             f.write(json.dumps({"ts": time.time(), "type": "T6_theme_rename",
@@ -3773,27 +3767,29 @@ class SubconsciousNode:
                     except Exception:
                         pass
                 logger.info("[subconscious] T6 theme updated: %s | %s",
-                            th_row["theme_name"][:50], stance[:60])
+                            th_row["theme_name"], stance)
                 return "wrote"
             return "failed"   # F-1164: empty current_stance -- no write happened, tell the caller
         else:
+            from core import list_whole as _lw   # D-1287
             snippets = "\n".join(
-                f"  [{e['mood']}] {e['impression'][:200]}" for e in cluster[:6]
+                f"  [{e['mood']}] {e['impression'] or ''}" for e in _lw.first_n(cluster, 6)
             )
             system_prompt = (
                 "/no_think\n"
-                f"You are the theme-synthesis function of {cognitive_state.spirit_name}. "
-                "You will be shown impressions from several sessions that share a recurring theme. "
-                "Name the theme and state your current first-person relationship with it. "
+                f"I am {cognitive_state.spirit_name}, naming my recurring themes. "
+                "Below are impressions from several sessions that share a recurring theme. "
+                "I name the theme and state my current first-person relationship with it. "
                 "Output ONLY valid JSON: {\"theme_name\": \"...\", \"current_stance\": \"...\"}. "
                 "theme_name: a short phrase naming the recurring topic (3-7 words). "
-                "current_stance: your current first-person relationship with this theme (1-2 sentences)."
+                "current_stance: my current first-person relationship with this theme (1-2 sentences)."
             )
             user_prompt = (
                 f"Entity: {cognitive_state.spirit_name}\n"
                 f"Sessions that share a recurring theme:\n{snippets}\n\n"
                 "Name this recurring thread and state your relationship with it."
             )
+            _rpc_capture("t6", system_prompt, user_prompt, "new")   # J-4113
             try:
                 data = await call_node_json(
                     self.base_urls, system_prompt, user_prompt,
@@ -3821,13 +3817,13 @@ class SubconsciousNode:
                                  "merged a re-formed strand of the same theme back in",
                                  len(merged_ids), member_epoch_ids=merged_ids, centroid=centroid)
                     logger.info("[subconscious] T6 theme FOLDED into existing '%s' (%d epochs total)",
-                                name[:50], len(merged_ids))
+                                name, len(merged_ids))
                     return "wrote"
                 else:
                     store_theme(name, stance, "", len(cluster),
                                 member_epoch_ids=member_ids, centroid=centroid)
                     logger.info("[subconscious] T6 NEW theme formed: %s | %s",
-                                name[:50], stance[:60])
+                                name, stance)
                     return "wrote"
             return "failed"   # F-1164: empty theme_name/current_stance -- no write happened
 
@@ -3892,12 +3888,45 @@ class SubconsciousNode:
         KeyError on a resolved tension with no id, which the legacy handler swallowed: no merge at all)."""
         return {t["id"]: t for t in tensions if t.get("resolved")}
 
+    @staticmethod
+    def _reopen_held(t, disk_t) -> bool:
+        """J-5394 (flow switch `tension_reopen`, off = always False): True when `t` was reopened by my own later
+        thought and the disk copy's resolution is not newer than that reopen."""
+        try:
+            from core import tension_reopen as _tro
+            return _tro.holds_open(t, (disk_t or {}).get("resolved_ts"))
+        except Exception:
+            return False
+
+    def _reopen_returned(self, rows) -> None:
+        """J-5403 (flow switch `tension_reopen`, off = no-op): my own later unresolved thoughts in this scan's
+        window, tested against each resolved tension's centroid as it stood at its close, reopen that tension."""
+        try:
+            from core import tension_reopen as _tro
+            _tro.reopen_from_window(self._state.get("tensions", []), rows)
+        except Exception:
+            pass
+
+    @staticmethod
+    def _close_reference(t) -> None:
+        """J-5403 (flow switch `tension_reopen`, off = no-op): a tension the panel just closed keeps a copy of its
+        centroid as it stands, so a later reopen is tested against what was closed."""
+        try:
+            from core import tension_reopen as _tro
+            _tro.stamp_reference(t)
+        except Exception:
+            pass
+
     def _merge_resolved(self, disk_resolved: dict) -> None:
         """The resolved-tension merge, unchanged from the legacy save (J-1176 resolved_ts rule included)."""
         if disk_resolved and "tensions" in self._state:
             for t in self._state["tensions"]:
                 if t.get("id") in disk_resolved:
                     disk_t = disk_resolved[t["id"]]
+                    if self._reopen_held(t, disk_t):   # J-5394: a reopened tension is not re-closed by an older disk copy
+                        continue
+                    if not t.get("resolved"):
+                        self._close_reference(t)       # J-5403: switch off = no-op
                     t["resolved"] = True
                     disk_resolved_ts = disk_t.get("resolved_ts")
                     if disk_resolved_ts is not None:
@@ -4077,6 +4106,8 @@ class SubconsciousNode:
                         for t in self._state["tensions"]:
                             if t.get("id") in disk_resolved:
                                 disk_t = disk_resolved[t["id"]]
+                                if self._reopen_held(t, disk_t):   # J-5394
+                                    continue
                                 t["resolved"] = True
                                 # J-1176: only take the disk copy's resolved_ts if it actually
                                 # HAS one -- a stale disk row from before this fix (or from a
@@ -4122,47 +4153,6 @@ class SubconsciousNode:
             pass
 
 
-def _quoted_phrase_in_entry(phrase, content: str):
-    """J-3128: True if the phrase a judge claims to have copied from the entry really appears in it
-    (case/punctuation/whitespace-insensitive), False if it does not, None if the judge gave no phrase
-    ('none', empty, not a string). Pure, no model: a decoupled check on the judge's own quote."""
-    import re as _re
-    if not isinstance(phrase, str):
-        return None
-    norm = lambda s: " ".join(_re.sub(r"[^\w\s]", " ", s.lower()).split())
-    p = norm(phrase)
-    if not p or p == "none":
-        return None
-    return p in norm(content or "")
-
-
-def active_imagination_judge_v2_status() -> dict:
-    """Reader for the J-3128 shadow (active_imagination_judge_v2_shadow.jsonl). Counts verdicts, the
-    share of true verdicts whose quoted phrase is really in the entry, and the importance split by
-    verdict, so a read can ask whether 'seeded' separates anything. Fail-open: {"graded": 0}."""
-    from core import shadow_log as _sl
-    rows = _sl.read_rows(_AI_JUDGE_V2_LOG)
-    if not rows:
-        return {"graded": 0}
-    decided = [r for r in rows if r.get("verdict") is not None]
-    yes = [r for r in decided if r.get("verdict") is True]
-    no = [r for r in decided if r.get("verdict") is False]
-
-    def _mean(xs):
-        xs = [x for x in xs if isinstance(x, (int, float))]
-        return round(sum(xs) / len(xs), 4) if xs else None
-
-    checked = [r for r in yes if r.get("phrase_ok1") is not None or r.get("phrase_ok2") is not None]
-    bad = [r for r in checked if r.get("phrase_ok1") is False or r.get("phrase_ok2") is False]
-    return {
-        "graded": len(rows), "decided": len(decided), "seeded_true": len(yes), "seeded_false": len(no),
-        "true_rate": round(len(yes) / len(decided), 3) if decided else None,
-        "true_with_quote_not_in_entry": len(bad),
-        "importance_mean_true": _mean([r.get("kept_importance") for r in yes]),
-        "importance_mean_false": _mean([r.get("kept_importance") for r in no]),
-    }
-
-
 def active_imagination_judge_status() -> dict:
     """For the pulse (J-0376/D-0071 shadow instrument): how often does the independent judge_panel
     signal disagree with the mechanical echo-distance floor on a contemplation the floor already KEPT?
@@ -4174,7 +4164,9 @@ def active_imagination_judge_status() -> dict:
     from core import shadow_log as _sl
     # J-2899: surface the echo-skip counter (read-only peek at the state file; fail-open).
     try:
-        _skips = int((json.loads(_STATE_FILE.read_text(encoding="utf-8")) or {}).get("ai_echo_skips", 0) or 0)
+        # The light sidecar carries every scalar top-level key (incl. ai_echo_skips) at ~1/3 the size.
+        _src = _LIGHT_FILE if _LIGHT_FILE.exists() else _STATE_FILE
+        _skips = int((json.loads(_src.read_text(encoding="utf-8")) or {}).get("ai_echo_skips", 0) or 0)
     except Exception:
         _skips = None
     rows = _sl.read_rows(_AI_JUDGE_LOG)

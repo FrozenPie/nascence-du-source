@@ -18,13 +18,6 @@ assert moment._felt_in_words("glad: valence=0.8") == "glad", moment._felt_in_wor
 assert moment._felt_in_words({"valence": 0.9, "joy": 0.5, "fear": 0.1}) == "joy"
 assert moment._felt_in_words("") is None
 
-# 2. word-boundary clip
-c = moment._clip_words("working through 'The Life of the Fly With Which are Interspersed with remarks'", 60)
-assert len(c) <= 61 and c.endswith("\u2026") and not c[:-1].endswith("Interspe"), c
-assert moment._clip_words("short text", 60) == "short text"
-assert moment._clip_words("alpha beta gamma", 10) == "alpha\u2026" or moment._clip_words("alpha beta gamma", 10).startswith("alpha"), moment._clip_words("alpha beta gamma", 10)
-assert moment._clip_words("abcdefghij klm", 10) == "abcdefghij\u2026"  # exact word end: no backing up
-
 # 3. texture() end to end with a stubbed recall
 anchor = {"affect": {"valence": -0.2, "felt": "unsettled: valence=-0.20 arousal=0.43 joy=1.00 fear=0.06 tru"},
           "concern": "pursuing: How does the family structure of cliff swallows influence colony survival rates",

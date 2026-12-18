@@ -15,7 +15,10 @@ from pathlib import Path
 
 import numpy as np
 
+from core import pipeline_stage_shadow as _pssm   # J-5134: sub-stage timing, log only
 from core import profile
+from core import urgency_deterministic as _urgd   # J-6203 (D-1509)
+from core.text_clip import clip_sentence   # J-4947: prompt/memory text is clipped at a sentence end, never mid-word
 from .schema import CognitiveState, CRITIC_MAX_RETRIES, INTERRUPT_THRESHOLD, REFLECTION_HEDGE, interrupt_warranted
 
 # Explicit conversation-reference terms that trigger Recall even with only 1 fragment.
@@ -257,10 +260,10 @@ def _conv_scan_apply(orch, r) -> None:
         if CONV_SCAN_ARMS_THINK_LICENSE:
             orch._s2_license_next = True
             logger.info("[s2] self-claim contradicted ('%s') -> licensing deliberate "
-                        "thought next cycle", (r.get("contradicted_claim") or "")[:50])
+                        "thought next cycle", (r.get("contradicted_claim") or ""))
         else:
             logger.info("[s2] self-claim contradicted ('%s') -> think license NOT armed (D-0531)",
-                        (r.get("contradicted_claim") or "")[:50])
+                        (r.get("contradicted_claim") or ""))
         # FRICTION B1 GATE - WIRED 2026-07-03 (big build; its evidence gate was MET:
         # 0/168 idle false-positives + the conversational detector verified live).
         # A contradicted self-claim is the sit-with-it gate's real trigger: dwell on
@@ -269,7 +272,8 @@ def _conv_scan_apply(orch, r) -> None:
             from core import sitting as _sit
             _sit.note_difficulty(
                 "Travis contradicted a stand you hold: "
-                + (r.get("contradicted_claim") or "")[:120], kind="self-claim")
+                + (r.get("contradicted_claim") or ""), kind="self-claim",
+                said=r.get("said") or "")   # D-1511: the steer carries his words, not the claim line
             logger.info("[b1] sit-with-it gate FIRED on the contradicted self-claim")
         except Exception:
             pass
@@ -356,10 +360,9 @@ class Orchestrator:
         self._last_climate_symbol_ts: float = 0.0
 
         # Injection cooldowns (2026-07-02 solidity review — the same wallpaper lesson): the guidance-note
-        # and epistemic-note read-backs are spaced, not constant. Spaced exposure internalizes; constant
+        # read-back is spaced, not constant. Spaced exposure internalizes; constant
         # exposure parrots (and would have made the T4 lived-evidence judge unreadable).
         self._last_guidance_note_ts: float = 0.0
-        self._last_epistemic_note_ts: float = 0.0
         # Wave-1 S2 (2026-07-02): set by the conversational self-implication scan when a held self-claim
         # is contradicted; grants the next cycle's Reflection→Executive the deliberate-thought license.
         self._s2_license_next: bool = False
@@ -502,6 +505,10 @@ class Orchestrator:
             return await self._run_cycle_impl(raw_input, input_type, founder_canon)
         finally:
             self._cycle_active = False
+            try:   # J-6156 / F-7179: the cycle is over, so later writes are not stamped as inside it (record only)
+                from core import creation_facts as _cf; _cf.close_cycle()
+            except Exception:
+                pass
             # J-2849 / F-3521: an interrupt means "pre-empt background processing for THIS cycle" (salience_node's own
             # prompt text). It was only reset by the NEXT cycle's new_cycle() or the 300 s substrate sweeper, so a
             # finished cycle's flag froze idle thought and the stability tick (skip=interrupt) for ~5 min. Clear it
@@ -535,7 +542,7 @@ class Orchestrator:
         """
         self.state.new_cycle(raw_input, input_type, founder_canon)
         cycle_short = self.state.cycle_id[:8]
-        logger.info("[CYCLE %s] %s: %s", cycle_short, input_type, raw_input[:80])
+        logger.info("[CYCLE %s] %s: %s", cycle_short, input_type, raw_input)
 
         # INTERNAL-CYCLE QUESTION HABITUATION — SHADOW (2026-09-10, J-0841, D-0188 GO, F-1097,
         # docs/staged/dosed_coupling.md): observe-only. Hooked HERE (right after new_cycle, on the
@@ -565,6 +572,7 @@ class Orchestrator:
         if input_type == "human":
             _prev_human = getattr(self.state, "last_human_ts", 0.0)
             self.state.last_human_ts = time.time()
+            from core import associative_recall as _arp; _arp.prewarm_if_stale()   # J-6145: stale recall matrix rebuilds beside Perception (flag, off by default)
             try:                       # J-1971 speech-timing shadow: human arrival (own store, fail-open)
                 from core import speech_timing_shadow as _sts
                 _sts.log_human(self.state.cycle_id)
@@ -628,7 +636,7 @@ class Orchestrator:
                     # retrieval, instead of living on as ordinary true-seeming memory.
                     if _corr_kind == "factual_wrong" and _prev.get("entity"):
                         from core.memory.store import retract_fragment as _rf
-                        _rid = _rf(_prev["entity"], reason=raw_input[:80])
+                        _rid = _rf(_prev["entity"], reason=raw_input)
                         if _rid:
                             logger.info("[error-pathway] prior claim RETRACTED "
                                         "(fragment %s)", _rid[:8])
@@ -636,8 +644,8 @@ class Orchestrator:
                         # false claim immutably, so it surfaces as a known-error when the topic recurs.
                         try:
                             from core import retraction_ledger as _rl0
-                            _rl0.retract(claimed=_prev.get("entity", "")[:200],
-                                         falsified_by="human correction", corrected_to=raw_input[:200],
+                            _rl0.retract(claimed=_prev.get("entity", ""),
+                                         falsified_by="human correction", corrected_to=raw_input,
                                          source="human")
                         except Exception as exc:
                             logger.debug("[error-pathway] retraction_ledger.retract failed (non-fatal): %s", exc)
@@ -671,7 +679,7 @@ class Orchestrator:
                         self.state.observation = _room.look(target)
                         if self.state.observation:
                             logger.info("[sensorium] he LOOKS (%s): %s", target,
-                                        self.state.observation[:70])
+                                        self.state.observation)
                         break
             except Exception:
                 pass
@@ -735,7 +743,7 @@ class Orchestrator:
                 if _facts:
                     self.state.self_facts = " ".join(_facts)
                     logger.info("[self-ground] grounded conversation in real lived state: %s",
-                                self.state.self_facts[:90])
+                                self.state.self_facts)
             except Exception:
                 pass
 
@@ -779,13 +787,12 @@ class Orchestrator:
         if input_type in ("human", "internal"):
             try:
                 from core import left_lane as _ll
-                _left_task = asyncio.create_task(
-                    _ll.dispatch(raw_input, input_type=input_type, cycle_id=cycle_short))
+                _left_task = _ll.start(raw_input, input_type=input_type, cycle_id=cycle_short, state=self.state)   # None while paused
                 _left_t0 = time.monotonic()
             except Exception:
                 _left_task = None
 
-        self._emotional_pre_retrieval()
+        from core import pre_affect_offload as _pao; await _pao.pre_retrieval(self)   # J-5799: the scan runs off the loop
 
         # --- Procedural recognition (C.6): if this input matches a learned skill, recognise
         #     it now so the approach can guide the response (fluency). The "mastered skill
@@ -845,7 +852,7 @@ class Orchestrator:
         async with _pss.stage("wave2"):
             await asyncio.gather(
                 self.nodes["emotion"].run(self.state),
-                self.nodes["salience"].run(self.state),
+                _urgd.attempt_salience(self),   # J-6203 / D-1509: the node, or the rule under `salience_retired`
                 self.nodes["memory_router"].run(self.state),
             )
         if self._interrupt_active():
@@ -905,7 +912,7 @@ class Orchestrator:
             _human_turn = (input_type == "human")
             if getattr(_sch3, "AFFECT_SOURCE_AROUSAL", False):
                 _ar.apply_to(self.state.affect, human_turn=_human_turn)
-            _ar.regime_shadow_tick(human_turn=_human_turn)
+            _ar.regime_shadow_tick(human_turn=_human_turn, affect=self.state.affect)
         except Exception as exc:
             logger.debug("[affect] AFFECT_SOURCE_AROUSAL apply/shadow failed (non-fatal): %s", exc)
         logger.debug("[affect] %s", self.state.affect.summary())
@@ -924,6 +931,8 @@ class Orchestrator:
             )
         except Exception as _emo_exc:
             logger.debug("[emotion_construction] shadow log failed: %s", _emo_exc)
+        # J-3824 / D-0730: curiosity-channel shadow arm (one extra hot-lane call; flag default OFF; shadow only).
+        from core import emotion_curiosity as _ecur; _ecur.attempt_emotion_curiosity_shadow(self)
 
         # --- Phase 2: encode emotion state → emotion_vec (in-process MiniLM, ~1ms).
         #     Routed through mood.observe so the user-cycle felt-vector and the idle mood-vec share
@@ -1025,6 +1034,9 @@ class Orchestrator:
         except Exception:
             pass
 
+        from core.noted_insights import conversation as _noted_conv   # J-5605: a noted sentence near what was said; switches off = None
+        _noted_conv(self.state)
+
         # --- FOUNDER MEMORY ROUTE (D-0134, 2026-09-03, docs/plans/guidance_learning.md; T-0039): what
         #     Travis has told him BEFORE, as his own dated memory. The plan's 06-30 diagnosis was that
         #     Travis's words had no read path — they surfaced only on a chance similarity hit inside the
@@ -1107,7 +1119,7 @@ class Orchestrator:
                         cycle_short,
                         self.state.recall.confidence,
                         len(self.state.recall.tensions),
-                        (self.state.recall.tensions[0][:60] if self.state.recall.tensions else "no tensions"),
+                        (self.state.recall.tensions[0] if self.state.recall.tensions else "no tensions"),
                     )
                     # Why-now provenance (observe-only): record what made memory surface this
                     # cycle. Once per cycle — the first pass is the original retrieval; later
@@ -1146,7 +1158,7 @@ class Orchestrator:
                         cycle_short,
                         self.state.episodic_scene.coherence,
                         len(self.state.episodic_scene.dissonance),
-                        (" — " + self.state.episodic_scene.dissonance[0][:60]
+                        (" — " + self.state.episodic_scene.dissonance[0]
                          if self.state.episodic_scene.dissonance else ""),
                     )
 
@@ -1168,6 +1180,7 @@ class Orchestrator:
                 len(self.state.episodic_scene.dissonance), added,
             )
 
+        from core.attention_no_pass import attempt_attention_without_pass; attempt_attention_without_pass(self, max_passes)  # J-6033, switch OFF
         # P-0006 DECOUPLED SHADOW JUDGE (J-2808, F-3453, SHADOW-ONLY). The buffer's scene, dissonance list and self-rated
         # coherence were judged by nothing. For a sample of cycles (1 in SAMPLE_EVERY, one judgement in flight) a different-family
         # model on the local CPU hubs reads only the buffer's own streams plus the final scene and says whether each dissonance
@@ -1181,21 +1194,6 @@ class Orchestrator:
                                     passes=int(getattr(self.state, "introspective_passes", 0) or 0))
         except Exception as _ebj_exc:
             logger.debug("[episodic_buffer_judge] shadow skipped (non-fatal): %s", _ebj_exc)
-
-        # WITHIN-CYCLE REENTRY PHASE 2, scene-binding arm (J-2216, T-0089, SHADOW-ONLY). If the rebind loop above
-        # ended with the scene STILL unstable (a named contradiction and coherence under the bar), shadow-settle
-        # a copy of the scene text on the background lane with an arousal-set pass budget and log the would-revise
-        # verdict to data/reentry_p2_shadow.jsonl. Fire-and-forget; the cycle keeps the scene it bound -- nothing
-        # is admitted, nothing reaches Du. Phase 1 (broadcast, below) is untouched.
-        try:
-            from core import reentry_p2 as _re2
-            _sc2 = self.state.episodic_scene
-            _re2.on_scene_bound(_sc2, unstable=self._scene_unstable(_sc2),
-                                topic=(self.state.raw_input or "").strip(),
-                                cycle_id=str(getattr(self.state, "cycle_id", "") or ""),
-                                passes_used=int(getattr(self.state, "introspective_passes", 0) or 0))
-        except Exception as _re2_exc:
-            logger.debug("[reentry_p2] scene shadow skipped (non-fatal): %s", _re2_exc)
 
         # --- Recurring pattern injection (T2 read-back path) ---
         # Load T2 synthesis patterns that have fired 3+ times in the last 2 hours
@@ -1297,7 +1295,7 @@ class Orchestrator:
                 logger.info(
                     "[CYCLE %s] critic rejection OVERRIDDEN — human explicitly requested this mode; "
                     "identity-guard suppressed (was: %s)",
-                    cycle_short, ("; ".join(self.state.critic.corrections))[:120],
+                    cycle_short, ("; ".join(self.state.critic.corrections)),
                 )
                 self.state.critic.approved = True
                 self.state.critic.identity_consistent = True
@@ -1447,36 +1445,9 @@ class Orchestrator:
             # extinction sense, so no drain credit is awarded.
             self._check_clean_encounters(_critic_retried)
 
-        # --- EPISTEMIC STAGE B (2026-07-01, flag-gated): if this cycle's DRAFT overclaims a FACTUAL
-        #     claim (confab ≥ 0.4, gated grade) and it is NOT a self/identity cycle, set a committed,
-        #     source-framed admission the Executive will voice — own the baseless part plainly, keep the
-        #     grounded parts at full confidence. Set BEFORE the Executive so it shapes the synthesis Voice
-        #     renders. Reset each cycle; OFF until epistemic_state.STAGE_B_ENABLED. Fail-open. ---
-        self.state.epistemic_note = None
-        try:
-            from core import epistemic_state as _eps
-            # HUMAN cycles only (2026-07-02 rater-sample hardening): the note's register is a committed
-            # admission TO a listener ("I'm telling you that plainly") — on his autonomous/internal cycles
-            # there is no listener, and most flagged internal drafts are interpretive musing, not the
-            # overclaim-to-a-person the gate targets. First live phase: human turns only.
-            # COOLDOWN (2026-07-02 solidity review): ≈ once per conversation, so plain-owning stays a
-            # norm and never becomes a per-turn tic (the note fired on ~26% of human cycles unthrottled).
-            # OFF-UNTIL-OBSERVABLE (2026-07-05): call note_for_draft on EVERY human cycle so it SHADOW-LOGS
-            # its would-fire decision (→ epistemic_stageb_shadow.jsonl) even while STAGE_B_ENABLED is False;
-            # only ASSIGN the note (actual injection into the Executive) when the flag is on AND off cooldown.
-            if input_type == "human":
-                _note = self.epistemic_ledger.note_for_draft(self.state, self.social.state.delta_social)
-                if (_eps.STAGE_B_ENABLED and _note
-                        and (time.time() - getattr(self, "_last_epistemic_note_ts", 0.0)) >= _eps.EPISTEMIC_NOTE_COOLDOWN):
-                    self.state.epistemic_note = _note
-                    self._last_epistemic_note_ts = time.time()
-        except Exception as exc:
-            logger.debug("[epistemic] stage-b note failed (non-fatal): %s", exc)
-
         # --- FRICTION B1 Phase 0 (2026-07-01, SHADOW): on a human turn, check whether Travis just contradicted
         #     a HELD SELF-CLAIM (the conversational self-implication the idle detector structurally can't see —
-        #     0/358 fires across a 90-min conversation of exactly that) AND whether Du's DRAFT is already
-        #     fleeing/co-opting it (the retreat cascade, now made observable). Fire-and-forget, human-only,
+        #     0/358 fires across a 90-min conversation of exactly that). Fire-and-forget, human-only,
         #     reads the draft that exists by here; logs to a shadow file; changes NOTHING. ---
         if input_type == "human" and self.state.reflection is not None:
             try:
@@ -1554,7 +1525,7 @@ class Orchestrator:
                 and not getattr(self.state, "_did_epistemic_search", False)):
             self.state._did_epistemic_search = True
             query = self.state.executive.epistemic_query
-            logger.info("[CYCLE %s] executive → epistemic search: %s", cycle_short, query[:60])
+            logger.info("[CYCLE %s] executive → epistemic search: %s", cycle_short, query)
             async with _pss.stage("epistemic_search"):
                 await self._epistemic_search(query)
             async with _pss.stage("executive_rerun"):
@@ -1574,12 +1545,12 @@ class Orchestrator:
             if input_type == "human" and self.state.founder_canon:
                 try:
                     from core.memory.store import store_founder_utterance
-                    from core import mood as _mood
-                    store_founder_utterance(
+                    from core import mood as _mood, guidance_learning as _glg_src   # J-5126: lesson source id
+                    _glg_src.note_source_fragment(self.state.cycle_id, store_founder_utterance(
                         self.state.raw_input,
                         emotion_embedding=_mood.current_vec(),
                         valence=_mood.current_valence(), felt=_mood.current_felt(),
-                    )
+                    ))
                 except Exception as exc:
                     logger.debug("founder canon store on silent turn failed: %s", exc)
             self._persist_cycle()
@@ -1587,7 +1558,7 @@ class Orchestrator:
 
         # --- Epistemic preassess (Stage A SHADOW, 2026-06-30): grade THIS cycle's draft BEFORE Voice
         #     renders, store on state.epistemic_assessment + log to provenance_preassess.jsonl. Observe-
-        #     only — nothing reads epistemic_assessment yet (Stage B wires the gated prompt injection).
+        #     only — nothing reads epistemic_assessment yet (Stage B, which would have injected it, was retired, D-1393).
         #     Sits after the silence-return so it only grades cycles that will actually voice. ---
         try:
             self.epistemic_ledger.preassess(self.state, self.social.state.delta_social)
@@ -1720,9 +1691,10 @@ class Orchestrator:
                     self._decomposed_shadow_task = asyncio.create_task(
                         _dc.shadow_alongside(_draft, self.state.raw_input, legacy_approved=_legacy_ok,
                                              cycle_id=self.state.cycle_id))
-                    self._background_tasks.append(self._decomposed_shadow_task)   # C20: track it (was fire-and-forget → starved C8's evidence)
+                    self._track_task(self._decomposed_shadow_task)   # C20: track it (was fire-and-forget → starved C8's evidence)
             except Exception as exc:
                 logger.debug("[decomposed_critic] shadow skipped (non-fatal): %s", exc)
+        from core.critic_internal_shadow import attempt_internal_critic_shadow; attempt_internal_critic_shadow(self, input_type)  # J-3748, flag OFF
 
         # BROADCAST — GWT step 2, P1 (2026-07-03 big build): a HIGH-VALUE winner propagates to the idle
         # monologue instead of dying on the stage. High-value = a held principle was voiced (guidance note),
@@ -1744,40 +1716,10 @@ class Orchestrator:
                                              getattr(self.state, "cycle_id", ""), output)
             if _bc_kind and output:
                 from core import broadcast as _bc
-                from core import reentry as _re
-                # WITHIN-CYCLE REENTRY (Tier-2 A, 2026-07-04). Topic captured HERE so the settle call
-                # never reads a later cycle's state.
-                _topic = (self.state.raw_input or "").strip()
-                to_post = output
-                if _re.REENTRY_ADMIT:
-                    # PHASE 1 BRANCH, DORMANT: core/reentry.py has REENTRY_ADMIT=False since D-0540
-                    # (2026-11-02), so this branch does not run; the else-branch below (Phase 0, fire-and-forget)
-                    # is what executes. If it is ever re-enabled: it admits the SETTLED draft into the broadcast
-                    # (the idle-monologue propagation buffer) iff it passes the collapse test (§3.3 kill-switch),
-                    # else the first draft. It is necessarily AWAITED, and the human-facing reply is NOT already
-                    # delivered at this point: the reply reaches Travis only when run_cycle returns (F-3724), so
-                    # an awaited settle on a human cycle delays the reply (up to 260 s was observed). Do not
-                    # await it on a human cycle, or bound it, before flipping the flag. These trigger kinds fire
-                    # ~2.3 per day, 125 of 136 settles on idle cycles (F-3724), not 'weekly'.
-                    try:
-                        _rec = await self._reentry_shadow(output, _bc_kind, topic=_topic)
-                        if _rec and _rec.get("would_admit_settled") and _rec.get("settled_full"):
-                            to_post = _rec["settled_full"]
-                            logger.info("[reentry] Phase 1 admitted settled draft (delta=%.3f)",
-                                        _rec.get("overall_delta", 0.0))
-                    except Exception as _re_exc:
-                        logger.debug("[reentry] Phase 1 settle failed, admitting first draft: %s", _re_exc)
-                else:
-                    # Off-switch fallback (Phase 0 shadow behaviour): fire-and-forget, admits nothing.
-                    try:
-                        self._background_tasks.append(asyncio.create_task(
-                            self._reentry_shadow(output, _bc_kind, topic=_topic)))
-                    except Exception as _re_exc:
-                        logger.debug("[reentry] shadow skipped: %s", _re_exc)
-                _bc.post(to_post, _bc_kind)
-                logger.info("[broadcast] posted (%s): %s", _bc_kind, (to_post or "")[:50])
-        except Exception:
-            pass
+                _bc.post(output, _bc_kind)
+                logger.info("[broadcast] posted (%s): %s", _bc_kind, output)
+        except Exception as exc:   # J-5690: still fail-open, but a broken post is no longer silent
+            logger.warning("[broadcast] post failed (non-fatal): %s", exc, exc_info=True)
 
         # F3 fix (2026-08-16, axiom-walk finding): the P2 estate projection set for THIS cycle
         # used to LINGER on the shared state after the cycle ended — the idle subconscious/dream
@@ -1790,7 +1732,7 @@ class Orchestrator:
             pass
 
         elapsed = time.time() - self.state.cycle_start
-        logger.info("[CYCLE %s] complete in %.1fs → %s", cycle_short, elapsed, (output or "")[:60])
+        logger.info("[CYCLE %s] complete in %.1fs → %s", cycle_short, elapsed, (output or ""))
 
         # Somatic tick (AE-2): this cycle cost the body energy and fatigue.
         retries = 1 if (self.state.critic and not self.state.critic.approved) else 0
@@ -1822,7 +1764,7 @@ class Orchestrator:
         # and don't belong in what's meant to represent "what Travis said."
         if output and input_type == "human":
             self.state.conversation_history.append({
-                "ts": time.time(),  # J-3217 / D-0606: when this exchange happened, so human-cycle prompts can age it out
+                "ts": time.time(), "cycle": self.state.cycle_id,  # J-3217 / D-0606: ts ages the turn out of human prompts
                 "human": self.state.raw_input,
                 "entity": output,  # F-0473 (2026-08-29): was "jung" -- a stale internal key from
                                    # before Du's own naming moved past that; renamed neutrally
@@ -1906,12 +1848,12 @@ class Orchestrator:
             if self.state.founder_canon:
                 try:
                     from core.memory.store import store_founder_utterance
-                    from core import mood as _mood
-                    store_founder_utterance(
+                    from core import mood as _mood, guidance_learning as _glg_src   # J-5126: lesson source id
+                    _glg_src.note_source_fragment(self.state.cycle_id, store_founder_utterance(
                         self.state.raw_input,
                         emotion_embedding=_mood.current_vec(),
                         valence=_mood.current_valence(), felt=_mood.current_felt(),
-                    )
+                    ))
                 except Exception as exc:
                     logger.debug("founder conversation recall-store failed: %s", exc)
 
@@ -1949,7 +1891,7 @@ class Orchestrator:
                     self.symbol_evolution.write_tablet(
                         self.state, w["symbol"], w["drift"], w["context"])
                 )
-                self._background_tasks.append(task)
+                self._track_task(task)
         except Exception as exc:
             logger.debug("[symbol-evo] scheduling failed (non-fatal): %s", exc)
 
@@ -2047,6 +1989,9 @@ class Orchestrator:
             logger.warning("[somatic] metabolic floor (energy=%.2f) — body at rest-need, no forced sleep",
                            self.somatic.state.metabolic_energy)
 
+        from core import take_reads_state as _trs   # J-5674 (D-1316): record only, switch off
+        _trs.record_after_cycle(self, raw_input, input_type, cycle_short)
+
         return output
 
     # ------------------------------------------------------------------
@@ -2123,16 +2068,18 @@ class Orchestrator:
 
             # Climate warp — tilt the search toward the active psychological weather. beta
             # scales with climate pressure (0.15 calm .. 0.45 charged). No-op when flat.
-            bias_vec, beta = _climate_bias_vec(self.state.climate)
+            with _pssm.part("climate_bias"):          # J-5134: sub-stage timing, log only
+                bias_vec, beta = _climate_bias_vec(self.state.climate)
 
-            fragments = memory_store.retrieve(
-                episodic_keys = keys.episodic_keys,
-                semantic_keys = keys.semantic_keys,
-                time_bias     = keys.time_bias,
-                query_text    = query_text,
-                bias_vec      = bias_vec,
-                bias_weight   = beta,
-            )
+            with _pssm.part("store_query"):
+                fragments = memory_store.retrieve(
+                    episodic_keys = keys.episodic_keys,
+                    semantic_keys = keys.semantic_keys,
+                    time_bias     = keys.time_bias,
+                    query_text    = query_text,
+                    bias_vec      = bias_vec,
+                    bias_weight   = beta,
+                )
             self.state.memory_fragments = fragments
             self._deep_recall_balance(fragments)   # bring the OLD detail behind the central gist into recall
             # ASSOCIATIVE RECALL — LIVE (2026-06-23): augment the topical retrieve with the TRAIL, so every
@@ -2146,79 +2093,36 @@ class Orchestrator:
             # and the shadow M2 block right below (unchanged, still log-only for all three modes).
             try:
                 from core import associative_recall as _ar
-                _trail = await asyncio.to_thread(_ar.recall_memory_fragments, query_text)
+                with _pssm.part("trail"):
+                    _trail = await asyncio.to_thread(_ar.recall_memory_fragments, query_text)
                 if _trail:
-                    _have = {getattr(f, "fragment_id", "") for f in fragments}
+                    # F-5457: build on state.memory_fragments, NOT the local `fragments` -- _deep_recall_balance
+                    # (above) already rebound state.memory_fragments with its old-detail additions, and
+                    # `fragments + _added` threw those away whenever the trail added anything.
+                    _have = {getattr(f, "fragment_id", "") for f in self.state.memory_fragments}
                     _added = [f for f in _trail if getattr(f, "fragment_id", "") not in _have]
                     if _added:
-                        self.state.memory_fragments = fragments + _added
+                        self.state.memory_fragments = self.state.memory_fragments + _added
+                        from core import recall_prompt_frag_log as _rpf   # J-5002: base-vs-trail mark for the Recall fragment log
+                        _rpf.note_trail(self.state.cycle_id, [getattr(x, "fragment_id", "") for x in _added])
                         logger.debug("[memory] trail augmented recall with +%d associative fragments", len(_added))
             except Exception as _arexc:
                 logger.debug("[memory] trail augment skipped (non-fatal): %s", _arexc)
-            # M2 SHADOW (2026-08-25, J-0263, memory_multiway_linking.md): observe-only edge-aware
-            # trail comparison, logged to data/associative_recall_shadow.jsonl. Changes NOTHING about
-            # what fragments feed cognition — `shadow_compare` only ever WRITES a log line. Wired here
-            # (not somewhere it was already firing) because it had zero callers anywhere before this
-            # job — see shadow_compare's own docstring for the verification. `fragments` at this point
-            # is still just the topical retrieve (the trail-augmentation block above runs first but
-            # only ever appends to self.state.memory_fragments, never rebinds `fragments`), matching
-            # shadow_compare's original "vs current live retrieve" contract.
+            # SIX OBSERVE-ONLY SHADOWS (M2 J-0263, Lens 1/2/3 D-0070/D-0170, key shadow J-3310/D-0552, chapter
+            # descent J-3319/D-0637): each only WRITES a log line and changes nothing that feeds cognition, so
+            # since F-5458 they run as ONE tracked background task (core/recall_shadow_bg.py, ~2.3 s off every
+            # turn) on snapshots taken here. Same order, same inputs as before: `_cur_ids` is the topical
+            # retrieve (pre-trail), the chapter-descent snapshot is the served set after trail augmentation.
+            # Kill switches are unchanged (each module's own flag). Restart-gated.
             try:
-                _cur_ids = [getattr(f, "fragment_id", "") for f in fragments]
-                await asyncio.to_thread(_ar.shadow_compare, query_text, _cur_ids)
+                from core import recall_shadow_bg as _rsb
+                with _pssm.part("shadow_schedule"):
+                    self._track_task(asyncio.create_task(_rsb.run_recall_shadows(
+                        query_text, [getattr(f, "fragment_id", "") for f in fragments],
+                        tuple(self.state.memory_fragments), keys, bias_vec, beta,
+                        self.state.cycle_id, self.state.input_type)))
             except Exception as _shexc:
-                logger.debug("[memory] M2 shadow compare skipped (non-fatal): %s", _shexc)
-            # LENS 1 SHADOW (2026-08-29, D-0070, J-0345, docs/staged/du_recall_lens_upgrades.md): observe-only
-            # spectral-diffusion comparison, logged to its OWN file (data/associative_recall_lens1_shadow.jsonl,
-            # `shadow_compare_lens1`'s own `_LENS1_LOG`) — deliberately separate from the M2 block just above so
-            # this can never race M2's in-flight shadow trail (J-0280). Changes NOTHING about what feeds
-            # cognition; `shadow_compare_lens1` only ever WRITES a log line, same as `shadow_compare`.
-            try:
-                await asyncio.to_thread(_ar.shadow_compare_lens1, query_text, _cur_ids)
-            except Exception as _l1exc:
-                logger.debug("[memory] Lens 1 shadow compare skipped (non-fatal): %s", _l1exc)
-            # LENS 2 SHADOW (2026-09-05, D-0170, docs/staged/du_recall_lens_upgrades.md): observe-only
-            # fact-anchoring comparison, logged to its own file (data/associative_recall_lens2_shadow.jsonl).
-            # Changes NOTHING about what feeds cognition; `shadow_compare_lens2` only ever WRITES a log line.
-            try:
-                await asyncio.to_thread(_ar.shadow_compare_lens2, query_text, _cur_ids)
-            except Exception as _l2exc:
-                logger.debug("[memory] Lens 2 shadow compare skipped (non-fatal): %s", _l2exc)
-            # LENS 3 SHADOW (2026-09-05, D-0170, docs/staged/du_recall_lens_upgrades.md): observe-only
-            # counterfactual-ensemble re-ranking comparison, logged to its own file
-            # (data/associative_recall_lens3_shadow.jsonl). Changes NOTHING about what feeds cognition;
-            # `shadow_compare_lens3` only ever WRITES a log line.
-            try:
-                await asyncio.to_thread(_ar.shadow_compare_lens3, query_text, _cur_ids)
-            except Exception as _l3exc:
-                logger.debug("[memory] Lens 3 shadow compare skipped (non-fatal): %s", _l3exc)
-            # KEY SHADOW (J-3310, D-0552, row P-0004, docs/reviews/memory_router_keys_shadow_design_J-3163.md):
-            # observe-only. Re-scores the cached embedding matrix with the router's keys blended into the query
-            # vector (arms A05/A025), two reserved key slots (B) and last cycle's keys (control N), and logs the id
-            # sets to data/key_shadow.jsonl. Changes NOTHING about what feeds cognition and does not touch
-            # store.retrieve(); `shadow_compare_keys` only ever WRITES a log line and never raises. Kill switch:
-            # core.memory.key_shadow.KEY_SHADOW_ON. Restart-gated.
-            try:
-                from core.memory import key_shadow as _ks
-                await asyncio.to_thread(
-                    _ks.shadow_compare_keys, query_text, keys, keys.time_bias, bias_vec, beta,
-                    [getattr(f, "fragment_id", "") for f in fragments], self.state.cycle_id, self.state.input_type)
-            except Exception as _ksexc:
-                logger.debug("[memory] key shadow skipped (non-fatal): %s", _ksexc)
-            # CHAPTER DESCENT SHADOW (J-3319, D-0637, docs/reviews/J-3248_chaptered_memory_recall_review.md section 6):
-            # observe-only. When a chapter gist is already in the served set (origin == 'chapter', relevance >= 0.25),
-            # logs the members of that chapter closest to the query (plus a same-chapter and an unwalled control) to
-            # data/chapter_descent_shadow.jsonl. INJECTS NOTHING: it reads a snapshot tuple of the served set and the
-            # return value is ignored, so what feeds cognition is byte-identical. Kill switch:
-            # core.chapter_descent_shadow.CHAPTER_DESCENT_SHADOW. Reader: J-3320 (gated read of that log).
-            # Restart-gated.
-            try:
-                from core import chapter_descent_shadow as _cds
-                await asyncio.to_thread(
-                    _cds.shadow_descent, tuple(self.state.memory_fragments), query_text,
-                    self.state.cycle_id, self.state.input_type)
-            except Exception as _cdsexc:
-                logger.debug("[memory] chapter descent shadow skipped (non-fatal): %s", _cdsexc)
+                logger.debug("[memory] recall shadows not scheduled (non-fatal): %s", _shexc)
             if bias_vec is not None and beta > 0.0:
                 dim, val = self.state.climate.dominant()
                 logger.debug("[memory] retrieved %d fragment(s) — climate-warped beta=%.2f "
@@ -2228,6 +2132,21 @@ class Orchestrator:
         except Exception as exc:
             logger.error("[memory] retrieval failed: %s", exc)
 
+    def _track_task(self, task: "asyncio.Task") -> "asyncio.Task":
+        """F-5457: track a FINITE per-cycle task so stop_background() can cancel it, and drop it from
+        `_background_tasks` the moment it finishes (the list used to keep every finished task and its
+        closure for the life of the process). Long-lived loops still use `_background_tasks.append`."""
+        self._background_tasks.append(task)
+
+        def _done(t, _tasks=self._background_tasks):
+            try:
+                _tasks.remove(t)
+            except ValueError:
+                pass   # already cleared by stop_background()
+        task.add_done_callback(_done)
+        return task
+
+    @_pssm.timed("deep_recall")
     def _deep_recall_balance(self, fragments: list) -> None:
         """DEEP-RECALL BALANCE (2026-06-22, founder call): bring the OLD detail behind the central gist into
         recall — in ALL areas — so memories are usable, balanced against the new. For the top-relevance gist(s)
@@ -2260,7 +2179,7 @@ class Orchestrator:
                     seen.add(d["fragment_id"])
                     added.append(_MF(
                         fragment_id=d["fragment_id"],
-                        content="[the detail behind a memory] " + (d.get("content") or "")[:400],
+                        content="[the detail behind a memory] " + (d.get("content") or ""),
                         layer="archive", relevance=round(g.relevance * 0.9, 3),
                         timestamp=time.time(), origin="deep_recall", abstraction_level=0))
                     n_g += 1
@@ -2359,7 +2278,7 @@ class Orchestrator:
             self.state.memory_fragments = self.state.memory_fragments + [frag]
         except Exception as exc:
             logger.debug("[library] fragment inject failed (non-fatal): %s", exc)
-        logger.info("[library] consulted (testimony, unverified): %s", testimony[:90])
+        logger.info("[library] consulted (testimony, unverified): %s", testimony)
 
     def _log_correlation(self) -> None:
         """
@@ -2423,7 +2342,7 @@ class Orchestrator:
             )
             new = [f for f in found if f.fragment_id not in existing]
             self.state.memory_fragments = self.state.memory_fragments + new
-            logger.info("[epistemic] search '%s' -> +%d new fragment(s)", query[:50], len(new))
+            logger.info("[epistemic] search '%s' -> +%d new fragment(s)", query, len(new))
         except Exception as exc:
             logger.error("[epistemic] search failed: %s", exc)
 
@@ -2879,6 +2798,7 @@ class Orchestrator:
     # T2 pattern loader — recurring subconscious synthesis read-back
     # ------------------------------------------------------------------
 
+    @_pssm.timed("recurring_patterns")
     def _load_recurring_patterns(
         self,
         lookback_seconds: int = 7200,
@@ -2894,20 +2814,12 @@ class Orchestrator:
         try:
             from collections import Counter
             cutoff = time.time() - lookback_seconds
-            entries = []
-            with open(_SUBCONSCIOUS_LOG, encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    try:
-                        e = json.loads(line)
-                    except json.JSONDecodeError:
-                        continue
-                    if (e.get("type") == "T2_synthesis"
-                            and e.get("ts", 0) >= cutoff
-                            and "pattern_label" in e):
-                        entries.append(e)
+            # F-5458: read newest-first and stop at the cutoff instead of parsing the whole (10 MB+) log every
+            # cycle (91 ms -> 0.1 ms). Reversed back to file order so "most recent observation" below is unchanged.
+            from core.recall_shadow_bg import recent_jsonl_records
+            entries = [e for e in recent_jsonl_records(_SUBCONSCIOUS_LOG, cutoff)
+                       if e.get("type") == "T2_synthesis" and "pattern_label" in e]
+            entries.reverse()
 
             counts = Counter(e["pattern_label"] for e in entries)
             patterns = []
@@ -2920,7 +2832,7 @@ class Orchestrator:
                      if e.get("pattern_label") == label),
                     "",
                 )
-                patterns.append({"label": label, "count": count, "observation": obs[:220]})
+                patterns.append({"label": label, "count": count, "observation": obs})
             return patterns
         except Exception as exc:
             logger.debug("[T2 patterns] load failed (non-fatal): %s", exc)
@@ -2937,7 +2849,11 @@ class Orchestrator:
         additionally streamlines the pipeline" bypass (see _procedure_automatic) was RETIRED
         2026-08-22 — see PROC_AUTOMATIC_PROFICIENCY's own retirement comment. No LLM — an
         embedding match. The response is still generated fresh; this shapes HOW, not WHAT.
+        Retired by D-0676 / D-1554: with the switch off nothing is matched, so nothing is injected or reinforced.
         """
+        from core import skill_musings
+        if not skill_musings.T5_CONVERSATIONAL_COMPILE:
+            return
         text = self.state.raw_input.strip()
         if len(text) < HABITUATION_MIN_CHARS:
             return
@@ -2974,7 +2890,7 @@ class Orchestrator:
         logger.info(
             "[CYCLE %s] procedural skill recognised (prof=%.2f sim=%.2f%s): %s",
             self.state.cycle_id[:8], match["proficiency"], match["similarity"],
-            ", AUTOMATIC" if self._procedure_automatic() else "", match["trigger_summary"][:50],
+            ", AUTOMATIC" if self._procedure_automatic() else "", match["trigger_summary"],
         )
 
     def _procedure_automatic(self) -> bool:
@@ -2989,7 +2905,7 @@ class Orchestrator:
     # Emotional pre-retrieval (C.2) — the amygdala gate, deterministic
     # ------------------------------------------------------------------
 
-    def _emotional_pre_retrieval(self) -> None:
+    def _emotional_pre_retrieval(self, fetched: tuple | None = None) -> None:
         """
         Before any reasoning node runs, match the raw input against charged memory and,
         if it resonates, lean carried affect toward the recalled feeling. The prior is
@@ -3005,8 +2921,11 @@ class Orchestrator:
             # J-2250 (D-0450): on an idle cycle or the /quit farewell, the scan drops self-echo candidates (the
             # running question's own earlier "Q:" summaries / earlier farewells); a genuine human cycle, or the flag
             # off, calls the scan exactly as before.
-            echo = self._pre_affect_self_echo_ctx()
-            if echo is None:
+            if fetched is not None:   # J-5799: core.pre_affect_offload already ran the scan on a worker thread
+                echo, best, error = fetched
+                if error is not None:
+                    raise error
+            elif (echo := self._pre_affect_self_echo_ctx()) is None:
                 best = memory_store.emotional_prior_best(self.state.raw_input)
             else:
                 best = memory_store.emotional_prior_best(self.state.raw_input, self_echo=echo)
@@ -3302,56 +3221,16 @@ class Orchestrator:
         except Exception:
             pass
 
-    async def _reentry_shadow(self, draft: str, kind: str, topic: str = "") -> dict | None:
-        """Within-cycle reentry (Tier-2 A): supply the primitives and run the settle loop. Revision routes
-        to the BACKGROUND lane at tier 3 (yields to all real cognition); the new ingredient is targeted
-        retrieval (decoupled from the drafter). Returns the settle record (or None on skip/error) — the
-        caller decides whether to admit it (Phase 1, D-0106) or discard it (Phase 0 shadow fallback)."""
-        from core import reentry as _re
-        from core.model_client import call_node
-        from core.schema import SERVE_CHAINS
-        from core.memory.store import _embed, retrieve as _mem_retrieve
-
-        _bg = SERVE_CHAINS.get("background") or SERVE_CHAINS["hot"]
-
-        async def _revise(prompt: str) -> str:
-            # SERVE_CHAINS values are failover LISTS; call_node takes ONE base_url. Passing the whole
-            # list built the URL "['http://…']/v1/chat/completions" → aiohttp raised → settle_shadow's
-            # fail-open ate it → 0 rows for 6 weeks (found 2026-08-14). Walk the chain (Ramses naps).
-            last_exc: Exception | None = None
-            for _url in _bg:
-                try:
-                    return await call_node(_url, "You are thinking a thought over, in your own voice.",
-                                           prompt, max_tokens=220, temperature=0.6, json_mode=False, tier=3)
-                except Exception as exc:
-                    last_exc = exc
-            raise last_exc if last_exc else RuntimeError("background chain empty")
-
-        def _retrieve(query: str):
-            # DECOUPLED ingredient (fix 2026-07-06): retrieving on the DRAFT returned fragments ~identical to
-            # it → the settle's novelty guard rejected them all → 0 passes, NEVER logged (the shadow never ran
-            # despite conversations). Supply genuinely decoupled material: the standing bicameral CONTRADICTION
-            # (the design's canonical named-contradiction ingredient) + retrieval on the TOPIC (the human turn),
-            # not the draft.
-            out: list[str] = []
-            try:
-                from core import emissary as _em
-                sc = _em.standing_contradiction()
-                if sc:
-                    out.append(sc)
-            except Exception:
-                pass
-            try:
-                frs = _mem_retrieve([], [], query_text=(topic or query), limit=8)
-                out += [getattr(f, "content", "") for f in frs if getattr(f, "content", "")]
-            except Exception:
-                pass
-            return out
-
-        return await _re.settle_shadow(draft, kind, revise=_revise, retrieve=_retrieve, embed=_embed)
-
     def _persist_cycle(self) -> None:
         """Store a summary of this cycle to episodic memory and feed background nodes."""
+        try:   # factory flow M11 (switch `cycle_authorship`, OFF by default): False = nothing stored, the legacy path below runs unchanged
+            from core import cycle_fragment as _cyc_frag
+            if _cyc_frag.persist(self):
+                return
+        except profile.NonLiveWriteError:   # R1 fix 4: raised only after the turn is stored; never fall to the legacy path (a second store)
+            raise
+        except Exception as exc:
+            logger.debug("[cycle-fragment] persist call failed (legacy path used): %s", exc)
         # Lead with the Q→A exchange so retrieval always surfaces both sides.
         # The old format buried the response at the end of a multi-part string —
         # since the Executive prompt shows frag.content[:250], anything past that
@@ -3360,21 +3239,22 @@ class Orchestrator:
         response_text = self.state.voice.final if self.state.voice else ""
         summary_parts = [
             f"Q: {self.state.raw_input}",
-            f"A: {response_text[:350]}",
+            f"A: {response_text}",
         ]
         # Include active tensions in the stored fragment so future Recall nodes
         # can reconstruct not just what was said but what the live friction was.
+        from core import count_limits as _cl   # D-1389..D-1391 (switch count_limits_off)
         if self.state.recall and self.state.recall.tensions:
             summary_parts.append(
-                "Tensions: " + " | ".join(self.state.recall.tensions[:2])
+                "Tensions: " + " | ".join(_cl.first(self.state.recall.tensions, 2, "cycle_summary.tensions"))
             )
         # Commit the BOUND SCENE (C.4), not just raw fragments — the episodic buffer's
         # integrated moment is the richer, more internally consistent memory trace.
         if self.state.episodic_scene and self.state.episodic_scene.scene:
-            summary_parts.append(f"Scene: {self.state.episodic_scene.scene[:200]}")
+            summary_parts.append(f"Scene: {self.state.episodic_scene.scene}")
             if self.state.episodic_scene.dissonance:
                 summary_parts.append(
-                    "Dissonance: " + " | ".join(self.state.episodic_scene.dissonance[:2])
+                    "Dissonance: " + " | ".join(_cl.first(self.state.episodic_scene.dissonance, 2, "cycle_summary.dissonance"))
                 )
         if self.state.perception:
             summary_parts.append(f"Perception: {self.state.perception.summary}")
@@ -3383,7 +3263,7 @@ class Orchestrator:
             from core import mood as _mood_w
             summary_parts.append(f"Emotion: {e.primary} (mood {_mood_w.valence_word(e.valence)})")
         if self.state.reflection:
-            summary_parts.append(f"Reflection: {self.state.reflection.draft[:150]}")
+            summary_parts.append(f"Reflection: {self.state.reflection.draft}")
 
         summary = "\n".join(summary_parts)
 
@@ -3398,6 +3278,7 @@ class Orchestrator:
             valence=_mood.current_valence(), felt=_mood.current_felt(),
             input_type=self.state.input_type,   # J-3173 / D-0561: so an internal cycle is not later labelled a conversation
         )
+        from core.cycle_fragment import record_sources as _cyc_src; _cyc_src(self.state, fragment_id)   # source_record: record only
         self._log_affect()
 
         # Feed background nodes — pass fragment_id so Consolidation can track lineage.
@@ -3411,6 +3292,7 @@ class Orchestrator:
         if "curiosity" in self.nodes:
             theme = self.state.perception.summary if self.state.perception else self.state.raw_input
             self.nodes["curiosity"].add_theme(theme, source=self.state.input_type)   # J-2322 provenance tag
+            from core import curiosity_writeahead as _cwa; _cwa.ensure_started(self)   # J-5017 (D-1064): flag-gated idle-gap write-ahead
 
     def _log_affect(self) -> None:
         """Append one affect telemetry line per cycle. Best-effort; never breaks a cycle."""
@@ -3525,8 +3407,15 @@ class Orchestrator:
                     self.state.interrupt_requested = False
                     self.state.interrupt_source    = None
                     logger.info("[ignition] dominant=%s -> autonomous thought: %s",
-                                dominant_dim, question[:80])
+                                dominant_dim, question)
+                    from core import satisfaction as _sat
+                    _sat.record_new_caller("curiosity_fired", dominant_dim)   # J-6014: switch default off; never raises
                     await self.run_cycle(question, input_type="internal")
+                    try:   # J-5018: the cycle on this question has finished; the idle seed's lingering line moves on (flag-gated read)
+                        from nodes.idle_thought.seed_part_lingering_question import mark_cycled as _lq_mark
+                        _lq_mark(question)
+                    except Exception:
+                        pass
                     return
             logger.debug("[ignition] no curiosity question available (dim=%s)", dominant_dim)
         except profile.NonLiveWriteError:
@@ -3594,10 +3483,10 @@ class Orchestrator:
                     # TRANSPORT MANAGER periodic scan (J-0473, 2026-09-02, re-wiring J-0374's
                     # lost edit — see docs/plans/transport_manager.md Current State / F-0645).
                     # Piggybacks this same ~5s substrate tick, internally rate-limited to ~60s
-                    # (once every 12 ticks) per the plan's own spec. Shadow-only for now
-                    # (TRANSPORT_LIVE gates delivery inside dispatch_tick/couriers — this call
-                    # site does not itself deliver anything, it only lets the scan+shadow-log
-                    # accrue real data). Fail-open, matching every other block in this loop.
+                    # (once every 12 ticks) per the plan's own spec. Shadow-only: dispatch_tick()
+                    # only logs its verdict (no delivery mechanism; TRANSPORT_LIVE gates nothing
+                    # in transport_manager.py), so this only lets scan+shadow-log accrue data.
+                    # Fail-open, matching every other block in this loop.
                     try:
                         _transport_ticks += 1
                         if _transport_ticks >= 12:
@@ -3617,6 +3506,7 @@ class Orchestrator:
                 except Exception:
                     pass
         self._background_tasks.append(asyncio.create_task(_substrate_loop()))
+        from core import wake_stall_probe; wake_stall_probe.start()   # J-5467, switch wake_stack_probe, off
         # interval=60 (J-0433, 2026-09-02, closing F-0587's one unexplained tick constant):
         # this is a POLL granularity, not an LLM-pacing constant like STREAM_GAP_SECS — unlike
         # every other tick constant here it does NOT need to be checked against ConsolidationNode's
@@ -3754,7 +3644,7 @@ class Orchestrator:
                 except Exception:
                     pass
             elif dream:
-                logger.info("[nightly-sleep] dreamed: %s", dream[:80])
+                logger.info("[nightly-sleep] dreamed: %s", dream)
                 # Refresh recent_dreams so the waking monologue grazes on the new dream.
                 import datetime as _dt
                 state.recent_dreams.insert(0, {

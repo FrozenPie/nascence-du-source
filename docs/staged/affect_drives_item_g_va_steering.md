@@ -1,27 +1,38 @@
 # Affect Drives Item G: valence in retrieval (sub-path 2) before any activation steering (sub-path 1)
 
-> Status: 🟡 SHADOW ranker built, flag off (J-4403); staged 2026-11-18 (J-4347, from J-4236). Sub-path 1 ruled NO (D-0862). Parent: `docs/plans/affect_drives.md` Item G.
+> Status: DEFERRED (parked). Sub-path 2 parked by D-1555 (travis, 2026-12-14): `VALENCE_RANK_SHADOW` off from the next restart after the J-6194 merge; reopen once a text-tone estimator passes. Shadow ranker (J-4403) and its rows kept. Sub-path 1 ruled NO (D-0862). Parent: `docs/plans/affect_drives.md` Item G.
 
 ```plan-state
-stage: shadow
-phase: design; sub-path 2 shadow ranker first; sub-path 1 held behind its own founder decide
-verified: 2026-11-18
-next: founder rules whether mood-congruent retrieval is allowed and whether activation steering is ever allowed
+stage: deferred
+phase: sub-path 2 parked (D-1555): VALENCE_RANK_SHADOW=False, commit 1856be75 on jobrun/J-6194, takes effect after merge and next restart
+verified: 2026-12-16
+evidence_read: 2026-12-14
+next: Nothing to do until a text-tone estimator reaches r 0.7 against hand labels (J-5087 line), or a later read shows useful tone-appropriate top-5 changes; G1 stays unbuilt (D-0862)
 cluster: 6
 ```
 
-## Current State — verified 2026-11-20
+## Current State — verified 2026-12-16
+- **2026-12-16**: J-6250 (Claude): ROADMAP badge changed from shadow to deferred to match D-1555 (commit ec2dfeda); commit 1856be75 (flag off) is now on master.
+
+- **2026-12-15**: J-6194 (Claude) applies D-1555 (travis, 2026-12-14): sub-path 2 PARKED. VALENCE_RANK_SHADOW set False in core/memory/store.py (commit 1856be75, branch jobrun/J-6194, restart-gated; unmerged at time of writing). core/valence_rank_shadow.py and data/valence_rank_shadow.jsonl are kept. Reopen if a text-tone estimator reaches r 0.7 or better against hand labels, or a later read shows the current term changing top-5 membership in a useful share of retrievals with tone-appropriate items.
+- **2026-12-15** (F-7257): J-6161 (Claude): the close / reword / new-signal choice is the founder's (D-0862, D-0961 both his; D-0961's revisit condition has not fired), opened as D-1555 with Claude recommending close. F-7257: the term changed top-5 membership in 17 of 1189 v2 rows, a best-case signal at the same weight could have changed up to 570. Flag left on, nothing graduated. Apply job J-6194 waits on the ruling.
+
+- **2026-12-14** (F-7194): J-5319 (F-7194): decoupled blind labels done on 20 negative + 20 positive retrievals. Term changes top-5 membership in 1 of 20 per half (neutral for neutral); stored valence is mood at encoding, not text tone. NOT graduable, nothing flipped. Follow-up J-6161 decides close / reword / new signal.
+- **2026-12-08**: Plan truth check AUD-06: read of data/valence_rank_shadow.jsonl finds 967 v=2 rows, 55 with mood_valence above 0.3, so the F-6232 statement that no positive-mood row exists is out of date.
+
+- **2026-11-30** (F-6232): J-5289 read of 389 v2 shadow rows (F-6232): term is sign-safe on negative mood (3 congruent / 0 opposite-sign promotions vs v1's 7x opposite-sign) but nearly inert (bonus <= 0.025); all strong-mood rows negative so elation side untested; no negative-spiral pattern; decoupled hub labels not obtained (Du up). Not graduable; nothing flipped.
+- **2026-11-26** (F-5708): J-4940: shadow bonus v2 sign-sensitive built on branch jobrun/J-4940 (restart-gated merge); v1 evidence restarts
 
 ### What we have
-- Sub-path 2 shadow ranker is built: `core/valence_rank_shadow.py` (J-4403, D-0862 part 1), hooked in `core/memory/store.py` behind `VALENCE_RANK_SHADOW = False` (line 2024, hook near line 2342). It logs to `data/valence_rank_shadow.jsonl`, which does not exist yet because the flag is off.
+- Sub-path 2 shadow ranker is built: `core/valence_rank_shadow.py` (J-4403, D-0862 part 1), hooked in `core/memory/store.py` behind `VALENCE_RANK_SHADOW` (False since J-6194, D-1555). While on, it logged to `data/valence_rank_shadow.jsonl`; the rows are kept.
 - D-0862 ruled: bounded valence term in retrieval behind shadow YES; activation steering NO (sub-path 1 is not to be built). The raw `valence` column exists (`core/memory/store.py:713`).
 - Naming drift: this plan says flag `VALENCE_RANK`; the code flag is `VALENCE_RANK_SHADOW`.
 
 ### What we need
-- Flip `VALENCE_RANK_SHADOW` (restart-gated) and accrue about 3 days of rows; then the 20-retrieval manual review by a decoupled reader per section 4.
+- Reopen condition (D-1555): a text-tone estimator reaching r 0.7 or better against hand labels (J-5087 line), or a later read showing the current term changing top-5 membership in a useful share of retrievals with tone-appropriate items.
 
 ### What we're doing next
-- Founder go to flip the shadow flag at the next Du restart; read `data/valence_rank_shadow.jsonl` afterwards. G1 stays unbuilt per D-0862.
+- Nothing on sub-path 2 while parked. G1 stays unbuilt per D-0862.
 
 ## 1. What it is
 Affective retrieval is flattened: `felt_text()` -> MiniLM loses sign and magnitude (core/memory/store.py:708-714 says so).

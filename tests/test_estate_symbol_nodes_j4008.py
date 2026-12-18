@@ -8,6 +8,7 @@ sys.path.insert(0, str(WT))
 import core                                                            # BEFORE lab_env
 assert str(Path(core.__file__).resolve()).startswith(str(WT)), core.__file__
 from core import identity_estate as ie
+ie.SYMBOL_NODES_GATE_ON_READBACK = False   # J-3816: these tests pin the ungated emission path
 import core.memory.store as store
 
 ok = []

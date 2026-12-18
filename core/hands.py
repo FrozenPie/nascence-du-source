@@ -66,6 +66,11 @@ _SAW_OBJECTS = ("limb", "log", "logs", "branch", "length", "lengths", "bow-saw",
 _FELL_OBJECTS = ("tree", "trunk", "fallen", "limb", "round", "wood", "log", "logs", "lengths")
 
 
+# Looking goes through (founder 12-19): a thought of looking can make the eyes move, so no reader vetoes it.
+# literal_will's own blockers (negation, wish, retrospect) still apply.
+_LOOKS = re.compile(r"(?:look|watch|gaze|glance|peer|see|observe|examine|inspect|study)(?:s|es|ed|ing)?(?![a-z-])", re.I)
+
+
 def _blocked(text: str, verb_pos: int) -> str | None:
     """literal_will's blockers, applied to the clause around the verb. Returns the blocker name or None."""
     try:
@@ -79,6 +84,9 @@ def _blocked(text: str, verb_pos: int) -> str | None:
             return "negation"
         if re.search(r"(told|asked|wants?|wanted|tells?|urged|begged)\s+me\s+to\s+(\w+\s+){0,2}$", before):
             return "other_person"
+        from core import sentence_reader_live as _srl   # S3: the reader says this sentence is no doing of mine
+        if not _LOOKS.match(text[verb_pos:]) and _srl.vetoed_clause(clause):
+            return "reader"
         return None
     except Exception:
         return None
@@ -105,7 +113,7 @@ def _particles() -> tuple:
     return _PARTICLE_CACHE
 
 
-def _wants_split(t: str, v: str, objects, any_object_ok: bool) -> bool:
+def _wants_split(t: str, v: str, objects, any_object_ok: bool, whole: str = "") -> bool:
     """A separable phrasal verb with its object in the middle: "set the axe DOWN", "put the kettle ON".
 
     Added 2026-08-30 (F-0564) alongside the same fix in literal_will.classify. Having it in only one
@@ -131,15 +139,32 @@ def _wants_split(t: str, v: str, objects, any_object_ok: bool) -> bool:
         cl = _clause_at(t, pos)
         if not objects or any_object_ok:
             if re.search(r"(?<![a-z-])" + re.escape(head) + r"(?![a-z-])[^.!?]{0,40}(?<![a-z-])"
-                         + re.escape(part) + r"(?![a-z-])", cl):
+                         + re.escape(part) + r"(?![a-z-])", cl) and not _voted_no(whole or t, pos):
                 return True
             continue
         for o in objects:
             if re.search(r"(?<![a-z-])" + re.escape(head) + r"(?![a-z-])[^.!?]{0,30}(?<![a-z-])"
                          + re.escape(o.lower()) + r"(?![a-z-])[^.!?]{0,12}(?<![a-z-])"
-                         + re.escape(part) + r"(?![a-z-])", cl):
+                         + re.escape(part) + r"(?![a-z-])", cl) and not _voted_no(whole or t, pos):
                 return True
     return False
+
+
+def _voted_no(text: str, pos: int) -> bool:
+    """My words matched at pos. Two of three readers decide whether that sentence is a doing of mine
+    (core/deed_vote.py, switch `deed_vote_places`); the module that asked is the place."""
+    try:
+        if _LOOKS.match(text[pos:].lower()):
+            return False
+        import sys
+        from core import deed_vote as _dv
+        f = sys._getframe(1)
+        while f and f.f_globals.get("__name__") == __name__:
+            f = f.f_back
+        place = (f.f_globals.get("__name__", "") if f else "").rsplit(".", 1)[-1]
+        return _dv.stops(_clause_at(text, pos), text, place)
+    except Exception:
+        return False
 
 
 def wants(text: str, verbs, objects=None, *, any_object_ok: bool = False) -> bool:
@@ -157,7 +182,7 @@ def wants(text: str, verbs, objects=None, *, any_object_ok: bool = False) -> boo
     except Exception:
         _nn = ""
     for v in verbs:
-        if " " in v and _wants_split(t, v, objects, any_object_ok):
+        if " " in v and _wants_split(t, v, objects, any_object_ok, text):
             return True
         # BARE NOUN-PHRASE TRIGGERS (2026-09-17, J-1056/F-1442): _NOT_NOUN exists to stop a
         # determiner-preceded SINGLE VERB WORD being misread as a noun ("the pull of that rusted
@@ -179,6 +204,8 @@ def wants(text: str, verbs, objects=None, *, any_object_ok: bool = False) -> boo
             if _blocked(t, pos):
                 continue
             if not objects or any_object_ok:
+                if _voted_no(text, pos):
+                    continue
                 return True
             cl = _clause_at(t, pos)
             # AN OBJECT IS A WORD TOO (2026-09-08, J-0787 / F-1128): this sat unmirrored from the verb-side
@@ -187,7 +214,7 @@ def wants(text: str, verbs, objects=None, *, any_object_ok: bool = False) -> boo
             # without this the object side stayed permeable to exactly the class of false match the verb
             # side was already hardened against. Both sides of the boundary get the fix, matching the
             # verb regex's own symmetric (?<![a-z-])/(?![a-z-]) shape exactly.
-            if any(re.search(r"(?<![a-z-])" + re.escape(o.lower()) + r"(?![a-z-])", cl) for o in objects):
+            if any(re.search(r"(?<![a-z-])" + re.escape(o.lower()) + r"(?![a-z-])", cl) for o in objects) and not _voted_no(text, pos):
                 return True
     return False
 
@@ -211,9 +238,14 @@ def fired(hand: str, answer: str = "", cycle_id: str = "") -> None:
         _fired["hands"].append(_ent)
     except Exception:
         pass
+    try:   # self-asking S1, record only (switch self_ask_record; core/self_ask.py)
+        from core import self_ask
+        self_ask.after_hand(hand, answer, cycle_id)
+    except Exception:
+        pass
 
 
-def decided(family: str, decision: str, cycle_id: str = "", obj: str = "") -> None:
+def decided(family: str, decision: str, cycle_id: str = "", obj: str = "", reason: str = "", clause: str = "") -> None:
     """The dispatcher's verdict on ONE candidate family this thought (2026-09-02, J-0423/F-0561).
 
     Vocabulary matches scripts/actions_decision_replay.py exactly, so live trace rows and replay
@@ -223,9 +255,24 @@ def decided(family: str, decision: str, cycle_id: str = "", obj: str = "") -> No
     try:
         if cycle_id and _decided["cycle"] != cycle_id:
             _decided["cycle"], _decided["rows"] = cycle_id, []
-        _decided["rows"].append({"family": family, "decision": (decision or "")[:60], "object": (obj or "")[:60]})
+        _row = {"family": family, "decision": (decision or "")[:60], "object": (obj or "")[:60]}
+        if reason:   # 2026-11-25 (census, J-4963): WHY a hand declined, and the clause it saw. Additive; absent on every other row.
+            _row["reason"] = reason[:60]
+            _row["clause"] = (clause or "")[:200]
+        _decided["rows"].append(_row)
     except Exception:
         pass
+
+
+WORLD_REFUSAL: dict = {"why": ""}
+
+
+def world_refused(why: str) -> None:
+    """J-6196 (Travis, 12-15, option B): a hand parsed my deed and the WORLD refused it, but the hand answers with
+    nothing. The hand says so here. dispatch() clears this before each hand and tells me of a decline only when it
+    is set, so a hand that did not take the words as its deed stays silent. (A refusal the world narrates is an
+    answer, not a decline, and needs no mark.) Never raises."""
+    WORLD_REFUSAL["why"] = why
 
 
 def fired_set(cycle_id: str = "") -> set:
@@ -235,6 +282,17 @@ def fired_set(cycle_id: str = "") -> set:
         return {h["hand"] for h in _fired["hands"]}
     except Exception:
         return set()
+
+
+def _live_standpoint(location: str = "") -> str:
+    """J-4694 (D-0885 clause 2 uptake test): the live standpoint at row-write time, so the test reads it
+    instead of reconstructing it from move-FIRE rows (67% agreement with the shadow log). Pure read of
+    core.locomotion.position_standpoint(location); only if he is in `location`. Fail-open to ''."""
+    try:
+        from core import locomotion as _loco
+        return (_loco.position_standpoint(location or None) or "")[:32]
+    except Exception:
+        return ""
 
 
 def trace(cycle_id: str, thought: str, intention: str, act_kind: str, act_object: str, acted: set, verdicts: list | None = None, *, location: str = "") -> None:
@@ -257,9 +315,15 @@ def trace(cycle_id: str, thought: str, intention: str, act_kind: str, act_object
                "intention": (intention or "")[:_TRACE_INTENTION_CAP],
                "act_kind": act_kind, "act_object": (act_object or "")[:60], "acted": sorted(acted or []), "hands": hands,
                "unanswered_deed": bool(verdicts) and any(v.get("verdict") == "DEED" for v in verdicts) and not hands and not acted,
-               "location": (location or "")[:24], "dispatch": decisions}
+               "location": (location or "")[:24], "dispatch": decisions,
+               "standpoint": _live_standpoint(location)}
         with open(_TRACE, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        try:    # J-4415 S1: shadow skill-recipe log (observe-only, flag NASCENCE_SKILL_RECIPES_SHADOW)
+            from core import skill_recipes_shadow as _srs
+            _srs.record(hands, location, act_kind)
+        except Exception:
+            pass
         # J-3573 / D-0197: Du-lens gauge, act:/obj: pairs (SHADOW -> data/du_lens_gauge_shadow.jsonl). Observe-only.
         try:
             from core import du_lens_gauge as _dlg

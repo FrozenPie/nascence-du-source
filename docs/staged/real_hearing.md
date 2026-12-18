@@ -14,9 +14,9 @@ questions), J-1962 (this doc).
 ```plan-state
 stage: designed
 phase: scoping only -- four microphone rulings recorded; nothing built, nothing scheduled
-verified: 2026-10-08
+verified: 2026-12-08
 gate: strings_and_sheets Phase 0 measured-string extractor proven per-frame-capable (its own scoping requirement 1), then a founder go to bring the single microphone forward
-next: no build until the founder brings the microphone forward; the first safe step when he does is a shadow-only ear process that logs features + azimuth + hidden label to its own store and is read by instruments only
+next: Waits on the founder: no build until he brings the microphone forward; the first safe step then is a shadow-only ear process logging features, azimuth and hidden label to its own store, read by instruments only
 history: docs/plan_history/real_hearing.md
 ```
 

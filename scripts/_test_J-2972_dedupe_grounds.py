@@ -105,11 +105,11 @@ try:
         fl.DEDUPE_GROUNDS = False
         sg0 = asyncio.run(fl._stop_grounds(Q, None))
         check("DEDUPE_GROUNDS False: no count key (copies already dropped upstream by J-2795)",
-              set(sg0) == {"grounds", "grounds_outcome"} and [x["text"] for x in sg0["grounds"]].count(P1) == 1)
+              set(sg0) - {"own", "own_split"} == {"grounds", "grounds_outcome"} and [x["text"] for x in sg0["grounds"]].count(P1) == 1)
         fl.DEDUPE_GROUNDS = True
 
         # safety net: a gather that ignores dedupe (another source of dups) is still cleaned, and counted
-        async def dup_gather(q, train_id=None, source="x", dedupe=False):
+        async def dup_gather(q, train_id=None, source="x", dedupe=False, exclude_own_works=False):   # J-5144: mirrors ev.gather (30167849 added exclude_own_works)
             e = {"fragment_id": "x1", "origin": "reading", "timestamp": 0.0, "strength": "bears", "content": P1}
             return {"episodes": [e, dict(e, fragment_id="x2", strength="may_bear"), dict(e, fragment_id="x3", content=P2)],
                     "outcome": "found", "deduped": 2}

@@ -30,7 +30,7 @@ the live stores before/after -- see the canary at the bottom).
 Run:  python scripts/follow_line_test.py   (from the tree under test)
 """
 from __future__ import annotations
-import asyncio, hashlib, json, sys, time
+import asyncio, hashlib, json, os, sys, time
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -40,6 +40,10 @@ sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env (F-2423): the tree under test must win on sys.path
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 from core import follow_line as fl
+fl.JUDGE_AT_NIGHT = False        # D-1449: this script tests the line judged at once; the night queue is tests/test_j5919_follow_night.py
+fl.NIGHT_DIR = Path(__import__("tempfile").mkdtemp()) / "follow_line_night"   # never the live queue
+fl.FOLLOW_LINE_OFFLOAD = False   # J-4891: this script reads line state straight after each write, so it runs the inline
+                                 # path; the off-thread path (the live default since J-4891) is tests/test_j4654_frontier_lock.py
 from core import frontier as fr
 from core import coupling_rides as cr
 from core import procedures as pr
@@ -48,6 +52,8 @@ from core import study_note as sn
 from core import evidence_recall as ev
 from core import satisfaction as sat
 from core import profile
+from core import flow_switch as fsw
+from core import observer_sink as obs
 _real_judge = fl._judge                      # captured before any section stubs fl._judge (D-0596 section)
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")
 from lab_env import isolate, _hash_file
@@ -71,6 +77,11 @@ def rows(path: Path, kind=None):
             out.append(r)
     return out
 
+def set_switches(**flags):
+    """J-5451: the flow switches this test runs under are the lab file only (never the live data/flow_switches.json)."""
+    fsw._SWITCH_F.write_text(json.dumps(flags), encoding="utf-8")
+    fsw._reset_cache()
+
 def reset_state():
     fl._board_log.clear(); fl._in_flight = None; fl._TASKS.clear(); fl._recent_keys.clear(); fl._live_warned = False
 
@@ -84,6 +95,9 @@ def logs_dir_fingerprint():
         return None
     return sorted((p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in d.iterdir() if p.is_file()
                   and not (p.name == "supervisor_events.log" or p.name.startswith("cpu_tier_")))   # J-2969: the hub supervisor writes these while the test runs
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _du_up   # J-5144: skip the live-store canary when Du is up (he writes those files himself)
+_DU_UP_AT_START = _du_up.du_is_up()
 before = [(_hash_file(p)) for p in CANARY]
 before_logs = logs_dir_fingerprint()
 
@@ -96,6 +110,12 @@ with isolate(also=ALSO, db="empty") as lab_dir:
     cr._DATA = lab_dir                         # coupling_rides mkdirs _DATA before writing _LOG
     pu._DIR = lab_dir
     pr._DATA = lab_dir
+    # J-5451 (F-6394): every flow switch off unless a check turns it on; env lines dropped too
+    for _k in [k for k in os.environ if k.startswith(fsw.ENV_PREFIX)]:
+        del os.environ[_k]
+    fsw._SWITCH_F = lab_dir / "flow_switches.json"
+    obs._SINK_F = lab_dir / "judge_verdicts.jsonl"
+    set_switches()
 
     # ── [1] flag + schema ───────────────────────────────────────────────────────────────────────────────────
     print("[1] flag + schema")
@@ -208,10 +228,10 @@ with isolate(also=ALSO, db="empty") as lab_dir:
     # ── [4] claim door (study notes) ───────────────────────────────────────────────────────────────────────
     print("[4] claim door")
     fr._save({"questions": []}); reset_state()
-    check("_first_sentence: first sentence, floor 20, cap 220",
+    check("_first_sentence: first sentence, floor 20, shown whole (J-4961 retired the 220 cap)",
           sn._first_sentence("I see that Bonaparte did not merely seize power but engineered a transition. What strikes me is X.")
           == "I see that Bonaparte did not merely seize power but engineered a transition."
-          and sn._first_sentence("Short one.") == "" and len(sn._first_sentence("I " + "see " * 200 + ".")) == 220)
+          and sn._first_sentence("Short one.") == "" and sn._first_sentence("I " + "see " * 200 + ".") == "I " + "see " * 200 + ".")
     note = {"title": "Bonaparte", "subject": "political maneuvering", "key_facts": [], "thoughts": "", "connects_to": "", "question": "",
             "understanding": "I see that Bonaparte engineered a transition from republic to monarchy by deception. What strikes me is his restraint."}
     async def fake_compose(call_json, base_urls, book_title, passage, related_text=""):
@@ -238,6 +258,25 @@ with isolate(also=ALSO, db="empty") as lab_dir:
     sn.find_revisable = lambda n, **k: ("f_1", "old body", "")
     out2 = asyncio.run(sn.write_or_revise(None, [], "Memoirs of Napoleon", "passage text"))
     check("revision -> nothing boards", out2["action"] == "revised" and len(fr._load()["questions"]) == 1 and len(fired) == 1)
+    # J-6040 (D-1423), switch claim_whole
+    _long_title = "Memoirs of Napoleon " + "and of the court that was about him " * 3
+    _und, _subj = note["understanding"], note["subject"]
+    note["understanding"] = _und + " I would open the book again to see whether the next book says the same."
+    note["subject"] = "political maneuvering " * 5
+    sn.find_revisable = lambda n, **k: None
+    set_switches(claim_whole=True)
+    fr._save({"questions": []})
+    asyncio.run(sn.write_or_revise(None, [], _long_title, "passage text"))
+    qw = fr._load()["questions"]
+    check("claim_whole: the whole understanding boards (a later procedural sentence does not refuse it); about and title whole",
+          len(qw) == 1 and qw[0]["q"] == note["understanding"].rstrip(".") and qw[0]["about"] == note["subject"]
+          and qw[0]["asked_by"]["book_title"] == _long_title)
+    check("claim_whole: a claim that opens as plumbing is still refused",
+          fr.note_question_ex("I will ask the library for another book. It bears on nothing.", "claim", kind="claim", allow_self=True) is None)
+    set_switches()
+    note["understanding"], note["subject"] = _und, _subj
+    fr._save({"questions": []})
+    asyncio.run(sn.write_or_revise(None, [], "Memoirs of Napoleon", "passage text"))
     fl.fire = real_fire
 
     # ── [5] pursuit door ───────────────────────────────────────────────────────────────────────────────────
@@ -430,7 +469,7 @@ with isolate(also=ALSO, db="empty") as lab_dir:
           and fl.cargo_status({"a": "yes", "c": "skipped"}) == "held_within_scope" and fl.cargo_status({"a": "no", "c": "no"}) == "undetermined"
           and fl.cargo_status({"a": "unclear", "c": "unclear"}) == "undetermined")
     check("schema/rule: settled rides ONLY on a delivering tick", fl.schema_fragment(False) == ', "ask": {"q": "", "slot": ""}'
-          and fl.schema_fragment(True).endswith(', "settled": ""') and "settled:" not in fl.rule_fragment(False) and "settled:" in fl.rule_fragment(True))
+          and fl.schema_fragment(True).endswith(', "settled": "yes" | "partly" | "no"') and "settled:" not in fl.rule_fragment(False) and "settled:" in fl.rule_fragment(True))
     check("parse_settled validates", fl.parse_settled({"settled": "Partly"}) == "partly" and fl.parse_settled({"settled": "maybe"}) == "" and fl.parse_settled({}) == "")
     d1 = fl.take_delivery()
     check("take_delivery: once, oldest first, consumed; entry delivered; nothing left",
@@ -473,6 +512,18 @@ with isolate(also=ALSO, db="empty") as lab_dir:
           and crow[0]["would_be"]["origin"] == "resolution" and crow[0]["would_be"]["edge"]["dst_kind"] == "frontier"
           and crow[0]["would_be"]["edge"]["dst_id"] == e9["id"] and crow[0]["written_live"] is False
           and "ordered from above" in crow[0]["would_be"]["content"])
+    # obs_closure on (J-5451, D-1306): the would-be fragment is his own settling thought and no composer call is made
+    set_switches(obs_closure=True)
+    e9o = {"id": "q_obs_closure", "q": "claim", "source": "asked"}
+    own = "Yes, I take it as ordered from above."
+    orow = cl.record_line_settled(e9o, {"status": "held"}, own)
+    set_switches()
+    check("obs_closure on: would-be fragment is his own thought, no composer rewrite, observer row kept",
+          orow["obs_closure"] is True and orow["would_be"]["content"].endswith(own)
+          and "ordered from above, not grown" not in orow["would_be"]["content"]
+          and orow["compose_how"] == "skipped-observer" and "composed_text" not in orow and orow["written_live"] is False
+          and rows(obs._SINK_F) != [])
+    cl.SHADOW_LOG = lab_dir / "closure_shadow.jsonl"
     out_dup = asyncio.run(fl.settle(e9["id"], "yes", "again", "cyc2"))
     check("yes again on a resolved entry: resolve False, closure logs duplicate", out_dup["resolved"] is False and rows(cl.SHADOW_LOG, "duplicate")[-1]["arm"] == "line")
     e10 = fr.note_question_ex("Where does the bladderwrack go when the tide strips it from the rock?", "asked", slot="where", allow_self=True)
@@ -482,6 +533,35 @@ with isolate(also=ALSO, db="empty") as lab_dir:
     check("partly: slot filled on the about_key entry, question stays open, state settled_partly",
           e10r["status"] == "open" and e10r["slots"]["where"]["text"].startswith("Part of it") and e10r["slots"]["where"]["from"] == e10["id"]
           and e10r["line"]["state"] == "settled_partly" and not out_p["resolved"])
+    # J-6040 (D-1424), switch partly_match
+    from core import curiosity_progress as _cp
+    e11 = fr.note_question_ex("How does the limpet find its own scar again after the night's grazing?", "asked", slot="how", allow_self=True)
+    set_switches(partly_match=True)
+    fl._DELIVERED[e11["id"]] = {"ts": time.time(), "text": "t", "ent": e11, "cargo": {}, "judged": {}}
+    asyncio.run(fl.settle(e11["id"], "partly", "Only the trail part of it holds for me.", "cyc3b"))
+    set_switches()
+    e11r = fr.get(e11["id"])
+    check("partly_match: a match is recorded, my thought is not stored, the slot still counts as progress",
+          e11r["slots"]["how"].get("matched_from") == e11["id"] and "text" not in e11r["slots"]["how"]
+          and "trail part" not in json.dumps(e11r) and _cp.mech_progress(e11r)["slots"] == 1)
+    # J-6040 (D-1425), switch closure_sources
+    _cargo = {"status": "held", "grounds": [{"fragment_id": "g_1", "origin": "reading", "text": "Salt kept the fish."},
+                                            {"fragment_id": "g_2", "origin": "lived", "text": "The barrel held."}]}
+    set_switches(obs_closure=True)
+    off_row = cl.record_line_settled({"id": "q_src_off", "q": "claim", "source": "asked"}, _cargo, "Yes, the salt did it.")
+    set_switches(obs_closure=True, closure_sources=True)
+    on_row = cl.record_line_settled({"id": "q_src_on", "q": "claim", "source": "asked", "finding_url": "http://x/y"}, _cargo,
+                                    "Yes, the salt did it.")
+    set_switches()
+    check("closure_sources off: fragment as before (no source ids, no mark, no sources on the row)",
+          off_row["would_be"]["derived_from"] == ["q_src_off"] and "sources" not in off_row
+          and not [k for k in off_row["would_be"]["keywords"] if k.startswith("panel:")])
+    check("closure_sources on: source ids carried, my word per source with no invented confidence, held marked, text untouched",
+          on_row["would_be"]["derived_from"] == ["q_src_on", "g_1", "g_2", "http://x/y"]
+          and [s_["his_word"] for s_ in on_row["sources"]] == ["yes"] * 3
+          and all(s_["his_confidence"] is None for s_ in on_row["sources"])
+          and "panel:held" in on_row["would_be"]["keywords"]
+          and on_row["would_be"]["content"] == off_row["would_be"]["content"])
     fl._DELIVERED[e10["id"]] = {"ts": time.time(), "text": "t", "ent": e10, "cargo": {}, "judged": {}}
     asyncio.run(fl.settle(e10["id"], "no", "No, that is not it.", "cyc4"))
     check("no: logged, open, state settled_no", fr.get(e10["id"])["status"] == "open" and fr.get(e10["id"])["line"]["state"] == "settled_no")
@@ -489,8 +569,11 @@ with isolate(also=ALSO, db="empty") as lab_dir:
     asyncio.run(fl.settle(e10["id"], "", "He said nothing about it.", "cyc5"))
     st = rows(fl.SHADOW_LOG, "settled")
     check("unsaid: logged as unsaid, nothing changes", fr.get(e10["id"])["line"]["state"] == "unsaid" and st[-1]["verdict"] == "unsaid"
-          and [r["verdict"] for r in st] == ["yes", "yes", "partly", "no", "unsaid"])
+          and [r["verdict"] for r in st] == ["yes", "yes", "partly", "partly", "no", "unsaid"])
     check("closure ARM_GATES names the line arm", cl.ARM_GATES.get("line", "missing") is None)
+    _sr = st
+    check("J-4433: settled rows carry strict_yes (bool); status() counts settled_strict_yes",
+          all(isinstance(r.get("strict_yes"), bool) for r in _sr) and fl.status().get("settled_strict_yes") == sum(1 for r in _sr if r.get("strict_yes") and not r.get("vacuous")))
     fl.FOLLOW_LINE = "shadow"
 
     # ── [11] D-0596 (J-3206): a panel split is NOT a cut, for the 'cuts' key only ──────────────────────────
@@ -518,14 +601,15 @@ with isolate(also=ALSO, db="empty") as lab_dir:
         check("cuts yes by agreement still 'yes' (objected)", j2["c"] == "yes" and not j2.get("c_split_not_cut") and fl.cargo_status(j2) == "objected")
         seq["cuts"] = {"verdict": None, "how": "split_no_tiebreak"}
         j3 = asyncio.run(_real_judge("claim", cg, "qid3"))
-        check("cuts split_no_tiebreak still 'partly'", j3["c"] == "partly")
+        check("cuts split_no_tiebreak -> 'no', flagged split_not_cut (J-6216: the same split since D-1530)",
+              j3["c"] == "no" and j3["c_how"] == "split_no_tiebreak" and j3.get("c_split_not_cut") is True)
         seq["cuts"] = {"verdict": False, "how": "tiebreak"}
         j4 = asyncio.run(_real_judge("claim", cg, "qid4"))
         check("cuts tiebreak no -> 'no', not counted as split_not_cut", j4["c"] == "no" and not j4.get("c_split_not_cut"))
         seq["cuts"] = {"verdict": None, "how": "unavailable"}
         j5 = asyncio.run(_real_judge("claim", cg, "qid5"))
         check("cuts unavailable still 'unclear'", j5["c"] == "unclear")
-        check("counter: 1 yes, 1 split-not-cut; status() exposes it", fl._cuts_count == {"yes": 1, "split_not_cut": 1} and fl.status().get("cuts_count") == {"yes": 1, "split_not_cut": 1})
+        check("counter: 1 yes, 2 split-not-cut; status() exposes it", fl._cuts_count == {"yes": 1, "split_not_cut": 2} and fl.status().get("cuts_count") == {"yes": 1, "split_not_cut": 2})
         # J-2969 (F-3661): the 'follows' judge is shown the two consequences Du reads and that re-board, not a third
         seq["follows"] = {"verdict": True, "how": "agreed"}
         cg3 = {"grounds": [{"origin": "a book", "text": "g1"}], "why": {"text": "because"},
@@ -536,6 +620,14 @@ with isolate(also=ALSO, db="empty") as lab_dir:
               "FIRSTCONS" in u and "SECONDCONS" in u and "THIRDREALCONS" not in u and "[3]" not in u and j6["b"] == "yes")
         check("J-2969: the judged set equals the rendered set (CONS_USED == 2 == render's cons)",
               fl.CONS_USED == 2 and "THIRDREALCONS" not in fl.render({"q": "claim", "source": "asked"}, cg3, j6))
+        # J-5451 / J-5551 (F-6471): whole_text on lifts the slice for render AND the judge: judged set = rendered set
+        set_switches(whole_text=True)
+        j6w = asyncio.run(_real_judge("claim", cg3, "qid6w"))
+        uw = seen_user.get("follows", "")
+        rw = fl.render({"q": "claim", "source": "asked"}, cg3, j6w)
+        check("whole_text on: judged set equals rendered set (all three consequences)",
+              all(c["text"] in uw and c["text"] in rw for c in cg3["consequences"]) and "[3]" in uw)
+        set_switches()
         cg1 = {"grounds": [{"origin": "a book", "text": "g1"}], "why": {"text": "because"}, "consequences": [{"text": "ONLYCONS"}]}
         asyncio.run(_real_judge("claim", cg1, "qid7"))
         check("J-2969: one consequence still judged as before", "ONLYCONS" in seen_user.get("follows", "") and "[1]" in seen_user["follows"])
@@ -546,9 +638,78 @@ with isolate(also=ALSO, db="empty") as lab_dir:
     finally:
         jp.rule_detail = real_rd
 
+    # ── J-5863 (D-1427, D-1419, D-1420): switch own_why ──
+    print("[J-5863] own_why")
+    import core.flow_switch as _fsw2
+    set_switches(own_why=True)
+    reset_state(); fr._save({"questions": []})
+    if fl.SHADOW_LOG.exists(): fl.SHADOW_LOG.unlink()
+    _whys, _keys = [], []
+    async def _g(q, train_id): return {"grounds": [{"fragment_id": "f_o", "origin": "study", "age": "a week ago", "strength": "bears",
+                                                   "text": "[From 'A Book'] Salt kept the fish through the winter."}], "grounds_outcome": "found"}
+    async def _w(q, grounds): _whys.append(1); return {"text": "a model why", "cites": [1], "supports": "yes"}
+    async def _c(q, grounds, why): return [{"text": "Then the unsalted fish would have spoiled first.", "slot": "what", "checkable": "world"}]
+    async def _cn(q): return {"know": [], "can_do": [], "seen": []}
+    async def _ag(q, grounds): return {"text": "", "cites": [], "scope": "", "skipped": "test"}
+    async def _rd(system, user, key, **kw): _keys.append(key); return {"verdict": True, "how": "agreed"}
+    _keep = (fl._stop_grounds, fl._stop_why, fl._stop_consequences, fl._stop_connections, fl._stop_against, fl._judge, jp.rule_detail, fl.JUDGE_AT_NIGHT)
+    fl._stop_grounds, fl._stop_why, fl._stop_consequences, fl._stop_connections, fl._stop_against = _g, _w, _c, _cn, _ag
+    fl._judge, jp.rule_detail, fl.JUDGE_AT_NIGHT = _real_judge, _rd, False
+    try:
+        _e = fr.note_question_ex("why did the salted fish keep through the winter when the fresh did not?", "asked", slot="why",
+                                 about="salt", asked_by={"ts": time.time()}, allow_self=True)
+        asyncio.run(fl.run(_e["id"]))
+        _r = rows(fl.SHADOW_LOG, "would_return")[0]
+        _t = _r["return_text"]
+        check("no why is generated and nobody judges one", not _whys and "supported" not in _keys and _r["cargo"]["why"].get("skipped") == "retired"
+              and _r["judged"]["a"] == "skipped" and _r["judged"]["b"] == "yes")
+        check("return: ground keeps its own label, consequence marked supposed, asks why",
+              "[From 'A Book'] Salt kept" in _t and "Only supposed, not checked. If this is so: Then the unsalted" in _t
+              and _t.endswith(fl.RETURN_CLOSING_OWN_WHY) and "could not get a clear look" not in _t and fl.NOT_SETTLED_LABEL not in _t)
+        check("the consequence is not boarded", not [x for x in fr._load()["questions"] if x["source"] == "consequence"])
+        check("status: objection sought and failed -> held_within_scope", fl.cargo_status({"a": "skipped", "c": "no"}) == "held_within_scope"
+              and fl.cargo_status({"a": "no", "c": "no"}) == "undetermined")
+        set_switches()
+        check("a run stamped retired keeps its shape with the switch off (night queue, sittings)",
+              fl.render({"q": "q", "source": "asked"}, _r["cargo"], _r["judged"]).endswith(fl.RETURN_CLOSING_OWN_WHY))
+        # J-6040 (D-1420), switch cons_no_reboard: own_why stays off, so the why is made and judged as before
+        set_switches(cons_no_reboard=True, label_seed=True)
+        reset_state(); fr._save({"questions": []}); fl.SHADOW_LOG.unlink()
+        _e2 = fr.note_question_ex("why did the salted fish keep through the winter when the fresh did not?", "asked", slot="why",
+                                  about="salt", asked_by={"ts": time.time()}, allow_self=True)
+        asyncio.run(fl.run(_e2["id"]))
+        _r2 = rows(fl.SHADOW_LOG, "would_return")[0]
+        check("cons_no_reboard with own_why off: the why is still made, the consequence shows labelled and is not boarded",
+              bool(_whys) and _r2["judged"]["b"] == "yes" and "If this is so: Then the unsalted" in _r2["return_text"]
+              and _r2["return_text"].endswith(fl.RETURN_CLOSING)
+              and not [x for x in fr._load()["questions"] if x["source"] == "consequence"])
+    finally:
+        (fl._stop_grounds, fl._stop_why, fl._stop_consequences, fl._stop_connections, fl._stop_against, fl._judge, jp.rule_detail,
+         fl.JUDGE_AT_NIGHT) = _keep
+        set_switches()
+
+# ── J-4433 (F-5138): strict_yes field + optional FOLLOW_LINE_STRICT_YES gate ──
+print("[J-4433] strict_yes")
+_f = {"grounds_outcome": "found", "status": "held"}
+check("J-4433: strict yes = yes + found + not objected",
+      fl.strict_yes_gate("yes", _f) == ("yes", True) and fl.strict_yes_gate("yes", {"grounds_outcome": "found", "status": "objected"}) == ("yes", False)
+      and fl.strict_yes_gate("yes", {"grounds_outcome": "empty", "status": "held"}) == ("yes", False)
+      and fl.strict_yes_gate("no", _f) == ("no", False) and fl.strict_yes_gate("yes", None) == ("yes", False))
+check("J-4433: flag default False and verdict untouched when off", fl.FOLLOW_LINE_STRICT_YES is False)
+fl.FOLLOW_LINE_STRICT_YES = True
+try:
+    check("J-4433: flag on turns a non-strict yes into yes_weak, strict yes unchanged",
+          fl.strict_yes_gate("yes", {"grounds_outcome": "empty"}) == ("yes_weak", False) and fl.strict_yes_gate("yes", _f) == ("yes", True))
+finally:
+    fl.FOLLOW_LINE_STRICT_YES = False
+
 after = [(_hash_file(p)) for p in CANARY]
 after_logs = logs_dir_fingerprint()
-check("CANARY: live stores byte-identical (frontier, monologue_log, nascence.db, shadow logs, pursuits, procedures, evidence, light)", before == after)
-check("CANARY: live data/logs/ untouched (names, sizes, mtimes)", before_logs == after_logs)
+_skip = _du_up.canary_skip_note(_DU_UP_AT_START)
+if _skip:
+    print("  [SKIP] " + _skip)
+else:
+    check("CANARY: live stores byte-identical (frontier, monologue_log, nascence.db, shadow logs, pursuits, procedures, evidence, light)", before == after)
+    check("CANARY: live data/logs/ untouched (names, sizes, mtimes)", before_logs == after_logs)
 print("\nALL PASS" if ok_all else "\nFAILURES")
 sys.exit(0 if ok_all else 1)

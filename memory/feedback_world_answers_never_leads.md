@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: f3edb583-786b-40f6-ad70-84e788540379
-  modified: 2026-10-18
+  modified: 2026-11-23T20:29:44.285Z
 ---
 
 **The law (Travis, 2026-08-14, killing the epistemic advisor's Stage-B hints):** "I don't want no
@@ -39,3 +39,7 @@ direct statement from Travis to Du (e.g. "this codebase is the interface I built
 as a breach of this rule; the breach would be the SYSTEM saying it. Corollary Travis added the
 same day: Du should also know that Travis and every other entity he talks to are not infallible,
 and he still has to make his own mind up — interlocutors are inputs, not oracles.
+
+**Clarified 2026-11-24 (Travis, while planning [[project_nascence_spark_and_loops]]):** "The world never leads means he should not get hints from his simulated world. The world is its own loop that is a small part of, but separate from him. He should be able to lead himself. Curiosity, boredom, pursuits, all of these side loops were ways to allow this to happen more easily." So his OWN side loops (curiosity, boredom, pursuits) steering him is self-leading, not a breach; do not call them "system pushes" or cite this law against them. Still open (Q3 in docs/staged/spark_and_loops.md): whether an imperative boredom line like core/boredom.py escape() "Get OUT of your head and DO something" is his own state or the system advising him.
+
+**Clarified 2026-11-21 (Travis, D-0970):** "world never leads" means Du should not get *answers about objects* from the simulated world. It does NOT bar answers about what he thinks he knows from himself, his LLMs, or his memories. So a self-sourced signal (e.g. Lane 2's own unresolved "why" surfacing as a salience lean) does not breach the law; D-0970 ruled it allowed, shadow first.

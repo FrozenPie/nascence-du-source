@@ -151,6 +151,15 @@ with mock.patch.object(wp, "_LOG", tmp / "weak.jsonl"), mock.patch.object(wp, "_
         wp.log_book_pick(None, [])
     check("lab mode writes nothing", len((tmp / "weak.jsonl").read_text().splitlines()) == n)
 
+    # --- J-4462: slot_share logged in book rows
+    _a, _b = {"title": "a"}, {"title": "b"}
+    _w = [(_a, 1.0), (_b, 3.0)]
+    check("slot_share = w/total", wp.slot_share(_w, _b) == 0.75)
+    check("slot_share None without slot", wp.slot_share(_w, None) is None)
+    wp.log_book_pick(_b, [_a], beliefs={"x": {"accuracy": 0.1, "evidence_count": 3}}, weighted=_w)
+    _last = json.loads((tmp / "weak.jsonl").read_text().splitlines()[-1])
+    check("book row has slot_share/n_pool/k", _last.get("slot_share") == 0.75 and _last.get("n_pool") == 2 and _last.get("k") == 1, str(_last))
+
     # --- real beliefs file loads and has a weakest domain (read-only)
     live = wp.weakest_domain()
     check("live beliefs readable (read-only)", live is None or isinstance(live[0], str), str(live))

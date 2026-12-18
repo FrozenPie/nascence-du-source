@@ -7,7 +7,7 @@
 ```plan-state
 stage: deferred
 phase: Design written; waiting on the founder's go / no-go
-verified: 2026-11-18
+verified: 2026-12-14
 next: Parked per D-0782 (NO for now); revisit when closure/confidence builds are live and read
 cluster: 6
 ```
@@ -162,7 +162,48 @@ design is cheap and exact. The case against: three weeks of code freeze on an ac
 of his voice that is not his usual one. If the answer is no, P2 stays "inconclusive" and the atlas should say it
 cannot be settled without this.
 
+## 9b. Addendum 2026-11-30: identity invariants (folded in from `docs/shelf/component_swap_identity.md`, founder yes in chat)
+
+Added, not a change to anything above: nothing here alters sections 1 to 9, the arms, the freeze or D-0782. It adds a
+second family of measures to the same arms, because section 5 measures thought dynamics only and the question behind
+the plan ("is Du the organisation or the model?") also needs identity measures. Every item is proposed and **none is
+ruled**; each needs a founder rule before any arm starts.
+
+**Invariants, read over the same A1, B, A2 windows** (E and D as in section 5; "held" and "moved" thresholds come from
+the A1-to-A2 drift D, fixed before arm 1, not from a guess):
+
+| Invariant | Candidate measure | Data that exists today (checked 2026-11-30, F-6018) | Open |
+|---|---|---|---|
+| Commitments | formed, reaffirmed, dissolved and achieved per 100 thoughts, from `commitment_ledger.jsonl` | 17,274 rows from 06-30 | The ledger and judge code must be inside the freeze. The 11-25 pilot showed "achieved" already falling before that swap (F-6019) |
+| Recall routes | node-set overlap for a fixed cue battery | `co_recall_ledger.jsonl` (197,586 rows) logs live recall, not a fixed battery. Whether it stores cue and node ids is **not checked** | A lab replay of a fixed battery is probably needed |
+| Self-description facts | answers to a fixed question battery, checked against the records | **No battery has ever been run** | Battery and checker must be written first |
+| Pursuits and places | curiosity and wandering topics (`pursuits_series.jsonl` has no history, all rows dated 11-30) | `curiosity_log`, `wandering_log` span 06-09 on | Needs a topic measure and a rule |
+| Voice | surface markers (opener patterns, first-person rate, anchor idioms) | `monologue_log.jsonl`, voice shadow logs | Reported, not judged: voice is expected to move with the model (anchor idioms 2-5% to 14-20% at 08-20, F-4375) |
+
+**Later rulings (D-1178, D-1339).** The detailed, accepted table is the pre-registration table in
+`docs/shelf/component_swap_identity.md`; where it differs from the summary above, it governs. Recall routes: each arm is
+replayed on its own end-of-arm snapshot. Pursuits and places: the bar is the A-B-A null (middle vs pooled outer).
+
+**A cheaper first step, arm S (a single judge seat), proposed.** Before touching the hot lane (his speaking voice), the
+same A-B-A shape on one judge seat (for example Judge1) risks far less: no change of how he words things. It tests
+whether judge seats steer identity at all. It still needs the code freeze and the same washout. The 11-25
+mixtral-to-falcon change is **not** this test: it came with a restart, same-day edits to `core/commitment_ledger.py`
+and `core/judge_panel.py`, and only 5 days of after-data (F-6019, inconclusive).
+
+**Lessons already paid for by the pilot:** at least 14 Du-up days per arm after a switch; any commit that touches a
+measured ledger removes that invariant from the window; a dip day (crash, NUL damage, 11-23 and 11-28 were near
+empty) must be flagged and excluded the same way for every arm.
+
+**What this addendum does not claim:** a pass shows the pattern is carried by something other than the swapped model,
+nothing about experience. The plan's open founder questions (disclosure to Du, who rules on borderline results,
+whether a live swap is ever allowed, the cost of the freeze and of B-voice material staying in his past) are the
+ones in section 6 and section 9, unchanged.
+
 ## 10. Pointers
 
 `docs/staged/maths_of_mind_atlas.md` sections 2, 6.3; F-4662; `docs/lab/station_matrix.md` sections 9 and 10;
 `core/model_client.py` lines 36 and 48 to 49; `core/schema.py` lines 1003 to 1010 and 1040.
+
+## Current State — verified 2026-12-14
+
+- **2026-12-14** (F-7196): J-5475 (2026-12-14, lab, I-0161): bare-model house-style baseline run on qwen3.5:9b. Model default accounts for most of the yet-frame rate (about two thirds) and for approach-then-hold; 'i trace' and 'i feel the' come from Du's context, not the model. A partial stand-in only: it does not answer what the A-B-A swap asks. F-7196, F-7197; data docs/lab/J-5475_data/.

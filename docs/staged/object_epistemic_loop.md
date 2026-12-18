@@ -1,18 +1,29 @@
 # Object Epistemic Loop — clean hypotheses, read-back, real tests, shadow-only evaluation
 
-**Status:** 🟠 STAGED — drafted 2026-10-17 from Argon's plan (pasted into session 03e3d80b), corrected against the code and the live store. Not ruled, not built. **Parent thought:** T-0094. **Related:** [investigative_action_loop_plan](../plans/investigative_action_loop_plan.md) (D-0326 closed Phase 2 / live advisory), [world_store_write_fence](../plans/world_store_write_fence.md), `feedback_no_readout_error_through_consequence` (D-0434).
+**Status:** PARTIAL (see plan-state) — drafted 2026-10-17 from Argon's plan (pasted into session 03e3d80b), corrected against the code and the live store. Since then (see plan-state): Phases 1 to 3 built restart-gated and D-0462..D-0465 ruled; Phase 4 stays shadow-only (PA-6, F-6160). **Parent thought:** T-0094. **Related:** [investigative_action_loop_plan](../completed/investigative_action_loop_plan.md) (D-0326 closed Phase 2 / live advisory), [world_store_write_fence](../completed/world_store_write_fence.md), `feedback_no_readout_error_through_consequence` (D-0434).
 
 ```plan-state
-stage: designed
-phase: staged draft; nothing built; Phase 1 is the only phase safe to start without a founder ruling
-verified: 2026-11-14
-evidence_read: 2026-10-18
-next: Next boot carries the switch; J-2387 reads the D-0464 defeater after 7 live days
-open_decisions: D-0751
+stage: partial
+phase: Phases 1 to 3 built and booted; NASCENCE_GENERIC_OBJECT_TESTS on by default, LEDGER_HYPOTHESIS_READBACK off (reach-limited, F-5358; J-2382 done); Phase 4 stays shadow-only (D-0465)
+verified: 2026-12-15
+evidence_read: 2026-11-20
+next: J-3439 intervention-test read from 12-10; J-4451 hand-label needs 20 post-gate inferences (2 on 12-08), then J-4452
+open_decisions: D-1558
 cluster: 7
 ```
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-15
+
+- **2026-12-15** (F-7291): J-6212 (D-1526 widen), F-7291: two more places built on jobrun/J-6212 (not merged): any looked-at thing named by its head noun, and "X ... because ..." explanations. Replay and Claude's hand read: 6 real of 36, 22 musings, so shadow only (NASCENCE_OBJHYP_PLACES default shadow, log data/objhyp_places_shadow.jsonl, no object-store write). D-1558 open (keep shadow / live / shelve); J-6239 reads the shadow rows. J-4451 and J-4452 stay open.
+- **2026-12-12** (F-7082): J-6062: hand read, 2 of 11 inferences real (1 of 2 since the gate); rare because thoughts seldom state a claim about the thing. Recommend shelve with read-back off (D-1526 open).
+
+- **2026-12-11** (F-6884): J-3439 read: only 1 of 11 inferences carries test candidates, n_returned 0 (own_test cargo empty in all 6959 shadow rows), baseline deed matcher too loose (stone heft matched on 'dandelion waits'). Defeater not triggered; D-0632 stays. Null result.
+- **2026-11-21** (F-5358): J-4568 / F-5358: no Phase-1 inferences since 11-11 is the extract gate rarely passing post-boot (dandelion fixation ended), not a regression; driftwood_17 is in study, last looked 10-15, 0 inferences; ledger rides only driftwood/garden-item/shore branches, so read-back cannot reach plants or wood. Wiring it wider opened as a decision.
+
+- **2026-11-21** (F-5323): J-2382 post-boot read: would_readback 0; 19 post-boot object_ledger rows all garden, 0 new Phase-1 inferences since boot, 0 driftwood re-looks. Reach-limited, not archive-limited. Test-verb baseline 1.35 percent of thought lines (235/17382). No decide opened; switch stays off.
+- **2026-11-20**: J-2382 Stage 1 read 2026-11-20: instrument works, would_readback fired 2x in 15.1 live days, only 9 Phase-1 inferences, test-verb baseline about 2.6/live day. Flip decision asked as D-0886; job left open.
+
+- **2026-11-20** (F-5167): J-4174: extract precision gate built restart-gated (NASCENCE_OBJHYP_PRECISION_GATE default on); live F-5025 rows 2/2 kept, 7/7 non-claims rejected; worktree commits 2657a7a8 + 25979aa1
 - **2026-11-14**: J-3844 (D-0738): core/world_knowledge.py and core/induction_drill.py (plus its only importer test scripts/_test_induction_drill_j2649.py) archived by git mv to scripts/archive/, history kept; commits b24a564a and 45ed1fdc on branch jobrun/x4_object_epistemic_loop, merge is restart-gated. I-0128 rule-induction drill is archived, not scheduled; restore by git mv back to core/ if revived.
 
 - **2026-11-14** (F-4490): J-2387 post-boot read: switch on since 2026-10-18 boot; 1 objtest FIRE in 18,097 thoughts, rate not above baseline, but that FIRE was a metaphorical weigh (D-0478 defeater clause 2). Decision opened for Travis; recommendation keep ON plus figurative-object guard.

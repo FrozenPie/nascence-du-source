@@ -1,3 +1,7 @@
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut, dropped or selected to fit). This test pinned the pre-ruling cut or the code that cut; it failed after the change (regression run, F-5634) and no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 """J-3059 (F-3770): letters that greet Travis's next message are cut at a sentence boundary, not mid-word.
 
   [1] clip_at_sentence: unchanged when within the limit; never longer than the limit (ellipsis included);

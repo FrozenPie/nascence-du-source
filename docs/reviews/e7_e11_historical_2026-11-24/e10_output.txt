@@ -1,0 +1,32 @@
+(a) dormant episodes since 08-22: 1263; revived at all: 429
+ pre: episodes 630; revived 213 (33.8%)
+   dormant <1h (pipeline lag)   dormant->active via queued pending, n=  34: seeded by a return_seed line    0, organic   34
+   dormant 1-24h                dormant->active via queued pending, n= 156: seeded by a return_seed line    0, organic  156
+   dormant 1-7d                 dormant->active via queued pending, n=  23: seeded by a return_seed line    0, organic   23
+   dormant >7d                  dormant->active via queued pending, n=   0: seeded by a return_seed line    0, organic    0
+ post: episodes 633; revived 216 (34.1%)
+   dormant <1h (pipeline lag)   dormant->active via queued pending, n=  55: seeded by a return_seed line    0, organic   55
+   dormant 1-24h                dormant->active via queued pending, n= 146: seeded by a return_seed line    0, organic  146
+   dormant 1-7d                 dormant->active via queued pending, n=  15: seeded by a return_seed line    0, organic   15
+   dormant >7d                  dormant->active via queued pending, n=   0: seeded by a return_seed line    0, organic    0
+ all: episodes 1263; revived 429 (34.0%)
+   dormant <1h (pipeline lag)   dormant->active via queued pending, n=  89: seeded by a return_seed line    0, organic   89
+   dormant 1-24h                dormant->active via queued pending, n= 302: seeded by a return_seed line    0, organic  302
+   dormant 1-7d                 dormant->active via queued pending, n=  38: seeded by a return_seed line    0, organic   38
+   dormant >7d                  dormant->active via queued pending, n=   0: seeded by a return_seed line    0, organic    0
+
+ reawaken_candidate rows (a thought matched a dormant pursuit's centroid; shadow): 1212 on 456 distinct pursuits (of 1165 that ever went dormant)
+   dormant_hours median 384, share >=24h 91%, >=168h 69%; within 6h after a 'returned' line for the same pursuit: 5 (0%)
+   pre: 458 rows, 194 pursuits, would_birth 59%, match_sim median 0.67, share of thoughts since logging began 3.19%
+   post: 754 rows, 360 pursuits, would_birth 56%, match_sim median 0.66, share of thoughts since logging began 1.73%
+
+(b) frontier: 25870 questions {'faded': 24830, 'resolved': 759, 'open': 38, 'merged': 170, 'provisional': 57, 'set_down': 14, 'parked': 2}
+ revival log rows 53 (11-20 12:52..11-24 09:15), paths {'in_store': 53}, distinct ids 46
+   faded_for days: median 5.3, >=7d 43%, >=21d 17%; pool size 23097..24830
+   revivals/day 13.8 over 3.8 days; revival hazard per faded question per day approx 0.0576%
+ variant re-encounters 2253: gap since previous encounter median 0.2 h; >=7d 4 (0.2%), >=21d 2
+   faded questions with encounters>1: 3382 of 24830; long-gap (>=21d) re-encounter by source: {'curiosity': 2}
+
+(c) lexical return: 2500 faded never-re-encountered questions (asked/intention/curiosity/consequence, born 08-22..10-15); best single thought >=7 d after last_seen holding >=X of the question's IDF-weighted tokens:
+   cov>=0.5: question 12.7% vs a random other question, same window 19.6%  diff -7.0 [-8.9,-4.9]
+   cov>=0.75: question 1.9% vs a random other question, same window 3.9%  diff -2.0 [-2.9,-1.0]

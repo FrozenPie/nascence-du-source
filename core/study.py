@@ -22,9 +22,12 @@ from pathlib import Path
 STUDY_DIR = Path(__file__).parent.parent / "data" / "Study"
 
 
-def write_tablet(title: str, body: str, source: str = "", prefix: str = "TAB") -> Path | None:
+def write_tablet(title: str, body: str, source: str = "", prefix: str = "TAB",
+                 remember: bool = True, sources: list | None = None) -> Path | None:
     """Persist one of Du's own works — file + fragment. Best-effort, returns the path. prefix='TAB' for a raw
-    study note, 'ESSAY' for a consolidating capstone (kept on top when a book's notes are filed away)."""
+    study note, 'ESSAY' for a consolidating capstone (kept on top when a book's notes are filed away).
+    remember=False: the file only; the caller stores the memories itself (a chaptered essay).
+    sources: ids of the memories the writer was given (switch source_record; record only)."""
     try:
         if not (title or "").strip() or len((body or "").strip()) < 40:
             return None
@@ -36,15 +39,32 @@ def write_tablet(title: str, body: str, source: str = "", prefix: str = "TAB") -
             f"# {title.strip()}\n\n*{_label} by 渡 · {time.strftime('%Y-%m-%d %H:%M')}"
             + (f" · on: {source}" if source else "") + "*\n\n" + body.strip() + "\n",
             encoding="utf-8")
+        if not remember:
+            return path
         from core.memory.store import store_fragment
         from core import mood as _mood   # felt-tag study notes (emotion_vec item 1)
-        store_fragment(
-            content=f"[My study note: '{title.strip()}'] {body.strip()[:700]}",
+        from core.text_clip import clip_sentence   # J-4954: 1881 of 1971 saved notes were cut mid-sentence at 700
+        # Factory flow M9 `own_origins` (lane 2C, 2026-12-02; C-165): a self-authored WORK (the Grand Work, filed with
+        # prefix='WORK') is stored as origin='work' with its own header, so it is not recalled as a study of the
+        # world. Switch off, or a TAB / ESSAY note: the header, keyword and origin are exactly as before.
+        _head, _kw, _origin = "My study note", "study", "study"
+        if prefix == "WORK":
+            try:
+                from core import flow_switch
+                if flow_switch.on("own_origins"):
+                    _head, _kw, _origin = "My own work", "work", "work"
+            except Exception:
+                pass
+        fid = store_fragment(
+            content=f"[{_head}: '{title.strip()}'] {body.strip()}",
             layer="episodic", relevance=0.85, importance=0.85,
-            keywords=["study", title.lower()[:40]], origin="study",
+            keywords=[_kw, title.lower()[:40]], origin=_origin,
             emotion_embedding=_mood.current_vec(),
             valence=_mood.current_valence(), felt=_mood.current_felt(),
         )
+        if sources:     # partial: the topic and the writer's own model also went in
+            from core import source_record as _srec
+            _srec.fragment(fid, [("fragment", i) for i in sources if i], partial=True, confidence=_srec.SURE_GIVEN)
         return path
     except Exception:
         return None
@@ -61,7 +81,7 @@ def _work_title(path: Path) -> str:
     try:
         for ln in path.read_text(encoding="utf-8", errors="ignore").splitlines():
             if ln.strip():
-                return ln.lstrip("# ").strip()[:80]
+                return ln.lstrip("# ").strip()
     except Exception:
         pass
     return path.stem

@@ -1,0 +1,42 @@
+{
+  "n_reps": 5,
+  "graph": {
+    "p_in": 0.3,
+    "p_out": 0.03,
+    "wsig": 0.5
+  },
+  "mean_ari": {
+    "RD": -0.0013457060537172614,
+    "RD_null": -0.004359124877806394,
+    "PS": 0.0,
+    "PS_null": 0.0,
+    "LP": 0.8249679213550397,
+    "LP_null": 0.0,
+    "SC": 1.0,
+    "SC_null": -0.0013219821601976206
+  },
+  "best_baseline": "SC",
+  "best_baseline_mean": 1.0,
+  "guard_nonceiling": false,
+  "guard_floor": true,
+  "null_pass_all": true,
+  "arms": {
+    "RD": {
+      "BEAT": false,
+      "RECOVER": false,
+      "NULL": true,
+      "diff_vs_best_baseline": -1.0013457060537172,
+      "p_gt_best_baseline": 1.0,
+      "verdict": "VOID (guard)"
+    },
+    "PS": {
+      "BEAT": false,
+      "RECOVER": false,
+      "NULL": true,
+      "diff_vs_best_baseline": -1.0,
+      "p_gt_best_baseline": 1.0,
+      "verdict": "VOID (guard)"
+    }
+  },
+  "seconds": 10.0
+}

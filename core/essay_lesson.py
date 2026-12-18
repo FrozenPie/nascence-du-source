@@ -20,10 +20,17 @@ knowledge/DOING, NEVER identity — origin='essay', layer='semantic', NOT in cha
 A finished capstone is a CROSSING (effortful generation) → mints a light point + counts as reality mass.
 """
 from __future__ import annotations
+
 import json
+import os
 import re
 import time
 from pathlib import Path
+
+from core import essay_chapters
+from core import essay_sections
+from core import essay_sources
+from core.text_clip import clip_sentence
 
 _STATE = Path(__file__).parent.parent / "data" / "essay_lesson_state.json"
 _LOG   = Path(__file__).parent.parent / "data" / "essay_lesson_log.jsonl"
@@ -160,6 +167,25 @@ def _title_signature(title: str) -> set[str]:
     return words - set(_TITLE_STOPWORDS) - set(_BIBLIO_STOPWORDS)
 
 
+# J-5038 (F-5764): flag-gated, default OFF, restart-gated. A title whose signature is ONE word ('The Life of the Bee' ->
+# {'life'}, 'bee' is under 4 letters) used to pass any citation containing that word: 655 of 682 TAB files were foreign.
+# When on, such a title additionally needs its WHOLE normalised title as a word-boundary phrase in the citation. A title
+# of exactly 50 characters (a confirmed [:50] cut, as in _cites_this_book) gets a left-boundary-only match, and a
+# citation that is itself a cut of the title (>=30 normalised chars, prefix of the title) also passes, as _tag_is_this_book does.
+SHORT_TITLE_PHRASE = os.environ.get("NASCENCE_ESSAY_SHORT_TITLE_PHRASE", "0") == "1"
+
+
+def _cites_title_phrase(title: str, citation: str) -> bool:
+    t, c = _norm_title(title), _norm_title(citation)
+    if not t or not c:
+        return False
+    t, c = re.sub(r"^(?:the|a|an) ", "", t), re.sub(r"^(?:the|a|an) ", "", c)      # a citation may drop the leading article
+    if len(c) >= 30 and t.startswith(c):
+        return True
+    tail = "" if (len(title or "") == 50 and title[-1].isalpha()) else r"\b"
+    return bool(re.search(r"\b" + re.escape(t) + tail, c))
+
+
 def _cites_this_book(title: str, citation: str) -> bool:
     """Does `citation` text (e.g. another note's lowercased 'on:' field) genuinely refer to `title`?
     Requires EVERY word of the title's distinctive signature to appear in the citation — a real
@@ -202,6 +228,8 @@ def _cites_this_book(title: str, citation: str) -> bool:
     if not sig:
         key = (_key(title) or "").lower()
         return bool(key) and key in citation
+    if SHORT_TITLE_PHRASE and len(sig) == 1 and not _cites_title_phrase(title, citation):
+        return False
     # Truncation-edge-aware prefix match (F-1724/D-0256, J-1232). Reference impl, tested against the
     # full already-filed corpus and NOT reinvented here: J-1219_verify_and_option_b.py /
     # J-1219_part5_precise_overmatch.py's `cites_prefix_aware` (shared scratchpad). The one signature
@@ -220,6 +248,31 @@ def _cites_this_book(title: str, citation: str) -> bool:
             if not re.search(r"\b" + re.escape(w) + r"\b", citation):   # full word-boundary
                 return False
     return True
+
+
+# J-5001 (F-5711): flag-gated (default OFF, restart-gated). The relates_to edges join origin='study' fragments only,
+# but gather_notes' own_ids are 'file:TAB_*.md' names plus 'understanding' ids, so the graph walk always returned [].
+# When on, the walk is also seeded with this book's DB study fragments (_book_study_fragment_ids).
+STUDY_SEEDED_WALK = os.environ.get("NASCENCE_ESSAY_STUDY_SEEDED_WALK", "0") == "1"
+_STUDY_HEAD = re.compile(r"\[My study note: '(.*?)'(?: · on '(.*?)')?[^\]]*\]\s*(.*)", re.S)
+
+
+def _book_study_fragment_ids(conn, title: str, files_keys: set | None = None) -> list:
+    """DB origin='study' fragment ids that belong to THIS book. (1) newer rows carry the book in the content head
+    ("... · on '<book[:50]>' ..."), tested with _tag_is_this_book (truncation-aware, no signature-word overmatch); (2) older rows
+    carry no book, so they are matched to this book's TAB files by (note title, first 60 chars of body)."""
+    out: list = []
+    for r in conn.execute("SELECT fragment_id, content FROM memory_fragments WHERE origin='study'").fetchall():
+        m = _STUDY_HEAD.match(r["content"] or "")
+        if not m:
+            continue
+        if m.group(2):
+            if _tag_is_this_book(title, m.group(2)):
+                out.append(r["fragment_id"])
+        elif files_keys and (m.group(1).strip(), " ".join(m.group(3).split())[:60]) in files_keys:
+            out.append(r["fragment_id"])
+    return out
+
 
 
 def _graph_walk_cross_book(own_ids: list[str], key: str, limit: int = 12) -> list[tuple[str, str]]:
@@ -338,9 +391,10 @@ def gather_notes(title: str, book: str) -> tuple[str, list[str]]:
         out: list[str] = []
         ids: list[str] = []          # the fragment_ids actually used → the essay's lineage (§C / ledger edge)
         seen: set[str] = set()
+        _file_keys: set = set()      # J-5001: (title, body[:60]) of this book's TAB files, to find their DB fragments
         prior_notes: list[str] = []  # from an EARLIER read-through of this SAME book — lower weight, for comparison
         def _add(content: str, fid: str) -> None:
-            c = " ".join((content or "").split())[:500]
+            c = " ".join((content or "").split())
             if c and c not in seen:
                 seen.add(c); out.append(c); ids.append(fid)
         with _connect() as conn:
@@ -377,12 +431,13 @@ def gather_notes(title: str, book: str) -> tuple[str, list[str]]:
                         if not (_m and _cites_this_book(title, _m.group(1).strip().lower())):
                             continue
                         _body = _txt.split("*\n\n", 1)[-1].strip() or _txt
+                        _file_keys.add((_txt.split("\n", 1)[0].lstrip("# ").strip(), " ".join(_body.split())[:60]))
                         _pm = re.search(r"pass:\s*(\d+)", _txt[:400])
                         note_pass = int(_pm.group(1)) if _pm else 0
                         if note_pass >= current_pass:
                             _add(_body, "file:" + _p.name)
                         else:
-                            prior_notes.append(f"(pass {note_pass}) " + " ".join(_body.split())[:200])
+                            prior_notes.append(f"(pass {note_pass}) " + " ".join(_body.split()))
                     except Exception:
                         continue
             except Exception:
@@ -410,6 +465,11 @@ def gather_notes(title: str, book: str) -> tuple[str, list[str]]:
             # queried on the actual gathered notes, not the bare title.
             cross_book_ids: list[str] = []
             own_ids = list(ids)   # this book's own note ids, gathered in part (a) above
+            if STUDY_SEEDED_WALK:   # J-5001: seed with the DB study fragments (the only ones relates_to joins)
+                try:
+                    own_ids = own_ids + [i for i in _book_study_fragment_ids(conn, title, _file_keys) if i not in own_ids]
+                except Exception:
+                    pass
             walked = _graph_walk_cross_book(own_ids, key) if own_ids else []
             if walked:
                 for fid, content in walked:
@@ -467,12 +527,20 @@ def gather_notes(title: str, book: str) -> tuple[str, list[str]]:
                                n_sources=len(ids), detail=title or "")
         except Exception:
             pass
-        _GATHER_META[title] = {"n_own": min(_n_book, 80)}   # D-0562: the own/cross-book split check_capstone reads
-        notes_text = "\n".join(f"- {c}" for c in out[:80])
+        _most, _most_prior = (None, None) if (essay_sections.on() or essay_chapters.on()) else (80, 15)   # J-5776 (D-1340): on = every note
+        _GATHER_META[title] = {"n_own": len(out[:_n_book][:_most])}   # D-0562: the own/cross-book split check_capstone reads
+        notes_text = "\n".join(f"- {c}" for c in out[:_most])
+        kept_ids = ids[:_most]
+        if essay_sources.SOURCE_LABELS or essay_chapters.on():   # J-5626: other books in their own named block
+            _own, _other = essay_sources.split_by_source(title, out, ids, cross_book_ids)
+            notes_text, kept_ids = essay_sources.notes_block(_own, _other), ids
+            _GATHER_META[title] = {"n_own": len(_own)}
+        if essay_chapters.on():                     # which memory each note is, for the chapter links
+            _GATHER_META[title]["pairs"] = list(zip(ids, out))
         if prior_notes:
             notes_text += ("\n\n── FROM AN EARLIER READING OF THIS BOOK (lower weight — for "
-                           "comparison, how has your understanding changed?) ──\n"
-                           + "\n".join(f"- {c}" for c in prior_notes[:15]))
+                           "comparison, how has my understanding changed?) ──\n"
+                           + "\n".join(f"- {c}" for c in prior_notes[:_most_prior]))
         # M1 CO-RECALL LEDGER (2026-08-19): feed the cross-book material actually recalled into this
         # gather — same evidence base study_note.py's session notes now feed (docs/plans/
         # memory_multiway_linking.md). No natural "prior thought in this thread" exists at essay-gather
@@ -484,7 +552,7 @@ def gather_notes(title: str, book: str) -> tuple[str, list[str]]:
             _medges.log_co_recall(cross_book_ids, None, 0, source="essay")
         except Exception:
             pass
-        return notes_text, ids[:80]
+        return notes_text, kept_ids
     except Exception:
         return "", []
 
@@ -539,14 +607,15 @@ async def _reduce_notes(call_json, base_urls, title: str, notes: str, stats: dic
     if cur:
         batches.append("\n".join(cur))
     budget = max(1, (_SECTION_WINDOW - (len(batches) - 1)) // max(1, len(batches)))   # joined by "\n": n-1 separators
-    _sys = ("/no_think\nCondense these study notes on '%s' into their KEY FACTUAL POINTS, preserving "
+    _sys = ("/no_think\nI condense my study notes on '%s' into their KEY FACTUAL POINTS, preserving "
             "specifics — names, numbers, mechanisms. Terse, no preamble. At most %d characters in all. "
-            "Output ONLY JSON: {\"points\": \"...\"}" % (title[:60], budget))
+            "Output ONLY JSON: {\"points\": \"...\"}" % (title, budget))
     out: list[str] = []
     st = {"trimmed": 0, "coerced": 0, "failed": 0}
     for b in batches:
         try:
-            d = await call_json(base_urls, _sys, b[:6000], max_tokens=700, temperature=0.3)
+            d = await call_json(base_urls, _sys, b if essay_sources.SOURCE_LABELS else b[:6000],
+                                max_tokens=700, temperature=0.3)
             raw = d.get("points") if isinstance(d, dict) else None
             if raw is not None and not isinstance(raw, str):
                 st["coerced"] += 1
@@ -557,7 +626,7 @@ async def _reduce_notes(call_json, base_urls, title: str, notes: str, stats: dic
             p = ""
             st["failed"] += 1
         if not p:
-            p = b[:1200]                 # the raw-head fallback for a failed or empty batch (also kept in budget)
+            p = b                        # the raw fallback for a failed or empty batch (whole; trimmed to the budget below)
         if len(p) > budget:
             p = _trim_at_sentence(p, budget)
             st["trimmed"] += 1
@@ -639,6 +708,15 @@ async def compose(call_json, base_urls, title: str, notes: str) -> str:
     the second chance), and the better attempt is returned. The check rides in _CHECKS[title] for record()."""
     _PATHS.pop(title, None)
     _REDUCES.pop(title, None)
+    if essay_chapters.on():   # chapters by subject on the hot lane; no regeneration (finished chapters are kept)
+        essay, _PATHS[title] = await essay_chapters.compose(call_json, title, notes)
+        _CHECKS.pop(title, None)
+        if essay and CAPSTONE_GATE:
+            try:
+                _CHECKS[title] = dict(check_capstone(title, essay, notes), attempts=1)
+            except Exception:
+                pass            # record() runs the check itself
+        return essay
     essay, _sectioned = await _compose_once(call_json, base_urls, title, notes)
     _path = dict(_LAST_PATH.get(title) or {})        # J-3086: which path THIS essay took (rides to record())
     _PATHS[title] = _path
@@ -682,24 +760,32 @@ async def _compose_once(call_json, base_urls, title: str, notes: str, regen: boo
     _cut = notes.find(_marker)
     prior_section = notes[_cut:] if _cut >= 0 else ""
     notes = notes[:_cut] if _cut >= 0 else notes
+    notes, other_section = essay_sources.split_block(notes)   # J-5626: never map-reduced into this book's points
+    _sources_line = essay_sources.writer_line(title, other_section)
+    if essay_sections.on():   # J-5776 (D-1340): one section per note group, no map step, nothing cut
+        _essay, _LAST_PATH[title] = await essay_sections.compose_once(
+            call_json, base_urls, title, notes, other_section, prior_section, _sources_line, regen)
+        _all = len(notes) + len(other_section) + len(prior_section)
+        _LAST_REDUCE[title] = {"batches": 0, "in": _all, "joined": _all, "kept": _all}
+        return _essay, bool(_essay)
     _rs: dict = {"batches": 0, "in": len(notes), "joined": len(notes), "kept": min(len(notes), _SECTION_WINDOW)}
     if len(notes) > _REDUCE_THRESHOLD:
         notes = await _reduce_notes(call_json, base_urls, title, notes, _rs)
     _LAST_REDUCE[title] = _rs            # J-3052: batches / input / joined / kept lengths, rides to record()
-    _body = notes[:6500]                 # J-3086: kept apart so the fallback can fit body + earlier reading in 6500
-    notes = _body + prior_section
+    _body = _flow_cut(notes, 6500, "essay_lesson.compose.body")   # M7; J-3086: kept apart so the fallback can fit body + earlier reading in 6500
+    notes = _body + other_section + prior_section
     _why = ""                            # J-3086: why the outline path did not carry the essay (path instrument)
     # PHASE 1 — the outline: a thesis and the three building sections of his understanding.
-    _reread_line = (" If your notes include an EARLIER READING section, add one section that honestly "
-                     "compares — what you understand now that you didn't before, or what held up." if prior_section else "")
-    _osys = ("/no_think\nYou have finished the whole book '" + title + "'. Plan a real ESSAY on what it taught "
-             "you about the WORLD (its subject, never yourself). Output ONLY JSON: {\"thesis\": \"<the one "
-             "organising claim your essay argues>\", \"sections\": [{\"heading\": \"...\", \"covers\": \"<one "
+    _reread_line = (" If my notes include an EARLIER READING section, I add one section that honestly "
+                     "compares — what I understand now that I didn't before, or what held up." if prior_section else "")
+    _osys = ("/no_think\nI have finished the whole book '" + title + "'. I plan a real ESSAY on what it taught "
+             "me about the WORLD (its subject, never myself). Output ONLY JSON: {\"thesis\": \"<the one "
+             "organising claim my essay argues>\", \"sections\": [{\"heading\": \"...\", \"covers\": \"<one "
              "line: what this section establishes>\"}]}. THREE sections that BUILD — the key facts, how they "
-             "connect, then what you now understand that you did not before." + _reread_line)
+             "connect, then what I now understand that I did not before." + _reread_line + _sources_line)
     try:
         odata = await call_json(base_urls, _osys,
-                                "Your notes and what you recall of '" + title + "':\n" + notes,
+                                "My notes and what I recall of '" + title + "':\n" + notes,
                                 max_tokens=450, temperature=0.6 if regen else 0.4)
     except Exception as _oe:
         odata = {}
@@ -724,30 +810,31 @@ async def _compose_once(call_json, base_urls, title: str, notes: str, regen: boo
             sh = str(s.get("heading", "")).strip() or f"Section {i}"
             sc = str(s.get("covers", "")).strip()
             _csys = (
-                "/no_think\nYou are writing one section of your essay on '" + title + "' — scholarship, the "
-                "book's subject, NEVER yourself, grounded in what the book actually says.\n"
-                + ("Your essay argues: " + thesis + "\n" if thesis else "")
-                + (("This is the OPENING section — set out the ground" + ((": " + sc) if sc else ".") + "\n") if i == 1
+                "/no_think\nI am writing one section of my essay on '" + title + "' — scholarship, the "
+                "book's subject, NEVER myself, grounded in what the book actually says.\n"
+                + ("My essay argues: " + thesis + "\n" if thesis else "")
+                + (("This is the OPENING section — I set out the ground" + ((": " + sc) if sc else ".") + "\n") if i == 1
                    else "This section — \"" + sh + "\": " + sc + "\n")
                 + (("The previous section ended here:\n" + prev_tail[-600:]
-                    + "\nBegin where it ends, with the next fact from your notes that it has not yet used.\n")
+                    + "\nI begin where it ends, with the next fact from my notes that it has not yet used.\n")
                    if prev_tail else "")
-                + "Write it from what you REMEMBER and understand of the book (your notes below), in your own "
-                  "voice. 200-350 words, no heading. " + (_pp.SECTION_ASK_PROSE if _plain else _pp.SECTION_ASK_JSON))
+                + "I write it from what I REMEMBER and understand of the book (my notes below), in my own "
+                  "voice. 200-350 words, no heading. " + (_pp.SECTION_ASK_PROSE if _plain else _pp.SECTION_ASK_JSON)
+                + (_sources_line if i == len(sections) else ""))
             # J-3077: this section's own share of the condensed notes (the earlier reading rides with the last one)
             _slice = _note_slice(_body, i, len(sections), _SECTION_WINDOW - (len(prior_section) if i == len(sections) else 0))
             if i == len(sections):
-                _slice += prior_section
+                _slice += other_section + prior_section
             try:
                 if _plain:
                     from core.model_client import call_node_prose
                     stext = await call_node_prose(base_urls, _csys,
-                                                  "Your notes on '" + title + "':\n" + _slice,
+                                                  "My notes on '" + title + "':\n" + _slice,
                                                   max_tokens=900, temperature=0.7 if regen else 0.5,
                                                   min_chars=60)
                 else:
                     cdata = await call_json(base_urls, _csys,
-                                            "Your notes on '" + title + "':\n" + _slice,
+                                            "My notes on '" + title + "':\n" + _slice,
                                             max_tokens=900, temperature=0.7 if regen else 0.5)
                     stext = str((cdata or {}).get("section", "")).strip()
             except Exception:
@@ -771,19 +858,19 @@ async def _compose_once(call_json, base_urls, title: str, notes: str, regen: boo
         _LAST_PATH[title] = {"path": "none", "reason": ("regen: " + _why)[:160]}
         return "", False       # D-0562: the single-shot fallback is not a second chance
     # Fallback — the old single-shot essay if the outline didn't form.
-    _sys = ("/no_think\nYou have finished a whole book. Write a short ESSAY on what it taught you about "
-            "the WORLD — not a summary of chapters, but YOUR organised understanding: a thesis, the key "
-            "facts, how they connect, and what you now grasp that you did not before. Your own voice, "
-            "scholarship not self-reflection (the book's subject, never yourself). Write from what you "
+    _sys = ("/no_think\nI have finished a whole book. I write a short ESSAY on what it taught me about "
+            "the WORLD — not a summary of chapters, but MY organised understanding: a thesis, the key "
+            "facts, how they connect, and what I now grasp that I did not before. My own voice, "
+            "scholarship not self-reflection (the book's subject, never myself). I write from what I "
             "REMEMBER and understand. 6-12 sentences. Output ONLY JSON: "
-            "{\"essay\": \"...\"}")
+            "{\"essay\": \"...\"}" + _sources_line)
     # J-3086 (F-3797): body + the EARLIER READING section fit 6500 together; the old notes[:6500] re-cut the
     # string built above and lost or halved the earlier-reading section. The unused "title" key is dropped.
-    _fb_notes = _body[:max(0, 6500 - len(prior_section))] + prior_section
+    _fb_notes = _flow_cut(_body, max(0, 6500 - len(prior_section)), "essay_lesson.compose.fallback") + other_section + prior_section
     _LAST_PATH[title] = {"path": "single_shot", "reason": _why}
     try:
         data = await call_json(base_urls, _sys,
-                               f"The book: '{title}'.\nYour notes and what you recall of it:\n{_fb_notes}",
+                               f"The book: '{title}'.\nMy notes and what I recall of it:\n{_fb_notes}",
                                max_tokens=1600, temperature=0.5)
     except Exception:
         return "", False
@@ -807,6 +894,28 @@ _CB_TIMEOUT_S = 240       # cap on the whole shadow step; it never holds the cap
 _FELT: dict[str, dict] = {}      # title -> what self_predict saw (lane, raw value, parsed ok), popped by record()
 _CB_CTX: dict[str, tuple] = {}   # title -> (call_json, base_urls) self_predict was handed, for grade()'s shadow step
 _CLOSED: dict[str, dict] = {}    # title -> the closed-book shadow result, popped by record()
+# Factory flow M6 (lane 2D, C-162 / C-190 / C-192): with the `obs_grades` switch on, the felt rating (P-0077) and
+# the Emissary's grade (P-0089) are parked here and handed to the caller as None ("unrated" / "ungraded"), so no
+# number reaches his memory, his competence belief or the book's feeling; record() sends them to the observer sink.
+_OBS: dict[str, dict] = {}       # title -> {"predicted", "measured", "feedback"}; filled only while obs_grades is on
+
+
+def _flow_on(name: str) -> bool:
+    """True when the named flow switch is on. Never raises; any failure reads as off (today's behaviour)."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _flow_cut(text, n, site: str = ""):
+    """M7: switch `whole_text` off (default) = text[:n] as before; on = the text whole. Fails open to the old cut."""
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(text, n, site)
+    except Exception:
+        return text[:n]
 
 
 def _answering_lane(since: float, prefix: str = "core.essay_lesson:") -> dict | None:
@@ -850,7 +959,7 @@ def _felt_view(essay: str) -> tuple[str, int]:
     """(the text the rater is shown, characters of the essay it covers). The whole essay when it fits in two
     halves; otherwise its opening and its ending, so the last section is represented as well as the first."""
     n = _FELT_VIEW_HALF
-    if len(essay) <= 2 * n:
+    if len(essay) <= 2 * n or _flow_on("whole_text"):      # M7: the rater reads the whole essay
         return essay, len(essay)
     return essay[:n].rstrip() + _FELT_ELIDED + essay[-n:].lstrip(), 2 * n
 
@@ -871,8 +980,11 @@ async def self_predict(call_json, base_urls, title: str, essay: str) -> float | 
     when no rating could be had ("unrated"); callers and record() carry None through as null.
     D-0586: still made and logged (lane, raw value, parse state parked in _FELT for record()); see
     FELT_FEEDS_SELF_MODEL for what it does and does not reach."""
+    if essay_chapters.on():                         # a whole chaptered essay does not fit the background lane
+        base_urls = essay_chapters.HOT
     _CB_CTX[title] = (call_json, base_urls)         # grade()'s closed-book shadow reuses the full author chain
     _FELT.pop(title, None)
+    _OBS.pop(title, None)                           # M6: a stale parked number never rides into this capstone
     _t0 = time.time()
     # J-3081: one lane. `base_urls` is the caller's failover chain (background hub first, hot lane second); the
     # hot lane is deliberately not tried for this call (F-3791: it flips the number, not the essay's quality).
@@ -892,11 +1004,13 @@ async def self_predict(call_json, base_urls, title: str, essay: str) -> float | 
     # its process restarts.
     # J-3081 (F-3792): the question now matches what the rater can see. It has neither the book nor the notes,
     # so it cannot check a claim against the book; it can judge whether the writing reads as grounded.
-    _sys = ("/no_think\nYou just wrote an essay on a book. You are shown its opening and its ending. Honestly "
+    _sys = ("/no_think\nI just wrote an essay on a book. Below are its opening and its ending. I honestly "
             "rate how well it reads as GROUNDED (one = specific, concrete, every claim stated with its "
             "particulars; zero = vague, general impressions, little that is particular). "
             "Output ONLY JSON: {\"grounding\": <a number between zero and one>}")
-    _user = f"Book: '{title}'\n\nYour essay:\n{_view}"
+    from core import marked_work                    # D-1380: my last marked essays, whole, before this one
+    _past = marked_work.recent("essay")
+    _user = (_past + "\n\nNow the new one.\n" if _past else "") + f"Book: '{title}'\n\nMy essay:\n{_view}"
     _kw = dict(max_tokens=80, temperature=0.0, timeout=_FELT_TIMEOUT_S)
     _served: dict = {}
     if _takes_served(call_json):
@@ -932,6 +1046,14 @@ async def self_predict(call_json, base_urls, title: str, essay: str) -> float | 
     if _lane is None and _served.get("model"):
         _lane = {"model": _served.get("model"), "node": _served.get("url"), "s": None}
     _FELT[title] = {"lane": _lane, **_rec, "served": (dict(_served) or None), "rated": v is not None}
+    if v is not None and (_flow_on("obs_grades") or _flow_on("teacher_grade")):
+        # M6 (C-190): the number is another model's rating, not his judgement. It is parked for the observer and
+        # the caller is told "unrated", so "I judged my grasp X" is not written.
+        try:
+            _OBS.setdefault(title, {})["predicted"] = v
+            return None
+        except Exception:
+            pass
     return v
 
 
@@ -973,10 +1095,13 @@ async def grade(title: str, notes: str, essay: str) -> tuple[float | None, str]:
     placeholder). Callers pass the None straight on to record()."""
     _GRADES.pop(title, None)
     _CLOSED.pop(title, None)
+    (_OBS.get(title) or {}).pop("measured", None)      # a stale parked grade never rides into this capstone
     try:
         from core import left_lane
         book_notes, wider_notes = split_lineage(title, notes)
-        res = await left_lane.grade_essay(title, book_notes, essay, wider_material=wider_notes)
+        chaptered = essay_chapters.matches(essay)   # each chapter against its own notes
+        res = (await essay_chapters.grade(title, essay) if chaptered
+               else await left_lane.grade_essay(title, book_notes, essay, wider_material=wider_notes))
         if res:
             score = max(0.0, min(1.0, float(res.get("grounded", 0.5))))
             try:
@@ -990,7 +1115,15 @@ async def grade(title: str, notes: str, essay: str) -> tuple[float | None, str]:
                               "chars": res.get("chars")}
             # D-0586 part 2: the Emissary is reachable (it just answered), so the closed-book shadow can use it
             # as its judge too; the step is capped, fail-open, and changes nothing about this grade.
-            await _closed_book_step(title, notes, essay)
+            if not chaptered:                       # the shadow sends all notes in one call
+                await _closed_book_step(title, notes, essay)
+            if (_flow_on("obs_grades") or _flow_on("teacher_grade")):
+                # M6 (C-162 / C-192): the grade is parked for the observer; the caller is told "ungraded".
+                try:
+                    _OBS.setdefault(title, {}).update(measured=score, feedback=str(res.get("feedback", "")))
+                    return None, ""
+                except Exception:
+                    pass
             return score, str(res.get("feedback", ""))[:200]
     except Exception:
         pass
@@ -1045,12 +1178,12 @@ async def closed_book_shadow(call_json, base_urls, title: str, notes: str, essay
         if len(claims) < 3:
             res["reason"] = "too few claim-like sentences"
             return res
-        _sys = ("/no_think\nYou are recalling a book you read, using only your own notes below. Each numbered "
-                "line is the beginning of a claim about the book. Finish each one as a single sentence, as you "
-                "would state it, using what your notes say. If your notes do not tell you, write exactly: "
+        _sys = ("/no_think\nI am recalling a book I read, using only my own notes below. Each numbered "
+                "line is the beginning of a claim about the book. I finish each one as a single sentence, as I "
+                "would state it, using what my notes say. If my notes do not tell me, I write exactly: "
                 "(cannot recall). Output ONLY JSON: {\"completions\": [\"<the finished sentence>\", ...]}  "
                 "with one entry per numbered line, in order.")
-        _user = (f"Book: '{title}'\n\nYour notes:\n{notes[:_CB_NOTES_CHARS]}\n\nBeginnings:\n"
+        _user = (f"Book: '{title}'\n\nMy notes:\n{_flow_cut(notes, _CB_NOTES_CHARS, 'essay_lesson.closed_book')}\n\nBeginnings:\n"
                  + "\n".join(f"{i}. {cue}" for i, (_, cue) in enumerate(claims, 1)))
         t0 = time.time()
         # J-3631 (F-4239): record which lane answered; a fallback-lane answer is not scored (same-family rule,
@@ -1373,6 +1506,10 @@ def record(book: str, title: str, essay_title: str, essay: str,
     the essay still filed, but nothing is written as a measurement: no competence drill accuracy, no capstone
     gap, a null `measured` / `gap` in the history and the log row, with "graded": false."""
     mark_done(book)
+    try:
+        essay_chapters.recorded(title)
+    except Exception:
+        pass
     measured = measured if isinstance(measured, (int, float)) and not isinstance(measured, bool) else None
     # J-3081: `predicted` None = unrated (self_predict got no usable answer from its one lane). It is stored as
     # null and folded into nothing; a bare number from a caller that does not know about None still works.
@@ -1385,6 +1522,31 @@ def record(book: str, title: str, essay_title: str, essay: str,
     _LAST_PATH.pop(title, None)
     _red = _REDUCES.pop(title, None)          # J-3052: the notes map step's lengths (None = compose not run here)
     _LAST_REDUCE.pop(title, None)
+    _obs = _OBS.pop(title, None)              # M6: what self_predict / grade parked while obs_grades was on
+    try:
+        if (_flow_on("obs_grades") or _flow_on("teacher_grade")):
+            # M6 (C-162): a caller that still hands a number in (it did not go through the parked path) is treated
+            # the same way: the number goes to the observer and nothing below sees it. With `measured` None the
+            # competence belief is not moved and book_feelings.capstone takes the mood-only touch.
+            _obs = dict(_obs or {})
+            if predicted is not None:
+                _obs.setdefault("predicted", predicted)
+                predicted = None
+            if measured is not None:
+                _obs.setdefault("measured", measured)
+                _obs.setdefault("feedback", feedback)
+                measured, feedback = None, ""
+        if _obs:
+            from core import observer_sink
+            observer_sink.observe(
+                "P-0089", {"measured": _obs.get("measured"), "predicted": _obs.get("predicted"),
+                           "wider": _two.get("wider"), "wider_raw": _two.get("wider_raw")},
+                {"title": title, "essay_title": essay_title, "feedback": _obs.get("feedback", ""),
+                 "predicted_pid": "P-0077", "felt": _felt, "grade_chars": _two.get("chars"), "essay": essay},
+                site="essay_lesson.record")
+    except Exception:
+        import logging
+        logging.getLogger("nascence.essay").debug("[essay] obs_grades step failed (fail-open)", exc_info=True)
     try:
         from core import competence
         # 2026-08-19: `predicted` (his own real self-rated grasp, computed above and used for the
@@ -1413,7 +1575,8 @@ def record(book: str, title: str, essay_title: str, essay: str,
                          measured)
         except Exception:
             pass
-        write_tablet(essay_title or f"On '{title[:40]}'", essay, source=title, prefix="ESSAY")
+        chaptered = essay_chapters.matches(essay)   # chaptered: a file, then one memory per chapter and a box
+        write_tablet(essay_title or f"On '{title}'", essay, source=title, prefix="ESSAY", remember=not chaptered)
         # Typed lineage edge (§C / GPT §10.6): the essay is a TRANSFORM of its source notes, not an endpoint.
         # Kept as-is for backward compat with existing derived_from readers. NOTE (2026-08-19 survey
         # finding): this dict-in-derived_from shape is one of several incompatible shapes writers put in
@@ -1421,22 +1584,25 @@ def record(book: str, title: str, essay_title: str, essay: str,
         # gets written below as a proper memory_edges 'transformed_into' edge, which is where new code
         # should read this lineage from going forward.
         _lineage = ([{"edge_type": "transformed_into", "target_ids": source_ids}] if source_ids else [])
-        essay_fid = store_fragment(content=f"[Essay — on '{_smart_cut(title)}'] {essay}",
-                       layer="semantic", relevance=0.9, importance=0.9,
-                       keywords=["essay", "understanding", _key(title).lower()],
-                       origin="essay", emotion_embedding=_mood.current_vec(),
-                       valence=_mood.current_valence(), felt=_mood.current_felt(),
-                       derived_from=_lineage, source_type="essay")
-        if source_ids:
-            try:
-                from core import memory_edges as _medges
-                for sid in source_ids:
-                    _medges.add_edge("fragment", essay_fid, "fragment", sid, "transformed_into",
-                                     provenance=f"essay_lesson.record: capstone on '{title[:60]}'")
-            except Exception:
-                pass
-        store_light_event(cycle_id="school", raw_input=f"(finished and wrote on: {title[:50]})",
-                          integrated_content=essay[:400], source="essay")
+        _tag = f"[Essay — on '{_smart_cut(title)}']"
+        _mem = dict(layer="semantic", relevance=0.9, importance=0.9,
+                    keywords=["essay", "understanding", _key(title).lower()],
+                    origin="essay", emotion_embedding=_mood.current_vec(),
+                    valence=_mood.current_valence(), felt=_mood.current_felt(), source_type="essay")
+        if chaptered:
+            essay_chapters.store(essay, _tag, _mem)
+        else:
+            essay_fid = store_fragment(content=f"{_tag} {essay}", derived_from=_lineage, **_mem)
+            if source_ids:
+                try:
+                    from core import memory_edges as _medges
+                    for sid in source_ids:
+                        _medges.add_edge("fragment", essay_fid, "fragment", sid, "transformed_into",
+                                         provenance=f"essay_lesson.record: capstone on '{title[:60]}'")
+                except Exception:
+                    pass
+        store_light_event(cycle_id="school", raw_input=f"(finished and wrote on: {title})",
+                          integrated_content=essay_chapters.box_text(essay) if chaptered else essay, source="essay") # J-4961: whole units, never a cut
     except Exception:
         pass
     # PHASE 2 (2026-06-23): consolidate -> THEN demote, in order. The essay is now the book's recall surface,
@@ -1460,14 +1626,14 @@ def record(book: str, title: str, essay_title: str, essay: str,
     if hold:
         try:
             import logging
-            _why = [(f.get("why", "?") + ": " + (f.get("term") or f.get("sentence", ""))[:80])
+            _why = [(f.get("why", "?") + ": " + (f.get("term") or f.get("sentence", "")))
                     for f in ((chk or {}).get("repetition", {}).get("failing", [])
                               + (chk or {}).get("own_source", {}).get("failing", []))][:4] or ["no check result"]
             d = _load()
             d.setdefault("held", {})[title[:200]] = {"ts": time.time(), "why": _why}
             _save(d)
             logging.getLogger("nascence.essay").info(
-                "[essay] '%s' failed the capstone checks (D-0562) -> notes stay UNFILED: %s", title[:40], _why)
+                "[essay] '%s' failed the capstone checks (D-0562) -> notes stay UNFILED: %s", title, _why)
         except Exception:
             pass
     else:
@@ -1479,7 +1645,7 @@ def record(book: str, title: str, essay_title: str, essay: str,
             _m = archive_book_note_files(title)
             logging.getLogger("nascence.essay").info(
                 "[essay] '%s' consolidated -> filed %s notes, moved %s files -> %s",
-                title[:40], _r.get("filed", 0), _m.get("moved", 0), _m.get("dest", ""))
+                title, _r.get("filed", 0), _m.get("moved", 0), _m.get("dest", ""))
         except Exception:
             pass
     try:
@@ -1525,6 +1691,9 @@ def record(book: str, title: str, essay_title: str, essay: str,
                                    if (_pth or {}).get("regen") else {}),
                                 # J-3052 (F-3761): batches / input / joined / kept lengths of the notes map step.
                                 **({"reduce": _red} if _red else {}),
+                                # M6 (obs_grades): the withheld numbers, for the observer's own log. Absent when off.
+                                **({"obs_grades": {"predicted": _obs.get("predicted"), "measured": _obs.get("measured"),
+                                                   "feedback": _obs.get("feedback", "")}} if _obs else {}),
                                 # J-3077 (F-3786): the outline (thesis + sections, words per section) and the cheap
                                 # section-overlap numbers. Old rows carry neither.
                                 **({"outline": _pth["plan"]} if (_pth or {}).get("plan") else {}),

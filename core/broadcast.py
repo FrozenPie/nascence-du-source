@@ -43,7 +43,7 @@ def _save(items: list[dict]) -> None:
 
 def post(content: str, kind: str) -> None:
     """A conscious-cycle winner worth propagating. Deduped against the buffer; capped."""
-    content = " ".join((content or "").split())[:300]
+    content = " ".join((content or "").split())
     if not content:
         return
     items = _load()
@@ -65,3 +65,10 @@ def consume() -> dict | None:
     out = fresh.pop(0)
     _save(fresh)
     return out
+
+
+def peek() -> list[dict]:
+    """J-4422 (B2s): the fresh items, oldest first, WITHOUT removing or writing anything. Read-only
+    twin of consume() for shadow taps; never alters what the live idle consumer will receive."""
+    now = time.time()
+    return [dict(it) for it in _load() if now - it.get("ts", 0) <= _FRESH_S]

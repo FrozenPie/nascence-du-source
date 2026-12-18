@@ -44,4 +44,13 @@ r, c = run([words(20, "The"), words(50)], "d", retry=False)
 check("flag off -> one call, invalid", len(c) == 1 and r["would_be"] is None)
 r, c = run(["  "], "e")
 check("empty compose does not retry", len(c) == 1)
+# D-1306 (J-5658): obs_closure on -> no composer call, no retry, his thought is the memory, observer row still written
+seen = []
+cl._flow_on = lambda name: name == "obs_closure"
+cl._observe = lambda pid, verdict, payload=None, site="": seen.append((pid, payload))
+cl.CLOSURE_WRITE_LIVE = True
+cl._write_live = lambda wb: "fid-obs"
+r, c = run([words(20, "The")], "f")
+check("obs_closure -> no call, memory is his thought and written", not c and r["compose_how"] == "skipped-observer" and r["would_be"]["content"].endswith("t") and r["fragment_id"] == "fid-obs")
+check("obs_closure -> observer row with his thought", len(seen) == 1 and seen[0][0] == "P-0062" and seen[0][1]["his_thought"] == "t")
 print("ALL PASS" if ok_all else "FAILURES"); sys.exit(0 if ok_all else 1)

@@ -10,12 +10,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import core  # noqa: E402,F401  (before lab_env)
 from core import commitment_ledger as cl  # noqa: E402
+from core import done_when as dw  # noqa: E402
 
 assert Path(cl.__file__).resolve().parent.parent == ROOT, "tests the wrong tree"
 tmp = Path(tempfile.mkdtemp(prefix="j2848_"))
 for name in ("_DIR", "_LEDGER", "_ACTIVE", "_OBSERVED", "_HOLDRATE_LOG", "_SCAN_RAW_LOG", "_SECOND_LOOK_LOG", "_ATTEMPTS_LOG"):
     old = getattr(cl, name)
     setattr(cl, name, tmp if name == "_DIR" else tmp / Path(old).name)
+dw.SHADOW_LOG = tmp / "done_when_second_call_shadow.jsonl"   # J-6167: a formed stand fires the second call
 cl.COMMIT_SECOND_LOOK_SHADOW = False
 cl._scan_lock = None
 import core.memory.store as _st  # noqa: E402

@@ -1,0 +1,180 @@
+{
+ "meta": {
+  "runtime": "ollama",
+  "model": "phi4:latest",
+  "ctx": 8192,
+  "hubs": "stopped"
+ },
+ "model": "phi4:latest",
+ "think": "off",
+ "passed": 11,
+ "n": 15,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "py_parse_duration",
+   "pass": false,
+   "wall_s": 126.78,
+   "prompt_tokens": 117,
+   "completion_tokens": 175,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_fut7ur4v\\sol.py\", line 30, in <module>\n    else: raise AssertionError(bad)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1h30\n",
+   "code": "def parse_duration(s):\n    if not s:\n        raise ValueError(\"Input string is empty\")\n    \n    import re\n    pattern = r'(\\d+)([dhms])'\n    matches = re.findall(pattern, s)\n    \n    if len(matches) != len(set(unit for _, unit in matches)):\n        raise ValueError(\"Repeated unit found\")\n    \n    units = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}\n    total_seconds = 0\n    \n    for value, unit in matches:\n        if unit not in units:\n            raise ValueError(f\"Unknown unit: {unit}\")\n        total_seconds += int(value) * units[unit]\n    \n    if total_seconds == 0:\n        raise ValueError(\"Number with no unit found\")\n    \n    return total_seconds\n"
+  },
+  {
+   "id": "py_lru",
+   "pass": true,
+   "wall_s": 11.65,
+   "prompt_tokens": 105,
+   "completion_tokens": 245,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "class LRU:\n    def __init__(self, capacity: int):\n        from collections import OrderedDict\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return None\n        # Move the accessed key to the end to mark it as recently used\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if self.capacity == 0:\n            return\n        if key in self.cache:\n            # Update the value and mark as recently used\n            self.cache[key] = value\n            self.cache.move_to_end(key)\n        else:\n            if len(self.cache) >= self.capacity:\n                # Pop the first item (least recently used)\n                self.cache.popitem(last=False)\n            self.cache[key] = value\n"
+  },
+  {
+   "id": "py_merge_intervals",
+   "pass": false,
+   "wall_s": 9.18,
+   "prompt_tokens": 122,
+   "completion_tokens": 190,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_hf0ihh_e\\sol.py\", line 24, in <module>\n    assert merge_intervals(a)==[[1,7],[8,10],[15,20]] and a==b\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def merge_intervals(iv):\n    if not iv:\n        return []\n\n    # Sort intervals by the start time\n    sorted_intervals = sorted(iv, key=lambda x: x[0])\n    merged = [sorted_intervals[0]]\n\n    for current in sorted_intervals[1:]:\n        last_merged = merged[-1]\n\n        # Check if intervals overlap or touch\n        if current[0] <= last_merged[1] + 1:\n            # Merge intervals\n            merged[-1] = [last_merged[0], max(last_merged[1], current[1])]\n        else:\n            # No overlap, add the current interval\n            merged.append(current)\n\n    return merged\n"
+  },
+  {
+   "id": "py_fix_bug",
+   "pass": true,
+   "wall_s": 6.31,
+   "prompt_tokens": 104,
+   "completion_tokens": 131,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def median(xs):\n    if not xs:\n        raise ValueError(\"The list is empty.\")\n    sorted_xs = sorted(xs)\n    n = len(sorted_xs)\n    mid = n // 2\n    if n % 2 == 1:\n        return sorted_xs[mid]\n    else:\n        return (sorted_xs[mid - 1] + sorted_xs[mid]) / 2.0\n"
+  },
+  {
+   "id": "py_topo",
+   "pass": true,
+   "wall_s": 17.09,
+   "prompt_tokens": 105,
+   "completion_tokens": 362,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def topo_order(deps):\n    from collections import defaultdict, deque\n\n    # Create a graph and in-degree count\n    graph = defaultdict(list)\n    in_degree = defaultdict(int)\n    all_nodes = set(deps.keys())\n\n    # Add all nodes to the in-degree dictionary\n    for node in all_nodes:\n        in_degree[node] = 0\n\n    # Build the graph and populate in-degree counts\n    for node, dependencies in deps.items():\n        for dep in dependencies:\n            graph[dep].append(node)\n            in_degree[node] += 1\n            all_nodes.add(dep)\n\n    # Initialize the queue with nodes having zero in-degree\n    zero_in_degree = deque(sorted([node for node in all_nodes if in_degree[node] == 0]))\n\n    topo_sorted = []\n\n    while zero_in_degree:\n        # Pop the node with the smallest lexicographical order\n        node = zero_in_degree.popleft()\n        topo_sorted.append(node)\n\n        # Decrease the in-degree of the neighbors\n        for neighbor in graph[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                zero_in_degree.append(neighbor)\n                zero_in_degree = deque(sorted(zero_in_degree))\n\n    # If topo_sorted doesn't contain all nodes, there's a cycle\n    if len(topo_sorted) != len(all_nodes):\n        raise ValueError('cycle')\n\n    return topo_sorted\n"
+  },
+  {
+   "id": "py_wordfreq_script",
+   "pass": false,
+   "wall_s": 9.21,
+   "prompt_tokens": 98,
+   "completion_tokens": 194,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "a 7\n' 1",
+   "code": "import sys\nimport re\nfrom collections import Counter\n\ndef main():\n    # Read all input from standard input\n    text = sys.stdin.read().lower()\n    \n    # Use regex to find words (letters and apostrophes)\n    words = re.findall(r\"[a'-]+\", text)\n    \n    # Count the frequency of each word\n    word_counts = Counter(words)\n    \n    # Sort words first alphabetically, then by frequency (descending)\n    sorted_words = sorted(word_counts.items(), key=lambda x: (-x[1], x[0]))\n    \n    # Print the top 3 most frequent words\n    for word, count in sorted_words[:3]:\n        print(f\"{word} {count}\")\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  {
+   "id": "py_json_path",
+   "pass": true,
+   "wall_s": 7.47,
+   "prompt_tokens": 101,
+   "completion_tokens": 156,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def get_path(obj, path, default=None):\n    if not path:\n        return obj\n\n    keys = path.split('.')\n    for key in keys:\n        if isinstance(obj, dict):\n            obj = obj.get(key, default)\n        elif isinstance(obj, list):\n            try:\n                index = int(key)\n                obj = obj[index] if 0 <= index < len(obj) else default\n            except (ValueError, TypeError):\n                return default\n        else:\n            return default\n\n        if obj is default:\n            break\n\n    return obj\n"
+  },
+  {
+   "id": "py_rate_limiter",
+   "pass": true,
+   "wall_s": 9.27,
+   "prompt_tokens": 104,
+   "completion_tokens": 194,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import time\n\nclass TokenBucket:\n    def __init__(self, rate, capacity, now=time.monotonic):\n        self.rate = rate\n        self.capacity = capacity\n        self.now = now\n        self.tokens = capacity\n        self.last_check = now()\n\n    def _refill(self):\n        now = self.now()\n        elapsed = now - self.last_check\n        self.last_check = now\n        self.tokens += elapsed * self.rate\n        if self.tokens > self.capacity:\n            self.tokens = self.capacity\n\n    def allow(self, n=1):\n        self._refill()\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        return False\n"
+  },
+  {
+   "id": "py_regex_email",
+   "pass": true,
+   "wall_s": 10.02,
+   "prompt_tokens": 102,
+   "completion_tokens": 209,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import re\n\ndef extract_emails(text):\n    # Define the regex pattern for matching email addresses\n    email_pattern = r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}'\n    \n    # Find all matches in the text\n    matches = re.findall(email_pattern, text)\n    \n    # Use a set to track seen emails and a list to maintain order\n    seen = set()\n    emails = []\n    \n    for email in matches:\n        # Remove trailing punctuation and convert to lowercase\n        clean_email = re.sub(r'[.,;:!?]$', '', email).lower()\n        \n        # Add to the list if not already seen\n        if clean_email not in seen:\n            seen.add(clean_email)\n            emails.append(clean_email)\n    \n    return emails\n"
+  },
+  {
+   "id": "js_inventory",
+   "pass": true,
+   "wall_s": 7.94,
+   "prompt_tokens": 124,
+   "completion_tokens": 165,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "module.exports = { craftable };\n\nfunction craftable(inventory, recipes) {\n  const craftableProducts = [];\n\n  for (const product in recipes) {\n    const { needs, yields } = recipes[product];\n    let canCraft = true;\n\n    for (const item in needs) {\n      if (!inventory[item] || inventory[item] < needs[item]) {\n        canCraft = false;\n        break;\n      }\n    }\n\n    if (canCraft) {\n      craftableProducts.push(product);\n    }\n  }\n\n  return craftableProducts.sort();\n}\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": true,
+   "wall_s": 15.95,
+   "prompt_tokens": 114,
+   "completion_tokens": 337,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "function shortestPath(grid, start, goal) {\n    const rows = grid.length;\n    const cols = grid[0].length;\n    const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];\n    \n    if (grid[start[0]][start[1]] === '#' || grid[goal[0]][goal[1]] === '#') {\n        return -1;\n    }\n    \n    const queue = [[...start, 0]];\n    const visited = new Set([start.join(',')]);\n    \n    while (queue.length > 0) {\n        const [row, col, steps] = queue.shift();\n        \n        if (row === goal[0] && col === goal[1]) {\n            return steps;\n        }\n        \n        for (const [dr, dc] of directions) {\n            const newRow = row + dr;\n            const newCol = col + dc;\n            \n            if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols &&\n                grid[newRow][newCol] === '.' &&\n                !visited.has(`${newRow},${newCol}`)) {\n                \n                visited.add(`${newRow},${newCol}`);\n                queue.push([newRow, newCol, steps + 1]);\n            }\n        }\n    }\n    \n    return -1;\n}\n\nmodule.exports = shortestPath;\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": true,
+   "wall_s": 8.73,
+   "prompt_tokens": 113,
+   "completion_tokens": 182,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "function debounce(fn, ms, timers = { setTimeout, clearTimeout }) {\n  let timeoutId = null;\n\n  function debounced(...args) {\n    if (timeoutId !== null) {\n      timers.clearTimeout(timeoutId);\n    }\n    timeoutId = timers.setTimeout(() => {\n      fn(...args);\n      timeoutId = null;\n    }, ms);\n  }\n\n  debounced.cancel = function() {\n    if (timeoutId !== null) {\n      timers.clearTimeout(timeoutId);\n      timeoutId = null;\n    }\n  };\n\n  return debounced;\n}\n\nmodule.exports = debounce;\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": true,
+   "wall_s": 7.93,
+   "prompt_tokens": 143,
+   "completion_tokens": 163,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "async function mapLimit(items, limit, worker) {\n  const out = new Array(items.length);\n  const executing = new Set();\n\n  for (const [index, item] of items.entries()) {\n    const p = Promise.resolve().then(() => worker(item));\n    out[index] = p;\n\n    const e = p.then(() => executing.delete(e));\n    executing.add(e);\n\n    if (executing.size >= limit) {\n      await Promise.race(executing);\n    }\n  }\n\n  return Promise.all(out);\n}\n\nmodule.exports = { mapLimit };\n"
+  },
+  {
+   "id": "py_dataclass_state",
+   "pass": true,
+   "wall_s": 11.0,
+   "prompt_tokens": 108,
+   "completion_tokens": 231,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "class Inventory:\n    def __init__(self):\n        self.items = {}\n\n    def add(self, item, n):\n        if n <= 0:\n            raise ValueError(\"Quantity must be greater than 0\")\n        if item in self.items:\n            self.items[item] += n\n        else:\n            self.items[item] = n\n\n    def remove(self, item, n):\n        if n <= 0:\n            raise ValueError(\"Quantity must be greater than 0\")\n        if item not in self.items or self.items[item] < n:\n            raise ValueError(\"Not enough items to remove\")\n        self.items[item] -= n\n        if self.items[item] == 0:\n            del self.items[item]\n\n    def count(self, item):\n        return self.items.get(item, 0)\n\n    def snapshot(self):\n        return self.items.copy()\n"
+  },
+  {
+   "id": "py_trace_output",
+   "pass": false,
+   "wall_s": 3.33,
+   "prompt_tokens": 125,
+   "completion_tokens": 65,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_wg6816nz\\sol.py\", line 7, in <module>\n    assert answer().strip()==\"[1, 3]\\n[1, 3, 5]\\n[9]\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def answer():\n    return \"[1, 3]\\n[5]\\n[9]\"\n\n# The function `f` appends odd numbers from `xs` to `acc`. Due to the mutable default argument `acc`, it retains its state across calls, leading to the observed outputs.\n"
+  }
+ ]
+}

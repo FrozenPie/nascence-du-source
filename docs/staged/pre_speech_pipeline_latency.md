@@ -1,16 +1,34 @@
 # Pre-Speech Pipeline Latency — the 73 seconds between a human arriving and Voice starting
 
-**Status:** 🔵 DESIGNED — drafted 2026-11-14 (J-3981) per D-0759 (travis, 2026-11-14, option P): open a separate plan for the serial pre-speech pipeline (Reflection, Executive, Critic, Memory/Salience). The speech/thought concurrency plan (`docs/shelf/speech_thought_concurrency.md`) stays parked; no pre-emption or interleave build. Nothing here is built, no code changed, no founder ruling beyond D-0759 itself.
+**Status:** 🟣 SHADOW (Phase 0 built) — drafted 2026-11-14 (J-3981) per D-0759 (travis, 2026-11-14, option P): open a separate plan for the serial pre-speech pipeline (Reflection, Executive, Critic, Memory/Salience). The speech/thought concurrency plan (`docs/shelf/speech_thought_concurrency.md`) stays parked; no pre-emption or interleave build. Phase 0 (per-stage wall-time shadow, `core/pipeline_stage_shadow.py`, ENABLED=True, wired at `core/orchestrator.py:556`, J-4017) is built and running in shadow; later phases (levers) are not built, and there is no founder ruling beyond D-0759 itself.
 
 ```plan-state
-stage: designed
-phase: Draft — pipeline map and lever list from existing evidence; no instrument built; no call-level wall-time shadow yet
-verified: 2026-11-14
-next: build the per-node wall-time shadow (Phase 0), read after 30+ human arrivals
+stage: shadow
+phase: Phase 0 per-stage wall-time shadow BUILT (J-4017, core/pipeline_stage_shadow.py, wired in orchestrator); no levers built
+verified: 2026-12-13
+evidence_read: 2026-12-13
+next: J-6145 prewarms the recall matrix at human arrival; J-6031 is the third pre-speech latency read (D-1096: no hold).
 cluster: 2
 ```
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-13
+
+- **2026-12-13** (F-7173): J-6145 (Claude): built on branch jobrun/J-6145 (not merged yet) - associative_recall.prewarm_if_stale(), one line at human arrival in the cycle, flag NASCENCE_RECALL_PREWARM (code default off, set to 1 in Nascence_Control_Panel.ps1, live at the first restart after the merge). Same matrix content; the trail call waits only for what is left of the build. Stub test scripts/test_j6145_recall_prewarm.py passes; no live timing yet. Stale hits are rare (F-7173, inferred, about 7 percent or less of human turns), so expect seconds on an occasional turn only; log line "[assoc] prewarm:" counts them.
+- **2026-12-13** (F-7165): J-6125 (Claude): NASCENCE_FAREWELL_FAST_POOL is on and read on the first farewell (12-13 17:45): fast+delta, retrieve 774 ms against 1663 ms on the previous (legacy) farewell, 70 old farewell answers skipped, no echo in the reply (F-7165; one flag-on farewell). Launcher line stays. Kill: remove it from Nascence_Control_Panel.ps1.
+
+- **2026-12-13** (F-7162): J-5756 done (F-7162, n=10 cycles): retrieve_memory parts median/p90 s: store_query 0.92/3.42, trail 0.78/1.33, deep_recall under 0.01, rest near zero; stage 1.83/4.62, no unexplained remainder, no router skips. No part is worth a new move off the wait (running trail beside store_query would save median 0.58 s of a wait of about 70 s). The newest farewell (12-13 17:45) took the fast path, store_query 1.11 s against 2.4-4.2 s on the three legacy farewells; J-6125 owns that read. No trail call in these 10 paid the stale-matrix rebuild (max 3.6 s).
+- **2026-12-13** (F-7142): J-5143 done: lab replay (F-7142) store_query 0.62 s, trail warm 0.88 s; a stale recall matrix costs about 9 s inline (prewarm build job spawned); farewell path is J-6107/J-6125.
+
+- **2026-12-12** (F-7106): J-6107 built (c027ad48, branch jobrun/w9-farewell-and-filter, not yet merged): farewell recall can take the fast pool path, default off; J-6125 owns the flip. About 1.7 s saved on a DB copy.
+- **2026-12-12** (F-7073): J-5143 partial: harness scripts/J-5143_retrieval_timing.py (branch jobrun/w6-lab-harness-c, b15d6644, unmerged). Live-row split F-7073 (n=9): retrieval med 1.99 s; the slow ones are the 3 farewell cycles on the legacy SELECT (build job spawned). Trail needs no router keys; running it beside store_query is at most med 0.64 s. Isolated --replay still owed (needs cpu lease).
+
+- **2026-12-12** (F-6984): J-5142 second read (F-6984): the lane-waiting rise since 11-24 did not hold. Typed rows after 11-28 lost 18.0 s median to lane waiting (6 rows with server compute) against 15.0 s before; largest background callers self_implication and guidance_learning. D-1096 (no hold) stands; its 15-typed threshold is not reached (12, 6 measurable). Rows since the 12-11 llama-server switch carry no server compute; follow-up jobs filed.
+- **2026-12-08** (F-6700): J-5134 built and merged (9f4b3c2e): pipeline_stage_shadow rows now carry parts[] (climate_bias, store_query, deep_recall, trail, shadow_schedule, recurring_patterns), log only, restart-gated. recurring_patterns sits outside the retrieve_memory stage. No timings measured yet; J-5756 reads them after 10 rows with parts.
+
+- **2026-12-08** (F-6609): J-5310: D-1097 blind comparison done (F-6609, judge Claude, one pass). Kept preferred 20, dropped 12, tie 6; not clearly over half. Second draft showed no gain over the first alone (4 to 6, 2 ties, post-hoc). D-1312 (by claude): keep two drafts for now; no code or flag change.
+- **2026-11-28** (F-5965): Phase 0 read done on 31 human cycles (J-4287, F-5965). Median wait 75.3 s. The Critic never rejected (0 of 31), no re-bind pass ever ran, and output caps are not binding, so levers 1, 2, 3 and 6 have no supporting data. The reply stages need about 31 s of model compute at median and lose about 20 s more to waiting on the hot lane behind background calls (about 40 s on rows since 11-24). Ranking: first a hold on deferrable background calls during a human turn (D-1096 open), second one Reflection draft instead of two for about 6 s (D-1097 open), third profiling the 5.0 s non-model memory retrieval (J-5143). A second read on 20 more rows is gated as J-5142. Analysis scripts are in docs/lab/J-4287_data/.
+
+- **2026-11-28** (F-5957): J-4886 read (2026-11-28): commit 371b5c84 did not shorten the retrieve_memory stage. Median 5.0 s over 13 human cycles since 2026-11-21 17:33 against 5.0 s over the 17 cycles before 2026-11-20 12:17 (p = 0.68). Over the same rows the whole wait grew from a median 67.6 s to 87.2 s (p = 0.0006), mostly in reflection (9.9 s to 18.0 s) and critic (4.1 s to 9.5 s). Two follow-up jobs were spawned: sub-stage timing inside retrieve_memory, and a read of why reflection and critic slowed.
 - **2026-11-14** (F-4711): Phase 0 shadow built on branch jobrun/j4017_pre_speech_shadow (6fa0fad5), restart-gated; merge then read after 30+ human arrivals.
 
 Drafted 2026-11-14 (J-3981) from F-4498 and F-4588 per D-0759 (P). Designed only; Phase 0 shadow instrument queued as J-4017. Use plan-ledger for history (do not append dated sections here).

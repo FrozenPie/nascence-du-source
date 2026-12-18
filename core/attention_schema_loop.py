@@ -243,11 +243,17 @@ def control(av) -> dict | None:
             adj["w_episodic"] = -0.15
             adj["w_climate"] = -0.10
             adj["max_rebind_cap"] = 1
+        # J-4421 (B1s): record each arm's own contribution separately, so the shadow log can be read per arm.
+        fix_arm = dict(adj)
+        bw_arm = {}
         if bw < 0.4:                                   # narrowed: match load to capacity
             scale = (0.4 - bw)                          # 0..0.3
+            bw_arm["w_episodic"] = round(-0.4 * scale, 4)
+            bw_arm["w_identity"] = round(-0.4 * scale, 4)
             adj["w_episodic"] = round(adj.get("w_episodic", 0.0) - 0.4 * scale, 4)
             adj["w_identity"] = round(-0.4 * scale, 4)
         elif bw > 0.8 and not last.get("fixated"):     # open and free: a little more breadth
+            bw_arm["w_episodic"] = 0.10
             adj["w_episodic"] = round(adj.get("w_episodic", 0.0) + 0.10, 4)
         if not adj:
             return None
@@ -270,6 +276,8 @@ def control(av) -> dict | None:
 
         rec = {"ts": round(time.time(), 1), "kind": "control", "from_schema": last,
                "adjustment": adj, "applied": applied, "before": before or None,
+               "arms": {"fixation": fix_arm or None, "bandwidth": bw_arm or None},
+               "bandwidth_at_decision": round(bw, 4),
                "mode": getattr(av, "cognitive_mode", None)}
         _DATA.mkdir(parents=True, exist_ok=True)
         with open(_LOG, "a", encoding="utf-8") as f:
@@ -299,6 +307,9 @@ def status() -> dict:
         ctrls = [r for r in rows if r.get("kind") == "control"]
         out = {"predictions": len(preds), "controls_logged": len(ctrls),
                "controls_applied": sum(1 for r in ctrls if r.get("applied")),
+               # J-4421: per-arm would-be counts (rows logged before the split carry no "arms" key)
+               "controls_bandwidth_arm": sum(1 for r in ctrls if (r.get("arms") or {}).get("bandwidth")),
+               "controls_fixation_arm": sum(1 for r in ctrls if (r.get("arms") or {}).get("fixation")),
                "control_live": AST_CONTROL,
                # 2026-08-29 (D-0065 redesign): name each mechanism explicitly so a future reader never again
                # mistakes the fixation number for a self-model discovery -- it is naive persistence by

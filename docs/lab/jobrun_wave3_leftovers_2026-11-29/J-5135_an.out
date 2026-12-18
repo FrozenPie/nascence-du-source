@@ -1,0 +1,149 @@
+rows 31 Counter({'pre': 17, 'late': 9, 'mid': 5})
+
+== reflection
+ pre  n=17 wall med   9.9 | own calls/stage {2: 17} | models {'qwen3.5:9b': 34}
+      per call(n=34): pe med  1365 max  5164 | ec med  119 | pe_s  0.44 ec_s  3.19 compute  3.70 call_s  7.78 lost  4.44 | prefill tok/s  8195 gen tok/s  37.4
+      slowest call per stage: compute med  3.28 call_s med  9.36 lost med  6.01
+      other hot calls overlapping stage: stages with any 12/17, overlap s med   0.0 mean   2.6; who: [('core.node_base', 8), ('nodes.inner_monologue_node', 5), ('core.guidance_learning', 4), ('core.condensed_thought', 1), ('core.commitment_ledger', 1)]
+ mid  n= 5 wall med  16.0 | own calls/stage {2: 5} | models {'qwen3.5:9b': 10}
+      per call(n=10): pe med  1336 max  1627 | ec med  113 | pe_s  0.78 ec_s  3.00 compute  3.73 call_s 13.72 lost  9.78 | prefill tok/s 10382 gen tok/s  37.9
+      slowest call per stage: compute med  3.09 call_s med 14.92 lost med 11.88
+      other hot calls overlapping stage: stages with any 5/5, overlap s med  21.0 mean  17.6; who: [('asyncio.tasks', 4), ('nodes.inner_monologue_node', 3), ('core.node_base', 3), ('core.commitment_ledger', 3), ('core.self_interrogation', 1)]
+ late n= 9 wall med  18.0 | own calls/stage {2: 9} | models {'qwen3.5:9b': 18}
+      per call(n=18): pe med  1559 max  2237 | ec med  116 | pe_s  0.65 ec_s  3.17 compute  4.14 call_s 17.12 lost 13.95 | prefill tok/s  8599 gen tok/s  36.6
+      slowest call per stage: compute med  3.27 call_s med 17.38 lost med 14.22
+      other hot calls overlapping stage: stages with any 9/9, overlap s med  19.3 mean  23.7; who: [('core.node_base', 8), ('asyncio.tasks', 6), ('core.study_note', 6), ('nodes.inner_monologue_node', 2), ('core.guidance_learning', 2), ('core.commitment_ledger', 1)]
+
+== critic
+ pre  n=17 wall med   4.1 | own calls/stage {1: 17} | models {'qwen3.5:9b': 17}
+      per call(n=17): pe med  2818 max  3099 | ec med   21 | pe_s  1.24 ec_s  0.61 compute  1.89 call_s  4.11 lost  0.17 | prefill tok/s  2309 gen tok/s  38.6
+      slowest call per stage: compute med  1.89 call_s med  4.11 lost med  0.17
+      other hot calls overlapping stage: stages with any 9/17, overlap s med   0.0 mean   1.1; who: [('core.node_base', 7), ('nodes.inner_monologue_node', 4)]
+ mid  n= 5 wall med   8.7 | own calls/stage {1: 5} | models {'qwen3.5:9b': 5}
+      per call(n=5): pe med  2766 max  2914 | ec med   28 | pe_s  3.17 ec_s  0.72 compute  3.71 call_s  8.68 lost  5.46 | prefill tok/s   855 gen tok/s  38.7
+      slowest call per stage: compute med  3.71 call_s med  8.68 lost med  5.46
+      other hot calls overlapping stage: stages with any 5/5, overlap s med   5.4 mean   5.6; who: [('nodes.inner_monologue_node', 4), ('core.commitment_ledger', 2), ('core.node_base', 1)]
+ late n= 9 wall med  16.7 | own calls/stage {1: 9} | models {'qwen3.5:9b': 9}
+      per call(n=9): pe med  2998 max  3091 | ec med   21 | pe_s  3.31 ec_s  0.59 compute  3.96 call_s 16.68 lost 13.24 | prefill tok/s   847 gen tok/s  37.0
+      slowest call per stage: compute med  3.96 call_s med 16.68 lost med 13.24
+      other hot calls overlapping stage: stages with any 7/9, overlap s med  13.6 mean  12.5; who: [('core.study_note', 4), ('core.commitment_ledger', 2), ('core.node_base', 2), ('nodes.inner_monologue_node', 2), ('core.deliberation', 1), ('nodes.subconscious_node', 1)]
+
+== executive
+ pre  n=17 wall med   8.8 | own calls/stage {1: 17} | models {'qwen3.5:9b': 17}
+      per call(n=17): pe med  2381 max  6056 | ec med  131 | pe_s  2.81 ec_s  3.48 compute  6.35 call_s  8.78 lost  1.92 | prefill tok/s   842 gen tok/s  37.1
+      slowest call per stage: compute med  6.35 call_s med  8.78 lost med  1.92
+      other hot calls overlapping stage: stages with any 17/17, overlap s med   2.0 mean   4.9; who: [('core.self_implication', 17), ('nodes.inner_monologue_node', 7), ('core.node_base', 1), ('core.commitment_ledger', 1), ('nodes.subconscious_node', 1)]
+ mid  n= 5 wall med  11.5 | own calls/stage {1: 5} | models {'qwen3.5:9b': 5}
+      per call(n=5): pe med  1930 max  2613 | ec med  144 | pe_s  2.10 ec_s  3.99 compute  5.85 call_s 11.47 lost  4.84 | prefill tok/s   857 gen tok/s  37.8
+      slowest call per stage: compute med  5.85 call_s med 11.47 lost med  4.84
+      other hot calls overlapping stage: stages with any 5/5, overlap s med   9.4 mean  12.0; who: [('core.self_implication', 5), ('nodes.inner_monologue_node', 3), ('core.condensed_thought', 1), ('core.commitment_ledger', 1)]
+ late n= 9 wall med  13.8 | own calls/stage {1: 9} | models {'qwen3.5:9b': 9}
+      per call(n=9): pe med  2768 max  5016 | ec med  130 | pe_s  2.79 ec_s  3.46 compute  6.13 call_s 13.82 lost  8.03 | prefill tok/s   844 gen tok/s  37.4
+      slowest call per stage: compute med  6.13 call_s med 13.82 lost med  8.03
+      other hot calls overlapping stage: stages with any 9/9, overlap s med  17.4 mean  20.4; who: [('core.self_implication', 9), ('nodes.inner_monologue_node', 5), ('core.commitment_ledger', 2), ('core.node_base', 1), ('core.study_note', 1)]
+
+== recall
+ pre  n=12 wall med  11.5 | own calls/stage {1: 12} | models {'qwen3.5:9b': 12}
+      per call(n=12): pe med  3546 max  4310 | ec med  229 | pe_s  4.31 ec_s  6.18 compute 10.47 call_s 11.52 lost  0.82 | prefill tok/s   831 gen tok/s  37.2
+      slowest call per stage: compute med 10.47 call_s med 11.52 lost med  0.82
+      other hot calls overlapping stage: stages with any 9/12, overlap s med   0.0 mean   1.8; who: [('core.node_base', 5), ('core.guidance_learning', 5), ('nodes.inner_monologue_node', 1)]
+ mid  n= 4 wall med  11.4 | own calls/stage {1: 4} | models {'qwen3.5:9b': 4}
+      per call(n=4): pe med  3436 max  3978 | ec med  241 | pe_s  4.12 ec_s  6.48 compute 10.60 call_s 11.31 lost  0.74 | prefill tok/s   845 gen tok/s  37.6
+      slowest call per stage: compute med 10.60 call_s med 11.31 lost med  0.74
+      other hot calls overlapping stage: stages with any 3/4, overlap s med   5.6 mean   4.7; who: [('asyncio.tasks', 2), ('nodes.subconscious_node', 1), ('core.commitment_ledger', 1), ('core.guidance_learning', 1), ('core.deliberation', 1)]
+ late n= 6 wall med  12.7 | own calls/stage {1: 6} | models {'qwen3.5:9b': 6}
+      per call(n=6): pe med  4900 max  5621 | ec med  237 | pe_s  5.95 ec_s  6.47 compute 12.27 call_s 12.65 lost  0.12 | prefill tok/s   816 gen tok/s  36.6
+      slowest call per stage: compute med 12.27 call_s med 12.65 lost med  0.12
+      other hot calls overlapping stage: stages with any 4/6, overlap s med   0.0 mean   1.6; who: [('asyncio.tasks', 2), ('core.study_note', 2)]
+
+== buffer
+ pre  n=12 wall med   6.0 | own calls/stage {1: 12} | models {'qwen3.5:9b': 12}
+      per call(n=12): pe med   903 max  1183 | ec med  174 | pe_s  1.06 ec_s  4.68 compute  5.71 call_s  6.03 lost  0.16 | prefill tok/s   832 gen tok/s  37.3
+      slowest call per stage: compute med  5.71 call_s med  6.03 lost med  0.16
+      other hot calls overlapping stage: stages with any 9/12, overlap s med   0.0 mean   0.5; who: [('core.node_base', 7), ('nodes.inner_monologue_node', 3), ('core.commitment_ledger', 1)]
+ mid  n= 4 wall med   7.4 | own calls/stage {1: 4} | models {'qwen3.5:9b': 4}
+      per call(n=4): pe med   864 max   886 | ec med  176 | pe_s  1.03 ec_s  4.66 compute  5.69 call_s  7.38 lost  1.56 | prefill tok/s   837 gen tok/s  37.8
+      slowest call per stage: compute med  5.69 call_s med  7.38 lost med  1.56
+      other hot calls overlapping stage: stages with any 4/4, overlap s med   8.2 mean  11.3; who: [('asyncio.tasks', 4), ('core.commitment_ledger', 2), ('core.node_base', 1), ('core.deliberation', 1), ('nodes.inner_monologue_node', 1)]
+ late n= 6 wall med   6.0 | own calls/stage {1: 6} | models {'qwen3.5:9b': 6}
+      per call(n=6): pe med   903 max   977 | ec med  167 | pe_s  1.10 ec_s  4.53 compute  5.67 call_s  6.03 lost  0.13 | prefill tok/s   823 gen tok/s  37.2
+      slowest call per stage: compute med  5.67 call_s med  6.03 lost med  0.13
+      other hot calls overlapping stage: stages with any 6/6, overlap s med   6.1 mean  17.9; who: [('asyncio.tasks', 6), ('core.study_note', 4), ('core.node_base', 3), ('nodes.inner_monologue_node', 1)]
+
+== perception
+ pre  n=17 wall med   4.7 | own calls/stage {1: 17} | models {'qwen3.5:9b': 17}
+      per call(n=17): pe med   723 max   914 | ec med   98 | pe_s  1.06 ec_s  2.64 compute  3.68 call_s  4.65 lost  0.81 | prefill tok/s   681 gen tok/s  36.5
+      slowest call per stage: compute med  3.68 call_s med  4.65 lost med  0.81
+      other hot calls overlapping stage: stages with any 6/17, overlap s med   0.0 mean   1.9; who: [('core.study_note', 4), ('core.competence', 2), ('nodes.inner_monologue_node', 2), ('core.commitment_ledger', 1)]
+ mid  n= 5 wall med   4.3 | own calls/stage {1: 5} | models {'qwen3.5:9b': 5}
+      per call(n=5): pe med   720 max   729 | ec med   93 | pe_s  0.91 ec_s  2.56 compute  3.59 call_s  4.34 lost  0.89 | prefill tok/s   796 gen tok/s  36.3
+      slowest call per stage: compute med  3.59 call_s med  4.34 lost med  0.89
+      other hot calls overlapping stage: stages with any 3/5, overlap s med   3.3 mean   4.7; who: [('core.commitment_ledger', 2), ('nodes.inner_monologue_node', 2), ('core.condensed_thought', 1)]
+ late n= 9 wall med   9.6 | own calls/stage {1: 9} | models {'qwen3.5:9b': 9}
+      per call(n=9): pe med   722 max   729 | ec med   96 | pe_s  0.91 ec_s  2.80 compute  3.70 call_s  9.55 lost  6.05 | prefill tok/s   796 gen tok/s  35.9
+      slowest call per stage: compute med  3.70 call_s med  9.55 lost med  6.05
+      other hot calls overlapping stage: stages with any 5/9, overlap s med   7.1 mean   8.8; who: [('core.commitment_ledger', 3), ('core.node_base', 3), ('nodes.inner_monologue_node', 3), ('nodes.subconscious_node', 2)]
+
+per-cycle detail (reflection, critic):
+ 11-16 08:47 d6b02786 pre  reflection wall  17.5 own ['pe1135 ec137 c5.3 s10.9', 'pe1135 ec126 c3.4 s16.7'] oth_ov  13.3 [condensed_thought:266,inner_monologue_node:4,node_base:102(CriticNo]
+ 11-16 08:47 d6b02786 pre  critic     wall   4.3 own ['pe2794 ec29 c4.0 s4.3'] oth_ov   0.0 []
+ 11-16 12:04 3bc67d65 pre  reflection wall  15.0 own ['pe5164 ec108 c9.2 s11.4', 'pe5164 ec113 c3.1 s14.5'] oth_ov   2.7 [guidance_learning:144,inner_monologue_node:4]
+ 11-16 12:04 3bc67d65 pre  critic     wall   3.0 own ['pe2863 ec21 c1.8 s3.0'] oth_ov   0.0 []
+ 11-16 12:11 2a9a6666 pre  reflection wall   8.9 own ['pe1405 ec119 c4.7 s5.4', 'pe1405 ec114 c3.0 s8.3'] oth_ov   8.9 [inner_monologue_node:2,node_base:102(CriticNo]
+ 11-16 12:11 2a9a6666 pre  critic     wall   9.8 own ['pe2781 ec21 c1.6 s9.8'] oth_ov   9.8 [inner_monologue_node:2]
+ 11-16 12:15 ff3fe578 pre  reflection wall   9.8 own ['pe1297 ec116 c4.4 s5.6', 'pe1297 ec122 c3.5 s9.1'] oth_ov   1.8 [commitment_ledger:877]
+ 11-16 12:15 ff3fe578 pre  critic     wall   2.2 own ['pe2766 ec29 c1.8 s2.2'] oth_ov   0.0 [node_base:175(Reflecti]
+ 11-16 12:18 fdb77a6e pre  reflection wall  10.0 own ['pe1016 ec114 c3.8 s6.0', 'pe1016 ec126 c3.4 s9.4'] oth_ov   2.1 [guidance_learning:144]
+ 11-16 12:18 fdb77a6e pre  critic     wall   1.9 own ['pe2853 ec21 c1.7 s1.9'] oth_ov   0.0 []
+ 11-16 12:22 a84d52e1 pre  reflection wall   8.6 own ['pe1389 ec124 c4.5 s4.9', 'pe1389 ec122 c3.3 s8.0'] oth_ov   0.0 []
+ 11-16 12:22 a84d52e1 pre  critic     wall   2.7 own ['pe2818 ec29 c1.9 s2.7'] oth_ov   0.0 []
+ 11-16 12:45 d2572ca1 pre  reflection wall  12.1 own ['pe2899 ec119 c6.6 s6.8', 'pe2899 ec120 c3.4 s10.3'] oth_ov   0.0 []
+ 11-16 12:45 d2572ca1 pre  critic     wall   4.4 own ['pe3016 ec21 c4.2 s4.4'] oth_ov   0.0 [node_base:175(Reflecti]
+ 11-16 13:11 2dae2f28 pre  reflection wall  10.5 own ['pe2483 ec131 c6.2 s6.3', 'pe2483 ec136 c3.6 s9.9'] oth_ov   0.0 []
+ 11-16 13:11 2dae2f28 pre  critic     wall   1.9 own ['pe2897 ec21 c1.7 s1.9'] oth_ov   0.0 []
+ 11-16 13:20 40a3d6ca pre  reflection wall  10.4 own ['pe2032 ec122 c5.8 s6.3', 'pe2032 ec129 c3.5 s9.8'] oth_ov   0.0 [node_base:102(CriticNo]
+ 11-16 13:20 40a3d6ca pre  critic     wall   1.8 own ['pe2770 ec21 c1.6 s1.8'] oth_ov   0.0 []
+ 11-16 13:39 a1c7d58c pre  reflection wall   9.9 own ['pe986 ec114 c4.0 s6.3', 'pe986 ec119 c3.1 s9.4'] oth_ov   2.3 [guidance_learning:144,node_base:102(CriticNo]
+ 11-16 13:39 a1c7d58c pre  critic     wall   1.7 own ['pe2829 ec21 c1.6 s1.7'] oth_ov   0.0 []
+ 11-16 13:44 89168738 pre  reflection wall   9.5 own ['pe1365 ec153 c5.5 s5.7', 'pe1365 ec120 c3.1 s8.9'] oth_ov   0.0 [node_base:102(CriticNo]
+ 11-16 13:44 89168738 pre  critic     wall   2.0 own ['pe2826 ec29 c1.8 s2.0'] oth_ov   0.0 [node_base:175(Reflecti]
+ 11-16 14:22 118bfac1 pre  reflection wall  15.6 own ['pe1638 ec110 c5.1 s11.7', 'pe1638 ec100 c2.8 s14.5'] oth_ov   6.5 [guidance_learning:144]
+ 11-16 14:22 118bfac1 pre  critic     wall   4.5 own ['pe3099 ec21 c4.4 s4.5'] oth_ov   0.0 [node_base:175(Reflecti]
+ 11-16 15:22 01144be6 pre  reflection wall   9.1 own ['pe1268 ec97 c4.2 s4.4', 'pe1268 ec109 c3.2 s7.8'] oth_ov   0.0 [node_base:102(CriticNo]
+ 11-16 15:22 01144be6 pre  critic     wall   4.7 own ['pe2969 ec21 c4.2 s4.7'] oth_ov   0.0 []
+ 11-18 07:17 46490818 pre  reflection wall   7.9 own ['pe1128 ec107 c4.3 s4.3', 'pe1128 ec109 c3.0 s7.3'] oth_ov   0.0 []
+ 11-18 07:17 46490818 pre  critic     wall   4.2 own ['pe2793 ec29 c4.1 s4.2'] oth_ov   0.0 [node_base:175(Reflecti]
+ 11-18 08:27 e6a23dcc pre  reflection wall  10.0 own ['pe1275 ec131 c5.0 s6.1', 'pe1275 ec122 c3.3 s9.4'] oth_ov   6.6 [inner_monologue_node:4,node_base:102(CriticNo]
+ 11-18 08:27 e6a23dcc pre  critic     wall  10.5 own ['pe2808 ec29 c2.1 s10.5'] oth_ov   8.1 [inner_monologue_node:4]
+ 11-18 20:10 a8261c60 pre  reflection wall   7.7 own ['pe1519 ec104 c4.5 s4.5', 'pe1519 ec99 c2.6 s7.1'] oth_ov   0.0 []
+ 11-18 20:10 a8261c60 pre  critic     wall   4.1 own ['pe2805 ec29 c4.0 s4.1'] oth_ov   1.1 [inner_monologue_node:4,node_base:175(Reflecti]
+ 11-20 09:46 df3ee002 pre  reflection wall   8.5 own ['pe1218 ec95 c4.1 s4.1', 'pe1218 ec128 c3.6 s7.7'] oth_ov   0.0 [node_base:102(CriticNo]
+ 11-20 09:46 df3ee002 pre  critic     wall   4.2 own ['pe2755 ec29 c4.0 s4.2'] oth_ov   0.0 [node_base:175(Reflecti]
+ 11-21 08:14 c1d984c9 mid  reflection wall  17.9 own ['pe1371 ec124 c4.8 s13.5', 'pe1371 ec113 c3.0 s17.4'] oth_ov   9.4 [tasks:488]
+ 11-21 08:14 c1d984c9 mid  critic     wall   2.2 own ['pe2786 ec29 c1.9 s2.2'] oth_ov   1.4 [inner_monologue_node:4]
+ 11-21 17:33 4e6cb253 mid  reflection wall  16.0 own ['pe1627 ec132 c5.4 s11.8', 'pe1627 ec113 c3.0 s14.9'] oth_ov  22.2 [inner_monologue_node:4,node_base:102(CriticNo,tasks:488]
+ 11-21 17:33 4e6cb253 mid  critic     wall   9.4 own ['pe2702 ec21 c3.7 s9.4'] oth_ov   4.4 [inner_monologue_node:4]
+ 11-22 09:44 d208ee8a mid  reflection wall   8.9 own ['pe1302 ec98 c4.4 s5.1', 'pe1302 ec116 c3.1 s8.2'] oth_ov  10.2 [commitment_ledger:1058,self_interrogation:173]
+ 11-22 09:44 d208ee8a mid  critic     wall   7.2 own ['pe2914 ec21 c3.9 s7.2'] oth_ov  10.0 [commitment_ledger:1058,inner_monologue_node:4,node_base:190(Reflecti]
+ 11-22 18:28 1f7a00e9 mid  reflection wall  15.3 own ['pe1336 ec131 c5.1 s10.9', 'pe1336 ec112 c3.1 s14.0'] oth_ov  21.0 [commitment_ledger:1058,inner_monologue_node:4,node_base:102(CriticNo,tasks:488]
+ 11-22 18:28 1f7a00e9 mid  critic     wall   8.7 own ['pe2757 ec29 c1.8 s8.7'] oth_ov   6.8 [inner_monologue_node:4]
+ 11-24 09:06 3463d6f1 mid  reflection wall  20.2 own ['pe1215 ec108 c4.3 s19.7', 'pe1215 ec108 c2.9 s19.7'] oth_ov  25.4 [commitment_ledger:1059,inner_monologue_node:4,node_base:102(Episodic,tasks:488]
+ 11-24 09:06 3463d6f1 mid  critic     wall   9.5 own ['pe2766 ec28 c4.0 s9.5'] oth_ov   5.4 [commitment_ledger:1059]
+ 11-25 11:40 4a026900 late reflection wall  17.7 own ['pe1271 ec115 c4.4 s14.2', 'pe1271 ec108 c2.8 s17.0'] oth_ov  10.4 [node_base:102(CriticNo,tasks:488]
+ 11-25 11:40 4a026900 late critic     wall   2.3 own ['pe3077 ec29 c2.2 s2.3'] oth_ov   0.0 []
+ 11-25 12:52 1f23132e late reflection wall  30.1 own ['pe1559 ec119 c5.1 s25.5', 'pe1559 ec140 c3.8 s29.5'] oth_ov  35.8 [node_base:102(CriticNo,node_base:102(Episodic,study_note:317,tasks:488]
+ 11-25 12:52 1f23132e late critic     wall  17.2 own ['pe2775 ec28 c4.0 s17.2'] oth_ov  12.9 [study_note:317]
+ 11-25 15:23 89a13b4b late reflection wall  32.6 own ['pe1843 ec114 c5.2 s30.3', 'pe1843 ec136 c3.7 s30.3'] oth_ov  41.6 [commitment_ledger:1069,inner_monologue_node:4,node_base:102(Episodic,tasks:488]
+ 11-25 15:23 89a13b4b late critic     wall   8.4 own ['pe3065 ec29 c4.4 s8.4'] oth_ov   4.7 [commitment_ledger:1069]
+ 11-26 13:32 2e605e42 late reflection wall   8.9 own ['pe1492 ec109 c4.4 s4.4', 'pe1492 ec115 c3.2 s7.6'] oth_ov  11.0 [inner_monologue_node:4,node_base:102(CriticNo]
+ 11-26 13:32 2e605e42 late critic     wall  16.7 own ['pe2998 ec21 c1.9 s16.7'] oth_ov  23.1 [inner_monologue_node:4,node_base:102(Executiv,node_base:190(Reflecti]
+ 11-26 21:23 8201c3e4 late reflection wall  18.0 own ['pe1420 ec117 c5.0 s13.7', 'pe1420 ec119 c3.5 s17.2'] oth_ov  19.3 [deliberation:272,tasks:488]
+ 11-26 21:23 8201c3e4 late critic     wall  28.4 own ['pe2779 ec21 c3.9 s28.4'] oth_ov  21.1 [commitment_ledger:1069,deliberation:272]
+ 11-27 07:11 e75716bc late reflection wall  18.0 own ['pe1753 ec120 c5.2 s15.4', 'pe1753 ec117 c3.2 s17.4'] oth_ov  14.3 [node_base:102(CriticNo,node_base:102(Episodic,subconscious_node:1883,tasks:488]
+ 11-27 07:11 e75716bc late critic     wall   9.5 own ['pe2769 ec29 c4.1 s9.5'] oth_ov  13.6 [inner_monologue_node:4,subconscious_node:1883]
+ 11-27 12:27 1a49e03c late reflection wall  34.6 own ['pe2045 ec123 c5.8 s31.5', 'pe2045 ec116 c3.3 s33.6'] oth_ov  39.7 [node_base:102(CriticNo,study_note:326,tasks:488]
+ 11-27 12:27 1a49e03c late critic     wall  25.7 own ['pe3076 ec21 c4.3 s25.7'] oth_ov  16.1 [study_note:326]
+ 11-28 22:22 eb612b39 late reflection wall  13.3 own ['pe2237 ec115 c5.8 s8.8', 'pe2237 ec109 c3.1 s11.9'] oth_ov   2.9 [guidance_learning:145]
+ 11-28 22:22 eb612b39 late critic     wall   4.5 own ['pe3091 ec21 c4.2 s4.4'] oth_ov   0.0 []
+ 11-28 22:26 888f0ba8 late reflection wall  21.2 own ['pe1085 ec114 c4.5 s16.7', 'pe1085 ec136 c3.9 s20.5'] oth_ov  38.4 [guidance_learning:145,study_note:326]
+ 11-28 22:26 888f0ba8 late critic     wall  22.4 own ['pe2845 ec21 c1.6 s22.4'] oth_ov  20.5 [guidance_learning:145,study_note:326]

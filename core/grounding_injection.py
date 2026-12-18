@@ -89,7 +89,7 @@ _LOG = _DATA / "grounding_injection_shadow.jsonl"
 _LIFE_EVENTS = _DATA / "life_events.jsonl"    # world-authored answers (core/life.py owns it; read-only here)
 _CURIOSITY_LOG = _DATA / "curiosity_log.jsonl"  # nodes/curiosity_node.py owns it; read-only tail here
 DOUBLE_REPEAT_STREAK = 2   # J-3335: tick-start _bored_streak at/above which the double_repeat trigger applies
-POOLS_V = 2             # J-2364 repaired pools; rows before it have no pools_v field
+POOLS_V = 5             # J-2364 repaired pools (2); J-4600 pool repair 2 (3): index/stock-letter rejects, theme check on every pool; J-4721 (4): frontier concreteness check; J-6171 (5): every candidate and the pick carried whole
 
 WINDOW = 12             # last N DMN thoughts (across trains) the topic rule runs over
 WINDOW_MAX_AGE_S = 6 * 3600   # a thought older than this drops out of the window (a restart gap is not a loop)
@@ -113,6 +113,10 @@ CORE_DF = 0.05          # ...and in < 5% of the long baseline (recent ones disco
 CORE_TAIL_BYTES = 2 * 1024 * 1024   # long baseline = last 2 MB of curiosity_log (~800 ignited questions)
 LOOP_SIM = 0.55         # = topic_perseveration.TOPIC_SIM: cosine to the loop topic that counts as same topic
 REPEAT_PENALTY = 0.15   # added to sim_to_loop per earlier pick of the same candidate
+INDEX_NUM_FRAC = 0.2    # J-4600: a passage whose tokens are >= this share bare numbers (>= 3 of them) is an index/plate list
+INDEX_PAGE_REFS = 3     # ...or has this many 'p. 40' page references
+LETTER_MIN_CONTENT = 7  # J-4600: distinct content words left after stock pleasantries and the salutation are stripped
+THEME_ALL_POOLS = True  # J-4600 (F-5384): the theme_recur / theme_core check applies to every pool, not frontier only
 REPEAT_SEED_N = 2000    # log tail rows read once to seed the pick counts across a restart
 
 _LOCK = threading.Lock()
@@ -218,6 +222,68 @@ def last_read_book(state: dict) -> tuple[str, int] | None:
     return (best[0], best[1]) if best else None
 
 
+_NUMTOK = re.compile(r"^\d+[.,;:]?$")
+_PAGEREF = re.compile(r"\bpp?\.\s*\d+", re.I)
+_STOCK_SENT = re.compile(r"\b(hope (?:this|that|you|all)\b|finds you|(?:is|are) well|in good (?:health|spirits)|"
+                         r"how are you|writing to you|i trust)", re.I)
+_SALUTE = re.compile(r"^\s*(my\s+)?(dear|hello|hi|greetings)\b", re.I)
+
+
+def is_index_fragment(text: str) -> bool:
+    """Pure (J-4600): an index, plate list or table-of-contents fragment ('70 46 White-throated Sparrow, young,
+    p. 70 47 Redpoll ...'): many bare numbers or page references, nothing to engage with."""
+    toks = str(text or "").split()
+    if not toks:
+        return False
+    nums = sum(1 for t in toks if _NUMTOK.match(t))
+    return (nums >= 3 and nums / len(toks) >= INDEX_NUM_FRAC) or len(_PAGEREF.findall(str(text))) >= INDEX_PAGE_REFS
+
+
+def is_stock_letter(text: str) -> bool:
+    """Pure (J-4600): a letter that is only a salutation and stock pleasantries ('My dear X, I hope this letter
+    finds you in good health ...') -- fewer than LETTER_MIN_CONTENT distinct content words once those are removed."""
+    words = set()
+    for sent in _SENT.split(str(text or "")):
+        sent = sent.strip()
+        if not sent or _STOCK_SENT.search(sent):
+            continue
+        if _SALUTE.match(sent) and len(sent.split()) <= 8:
+            continue
+        words |= {w for w in re.findall(r"[a-z']{4,}", sent.lower())}
+    return len(words) < LETTER_MIN_CONTENT
+
+_FIRST_PERSON = re.compile(r"\b(i|me|my|mine|myself|we|us|our|ours|ourselves)\b", re.I)
+_ABSTRACT_FRAME = re.compile(
+    r"\b(implications?|significance|relationship between|relates? to|relating to|concept of|notion of|mindset|"
+    r"mechanisms?|metaphorical(?:ly)?|personal growth|self-expression|self-awareness|interpersonal|"
+    r"perception of|psychological|philosoph\w+|existential|meaning of life|accepting what|identit(?:y|ies)|paradigms?|societ(?:y|al)|"
+    r"communit(?:y|ies)|one's|in what ways|emotional (?:weight|impact)|unconscious)\b", re.I)
+_QUOTED = re.compile(r"""['"\u2018\u201c][^'"\u2019\u201d]{3,}['"\u2019\u201d]""")
+
+
+def _names_a_thing(t: str) -> bool:
+    """A mid-sentence capitalised word (person, place, title), a quoted name, or a number of 2+ digits."""
+    if _QUOTED.search(t) or re.search(r"\b\d{2,}\b", t):
+        return True
+    toks = re.findall(r"[A-Za-z][A-Za-z'.-]*", t)
+    return any(w[0].isupper() and len(w) >= 3 and w not in ("Why", "How", "What", "Does", "Can", "Is", "Are", "Who", "When", "Where", "Which")
+               for w in toks[1:])
+
+
+def is_abstract_question(text: str) -> bool:
+    """Pure (J-4721, F-5384 consensus 1.1): a frontier question that is abstract or about the asker's own stance
+    rather than answerable from the world. True when it (a) speaks in the first person ('does ... alter my
+    vigilance'), (b) leans on stock abstraction frames ('implications of', 'relate to the concept of', 'personal
+    growth', 'psychological'). A 'names nothing' rule (no proper noun, quoted title or number) was measured on the
+    24,710 live frontier questions and rejected 85% incl. concrete lowercase ones ('Does the kingfisher's tunnel
+    shape vary by location?'), so it is kept only as `_names_a_thing` for the judge sample, not applied here.
+    Deterministic and conservative: a miss is a shadow row a judge still reads."""
+    t = str(text or "").strip()
+    if not t or _FIRST_PERSON.search(t) or _ABSTRACT_FRAME.search(t):
+        return True
+    return bool(re.match(r"(?:how|in what ways)", t, re.I)) and not _names_a_thing(t)
+
+
 def _pool_reading() -> list[dict]:
     """The passage ending at the current book's bookmark; if the current book is not started yet (offset 0,
     a fresh switch), the passage he last read in the most recently read book. Read-only on reading_state."""
@@ -231,8 +297,8 @@ def _pool_reading() -> list[dict]:
                 book, off = Path(lr[0]), lr[1]
         stem = book.stem.replace("_", " ").strip()
         ex = excerpt_before(book.read_text(encoding="utf-8", errors="ignore"), off)
-        if _words(ex) >= READING_MIN_WORDS:
-            return [{"pool": "reading", "text": ex[:300], "ref": f"{stem[:60]} @{off}"}]
+        if _words(ex) >= READING_MIN_WORDS and not is_index_fragment(ex):
+            return [{"pool": "reading", "text": ex, "ref": f"{stem[:60]} @{off}"}]
     except Exception:
         pass
     return []
@@ -331,8 +397,8 @@ def _curiosity_base(now: float) -> list[str]:
 def _pool_frontier() -> list[dict]:
     try:
         from core import frontier
-        return [{"pool": "frontier", "text": str(q["q"])[:300], "ref": q.get("source", "")}
-                for q in frontier.top_open(FRONTIER_PEEK) if q.get("q")]
+        return [{"pool": "frontier", "text": str(q["q"]), "ref": q.get("source", "")}
+                for q in frontier.top_open(FRONTIER_PEEK) if q.get("q") and not is_abstract_question(str(q["q"]))]
     except Exception:
         return []
 
@@ -354,7 +420,7 @@ def percept_from_life(rows: list[dict], now: float, k: int = PERCEPT_K) -> list[
             if _words(line) < PERCEPT_MIN_WORDS or _GENERIC_MISS.match(line) or line.lower() in seen:
                 continue
             seen.add(line.lower())
-            out.append({"pool": "percept", "text": line[:300], "ref": r.get("ts")})
+            out.append({"pool": "percept", "text": line, "ref": r.get("ts")})
             if len(out) >= k:
                 break
         except Exception:
@@ -375,8 +441,8 @@ def _pool_letter() -> list[dict]:
         from core import peers
         for k in peers.PERSONAS:
             t = peers._read_thread(k)
-            if t and t[-1].get("from") == k and t[-1].get("text"):
-                return [{"pool": "letter", "text": str(t[-1]["text"])[:300], "ref": k}]
+            if t and t[-1].get("from") == k and t[-1].get("text") and not is_stock_letter(str(t[-1]["text"])):
+                return [{"pool": "letter", "text": str(t[-1]["text"]), "ref": k}]
     except Exception:
         pass
     return []
@@ -421,7 +487,7 @@ def _pool_conversation(state, now: float) -> list[dict]:
         if h and age <= CONVO_MAX_AGE_S:
             g = conversation_ground(h)
             if g:
-                return [{"pool": "conversation", "text": g[:300], "ref": round(age, 1)}]
+                return [{"pool": "conversation", "text": g, "ref": round(age, 1)}]
     except Exception:
         pass
     return []
@@ -466,15 +532,15 @@ def choose(cands: list[dict], red: dict, embed=_default_embed, themes: list | No
             why.append("anchor")
         if sim is not None and sim >= LOOP_SIM:
             why.append("loop_sim")
-        if c["pool"] == "frontier" and themes and v is not None:
+        if (THEME_ALL_POOLS or c["pool"] == "frontier") and themes and v is not None:
             if tvecs is None:
                 tvecs = [embed(t) if embed else None for t in themes]
             if is_recurring_theme([_cos(v, tv) for tv in tvecs]):
                 why.append("theme_recur")
-        if c["pool"] == "frontier" and core_words and (_qwords(c["text"]) & set(core_words)):
+        if (THEME_ALL_POOLS or c["pool"] == "frontier") and core_words and (_qwords(c["text"]) & set(core_words)):
             why.append("theme_core")
         rep = int(repeats.get(pick_key(c), 0))
-        scored.append({"pool": c["pool"], "text": c["text"][:160], "ref": c.get("ref"),
+        scored.append({"pool": c["pool"], "text": c["text"], "ref": c.get("ref"),
                        "sim_to_loop": None if sim is None else round(sim, 3), "feeds_loop": bool(why),
                        "feeds_why": why, "repeat": rep})
     ok = [s for s in scored if not s["feeds_loop"]]
@@ -558,8 +624,11 @@ def observe(signals: dict, thought: str, vec, state=None, live: dict | None = No
                "cooldown_blocked": bool(reasons) and not cooled,
                "would_inject": would, "live_redirect": bool(live.get("redirected")),
                "live_escape": bool(live.get("escape"))}
-        if would:
-            _last_inject_ts = now
+        if reasons:
+            # J-4600: a cooled row evaluates the would-be pick too (cooldown_blocked, would_inject False, no
+            # side effect: no cooldown stamp, no pick-count change), so the read sees every double_repeat's pick.
+            if would:
+                _last_inject_ts = now
             _seed_pick_counts()
             themes = recent_curiosity_themes()
             core_w = loop_core(themes, _curiosity_base(now), red["modal_first_text"]) if themes else set()
@@ -569,7 +638,8 @@ def observe(signals: dict, thought: str, vec, state=None, live: dict | None = No
             if pick is not None:
                 pick_repeat = int(pick.get("repeat", 0))
                 k = pick_key(pick)
-                _pick_counts[k] = _pick_counts.get(k, 0) + 1
+                if would:
+                    _pick_counts[k] = _pick_counts.get(k, 0) + 1
             row.update({"loop_topic": red["modal_first_text"][:140], "loop_anchors": red["modal_anchors"],
                         "candidates": scored, "pick": pick,
                         "pools_available": sorted({c["pool"] for c in scored}),

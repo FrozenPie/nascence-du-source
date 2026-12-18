@@ -170,7 +170,7 @@ def main():
     check("module under test is THIS tree's core/memory_levels.py", Path(ml.__file__).resolve().is_relative_to(ROOT))
     before = canary()
     saved = {a: getattr(ml, a) for a in ("_DRIFT_LOG", "_DRIFT_GIST_LOG", "_DRIFT_TRACKED", "_DRIFT_TRACK_N",
-                                          "_DRIFT_RETIRE_AFTER", "_DRIFT_BUDGET_S", "_DRIFT_PASTE_STANCE",
+                                          "_DRIFT_RETIRE_AFTER", "_DRIFT_BUDGET_S", "_DRIFT_PASTE_STANCE", "_DRIFT_PAUSED",
                                           "_drift_embed", "_self_stance")}
     orig_grade = _left_lane.grade_gist_faithfulness
     try:
@@ -194,6 +194,15 @@ def main():
                   (saved["_DRIFT_TRACK_N"], saved["_DRIFT_RETIRE_AFTER"], saved["_DRIFT_PASTE_STANCE"]))
 
             # ---- 3 sleeps: the same gist ids recur -------------------------------------------------------
+            # J-3448: paused = no call, no state, no log row; then un-pause for the rest of the test
+            ml._DRIFT_PAUSED = True
+            n_prompts = len(stubs.prompts)
+            op = asyncio.run(ml.drift_shadow(stubs.call_json, ["http://stub.invalid"]))
+            check("paused: no recall, no tracked state, no log row", op.get("paused") and op["reconstructed"] == 0
+                  and len(stubs.prompts) == n_prompts and not ml._DRIFT_TRACKED.exists() and not ml._DRIFT_GIST_LOG.exists(), op)
+            check("ungraded 3rd recall is unmeasured, not a snap-back", ml._gate_class({"history": [
+                {}, {}, {"ungraded": True, "snapped": True, "holds": False}]}) == "unmeasured")
+            ml._DRIFT_PAUSED = False
             outs = [asyncio.run(ml.drift_shadow(stubs.call_json, ["http://stub.invalid"])) for _ in range(3)]
             print("sleep summaries:", outs)
             st = ml._load_tracked()

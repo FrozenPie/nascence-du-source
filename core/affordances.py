@@ -119,7 +119,7 @@ REPERTOIRE = [
                where=("garden",)),
     Affordance("fire",
                "tend the FIRE — light it when the grate is cold, or feed it another log from the woodpile; "
-               "the fire burns wood from the pile, so when the pile runs low you go and gather more",
+               "the fire burns wood from the pile",
                where=("study",)),
     Affordance("tea",                                    # latch: make_tea (needs the fire lit + herbs you cut)
                "make a pot of TEA at the hearth — from herbs you have cut and dried; the kettle wants the fire "

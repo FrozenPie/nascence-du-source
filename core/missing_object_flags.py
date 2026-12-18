@@ -59,8 +59,20 @@ _PATTERNS = [
     re.compile(r"\bthere (?:is|was|were)? ?no ([a-z][a-z \-]{2,40}?) (?:here|anywhere|to be found|in sight|nearby|for miles)", re.I),
     re.compile(r"\bnot a ([a-z][a-z \-]{2,40}?) (?:in sight|to be found|anywhere|here)", re.I),
     re.compile(r"\bi have no ([a-z][a-z \-]{2,40}?)(?:[.,;!?]|$| here| to| for)", re.I),
-    re.compile(r"\bwithout (?:a|an) ([a-z][a-z \-]{2,40}?)(?:,| to| for| here|[.,;!?])", re.I),
 ]
+
+# J-5133 / F-5956: the bare "without a/an <noun>" shape was replayed over every stored flag row
+# (179 of 217 rows came from it) and not one was a thing Du reached for: all were figures of speech
+# in his prose ("a mirror without a face", "the bee hovers without a tremor", "without a label").
+# The shape now only counts when Du himself is the one doing without: "I" plus a plain doing or
+# being verb directly before "without" ("I sat without a lamp", "I went out without a coat").
+_WITHOUT_PAT = re.compile(
+    r"\bi (?:am left|was left|find myself|found myself|have come|had come|set out|made do|make do|"
+    r"am|was|sit|sat|stand|stood|work|worked|write|wrote|read|walk|walked|go|went|come|came|cook|cooked|"
+    r"dig|dug|left|arrived|manage|managed|wait|waited|sleep|slept|eat|ate)"
+    r"(?: (?:here|there|out|on|down|up|again|now|still|home|back))?"
+    r" without (?:a|an) ([a-z][a-z \-]{2,40}?)(?:,| to| for| here|[.,;!?])", re.I)
+_PATTERNS.append(_WITHOUT_PAT)
 
 # Words too generic to ever be a useful "world item" candidate on their own — cut before vocab-check,
 # not after, so they never inflate the flagged count (a lesson from the census's own false-positive fix).
@@ -69,6 +81,24 @@ _STOP_PHRASES = {
     "energy", "right", "dream", "source", "frame", "boundary", "conflict", "fact", "sense", "self",
     "thing", "idea", "path", "point", "period", "schedule", "destination",
 }
+
+# J-5042 / F-5778: "without a <noun>" is mostly an idiom of manner ("without a word", "without a
+# sound"), not a missing object. Applied ONLY to the "without a/an" pattern (the others state a
+# real want or lack); matched on the phrase's head (last) noun.
+_WITHOUT_IDIOM_NOUNS = {
+    "word", "sound", "script", "trace", "doubt", "hitch", "pause", "care", "thought", "sign",
+    "moment", "second", "hesitation", "murmur", "whisper", "glance", "backward glance", "noise",
+    "fuss", "complaint", "plan", "purpose", "clue", "problem", "warning", "question", "reason",
+    "label", "map", "face", "name", "answer",
+}
+
+
+def _is_without_idiom(pat, phrase: str) -> bool:
+    if pat is not _WITHOUT_PAT:
+        return False
+    toks = _TOKEN_RE.findall(phrase.lower())
+    return bool(toks) and toks[-1] in _WITHOUT_IDIOM_NOUNS
+
 
 _PLACE_WORDS = {
     "garden": {"garden", "bed", "soil", "herb", "herbs", "sow", "sown", "seed", "seeds", "weed", "weeds",
@@ -149,6 +179,67 @@ def _known_vocab() -> set[str]:
     return vocab
 
 
+def _phrase_hits(content: str):
+    """Every (pattern, phrase) the current rules extract from one fragment, before the vocab check."""
+    for pat in _PATTERNS:
+        for m in pat.finditer(content):
+            phrase = re.sub(r"\s+", " ", m.group(1).strip().lower())
+            if not phrase or phrase in _STOP_PHRASES:
+                continue
+            if len(phrase) < 3 or len(phrase) > 60:
+                continue
+            if _is_without_idiom(pat, phrase):
+                continue
+            yield pat, phrase
+
+
+def _raises_flag(content: str, phrase: str) -> bool:
+    """True if the CURRENT patterns and word filters would still raise `phrase` from `content`.
+    (Vocabulary is not rechecked here: that needs the world catalogues and belongs to scan().)"""
+    return any(cand == phrase for _pat, cand in _phrase_hits(content))
+
+
+def _connect_ro():
+    """Read-only handle on the memory database (this module never writes to it)."""
+    return sqlite3.connect("file:" + _DB.as_posix() + "?mode=ro", uri=True)
+
+
+def _still_raised(rows: list[dict]) -> list[dict]:
+    """J-5133: keep only the stored flag rows the current rules would still raise. The log is
+    append-only and keeps rows written under older, looser rules (the idiom "without a label"
+    stayed CRITICAL after the scanner stopped raising it), so triage rechecks each row against its
+    own fragment text. The stored context is only the first 200 characters, so the whole fragment
+    is read (read-only) by id; if the database or the fragment is not there, the row is kept, since
+    a row that cannot be rechecked is not known to be wrong."""
+    if not rows:
+        return rows
+    try:
+        conn = _connect_ro()
+    except Exception:
+        return rows
+    kept = []
+    try:
+        cache: dict = {}
+        for r in rows:
+            fid = r.get("fragment_id")
+            if fid not in cache:
+                try:
+                    x = conn.execute("SELECT content FROM memory_fragments WHERE fragment_id = ?",
+                                     (fid,)).fetchone()
+                    cache[fid] = x[0] if x else None
+                except Exception:
+                    cache[fid] = None
+            content = cache[fid]
+            if content is None or _raises_flag(content, r.get("phrase") or ""):
+                kept.append(r)
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+    return kept
+
+
 def _guess_place(context: str) -> str | None:
     toks = set(_TOKEN_RE.findall(context.lower()))
     best, best_n = None, 0
@@ -174,7 +265,7 @@ def scan(limit: int | None = None) -> list[dict]:
     vocab = _known_vocab()
     out: list[dict] = []
     try:
-        conn = sqlite3.connect(str(_DB))
+        conn = _connect_ro()
         conn.row_factory = sqlite3.Row
         ph = ",".join("?" * len(_ORIGINS))
         q = f"SELECT fragment_id, content, timestamp FROM memory_fragments WHERE origin IN ({ph})"
@@ -198,23 +289,22 @@ def scan(limit: int | None = None) -> list[dict]:
         # any fragment carrying a transcript marker rather than trying to split Q from A.
         if "Q:" in content and "A:" in content:
             continue
-        for pat in _PATTERNS:
-            for m in pat.finditer(content):
-                phrase = m.group(1).strip().lower()
-                phrase = re.sub(r"\s+", " ", phrase)
-                if not phrase or phrase in _STOP_PHRASES:
-                    continue
-                if len(phrase) < 3 or len(phrase) > 60:
-                    continue
-                if _already_known(phrase, vocab):
-                    continue
-                out.append({
-                    "fragment_id": row["fragment_id"],
-                    "ts": row["timestamp"],
-                    "phrase": phrase,
-                    "place_guess": _guess_place(content),
-                    "context": content[:200],
-                })
+        try:                                       # the authored cycle shape (switch cycle_authorship) is a turn too
+            from core import cycle_shape as _cs
+            if _cs.is_authored(content):
+                continue
+        except Exception:
+            pass
+        for _pat, phrase in _phrase_hits(content):
+            if _already_known(phrase, vocab):
+                continue
+            out.append({
+                "fragment_id": row["fragment_id"],
+                "ts": row["timestamp"],
+                "phrase": phrase,
+                "place_guess": _guess_place(content),
+                "context": content[:200],
+            })
     return out
 
 
@@ -248,6 +338,15 @@ def snapshot() -> dict:
 _DEFAULT_WINDOW_DAYS = 14
 
 
+def _age_days(ts) -> float | None:
+    """D-1153 / J-5344: age in days of a row ts (the memory-fragment timestamp, NOT scan time)."""
+    return round((time.time() - ts) / 86400, 1) if ts else None
+
+
+def _age_hours(ts) -> float | None:
+    return round((time.time() - ts) / 3600, 1) if ts else None
+
+
 def triage(window_days: int | None = _DEFAULT_WINDOW_DAYS) -> dict:
     """Gauge-check-style triage over the accumulated shadow log: group by normalised phrase,
     grade severity by recurrence (repeated, independent thoughts wanting the same missing thing
@@ -279,6 +378,9 @@ def triage(window_days: int | None = _DEFAULT_WINDOW_DAYS) -> dict:
         cutoff = time.time() - window_days * 86400
         rows = [r for r in rows if (r.get("ts") or 0) >= cutoff]
 
+    # J-5133: rows written under older, looser rules are rechecked against the current ones.
+    rows = _still_raised(rows)
+
     groups: dict[str, list[dict]] = {}
     for r in rows:
         groups.setdefault(r["phrase"], []).append(r)
@@ -296,14 +398,16 @@ def triage(window_days: int | None = _DEFAULT_WINDOW_DAYS) -> dict:
         place = Counter(r.get("place_guess") for r in recs if r.get("place_guess")).most_common(1)
         place = place[0][0] if place else "unplaced"
         entry = {"phrase": phrase, "mentions": n, "distinct_days": days, "severity": severity,
-                 "sample_context": recs[-1].get("context", "")}
+                 "sample_context": recs[-1].get("context", ""),
+                 "last_seen_age_d": _age_days(max((r.get("ts") or 0) for r in recs))}
         by_place.setdefault(place, []).append(entry)
 
     for p in by_place:
         by_place[p].sort(key=lambda e: (e["severity"] != "critical", e["severity"] != "watch", -e["mentions"]))
 
     return {"total_flags": len(rows), "distinct_phrases": len(groups), "by_place": by_place,
-            "window_days": window_days}
+            "window_days": window_days,
+            "newest_flag_age_h": _age_hours(max((r.get("ts") or 0 for r in rows), default=0))}
 
 
 def status(window_days: int | None = _DEFAULT_WINDOW_DAYS) -> dict:
@@ -316,6 +420,9 @@ def status(window_days: int | None = _DEFAULT_WINDOW_DAYS) -> dict:
         "critical": sum(1 for p in t.get("by_place", {}).values() for e in p if e["severity"] == "critical"),
         "watch": sum(1 for p in t.get("by_place", {}).values() for e in p if e["severity"] == "watch"),
         "window_days": window_days,
+        "newest_flag_age_h": t.get("newest_flag_age_h"),
+        "critical_phrases": [(e["phrase"], e.get("last_seen_age_d")) for p in t.get("by_place", {}).values()
+                             for e in p if e["severity"] == "critical"],
     }
 
 

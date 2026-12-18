@@ -29,6 +29,9 @@ logger = logging.getLogger("nascence.keepsakes")
 _F = Path(__file__).parent.parent / "data" / "keepsakes.json"
 _MANTEL_POS = (0.2, 2.0, 1.4)   # fallback only — the mantel feature's own point
 _GEO_STUDY = Path(__file__).parent.parent / "data" / "world_geometry" / "study.json"
+# J-6136: ids of the things a place module owns (garden, study, wood). Its own state says where each one is and
+# re-places it on every act, so keep() must not move them; take()/put() do. Minted finds start with a location.
+_PLACE_ITEMS = ("garden_item_", "study_item_", "wood_item_")
 
 
 def _mantel_slot(idx: int) -> list:
@@ -172,8 +175,60 @@ def _save(items: list[dict]) -> None:
         logger.debug("[keepsakes] save failed (non-fatal): %s", exc)
 
 
+def _flow_on(name: str) -> bool:
+    """Factory flow switch read (core/flow_switch.py). Any failure means off, which is today's behaviour."""
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(name))
+    except Exception:
+        return False
+
+
+def _item_name(item: str) -> str:
+    """The kept thing's name. Today it is cut at 60 characters; with `whole_text` on it is kept whole (C-069)."""
+    joined = " ".join((item or "").split())
+    try:
+        from core import flow_switch
+        return flow_switch.legacy_cut(joined, 60, "keepsakes.keep.item").strip(" .,")
+    except Exception:
+        return joined[:60].strip(" .,")
+
+
+def _deed_sentence(txt: str, at: int) -> str:
+    """The whole sentence of my own words that holds position `at` (where the keep verb sits). Never cut."""
+    try:
+        start = max(txt.rfind(". ", 0, at), txt.rfind("! ", 0, at), txt.rfind("? ", 0, at), txt.rfind("\n", 0, at))
+        ends = [e for e in (txt.find(". ", at), txt.find("! ", at), txt.find("? ", at), txt.find("\n", at)) if e != -1]
+        return txt[(start + 1 if start != -1 else 0):(min(ends) + 1 if ends else len(txt))].strip()
+    except Exception:
+        return (txt or "").strip()
+
+
+def _record_keep(item: str, line: str, place: str, deed: str) -> None:
+    """Factory flow C-069 / C-070 (switch `deed_record`, default off). A keep runs outside the dispatcher, so the
+    hands trace never saw it and nothing tied the kept thing to the thought that willed it. With the switch on:
+    one `hands.decided` row (family `keepsake`, FIRE) for the trace, and one asked-for row in the percept ledger
+    (hand, my deed sentence, the world's answer whole, place) for the bind helper to join to the thought's
+    fragment id. Records only; the line he sees is untouched. Never raises."""
+    try:
+        if not line or not _flow_on("deed_record"):
+            return
+        try:
+            from core import hands as _h
+            _h.decided("keepsake", "FIRE", "", item)
+        except Exception as exc:
+            logger.debug("[keepsakes] decided row failed (non-fatal): %s", exc)
+        try:
+            from core import percept_ledger as _pl
+            _pl.note("hand:keepsake", line, earned=True, asked=True, place=place or "", engine="deed:" + (deed or ""))
+        except Exception as exc:
+            logger.debug("[keepsakes] percept note failed (non-fatal): %s", exc)
+    except Exception:
+        pass
+
+
 def keep(item: str, location: str, weather: str = "", season: str = "", object_id_hint: str = "",
-         trigger: str = "kept", given_by: str = "") -> str:
+         trigger: str = "kept", given_by: str = "", deed: str = "") -> str:
     """Keep a thing. Returns the line he sees. Dedupes near-identical items (same words → already kept).
     object_id_hint (2026-08-18): when the caller already knows exactly which real object this is (the
     shore wash-up hook stamps one), use it directly instead of fuzzy class-matching — precise beats
@@ -183,7 +238,7 @@ def keep(item: str, location: str, weather: str = "", season: str = "", object_i
     to him, not found and pocketed — see given()/given_act() below). The promotion machinery (real
     world_substrate object, mantel slot, provenance record) is identical either way; only how it
     arrived, and how it's honestly described, differs."""
-    item = " ".join((item or "").split())[:60].strip(" .,")
+    item = _item_name(item)
     if not item:
         return ""
     items = _load()
@@ -195,6 +250,8 @@ def keep(item: str, location: str, weather: str = "", season: str = "", object_i
            "kept_ts": round(time.time(), 1), "trigger": trigger}
     if given_by:
         rec["given_by"] = given_by
+    if deed:   # factory flow C-069: only ever passed while `deed_record` is on (keep_act); absent on every other record
+        rec["deed"] = deed
     # REAL OBJECT RESOLUTION (2026-08-18, the founder's integration): a keep either claims a real
     # tracked object already in the world (something he actually found, minted behind the world's own
     # prose) or mints one now — so "even the new ones" get a real position and a real hidden truth,
@@ -206,10 +263,14 @@ def keep(item: str, location: str, weather: str = "", season: str = "", object_i
         oid = object_id_hint if (object_id_hint and _ws.get_object(object_id_hint)) else None
         if not oid and location:
             oid = _ws.find_object_at(location, item)
+        # J-6128 (F-7113): a sprig kept from a rooted plant is not the plant. It stays in the ground; the
+        # keepsake record stands on its own words, unlinked, and nothing new is minted in the plant's place.
+        # J-6136: the same for a place module's own tool or fitting ("my bundle" also names the stakes).
+        stays = bool(oid) and (_ws.get_object(oid).object_class == "plant" or oid.startswith(_PLACE_ITEMS))
         if not oid:
             ids = _ws.spawn_from_mention(item, location or "shore")
             oid = ids[0] if ids else None
-        if oid:
+        if oid and not stays:
             wobj = _wo.get_object(oid)
             if wobj:
                 _wo.mutate_object_position(
@@ -319,7 +380,14 @@ def keep_act(thought: str, intention: str = "") -> str | None:
         logger.debug("[keepsakes] keep_act context read failed (non-fatal): %s", exc)
     if not item:
         return None
-    return keep(item, loc, weather, season, object_id_hint=oid_hint) or None
+    if not _flow_on("deed_record"):
+        return keep(item, loc, weather, season, object_id_hint=oid_hint) or None
+    # factory flow C-069 / C-070: the same keep, with my own sentence stored on the record and the deed recorded
+    _deed = _deed_sentence(txt, m.start())
+    _line = keep(item, loc, weather, season, object_id_hint=oid_hint, deed=_deed) or None
+    if _line and not _line.startswith("You turn the "):   # the "already on the mantel" answer is not a keep
+        _record_keep(item, _line, loc, _deed)
+    return _line
 
 
 def _age_phrase(ts: float) -> str:
@@ -422,7 +490,6 @@ def _evoke(k: dict) -> str:
     import random as _rnd
     top = sorted(rows, key=score, reverse=True)[:3]
     frag = " ".join((_rnd.choice(top)[0] or "").split())
-    frag = frag[:220].rstrip() + ("…" if len(frag) > 220 else "")
     if not frag:
         return ""
     return f"The feel of it brings that time back — you were thinking then: \"{frag}\""

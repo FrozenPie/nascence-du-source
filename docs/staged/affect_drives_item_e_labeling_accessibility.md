@@ -3,12 +3,33 @@
 > Status: STAGED 2026-11-18 (J-4347, from J-4236). Design only. Parent: `docs/plans/affect_drives.md` Item E; code `core/affect_labeling.py`.
 
 ```plan-state
-stage: staged
-phase: design; blocked on the Phase-0 manual review (detector false-positive rate)
-verified: 2026-11-18
-next: founder rules the stored-content and review-scope decide; do the Phase-0 review before any write path
+stage: designed
+phase: design; Phase 0.5 would-store sidecar on master with AFFECT_LABEL_WOULD_STORE True (J-5271, F-7178); no rows yet; Phase-0 review gates any write (D-0861)
+verified: 2026-12-14
+evidence_read: 2026-12-08
+next: D-1342 ruled and built. J-5787 re-reads 30 detector=2 namings (limit 10 percent) before any write path; J-6016 reads the would-store sidecar at 20 rows. Both collect only once Du runs.
 cluster: 6
 ```
+
+## Current State — verified 2026-12-14
+- **2026-12-14** (F-7178): J-5271: AFFECT_LABEL_WOULD_STORE is True on master (210dc761); tests pass 2026-12-14; no sidecar rows yet. J-6016 reads the sidecar at 20 rows.
+
+- **2026-12-13** (F-7111): J-6086: dwell would-store switch set on (branch jobrun/w10-flags-and-seats, needs merge and restart). J-6016 must score source=dwell rows apart from monologue rows; its file gate counts both toward 20.
+- **2026-12-12** (F-7026): J-5271 (would-store flag on) and J-6036 (dwell felt-shift naming into the sidecar, own switch off, flip J-6086) built on branch jobrun/w3-affect-item-e, commit 210dc761; unmerged. Takes effect at the first restart after merge.
+
+- **2026-12-08** (F-6739): J-5784: D-1342 built (859bcdbf, F-6739). Detector rejects past-question and not-as framing misses and stamps detector=2 on log rows; the 0.40 gate now applies to the counterfactual only. Restart-gated. No write path; AFFECT_LABEL_WOULD_STORE still False. Re-read of 30 new rows is J-5787.
+- **2026-12-08** (F-6715): J-5705: Phase-0 review of the 30 logged namings done (F-6715, F-6716, labels in docs/lab/J-5705_data/labels.csv). False-positive rate 10.7% (3/28); ceiling and gate question open as D-1342. Correction to D-1342's wording: the two named patterns (past question, negating framing) cover all 3 misses, not 2. Nothing built, no flag changed.
+
+### What we have
+- Phase 0 detector `core/affect_labeling.py` is built and sets `state.named_affect` (`core/schema.py:773`); it logs a counterfactual to `data/affect_labeling_log.jsonl`, 20 rows on 2026-11-20. Nothing reads `named_affect`.
+- No write path: no `AFFECT_LABEL_STORE` flag in `core/` or `nodes/`, and no `data/affect_label_would_store.jsonl` sidecar (checked 2026-11-20).
+
+### What we need
+- Founder ruling on D-E1 (store his own words verbatim, not a system sentence) and D-E2 (review scope and false-positive ceiling).
+- The Phase-0 manual review of detector false positives by the founder or a decoupled judge, before any write path.
+
+### What we're doing next
+- Founder rules the combined D-E1/D-E2 decide; then build the no-write sidecar (Phase 0.5) and review a sample of namings. The write fence plan decides the fragment kind.
 
 ## 1. What it is
 Phase 0 sets `state.named_affect` (core/schema.py:773) and logs a counterfactual to `data/affect_labeling_log.jsonl`;
@@ -43,7 +64,7 @@ thought refers to one unprompted. Report only, no target (performative naming is
 Test: with `named_affect` set exactly one fragment stored; `state.affect` unchanged.
 
 ## 5. Obligations
-Writes to the episodic store, so the write fence applies (`docs/plans/world_store_write_fence.md`; pick the fragment kind
+Writes to the episodic store, so the write fence applies (`docs/completed/world_store_write_fence.md`; pick the fragment kind
 there). No seed change, so no SEEDS guard. Any new detector prompt must be registered.
 
 ## 6. Order and risk

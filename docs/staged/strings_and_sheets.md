@@ -1,25 +1,24 @@
 # Strings and Sheets — every sound a string, two channels a ribbon, a moment the mix (staged, 2026-09-27)
 
-**Status:** 🟡 STAGED — design + one real demonstration (F-2017), nothing built, no `/decide` ruled. Promoted
+**Status:** 🟡 SHADOW (2026-11-23) — Phase 0 run and verified; Phase 3 mix shadow flag `MIX_SHADOW` flipped on 2026-11-23 per D-0870 (reader job J-4935); Phase 4 re-seed applied; Phases 4/5 still wait on recordings. (Originally STAGED — design + one real demonstration (F-2017), no `/decide` ruled.) Promoted
 this session from idea I-0080 (raised 2026-09-27 from T-0070, founder + Claude conversation) at the founder's
 direction ("this idea we take straight to a higher level … all sounds should be strings, if not even sheets").
 **Parent plan:** [docs/plans/cognitive_geometry.md](../plans/cognitive_geometry.md) §4 (the beta roster: Sound is
 "ONE space, two populations: MEASURED + CONSTRUCTED") — this plan is a new *object kind* inside that space, not a
 new space. **Siblings it touches:** [sound_causality.md](../completed/sound_causality.md) (the propagation table, one
 cause across places), [sound_world_expansion.md](../plans/sound_world_expansion.md), [music_learning.md](../plans/music_learning.md)
-(the EAR, `core/audio_features.py` / `core/listening.py`), [thermal_causality.md](../plans/thermal_causality.md)
+(the EAR, `core/audio_features.py` / `core/listening.py`), [thermal_causality.md](../completed/thermal_causality.md)
 (sound's sibling channel, one axis), [docs/plans/dosed_coupling.md](dosed_coupling.md) §4b (residual cups —
 the same residual shape, inside the ear). **Ledger:** T-0068 → T-0070 → I-0080; F-2015 (the architecture read),
 F-2017 (the first ribbon).
 
 ```plan-state
-stage: built
-phase: Phase 0 run+verified; Phase 1 shadow built (sidecar still pre-J-2067, J-2400); Phase 4 re-seed applied restart-gated, envelope 51/64 = 79.7 pct in-sample (F-3101)
-verified: 2026-11-18
-evidence_read: 2026-11-13
+stage: shadow
+phase: Phase 0 run+verified; Phase 3 MIX_SHADOW=True since 11-23; J-4935 read FAIL (F-5661), D-1044 ruled 11-26: fix the mix then re-read; Phase 4 re-seed applied (F-3101); P5 waits on recordings
+verified: 2026-12-11
+evidence_read: 2026-11-30
 gate: recordings exist for >=2 more of the 6 cached pieces (to test P5)
-next: Founder flips MIX_SHADOW at restart; read with the reader after ~200 rows
-open_decisions: D-0854, D-0870
+next: J-5733 reads the capped mix (--capped-only) after the next boot (D-1044); J-5369 re-reads Phase 2 cause grouping 7 live days after the J-5360 boot. P5 waits on recordings for 2 more of the 6 cached pieces
 history: docs/plan_history/strings_and_sheets.md
 ```
 
@@ -34,7 +33,18 @@ history: docs/plan_history/strings_and_sheets.md
 
 ---
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-11
+
+- **2026-12-11** (F-6877): J-5733: second soundscape mix shadow read PASS on 844 capped rows (masked 0.28, crowded 0.25, p90 audible 4, tick<place; only 5 place changes). D-1044 Phase 3 second read satisfied.
+- **2026-12-08** (F-6675): J-5254 built the D-1044 mix fix (e22f0751, D-1331): pairwise masking unchanged, plus at most 4 heard strings in the shadow mix. Replay PASS (F-6675); the live second read is J-5733, gated on 200 rows after the next boot. Shadow only, no switch.
+
+- **2026-12-01** (F-6281): J-5360: cause-grouping gap fixed in core/transport_cause_shadow.py (adopts cause lines from place state; shadow-only, restart-gated). Phase 2 re-read is J-5369 (7 live days after the first boot past 4314950e).
+- **2026-11-30** (F-6216): J-5257: Phase 2 7-day re-read (F-6216): cause<=place, share 3.0%, identity 100%, but two causes never fire while places do (n_places=0); defeater decision opened. wingbeat still UNVALIDATED.
+
+- **2026-11-21** (F-5504): J-4639 (D-0966): the 15 remaining large-shift Phase 4 re-seed keys are reverted to constructed seeds in core/soundscape.py; with J-2440 all 25 large-shift keys are reverted. Backup of re-seeded values in docs/lab/strings_sheets_phase4_reseed_revert_J4639_2026-11-21.json. Reaches Du at next boot.
+- **2026-11-21**: J-4502 (D-0891): Phase 2 cause-as-object shadow already live from J-4382; released with wingbeat UNVALIDATED (not gated). First read 2.37d PASS-SO-FAR; 7-day re-read owed against D-0854/D-0375 defeaters.
+
+- **2026-11-20** (F-5231): J-2068 (11-20 evidence review): fired-clock event rows disagree 4.6% (bar 20%); caveat fired rows only 3.8% of event rows; D-0891 opened (release D-0375 Phase 2 or hold)
 - **2026-11-18**: J-4346: Phase 3 built, shadow-only. core/soundscape.py mix() + _mix_shadow_record hooked at end of world_tick behind MIX_SHADOW=False (restart-gated flip), log data/soundscape_mix_shadow.jsonl (30s throttle). Reader scripts/soundscape_mix_shadow_read.py; test scripts/_test_j4346_soundscape_mix_shadow.py 16/16 pass.
 
 - **2026-11-18**: J-4345 Phase 2 build plan (design only, no code). Founder GO 2026-11-18 on J-4297 (chat); D-0375 ruled go. Dossier core/transport_manager.py: ELEVATED, acyclic; CONTRACT dependents core/transport_habituation.py, scripts/_test_transport_manager.py, life.py, orchestrator.py, cat_loop.py, felt_recall.py, sound_knowledge.py. Design: (1) add pure fn cause_key(line_id) in a NEW module core/transport_cause_shadow.py mapping each per-place line id to its cause id (one cause = one sound/event across places); transport_manager.py edit limited to one fail-open hook at the end of observe()/dispatch_tick() that calls the shadow; existing observe/evaluate/verdict/dispatch untouched, still the only deliverer. (2) Shadow keeps its own cause-line state (same novelty/spike/drought math, same thresholds as evaluate, copied by import not edit), one line per cause fed by the union of its place events; per-place lines remain as cross-sections (read-only fields on the cause row). (3) NEW log data/transport_cause_shadow.jsonl, one row per tick: ts, cause_id, cause_would_fire, cause_weight, places[{line_id, place_would_fire, weight}], n_places, event_ids. Both scorings side by side. (4) Named reader: scripts/transport_cause_shadow_read.py (new, built in same job), computing: would_fired_share cause vs per-place (pass: cause <= per-place); one-event identity for multi-place causes = 100% (every multi-place cause carries one event_id across all place rows); F-0949 100%-fire shape not reproduced; D-0375 defeaters (share >90%, or cause line silent 7 live days while cross-sections fire). Kill: cause fires more than per-place -> remove hook, per-place stays. Observe-only, additive, no prompt/weight/schema change, no LLM; kill-switch flag default shadow-on in config. Registry: no prompt sites touched. Tests: extend scripts/_test_transport_manager.py plus new _test_transport_cause_shadow.py; run life_smoke in a throwaway worktree. Restart-gated.

@@ -1,11 +1,16 @@
 # Lane 2 — the Witness (design, 2026-08-19)
 
-> **Status: ▶ LIVE, shadow-only, Phase 0 — deepseek-r1:7b @ ramses:11444 (dedicated i9 CPU hub),
-> CONFIRMED 2026-09-19 (D-0058).** A 10.3-day post-move read (F-1537, 1,198 ticks) found tide's
+> **Status: LIVE as a running observer, with no path into Du (corrected 2026-12-08, F-6617).** `LANE2_LIVE = True`
+> still, and the Witness still ticks and takes hints from the idle thought, but since D-1197 (switch `obs_lane2`, on
+> since 2026-12-02) its verdict goes to the observer log: no cup line reaches the idle seed and the climate bucket does
+> not read it. This reverses the live part of D-0497. D-1314 (travis) ruled that a path for the second voice's own
+> noticing should be designed; the first record-only step is built under plan `shm_spine` (J-5675, switch
+> `second_look_record` off, read job J-5677). The cup counts and cup gates further down are history.
+>
+> **Seat (D-0058, confirmed 2026-09-19): deepseek-r1:7b @ ramses:11444 (dedicated i9 CPU hub).** A 10.3-day post-move read (F-1537, 1,198 ticks) found tide's
 > `top_repeat_share` at 0.031, near the bottom of all 10 tracked topics and far below command-r7b's
 > own 0.159 — the echo/template-lock problem that forced the original move is resolved. `TICK_S`
-> stays at 300s. Phase 1 (the read path to Du) is now open for design (D-0238, 2026-09-18) but not
-> yet designed — see §6.
+> stays at 300s. Phase 1 (the read path to Du) was opened for design (D-0238, 2026-09-18), designed in §7, was live from the 10-29 boot and was switched off by D-1197 (see Status above).
 >
 > **History (superseded by the above, kept for the record).** Ran on `command-r7b @ ramses:11441`
 > (the live background hub, SHARED) as a STOPGAP from 2026-08-28 (D-0058) "for the moment" (founder,
@@ -23,12 +28,13 @@
 > read above confirmed the move holds; `decide.py show D-0058` has the exact ruling and defeater.
 
 ```plan-state
-stage: shadow
-phase: Phase 1 read path: D-0280-series builds (percepts, judges, knowledge tier, weather channel, body voice) shipped shadow-first in worktree, LANE2_LIVE still False
-verified: 2026-11-07
-evidence_read: 2026-10-28
-gate: would-ride/shadow logs read sane and D-0211/D-0152 settle before a live flip is proposed
-next: J-2561 hand-check 20 notice_unsupported flags with J-2167 after restart
+stage: live
+phase: Witness runs as observer only since 12-02 (D-1197, obs_lane2): no cup, no climate bucket into Du; D-1314 path design continues in shm_spine (J-5675/J-5677)
+verified: 2026-12-18
+evidence_read: 2026-11-30
+gate: no cup gate (cup rides cannot happen); judge and metaphor reads use data/lane2_shadow.jsonl and the observer log
+next: Judge-quality labs (J-5641, J-5094, J-5097, J-5170, J-5198, J-5090) and reads J-3553/J-3567/J-4872; the path into Du is shm_spine J-5677 after the founder flips second_look_record
+open_decisions: D-1566
 history: docs/plan_history/lane2_the_witness.md
 cluster: 2
 ```
@@ -51,13 +57,83 @@ cluster: 2
 **Related (backfilled 2026-10-03, J-0566/F-2269):** `docs/plans/sleep_dream_redesign.md` owns `core/night.py`'s `asleep()`,
 which D-0303's tick-skip (`core/lane2.py:2054`) and §2.10's sleep rules key on — that plan (and
 `docs/staged/dream_overhaul.md`, which is changing nap dreaming, D-0232) had no note of this consumer.
-`docs/plans/channels_programme.md` owns the `light_band` / `smells` tuple columns that D-0280(a)/J-1372 added to
+`docs/completed/channels_programme.md` owns the `light_band` / `smells` tuple columns that D-0280(a)/J-1372 added to
 `gather_percepts()` (§8.4) and their `DELIVER` gates: `core/smell.py`'s is still False, so `smells` stays None until it
 flips — and D-0280's own defeater names that flip.
 
 ---
 
-## Current State — verified 2026-11-07, updated 2026-09-19 (hygiene pass J-1129, see last bullet below)
+## Current State — verified 2026-12-18, updated 2026-09-19 (hygiene pass J-1129, see last bullet below)
+- **2026-12-18** (F-7353): J-5170 (F-7353): replay of 70 old sound breaks through current held/contradicted asks on the 26B seat: 0 of 50 resolved were definitely contradicted, 88 percent unsettled (proxy observation, one seat, upper bound). Hand sample of 60 post-09-28 sound predictions: only 4 settleable by one snapshot. Prompt change raised as D-1566 (founder). Data docs/lab/J-5170_data.
+
+- **2026-12-16**: J-6226 (12-16): gemma-26B on the 42 saved metaphor passages said literal on all 42; Claude's read finds 0 figurative (1 borderline), so precision and recall are undefined, specificity 42/42 (F-7308). Recall evidence stays F-7237 (10/12 on J-4872). Judge stays off; D-1549 swap to gemma-alone is a build to do before turning it on.
+- **2026-12-15** (F-7242): J-3476 (F-7242): Lane 2 coherence fixture run (docs/lab/J-3476_data/). Falcon on the production wording fails (held AUC 0.697); falcon passes with only the code-computed move line added to the unchanged wording (PL: held 0.875, 23/28 caught, 2/28 false flags), a third option for D-1551 besides the switch's full rewording; gemma passes on every wording (0.947 to 0.964). No natural incoherent case exists in the fixture, so catch rates rest on Claude-written contradictions. Judge still off (D-1433); nothing adopted.
+
+- **2026-12-15** (F-7241): J-5704 (2026-12-15): place-move replay done (F-7241). falcon3 on the production coherence wording flags 73/98 ordinary moves, gemma 26B 8/98. A new wording plus a code-computed move line is in core behind lane2_coherence_move_line, OFF (falcon 2/98; planted catches on move ticks 14/20). The flip is D-1551. Production prompt and seats unchanged. incoherence_rate / incoherence_by_move rows from 11-25 on still need excluding or splitting (J-3567).
+- **2026-12-14** (F-7237): J-5641 (lab, Du down): the metaphor judge's misses are the falcon3 seat, not the passage form or the cut. Same 33 J-4872 passages and production prompt: falcon3 0/12 figurative and 0/20 literal flagged (V1 as sent, V1 whole, V2, with percepts); gemma-4-26B 10/12 and 2/20 as sent. F-7237, D-1549 open (which seat answers for this key). Claude's labels, n small. No flag or code changed. Data docs/lab/J-5641_data/.
+
+- **2026-12-14** (F-7227): J-5094 (12-14, Du down): the v3 percept-grounded metaphor panel now has seat answers for all 221 D-0595 frame ticks. Proxy full-frame read: recall 75.0, strict precision 39.1 (bar 70, fails), counting ambient as positive 82.6; Claude pre-labels, tiebreak partly taken from the arm C runs (F-7227). falcon3 answered false on all 221, so on today's falcon/falcon seats this judge gives no metaphor verdicts (F-7228). No code changed; no swap proposed.
+- **2026-12-14** (F-7221): J-6127 done (F-7221): offline replay of real hinted Lane 2 payloads on :11444 shows no rise in first-call empty replies from the hint line; it does add timeouts (13/240 vs 0/240). F-7108's large rise was at least largely selection on payloads that had never been empty. Data docs/lab/J-6127_data/. Prompt unchanged; the keep/reword/drop choice is a new open decision.
+
+- **2026-12-13** (F-7154): J-5871 done: MADE-line three-arm replay passes the written marks as worded (broke 1->2) but shows no gain; JUDGE_MADE_LINE stays False, flip is D-1534.
+- **2026-12-13** (F-7120): J-6127 part 2 done (F-7120): hinted asks were hidden by a join artefact; hint line shows no rise in first-call empty live (0.34 vs 0.36) but hinted ticks are lost more (0.36 vs 0.24, mostly timeouts, observational). Part 1, the offline with/without replay, is still owed.
+
+- **2026-12-12** (F-7016): 12-12: move-split read done (place 21.7 vs same 4.5 pct, F-7016); D-0548 cup defeater not met on 22 judged-broke rows (F-7017); J-4518 waits only on the founder spot-check.
+- **2026-12-10** (F-6868): J-5097 (F-6868): MADE-line replay flips read. The 3 unsettled->broke rows were digit-free vague claims; judges cited no tolerance. Tolerance sentence now figure-gated (clock or degrees) in core/lane2._made_tolerance_for; JUDGE_MADE_LINE still False. Sentence vs MADE line as the cause is unseparated; a three-arm replay is spawned. D-0497 not touched.
+
+- **2026-12-08** (F-6628): J-5090 (read only, F-6628): since the 11-25 reroute both coherence votes are falcon3, the tiebreak has flipped nothing (3 splits, all gemma parse failures), and incoherent is mostly place moves (0.875 vs 0.073 same-place). Do not read incoherence_rate or incoherence_by_move (J-3567) across 11-25. D-1039's near-zero-split defeater is met; seats left alone because D-1091 defers judge seating to second_voice_judge. Nothing from this verdict reaches Du (D-1197). Replay filed as its own Du-down lab job.
+- **2026-12-08** (F-6617): J-5671: cup and climate bucket stopped reaching Du on 12-02 (D-1197). Cup re-read gate (20 judged breaks) is moot. No open lane2 job reads a cup ride: J-3522, J-3553, J-3567, J-4518, J-4872, J-5090, J-5094, J-5097, J-5170, J-5198, J-5641 are judge/observer-log reads and stay open. J-3522 is stale in one point: JUDGE_RETRY_ON_TIMEOUT is already True (commit 2d24f2e6), only the read remains.
+
+- **2026-12-08** (F-6563): J-4872 interim read (F-6563): 24 of ~100 flag-arm verdicts exist; claude labelled them. 7 of 24 figurative, judge said metaphor on none; judged leak rate should not be read as low. J-4872 stays open, re-gated on 100 rows with arm=flag (about 3 months at the present rate).
+- **2026-11-30** (F-6243): J-4567: post-boot read after 5d63da2c. Completed ticks per ask 76 percent over 601 asks (D-0909 revisit at 40 not fired); retry rescue 58-82 percent; line-free first-call empties 25-39 percent (was 51). Cups since 11-21: 5 judged breaks, 5 placed, 4 delivered; no topic above 2 cups a day (D-0911 Q5 not fired). Gate of 20 judged breaks not met (5).
+
+- **2026-11-30** (F-6112): J-5076: post-restart read passed, zero sensorium rebind warnings over the 11-28 22:15 boot (~47h, sleeps, 76 world-model beats); J-5075 fix confirmed live.
+- **2026-11-30** (F-6043): J-5037 replay (2 runs x 80 real payloads on :11444): first-call empty is mostly payload-determined (phi 0.78), not hub state; ablation job spawned.
+
+- **2026-11-28** (F-5882): J-3509: MADE-line panel replay (30 rows) failed, broke 4->7, JUDGE_MADE_LINE stays False
+- **2026-11-28** (F-5878): J-3401: v3 percept-grounded metaphor prompt on a 48-tick reduced sample (pre-labels, provisional): recall 9/12 = 75.0 percent beats v1 58.3 and passes D-0595; full-frame precision unresolved (est ~61, range 24-90); recovers 2 of 5 ambient positives; remainder spawned as J-5094.
+
+- **2026-11-28** (F-5875): J-3563: real-panel replay on 36 long rows moved none; METAPHOR_PASSAGE_V2 not flipped; remainder spawned
+- **2026-11-28** (F-5871): J-4357 (F-5871): coherence-why replay on falcon, gemma and mixtral (Ramses): why present 100 percent for all three, coherent share unchanged (mixtral 1 flip of 20); pass condition met, why wording stays. Gemma and mixtral do not separate the incoherent stratum.
+
+- **2026-11-28** (F-5869): J-4136: arm C sweep finished; new marks 4/115 all literal calm sea hush (provisional labels L), control 90 ticks 3 marks all L, 0 positives outside union; arm C still marks listed percept names inside longer phrases.
+- **2026-11-27** (F-5827): J-5075 built (70f3e496): the F-5751 rebinder was world_model.read_world calling sensorium._load unguarded; now guarded, hermetic test added, restart-gated
+
+- **2026-11-26** (F-5791): correction: the J-5039 replay finding is F-5791 (previous note cited F-5792 by mistake)
+- **2026-11-26** (F-5792): J-5039 replay of wonder option 1: any-age asked repeat 33.6 pct before; 34.4/31.2/19.5 pct at N=3/7/14 days (same ask volume); only N=14 under 20, marginal; mixed, option 2 still open
+
+- **2026-11-26** (F-5765): J-4565 wonder avoid-list redesign written: docs/staged/witness_wonder_repetition_redesign.md (nothing built; replay job J-5039; line-off completion recovered to ~57-64 pct)
+- **2026-11-26** (F-5750): Correction: the per-live-hour recount finding is F-5750 (previous note cited F-5745 in error)
+
+- **2026-11-26** (F-5745): Per-live-hour recount: R3 (since 11-21 16:59) 74% of rows carry no verdict, held 0.18/h vs 2.34/h in R1; fewer judged predictions, not fewer breaks
+- **2026-11-26** (F-5744): Claude read (provisional, 189 judged rows): 'other' claims held_of_judged 0.42, unsettled 0.55 vs sound_resident 0.89; P-0109 kill text should use the 'other' number once 300 rows are in
+
+- **2026-11-21** (F-5546): J-3334 (F-5546, worktree 1db56cd6/bb6830ab): agreed-false right 57 percent on 30 blind Claude-labelled items; founder call J-4874. Gate from J-3813 flags 30 percent of this frame.
+- **2026-11-21** (F-5544): J-3813 (F-5544, worktree c98b1d72): steady-sound gate generalised per D-0715; restart-gated; flag rate on replay 10 to 62 percent of ticks, read volume after restart.
+
+- **2026-11-21** (F-5543): J-3554 (F-5540, worktree d31f1f90): metaphor leak readers arm-aware; flag-arm hand-label spawned gated as J-4872. J-3774 (F-5543, worktree 3a3dd880): notice checker VERSION 4.
+- **2026-11-21** (F-5353): J-4437 (F-5353): the 11-12/15 rescue and empty-share collapse is a :11444 hub slowdown (empty-call first-call time 3 s to 8-12 s) starting at the 11-12 22:27 restart; prompt, payload, code and model unchanged. Cause on the Ramses side not yet known.
+
+- **2026-11-21** (F-5346): J-4434 (F-5346): broke share 69.7 to 4.0 percent is a taxonomy change (J-1386/J-1396/J-1394, 2026-09-27; unsettled/unjudgeable first appear 09-28 07:38 UTC), pre-09-28 broke shares not comparable. Hinted-tick metaphor leak: pooled 10/294 vs 6/907 (p 0.0013) but concentrated in the 10-09..10-16 discovery window; excluding it 6/227 vs 5/692 (p 0.03, 11 verdicts). Weak, unconfirmed; D-0035 not ruled.
+- **2026-11-21** (F-5344): J-4480: cup re-read deferred (about 3 post-window judged breaks, gate 20); report shows 7 rides, 3 stale artefacts, tripwire reached; trivial filter misses integer-degree and bare sun-position claims; build job spawned.
+
+- **2026-11-20** (F-5240): D-0548 build read 11-20: counters clean, judged share 47 to 23 percent of ticks, only 4 judged breaks so the 20-break defeater is unreadable; no change to _STALE_AFTER_S.
+- **2026-11-20** (F-5239): Notice judge retired (D-0599, verified live since 11-07 boot: 0 lane2:notice rows, coherence tiebreak on 11439); status() notice_* keys count history only; D-0281's 300-judged defeater is moot; notice_checked is the instrument of record.
+
+- **2026-11-20**: J-2453 2026-11-20: F-2844 reopened as F-5221 (3 desyncs in 115 sleeps, localised to stage:downscale; job J-4478). J-2319: D-0432 read mixed, warmth clause borderline, D-0890 opened. J-2269 inconclusive, released. D-0338 hold was lifted via D-0415 (stale in briefings).
+- **2026-11-20** (F-5151): J-2266 post-boot read of the J-2239 heard-steady-sound gate (F-5151): 193 of 616 study ticks flagged since 10-16 22:37, 0 missed, 0 flagged predictions found in the store or judged, false positives 3 to 6 percent (under the 10 percent bar, no vocabulary fix), trivial rate net 0.071 vs gross 0.158 (under 0.20), break supply 1.3 per day unchanged until J-3160 lowered it. Gate verdict: working.
+
+- **2026-11-20** (F-5150): J-2243 (F-5150): first 72 h of the first post-J-2176 boot (10-16 22:37): 3 field-absent closures, all cat, 0 sun (was 9 of 12 pre). Stayed share 3/5 (too thin), absent-at-closure incidence 3.5% of topic-naming closures. Daylight fix confirmed to remove the sun population; the J-1394 gate's remaining contribution is negligible. The F-2010/F-2699 split question is closed. D-0338 hold was lifted (D-0415), nothing ruled.
+- **2026-11-20** (F-5149): J-2188 (F-5149): second read of D-0433 B over 13.8 live days since the 10-29 boot: 46 night/dusk/dawn sun claims, 21 reached the panel (held 7, unsettled 7, broke 4, cannot_tell 3), 25 unjudgeable (moved 19, expired-stale 6, field-absent 0). Not mostly unsettled (33 percent vs 65 percent for daytime sun claims), so the D-0433 defeater is not met and the ruling stands. Extra judged-broke rows: 4 (about 0.3 per day), a small addition to the D-0338 successor baseline.
+
+- **2026-11-20** (F-5147): J-2187 read of the retry-on-empty rescue rate (F-5147, F-5148): pooled 47.4 percent (485 of 1,023, CI 44-51) against the 63 percent lab figure; 59.6 percent through 2026-11-14, then 11.2 percent from 11-15 on, with empty share of attempts jumping from about 30 to about 65 percent and gen_s median doubling. TICK_S headroom is intact (gen_s max 130 s of 300). D-0414 defeater on steady-state empty share is outside 10-25 percent; a diagnosis job is spawned rather than re-ruling.
+- **2026-11-20** (F-5146): J-2167: D-0416 (a) hand-check of checker v2, seed 2167, found 0 clearly false and 4 marginal of 20, within the bar of 4 or fewer, so D-0416 stands. Two live misses on tension 0 rows spawned as J-4436.
+
+- **2026-11-20** (F-5145): D-0369 two-week read (J-2165, F-5145): setting-before-15:00 notices fell from about 75/wk (W39) to 0-4/wk (W42-W47). Indoor digit hour-token share is 18.2 percent, under the 20 percent defeater but close. Defeater not met, ruling stands. Memory-link clause not checked. Sun predictions persist (held 29 percent vs 35 before).
+- **2026-11-20** (F-5143): J-2075 re-read, window since the 2026-10-19 boot (13 live days of rows, 417 h of gaps): broke arm 22 rows hand-read, 13 clear and 9 overcalls (F-5143); broke_share_strict 0.051 (0.031 without overcalls), unsettled_share 0.284. D-0297 defeater is met tier-wide from 11-13 onward (timeouts 17.4 percent overall, overnight s1 median 58-90 s) but the load is evidence-context asks on the shared hub, not Lane 2 (F-5144); reopen call sits with D-0880.
+
+- **2026-11-20** (F-5142): J-2072 (F-5142): Lane 1 hint producer read over the full 6.97-day 2026-10-09 run. Pushed mix wet 32.8% / cat 18.3% (OLD substring rule on same thoughts: 28.7% / 24.8%), consumed/pushed 59.6% vs 60.8% pre-fix (no rise), rate-limited 80.6% (unchanged), wet share follows weather (r 0.90 over 8 days). F-1931 realized-flow re-run: hinted ticks still more varied than self-found (distinct expect_next 0.78 vs 0.52), no divergence; consumed mix moved tide/wind to wet/warmth. D-0035 not ruled (defeater met in letter, weather-driven). A true 7.0-day run has not recurred since (longest 3.7 d), so no re-defer.
+- **2026-11-20** (F-5141): J-1739 final read of the D-0281 notice judge (F-5141): 659 judged rows, 1 contradiction (rate 0.0015), median ruling wall 20.6 s. The judge was retired by D-0599 (1) on 2026-11-06 (J-3209), so no further successor read is possible or needed; the deterministic checker (D-0361/D-0416) and unsupported check (D-0417) are the live notice instruments. Open follow-ups stay with J-2167, J-3436, J-3772, J-3774.
 
 - **2026-11-07** (F-4386): J-3130 (lab, local judges only): the narrow said-vs-listed ask does not pass as an auditor of the notice checker's flags (gemma 69 percent, falcon 54 percent agreement with 72 hand labels, bar 80 and zero weak yes); real 3-model panel arm not run (Ramses); no decision opened.
 - **2026-11-05** (F-3925): J-3210 (D-0599 part 3): 30 split lane2:prediction held rulings hand-read blind (by Claude, not Travis; provisional): mixtral right 7, falcon 23, gemma 26 of 30, so gemma overriding mixtral is justified and the D-0599 defeater is not met. 99 percent of held verdicts with a named sound were already sounding at prediction time (steady-sound gate covers only clock tick). Follow-ups J-3333 (founder call), J-3334 (label the agreed-false stratum). See docs/reviews/J-3210_lane2_held_hand_label.md.

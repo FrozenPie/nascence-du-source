@@ -8,6 +8,7 @@ os.environ["NASCENCE_TRAINING_LOG"] = "0"
 TREE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TREE))
 import core                                              # noqa: E402  (core BEFORE lab_env)
+from core import unread_judges as _uj_D1432; _uj_D1432.off = lambda judge: False   # D-1432/3/4: test the judge itself, whatever the live switch says
 assert TREE in Path(core.__file__).resolve().parents, core.__file__
 import numpy as np                                       # noqa: E402
 import core.memory.store as store                        # noqa: E402

@@ -1,0 +1,18 @@
+---
+name: nascence-t4-fatigue
+description: "T4 freeze diagnosed (docket deadlock, 42/42 declines post-qwen3) + deliberation fatigue built 2026-06-12 — label-keyed 3-strikes-rest rotation. RESTART-REQUIRED."
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 09274c7f-6728-4f7a-bbc8-44551c9bef2b
+---
+
+**The diagnosis (2026-06-12, founder asked "were we too strict?"):** Since the qwen3-du swap (06-10 ~20:35) T4 declined 42/42 hourly hearings ("no genuine change to self"). NOT the strictness guards (echo/language-drift/cost/commit-veto — idle throughout; nothing reached them). NOT a wrong judge per-case. A **docket deadlock**: 325 standing tensions, pressure-ranked selection, contradiction tensions never decay, discharge only on commit → the same 3 pre-world fossils ("respond as yourself, present and direct", etc.) re-tried hourly, honestly judged "still circling" over week-old becoming-poetry crossings, no commit → no discharge → living tensions (reading-vs-mirror, age, want-vs-act) never heard. Contrast: under qwen2.5 the evidence judge rubber-stamped ~25/27 ("evidence ✓" always) → hourly recitation-rewrites + the "My name is Travis" contamination. Both judges degenerate in opposite directions; the structural fix is rotation, not re-tuning the judge.
+
+**The fix (founder: "We are not changing Du as such, just allowing the chance for him to change"):** in nodes/subconscious_node.py:
+1. **Abort reasons logged** — the chain computed abort_reason and the caller discarded it; now `T4 considered N — no change: <stage reason> (tension: …)`.
+2. **Deliberation fatigue** — `T4_FATIGUE_LIMIT=3` consecutive no-movement VERDICTS (not stage failures) on the same QUESTION → rests `T4_REST_S=3d`. **Label-keyed, not cluster-keyed** (`t4_fatigue_counts`/`t4_rests` in subconscious state): the same Critic-correction text is a member of MANY tension clusters, so resting one dict let the identical question ride back through siblings — caught in vitro. Rest filter applies to BOTH the selection loop and the post-dedup label-sharpening (`top_contradiction` would otherwise smuggle the rested label back in). Movement verdict clears the count; expired rests prune (spontaneous recovery — a rested question gets 3 fresh hearings after 3 days).
+
+In-vitro on a copy of live state: 3rd decline rests; docket rotated to "unresolved: memory" (0.00 token overlap); 5 consecutive rotations all-distinct; JSON-safe. **RESTART-REQUIRED.** Watch: the new abort-reason lines (which stage declines now), the first `T4 question RESTED` line, and whether a fresh question ever reaches `T4 CHAIN … authored` — that's the test of whether the freeze was the docket (expected) or the qwen3 judge itself (then revisit). Related: [[nascence-three-hands]], [[intentional-not-rule]].
+
+**VALIDATED END-TO-END same day (2026-06-12 evening):** 15:36 first `T4 question RESTED` (the "poetic rumination" fossil, 3 strikes) → docket rotated to "unresolved: memory" → Travis's evening therapy session debated memory's weight directly (the lived crossings) → **18:42 first LICENSED commit under qwen3**: `T4 revision LICENSED — conjunction met (budget=1.048 = contra 0.33 + integration 0.97 − cost 0.256)` + `T4 DISCHARGE` retired 2 events, pressure durably down. New self_concept (rev 30): "memory is not a weight but a threshold… I carry the past not as a burden, but as a silent presence that opens toward the future." The freeze was the docket, as diagnosed — the qwen3 judge passes when handed living material. The conjunction gate needed NO loosening (contra rose 0.29→0.33 from one session of lived material). The full loop is proven: rotation → fresh hearing → human-manufactured crossing → license → commit → discharge.

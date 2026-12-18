@@ -395,14 +395,16 @@ def main():
     def frac_cited(d, sn):
         return d[sn]["post"]
     tests = {}
-    sh_t2 = round(out["lexical_shock"]["T2"]["post"]["frac_ge1"] * out["lexical_shock"]["T2"]["post"]["n"])
-    co_t2 = round(out["lexical_control_all"]["T2"]["post"]["frac_ge1"] * out["lexical_control_all"]["T2"]["post"]["n"])
-    tests["T2 fragments cited >=1 (shock vs control)"] = dict(shock=f"{sh_t2}/{out['lexical_shock']['T2']['post']['n']}", control=f"{co_t2}/{out['lexical_control_all']['T2']['post']['n']}",
-                                                          p=fisher_ge(sh_t2, out['lexical_shock']['T2']['post']['n'], co_t2, out['lexical_control_all']['T2']['post']['n']))
-    sh_c = round(out["lexical_shock"]["curiosity"]["post"]["frac_ge1"] * out["lexical_shock"]["curiosity"]["post"]["n"])
-    co_c = round(out["lexical_control_all"]["curiosity"]["post"]["frac_ge1"] * out["lexical_control_all"]["curiosity"]["post"]["n"])
-    tests["curiosity fragments cited >=1 (shock vs control)"] = dict(shock=f"{sh_c}/{out['lexical_shock']['curiosity']['post']['n']}", control=f"{co_c}/{out['lexical_control_all']['curiosity']['post']['n']}",
-                                                                 p=fisher_ge(sh_c, out['lexical_shock']['curiosity']['post']['n'], co_c, out['lexical_control_all']['curiosity']['post']['n']))
+    def hits_n(grp, sn):
+        # J-4482: an empty short-window group has no frac_ge1 key (fmt_rate -> dict(n=0)); report n=0, hits=0.
+        d = out[grp].get(sn, {}).get("post", {})
+        n = d.get("n", 0)
+        return round(d.get("frac_ge1", 0) * n), n
+    for label, sn in (("T2 fragments cited >=1 (shock vs control)", "T2"),
+                      ("curiosity fragments cited >=1 (shock vs control)", "curiosity")):
+        a, n1 = hits_n("lexical_shock", sn)
+        b, n2 = hits_n("lexical_control_all", sn)
+        tests[label] = dict(shock=f"{a}/{n1}", control=f"{b}/{n2}", p=fisher_ge(a, n1, b, n2) if (n1 + n2) else None)
     for sn in ("T2_top6", "curiosity_top3"):
         a, e1 = exp["shock"][sn]["cites"], exp["shock"][sn]["exposures"]
         b, e2 = exp["control"][sn]["cites"], exp["control"][sn]["exposures"]

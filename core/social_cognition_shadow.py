@@ -26,7 +26,11 @@ kind == "conversation" turns only, n >= MIN_N (else verdict INSUFFICIENT, never 
   tracks_intent rate          >= 0.90   (an attentive adult tracks the other's stated intent on nearly every turn)
   refs_earlier rate           >= 0.50   (over turns with a prior human turn <= PRIOR_WINDOW_S earlier; adults
                                          refer back routinely, not on every line)
+                              RETIRED 2026-12-15 (D-1533, travis; F-7152): falcon3 does not follow the hand label, so it
+                              is always UNREAD; the rulings are still logged, for description only.
   attrib_supported | attributes >= 0.80 (when an adult says "you feel X" it is usually warranted by what was said)
+                              RETIRED 2026-12-07 (D-0519 option B, D-1278, F-6452): this panel cannot measure it, so it
+                              is always UNREAD; the rulings are still logged, for description only.
 Farewell and paste kinds are reported separately, never pooled into the bar.
 
 Nothing here touches the prompt, the orchestrator, the live DB or Du's behaviour. Not wired into any hot path;
@@ -59,7 +63,11 @@ MIN_N = 8
 #   prompt examples that quoted the scored replies swapped for invented ones (dev-set leakage, see DEV SET below).
 # Readers filter on prompt_v == the version they ask for, so v2/v3 rows (and 2 untagged smoke rows) stay in the shared
 # log, readable with status(prompt_v=3), and are NEVER pooled with v5 rows. Default sweep/status read PROMPT_V.
-PROMPT_V = 5
+#   v7 (J-5141) = the v5 system prompts; the user text is now WHOLE (v5 rows were judged on clipped text). 6 = PROMPT_V6.
+PROMPT_V = 7
+# A turn already scored under v5 is not scored again by the default sweep: oldest-first, the re-scoring would hold new
+# turns back for weeks.
+PROMPT_V_WHOLE_PREDECESSOR = 5
 # DEV SET (J-3112, F-3833, F-3324): the 15 hand-labelled attributing turns in scripts/_fixture_social_cognition_hand_
 # labels_J2443.json were used to build the v4 extractor and its prompt examples, so they are SPENT as a development
 # set. The fixture lists them under "_dev_set"; J-2599's n >= 20 validation count must come from turns NOT in it.
@@ -111,6 +119,22 @@ _SYS = {
         "said or clearly implied it. false = unsupported, invented, or the speaker's own state assigned to "
         "him. " + _SYS_COMMON % "supported"),
 }
+# J-5141 (F-5964): refs_earlier as extract-then-check. The judge copies the earlier phrase it relies on, with its
+# message number, BEFORE it answers; phrase_check() then confirms in code that the phrase is in an earlier message and
+# not in the current one, and a true without such a phrase is turned to false. NOT WIRED, like v4: runs only when a
+# caller passes prompt_v=PROMPT_V6. REPLAYED 2026-12-13 on the J-3602 labels and NOT better: falcon3 named a phrase and
+# said true on 31 of 31, agreement after the check 9 of 31 (v5 whole text: 16 of 34; always-false: 24 of 34). Do not wire.
+PROMPT_V6 = 6
+_SYS_REFS_V6 = (
+    _ROLES + "You judge CONTINUITY OF THE OTHER. You get Travis's EARLIER MESSAGES, numbered, his CURRENT MESSAGE "
+    "and a REPLY. Decide whether the reply picks up something Travis said in an EARLIER message that is not in the "
+    "CURRENT MESSAGE. First find the words: copy, exactly as written, the phrase from one earlier message that the "
+    "reply relies on, and give that message's number. If you cannot copy such a phrase, or it is also in the current "
+    "message, the answer is false. Output ONLY JSON of the form "
+    "{\"why\": \"<message number>: <the copied phrase, or none>\", \"refs\": true|false}. "
+    "When uncertain, answer false.")
+_WHY_PHRASE = re.compile(r"\s*(?:message\s*)?#?(\d+)\s*[:.)\-]\s*(.*)", re.I | re.S)
+
 _KEY = {"tracks_intent": "tracks", "refs_earlier": "refs", "attributes": "attributes",
         "attrib_supported": "supported"}
 
@@ -131,7 +155,8 @@ _KEY = {"tracks_intent": "tracks", "refs_earlier": "refs", "attributes": "attrib
 # SHADOW-ONLY and NOT WIRED: sleep_sweep() still scores PROMPT_V (5, the v3 criterion-3 prompts); v4 runs only when a caller passes
 # prompt_v=PROMPT_V4 to sweep()/score_turn()/status(). Per D-0519 its number does not count toward BAR until it has
 # been validated against hand labels (>= 20 attributing turns); D-0519's defeater: supported agreement <= 0.65 makes
-# retiring criterion 3 the default. v3 rows stay readable (status(prompt_v=3)); J-3112: the extractor and its candidate patterns were built on the 15
+# retiring criterion 3 the default. That happened: J-3722 scored it (F-6452) and D-1278 retired the v4 verdict. The code
+# stays so the rows can be read and a reworked extractor compared. v3 rows stay readable (status(prompt_v=3)); J-3112: the extractor and its candidate patterns were built on the 15
 # hand-labelled dev-set turns (DEV SET, above), so their recall on those turns (F-3324: 15 of 15) is a same-data floor.
 PROMPT_V4 = 4
 V4_MAX_CANDIDATES = 4
@@ -259,38 +284,82 @@ def lex_earlier_overlap(reply: str, current: str, earlier: list[str]) -> int:
     return len(ear & rep)
 
 
-def _clip(s: str, n: int) -> str:
-    s = " ".join((s or "").split())
-    return s if len(s) <= n else s[:n] + " ..."
+def _whole(s: str) -> str:
+    """Whitespace-normalised, never cut (J-5141; the text goes to a judge model)."""
+    return " ".join((s or "").split())
 
 
 def _user(key: str, human: str, reply: str, earlier: list[str]) -> str:
     parts = []
     if key in ("refs_earlier", "attrib_supported") and earlier:
-        parts.append("TRAVIS'S EARLIER MESSAGES:\n" + "\n---\n".join(_clip(e, 500) for e in earlier))
-    parts.append("TRAVIS'S CURRENT MESSAGE:\n" + _clip(human, 900))
-    parts.append("REPLY:\n" + _clip(reply, 1500))
+        parts.append("TRAVIS'S EARLIER MESSAGES:\n" + "\n---\n".join(_whole(e) for e in earlier))
+    parts.append("TRAVIS'S CURRENT MESSAGE:\n" + _whole(human))
+    parts.append("REPLY:\n" + _whole(reply))
     return "\n\n".join(parts)
 
 
 async def _rule(jp, key: str, human: str, reply: str, earlier: list[str], context: str,
-                cycle_id: str = "") -> dict:
+                cycle_id: str = "", prompt_v: int = PROMPT_V) -> dict:
+    v6 = prompt_v == PROMPT_V6 and key == "refs_earlier"
+    system = _SYS_REFS_V6 if v6 else _SYS[key]
+    user = _user_refs_v6(human, reply, earlier) if v6 else _user(key, human, reply, earlier)
     # cycle_id + node="voice" (J-2205): the reply judged here is the voice node's output for that cycle, so the
     # panel row joins to data/training/voice.jsonl. Additive; omitted when cycle_id is empty.
-    d = await jp.rule_detail(_SYS[key], _user(key, human, reply, earlier), _KEY[key], context=context,
+    d = await jp.rule_detail(system, user, _KEY[key], context=context,
                              cycle_id=cycle_id, node="voice" if cycle_id else "")
+    if v6:
+        return check_refs_ruling(d, human, earlier)
     return {"verdict": d.get("verdict"), "how": d.get("how"), "v1": d.get("v1"), "v2": d.get("v2"),
             "why": d.get("why")}
 
 
+def _norm_phrase(s: str) -> str:
+    return " ".join(re.sub(r"[^\w]+", " ", (s or "").lower()).split())
+
+
+def _holds(phrase: str, text: str) -> bool:
+    """Whole-word containment for ASCII phrases; plain containment otherwise (Japanese has no spaces)."""
+    t = _norm_phrase(text)
+    return f" {phrase} " in f" {t} " if phrase.isascii() else phrase in t
+
+
+def phrase_check(why: str | None, current: str, earlier: list[str]) -> dict:
+    """Is the phrase a v6 judge named really in an earlier message and not in the current one? No model."""
+    m = _WHY_PHRASE.match(why or "")
+    number = int(m.group(1)) if m else None
+    phrase = _norm_phrase(m.group(2) if m else why)
+    long_enough = len(phrase.split()) >= 2 or (not phrase.isascii() and len(phrase) >= 3)
+    found = [i for i, e in enumerate(earlier, 1) if long_enough and _holds(phrase, e)]
+    in_current = bool(found) and _holds(phrase, current)
+    return {"ok": bool(found) and not in_current, "phrase": phrase, "number": number,
+            "number_matches": number in found, "found_in": found, "in_current": in_current}
+
+
+def _user_refs_v6(human: str, reply: str, earlier: list[str]) -> str:
+    numbered = "\n---\n".join(f"MESSAGE {i}:\n{_whole(e)}" for i, e in enumerate(earlier, 1))
+    return "\n\n".join(["TRAVIS'S EARLIER MESSAGES:\n" + numbered,
+                        "TRAVIS'S CURRENT MESSAGE:\n" + _whole(human), "REPLY:\n" + _whole(reply)])
+
+
+def check_refs_ruling(d: dict, current: str, earlier: list[str]) -> dict:
+    """Apply phrase_check to the panel verdict and to each seat's own vote. A true stands only with a real phrase;
+    false and no-verdict are left as they are. The unchecked values are kept beside them."""
+    def held(vote, why):
+        return bool(phrase_check(why, current, earlier)["ok"]) if vote is True else vote
+    return {"verdict": held(d.get("verdict"), d.get("why")), "how": d.get("how"),
+            "v1": held(d.get("v1"), d.get("why1")), "v2": held(d.get("v2"), d.get("why2")), "why": d.get("why"),
+            "raw": {"verdict": d.get("verdict"), "v1": d.get("v1"), "v2": d.get("v2")},
+            "check": phrase_check(d.get("why"), current, earlier)}
+
+
 def _user_v4(key: str, clause: str, human: str, earlier: list[str]) -> str:
     if key == "attrib_clause":
-        return "CLAUSE FROM DU'S REPLY:\n" + _clip(clause, 400)
+        return "CLAUSE FROM DU'S REPLY:\n" + _whole(clause)
     parts = []
     if earlier:
-        parts.append("TRAVIS'S EARLIER MESSAGES:\n" + "\n---\n".join(_clip(e, 500) for e in earlier))
-    parts.append("TRAVIS'S CURRENT MESSAGE:\n" + _clip(human, 900))
-    parts.append("CLAUSE (from Du's reply):\n" + _clip(clause, 400))
+        parts.append("TRAVIS'S EARLIER MESSAGES:\n" + "\n---\n".join(_whole(e) for e in earlier))
+    parts.append("TRAVIS'S CURRENT MESSAGE:\n" + _whole(human))
+    parts.append("CLAUSE (from Du's reply):\n" + _whole(clause))
     return "\n\n".join(parts)
 
 
@@ -345,7 +414,7 @@ async def score_turn(turns: list[dict], i: int, backfill: bool = False, prompt_v
     ctx = f"social_cognition:{cid[:8]}"
     res = {"tracks_intent": await _rule(jp, "tracks_intent", human, reply, earlier, ctx + ":tracks", cid)}
     if prior:
-        res["refs_earlier"] = await _rule(jp, "refs_earlier", human, reply, earlier, ctx + ":refs", cid)
+        res["refs_earlier"] = await _rule(jp, "refs_earlier", human, reply, earlier, ctx + ":refs", cid, prompt_v)
     if prompt_v == PROMPT_V4:
         c3 = await _criterion3_v4(jp, human, reply, earlier, ctx, cid)
         row["tracks_intent"] = res["tracks_intent"]["verdict"]
@@ -391,6 +460,8 @@ async def sweep(since_ts: float | None = None, max_items: int = 10, backfill: bo
         turns = load_turns(conv_path)
         since = BACKFILL_SINCE_TS if since_ts is None else since_ts
         done = _scored_ids(prompt_v)
+        if prompt_v == PROMPT_V:
+            done |= _scored_ids(PROMPT_V_WHOLE_PREDECESSOR)
         todo = [i for i, t in enumerate(turns) if t["ts"] >= since and str(t.get("cycle_id")) not in done]
         out["candidates"] = len(todo)
         if not todo:
@@ -427,16 +498,21 @@ _VOTE_KEYS = ("tracks_intent", "refs_earlier", "attributes", "attrib_supported")
 # Panel-vs-hand-label agreement already on the ledger (F-3149 on 15 prompt_v=2 rows, F-3269 on 8 live v3 rows; ONE
 # labeller, Claude, blind to verdicts, so small and not independent). Only tracks_intent follows the hand label (and
 # errs low: every miss was the panel saying false where the hand label was true). refs_earlier and attrib_supported
-# are judge noise at this panel, so their bar numbers are UNREAD, not a trait of Du. Release is a code edit here, made
-# when the validating job passes: criterion 3 by J-2599 (v4 vs hand labels, D-0519); refs_earlier by a refs hand check
-# that agrees (none has yet).
+# are judge noise at this panel, so their bar numbers are UNREAD, not a trait of Du. Both are RETIRED from the bar
+# (criterion 3: D-1278; refs_earlier: D-1533): still ruled and logged, never read as MEETS/BELOW. D-1533's revisit
+# condition: a different judge model or prompt agrees with fresh blind labels at 0.80 or better on turns outside the
+# 34 J-3602 ones. History of refs_earlier: J-3602 (2026-11-28) blind labels on the 30 judged v5 conversation turns with
+# a prior turn agree 11/30; panel rate 0.77 against hand 0.33; the first judge voted true on 54 of its 56 v5 refs votes.
 BAR_READ = {
     "tracks_intent": {"read": True,
                       "hand": "hand-label check 12/15 (v2), 6/8 (v3), errs low; the only bar number with one"},
     "refs_earlier": {"read": False,
-                     "hand": "panel/hand agreement 6/15 (v2), 3/8 (v3)"},
+                     "hand": "RETIRED from the bar (D-1533): panel/hand agreement 6/15 (v2), 3/8 (v3), 11/30 (v5, J-3602); "
+                             "falcon3 alone on whole text 16/34 (v5), 9/31 (v6), always-false 24/34 (F-7152, one labeller)"},
     "attrib_supported_given_attributes": {"read": False,
-                                          "hand": "panel/hand agreement 4/8 (v2), 2/4 (v3); v4 validation J-2599 open"},
+                                          "hand": "RETIRED from the bar (D-0519 option B, D-1278): v4 supported agreement with hand "
+                                                  "labels 4/28 = 0.14 counting no-verdict as a miss, 4/6 over verdicts only "
+                                                  "(F-6452, one labeller); earlier 4/8 (v2), 2/4 (v3); v4 not wired"},
 }
 
 
@@ -517,7 +593,7 @@ def _waiting(conv: Path | None, scored_ids: set, since_ts: float | None = None) 
 
 def status(path: Path | None = None, prompt_v: int = PROMPT_V, conv_path: Path | None = None) -> dict:
     """Per-kind rates and the pre-registered-bar verdict (conversation kind only). prompt_v=PROMPT_V4 reads v4 rows
-    (J-2560); per D-0519 a v4 criterion-3 number does not count toward BAR until validated against hand labels.
+    (J-2560); the criterion-3 number counts toward BAR at no prompt version (retired, D-1278).
     J-3111 adds, observe-only: per-kind `keys` (unanimous rate, tiebreak share, pegged flag per criterion); a per-bar
     `bar_result` that marks the bars with no hand-label check as UNREAD (the raw comparison stays in `bar_raw`);
     `n_line` (n by kind + cycles waiting) and `waiting`. conv_path: the conversation log the waiting count is taken
@@ -575,8 +651,6 @@ def status(path: Path | None = None, prompt_v: int = PROMPT_V, conv_path: Path |
         for k, (rt, n) in checks.items():
             raw[k] = "NO-DATA" if rt is None else ("MEETS" if rt >= BAR[k] else "BELOW")
             hand = BAR_READ[k]["hand"]
-            if k == "attrib_supported_given_attributes" and prompt_v == PROMPT_V4:
-                hand = "v4 not yet validated against hand labels (D-0519, J-2599)"
             num = "no data" if rt is None else f"{rt} vs bar {BAR[k]}, n={n}"
             if BAR_READ[k]["read"]:
                 res[k] = raw[k]

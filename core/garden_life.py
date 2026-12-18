@@ -119,11 +119,11 @@ def advance(now: float, dt: float, soil_temp: float, moisture: float, raining: b
         # THE BUSHES
         b = d["bushes"]; s = b["stage"]; since = (now - float(b["stage_ts"])) / 86400.0
         if s == "flowering":
-            b["petals"] = round(min(1.0, float(b.get("petals", 0)) + days * 0.08 - (days * 0.3 if raining else 0.0)), 3)
+            b["petals"] = round(min(1.0, float(b.get("petals", 0)) + days * 0.08 - (days * 0.3 if raining else 0.0)), 9)
             if m not in BUSH_TRUTH["flower_months"] and since > 14:
                 _set(d, "bushes", "leaf", now)
         else:
-            b["petals"] = round(max(0.0, float(b.get("petals", 0)) - days * 0.2), 3)
+            b["petals"] = round(max(0.0, float(b.get("petals", 0)) - days * 0.2), 9)
             if m in BUSH_TRUTH["flower_months"] and since > 30:
                 _set(d, "bushes", "flowering", now)
         # THE HARAKEKE
@@ -186,11 +186,11 @@ def advance(now: float, dt: float, soil_temp: float, moisture: float, raining: b
         # THE LAWN
         l = d["lawn"]
         grow = max(0.0, soil_temp - 6) * 0.025 * (1.0 if moisture > 0.3 else 0.3)
-        l["height_cm"] = round(min(40.0, float(l["height_cm"]) + days * grow), 2)
+        l["height_cm"] = round(min(40.0, float(l["height_cm"]) + days * grow), 9)
         if m in (9, 10, 11, 12, 1) and l["height_cm"] > 5:
-            l["daisies"] = round(min(1.0, float(l.get("daisies", 0)) + days * 0.03), 3)
+            l["daisies"] = round(min(1.0, float(l.get("daisies", 0)) + days * 0.03), 9)
         else:
-            l["daisies"] = round(max(0.0, float(l.get("daisies", 0)) - days * 0.05), 3)
+            l["daisies"] = round(max(0.0, float(l.get("daisies", 0)) - days * 0.05), 9)
         _save(d)
     except Exception as exc:
         logger.debug("[garden_life] advance failed (non-fatal): %s", exc)

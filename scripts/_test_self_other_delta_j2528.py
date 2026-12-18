@@ -65,7 +65,8 @@ with isolate(db="empty", also=[(sod, ["_SHADOW"])]) as lab:
     builtins.open = io.open = _spy
     try:
         # [1]
-        check(sod.SELF_OTHER_DELTA_SHADOW is False, "[1] flag is OFF by default")
+        check(sod.SELF_OTHER_DELTA_SHADOW is True, "[1] flag is ON (D-1159, J-5350)")
+        sod.SELF_OTHER_DELTA_SHADOW = False   # case [1] exercises the flag-off path
         r = sod.observe_human_turn("No, that's wrong. You should not talk about yourself.",
                                    {"cycle_id": "p1", "answer": "I am the river.", "domains": ["self"]},
                                    cycle_id="c1", social_spike=0.75, background=False)

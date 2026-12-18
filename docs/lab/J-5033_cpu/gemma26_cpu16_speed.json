@@ -1,0 +1,199 @@
+{
+ "header": {
+  "when": "2026-12-11T09:34:33+1300",
+  "host": "DESKTOP-FJDF59O",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD",
+  "cores_phys": 32,
+  "cores_log": 64,
+  "ram_total_gb": 63.9,
+  "gpu": "NVIDIA GeForce GTX 1080 Ti, 11264 MiB, 582.28, 250.00 W",
+  "bios_ram": "DDR4 3200 (founder 11-22; timings unread)",
+  "pbo": "PBO per founder 11-22 notes, not machine-verified",
+  "llama_build": "",
+  "label": "inferred (screening)"
+ },
+ "model": "gemma26",
+ "tag": "gemma26_cpu16",
+ "backend": "openai",
+ "contend": 0,
+ "client_limit_s": 90.0,
+ "by_ctx": {
+  "8192": {
+   "560": {
+    "stats": {
+     "n": 3,
+     "errors": 0,
+     "wall_p50": 10.93,
+     "wall_p90": 11.94,
+     "wall_p99": 11.94,
+     "wall_max": 11.94,
+     "ttft_p90": 6.34,
+     "decode_tps_p50": 11.3,
+     "prefill_tps_p50": 108.8,
+     "over_client_limit_share": 0.0
+    },
+    "cold": {
+     "prompt_tokens": 670,
+     "prefill_tps": 108.4,
+     "decode_tps": 11.2,
+     "gen_tokens": 57,
+     "ttft_s": 6.18,
+     "wall_s": 11.35
+    },
+    "rows": [
+     {
+      "prompt_tokens": 670,
+      "prefill_tps": 108.4,
+      "decode_tps": 11.2,
+      "gen_tokens": 57,
+      "ttft_s": 6.18,
+      "wall_s": 11.35
+     },
+     {
+      "prompt_tokens": 646,
+      "prefill_tps": 108.7,
+      "decode_tps": 11.2,
+      "gen_tokens": 55,
+      "ttft_s": 5.94,
+      "wall_s": 10.93
+     },
+     {
+      "prompt_tokens": 664,
+      "prefill_tps": 108.8,
+      "decode_tps": 11.3,
+      "gen_tokens": 65,
+      "ttft_s": 6.1,
+      "wall_s": 11.94
+     },
+     {
+      "prompt_tokens": 692,
+      "prefill_tps": 109.1,
+      "decode_tps": 11.3,
+      "gen_tokens": 45,
+      "ttft_s": 6.34,
+      "wall_s": 10.39
+     }
+    ]
+   },
+   "1900": {
+    "stats": {
+     "n": 3,
+     "errors": 0,
+     "wall_p50": 21.61,
+     "wall_p90": 24.55,
+     "wall_p99": 24.55,
+     "wall_max": 24.55,
+     "ttft_p90": 18.28,
+     "decode_tps_p50": 10.7,
+     "prefill_tps_p50": 103.8,
+     "over_client_limit_share": 0.0
+    },
+    "cold": {
+     "prompt_tokens": 2049,
+     "prefill_tps": 104.6,
+     "decode_tps": 10.8,
+     "gen_tokens": 55,
+     "ttft_s": 19.6,
+     "wall_s": 24.8
+    },
+    "rows": [
+     {
+      "prompt_tokens": 2049,
+      "prefill_tps": 104.6,
+      "decode_tps": 10.8,
+      "gen_tokens": 55,
+      "ttft_s": 19.6,
+      "wall_s": 24.8
+     },
+     {
+      "prompt_tokens": 1489,
+      "prefill_tps": 103.8,
+      "decode_tps": 10.8,
+      "gen_tokens": 73,
+      "ttft_s": 14.34,
+      "wall_s": 21.32
+     },
+     {
+      "prompt_tokens": 1651,
+      "prefill_tps": 102.7,
+      "decode_tps": 10.7,
+      "gen_tokens": 57,
+      "ttft_s": 16.07,
+      "wall_s": 21.61
+     },
+     {
+      "prompt_tokens": 1933,
+      "prefill_tps": 105.8,
+      "decode_tps": 10.7,
+      "gen_tokens": 65,
+      "ttft_s": 18.28,
+      "wall_s": 24.55
+     }
+    ]
+   },
+   "4000": {
+    "stats": {
+     "n": 3,
+     "errors": 0,
+     "wall_p50": 32.96,
+     "wall_p90": 49.22,
+     "wall_p99": 49.22,
+     "wall_max": 49.22,
+     "ttft_p90": 43.45,
+     "decode_tps_p50": 10.6,
+     "prefill_tps_p50": 99.1,
+     "over_client_limit_share": 0.0
+    },
+    "cold": {
+     "prompt_tokens": 2515,
+     "prefill_tps": 97.8,
+     "decode_tps": 10.2,
+     "gen_tokens": 68,
+     "ttft_s": 25.71,
+     "wall_s": 32.72
+    },
+    "rows": [
+     {
+      "prompt_tokens": 2515,
+      "prefill_tps": 97.8,
+      "decode_tps": 10.2,
+      "gen_tokens": 68,
+      "ttft_s": 25.71,
+      "wall_s": 32.72
+     },
+     {
+      "prompt_tokens": 2363,
+      "prefill_tps": 99.1,
+      "decode_tps": 10.6,
+      "gen_tokens": 66,
+      "ttft_s": 23.85,
+      "wall_s": 30.52
+     },
+     {
+      "prompt_tokens": 2625,
+      "prefill_tps": 97.5,
+      "decode_tps": 10.5,
+      "gen_tokens": 60,
+      "ttft_s": 26.92,
+      "wall_s": 32.96
+     },
+     {
+      "prompt_tokens": 4489,
+      "prefill_tps": 103.3,
+      "decode_tps": 10.6,
+      "gen_tokens": 58,
+      "ttft_s": 43.45,
+      "wall_s": 49.22
+     }
+    ]
+   }
+  }
+ },
+ "contend_background_calls": 0,
+ "hw_peak": {
+  "ram_used_gb": 39.51,
+  "swap_used_gb": 4.4,
+  "gpu_mem_mb": 1011
+ }
+}

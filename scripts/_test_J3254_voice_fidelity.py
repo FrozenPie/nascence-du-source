@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT))
 import core  # noqa: E402,F401
 from core import voice_fidelity as vf  # noqa: E402
 from core import shadow_log  # noqa: E402
+from core import unread_judges  # noqa: E402
+unread_judges.off = lambda judge: False   # J-5809: test the judge itself, whatever the live switch says
 
 assert str(Path(core.__file__).resolve()).startswith(str(ROOT)), "core must come from the tree under test"
 assert vf.LEDGER == ROOT / "data" / "voice_fidelity_shadow.jsonl"

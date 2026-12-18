@@ -26,6 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import core  # BEFORE anything else from the tree (F-2423)
+# 2026-12-09: written for switches-off behaviour; the live data/flow_switches.json must not change the answer.
+from core import flow_switch as _fs  # noqa: E402
+_fs._SWITCH_F = __import__('pathlib').Path(__import__('tempfile').gettempdir()) / 'no_flow_switches.json'
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 from core import journal as J
 
@@ -119,7 +122,7 @@ best_sent = max(max(difflib.SequenceMatcher(None, o.lower(), s.lower()).ratio() 
 print(f"      best whole-example ratio {best:.2f}, best per-sentence ratio {best_sent:.2f}")
 check("[6] nothing in the prompt is near the old example (per-sentence ratio < 0.6)", best_sent < 0.6)
 check("[6] the prompt still forbids invention and still asks for the JSON shape",
-      "Invent NOTHING" in sysp and '"entry"' in sysp and '"liked"' in sysp)
+      "I invent NOTHING" in sysp and '"entry"' in sysp and '"liked"' in sysp)
 
 # --- [7] the thought-line share, synthetic thought-heavy start -------------------------------------------------
 heavy = [("librarian " if i % 2 else "recall_evidence ") + f"query {i} cut mid-w" for i in range(15)] + real

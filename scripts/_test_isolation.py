@@ -38,8 +38,33 @@ needing another manual audit job the next time one of these modules' internals m
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Dict, Iterable
+
+_DATA_ROOTS = (Path(__file__).resolve().parent.parent / "data", Path(r"C:\Nascence") / "data")
+
+
+def redirect_data_dir(tmp: Path) -> Dict[str, Path]:
+    """J-6144: move every module-level data/ path of every ALREADY LOADED core.* / nodes.* module into tmp/data,
+    reads and writes alike, for a test that builds an Orchestrator and so reaches many stores. Call it after the
+    imports; import first any module the code under test only imports lazily. core.profile is left alone: its
+    constants are the write fence itself. Returns {"module.ATTR": new path}."""
+    moved: Dict[str, Path] = {}
+    for name, mod in list(sys.modules.items()):
+        if mod is None or name == "core.profile" or name.split(".")[0] not in ("core", "nodes"):
+            continue
+        for attr, val in list(vars(mod).items()):
+            if not isinstance(val, Path):
+                continue
+            for root in _DATA_ROOTS:
+                if val == root or val.is_relative_to(root):
+                    new = Path(tmp) / "data" / val.relative_to(root)
+                    setattr(mod, attr, new)
+                    moved[f"{name}.{attr}"] = new
+                    break
+    (Path(tmp) / "data").mkdir(parents=True, exist_ok=True)
+    return moved
 
 # The optional single-purpose redirects recognised by `extra=`. Each was found reachable from
 # exactly one (or a named few) of the 6 scripts' own call graphs, not the general _st()/

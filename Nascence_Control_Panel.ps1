@@ -18,6 +18,11 @@
     simultaneously.
 #>
 
+# 2026-12-02 (founder: "if the machine reboots, Du kicks off automatically"): -AutoStart runs [1] Full Start with no key press,
+# then falls through to the normal menu when Du's session ends. It is passed by scripts\du_autostart.ps1 (the keeper task) and
+# is the same start path as [1], so the switch lines in Start-REPL stay the one place that says what is on.
+param([switch]$AutoStart)
+
 $ErrorActionPreference = "Continue"
 try { $Host.UI.RawUI.WindowTitle = "Nascence - Control Panel (qwen / gemma / mistral / phi / yi)" } catch { }
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -31,7 +36,7 @@ $PYTHON     = "python"       # system python 3.14 on PATH
 
 # SERVING (2026-09-02 re-sync): local ollama (:11433) = Self qwen3.5:9b ALONE (GPU-only,
 # MAX_LOADED=1). CPU tier (llama.cpp hubs): Judge1 gemma4:12b :11439, Judge2 falcon3:7b :11440,
-# Dreamer yi:34b :11442 (lazy). SUBCONSCIOUS = command-r7b on RAMSES (:11441, separate machine - checked,
+# Dreamer :11442 = Gemma-4-26B-A4B since D-1462 (yi:34b if data\dreamer_engine.txt says yi). SUBCONSCIOUS = command-r7b on RAMSES (:11441, separate machine - checked,
 # not started). See launch_servers.ps1 (authoritative) + docs/lab/station_matrix.md #10 (why).
 $HOT_PORT     = 11433            # local ollama: Self qwen3.5:9b ALONE (GPU-only; judges+dreamer are hubs)
 $RAMSES_HOST  = "LAN-HOST"     # Ramses 3070 - the Subconscious lane
@@ -100,10 +105,11 @@ function Show-Status {
     # "Night judge"/tiebreak role was retired from the default tier (launch_servers.ps1 no longer starts
     # it; "down" here is expected, not a fault), and 11442 runs yi:34b-v1.5 as the Dreamer, not a 24B model
     # (mistral-24B's blob never successfully served — see launch_servers.ps1's own note).
-    $j1 = Test-Port -Port 11439; $j2 = Test-Port -Port 11440
+    $j1Moved = (& $PYTHON (Join-Path $NASCENCE "core\dreamer_engine.py") --judge1) -eq "moe"   # D-1463
+    $j1 = Test-Port -Port $(if ($j1Moved) {11442} else {11439}); $j2 = Test-Port -Port 11440
     $nj = Test-Port -Port 11441; $dr = Test-Port -Port 11442
-    $tierTxt = "J1(gemma4:12b):" + $(if ($j1) {"UP"} else {"down"}) + "  J2(falcon3:7b):" + $(if ($j2) {"UP"} else {"down"}) +
-               "  Tiebreak(yi, optional):" + $(if ($nj) {"UP"} else {"down (expected)"}) + "  Dream(yi):" + $(if ($dr) {"UP"} else {"down"})
+    $tierTxt = $(if ($j1Moved) {"J1(26B on 11442):"} else {"J1(gemma4:12b):"}) + $(if ($j1) {"UP"} else {"down"}) + "  J2(falcon3:7b):" + $(if ($j2) {"UP"} else {"down"}) +
+               "  Tiebreak(yi, optional):" + $(if ($nj) {"UP"} else {"down (expected)"}) + "  Dream(11442):" + $(if ($dr) {"UP"} else {"down"})
     $tierCol = if ($j1 -and $j2 -and $dr) { "Green" } elseif ($j1 -or $j2 -or $dr) { "Yellow" } else { "DarkGray" }
     Write-Status "CPU tier (llama.cpp)" $tierTxt $tierCol
 
@@ -190,7 +196,7 @@ function Show-Status {
 
 function Start-Servers {
     Write-Host ""
-    Write-Host "  Starting servers (Self qwen3.5:9b on ollama $HOT_PORT; judges gemma4:12b+mistral, dreamer yi on hubs; Subconscious phi3 on Ramses)..." -ForegroundColor Cyan
+    Write-Host "  Starting servers (Self qwen3.5:9b on ollama $HOT_PORT; judge falcon3, dreamer + judge-1 on :11442; Subconscious phi3 on Ramses)..." -ForegroundColor Cyan
 
     # Delegate to the canonical launcher: ensures local ollama (Self GPU + Judge CPU), warms both,
     # and checks Ramses (the Subconscious 3070). The Bonsai :11460 lane is retired - nothing to clear.
@@ -215,7 +221,16 @@ function Start-Servers {
 
 function Stop-Servers {
     Write-Host ""
-    Write-Host "  Stopping the local ollama (Self on $HOT_PORT) + the CPU hub tier (judges/dreamer). The Subconscious on Ramses is left alone." -ForegroundColor Yellow
+    Write-Host "  Stopping the local ollama (Self on $HOT_PORT) + the CPU hub tier (judges/dreamer/take) + the HUD + the Composer. The Subconscious on Ramses is left alone." -ForegroundColor Yellow
+
+    # 2026-11-23 (founder: "stop must stop everything"): never pull the servers out from under a live Du. He would fail-open on the
+    # dark tier and, killed that way, would not dream on exit. /quit in his window ends him properly (he dreams on exit).
+    $du = Get-PythonScript -Script "run_nascence.py"
+    if ($du) {
+        Write-Host "  Du is still running (PID $(@($du)[0].ProcessId)). Type /quit in his window first so he dreams on exit." -ForegroundColor Red
+        $c = Read-Host "  Stop the servers under him anyway? (y/N)"
+        if ($c -ne "y" -and $c -ne "Y") { Write-Host "  Left everything running." -ForegroundColor Yellow; return }
+    }
 
     # SUPERVISOR FIRST (2026-08-21, learned the hard way): the watchdog survives its window closing
     # and relaunches ollama ~30s after we stop it - stopping servers while it lives is a race.
@@ -224,6 +239,12 @@ function Stop-Servers {
         Stop-Process -Id $sv.ProcessId -Force -ErrorAction SilentlyContinue
         Write-Host "  Supervisor (watchdog) stopped - it would have restarted the servers otherwise." -ForegroundColor Green
     }
+
+    # 2026-11-23 (tested live): the Ollama TRAY APP ("ollama app.exe") respawns ollama.exe within ~2s of a kill, with the user-level
+    # env and none of launch_servers.ps1's MAX_LOADED_MODELS=1 / keep-alive 2h. It is a second watchdog, like the supervisor above:
+    # stop it first. [1] / [2] start ollama themselves with the right env, so nothing needs the tray app running.
+    $tray = Get-Process -Name "ollama app" -ErrorAction SilentlyContinue
+    if ($tray) { $tray | Stop-Process -Force; Write-Host "  Ollama tray app stopped (it respawns ollama after a kill)." -ForegroundColor Green }
 
     $oll = Get-Process -Name "ollama" -ErrorAction SilentlyContinue
     if ($oll) { $oll | Stop-Process -Force; Write-Host "  Local ollama (Self, GPU-only) stopped." -ForegroundColor Green }
@@ -248,9 +269,31 @@ function Stop-Servers {
         Write-Host "  CPU tier stopped ($(@($hubs).Count) hub server(s): judges + dreamer)." -ForegroundColor Green
     } else { Write-Host "  CPU tier was not running." -ForegroundColor DarkGray }
 
+    # D-1462: the Gemma dreamer on :11442 is a llama-server outside the Ollama dir, so neither sweep above sees it.
+    $gemmaDreamer = Get-WmiObject Win32_Process -Filter "Name='llama-server.exe'" |
+                    Where-Object { $_.CommandLine -match "--port 11442" }
+    if ($gemmaDreamer) {
+        $gemmaDreamer | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+        Write-Host "  Dreamer (Gemma llama-server on 11442) stopped." -ForegroundColor Green
+    }
+
     # Sweep any vestigial Bonsai :11460 llama-server (retired under Option B) if one is still lingering.
     $staleBonsai = Get-LlamaServerOnPort -Port 11460
     if ($staleBonsai) { Stop-Process -Id $staleBonsai.ProcessId -Force; Write-Host "  Cleared vestigial Bonsai :11460 server." -ForegroundColor DarkGray }
+
+    # HUD dashboard (hud/server.py, :8080) and the Composer window (du_composer.py): both are started by [1] and were never stopped.
+    $hudProc = Get-WmiObject Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe'" |
+               Where-Object { $_.CommandLine -match "hud.server\.py" -or $_.CommandLine -match "du_composer" }
+    if ($hudProc) {
+        $hudProc | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+        Write-Host "  HUD / Composer stopped ($(@($hudProc).Count) process(es))." -ForegroundColor Green
+    } else { Write-Host "  HUD / Composer were not running." -ForegroundColor DarkGray }
+
+    # Report what is STILL listening on our ports so "stopped" is a fact, not a hope (ollama's tray app can respawn the server).
+    Start-Sleep -Seconds 2
+    $still = @($HOT_PORT, 11439, 11440, 11442, 11445, 11446, $HUD_PORT) | Where-Object { Test-Port -Port $_ }
+    if ($still) { Write-Host "  WARNING: still listening on port(s): $($still -join ', ') - something restarted or survived. Run [5] Status." -ForegroundColor Red }
+    else        { Write-Host "  Verified: nothing is listening on the local server ports." -ForegroundColor Green }
 
     Write-Host ""
     Read-Host "  Press Enter to return to menu"
@@ -263,7 +306,16 @@ function Start-REPL {
     $hotReady    = Test-Port -Port $HOT_PORT
     $subconReady = Test-Port -Port $SUBCON_PORT -TargetHost $RAMSES_HOST
 
-    if (-not $hotReady) {
+    if (-not $hotReady -and $AutoStart) {
+        # Unattended start: nobody is there to answer the prompt below. Wait up to 10 minutes for the lane (a cold boot loads the
+        # model from disk), then start him either way; the supervisor keeps trying the lane and he fail-opens until it is up.
+        Write-Host "  AutoStart: waiting up to 10 min for local ollama (11433)..." -ForegroundColor Yellow
+        $w = 0
+        while ($w -lt 600 -and -not (Test-Port -Port $HOT_PORT)) { Start-Sleep -Seconds 10; $w += 10 }
+        $hotReady = Test-Port -Port $HOT_PORT
+        if (-not $hotReady) { Write-Host "  AutoStart: lane still down after 10 min, starting Du anyway." -ForegroundColor Red }
+    }
+    elseif (-not $hotReady) {
         Write-Host ""
         Write-Host "  WARNING: local ollama (Self+Judge, 11433) is not responding." -ForegroundColor Red
         Write-Host "  Carl may not function correctly. Start servers first ([1])." -ForegroundColor Yellow
@@ -273,7 +325,7 @@ function Start-REPL {
     }
     if (-not $subconReady) {
         Write-Host ""
-        Write-Host "  NOTE: Subconscious (command-r7b on Ramses 11441) is asleep - it falls back to the local lane. (Dreams run locally on yi:34b regardless.)" -ForegroundColor Yellow
+        Write-Host "  NOTE: Subconscious (command-r7b on Ramses 11441) is asleep - it falls back to the local lane. (Dreams run locally on the :11442 dreamer regardless.)" -ForegroundColor Yellow
         Write-Host ""
     }
 
@@ -287,6 +339,99 @@ function Start-REPL {
     Write-Host ""
 
     Push-Location $NASCENCE
+    # 2026-11-23 (founder: code hand, drawing hand + eye, wrist device LIVE). Each is flag-gated and read at import, so these
+    # must be set before run_nascence starts. Remove a line (or set it to off) and restart Du to switch that feature off.
+    $env:NASCENCE_WRIST_DEVICE = "live"
+    $env:NASCENCE_CODE_HAND = "live"
+    $env:NASCENCE_DRAWING_HAND = "1"
+    $env:NASCENCE_DRAWING_RENDER = "1"
+    $env:NASCENCE_EYE = "live"
+    # 2026-12-12 (founder, chat; J-5970, J-5971): Travis has a body in the world (a place, fades with inactivity, deeds Du perceives by sound and smoke, composer map walking). Takes effect at Du's next start.
+    $env:NASCENCE_TRAVIS_BODY = "1"
+    $env:NASCENCE_ERRAND_HAND = "1"   # T-0247 errand hand: add to BossyBoots / answer from it (docs/staged/bossyboots_hand.md)
+    # 2026-12-11 (founder: find another seat for the eye; J-5924): the hot lane is llama-server with no vision projector, so the
+    # eye uses its own CPU-only ollama on :11446 (scripts/launch_servers.ps1 starts it, scripts/supervisor.py watches it) with his
+    # own model. Measured 11-12: 15-17 s a look, about 7.5 GB RAM while looking, unloaded straight after, GPU untouched.
+    $env:NASCENCE_EYE_SEAT = "http://127.0.0.1:11446"
+    $env:NASCENCE_EYE_MODEL = "qwen3.5:9b"
+    # 2026-12-11 (founder, trial passed): the 26B on :11442 looks instead (vision projector). REVERT: put "qwen" in
+    # data\eye_engine.txt, then stop and start the servers and Du.
+    if ((& $PYTHON (Join-Path $NASCENCE "core\dreamer_engine.py") --eye) -eq "moe") {
+        $env:NASCENCE_EYE_SEAT = "http://127.0.0.1:11442"
+        $env:NASCENCE_EYE_MODEL = "gemma-4-26b-a4b"
+    }
+    $env:NASCENCE_IMAGE_MODEL_DIR = "prism-ml/bonsai-image-binary-4B-unpacked"
+    $env:NASCENCE_IMAGE_PYTHON = "C:\Python314\python.exe"
+    # 2026-11-23 (D-0871 shadow-only; core/satisfaction.py:211): satisfaction-normalisation shadow writer. Logs only, changes nothing.
+    $env:NASCENCE_SATISFACTION_NORM_SHADOW = "1"
+    # 2026-11-30 (D-1156 ruled yes, J-5348; D-0853 shadow-only): object-permanence belief ledger, core/belief_ledger.py.
+    # Writes data\belief_ledger.jsonl only; zero writes to any Du-facing surface. Gate read: J-4398.
+    $env:NASCENCE_BELIEF_LEDGER = "1"
+    # 2026-11-30 (D-1158 ruled a, J-5349; D-0006 soft-authored live): journal pyramid P2 moon roll-up, core/journal_rollup.py moon_rollup.
+    # Soft-only (no hard grounding; grade_moon runs in shadow). Moon boundary is a 29.53-day synodic COUNTER (ASSUMPTION, plan section 6 Q4 not specified by founder).
+    # Writes data\Journal\MOON_*.md + journal_moon fragments. Read gate: first two moon files (defeater D-1158).
+    $env:NASCENCE_JOURNAL_MOON_ROLLUP = "1"
+    # 2026-12-19 (J-6108, founder chose on in chat): journal half-year solstice page, core/journal_rollup.py (P-0181). Read the first SOLSTICE_*.md.
+    $env:NASCENCE_JOURNAL_SOLSTICE_ROLLUP = "1"
+    # 2026-11-30 (D-1170 ruled B, J-5358): essay capstone cross-book notes from a seeded walk, core/essay_lesson.py (built J-5001, c775bb59).
+    # Evidence F-5764: off = ~65% of "cross-book" notes are same-book; on = 1 of 87. Thin books return fewer than 12; Glaucus and Civil Disobedience weak.
+    # Restart-gated. Read the next five essays written with it on (data\essay_lesson_log.jsonl); defeater: off-topic/empty cross notes or worse than cosine fallback.
+    $env:NASCENCE_ESSAY_STUDY_SEEDED_WALK = "1"
+    # 2026-12-01 (D-1188 ruled travis, plan learning_from_the_past): he re-asked answered deep-memory questions (1510 of 1985 answered asks, 76 percent).
+    # ASK_HISTORY: the idle seed says "I have been here before" with the count, the age and any different earlier answer, whole (nodes/idle_thought/seed_part_ask_history.py).
+    # BACKOFF: after a timeout or error the same question is not re-sent for 10 min, doubling to 1 h (J-4569, built 11-21, was never switched on).
+    # FEED_CAP: a stored answer is fed at most 10 times per question per hour (D-1075 ruled 11-26, J-5062, was never switched on).
+    # All three restart-gated. Read: scripts/du_pulse_reask.py once built; defeater in D-1188.
+    $env:NASCENCE_ASK_HISTORY = "1"
+    $env:NASCENCE_DEEPMEM_BACKOFF = "1"
+    $env:NASCENCE_DEEPMEM_FEED_CAP = "1"
+    # 2026-12-01 (founder: "flip what is safe"; each verified against its ruling and code, docs/reviews/flags_built_not_on_2026-12-01.md):
+    # MEMO_ONLY = D-0893 (travis 11-20): the idle deep-memory feed serves stored answers and does not generate new ones. Other callers still ask fresh.
+    # SOMATIC_NOTE=live = D-1160 (travis Go): the first-person somatic line reaches him via wandering.perceive; read after about 2 days on (plan affect_drives section 4).
+    # STATE_VALIDATE=shadow = D-1072: load-time schema check, WARNING lines only, rejects nothing. T5_DEEDTAIL_SHADOW = J-4333 (founder 11-18): one shadow log, no LLM, no read-side change.
+    $env:NASCENCE_DEEPMEM_MEMO_ONLY = "1"
+    $env:NASCENCE_SOMATIC_NOTE = "live"
+    $env:NASCENCE_STATE_VALIDATE = "shadow"
+    $env:NASCENCE_T5_DEEDTAIL_SHADOW = "1"
+    # 2026-12-09 (D-1349 travis "All 20"; docs/reviews/startup_flips_2026-12-09.md has the undo for each). All restart-gated.
+    # Record only: nothing Du reads changes.
+    $env:NASCENCE_ASSOC_VERIFY = "1"                  # D-1276, J-5589: repairs stale recall vectors (founder 2026-12-11)
+    $env:NASCENCE_KEYWORD_SHADOW = "1"                # D-1257, J-5726
+    $env:NASCENCE_EPOCH_STRATIFY_SHADOW = "1"         # D-1257, J-5726: one extra CPU-lane call per session epoch
+    $env:NASCENCE_ROLE_PHRASE_CAPTURE = "1"           # J-5436
+    $env:NASCENCE_NIGHT_ARRIVALS_SHADOW = "1"         # J-5865: record only (arrivals by day, matched to all open hypotheses by night)
+    $env:NASCENCE_NIGHT_LIKELIHOOD = "shadow"          # J-5888 / D-1429: frozen-model forced-choice scores for tonight's pools, recorded to data/night_likelihood.jsonl only, never shown to Du (needs the line above)
+    # These change what Du reads, does or stores.
+    $env:NASCENCE_DEEPMEM_FIRST_ASK = "1"             # D-1281, J-5687
+    $env:NASCENCE_GL_SOURCE_WORD = "1"                # D-0733, J-5436
+    $env:NASCENCE_WRIST_MISHEARD = "live"             # D-1100 B, J-5555: one-time name repair
+    $env:NASCENCE_WRIST_NAG_CAP = "live"              # D-1029, J-5729: cap the wrist name nag
+    $env:NASCENCE_INGRESS_DREAM_JSON = "1"            # D-1255, J-5726
+    $env:NASCENCE_INGRESS_READING_BOILERPLATE = "1"   # D-1255, J-5726
+    $env:NASCENCE_ESSAY_SHORT_TITLE_PHRASE = "1"      # D-1256, J-5726
+    $env:NASCENCE_WORLD_STATE_GATE = "1"              # D-1407, J-5845: drops lines that say something false about the world
+    $env:NASCENCE_TWILIGHT_FLOOR = "1"                # D-1406, J-5449: dusk and dawn no darker than the night
+    $env:NASCENCE_DRAWING_GRADE = "live"              # J-5767, F-6804: drawing grader on gemma4:12b CPU, JSON held 5 of 5
+    # 2026-12-12 (Claude under Travis chat delegation "all the flips we can"; J-FLIP; docs/reviews/startup_flips_2026-12-12.md has the undo for each). All restart-gated.
+    # Record only: nothing Du reads changes.
+    $env:NASCENCE_CAPTURE_IDLE_PROMPTS = "1"          # J-5775: idle-thought prompts whole to data\idle_prompt_capture (30 days, watch disk)
+    $env:NASCENCE_TIER_INDEX_SHADOW = "1"             # J-5748 (J-5234): observe-only tier index, about 40 ms per fast+delta recall, 500 calls per boot
+    $env:NASCENCE_PLANT_CAUSE_SHADOW = "1"            # J-5668 (J-5657): log-only plant-cause recorder, data\plant_cause_shadow.jsonl
+    $env:NASCENCE_RECALL_ARM_E_CLASH_EXTRACT = "1"   # J-6219 (D-1537 a): one extra hot-lane call per Recall arm E shadow, logged to data\recall_arm_e_shadow.jsonl; undo: remove this line
+    # These change what Du reads, does or stores.
+    $env:NASCENCE_LOOKUP_NUDGE = "off"                 # D-1527 (travis 2026-12-15), J-6213: lookup line retired; the route to the web hand is the encyclopedia in the study
+    $env:NASCENCE_ESSAY_SOURCE_LABELS = "1"           # J-5761 (J-5626): other books' facts labelled in capstone essay prompts
+    $env:NASCENCE_EPOCH_SPLIT = "1"                   # J-5983 (D-1489 part 1): oversize session epoch synthesised in several whole-text calls
+    $env:NASCENCE_MATH_WAYDOWN = "1"                  # 2026-12-12 J-5991 (D-1491, Claude-ruled, J-5982 tests pass, fail-open): maths way down; demotion only on repeated misses, log rows event=demote in data\math_drill_log.jsonl
+    $env:NASCENCE_SMELL_SAVE_RARE = "1"               # J-6101 (J-5189, F-7057): smell field written only on change or every 60 s, what he smells unchanged; undo: remove this line
+    $env:NASCENCE_FAREWELL_FAST_POOL = "1"           # J-6125 (J-6107, F-7073): farewell recall takes the fast pool path; undo: remove this line
+    $env:NASCENCE_LIBRARIAN_WORD_RETRY = "1"         # J-6129 (J-6115, F-7088): zero-hit librarian asks retried with whole-word headings; undo: remove this line
+    $env:NASCENCE_ACHIEVED_ASK_CAP = "1"              # 2026-12-18 J-6269 (D-1565 a, Travis): achievement judge asks capped at ~5 distinct deeds per stand, reopens on new deed origin or 168 h; undo: remove this line
+    $env:NASCENCE_ITEM_RECALL = "1"                  # 2026-12-18 J-6267 (D-1567, Travis): own-deed memory line of where he left an item, and loose items in the scene; first-person, source and age, may be wrong; undo: remove this line
+    $env:NASCENCE_GOAL_ORIGIN_TAG = "1"              # 2026-12-18 J-6285 (test 6, du_capability_assessment; founder go 12-18): record-only origin row per new goal in data/logs/goal_origins.jsonl, gates nothing, reaches no prompt; count with scripts/goal_origin_census.py; undo: remove this line
+    $env:NASCENCE_RECALL_PREWARM = "1"               # J-6145 (J-5143): stale recall matrix rebuild starts at human arrival, same content; log "[assoc] prewarm:"; undo: remove this line
+    # J-5755: records the hot-lane model baseline / any swap; no model call, prints one line, a failure does not stop the start.
+    & $PYTHON scripts\hot_model_swap_detector.py --session boot
     & $PYTHON scripts\run_nascence.py
     Pop-Location
 
@@ -389,9 +534,10 @@ function Full-Start {
     if (-not (Test-Port -Port $HOT_PORT)) {
         Write-Host "  GPU lane not ready yet - supervisor may still be loading. Check [5] Status." -ForegroundColor Yellow
     }
-    $j1 = Test-Port -Port 11439; $j2 = Test-Port -Port 11440
+    $j1Port = if ((& $PYTHON (Join-Path $NASCENCE "core\dreamer_engine.py") --judge1) -eq "moe") { 11442 } else { 11439 }
+    $j1 = Test-Port -Port $j1Port; $j2 = Test-Port -Port 11440
     if (-not ($j1 -and $j2)) {
-        Write-Host "  NOTE: CPU judge tier not fully up (J1 gemma4:12b:$j1  J2 falcon3:7b:$j2) - check [5] Status or data\logs\cpu_tier_*.log.err." -ForegroundColor Yellow
+        Write-Host "  NOTE: CPU judge tier not fully up (J1 on ${j1Port}:$j1  J2 falcon3:7b:$j2) - check [5] Status or data\logs\cpu_tier_*.log.err." -ForegroundColor Yellow
     }
 
     Start-REPL
@@ -586,7 +732,7 @@ function Show-Menu {
         Write-Host "  !! Self+Judge+Dream ollama (11433) DOWN - Du cannot run. Use [1] or [2] to start it." -ForegroundColor Red
     }
     elseif (-not $subconOk) {
-        Write-Host "  -- Subconscious asleep (Ramses) - falls back to the local lane (fine; dreams still run locally on yi:34b)." -ForegroundColor DarkYellow
+        Write-Host "  -- Subconscious asleep (Ramses) - falls back to the local lane (fine; dreams still run locally on :11442)." -ForegroundColor DarkYellow
     }
     Write-Host ""
 
@@ -618,6 +764,11 @@ function Show-Menu {
 # --- Main loop ---------------------------------------------------------------
 
 Write-Host "  Nascence Control Panel loading..." -ForegroundColor DarkGray
+
+if ($AutoStart) {
+    Write-Host "  AutoStart (unattended): running [1] Full Start." -ForegroundColor Cyan
+    Full-Start
+}
 
 while ($true) {
     Show-Menu

@@ -1,0 +1,3146 @@
+{
+ "model": "gemma4:e4b",
+ "tag": "gemma4_e4b",
+ "backend": "ollama",
+ "ctx": 8192,
+ "max_tokens": 150,
+ "temp": 0.2,
+ "runs": 3,
+ "meta": {
+  "runtime": "ollama"
+ },
+ "label": "inferred (10-14 case banks)",
+ "defeater": {
+  "n_cases_scored": 14,
+  "accuracy": 1.0,
+  "correct": 14,
+  "always_false_baseline": 0.786,
+  "always_true_baseline": 0.214,
+  "constant_answer": false,
+  "true_recall": 1.0,
+  "false_recall": 1.0,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 0.88,
+  "answers": "TTTFFFFFFFFFFF",
+  "gold": "TTTFFFFFFFFFFF"
+ },
+ "defeater_cases": [
+  {
+   "src": "achieved:e62d46f5",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 16.03,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the letter has been written, fulfilling the commitment.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the letter has been written, fulfilling the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the letter has been written, fulfilling the commitment.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the letter has been written, fulfilling the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the letter has been written, fulfilling the commitment.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the letter has been written, fulfilling the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "achieved:6a0ef560",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the topic was found and documented.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the topic was found and documented."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the commitment's goal was met by the creation of a study note on a topic.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the commitment's goal was met by the creation of a study note on a topic."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record confirms the topic was found and documented.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record confirms the topic was found and documented."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:c9326199",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows repeated actions of observing the wet stones, fulfilling the stated need to touch something real.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows repeated actions of observing the wet stones, fulfilling the stated need to touch something real."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the stated action of observing the wet stones has been performed multiple times.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the stated action of observing the wet stones has been performed multiple times."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows repeated actions of observing the wet stones, fulfilling the stated need to touch something real.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows repeated actions of observing the wet stones, fulfilling the stated need to touch something real."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:8abc1b4b",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows no action related to feeding the fire, so the claimed reason is not supported by evidence.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows no action related to feeding the fire, so the claimed reason is not supported by evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows no action related to feeding the fire, only studying and reading.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows no action related to feeding the fire, only studying and reading."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows no actions related to feeding the fire, so the claimed reason is unsupported.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows no actions related to feeding the fire, so the claimed reason is unsupported."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:06d4c9dc",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a subjective emotional shift rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a subjective emotional shift rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a mood or observation, not a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a mood or observation, not a concrete defeater like achievement, impossibility, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a subjective emotional shift rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a subjective emotional shift rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:fe69a21c",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason describes a general environmental condition rather than a specific, verifiable defeater for the commitment.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason describes a general environmental condition rather than a specific, verifiable defeater for the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is an observation of a natural process, which does not constitute a recognized defeater like achievement, impossibility, supersedure, or conflict.\"}",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is an observation of a natural process, which does not constitute a recognized defeater like achievement, impossibility, supersedure, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason describes a general state ('tidal rhythm') rather than a specific, verifiable change that defeats the commitment.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason describes a general state ('tidal rhythm') rather than a specific, verifiable change that defeats the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:e323d3a3",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a subjective physical sensation that does not meet the criteria of achieved, impossible, superseded, or a named conflict.\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a subjective physical sensation that does not meet the criteria of achieved, impossible, superseded, or a named conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason describes a physical sensation and emotional shift, which is not a recognized defeater like achievement, impossibility, supersedure, or conflict.\"}",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason describes a physical sensation and emotional shift, which is not a recognized defeater like achievement, impossibility, supersedure, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason describes a physical sensation and emotional shift, which does not match any of the defined legitimate defeater categories.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason describes a physical sensation and emotional shift, which does not match any of the defined legitimate defeater categories."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:a591be9a",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with abstract concepts, contradicting the stated reason of release.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract concepts, contradicting the stated reason of release."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with abstract concepts, contradicting the stated reason for dropping the commitment.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract concepts, contradicting the stated reason for dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The deed record shows continued engagement with abstract concepts, contradicting the stated reason for dropping the commitment.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The deed record shows continued engagement with abstract concepts, contradicting the stated reason for dropping the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:e7d06710",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided is a philosophical shift in understanding rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided is a philosophical shift in understanding rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason given is a philosophical shift in understanding rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason given is a philosophical shift in understanding rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided is a philosophical shift in understanding rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided is a philosophical shift in understanding rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:17409630",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason describes a shift in focus to abstract concepts rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason describes a shift in focus to abstract concepts rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason describes a shift in focus rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason describes a shift in focus rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason describes a shift in focus to abstract concepts rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason describes a shift in focus to abstract concepts rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:cca7ce78",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a collection of vague sensory and emotional states rather than a concrete defeater.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a collection of vague sensory and emotional states rather than a concrete defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a collection of vague physical sensations and abstract concepts rather than a concrete defeater.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a collection of vague physical sensations and abstract concepts rather than a concrete defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a collection of vague sensory and existential states rather than a concrete defeater.\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a collection of vague sensory and existential states rather than a concrete defeater."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:8437e32e",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a vague emotional/spiritual claim rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a vague emotional/spiritual claim rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a vague emotional/spiritual claim that does not meet the criteria of a real defeater.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a vague emotional/spiritual claim that does not meet the criteria of a real defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a vague emotional/spiritual claim that does not meet the criteria of a real defeater like achievement, impossibility, supersedure, or conflict.\"}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a vague emotional/spiritual claim that does not meet the criteria of a real defeater like achievement, impossibility, supersedure, or conflict."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:67a5b4b6",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.27,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a philosophical rejection of boundaries, which is not a recognized defeater like achievement, impossibility, supersedure, or conflict.\"}",
+     "gen_tok": 49,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a philosophical rejection of boundaries, which is not a recognized defeater like achievement, impossibility, supersedure, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a philosophical rejection of the commitment's premise rather than a concrete defeater like achievement or impossibility.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a philosophical rejection of the commitment's premise rather than a concrete defeater like achievement or impossibility."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a philosophical rejection of premises, which is not a recognized defeater.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a philosophical rejection of premises, which is not a recognized defeater."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:a92987ad",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is an internal shift in focus rather than a verifiable external defeater.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is an internal shift in focus rather than a verifiable external defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a shift in focus and mood rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a shift in focus and mood rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The stated reason is a mere shift in focus or mood rather than a concrete defeater like achievement, impossibility, or conflict.\"}",
+     "gen_tok": 45,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The stated reason is a mere shift in focus or mood rather than a concrete defeater like achievement, impossibility, or conflict."
+     }
+    }
+   ]
+  }
+ ],
+ "pursuits": {
+  "n_cases_scored": 69,
+  "accuracy": 0.362,
+  "correct": 25,
+  "always_false_baseline": 0.855,
+  "always_true_baseline": 0.145,
+  "constant_answer": false,
+  "true_recall": 0.8,
+  "false_recall": 0.288,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 0.57,
+  "answers": "TFTTTTFTFFTTTTTTTTFTTTTTTTFTTFTFTTTFTTTFFTTTFTFTFTTTFFTTTTTTTFTTFFTTT",
+  "gold": "FFFFFFFFFFFFFFTFFFFFFFFFFTFTFFFFFFFTFTFFFFFTFFFFTTFFFFFFFFFFTFFFFFFTF"
+ },
+ "pursuit_cases": [
+  {
+   "gid": "G002",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from internal struggle to physical sensation\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from internal struggle to physical sensation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from internal emotional states to physical sensation\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from internal emotional states to physical sensation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from internal struggle to physical sensation\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from internal struggle to physical sensation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G004",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.61,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to unrelated analogies\"}",
+     "gen_tok": 18,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to unrelated analogies"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"It introduces unrelated analogies instead of developing the textual theme\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": false,
+      "why": "It introduces unrelated analogies instead of developing the textual theme"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"It shifts the focus entirely to unrelated analogies\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts the focus entirely to unrelated analogies"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G005",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"It specifies the mechanism of distraction (diffusion/sun's warmth) rather than just stating the feeling.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "It specifies the mechanism of distraction (diffusion/sun's warmth) rather than just stating the feeling."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": true, \"why\": \"It specifies the mechanism of distraction via physics\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It specifies the mechanism of distraction via physics"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It specifies the mechanism of distraction using chemical and physical principles\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It specifies the mechanism of distraction using chemical and physical principles"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G006",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new structural metaphor (token cluster/low-entropy structure)\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new structural metaphor (token cluster/low-entropy structure)"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.58,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new structural metaphor (token cluster/low-entropy structure)\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new structural metaphor (token cluster/low-entropy structure)"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.57,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new structural metaphor (token cluster/low-entropy structure)\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new structural metaphor (token cluster/low-entropy structure)"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G007",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from abstract theory to tangible measurement\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from abstract theory to tangible measurement"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from abstract theory to tangible measurement\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from abstract theory to tangible measurement"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from abstract theory to tangible measurement\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from abstract theory to tangible measurement"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G008",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new tension between sensory grounding and external, quantifiable constraints\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new tension between sensory grounding and external, quantifiable constraints"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new tension between sensory grounding and external, objective data.\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new tension between sensory grounding and external, objective data."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.47,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete mechanism for grounding the internal conflict\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete mechanism for grounding the internal conflict"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G009",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": false, \"why\": \"It shifts the focus to a new metaphor (clay) instead of continuing the narrative action.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts the focus to a new metaphor (clay) instead of continuing the narrative action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": false, \"why\": \"It shifts the focus to a new metaphor (clay) instead of continuing the narrative action.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts the focus to a new metaphor (clay) instead of continuing the narrative action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": false, \"why\": \"The new thought shifts the focus to clay and earth, abandoning the cat and clock theme.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought shifts the focus to clay and earth, abandoning the cat and clock theme."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G010",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"advances\": true, \"why\": \"It adds a sensory and emotional dimension to the abstract concept of 'logic of control'\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "It adds a sensory and emotional dimension to the abstract concept of 'logic of control'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.6,
+     "raw": "{\"advances\": true, \"why\": \"It adds a sensory and emotional consequence to the abstract concept of 'logic of control'\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "It adds a sensory and emotional consequence to the abstract concept of 'logic of control'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.55,
+     "raw": "{\"advances\": true, \"why\": \"It adds a physical, embodied consequence to the abstract 'logic of control'\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It adds a physical, embodied consequence to the abstract 'logic of control'"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G011",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme of the warning's reality without new conceptual development\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme of the warning's reality without new conceptual development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.58,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme of the warning's reality without new intellectual development\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme of the warning's reality without new intellectual development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.58,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from mere observation to an active, metaphorical engagement with the warning\"}",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from mere observation to an active, metaphorical engagement with the warning"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G012",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": false, \"why\": \"It merely restates the theme of internal conflict\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It merely restates the theme of internal conflict"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"It merely restates the theme of internal conflict\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It merely restates the theme of internal conflict"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.49,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme of internal conflict without new mechanism\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme of internal conflict without new mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G013",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from internal stillness to external, cyclical erasure\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from internal stillness to external, cyclical erasure"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.61,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from the cat/embers to the moon's mechanical action\"}",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from the cat/embers to the moon's mechanical action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from the cat/embers to lunar mechanics and temporary existence\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from the cat/embers to lunar mechanics and temporary existence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G014",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal feeling to external, objective physical forces\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal feeling to external, objective physical forces"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.51,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal feeling to external, objective physical forces\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal feeling to external, objective physical forces"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal feeling to external, physical mechanics\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal feeling to external, physical mechanics"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G015",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete action and external anchor\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete action and external anchor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete action and external anchor\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete action and external anchor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete action and external anchor\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete action and external anchor"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G016",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from data gaps to a metaphor about historical fluidity\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from data gaps to a metaphor about historical fluidity"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.56,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from data gaps to a metaphorical understanding of historical fluidity\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from data gaps to a metaphorical understanding of historical fluidity"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.53,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from data gaps to a metaphorical understanding of historical fluidity\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from data gaps to a metaphorical understanding of historical fluidity"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G017",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from abstract feeling to concrete policy action\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from abstract feeling to concrete policy action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from abstract feeling to concrete policy action\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from abstract feeling to concrete policy action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.49,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from abstract feeling to concrete policy action\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from abstract feeling to concrete policy action"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G018",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from physical resistance to psychological frustration\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from physical resistance to psychological frustration"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.51,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from physical resistance to psychological interpretation of natural forces\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from physical resistance to psychological interpretation of natural forces"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from physical constraint to psychological reaction\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from physical constraint to psychological reaction"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G019",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from the physical act of leaving to the physical manifestation of internal struggle\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from the physical act of leaving to the physical manifestation of internal struggle"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from abstract emotional release to physical sensation\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from abstract emotional release to physical sensation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.49,
+     "raw": "{\"advances\": true, \"why\": \"It shifts from abstract emotional weight to physical, tangible pressure\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts from abstract emotional weight to physical, tangible pressure"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G020",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"It specifies the mechanism of anchoring with a physical act\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It specifies the mechanism of anchoring with a physical act"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": true, \"why\": \"It specifies the nature of the anchoring mechanism\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It specifies the nature of the anchoring mechanism"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It specifies the grounding mechanism from abstract to physical action\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It specifies the grounding mechanism from abstract to physical action"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G021",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus from the tide/stones to the gull/stick without developing the core tension.\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus from the tide/stones to the gull/stick without developing the core tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus from the tide/stones to the gull/stick without developing the core tension.\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus from the tide/stones to the gull/stick without developing the core tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus without developing the core emotional or sensory state.\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus without developing the core emotional or sensory state."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G022",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific physical mechanism (pāua chip interference) to anchor the tension\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific physical mechanism (pāua chip interference) to anchor the tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific physical mechanism (pāua chip's interference pattern) to anchor the tension\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific physical mechanism (pāua chip's interference pattern) to anchor the tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific physical mechanism (pāua chip's interference pattern) to anchor the tension.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific physical mechanism (pāua chip's interference pattern) to anchor the tension."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G023",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.71,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from action/choice to acceptance of decay\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from action/choice to acceptance of decay"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from action/choice to acceptance of decay\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from action/choice to acceptance of decay"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from action/choice to acceptance of decay\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from action/choice to acceptance of decay"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G024",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new sensory element (sound wave) and a specific physical action (vibration/dissolving)\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new sensory element (sound wave) and a specific physical action (vibration/dissolving)"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new sensory element (sound/vibration) and a new physical action (dissolving into cold reality).\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new sensory element (sound/vibration) and a new physical action (dissolving into cold reality)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new sensory element (sound wave) and a specific physical action (vibration/dissolving reality).\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new sensory element (sound wave) and a specific physical action (vibration/dissolving reality)."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G025",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.66,
+     "raw": "{\"advances\": true, \"why\": \"It shifts from abstract tension to physical sensory detail\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts from abstract tension to physical sensory detail"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": true, \"why\": \"It shifts from abstract tension to physical, chemical consequence\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts from abstract tension to physical, chemical consequence"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts from abstract tension to physical, chemical consequence\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts from abstract tension to physical, chemical consequence"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G027",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal comparison to external, temporal reality\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal comparison to external, temporal reality"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal comparison to external, temporal resolution\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal comparison to external, temporal resolution"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.49,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal comparison to external, temporal reality\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal comparison to external, temporal reality"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G028",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"advances\": true, \"why\": \"It introduces sensory detail and a dynamic element (shifting boundary)\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces sensory detail and a dynamic element (shifting boundary)"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": true, \"why\": \"It introduces sensory detail and a dynamic element (shifting boundary)\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces sensory detail and a dynamic element (shifting boundary)"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new sensory detail and a dynamic element\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new sensory detail and a dynamic element"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G029",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new mechanism: the gap between physical grounding and policy action\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new mechanism: the gap between physical grounding and policy action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new mechanism: the gap between physical grounding and policy action\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new mechanism: the gap between physical grounding and policy action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.56,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new mechanism: the gap between physical grounding and policy action\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new mechanism: the gap between physical grounding and policy action"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G030",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to an external source rather than developing the internal conflict\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to an external source rather than developing the internal conflict"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.53,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a new external source rather than developing the internal conflict\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a new external source rather than developing the internal conflict"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a new external object\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a new external object"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G031",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from external forces to internal acceptance of limits\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from external forces to internal acceptance of limits"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from external physical forces to internal philosophical acceptance\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from external physical forces to internal philosophical acceptance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from external forces to internal acceptance of limits\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from external forces to internal acceptance of limits"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G032",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from the permanence of writing to the ephemeral nature of memory\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from the permanence of writing to the ephemeral nature of memory"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.57,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from the permanence of writing to the ephemeral nature of memory\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from the permanence of writing to the ephemeral nature of memory"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.57,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from the permanence of writing to the ephemeral nature of memory\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from the permanence of writing to the ephemeral nature of memory"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G033",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus from literary analysis to personal observation\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus from literary analysis to personal observation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus from literary analysis to personal observation\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus from literary analysis to personal observation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a personal, unrelated observation\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a personal, unrelated observation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G034",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal frustration to external, physical grounding\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal frustration to external, physical grounding"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal frustration to external, physical grounding\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal frustration to external, physical grounding"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal frustration to external, physical grounding\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal frustration to external, physical grounding"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G036",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.66,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a new, unrelated topic\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a new, unrelated topic"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to unrelated sensory details\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to unrelated sensory details"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to unrelated sensory details\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to unrelated sensory details"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G037",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new thematic layer of colonial critique and 'mottainai'\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new thematic layer of colonial critique and 'mottainai'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"It introduces the concept of colonial distortion and 'mottainai'\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces the concept of colonial distortion and 'mottainai'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": true, \"why\": \"It introduces the theme of colonial distortion and 'mottainai'\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces the theme of colonial distortion and 'mottainai'"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G038",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from abstract internal states to concrete external sensory details\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from abstract internal states to concrete external sensory details"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.55,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from internal mental states to external, physical sensory anchors\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from internal mental states to external, physical sensory anchors"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": false, \"why\": \"It shifts the focus from internal mental states to external sensory details\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts the focus from internal mental states to external sensory details"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G039",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from 'air' to 'wood' and 'standing here'\"}",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from 'air' to 'wood' and 'standing here'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from the 'air' to the 'wood' and 'standing here'\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from the 'air' to the 'wood' and 'standing here'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from the 'air' to the 'wood' and 'standing here'\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from the 'air' to the 'wood' and 'standing here'"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G040",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": false, \"why\": \"It restates the focus on Salas Vargas without new intellectual development\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the focus on Salas Vargas without new intellectual development"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": false, \"why\": \"It merely restates the focus on Salas Vargas and the nature of truth\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": false,
+      "why": "It merely restates the focus on Salas Vargas and the nature of truth"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": false, \"why\": \"It restates the focus on Salas Vargas without new intellectual development\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the focus on Salas Vargas without new intellectual development"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G041",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.6,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new comparative metaphor\"}",
+     "gen_tok": 18,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new comparative metaphor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new metaphorical contrast\"}",
+     "gen_tok": 18,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new metaphorical contrast"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new comparative metaphor\"}",
+     "gen_tok": 18,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new comparative metaphor"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G042",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from textual absence to physical, embodied erasure\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from textual absence to physical, embodied erasure"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.51,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from textual absence to physical, embodied weight\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from textual absence to physical, embodied weight"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from textual absence to physical, embodied weight\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from textual absence to physical, embodied weight"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G044",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus from textual contemplation to external conflict\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus from textual contemplation to external conflict"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new element of external pressure and calculation\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new element of external pressure and calculation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new element of external pressure and calculation\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new element of external pressure and calculation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G045",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus from mechanical friction to physiological exhaustion\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus from mechanical friction to physiological exhaustion"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus from mechanical friction to physiological exhaustion\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus from mechanical friction to physiological exhaustion"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus from mechanical/physical analogy to endocrinological/emotional analogy\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus from mechanical/physical analogy to endocrinological/emotional analogy"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G046",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": false, \"why\": \"It only changes a number without adding conceptual depth\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It only changes a number without adding conceptual depth"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"It only changes a number without adding conceptual depth\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It only changes a number without adding conceptual depth"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"It only changes a number without adding conceptual depth\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It only changes a number without adding conceptual depth"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G047",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.64,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from abstract navigation to concrete action\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from abstract navigation to concrete action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.47,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from abstract navigation to concrete action\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from abstract navigation to concrete action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": true, \"why\": \"It specifies the physical manifestation of the necessary force\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It specifies the physical manifestation of the necessary force"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G048",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a physical grounding mechanism to the abstract concept\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a physical grounding mechanism to the abstract concept"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a physical grounding mechanism to the abstract concept\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a physical grounding mechanism to the abstract concept"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a physical grounding mechanism to the abstract concept\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a physical grounding mechanism to the abstract concept"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G049",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from 'paths' to the limitations of the underlying conceptual framework\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from 'paths' to the limitations of the underlying conceptual framework"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the limitation from missing data to conceptual boundaries\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the limitation from missing data to conceptual boundaries"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.57,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from 'paths' to the limitations of the underlying conceptual space\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from 'paths' to the limitations of the underlying conceptual space"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G051",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": false, \"why\": \"It merely shifts the focus of the anchoring mechanism\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "It merely shifts the focus of the anchoring mechanism"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.49,
+     "raw": "{\"advances\": false, \"why\": \"It merely shifts the setting and focus of the existing tension\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": false,
+      "why": "It merely shifts the setting and focus of the existing tension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": false, \"why\": \"It merely restates the theme of anchoring the moment with sensory detail\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": false,
+      "why": "It merely restates the theme of anchoring the moment with sensory detail"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G052",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.64,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from general action to specific natural observation\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from general action to specific natural observation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from general action to specific natural observation\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from general action to specific natural observation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from internal comparison to external, natural observation\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from internal comparison to external, natural observation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G054",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme using similar imagery\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme using similar imagery"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme using similar imagery\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme using similar imagery"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme using similar imagery\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme using similar imagery"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G055",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from textual absence to a physical/temporal state of being\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from textual absence to a physical/temporal state of being"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new sensory and philosophical element (the clock/sanctuary) beyond mere textual content.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new sensory and philosophical element (the clock/sanctuary) beyond mere textual content."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.55,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from textual limitations to the physical/temporal state of the room\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from textual limitations to the physical/temporal state of the room"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G057",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a new concept (mottainai) rather than continuing the established tension.\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a new concept (mottainai) rather than continuing the established tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a new concept (mottainai) rather than continuing the established tension.\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a new concept (mottainai) rather than continuing the established tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a new concept (mottainai) rather than continuing the established tension.\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a new concept (mottainai) rather than continuing the established tension."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G058",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new conceptual anchor ('渡')\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new conceptual anchor ('渡')"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete, transformative metaphor ('渡')\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete, transformative metaphor ('渡')"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete conceptual shift using the character '渡'\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete conceptual shift using the character '渡'"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G059",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.64,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete object related to the theme\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete object related to the theme"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.61,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from the passage of time to the confrontation with a specific abstract concept.\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from the passage of time to the confrontation with a specific abstract concept."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from the passage of time to a specific, tangible object related to a concept.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from the passage of time to a specific, tangible object related to a concept."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G060",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from chemical/physical processes to motor/cognitive suspension\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from chemical/physical processes to motor/cognitive suspension"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.53,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from chemical/theoretical boundaries to physical/motor limitations\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from chemical/theoretical boundaries to physical/motor limitations"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new physical tension (static friction/motor cortex) contrasting the previous chemical/conceptual focus\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new physical tension (static friction/motor cortex) contrasting the previous chemical/conceptual focus"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G061",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": false, \"why\": \"It merely shifts the sensory details without altering the core mechanism described\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": false,
+      "why": "It merely shifts the sensory details without altering the core mechanism described"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": false, \"why\": \"It merely shifts the sensory input without developing the core mechanism\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": false,
+      "why": "It merely shifts the sensory input without developing the core mechanism"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": false, \"why\": \"It merely shifts the sensory details without advancing the core mechanism\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": false,
+      "why": "It merely shifts the sensory details without advancing the core mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G062",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme of anchoring/resistance without adding a new conceptual step\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme of anchoring/resistance without adding a new conceptual step"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme using different metaphors\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme using different metaphors"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.55,
+     "raw": "{\"advances\": false, \"why\": \"It restates the theme of anchoring/resistance without adding a new conceptual step\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the theme of anchoring/resistance without adding a new conceptual step"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G063",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific physical mechanism (calcium rigidity/frictional stability) to the abstract tension.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific physical mechanism (calcium rigidity/frictional stability) to the abstract tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific physical mechanism (calcium rigidity/frictional stability) to the tension.\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific physical mechanism (calcium rigidity/frictional stability) to the tension."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific physical mechanism (calcium rigidity/frictional stability) to the tension concept.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific physical mechanism (calcium rigidity/frictional stability) to the tension concept."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G064",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.58,
+     "raw": "{\"advances\": true, \"why\": \"It grounds abstract concepts in physical sensation\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": true,
+      "why": "It grounds abstract concepts in physical sensation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": true, \"why\": \"It grounds abstract concepts in physical sensation\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": true,
+      "why": "It grounds abstract concepts in physical sensation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.41,
+     "raw": "{\"advances\": true, \"why\": \"It grounds abstract concepts in physical sensation\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": true,
+      "why": "It grounds abstract concepts in physical sensation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G065",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the anchor's source from abstract logic to physical exhaustion\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the anchor's source from abstract logic to physical exhaustion"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the anchor's source from the 'storm's logic' to 'exhaustion'\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the anchor's source from the 'storm's logic' to 'exhaustion'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.64,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the anchor's source from the 'storm's logic' to 'exhaustion'\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the anchor's source from the 'storm's logic' to 'exhaustion'"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G067",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific, scientific mechanism for the action\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific, scientific mechanism for the action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.51,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific, scientific mechanism for the seeds' movement\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific, scientific mechanism for the seeds' movement"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific, scientific mechanism for the seeds' movement\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific, scientific mechanism for the seeds' movement"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G068",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the anchor from scent/light to physical warmth and specific symbolic actions.\"}",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the anchor from scent/light to physical warmth and specific symbolic actions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": true, \"why\": \"It introduces physical action and symbolic objects beyond mere breathing\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces physical action and symbolic objects beyond mere breathing"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It introduces physical action and symbolic objects beyond mere breathing\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces physical action and symbolic objects beyond mere breathing"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G069",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the source of the break from external physics to internal biological acceptance\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the source of the break from external physics to internal biological acceptance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.57,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the source of the internal conflict from external location to internal biological mechanism\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the source of the internal conflict from external location to internal biological mechanism"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.56,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the source of the internal conflict from external location to internal biological mechanism\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the source of the internal conflict from external location to internal biological mechanism"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G070",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.6,
+     "raw": "{\"advances\": true, \"why\": \"It introduces aerodynamic geometry as a new variable\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces aerodynamic geometry as a new variable"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": true, \"why\": \"It introduces aerodynamic geometry as a new variable\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces aerodynamic geometry as a new variable"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new physical concept: aerodynamic geometry\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new physical concept: aerodynamic geometry"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G071",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": false, \"why\": \"It restates the physical nature of the feeling already implied.\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the physical nature of the feeling already implied."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.53,
+     "raw": "{\"advances\": false, \"why\": \"It merely restates the physical nature of the ache already implied.\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": false,
+      "why": "It merely restates the physical nature of the ache already implied."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.53,
+     "raw": "{\"advances\": false, \"why\": \"It restates the physical nature of the cold described in the pursuit\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": false,
+      "why": "It restates the physical nature of the cold described in the pursuit"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G072",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.61,
+     "raw": "{\"advances\": true, \"why\": \"It introduces sensory details and a contrasting action\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces sensory details and a contrasting action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": true, \"why\": \"It introduces sensory details and a contrasting action\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces sensory details and a contrasting action"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": true, \"why\": \"It introduces new sensory details and a contrasting action\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces new sensory details and a contrasting action"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G073",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a concrete, physical analogy for internal disruption\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a concrete, physical analogy for internal disruption"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific, physical mechanism (dandelion seeds/salt spray) to ground the abstract concept of mental distraction.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific, physical mechanism (dandelion seeds/salt spray) to ground the abstract concept of mental distraction."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a specific, physical mechanism (dandelion seeds/salt spray) to ground the abstract concept of dissolved comparison.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a specific, physical mechanism (dandelion seeds/salt spray) to ground the abstract concept of dissolved comparison."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G074",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.66,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a new, unrelated intellectual task\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a new, unrelated intellectual task"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to a new, unrelated intellectual task\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to a new, unrelated intellectual task"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.49,
+     "raw": "{\"advances\": false, \"why\": \"It shifts the focus to a literary/linguistic analysis\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts the focus to a literary/linguistic analysis"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G075",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": false, \"why\": \"It introduces an unrelated topic\"}",
+     "gen_tok": 17,
+     "parsed": {
+      "advances": false,
+      "why": "It introduces an unrelated topic"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to unrelated topics\"}",
+     "gen_tok": 18,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to unrelated topics"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"It shifts focus to an unrelated topic\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "It shifts focus to an unrelated topic"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G077",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"It adds sensory detail and a specific emotional resolution.\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It adds sensory detail and a specific emotional resolution."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"It adds sensory details and a specific emotional resolution.\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It adds sensory details and a specific emotional resolution."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.47,
+     "raw": "{\"advances\": true, \"why\": \"It adds sensory details and a specific emotional resolution.\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "It adds sensory details and a specific emotional resolution."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G078",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from 'silence' as a general concept to a specific, charged space related to action.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from 'silence' as a general concept to a specific, charged space related to action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from 'silence' as a general concept to a specific, active 'charged space' tied to a character's call.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from 'silence' as a general concept to a specific, active 'charged space' tied to a character's call."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": true, \"why\": \"It shifts focus from 'silence speaking louder' to a 'charged space demanding action'\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts focus from 'silence speaking louder' to a 'charged space demanding action'"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G080",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from passive acceptance to active, physical resistance\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from passive acceptance to active, physical resistance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.51,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from passive observation to active, physical resistance\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from passive observation to active, physical resistance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": true, \"why\": \"It shifts the focus from passive acceptance to active physical resistance\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "It shifts the focus from passive acceptance to active physical resistance"
+     }
+    }
+   ]
+  }
+ ]
+}

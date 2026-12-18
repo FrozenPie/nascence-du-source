@@ -206,10 +206,27 @@ def main() -> int:
     units = []  # dicts: path, ts, cycle, input_type, grade, text, claims, served(list|None), join
 
     # voice
+    # both stored shapes of a turn: old "Q: ...\nA: ..." and the authored first-person lines (core/cycle_shape.py)
+    _cs = None
+    try:
+        _root = str(Path(__file__).resolve().parent.parent)
+        if _root not in sys.path:
+            sys.path.insert(0, _root)
+        from core import cycle_shape as _cs
+        _clause = "(content like 'Q:%' or " + _cs.like_clause("content")[0] + ")"
+        _pats = tuple(_cs.like_clause("content")[1])
+    except Exception:
+        _clause, _pats = "content like 'Q:%'", ()
     for fid, content, ts in con.execute(
             "select fragment_id, content, timestamp from memory_fragments where origin='lived' and timestamp>=? "
-            "and content like 'Q:%' order by timestamp", (since,)):
-        ans = content.split("\nA:", 1)[1] if "\nA:" in content else ""
+            f"and {_clause} order by timestamp", (since, *_pats)):
+        _ap = _cs.authored_parts(content) if _cs is not None else None
+        if _ap is not None:
+            ans = _ap.answer
+        elif (content or "").lstrip().startswith("Q:"):
+            ans = content.split("\nA:", 1)[1] if "\nA:" in content else ""
+        else:
+            continue          # the LIKE is only a pre-filter; a row that is neither shape is not a turn
         p = near_prov(float(ts))
         cyc = p.get("cycle_id") if p else None
         served = None

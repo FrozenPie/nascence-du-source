@@ -153,8 +153,17 @@ _stub_census(gc)
 
 def _load_old(name: str):
     """The pre-fix module source (git show BASE:core/<name>.py) as a fresh module, or None if unavailable."""
+    # J-4172 refresh: the original comparison used `git show BASE:core/<name>.py`, but these five modules have since gained
+    # unrelated changes (6/8/3/2/2 commits past BASE: geometry_tuples cat_ref, extra clock reads, ...), so BASE bytes no longer
+    # match for reasons that have nothing to do with the fence. The fence's whole footprint is `profile.guard_path(X)` ->
+    # the pre-fix code used `X` directly, so the pre-fix equivalent of TODAY's source is today's source with each guard_path
+    # call unwrapped. That keeps the question the test asks (is the fence a no-op when LIVE?) and drops the drift.
     try:
-        src = subprocess.run(["git", "show", f"{BASE}:core/{name}.py"], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+        import re
+        src = (ROOT / "core" / f"{name}.py").read_text(encoding="utf-8")
+        src, _n = re.subn(r"profile\.guard_path\(([^()]*)\)", lambda m: "(" + m.group(1) + ")", src)
+        if _n == 0:
+            raise RuntimeError("no guard_path call found to unwrap")
     except Exception as exc:
         print(f"   (cannot load pre-fix {name}: {exc})")
         return None
@@ -288,6 +297,11 @@ try:
         la, lb = TMP / "live_new" / "data", TMP / "live_old" / "data"
         la.mkdir(parents=True); lb.mkdir(parents=True)
         P.LIVE = True
+        # J-4172: the first drive() through the long-lived modules absorbs one-time warm-up (28 extra fixed-clock ticks from
+        # lazily-initialised state shared with the real modules), which a freshly exec'd pre-fix copy never pays. Warm up into a
+        # throwaway dir so both compared runs start from the same steady state; verified: warmed NEW == OLD byte for byte.
+        _w = TMP / "live_warm" / "data"; _w.mkdir(parents=True)
+        aim(_w); deterministic(); drive(); undeterministic()
         aim(la)
         deterministic(); r_new = drive(); undeterministic()
         aim(lb, old["watershed"], old["geometry_census"], old["loop_probe"], old["retrieval_probe"], old["r_shadow"])

@@ -2,6 +2,8 @@
 HERMETIC: core.model_client.call_node is a stub (no hub, no network); the quality log is pointed at a temp dir.
   python scripts/_test_J-2981_compose_timeout.py     (exit 0 = all passed)"""
 from __future__ import annotations
+import os as _os
+_os.environ["NASCENCE_JUDGE1_ENGINE"] = "12b"   # J-5940: written against the :11439 hub (the revert seat)
 import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); import _hermetic_data; _hermetic_data.install()  # J-3789: no write to the tree's data/
 import asyncio, json, sys, tempfile
 from pathlib import Path

@@ -1,7 +1,7 @@
 # BRIEF FOR CLAUDE RUNNING ON RAMSES
 
 You are operating on **Ramses** (LAN-HOST). Another Claude session runs on the Nascence box
-(10.1.1.47) and owns a codebase you cannot see. This document is your complete remit.
+(LAN-HOST) and owns a codebase you cannot see. This document is your complete remit.
 
 ---
 

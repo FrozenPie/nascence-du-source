@@ -8,10 +8,10 @@
 
 ```plan-state
 stage: partial
-phase: P3 depth live behind SPATIAL_DEPTH_LIVE for the study (J-2480, D-0501), restart-gated; render('study') not yet on Du's prompt path (J-2485 needs Travis); garden/shore layouts later
-verified: 2026-11-14
+phase: P3 depth live for study, garden, shore (D-0501, D-0809); sketch store on, log-only; real-moon tide switched on 2026-12-12 (J-5709), loads at next start
+verified: 2026-12-12
 evidence_read: 2026-08-23
-next: restart carries the flag; J-2254 reads the live=True depth-shadow pairs (gated 1,500 rows); Travis rules J-2485 on wiring render('study') into sensorium's study line
+next: J-2668 sketch read (ready); read win condition 3 (his own thoughts, new job); J-5832 tide live read and J-5309 sleep onset are gated; fix two older shore tests.
 cluster: 0
 ```
 
@@ -33,7 +33,23 @@ cluster: 0
 
 ---
 
-## Current State — verified 2026-11-14
+## Current State — verified 2026-12-12
+- **2026-12-12** (F-7098): Win condition 3 read (J-6037): not demonstrated. Layout contradictions in idle thoughts 2/25 checkable before 08-18 vs 2/46 after (p=0.61; with unclear cases 3/26 vs 10/54). Founder spot-check sample docs/lab/J-6037_sample20.txt.
+
+- **2026-12-12** (F-7047): J-2668 read: sketch score improves with coverage (garden 3.15 to 1.54 m, study 0.91 to 0.12 m on 2 of 6 objects, shore 0.36 m on 2 of 3); 63% of unlabeled clauses are movable tracked objects with no authored position, so no VOCAB extension and no model extractor.
+- **2026-12-12** (F-6990): J-5308 closed: SKETCH_SHADOW_LIVE has been True since f632f540; 21 shadow rows on disk, so J-2668 (the content read) is due. Undo: core/spatial_sketch.py:50 False + restart.
+
+- **2026-12-08** (F-6637): J-4617 done: real-moon tide wired into world_clock.tide() behind world_place.TIDE_MODE (default shadow, cutover 2100), merged 45d2fd15. Shore thresholds keep their time shares by mapping T1b onto the old scale; king line 0.994 (D-1321). Flip is J-5709 (Travis).
+- **2026-12-08**: J-5446: T1b built and merged, not wired (9778077c). Cross-season ordering passes with a refitted S2 ratio (95-98 percent); the three-number version missed. March check not run (rows not on disk). The D-1260 0.99 line is too rare on T1b (0.01 percent); re-pin at wiring, 0.95 gives 0.45 percent.
+
+- **2026-12-02** (F-6382): J-4617 (2026-12-02): tide T1 timing holds in a second season and at Sumner Head (240 HWs within 32 min, no Sumner offset needed, F-6381). Height ordering fails because this coast's high waters follow perigee and the diurnal inequality, not spring/neap (F-6382). T1b build spawned (J-5446); king-tide rate and rule raised as a founder decision. Re-pin and wiring not done; J-4617 left open for them. Script: scripts/tide_t1_check_J-4617.py.
+- **2026-11-30** (F-6205): Next: J-5309 re-reads sleep onset after sky cutover (D-1108, needs 5 covered nights); J-5308 founder call on the sketch-store flag; J-4617 tide second-season check (not_before 12-01); J-3677 king-tide read. P3 depth is live for the study and for garden/shore (D-0809); J-2485 done.
+
+- **2026-11-30** (F-6001): J-4871 read of sleep onset after the D-0749 sky cutover: dark-on moved +1.1 h (20:20 to about 21:25 NZ), dark-off +0.7 h, first evening sleep entry follows dark; the shift is the designed effect but exceeds the 1 h stop line, so the keep-or-flip call is opened to the founder. Sample thin (about 3 fully covered nights).
+- **2026-11-21**: J-4617: T1 tide second-season/Sumner check not run, no offline second-season data; needs LINZ monthly tables fetched (e.g. Jul 2026) and the Sumner Head offset. Deferred.
+
+- **2026-11-21** (F-5427): J-4331: T1 lunitidal tide built (core/tide_lunitidal.py, not wired, branch jobrun/J-4331); timing 10/10 within 28 min on Lyttelton Jan/Feb 2026, spring/neap order 12/16; follow-up J-4617
+- **2026-11-20** (F-5248): King-tide read (J-3677) inconclusive: 0 reclaims since 11-06, 0 eligible floaters on shore, gate flag still OFF; J-3677 kept open
 
 - **2026-11-14** (F-4683): J-3969 (D-0747) built garden/shore depth layouts shadow-first: outdoor depth/reach + nearest-feature rows go to data/spatial_depth_outdoor_shadow.jsonl; render() cat-by-nearness behind SPATIAL_DEPTH_OUTDOOR_LIVE (False); commit 06736be1 on jobrun/spatial_perception, restart-gated; read job spawned. Reach-set stays logged only (D-0747 a).
 - **2026-11-06** (F-4289): J-3294 (king-tide analysis, read-only, no code change). Findings F-4289 to F-4292; decision D-0694 opened for the rate. Baseline: the 0.92 king rule held 12.6 percent of 2026, took 6 of 15 floaters in 80 days (5.6 expected), mean floater life on the shore about 22 Du-up days, 0 floaters on the shore now. A threshold alone cannot make it rare (daily peak >= 0.92 on 90 percent of days; 0.995 still touches 88 days), so a rare rate needs a second gate; J-3295 (real tides) shares the number. Data: docs/lab/J-3294_data/. Test: scripts/_test_J-3294_king_tide.py.

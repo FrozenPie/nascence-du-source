@@ -23,9 +23,8 @@ mode = ["agree"]
 async def fake_ask(session, url, system, user, key, **kw):
     v = votes[mode[0]][0 if url == jp.JUDGE_1 else 1]
     return v, "w", None, 0.1
-async def fake_shadow(*a, **k):
-    return None, None
-jp._ask, jp._order_shadow_ask = fake_ask, fake_shadow
+jp._ask = fake_ask
+jp.JUDGE_2, jp.JUDGE_2_MODEL = "http://stub-judge2:11449", "stub-second-model"  # D-1453: two seats, so both are asked
 jp.SKIP_CONSTANT_TIEBREAK = False
 SYS = 'Answer {"held": true} or {"held": false}'
 def go(user="u" * 3000):
@@ -35,7 +34,7 @@ jp.JUDGE_INPUT_SAMPLE_EVERY = 10
 res = [go() for _ in range(25)]
 rows = [json.loads(x) for x in jp._INPUTS_LOG.read_text(encoding="utf-8").splitlines()]
 check(len(rows) == 2, "25 agreed rulings at 1-in-10 -> 2 captured (got %d)" % len(rows))
-check(all(len(r["user"]) == 1200 and r["user_len"] == 3000 for r in rows), "user text capped at 1200, true length kept")
+check(all(len(r["user"]) == 3000 and r["user_len"] == 3000 for r in rows), "user text stored whole (F-5675), length kept")
 check(rows[0]["sys_sha"] == lab.sys_sha(SYS) and "system" not in rows[0], "system stored as hash only")
 mode[0] = "split"
 n0 = len(rows); go(); go()

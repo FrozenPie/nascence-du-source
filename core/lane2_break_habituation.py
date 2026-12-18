@@ -99,6 +99,14 @@ DECAY_TAU_S = 3 * 3600.0       # 3h decay constant (b *= exp(-gap/TAU) between b
 DISCOUNT_FLOOR = 0.03          # a habituated topic is discounted, never zeroed (dosed_coupling Sec 6)
 SUPPRESS_AT = 0.5              # discounted salience below this -> suppressed (would_ride = False)
 
+# J-4563 / D-0911 Q5 (a), founder ruling 2026-11-21 (evidence F-5308): wonders no longer raise the per-topic
+# weight the CUP gate reads. False (the ruled value): `observe_break()` gates on a breaks-only weight kept
+# beside the shared one (`b_break` / `break_ts` in the same state entry). True restores the behaviour before
+# this job exactly: the cup gate reads the shared weight `b`, which breaks AND wonders both grow.
+# The Curiosity plan's own use is NOT changed either way: `observe_wonder()` still reads and grows the shared
+# `b` (breaks + wonders), so `would_ask` is computed exactly as before.
+WONDER_RAISES_CUP_WEIGHT = False
+
 
 def _load_state() -> dict:
     try:
@@ -139,6 +147,19 @@ def _decay(topic: str, now: float, state: dict) -> float:
     return float(prior.get("b", 0.0)) * math.exp(-gap / DECAY_TAU_S)
 
 
+def _decay_break_only(topic: str, now: float, state: dict) -> float:
+    """J-4563: the breaks-only weight (`b_break`, own clock `break_ts`). An entry written before this job has
+    no `b_break`; it falls back to the shared weight, which is the more cautious reading (it may still carry
+    wonder growth) and decays away on the same 3 h constant, so no real break is forgotten at the first boot."""
+    prior = state.get(topic)
+    if not prior:
+        return 0.0
+    if "b_break" not in prior:
+        return _decay(topic, now, state)
+    gap = max(0.0, now - float(prior.get("break_ts", now)))
+    return float(prior.get("b_break", 0.0)) * math.exp(-gap / DECAY_TAU_S)
+
+
 def _discounted(b: float) -> float:
     return max(DISCOUNT_FLOOR, 1.0 - b)
 
@@ -176,17 +197,27 @@ def observe_break(topic: str | None, horizon: str | None, bucket_would_contribut
     try:
         now = now if now is not None else time.time()
         state = _load_state()
-        b_before = _decay(topic, now, state)
+        # J-4563 / D-0911 Q5: two weights per topic. `shared` (key `b`) is grown by breaks and wonders and is
+        # what observe_wonder() reads; `brk` (key `b_break`) is grown by breaks only. The cup gate reads `brk`
+        # unless WONDER_RAISES_CUP_WEIGHT is True, in which case it reads `shared` exactly as before this job.
+        shared_before = _decay(topic, now, state)
+        brk_before = _decay_break_only(topic, now, state)
+        b_before = shared_before if WONDER_RAISES_CUP_WEIGHT else brk_before
         discounted_before = _discounted(b_before)
         would_ride = discounted_before >= SUPPRESS_AT
-        b_after = min(CEILING, b_before + GROWTH_STEP)
+        shared_after = min(CEILING, shared_before + GROWTH_STEP)
+        brk_after = min(CEILING, brk_before + GROWTH_STEP)
+        b_after = shared_after if WONDER_RAISES_CUP_WEIGHT else brk_after
         discounted_after = _discounted(b_after)
-        state[topic] = {"b": round(b_after, 5), "last_update_ts": now}
+        state[topic] = {"b": round(shared_after, 5), "last_update_ts": now,
+                        "b_break": round(brk_after, 5), "break_ts": now}
         _save_state(state)
 
         _log_row({
             "ts": round(now, 1), "kind": "would_ride", "topic": topic, "horizon": horizon,
             "w_topic_before": round(b_before, 4), "w_topic_after": round(b_after, 4),
+            "w_shared_before": round(shared_before, 4),          # J-4563: breaks + wonders, for comparison
+            "wonder_raises_cup_weight": WONDER_RAISES_CUP_WEIGHT,
             "discounted_before": round(discounted_before, 4),
             "discounted_after": round(discounted_after, 4),
             "would_ride": would_ride,
@@ -246,7 +277,16 @@ def observe_wonder(topic: str | None, now: float | None = None) -> dict | None:
         discounted_before = _discounted(b_before)
         would_ask = discounted_before >= SUPPRESS_AT
         b_after = min(CEILING, b_before + GROWTH_STEP)
-        state[topic] = {"b": round(b_after, 5), "last_update_ts": now}
+        # J-4563 / D-0911 Q5: grow the shared weight only. The breaks-only weight the cup gate reads is carried
+        # over untouched (value and clock). An entry from before this job has no `b_break`; its decayed shared
+        # weight is frozen in as the breaks-only start here, so this wonder's own growth never leaks into it.
+        prior = state.get(topic) or {}
+        entry = {"b": round(b_after, 5), "last_update_ts": now}
+        if "b_break" in prior:
+            entry["b_break"], entry["break_ts"] = prior["b_break"], prior.get("break_ts", now)
+        else:   # legacy entry: freeze its decayed shared weight; brand-new topic: b_before is 0.0
+            entry["b_break"], entry["break_ts"] = round(b_before, 5), now
+        state[topic] = entry
         _save_state(state)
         return {"would_ask": would_ask, "discounted_before": round(discounted_before, 4)}
     except Exception:

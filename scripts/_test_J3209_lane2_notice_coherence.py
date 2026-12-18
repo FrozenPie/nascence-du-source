@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 import aiohttp  # noqa: E402
 import core as _core_pkg  # noqa: E402
+from core import unread_judges as _uj_D1432; _uj_D1432.off = lambda judge: False   # D-1432/3/4: test the judge itself, whatever the live switch says
 assert str(Path(_core_pkg.__file__).resolve()).lower().startswith(str(ROOT).lower()), _core_pkg.__file__
 from core import lane2  # noqa: E402
 from core import lane2_break_habituation as _hab  # noqa: E402
@@ -275,7 +276,15 @@ async def main():
 
     # ---- (2) coherence tiebreak seat ---------------------------------------------------------------------
     check("E0 judge_panel's shared TIEBREAK is untouched (granite :11437)", _jp.TIEBREAK == "http://LAN-HOST:11437")
-    check("E0b _TIEBREAK_LANE2 is the gemma seat", lane2._TIEBREAK_LANE2 == "http://127.0.0.1:11439")
+    from core import dreamer_engine as _dr
+    check("E0b _TIEBREAK_LANE2 is the gemma seat (D-1463: judge1_url)", lane2._TIEBREAK_LANE2 == _dr.judge1_url())
+    tb_port = lane2._TIEBREAK_LANE2.rsplit(":", 1)[-1].split("/")[0]
+    # J-5890: the split-vote checks need two DIFFERENT voters; the live seats are one model on one URL (D-1453).
+    seats_before = _jp.JUDGE_1, _jp.JUDGE_1_MODEL
+    # J-6216 (D-1530): E3-E5 test which seat is asked, so give the lane2 seat a test-only pass on this key.
+    passed_before = _jp.TIEBREAK_REFERENCE_PASSED
+    _jp.TIEBREAK_REFERENCE_PASSED = frozenset({("coherent", lane2._TIEBREAK_LANE2, _dr.judge1_model())})
+    _jp.JUDGE_1, _jp.JUDGE_1_MODEL = "http://127.0.0.1:11438", "other-voter"
 
     seen = {}
     real_rd = _jp.rule_detail
@@ -298,19 +307,19 @@ async def main():
     # :11439 (gemma), never :11437 (granite)
     _REPLY_BY_PORT.clear()
     _REPLY_BY_PORT.update({"11438": _judge_body("coherent", True), "11440": _judge_body("coherent", False),
-                           "11439": _judge_body("coherent", False), "11437": _judge_body("coherent", True)})
+                           tb_port: _judge_body("coherent", False), "11437": _judge_body("coherent", True)})
     sent_before = len(_SENT)
     _jp._LOG = TMP / "judge_panel_log.jsonl"
     res3 = await _REAL_COHERENCE({"notice": "The fire is warm."}, store, pcp)
     urls = [x["url"] for x in _SENT[sent_before:]]
     ports = sorted(u.rsplit(":", 1)[-1].split("/")[0] for u in urls)
-    check("E3 a v1/v2 split on coherence is asked of :11439 (gemma) and never :11437 (granite)",
-          ports == ["11438", "11439", "11440"], str(urls))
+    check("E3 a v1/v2 split on coherence is asked of the lane2 seat and never :11437 (granite)",
+          ports == sorted(["11438", tb_port, "11440"]), str(urls))
     check("E4 the gemma seat's answer decides (false -> incoherent), not granite's (true)",
           {k: res3.get(k) for k in ("verdict", "how")} == {"verdict": "incoherent", "how": "tiebreak"}, str(res3))
     logged = [json.loads(l) for l in open(_jp._LOG, encoding="utf-8") if l.strip()]
-    check("E5 the ruling row names the physical hub that cast the tiebreak (hub3 == 11439)",
-          logged and logged[-1].get("hub3") == "11439" and logged[-1].get("context") == "lane2:coherence", str(logged[-1:]))
+    check("E5 the ruling row names the physical hub that cast the tiebreak",
+          logged and logged[-1].get("hub3") == tb_port and logged[-1].get("context") == "lane2:coherence", str(logged[-1:]))
 
     # E6: an agreed pair makes no tiebreak call at all
     _REPLY_BY_PORT.update({"11440": _judge_body("coherent", True)})
@@ -318,6 +327,9 @@ async def main():
     res6 = await _REAL_COHERENCE({"notice": "The fire is warm."}, store, pcp)
     ports6 = sorted(x["url"].rsplit(":", 1)[-1].split("/")[0] for x in _SENT[sent_before:])
     check("E6 an agreed pair asks no tiebreak (only :11438 and :11440)", ports6 == ["11438", "11440"] and res6["verdict"] == "coherent", str(ports6))
+
+    _jp.JUDGE_1, _jp.JUDGE_1_MODEL = seats_before
+    _jp.TIEBREAK_REFERENCE_PASSED = passed_before
 
     # F: status() carries the retirement marker
     st = lane2.status()

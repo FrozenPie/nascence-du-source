@@ -1,0 +1,182 @@
+{
+ "meta": {
+  "runtime": "llama-server",
+  "gguf": "Ministral-3-14B-Instruct-2512-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 0,
+  "threads": 24,
+  "ctx": 8192
+ },
+ "model": "Ministral-3-14B-Instruct-2512-Q4_K_M",
+ "think": "off",
+ "passed": 10,
+ "n": 15,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "py_parse_duration",
+   "pass": true,
+   "wall_s": 9.98,
+   "prompt_tokens": 112,
+   "completion_tokens": 270,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import re\n\ndef parse_duration(s):\n    if not s:\n        raise ValueError(\"Empty input\")\n\n    pattern = r'^(\\d+[dhms])+$'\n    if not re.fullmatch(pattern, s, re.IGNORECASE):\n        raise ValueError(\"Invalid format: must contain numbers followed by units (d,h,m,s) with no repeats\")\n\n    units = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}\n    seen_units = set()\n    total_seconds = 0\n\n    for match in re.finditer(r'(\\d+)([dhms])', s, re.IGNORECASE):\n        num = int(match.group(1))\n        unit = match.group(2).lower()\n        if unit in seen_units:\n            raise ValueError(f\"Repeated unit: {unit}\")\n        seen_units.add(unit)\n        if unit not in units:\n            raise ValueError(f\"Unknown unit: {unit}\")\n        total_seconds += num * units[unit]\n\n    return total_seconds\n"
+  },
+  {
+   "id": "py_lru",
+   "pass": true,
+   "wall_s": 15.42,
+   "prompt_tokens": 94,
+   "completion_tokens": 435,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "class LRU:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.head = Node(0, 0)  # dummy head\n        self.tail = Node(0, 0)  # dummy tail\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return None\n        node = self.cache[key]\n        self._remove(node)\n        self._add(node)\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        if self.capacity == 0:\n            return\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._remove(node)\n            self._add(node)\n        else:\n            if len(self.cache) == self.capacity:\n                lru_node = self.head.next\n                self._remove(lru_node)\n                del self.cache[lru_node.key]\n            new_node = Node(key, value)\n            self.cache[key] = new_node\n            self._add(new_node)\n\n    def _remove(self, node: 'Node') -> None:\n        prev_node = node.prev\n        next_node = node.next\n        prev_node.next = next_node\n        next_node.prev = prev_node\n\n    def _add(self, node: 'Node') -> None:\n        last_node = self.tail.prev\n        last_node.next = node\n        node.prev = last_node\n        node.next = self.tail\n        self.tail.prev = node\n\nclass Node:\n    def __init__(self, key: int, value: int):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n"
+  },
+  {
+   "id": "py_merge_intervals",
+   "pass": false,
+   "wall_s": 5.78,
+   "prompt_tokens": 114,
+   "completion_tokens": 159,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_j0zayysk\\sol.py\", line 16, in <module>\n    assert merge_intervals(a)==[[1,7],[8,10],[15,20]] and a==b\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def merge_intervals(iv):\n    if not iv:\n        return []\n    iv_sorted = sorted(iv, key=lambda x: x[0])\n    merged = [iv_sorted[0]]\n    for current in iv_sorted[1:]:\n        last = merged[-1]\n        if current[0] <= last[1] + 1:  # Overlapping or touching (inclusive)\n            last[1] = max(last[1], current[1])\n        else:\n            merged.append(current)\n    return merged\n"
+  },
+  {
+   "id": "py_fix_bug",
+   "pass": true,
+   "wall_s": 3.58,
+   "prompt_tokens": 98,
+   "completion_tokens": 98,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def median(xs):\n    if not xs:\n        raise ValueError(\"Empty list has no median\")\n    sorted_xs = sorted(xs)\n    n = len(sorted_xs)\n    return (sorted_xs[n//2] + sorted_xs[(n-1)//2]) / 2\n"
+  },
+  {
+   "id": "py_topo",
+   "pass": false,
+   "wall_s": 8.11,
+   "prompt_tokens": 98,
+   "completion_tokens": 227,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_zdzdn4up\\sol.py\", line 27, in <module>\n    r=topo_order({'app':['lib','util'],'lib':['util'],'util':[]}); assert r==['util','lib','app']\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "from collections import deque\n\ndef topo_order(deps):\n    in_degree = {node: 0 for node in set(deps.keys()).union(*deps.values())}\n    for node in deps:\n        for neighbor in deps[node]:\n            in_degree[neighbor] += 1\n\n    queue = deque([node for node in in_degree if in_degree[node] == 0])\n    queue = deque(sorted(queue))  # Ensure alphabetical order for ties\n\n    topo = []\n    while queue:\n        node = queue.popleft()\n        topo.append(node)\n        for neighbor in deps.get(node, []):\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n                queue = deque(sorted(queue))  # Maintain alphabetical order\n\n    if len(topo) != len(in_degree):\n        raise ValueError('cycle')\n    return topo\n"
+  },
+  {
+   "id": "py_wordfreq_script",
+   "pass": true,
+   "wall_s": 5.61,
+   "prompt_tokens": 87,
+   "completion_tokens": 157,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import sys\nimport re\nfrom collections import defaultdict\n\ndef main():\n    word_counts = defaultdict(int)\n    word_pattern = re.compile(r\"[a-zA-Z']+\")\n\n    for line in sys.stdin:\n        words = word_pattern.findall(line.lower())\n        for word in words:\n            word_counts[word] += 1\n\n    sorted_words = sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))\n    for word, count in sorted_words[:3]:\n        print(f\"{word} {count}\")\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  {
+   "id": "py_json_path",
+   "pass": true,
+   "wall_s": 4.78,
+   "prompt_tokens": 94,
+   "completion_tokens": 132,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "def get_path(obj, path, default=None):\n    try:\n        keys = path.split('.') if path else []\n        current = obj\n        for key in keys:\n            if isinstance(current, dict) and key in current:\n                current = current[key]\n            elif isinstance(current, list) and key.isdigit() and int(key) < len(current):\n                current = current[int(key)]\n            else:\n                return default\n        return current\n    except (AttributeError, TypeError):\n        return default\n"
+  },
+  {
+   "id": "py_rate_limiter",
+   "pass": true,
+   "wall_s": 6.85,
+   "prompt_tokens": 100,
+   "completion_tokens": 191,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import time\n\nclass TokenBucket:\n    def __init__(self, rate, capacity, now=time.monotonic):\n        self.rate = rate\n        self.capacity = capacity\n        self.now = now\n        self.tokens = capacity\n        self.last_refill = now()\n\n    def allow(self, n=1):\n        current_time = self.now()\n        elapsed = current_time - self.last_refill\n        self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)\n        self.last_refill = current_time\n\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        return False\n"
+  },
+  {
+   "id": "py_regex_email",
+   "pass": true,
+   "wall_s": 4.78,
+   "prompt_tokens": 95,
+   "completion_tokens": 132,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "import re\n\ndef extract_emails(text):\n    pattern = r'\\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\\b'\n    emails = re.findall(pattern, text)\n    seen = set()\n    return [email.lower() for email in emails if not (email.lower() in seen or seen.add(email.lower()))]\n"
+  },
+  {
+   "id": "js_inventory",
+   "pass": false,
+   "wall_s": 4.1,
+   "prompt_tokens": 117,
+   "completion_tokens": 112,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_i74_v4rj\\sol.js:3\nfunction craftable(inventory, recipes) {\n^\n\nSyntaxError: Identifier 'craftable' has already been declared\n    at wrapSafe (node:internal/modules/cjs/loader:1743:18)\n    at Module._compile (node:internal/modules/cjs/loader:1786:20)\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\n    at Module.load (node:internal/modules/cjs",
+   "code": "const { craftable } = module.exports = {};\n\nfunction craftable(inventory, recipes) {\n    return Object.keys(recipes)\n        .filter(product => {\n            const recipe = recipes[product];\n            return Object.entries(recipe.needs).every(([item, count]) => {\n                return inventory[item] >= count;\n            });\n        })\n        .sort();\n}\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": true,
+   "wall_s": 11.41,
+   "prompt_tokens": 107,
+   "completion_tokens": 320,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "const { shortestPath } = (() => {\n    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    return {\n        shortestPath(grid, start, goal) {\n            if (grid[start[0]][start[1]] === '#' || grid[goal[0]][goal[1]] === '#')\n                return -1;\n            const rows = grid.length, cols = grid[0].length;\n            const queue = [[...start, 0]], visited = new Set([`${start[0]},${start[1]}`]);\n\n            while (queue.length) {\n                const [r, c, steps] = queue.shift();\n                if (r === goal[0] && c === goal[1]) return steps;\n                for (const [dr, dc] of directions) {\n                    const nr = r + dr, nc = c + dc;\n                    if (nr >= 0 && nr < rows && nc >= 0 && nc < cols &&\n                        grid[nr][nc] === '.' && !visited.has(`${nr},${nc}`)) {\n                        visited.add(`${nr},${nc}`);\n                        queue.push([nr, nc, steps + 1]);\n                    }\n                }\n            }\n            return -1;\n        }\n    };\n})();\n\nmodule.exports = { shortestPath };\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": true,
+   "wall_s": 6.22,
+   "prompt_tokens": 107,
+   "completion_tokens": 173,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "const debounce = (fn, ms, timers = { setTimeout, clearTimeout }) => {\n  let timeoutId = null;\n  let lastArgs = null;\n  let lastThis = null;\n\n  const debounced = (...args) => {\n    lastArgs = args;\n    lastThis = this;\n    timers.clearTimeout(timeoutId);\n    timeoutId = timers.setTimeout(() => {\n      fn.apply(lastThis, lastArgs);\n    }, ms);\n  };\n\n  debounced.cancel = () => {\n    timers.clearTimeout(timeoutId);\n  };\n\n  return debounced;\n};\n\nmodule.exports = debounce;\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": false,
+   "wall_s": 7.05,
+   "prompt_tokens": 134,
+   "completion_tokens": 195,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   50,\n-   10,\n-   40,\n-   20,\n-   30\n- ]\n\n    at C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_2pxzu88v\\test.js:4:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  opera",
+   "code": "async function mapLimit(items, limit, worker) {\n  const out = [];\n  const executing = new Set();\n  const enqueue = (item) => {\n    const promise = worker(item).then(result => {\n      executing.delete(promise);\n      out.push(result);\n      if (items.length > 0) enqueue(items.shift());\n    });\n    executing.add(promise);\n    promise.finally(() => {\n      if (executing.size < limit && items.length > 0) enqueue(items.shift());\n    });\n  };\n\n  for (let i = 0; i < Math.min(limit, items.length); i++) {\n    enqueue(items.shift());\n  }\n  return Promise.all(out);\n}\nmodule.exports = { mapLimit };\n"
+  },
+  {
+   "id": "py_dataclass_state",
+   "pass": true,
+   "wall_s": 7.66,
+   "prompt_tokens": 100,
+   "completion_tokens": 214,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "",
+   "code": "class Inventory:\n    def __init__(self):\n        self._items = {}\n\n    def add(self, item, n):\n        if n <= 0:\n            raise ValueError(\"Quantity must be positive\")\n        self._items[item] = self._items.get(item, 0) + n\n\n    def remove(self, item, n):\n        if n <= 0:\n            raise ValueError(\"Quantity must be positive\")\n        if item not in self._items or self._items[item] < n:\n            raise ValueError(\"Not enough items in inventory\")\n        self._items[item] -= n\n        if self._items[item] == 0:\n            del self._items[item]\n\n    def count(self, item):\n        return self._items.get(item, 0)\n\n    def snapshot(self):\n        return self._items.copy()\n"
+  },
+  {
+   "id": "py_trace_output",
+   "pass": false,
+   "wall_s": 1.58,
+   "prompt_tokens": 118,
+   "completion_tokens": 40,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_dri5myis\\sol.py\", line 5, in <module>\n    assert answer().strip()==\"[1, 3]\\n[1, 3, 5]\\n[9]\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "code": "def answer():\n    return \"[]\\n[5]\\n[9]\\n\"\n"
+  }
+ ]
+}

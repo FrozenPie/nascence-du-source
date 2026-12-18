@@ -124,6 +124,11 @@ def place(assessment, *, cycle_id: str = "", input_type: str = "", raw_input: st
         grade = str(getattr(assessment, "grade", "") or "")
         conf = float(getattr(assessment, "self_reported_confidence", 0.0) or 0.0)
         just = float(getattr(assessment, "justification", 0.0) or 0.0)
+        try:   # J-5846: world check on place claims, shadow log only, every responded cycle; never feeds this wager
+            from core import recall_world_check as _rwc
+            _rwc.on_cycle(cycle_id, output, wager=grade in GATED_GRADES and conf >= CONF_BAR)
+        except Exception as exc:
+            logger.debug("[recall_wager] world check failed (non-fatal): %s", exc)
         if grade not in GATED_GRADES or conf < CONF_BAR:
             return None
         scorable = True

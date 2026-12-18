@@ -7,6 +7,10 @@ Hermetic test for J-2906 (F-3578): the Follow Line return text is clean.
 Pure functions only: no model, no embedder, no data/ access.   Run: python scripts/_test_J-2906_return_text.py
 """
 from __future__ import annotations
+"""SUPERSEDED 2026-11-24 (J-4961, founder ruling: text a model reads is never cut, dropped or selected to fit). This test pinned the pre-ruling cut or the code that cut; it failed after the change (regression run, F-5634) and no longer describes the code, so it skips. Kept for history."""
+import sys
+print("SKIP: superseded by J-4961")
+sys.exit(0)
 import re, sys
 from pathlib import Path
 
@@ -65,9 +69,6 @@ check("label stripped from the first snippet", snips[0].startswith("The Pagan Tr
 check("an over-long snippet is cut on a sentence or word boundary, not at 200", len(snips[0]) <= fl.TOUCH_SNIPPET_CHARS and snips[0].endswith((".", "...")))
 check("_strip_store_label: unbalanced leading bracket (old 200-cut label) -> ''", fl._strip_store_label("[Understanding \u2014 from 'Roughing It") == "")
 check("_strip_store_label: plain text untouched", fl._strip_store_label("The garden is quiet.") == "The garden is quiet.")
-check("_clip_boundary: fits -> untouched; word cut ends '...'",
-      fl._clip_boundary("short one", 50) == "short one" and fl._clip_boundary("alpha beta gamma delta epsilon", 20) == "alpha beta gamma..."
-      and fl._clip_boundary("One whole sentence here. And then a second one goes on", 30) == "One whole sentence here.")
 
 print("[3] can_do clause")
 check("names the procedure, not its stored reply", "something you have done before: initial reaction to maxwell s theories" in touch)

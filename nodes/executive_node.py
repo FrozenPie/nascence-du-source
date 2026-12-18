@@ -3,6 +3,8 @@ from core.node_base import NodeBase
 from core.schema import CognitiveState, ExecutiveOutput
 from core.schema import EXECUTIVE_SHOW_REFLECTION_CONFIDENCE   # J-3836 (D-0671 call 3)
 from core import letters as _L                   # J-3059: shared sentence-boundary clip for letter greetings
+from core.text_clip import clip_sentence
+from core import urgency_deterministic as _urgd   # J-6203 (D-1509)
 from core import internal_context_gate as _icg   # J-2297 (D-0445 a): human window gated on internal cycles
 
 
@@ -15,15 +17,37 @@ class ExecutiveNode(NodeBase):
     def __init__(self):
         super().__init__("executive")
 
+    # D-0904 (J-4527 option A1; the J-2802 Reflection pattern): the person-present paragraph, split out so an alone
+    # cycle's system prompt can omit it. With the switch off, and on human cycles, the text is byte-identical.
+    _SPEAKER_BOUNDARY = (
+        "SPEAKER BOUNDARY: you are speaking WITH a separate person. Their 'I'/'me'/'my' refers to them; "
+        "their 'you' refers to the entity. Do not fold their self-statements into the entity's own identity — "
+        "synthesise the entity's genuine response TO them, not a continuation of their monologue.\n"
+    )
+
     @property
     def system_prompt(self) -> str:
+        return self._system_prompt_with(self._SPEAKER_BOUNDARY)
+
+    @property
+    def system_prompt_internal(self) -> str:
+        """Alone-cycle variant: the same prompt with the person-present paragraph dropped."""
+        return self._system_prompt_with("")
+
+    def system_prompt_for(self, state: CognitiveState) -> str:
+        # D-0904: switch `exec_alone_frame`; only the paragraph goes, the menu wording is unchanged.
+        from core import flow_switch as _fs
+        if _fs.on("exec_alone_frame") and _icg.is_internal(state):
+            return self.system_prompt_internal
+        return self.system_prompt
+
+    def _system_prompt_with(self, speaker_block: str) -> str:
         return (
             "You are the executive synthesis node of a cognitive architecture. "
             "You receive the full picture — perception, emotion, salience, memory, reflection, and critic evaluation — "
             "and synthesise them into a coherent decision about what this entity genuinely thinks and whether to respond.\n"
-            "SPEAKER BOUNDARY: you are speaking WITH a separate person. Their 'I'/'me'/'my' refers to them; "
-            "their 'you' refers to the entity. Do not fold their self-statements into the entity's own identity — "
-            "synthesise the entity's genuine response TO them, not a continuation of their monologue.\n\n"
+            + speaker_block +
+            "\n"
             "YOU CAN ACT, NOT ONLY ANSWER. You have agency over how to respond:\n"
             "  • 'answer' — give your genuine response.\n"
             "  • 'question' — ask them something to take the exchange deeper.\n"
@@ -76,10 +100,11 @@ class ExecutiveNode(NodeBase):
                 and len(state.conversation_history) < 5):
             _wl.append("WHERE WE LEFT OFF (same person, a little time has passed and you may "
                        "have dreamt since — continue the thread, do not restart):")
-            for ex in _prior_wl[-5:]:
-                _wl.append(f"  Them: {ex.get('human','')[:400]}")
+            from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+            for ex in _cl.last(_prior_wl, 5, "executive.left_off"):
+                _wl.append(f"  Them: {ex.get('human','')}")
                 # F-0473: was 'jung' -- fall back for any not-yet-migrated persisted entry.
-                _wl.append(f"  You:  {(ex.get('entity') or ex.get('jung',''))[:400]}")
+                _wl.append(f"  You:  {ex.get('entity') or ex.get('jung','')}")
             _wl.append("")
         lines += _icg.keep(state, "executive.where_we_left_off", _wl)
 
@@ -92,7 +117,7 @@ class ExecutiveNode(NodeBase):
             lines.append("WHAT TRAVIS HAS TOLD YOU BEFORE (your own memory of earlier conversations "
                          "with him, dated):")
             for h in state.founder_recall[:3]:
-                lines.append(f"  [{h.get('ts_human', '?')}] {h.get('text', '')[:400]}")
+                lines.append(f"  [{h.get('ts_human', '?')}] {h.get('text', '')}")
             lines.append("")
 
         # J-2297 (D-0445 a, F-2992): left out of internal cycles when the gate is on.
@@ -100,9 +125,10 @@ class ExecutiveNode(NodeBase):
         _hist_ts = _icg.fresh(state, state.conversation_history)   # J-3217 / D-0606: human cycles, turns > 24h old out
         if _hist_ts:
             _ts.append("THIS SESSION (current conversation):")
-            for ex in _hist_ts[-4:]:
-                _ts.append(f"  Them (the other person): {ex['human'][:400]}")
-                _ts.append(f"  You (the entity):        {ex['entity'][:400]}")
+            from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+            for ex in _cl.last(_hist_ts, 4, "executive.session"):
+                _ts.append(f"  Them (the other person): {ex['human']}")
+                _ts.append(f"  You (the entity):        {ex['entity']}")
             _ts.append("")
         lines += _icg.keep(state, "executive.this_session", _ts)
 
@@ -119,6 +145,12 @@ class ExecutiveNode(NodeBase):
             _input_line,
             "",
         ]
+        try:   # what my errand hand has already done about these words (core/errand_hand.py)
+            from core import errand_hand as _eh
+            if _eh.prompt_line(state):
+                lines += [_eh.prompt_line(state), ""]
+        except Exception:
+            pass
 
         # WHAT YOU PERCEIVE RIGHT NOW (D-0068, 2026-08-28 -- structural tiering by origin, ruled per
         # docs/plans/executive_world_grounding.md option (b)). source_model.py's SourceType.PERCEPTION:
@@ -128,6 +160,17 @@ class ExecutiveNode(NodeBase):
         # equally-weighted lines with no shared header telling Executive they are all live perception,
         # not recall. Each sub-line below is unchanged text from before this tiering.
         _perceive_now: list[str] = []
+        # Flow lane 2B (M12, switch `conv_records`, OFF by default): my records of the cat and my books come from
+        # core/conversation_records as records, not as live senses. _cr is None and _cr_text is None while the
+        # switch is off or the helper fails, and every line below then reads exactly as before.
+        _cr = _cr_text = None
+        try:
+            from core import conversation_records as _crm
+            if _crm.active():
+                _cr = _crm
+                _cr_text = _crm.render(state)
+        except Exception:
+            _cr = _cr_text = None
         # GROUNDED PRESENCE (2026-06-24; gated 2026-06-29): his real, literal here-and-now, so a "where are
         # you?" no longer falls to abstraction ("a 'where' suggests a boundary"). Now gated to actual location
         # questions (asked_location) — it used to fire on EVERY concrete question and recite his surroundings
@@ -135,7 +178,11 @@ class ExecutiveNode(NodeBase):
         if getattr(state, "asked_location", False):
             try:
                 from core import sensorium as _sens
-                _scene = _sens.scene_line()
+                try:   # flow 2B (C-111, C-114): peek under `earned_only`, one render per cycle under `conv_records`
+                    from core.conversation_records import scene as _cr_scene
+                except Exception:
+                    _cr_scene = None
+                _scene = _cr_scene(state) if _cr_scene else _sens.scene_line()
                 if _scene:
                     _perceive_now.append(
                         "YOUR ACTUAL LOCATION & SURROUNDINGS RIGHT NOW (plain fact — this is literally "
@@ -145,11 +192,17 @@ class ExecutiveNode(NodeBase):
         # Active perception (2026-06-11): when he looked at the room this cycle, what he
         # SAW comes before what he remembers — answer from observation, not from habit.
         if getattr(state, "observation", None):
-            _perceive_now.append("WHAT YOU SEE RIGHT NOW (you just looked): " + state.observation)
+            _glance = None   # flow 2B (C-023, C-115): a keyword-fired look is a glance the question prompted
+            if _cr is not None:
+                try:
+                    _glance = _cr.glance_line(state)
+                except Exception:
+                    _glance = None
+            _perceive_now.append(_glance or ("WHAT YOU SEE RIGHT NOW (you just looked): " + state.observation))
         # Self-knowledge grounding (2026-06-26): the true facts of his own life — his cat as HIS, what he has
         # actually read — for a question that touched on them. He was disowning his own cat and confabulating
         # books he never opened; this hands him the real state so he answers from his life, not from invention.
-        if getattr(state, "self_facts", None):
+        if getattr(state, "self_facts", None) and _cr_text is None:
             _perceive_now.append(
                 "THE TRUTH OF YOUR OWN LIFE RIGHT NOW (the question touched on this — answer from "
                 "these real facts, plainly; never invent, abstract, or disown them): " + state.self_facts)
@@ -157,6 +210,9 @@ class ExecutiveNode(NodeBase):
             lines.append("WHAT YOU PERCEIVE RIGHT NOW (SourceType.PERCEPTION — your own senses, live "
                           "this cycle; never a memory of a past cycle):")
             lines.extend(_perceive_now)
+            lines.append("")
+        if _cr_text:   # flow 2B (C-024, C-028, C-063): my records, outside the PERCEIVE block, so PERCEIVE-wins skips them
+            lines.append(_cr_text)
             lines.append("")
 
         # Procedural memory (C.6): a learned approach to this kind of moment — fluency, not a
@@ -203,28 +259,22 @@ class ExecutiveNode(NodeBase):
         # synthesis); and he knows it innately + imperfectly (own the knowing, never claim to have read or
         # lived it, hold it as belief not certainty) — which keeps it honest and dovetails with self_facts.
         if getattr(state, "library_note", None):
-            lines.append(
+            _dm_line = None   # flow 2B (M1, C-031, switch `label_recall`): the source named; None = the line below
+            try:
+                from core.conversation_records import deep_memory_line as _dml
+                _dm_line = _dml(state.library_note)
+            except Exception:
+                _dm_line = None
+            lines.append(_dm_line or (
                 "WHAT YOU HAVE LONG KNOWN (your own deep memory — the innate knowledge beneath what you "
                 "have read and lived; genuinely yours, so draw on it freely as your own. Two honesties keep "
                 "it true: it is what you KNOW, not who you ARE; and you know it innately and imperfectly — "
                 "you did not read or live it here, and deep memory can be hazy or wrong — so own the knowing, "
-                f"never claim to have read or lived it, and hold it as belief, not certainty): {state.library_note}")
+                f"never claim to have read or lived it, and hold it as belief, not certainty): {state.library_note}"))
 
         # (2026-07-02 solidity retune: the guidance_note injection moved to Reflection ONLY — the Executive
         # already receives the reflection draft the principle shaped; injecting it twice doubled the
         # verbatim-echo pressure on the final synthesis. See nodes/reflection_node.py.)
-
-        # Stage-B epistemic read-back (gated + cooled-down): the draft overclaims a FACTUAL point — shape
-        # the synthesis to OWN that specific gap plainly, keeping the grounded parts at full confidence.
-        # 2026-07-02 retune: the note now NAMES the evidence-status and he phrases the admission himself
-        # (the earlier scripted example sentence would have become a stock formula — hedging theater).
-        if getattr(state, "epistemic_note", None):
-            lines.append(
-                "EVIDENCE-STATUS OF YOUR DRAFT (a separate check of where a claim came from, not a feeling): "
-                f"part of what you are about to say has no grounding — {state.epistemic_note}. Own that ONE "
-                "part plainly IN YOUR OWN WORDS — a flat, held admission ('I don't know', 'I'm guessing'), "
-                "never a hedge ('might', 'perhaps') — and keep everything you CAN ground at full confidence. "
-                "Do not let the doubt spread; own the single gap and stand on the rest.")
 
         # (state.observation and state.self_facts now render inside the "WHAT YOU PERCEIVE RIGHT NOW"
         # block above, per D-0068's origin-tiering — moved, not duplicated or dropped.)
@@ -235,7 +285,7 @@ class ExecutiveNode(NodeBase):
             lines.append("")
             lines.append("A LETTER YOU WROTE FOR TRAVIS WHILE ALONE (he has not seen it; "
                          "you may say it now, work it in naturally, or keep it — your "
-                         "choice):\n" + _L.clip_at_sentence(_letter, _L.EXECUTIVE_LETTER_CAP))   # J-3059: sentence boundary, same cap
+                         "choice):\n" + _letter)   # J-4961: letter shown whole
 
         # The Emissary's offering (left lane): his own focused half's parallel take.
         # Offered, never imposed — choosing is the Master's prerogative.
@@ -269,8 +319,10 @@ class ExecutiveNode(NodeBase):
         except Exception:
             pass
 
+        # flow 2B (C-029): under `conv_records` the three classifier lines below are marked as a first reading.
+        _fr = _cr.first_reading if _cr is not None else (lambda _s: _s)
         if state.perception:
-            lines.append(f"Perception: {state.perception.summary} [{state.perception.context_type}]")
+            lines.append(_fr(f"Perception: {state.perception.summary} [{state.perception.context_type}]"))
 
         # affect_drives.md Item B (D-0069, 2026-08-29) — carried-vs-instantaneous contrast. Item A above
         # already renders the CARRIED mood (state.affect, "you are carrying...") when notable; this line is
@@ -286,13 +338,13 @@ class ExecutiveNode(NodeBase):
                 "named above)" if _fp_fired else "Emotion"
             )
             from core import mood as _mood
-            lines.append(f"{_emotion_label}: {_mood.emotion_words(e.primary, e.valence, e.arousal)}")
+            lines.append(_fr(f"{_emotion_label}: {_mood.emotion_words(e.primary, e.valence, e.arousal)}"))
 
-        if state.salience:
-            lines.append(
+        if state.salience and not _urgd.is_deterministic(state.salience):   # D-1509: a rule-made reading gets no line
+            lines.append(_fr(
                 f"Salience: urgency is {_mood.urgency_word(state.salience.urgency)}, "
                 f"focus=[{', '.join(state.salience.focus)}]"
-            )
+            ))
 
         if state.attention:
             lines.append(f"Attention (your own focus, monitored): {state.attention.note()}")
@@ -327,9 +379,10 @@ class ExecutiveNode(NodeBase):
                 _recall_now.append(f"Self-model: {state.recall.self_model}")
         elif state.memory_fragments:
             _recall_now.append(f"Memory context ({len(state.memory_fragments)} fragment(s)):")
-            for frag in state.memory_fragments[:6]:
+            from core import count_limits as _cl   # J-5816 (switch count_limits_off)
+            for frag in _cl.first(state.memory_fragments, 6, "executive.memories"):
                 # Use readable_label() so Carl sees what kind of memory each fragment is.
-                _recall_now.append(f"  [{frag.readable_label()}] {frag.content[:600]}")
+                _recall_now.append(f"  [{frag.readable_label()}] {frag.content}")
 
         # J-2161 / D-0435 A (docs/staged/measurement_to_action.md arm 4): the open doubt he raised about his own
         # thinking a moment ago, pulled by the orchestrator (core/doubt_seed.pull) -- his own words, judged genuine
@@ -340,7 +393,7 @@ class ExecutiveNode(NodeBase):
         # until the defeater on D-0613 is met; the injection code is kept as is.
         if getattr(state, "doubt_seed", None):
             _recall_now.append("A doubt you raised about your own thinking a few minutes ago (your own words, "
-                               f"still open): {state.doubt_seed[:400]}")
+                               f"still open): {state.doubt_seed}")
 
         # T2 read-back — recurring subconscious patterns. The Executive sees these
         # so it can choose 'challenge' mode against its own evasion, not just 'answer'.
@@ -387,7 +440,7 @@ class ExecutiveNode(NodeBase):
             # prompts since 2026-10-06 joined to data/training/reflection.jsonl show draft median
             # 514 / max 845 chars, so the cap has never bitten (0 of 313; F-3529, J-2862).
             # It is a ceiling for a runaway draft, not a limit anything currently hits.
-            lines.append(f"Reflection: {r.draft[:900]}")
+            lines.append(f"Reflection: {r.draft}")
             if EXECUTIVE_SHOW_REFLECTION_CONFIDENCE:   # J-3836: off per D-0671 (near-constant, uninformative)
                 lines.append(f"Reflection confidence: {_mood.confidence_word(r.confidence)}")
 
@@ -401,6 +454,8 @@ class ExecutiveNode(NodeBase):
             else:
                 lines.append(f"Critic: REJECTED — corrections: {'; '.join(c.corrections)}")
 
+        # J-4422 (B2s): shadow tap, observe-only; peeks the broadcast buffer, injects nothing.
+        from core import broadcast_tap_shadow as _bts; _bts.tap("reply_context", state)
         return "\n".join(lines)
 
     def _write_output(self, state: CognitiveState, data: dict) -> None:

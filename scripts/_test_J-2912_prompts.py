@@ -45,7 +45,11 @@ print("[1] prompt texts")
 check("PROMPT_V2 is on", fl.PROMPT_V2 is True)
 for nm in ("WHY", "CONS", "AGAINST"):
     v2, v1, live = getattr(fl, f"_{nm}_SYS_V2"), getattr(fl, f"_{nm}_SYS_V1"), getattr(fl, f"_{nm}_SYS")
-    check(f"{nm}: live alias is the V2 text", live is v2 or (nm == "CONS" and live is fl._CONS_SYS_V3))  # J-4170: CONS V3
+    # J-4170: CONS runs the V3 text; J-4119: HARDEN_V2B appends two sentences to the live WHY and CONS texts (the V2 text itself stays
+    # byte-for-byte as the base: the live alias is base + hardening, never a different base)
+    base = fl._CONS_SYS_V3 if (nm == "CONS" and fl.CONS_PROMPT_V3) else v2
+    hard = {"WHY": fl._WHY_HARDEN, "CONS": fl._CONS_HARDEN}.get(nm, "") if fl.HARDEN_V2B else ""
+    check(f"{nm}: live alias is the V2 text (CONS: V3; WHY/CONS: plus the J-4119 hardening)", live == base + hard)
     check(f"{nm}: V2 has no literal /no_think (model_client adds it on llama-server lanes)", "no_think" not in v2)
     check(f"{nm}: V1 kept byte-for-byte as the revert (still starts /no_think)", v1.startswith("/no_think\n"))
     check(f"{nm}: V2 names the QUESTION", "QUESTION" in v2)
@@ -89,22 +93,23 @@ with isolate(also=[(fl, ["SHADOW_LOG"])], db="empty") as lab:
     reply.clear(); reply.update({"why": long_why, "cites": [1, 2, 9], "supports": "partly"})
     w = asyncio.run(fl._stop_why(Q, GR))
     check("why user prompt is labelled QUESTION", seen["user"].startswith("QUESTION: " + Q))
-    check("why uses the V2 system prompt", seen["system"] is fl._WHY_SYS_V2)
-    check("why clipped on a boundary, not mid-word (<= 400, ends '.' or '...')", len(w["text"]) <= 400 and (w["text"].endswith(".") or w["text"].endswith("...")), w["text"][-40:])
+    check("why uses the live (V2 + J-4119 hardening) system prompt", seen["system"] is fl._WHY_SYS and fl._WHY_SYS.startswith(fl._WHY_SYS_V2))
+    check("why shown whole, never cut (J-4961 retired the 400 clip)", w["text"] == long_why.strip(), w["text"][-40:])
     check("why cites filtered to real grounds", w["cites"] == [1, 2])
     reply.update({"why": "I have only a cat by a door here.", "cites": [1], "supports": "no"})
     w = asyncio.run(fl._stop_why("The bluebird comes in March.", GR))
     check("why on a statement is labelled CLAIM", seen["user"].startswith("CLAIM: "))
     check("why short text untouched", w["text"] == "I have only a cat by a door here.")
+    _live_why = fl._WHY_SYS
     fl.PROMPT_V2 = False
     fl._WHY_SYS = fl._WHY_SYS_V1
     w = asyncio.run(fl._stop_why(Q, GR))
-    check("V2 off: why is the old CLAIM label + old prompt + hard 400 cut", seen["user"].startswith("CLAIM: ") and seen["system"] is fl._WHY_SYS_V1)
+    check("V2 off: why is the old CLAIM label + old prompt", seen["user"].startswith("CLAIM: ") and seen["system"] is fl._WHY_SYS_V1)
     reply.update({"why": "x" * 500})
     w = asyncio.run(fl._stop_why(Q, GR))
-    check("V2 off: hard [:400]", len(w["text"]) == 400)
+    check("V2 off: the 500-character WHY is still shown whole (J-4961: no hard [:400])", len(w["text"]) == 500)
     fl.PROMPT_V2 = True
-    fl._WHY_SYS = fl._WHY_SYS_V2
+    fl._WHY_SYS = _live_why
 
     print("[4] consequences")
     reply.clear(); reply.update({"consequences": [{"text": "Doubt is recorded in his notes on courage.", "slot": "how", "checkable": "memory"},
@@ -133,7 +138,7 @@ with isolate(also=[(fl, ["SHADOW_LOG"])], db="empty") as lab:
     check("against: empty cites list falls back to the [n] the sentence names (real grounds only)", a["cites"] == [2], str(a))
     reply.update({"objection": "x " * 300, "cites": [1], "scope": ""})
     a = asyncio.run(fl._stop_against(Q, GR))
-    check("against clipped on a boundary", len(a["text"]) <= 400)
+    check("against shown whole, never cut (J-4961 retired the 400 clip)", a["text"] == ("x " * 300).strip())
     check("no grounds -> no call (unchanged)", asyncio.run(fl._stop_against(Q, []))["skipped"] == "no-grounds")
     check("cargo_status: a=yes + empty objection (c skipped) reads held_within_scope, as before J-2912",
           fl.cargo_status({"a": "yes", "c": "skipped"}) == "held_within_scope")

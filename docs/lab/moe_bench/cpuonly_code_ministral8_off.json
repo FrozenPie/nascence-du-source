@@ -1,0 +1,167 @@
+{
+ "meta": {
+  "gguf": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+  "ngl": 99,
+  "ncmoe": 99,
+  "threads": 24,
+  "ctx": 8192,
+  "hubs": "stopped"
+ },
+ "model": "ministral8",
+ "think": "off",
+ "passed": 9,
+ "n": 15,
+ "label": "inferred (screening, 15-task bank)",
+ "rows": [
+  {
+   "id": "py_parse_duration",
+   "pass": false,
+   "wall_s": 18.58,
+   "prompt_tokens": 112,
+   "completion_tokens": 252,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ")==45 and parse_duration('2d4h')==187200 and parse_duration('90m')==5400\n           ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_zele6s_m\\sol.py\", line 17, in parse_duration\n    raise ValueError(\"No unit specified for number\")\nValueError: No unit specified for number\n"
+  },
+  {
+   "id": "py_lru",
+   "pass": true,
+   "wall_s": 18.63,
+   "prompt_tokens": 94,
+   "completion_tokens": 258,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "py_merge_intervals",
+   "pass": true,
+   "wall_s": 13.2,
+   "prompt_tokens": 114,
+   "completion_tokens": 179,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "py_fix_bug",
+   "pass": true,
+   "wall_s": 9.22,
+   "prompt_tokens": 98,
+   "completion_tokens": 123,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "py_topo",
+   "pass": true,
+   "wall_s": 21.14,
+   "prompt_tokens": 98,
+   "completion_tokens": 292,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "py_wordfreq_script",
+   "pass": true,
+   "wall_s": 11.37,
+   "prompt_tokens": 87,
+   "completion_tokens": 155,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "py_json_path",
+   "pass": true,
+   "wall_s": 11.35,
+   "prompt_tokens": 94,
+   "completion_tokens": 152,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "py_rate_limiter",
+   "pass": true,
+   "wall_s": 13.67,
+   "prompt_tokens": 100,
+   "completion_tokens": 183,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "py_regex_email",
+   "pass": true,
+   "wall_s": 10.55,
+   "prompt_tokens": 95,
+   "completion_tokens": 138,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "js_inventory",
+   "pass": false,
+   "wall_s": 12.24,
+   "prompt_tokens": 117,
+   "completion_tokens": 158,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ")\n    at Module.require (node:internal/modules/cjs/loader:1556:12)\n    at require (node:internal/modules/helpers:152:16)\n    at Object.<anonymous> (C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_xwnbd2tj\\test.js:1:19)\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\n\nNode.js v24.14.1\n"
+  },
+  {
+   "id": "js_pathfind",
+   "pass": false,
+   "wall_s": 27.15,
+   "prompt_tokens": 107,
+   "completion_tokens": 365,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ")\n    at Module.require (node:internal/modules/cjs/loader:1556:12)\n    at require (node:internal/modules/helpers:152:16)\n    at Object.<anonymous> (C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_wxcdj707\\test.js:1:22)\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\n\nNode.js v24.14.1\n"
+  },
+  {
+   "id": "js_debounce",
+   "pass": false,
+   "wall_s": 9.29,
+   "prompt_tokens": 107,
+   "completion_tokens": 121,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "js/loader:1533:32)\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.14.1\n"
+  },
+  {
+   "id": "js_fix_async",
+   "pass": false,
+   "wall_s": 10.94,
+   "prompt_tokens": 134,
+   "completion_tokens": 139,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": " 20\n+   },\n+   Promise {\n+     30\n+   }\n-   50,\n-   10,\n-   40,\n-   20,\n-   30\n  ]\n\n    at C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_tz1te62x\\test.js:4:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n"
+  },
+  {
+   "id": "py_dataclass_state",
+   "pass": true,
+   "wall_s": 13.39,
+   "prompt_tokens": 100,
+   "completion_tokens": 177,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": ""
+  },
+  {
+   "id": "py_trace_output",
+   "pass": false,
+   "wall_s": 3.81,
+   "prompt_tokens": 118,
+   "completion_tokens": 45,
+   "finish": "stop",
+   "reasoning_chars": 0,
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_bojd96ty\\sol.py\", line 5, in <module>\n    assert answer()==\"[1, 3]\\n[1, 3, 5]\\n[9]\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  }
+ ]
+}

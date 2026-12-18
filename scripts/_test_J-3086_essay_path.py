@@ -19,8 +19,12 @@ sys.path.insert(0, str(ROOT))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import core                                    # noqa: E402  (before anything that could resolve to C:\Nascence)
+# 2026-12-09: written for switches-off behaviour; the live data/flow_switches.json must not change the answer.
+from core import flow_switch as _fs  # noqa: E402
+_fs._SWITCH_F = __import__('pathlib').Path(__import__('tempfile').gettempdir()) / 'no_flow_switches.json'
 assert Path(core.__file__).resolve().is_relative_to(ROOT), core.__file__
 from core import essay_lesson as el            # noqa: E402
+from core import model_client as mc            # noqa: E402
 
 FAILS: list[str] = []
 
@@ -52,12 +56,22 @@ class Fake:
     """outline: 'raise' | a dict returned for the outline call. sections: texts the section writer returns in turn.
     outlines: optional list consumed one per outline call (overrides outline). Records the fallback call."""
     def __init__(self, outline, sections=(), outlines=None):
+        mc.call_node_prose = self.prose   # J-5789: the section writer's live seam
         self.outline, self.sections, self.outlines = outline, list(sections), outlines
         self.fb = None
         self.i = 0
 
+    async def prose(self, base_urls, system, user, *, max_tokens=0, temperature=0.0, min_chars=80, **_kw):
+        """J-5789: with plain_prose.GRAND_WORK_PLAIN_PROSE on (D-0823) the section writer calls
+        model_client.call_node_prose, not call_json. Same script, same short-reply ValueError as the real one."""
+        reply = await self(base_urls, system, user, max_tokens=max_tokens, temperature=temperature)
+        text = str((reply or {}).get("section", "")).strip()
+        if len(text) < min_chars:
+            raise ValueError("unusable prose reply (%d chars)" % len(text))
+        return text
+
     async def __call__(self, base_urls, system, user, max_tokens=0, temperature=0.0):
-        if "Plan a real ESSAY" in system:
+        if "plan a real ESSAY" in system:
             self.i = 0
             o = self.outlines.pop(0) if self.outlines else self.outline
             if o == "raise":

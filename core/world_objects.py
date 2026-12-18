@@ -128,6 +128,15 @@ def mutate_object_position(
     obj.setdefault("history", []).append(history_entry)
     
     _save_objects()
+    if new_location:
+        # J-6128 (F-7113): an object that also lives in world_substrate moves in both stores or the two disagree.
+        try:
+            from core import world_substrate as _ws
+            _ws.sync_location(object_id, new_location)
+        except profile.NonLiveWriteError:
+            raise
+        except Exception as exc:
+            logger.debug("[world-objects] substrate location sync failed (non-fatal): %s", exc)
     return obj
 
 
@@ -283,26 +292,46 @@ def _density_of(object_id: str) -> float:
 
 
 # ── KING-TIDE GATE (J-3797, D-0694 ruled (c)) ───────────────────────────────────────────────────────────
-# Flag default OFF: king_tide_now() is then exactly the old bare `level >= 0.92`, byte for byte.
+# Flag OFF: king_tide_now() is then exactly the old bare `level >= 0.92`, byte for byte.
 # ON: level >= KING_TIDE_THRESHOLD AND the calendar day is one of ~KING_TIDE_DAYS_PER_YEAR drawn
 # deterministically (random.Random(f"king|{date}")). Travis gave no number; 8/yr is the one-constant start.
-KING_TIDE_GATE_ENABLED = False
+KING_TIDE_GATE_ENABLED = True       # on: founder 2026-12-09, "8 days" (D-1266, J-5812 batch)
 KING_TIDE_THRESHOLD = 0.99
 KING_TIDE_LEGACY_THRESHOLD = 0.92
 KING_TIDE_DAYS_PER_YEAR = 8
+# Only about this many days a year ever reach the threshold on the sine tide (2026-2036 mean), so the draw is made
+# against them; drawn against all 365 it gave about 3 king days a year, not 8.
+KING_TIDE_REACHABLE_DAYS = 116
 
 
 def _king_day(t: float) -> bool:
     import datetime as _dt
     date = _dt.date.fromtimestamp(t)
-    # Per-day probability chosen so ~DAYS_PER_YEAR days qualify; the draw is a pure function of the date.
-    return _random.Random(f"king|{date.isoformat()}").random() < (KING_TIDE_DAYS_PER_YEAR / 365.0)
+    # Per-day probability chosen so ~DAYS_PER_YEAR days are drawn AND reach the threshold; a pure function of the date.
+    return _random.Random(f"king|{date.isoformat()}").random() < (KING_TIDE_DAYS_PER_YEAR / KING_TIDE_REACHABLE_DAYS)
+
+
+def _real_tide_live(t: float | None = None) -> bool:
+    try:
+        from core import world_place as _wp
+        return _wp.tide_live(time.time() if t is None else t)
+    except Exception:
+        return False
+
+
+def king_tide_heard() -> bool:
+    """Is a king-tide float-away heard rather than announced (D-0694 (c))?"""
+    return KING_TIDE_GATE_ENABLED or _real_tide_live()
 
 
 def king_tide_now(t: float | None, level: float | None) -> bool:
-    """Is this a king tide? Flag off: the legacy bare threshold. Flag on: the ruled rare event."""
+    """Is this a king tide? Flag off: the legacy bare threshold. Flag on: the ruled rare event.
+    With the real-moon tide live (J-4617, D-1260) the coast decides: no day draw, whatever the gate flag says."""
     if level is None:
         return False
+    if _real_tide_live(t):
+        from core import tide_lunitidal as _tl
+        return level >= _tl.KING_LEVEL
     if not KING_TIDE_GATE_ENABLED:
         return level >= KING_TIDE_LEGACY_THRESHOLD
     if level < KING_TIDE_THRESHOLD:

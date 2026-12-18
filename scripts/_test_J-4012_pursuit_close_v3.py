@@ -9,7 +9,11 @@ sys.path.insert(0, str(ROOT))
 import core  # BEFORE lab_env
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 import core.pursuit_close_shadow as pcs
+pcs.SHADOW_ENABLED = True   # retired by D-1273; this test exercises the ask path
 import core.done_when as dw
+import core.flow_switch as _fs
+_on = _fs.on
+_fs.on = lambda name, *a, **k: False if name == "whole_text" else _on(name, *a, **k)  # J-5708: checks the last-6 tail (switch off)
 import core.judge_panel as jp
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")
 from lab_env import isolate

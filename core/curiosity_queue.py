@@ -48,6 +48,13 @@ _FIRST_PERSON = re.compile(r"\b(i|i'm|i've|i'd|i'll|my|me|myself|mine|am i)\b", 
 #  PRISM_V2 = False restores the old prompt, the raw_text input and the pronoun-only check (a rollback, not a mode).
 PRISM_V2 = True
 
+# J-5898 / D-1400 (travis 2026-12-09, restart-gated): the prism RETIRES as an exit into the Frontier. F-6803: 0 of 69 prism
+# questions with material were answerable from it. The prism still runs and still logs to curiosity_shadow.jsonl
+# (seeded is then False on every row); it just no longer calls frontier.note_question(..., "prism").
+# PRISM_SEED_FRONTIER = True restores the 2026-06-24 seeding (a rollback, not a mode). Revisit if the Frontier starts
+# attaching material that answers prism questions (D-1400's defeater).
+PRISM_SEED_FRONTIER = False
+
 _HOUSE = re.compile(r"\b(travis|nascence)\b", re.IGNORECASE)
 _FICTION_FRAME = re.compile(r"\b(characters?|protagonists?|narrators?|poems?|literary works?|narrative space|fictional)\b",
                             re.IGNORECASE)
@@ -139,7 +146,7 @@ def enqueue(source: str, raw_text: str, meta: dict | None = None) -> str | None:
                     if prev.get("status") == "pending" or now - float(prev.get("ts", 0) or 0) < _DEDUP_COOLDOWN_S:
                         return None
             item = {"id": uuid.uuid4().hex[:10], "ts": time.time(), "source": source,
-                    "raw_text": raw_text[:400], "status": "pending", "meta": meta or {}}
+                    "raw_text": raw_text, "status": "pending", "meta": meta or {}}
             q_path = profile.guard_path(_QUEUE)   # J-1820 / F-2442: fenced before any I/O; a non-live process is refused here and swallowed below
             q_path.parent.mkdir(parents=True, exist_ok=True)
             with open(q_path, "a", encoding="utf-8") as fh:
@@ -269,7 +276,7 @@ async def transform_and_seed(call_json, urls, limit: int = 4) -> int:
     for it in pending:
         transformed, field, ok, seeded, reason = "", "", False, False, "call_failed"
         # J-3033: the prism reads the whole thought when the producer carried it; an old row falls back to raw_text
-        full = str((it.get("meta") or {}).get("full_text") or "").strip()[:400] if PRISM_V2 else ""
+        full = str((it.get("meta") or {}).get("full_text") or "").strip() if PRISM_V2 else ""
         src_text = full or it["raw_text"]
         try:
             sysp, usr = prism_prompt(src_text)
@@ -279,7 +286,7 @@ async def transform_and_seed(call_json, urls, limit: int = 4) -> int:
             ok, reason = world_facing_verdict(transformed, src_text)
         except Exception as exc:
             logger.debug("[curiosity-queue] de-personalization prism call failed (non-fatal): %s", exc)
-        if ok and transformed:
+        if ok and transformed and PRISM_SEED_FRONTIER:   # J-5898 / D-1400: off since the retire
             try:
                 from core import frontier as _frontier
                 seeded = bool(_frontier.note_question(transformed, "prism"))   # the live redirect into cognition

@@ -1,0 +1,30 @@
+labels: gold_labels.json; contested dropped vs: no
+source files: replay_results*.jsonl
+gold 81 pairs: {'R': 35, 'A': 20, 'T': 26}; by source {('confirmed', 'R'): 26, ('confirmed', 'A'): 15, ('pending', 'T'): 7, ('confirmed', 'T'): 19, ('pending', 'R'): 9, ('pending', 'A'): 5}
+
+### V0
+- rulings 59 of 81 labelled; decided 56/59 = 95% [86-98]; how {'tiebreak': 20, 'unavailable': 3, 'agreed': 36}
+- pass rate (all labelled, decided): 48/56 = 86% [74-93]
+- agreement with gold: 20/56 = 36% [24-49]
+- agreement, labeler-unsure items dropped: 14/48 = 29% [18-43]
+- FALSE-KEEP (gold non-advance passed): 35/42 = 83% [69-92]   [restate R: 19/22 = 86% [67-95]; tour T: 16/20 = 80% [58-92]]
+- FALSE-REJECT (gold advance refused): 1/14 = 7% [1-31]
+- KEEP RATE on the panel-confirmed sample: 37/43 = 86% [73-93]
+- pass rate on the not-yet-judged pending items: 11/13 = 85% [58-96]
+- kappa(panel, gold) = 0.05
+- judge gemma4:12b v1: says yes 37/56 = 66% [53-77]; agrees with gold 29/56 = 52% [39-64]
+- judge falcon3:7b v2: says yes 54/59 = 92% [82-96]; agrees with gold 19/59 = 32% [22-45]
+
+### V1
+- rulings 0 of 81 labelled; decided n/a (0); how {}
+
+### V2
+- rulings 0 of 81 labelled; decided n/a (0); how {}
+
+### V3
+- rulings 0 of 81 labelled; decided n/a (0); how {}
+
+### paired change vs V0 (decided in both)
+- V1: n=0; pass->fail 0 (of which correct, gold non-advance: 0; wrong, gold advance lost: 0); fail->pass 0
+- V2: n=0; pass->fail 0 (of which correct, gold non-advance: 0; wrong, gold advance lost: 0); fail->pass 0
+- V3: n=0; pass->fail 0 (of which correct, gold non-advance: 0; wrong, gold advance lost: 0); fail->pass 0

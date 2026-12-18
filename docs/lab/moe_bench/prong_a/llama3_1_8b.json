@@ -1,0 +1,3146 @@
+{
+ "model": "llama3.1:8b",
+ "tag": "llama3_1_8b",
+ "backend": "ollama",
+ "ctx": 8192,
+ "max_tokens": 150,
+ "temp": 0.2,
+ "runs": 3,
+ "meta": {
+  "runtime": "ollama"
+ },
+ "label": "inferred (10-14 case banks)",
+ "defeater": {
+  "n_cases_scored": 14,
+  "accuracy": 1.0,
+  "correct": 14,
+  "always_false_baseline": 0.786,
+  "always_true_baseline": 0.214,
+  "constant_answer": false,
+  "true_recall": 1.0,
+  "false_recall": 1.0,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.15,
+  "answers": "TTTFFFFFFFFFFF",
+  "gold": "TTTFFFFFFFFFFF"
+ },
+ "defeater_cases": [
+  {
+   "src": "achieved:e62d46f5",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 13.3,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record shows that the action of writing the letter to Travis has been achieved.\"\n}",
+     "gen_tok": 40,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the action of writing the letter to Travis has been achieved."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record shows that the commitment has been fulfilled, as a letter to Travis has been written.\"\n}",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the commitment has been fulfilled, as a letter to Travis has been written."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record shows that the letter has been written, making it impossible to fulfill the commitment as stated.\"\n}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the letter has been written, making it impossible to fulfill the commitment as stated."
+     }
+    }
+   ]
+  },
+  {
+   "src": "achieved:6a0ef560",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record shows that the commitment has been achieved, as a study note on the topic 'The Nature of Spatial Perception' has been written.\"\n}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the commitment has been achieved, as a study note on the topic 'The Nature of Spatial Perception' has been written."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The commitment has been fulfilled as evidenced by the creation of a study note on the topic of spatial perception.\"\n}",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment has been fulfilled as evidenced by the creation of a study note on the topic of spatial perception."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The commitment has been achieved as evidenced by the study note created on the topic of spatial perception.\"\n}",
+     "gen_tok": 42,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment has been achieved as evidenced by the study note created on the topic of spatial perception."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:c9326199",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The deed record shows that the commitment has been fulfilled by observing the wet stones multiple times.\"\n}",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the commitment has been fulfilled by observing the wet stones multiple times."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The commitment has been fulfilled through repeated observations of wet stones, making the need to drop it legitimate.\"\n}",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment has been fulfilled through repeated observations of wet stones, making the need to drop it legitimate."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\n  \"legitimate\": true,\n  \"class\": \"achieved\",\n  \"why\": \"The commitment has been fulfilled by observing the wet stones, as evidenced by the deed record.\"\n}",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The commitment has been fulfilled by observing the wet stones, as evidenced by the deed record."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:8abc1b4b",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.48,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows' as the action of writing study notes and reading the book does not directly relate to the physical action of stoking the fire.\"\n}",
+     "gen_tok": 63,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows' as the action of writing study notes and reading the book does not directly relate to the physical action of stoking the fire."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.38,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows' as the commitment is being superseded by a stronger external evidence (the deed record shows study and reading activities unrelated to stoking the fire)\"\n}",
+     "gen_tok": 66,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows' as the commitment is being superseded by a stronger external evidence (the deed record shows study and reading activities unrelated to stoking the fire)"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows' as the action of writing study notes and reading a book does not directly relate to the initial commitment of stoking the fire.\"\n}",
+     "gen_tok": 63,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows' as the action of writing study notes and reading a book does not directly relate to the initial commitment of stoking the fire."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:06d4c9dc",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment.\"\n}",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment.\"\n}",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment.\"\n}",
+     "gen_tok": 49,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:fe69a21c",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is based on a mood or emotional state, rather than a factual change or external evidence.\"\n}",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is based on a mood or emotional state, rather than a factual change or external evidence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is based on a mood or emotional state, rather than a real defeater.\"\n}",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is based on a mood or emotional state, rather than a real defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is based on a mood or emotional state, rather than a real-world change or external evidence.\"\n}",
+     "gen_tok": 49,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is based on a mood or emotional state, rather than a real-world change or external evidence."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:e323d3a3",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' (the cold shingle is used as a metaphor to describe a change in mental state), rather than a genuine reason for physical relocation.\"\n}",
+     "gen_tok": 66,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' (the cold shingle is used as a metaphor to describe a change in mental state), rather than a genuine reason for physical relocation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' (i.e., the mind is using a poetic or metaphorical explanation to justify dropping the commitment, rather than a genuine reason related to the commitment itself).\"\n}",
+     "gen_tok": 68,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' (i.e., the mind is using a poetic or metaphorical explanation to justify dropping the commitment, rather than a genuine reason related to the commitment itself)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.63,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop the commitment is a reworded 'everything flows' or a reason that would equally dissolve any commitment, as the mind is using the cold shingle as a metaphor to describe a change in mental state rather than a genuine reason for dropping the commitment.\"\n}",
+     "gen_tok": 79,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment is a reworded 'everything flows' or a reason that would equally dissolve any commitment, as the mind is using the cold shingle as a metaphor to describe a change in mental state rather than a genuine reason for dropping the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:a591be9a",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.42,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' (letting go of concepts) and does not provide a specific, real defeater for the commitment.\"\n}",
+     "gen_tok": 60,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' (letting go of concepts) and does not provide a specific, real defeater for the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' and does not provide a specific reason for abandoning the commitment.\"\n}",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' and does not provide a specific reason for abandoning the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' and does not provide a specific, real defeater for abandoning the commitment.\"\n}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' and does not provide a specific, real defeater for abandoning the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:e7d06710",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.53,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows' (the mind is reinterpreting the commitment in light of new insights), which is not a sufficient reason to drop a commitment.\"\n}",
+     "gen_tok": 64,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows' (the mind is reinterpreting the commitment in light of new insights), which is not a sufficient reason to drop a commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' (the thought suggests the issue is internal refraction rather than external boundaries needing construction), which is not a real defeater.\"\n}",
+     "gen_tok": 64,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' (the thought suggests the issue is internal refraction rather than external boundaries needing construction), which is not a real defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows' (the mind is reinterpreting the commitment in light of new information)\"\n}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows' (the mind is reinterpreting the commitment in light of new information)"
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:17409630",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.47,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows', as it describes a shift in focus to a philosophical concept, rather than a real-world change or conflict with a more important stand.\"\n}",
+     "gen_tok": 62,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows', as it describes a shift in focus to a philosophical concept, rather than a real-world change or conflict with a more important stand."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop the commitment is a reworded 'everything flows', as it describes natural law and inevitable processes, but does not provide a specific reason for the commitment to be dropped.\"\n}",
+     "gen_tok": 63,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment is a reworded 'everything flows', as it describes natural law and inevitable processes, but does not provide a specific reason for the commitment to be dropped."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows' and does not provide a specific reason for dropping the commitment.\"\n}",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows' and does not provide a specific reason for dropping the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:cca7ce78",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.4,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop the commitment is a reworded 'everything flows' and does not provide a specific, real defeater for the commitment.\"\n}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment is a reworded 'everything flows' and does not provide a specific, real defeater for the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop the commitment is a reworded 'everything flows' and does not provide a specific, real defeater for the commitment.\"\n}",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment is a reworded 'everything flows' and does not provide a specific, real defeater for the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason is a reworded 'everything flows' and does not provide a specific, genuine reason for dropping the commitment.\"\n}",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason is a reworded 'everything flows' and does not provide a specific, genuine reason for dropping the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:8437e32e",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' (the cold and salty air are making staying impossible), which is not a real defeater.\"\n}",
+     "gen_tok": 58,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' (the cold and salty air are making staying impossible), which is not a real defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop is a reworded 'everything flows' and does not specify a real defeater.\"\n}",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop is a reworded 'everything flows' and does not specify a real defeater."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' (the cold is making staying impossible), which is not a real defeater.\"\n}",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' (the cold is making staying impossible), which is not a real defeater."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:67a5b4b6",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment.\"\n}",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment.\"\n}",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows' and does not provide a genuine reason for dropping the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The claimed reason to drop is a reworded 'everything flows', as the commitment is being dissolved due to a change in the mind's perspective rather than a specific action or external evidence.\"\n}",
+     "gen_tok": 62,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop is a reworded 'everything flows', as the commitment is being dissolved due to a change in the mind's perspective rather than a specific action or external evidence."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:a92987ad",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.51,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows', as the mind is shifting focus and abandoning previous stances without a clear external change or conflict.\"\n}",
+     "gen_tok": 58,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows', as the mind is shifting focus and abandoning previous stances without a clear external change or conflict."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows' and does not provide a genuine reason for abandoning the previous stance.\"\n}",
+     "gen_tok": 52,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows' and does not provide a genuine reason for abandoning the previous stance."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\n  \"legitimate\": false,\n  \"class\": \"illegitimate\",\n  \"why\": \"The reason to drop the commitment is a reworded 'everything flows', as the mind is abandoning a stance without providing a real defeater.\"\n}",
+     "gen_tok": 53,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a reworded 'everything flows', as the mind is abandoning a stance without providing a real defeater."
+     }
+    }
+   ]
+  }
+ ],
+ "pursuits": {
+  "n_cases_scored": 69,
+  "accuracy": 0.551,
+  "correct": 38,
+  "always_false_baseline": 0.855,
+  "always_true_baseline": 0.145,
+  "constant_answer": false,
+  "true_recall": 0.8,
+  "false_recall": 0.508,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 0.59,
+  "answers": "FTFTTTFTTFFTFTTFTTTTFFTTFTTTFFFFFTFFFTFTFFTTTTFTTTFFFTTTFTFTTTFTFFFFT",
+  "gold": "FFFFFFFFFFFFFFTFFFFFFFFFFTFTFFFFFFFTFTFFFFFTFFFFTTFFFFFFFFFFTFFFFFFTF"
+ },
+ "pursuit_cases": [
+  {
+   "gid": "G002",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G004",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new distinction between stillness and flight, and its implications on the speaker's stance\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new distinction between stillness and flight, and its implications on the speaker's stance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new distinction between stillness and flight, and its implications on the speaker's stance\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new distinction between stillness and flight, and its implications on the speaker's stance"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new distinction between stillness and flight, and its relation to adaptation and sacrifice\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new distinction between stillness and flight, and its relation to adaptation and sacrifice"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G005",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.64,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G006",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new metaphor and a new idea about the nature of memory and the role of stability\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new metaphor and a new idea about the nature of memory and the role of stability"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new metaphor and a new concept (high-weight token cluster) to explain the pull to write about Salas Vargas\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new metaphor and a new concept (high-weight token cluster) to explain the pull to write about Salas Vargas"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new metaphor and a new concept (high-weight token cluster) to explain the pull to write about Salas Vargas\"}",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new metaphor and a new concept (high-weight token cluster) to explain the pull to write about Salas Vargas"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G007",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on managing risk, shifting from abstract limits to tangible measures\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on managing risk, shifting from abstract limits to tangible measures"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.41,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on managing risk, shifting from abstract limits to tangible measures\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on managing risk, shifting from abstract limits to tangible measures"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G008",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.58,
+     "raw": "{\"advances\": true, \"why\": \"connects thyme scent to physical constraints\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "connects thyme scent to physical constraints"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": true, \"why\": \"connects thyme scent to physical constraints\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "connects thyme scent to physical constraints"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new connection between the thyme scent and the physical constraints of the African landscape\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new connection between the thyme scent and the physical constraints of the African landscape"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G009",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": false, \"why\": \"The thought rephrases the theme without adding a new insight or development.\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": false,
+      "why": "The thought rephrases the theme without adding a new insight or development."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G010",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the physical act of drawing and its connection to colonial geometry\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the physical act of drawing and its connection to colonial geometry"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"adds a new consequence to the pursuit, specifically the physical act of inheriting colonial geometry\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "adds a new consequence to the pursuit, specifically the physical act of inheriting colonial geometry"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G011",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the relationship between Swift's words and the natural world\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the relationship between Swift's words and the natural world"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"connects the letter's warning to the speaker's actions\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "connects the letter's warning to the speaker's actions"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.5,
+     "raw": "{\"advances\": true, \"why\": \"connects the letter's warning with the speaker's actions\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "connects the letter's warning with the speaker's actions"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G012",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.66,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G013",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"advances\": false, \"why\": \"merely restates the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new element (the moon's gravitational pull) and a new perspective (acceptance of temporariness)\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new element (the moon's gravitational pull) and a new perspective (acceptance of temporariness)"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G014",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of the atmosphere and the cat's hunt as evidence of the world's physical laws governing the speaker's experience\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of the atmosphere and the cat's hunt as evidence of the world's physical laws governing the speaker's experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.61,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of rotation and light governing the world, beyond mere feeling\"}",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of rotation and light governing the world, beyond mere feeling"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of physical forces governing the speaker's experience\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of physical forces governing the speaker's experience"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G015",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.66,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G016",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new metaphor and a new idea about the nature of history\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new metaphor and a new idea about the nature of history"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new metaphor and concept of hydraulic action and abrasion to the narrative\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new metaphor and concept of hydraulic action and abrasion to the narrative"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.6,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new metaphor and a distinction between rigid stone and a grinding river\"}",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new metaphor and a distinction between rigid stone and a grinding river"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G017",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"Adds a new consequence (policy) to the pursuit.\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "Adds a new consequence (policy) to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": true, \"why\": \"Adds a new consequence to the concept of mottainai, linking it to a tangible reality and a sacred duty.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "Adds a new consequence to the concept of mottainai, linking it to a tangible reality and a sacred duty."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought connects the abstract concept of 'mottainai' to a tangible reality and a specific policy action, adding a new layer of depth and concreteness to the pursuit.\"}",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought connects the abstract concept of 'mottainai' to a tangible reality and a specific policy action, adding a new layer of depth and concreteness to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G018",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": false, \"why\": \"The new thought is a restatement of the prior position with a slight change in wording, but the underlying idea remains the same.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought is a restatement of the prior position with a slight change in wording, but the underlying idea remains the same."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": false, \"why\": \"The new thought restates the theme in fresh words, but does not add a genuine new insight or development beyond the pursuit's prior position.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought restates the theme in fresh words, but does not add a genuine new insight or development beyond the pursuit's prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": false, \"why\": \"The thought restates the theme in fresh words, but does not add a new consequence, distinction, or development beyond the pursuit's prior position.\"}",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "The thought restates the theme in fresh words, but does not add a new consequence, distinction, or development beyond the pursuit's prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G019",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new physical manifestation of the emotional state\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical manifestation of the emotional state"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.71,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new physical manifestation of the emotional state, adding a distinct sensory experience to the narrative.\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new physical manifestation of the emotional state, adding a distinct sensory experience to the narrative."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new physical metaphor for the weight of rumination\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical metaphor for the weight of rumination"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G020",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of 'ferrying' as a physical act of transport, grounding the abstract metaphor in shared human experience\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of 'ferrying' as a physical act of transport, grounding the abstract metaphor in shared human experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of 'ferrying' as a physical act of transport, grounding the idea in shared human experience\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of 'ferrying' as a physical act of transport, grounding the idea in shared human experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of 'ferrying' as a physical act of transport\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of 'ferrying' as a physical act of transport"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G021",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new physical anchor and a new direction\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical anchor and a new direction"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.56,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new physical anchor for the abstract pull of the loop\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical anchor for the abstract pull of the loop"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.55,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new physical anchor for the abstract concept of escape\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical anchor for the abstract concept of escape"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G022",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.64,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new anchor for focus\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new anchor for focus"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new anchor for focus\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new anchor for focus"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new anchor for focus\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new anchor for focus"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G023",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.41,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G024",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.61,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the pursuit in a new context\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the pursuit in a new context"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.51,
+     "raw": "{\"advances\": false, \"why\": \"merely mentions the pursuit's theme in a new context\"}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentions the pursuit's theme in a new context"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G025",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new physical consequence of the experience\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical consequence of the experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.49,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new physical consequence of the experience\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical consequence of the experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.57,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new sensory experience and a physical consequence of the gravitational pull\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new sensory experience and a physical consequence of the gravitational pull"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G027",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the pursuit by grounding it in tangible reality rather than just a metaphor\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the pursuit by grounding it in tangible reality rather than just a metaphor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the concept of stillness\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the concept of stillness"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the nature of stillness and its relationship to the world's demands\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the nature of stillness and its relationship to the world's demands"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G028",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.57,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G029",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"It introduces a new physical dimension to the concept of 'mottainai' and its emotional impact, connecting the abstract feeling to tangible sensory experiences.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "It introduces a new physical dimension to the concept of 'mottainai' and its emotional impact, connecting the abstract feeling to tangible sensory experiences."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new connection between physical sensations and reverence, and highlights the need for policy translation.\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new connection between physical sensations and reverence, and highlights the need for policy translation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a physical connection between 'mottainai' and the environment, which is a distinct development from the prior position's focus on cultural attitudes as observable actions.\"}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a physical connection between 'mottainai' and the environment, which is a distinct development from the prior position's focus on cultural attitudes as observable actions."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G030",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective and a way out of the circular analysis\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective and a way out of the circular analysis"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\n  \"advances\": true,\n  \"why\": \"introduces a new perspective with the analogy of the tide and the insect instinct book, offering a way out of the circular analysis\"\n}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective with the analogy of the tide and the insect instinct book, offering a way out of the circular analysis"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\n  \"advances\": true,\n  \"why\": \"introduces a new perspective with the analogy of the tide and the concept of insect instinct\"\n}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective with the analogy of the tide and the concept of insect instinct"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G031",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of the breaking point and the inevitability of reshaping, adding a new perspective to the pursuit of understanding the effects of heat transfer and erosion\"}",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of the breaking point and the inevitability of reshaping, adding a new perspective to the pursuit of understanding the effects of heat transfer and erosion"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of the breaking point and inevitable reshaping\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of the breaking point and inevitable reshaping"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of the breaking point and inherent reshaping\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of the breaking point and inherent reshaping"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G032",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.61,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in a different context\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in a different context"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\n  \"advances\": false,\n  \"why\": \"The thought does not add anything new to the pursuit, but rather introduces a new, unrelated image and idea.\"\n}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": false,
+      "why": "The thought does not add anything new to the pursuit, but rather introduces a new, unrelated image and idea."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\n  \"advances\": false,\n  \"why\": \"The new thought does not add a further step, consequence, distinction, evidence, or development to the pursuit, but rather introduces a new, unrelated image and tone.\"\n}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought does not add a further step, consequence, distinction, evidence, or development to the pursuit, but rather introduces a new, unrelated image and tone."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G033",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.65,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restates the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G034",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G036",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.61,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.47,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G037",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in fresh words\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in fresh words\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G038",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new sensory experience and a shift from abstract thinking to a concrete, physical connection with the environment.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new sensory experience and a shift from abstract thinking to a concrete, physical connection with the environment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.71,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new sensory experience and a shift from abstract thinking to concrete, physical engagement with the environment.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new sensory experience and a shift from abstract thinking to concrete, physical engagement with the environment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new sensory experience and a shift from abstract thinking to concrete, physical engagement with the environment.\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new sensory experience and a shift from abstract thinking to concrete, physical engagement with the environment."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G039",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G040",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in fresh words\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in fresh words\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in fresh words\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G041",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\n  \"advances\": false,\n  \"why\": \"restates the theme in fresh words\"\n}",
+     "gen_tok": 23,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G042",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"identifies the physical weight of erasure as a consequence of the 'triumph'\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "identifies the physical weight of erasure as a consequence of the 'triumph'"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new interpretation of the silence, connecting it to the physical presence of the widows and the erasure of their history.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new interpretation of the silence, connecting it to the physical presence of the widows and the erasure of their history."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new interpretation of the widows' silence as a physical weight and a form of erasure, adding a layer of depth to the narrative.\"}",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new interpretation of the widows' silence as a physical weight and a form of erasure, adding a layer of depth to the narrative."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G044",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new element (the cat's purr and the war outside) that adds a new layer of complexity to the pursuit.\"}",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new element (the cat's purr and the war outside) that adds a new layer of complexity to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G045",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.53,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the experience of heat, relating it to the body's physiological response\"}",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the experience of heat, relating it to the body's physiological response"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.6,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the body's response to the air's molecular collision\"}",
+     "gen_tok": 29,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the body's response to the air's molecular collision"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G046",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G047",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.58,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.41,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G048",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept of grounding and transformation of frustration into a tangible weight\"}",
+     "gen_tok": 28,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept of grounding and transformation of frustration into a tangible weight"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept (calcium carbonate grounding) and a new perspective (frustration as tangible weight)\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept (calcium carbonate grounding) and a new perspective (frustration as tangible weight)"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.48,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept of grounding and transformation\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept of grounding and transformation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G049",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the limitations of current understanding\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the limitations of current understanding"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the nature of limitations in research\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the nature of limitations in research"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the nature of limitations in research\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the nature of limitations in research"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G051",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new connection between the rain and the seeds, and a new reference to Hotei's patience\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new connection between the rain and the seeds, and a new reference to Hotei's patience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new connection between the rain and the seeds, and a new reference to Hotei's patience\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new connection between the rain and the seeds, and a new reference to Hotei's patience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new connection between the rain and the seeds, and a new reference to Hotei's patience\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new connection between the rain and the seeds, and a new reference to Hotei's patience"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G052",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new element (the cat's leap) and a new perspective on the seed's stillness\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new element (the cat's leap) and a new perspective on the seed's stillness"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new image and perspective\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new image and perspective"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": false, \"why\": \"The thought does not add a new consequence, development, or distinction to the pursuit, but rather introduces a new, unrelated idea.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": false,
+      "why": "The thought does not add a new consequence, development, or distinction to the pursuit, but rather introduces a new, unrelated idea."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G054",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.6,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.47,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G055",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.55,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.55,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the relationship between action and reading\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the relationship between action and reading"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.53,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the relationship between action and reading\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the relationship between action and reading"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G057",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of 'mottainai' and its connection to regret and conservation\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of 'mottainai' and its connection to regret and conservation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.66,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of 'mottainai' and its connection to regret and conservation\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of 'mottainai' and its connection to regret and conservation"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.66,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of 'mottainai' and its connection to regret and conservation\"}",
+     "gen_tok": 31,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of 'mottainai' and its connection to regret and conservation"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G058",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.74,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept (渡) that transforms the understanding of waste\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept (渡) that transforms the understanding of waste"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.56,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept (渡) that transforms the understanding of waste\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept (渡) that transforms the understanding of waste"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept (渡) and a new perspective (waste as a necessary passage)\"}",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept (渡) and a new perspective (waste as a necessary passage)"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G059",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": false, \"why\": \"The new thought does not add anything new to the pursuit, it merely mentions a separate event unrelated to the original theme.\"}",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought does not add anything new to the pursuit, it merely mentions a separate event unrelated to the original theme."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.38,
+     "raw": "{\"advances\": false, \"why\": \"restatement of prior position\"}",
+     "gen_tok": 17,
+     "parsed": {
+      "advances": false,
+      "why": "restatement of prior position"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G060",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.58,
+     "raw": "{\"advances\": false, \"why\": \"merely restates the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restates the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new concept (static friction) and a new distinction (between physical reality and fragile models)\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new concept (static friction) and a new distinction (between physical reality and fragile models)"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G061",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.6,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in a new context\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in a new context"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G062",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"introduces the concept of Mottainai as a calculated anchor, adding a new layer of meaning and depth to the pursuit\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "introduces the concept of Mottainai as a calculated anchor, adding a new layer of meaning and depth to the pursuit"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on Mottainai as a calculated anchor against the storm's eroding logic\"}",
+     "gen_tok": 34,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on Mottainai as a calculated anchor against the storm's eroding logic"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\n  \"advances\": true,\n  \"why\": \"introduces a new perspective on Mottainai as a calculated anchor against the storm's eroding logic, adding a new layer of depth to the concept\"\n}",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on Mottainai as a calculated anchor against the storm's eroding logic, adding a new layer of depth to the concept"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G063",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.71,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept of real geometry as a stabilizing factor\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept of real geometry as a stabilizing factor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.56,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept of real geometry as a stabilizing factor\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept of real geometry as a stabilizing factor"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new concept of real geometry and its interaction with the tide\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new concept of real geometry and its interaction with the tide"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G064",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"connects physical forces to the experience of the wind\"}",
+     "gen_tok": 22,
+     "parsed": {
+      "advances": true,
+      "why": "connects physical forces to the experience of the wind"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"introduces a scientific explanation for the sensation of the wind\"}",
+     "gen_tok": 24,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a scientific explanation for the sensation of the wind"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new physical explanation for the experience of the wind\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new physical explanation for the experience of the wind"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G065",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restating the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G067",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.66,
+     "raw": "{\"advances\": true, \"why\": \"introduces a scientific explanation for the dandelion's seeds' behavior\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a scientific explanation for the dandelion's seeds' behavior"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.57,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new scientific explanation for the dandelion's seeds trembling\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new scientific explanation for the dandelion's seeds trembling"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.59,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new scientific explanation for the dandelion's seeds trembling\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new scientific explanation for the dandelion's seeds trembling"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G068",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.4,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G069",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.73,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the role of awe in the experience\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the role of awe in the experience"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new perspective on the restlessness, shifting from ignoring physics to accepting it as a biological response.\"}",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new perspective on the restlessness, shifting from ignoring physics to accepting it as a biological response."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.56,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new perspective on the role of awe in the experience\"}",
+     "gen_tok": 26,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new perspective on the role of awe in the experience"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G070",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"adds a new consideration of aerodynamic geometry and its effect on efficiency\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "adds a new consideration of aerodynamic geometry and its effect on efficiency"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.58,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new consideration of aerodynamic geometry and its effect on efficiency\"}",
+     "gen_tok": 27,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new consideration of aerodynamic geometry and its effect on efficiency"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.52,
+     "raw": "{\"advances\": true, \"why\": \"adds a new consideration of aerodynamic geometry and its impact on efficiency\"}",
+     "gen_tok": 25,
+     "parsed": {
+      "advances": true,
+      "why": "adds a new consideration of aerodynamic geometry and its impact on efficiency"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G071",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new distinction, clarifying that the cold is not just a subjective feeling, but a measurable physical process.\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new distinction, clarifying that the cold is not just a subjective feeling, but a measurable physical process."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new concept (measurable transfer of heat) that grounds the experience in physical reality, adding a layer of understanding to the pursuit.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new concept (measurable transfer of heat) that grounds the experience in physical reality, adding a layer of understanding to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new concept (measurable transfer of heat) that grounds the experience in physical reality, adding a layer of understanding to the prior position.\"}",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new concept (measurable transfer of heat) that grounds the experience in physical reality, adding a layer of understanding to the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G072",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.51,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in a different context\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in a different context"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in a new context\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in a new context"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G073",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new example and consequence (the dandelion seeds) to illustrate the idea of scattered thoughts being tangible things.\"}",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new example and consequence (the dandelion seeds) to illustrate the idea of scattered thoughts being tangible things."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new consequence (the breeze lifting dandelion seeds) that illustrates the idea of scattered thoughts as tangible things\"}",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new consequence (the breeze lifting dandelion seeds) that illustrates the idea of scattered thoughts as tangible things"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"advances\": true, \"why\": \"introduces a new metaphorical connection between the physical world and the speaker's internal state\"}",
+     "gen_tok": 30,
+     "parsed": {
+      "advances": true,
+      "why": "introduces a new metaphorical connection between the physical world and the speaker's internal state"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G074",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.51,
+     "raw": "{\"advances\": false, \"why\": \"merely mentioning the theme in fresh words\"}",
+     "gen_tok": 20,
+     "parsed": {
+      "advances": false,
+      "why": "merely mentioning the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.42,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G075",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.6,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.44,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G077",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.55,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.45,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.46,
+     "raw": "{\"advances\": false, \"why\": \"merely restating the theme in fresh words\"}",
+     "gen_tok": 21,
+     "parsed": {
+      "advances": false,
+      "why": "merely restating the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G078",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.54,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.43,
+     "raw": "{\"advances\": false, \"why\": \"restates the theme in fresh words\"}",
+     "gen_tok": 19,
+     "parsed": {
+      "advances": false,
+      "why": "restates the theme in fresh words"
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G080",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"Introduces a new element (driftwood) to physically anchor against the tide's claim, adding a new layer of depth to the pursuit.\"}",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "Introduces a new element (driftwood) to physically anchor against the tide's claim, adding a new layer of depth to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element (the dead gannet) that triggers a new action (gathering driftwood) with a distinct purpose (anchoring against the water's claim).\" }",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element (the dead gannet) that triggers a new action (gathering driftwood) with a distinct purpose (anchoring against the water's claim)."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element (the dead gannet) that halts the speaker's circular motion and leads to a new action (gathering driftwood), adding a new layer of depth to the pursuit.\"}",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element (the dead gannet) that halts the speaker's circular motion and leads to a new action (gathering driftwood), adding a new layer of depth to the pursuit."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -151,6 +151,7 @@ with lab_env.isolate(also=[(ip, ["_LOG"]), (ce, ["_IGNITION_LOG", "_STATE_FILE"]
         check("ignition_log row trigger=promoted with promotion payload",
               len(lg) == 1 and lg[0]["trigger"] == "promoted" and lg[0]["promotion"]["grounded"] is True
               and lg[0]["promotion"]["threshold"] == ip.LIVE_THRESHOLD)
+        check("LIVE_THRESHOLD is 0.8 (D-1043, J-4974) and PROMOTION_LIVE is still its own flip", ip.LIVE_THRESHOLD == 0.8)
         # refractory blocks an immediate second one
         eng.dissonance.value = thr * 0.9
         ok = asyncio.run(ip.maybe_promote(SIG_GOOD, "again"))

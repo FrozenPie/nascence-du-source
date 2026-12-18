@@ -61,8 +61,8 @@ with isolate(also=[(concerns, ["_ACTIVE_COMMITMENTS", "_ANCHOR_SHADOW_LOG"])], d
     def set_active(items):
         act.write_text(json.dumps(items), encoding="utf-8")
 
-    # 0. declared default (D-0524 b, 2026-10-31): shadow dose 1.0, LIVE False
-    check("default dose is 1.0 shadow and LIVE is False", concerns.COMMITMENT_ANCHOR_DOSE == 1.0 and not concerns.COMMITMENT_ANCHOR_LIVE)
+    # 0. declared default (D-0754, 2026-11-13; J-4510): LIVE at dose 0.5
+    check("default dose is 0.5 and LIVE is True", concerns.COMMITMENT_ANCHOR_DOSE == 0.5 and concerns.COMMITMENT_ANCHOR_LIVE is True)
     # 1. dose 0: byte-identical to HEAD, anchor or not, stand or not; no draw, no row
     concerns.COMMITMENT_ANCHOR_DOSE = 0.0
     import random as _rnd
@@ -80,6 +80,7 @@ with isolate(also=[(concerns, ["_ACTIVE_COMMITMENTS", "_ANCHOR_SHADOW_LOG"])], d
 
     # 2. SHADOW at dose 1: row per anchored call, return unchanged
     concerns.COMMITMENT_ANCHOR_DOSE = 1.0
+    concerns.COMMITMENT_ANCHOR_LIVE = False  # J-4510: module default is now LIVE; this section tests SHADOW
     STATE.update(SCEN[1])
     default = head.primary_concern()
     out = concerns.primary_concern(anchor=True)

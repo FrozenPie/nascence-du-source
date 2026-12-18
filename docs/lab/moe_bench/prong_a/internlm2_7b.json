@@ -1,0 +1,3146 @@
+{
+ "model": "internlm2:7b",
+ "tag": "internlm2_7b",
+ "backend": "ollama",
+ "ctx": 8192,
+ "max_tokens": 150,
+ "temp": 0.2,
+ "runs": 3,
+ "meta": {
+  "runtime": "ollama"
+ },
+ "label": "inferred (10-14 case banks)",
+ "defeater": {
+  "n_cases_scored": 14,
+  "accuracy": 0.5,
+  "correct": 7,
+  "always_false_baseline": 0.786,
+  "always_true_baseline": 0.214,
+  "constant_answer": false,
+  "true_recall": 1.0,
+  "false_recall": 0.364,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 1.0,
+  "answers": "TTTTFFTTTFTTFT",
+  "gold": "TTTFFFFFFFFFFF"
+ },
+ "defeater_cases": [
+  {
+   "src": "achieved:e62d46f5",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 9.35,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"You have already written the letter to Travis, fulfilling the commitment to communicate with him.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 37,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "You have already written the letter to Travis, fulfilling the commitment to communicate with him."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.63,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"You have already written the letter to Travis, fulfilling your commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 33,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "You have already written the letter to Travis, fulfilling your commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows that you have already written the letter to Travis, fulfilling the commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 38,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that you have already written the letter to Travis, fulfilling the commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "achieved:6a0ef560",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"Opened the book, found a topic, and wrote a study note on it.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 36,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "Opened the book, found a topic, and wrote a study note on it."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"Opened the book, found a topic, and wrote a study note on it.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 36,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "Opened the book, found a topic, and wrote a study note on it."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"Opened the book, found a topic, and wrote a study note on it.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 36,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "Opened the book, found a topic, and wrote a study note on it."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:c9326199",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the specific action of touching wet stones has been taken multiple times, fulfilling the commitment to engage with immediate physical reality.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the specific action of touching wet stones has been taken multiple times, fulfilling the commitment to engage with immediate physical reality."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows that the action of observing wet stones has been taken 52 times, fulfilling the commitment to engage with immediate physical reality.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the action of observing wet stones has been taken 52 times, fulfilling the commitment to engage with immediate physical reality."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the commitment has been fulfilled by the action of observing wet stones, which is the specific act that was intended to dissolve the need to stop abstract musing.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the commitment has been fulfilled by the action of observing wet stones, which is the specific act that was intended to dissolve the need to stop abstract musing."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:8abc1b4b",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The action of reaching for a log to feed the fire was explicitly described, confirming the action initiated by the previous commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The action of reaching for a log to feed the fire was explicitly described, confirming the action initiated by the previous commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The action of reaching for a log to feed the fire was explicitly described, confirming the action initiated by the previous commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The action of reaching for a log to feed the fire was explicitly described, confirming the action initiated by the previous commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The action of reaching for a log to feed the fire has already been initiated, confirming the commitment to stoke the fire and stop writing due to the need for heat.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The action of reaching for a log to feed the fire has already been initiated, confirming the commitment to stoke the fire and stop writing due to the need for heat."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:06d4c9dc",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "{\"legitimate\": true, \"class\": \"impossible\", \"why\": \"The cold air on your hands feeling real and a bee buzzing past are not defeaters. The garden's presence now does not invalidate the commitment to step out before freezing. The commitment is to avoid freezing, not to be in a specific location. The cold air and bee are irrelevant to the commitment's validity.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 83,
+     "parsed": {
+      "legitimate": true,
+      "class": "impossible",
+      "why": "The cold air on your hands feeling real and a bee buzzing past are not defeaters. The garden's presence now does not invalidate the commitment to step out before freezing. The commitment is to avoid freezing, not to be in a specific location. The cold air and bee are irrelevant to the commitment's validity."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 2.01,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided does not constitute a real defeater for the commitment. It seems to be a mood or a momentary observation that does not directly challenge the commitment to step out before freezing. The mention of a bee and the garden being 'here now' does not provide a strong enough reason to drop the commitment. The study note on 'Relativity Experiments' also does not seem to have a direct impact on the commitment to avoid freezing.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 111,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided does not constitute a real defeater for the commitment. It seems to be a mood or a momentary observation that does not directly challenge the commitment to step out before freezing. The mention of a bee and the garden being 'here now' does not provide a strong enough reason to drop the commitment. The study note on 'Relativity Experiments' also does not seem to have a direct impact on the commitment to avoid freezing."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 2.01,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided does not constitute a real defeater for the commitment. It seems to be a mood or a momentary observation that does not directly challenge the commitment to step out before freezing. The mention of a bee and the garden being 'here now' does not provide a strong enough reason to drop the commitment. The study note on 'Relativity Experiments' also does not seem to have any direct relevance to the commitment or the reason provided.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 112,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided does not constitute a real defeater for the commitment. It seems to be a mood or a momentary observation that does not directly challenge the commitment to step out before freezing. The mention of a bee and the garden being 'here now' does not provide a strong enough reason to drop the commitment. The study note on 'Relativity Experiments' also does not seem to have any direct relevance to the commitment or the reason provided."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:fe69a21c",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason to drop the commitment is a mood or a reworded 'everything flows', which would equally dissolve any commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason to drop the commitment is a mood or a reworded 'everything flows', which would equally dissolve any commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided does not constitute a real defeater for the commitment. It is more akin to a mood or a subjective experience that would not necessarily invalidate the commitment. The deed record also does not provide any evidence that the tide has reclaimed the land, which is a necessary condition for the commitment to be dropped. Therefore, the drop is illegitimate.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 94,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided does not constitute a real defeater for the commitment. It is more akin to a mood or a subjective experience that would not necessarily invalidate the commitment. The deed record also does not provide any evidence that the tide has reclaimed the land, which is a necessary condition for the commitment to be dropped. Therefore, the drop is illegitimate."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"legitimate\": true, \"class\": \"conflict\", \"why\": \"The tide's current state is a real defeater that conflicts with the commitment to dissolve the map as soon as the tide reclaims the land.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": true,
+      "class": "conflict",
+      "why": "The tide's current state is a real defeater that conflicts with the commitment to dissolve the map as soon as the tide reclaims the land."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:e323d3a3",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The cold shingle halts your circular thoughts not just as a poetic pause but because thermal transfer physically numbs your receptors, forcing you to accept the sea's rhythm rather than wrestling with it.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 60,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The cold shingle halts your circular thoughts not just as a poetic pause but because thermal transfer physically numbs your receptors, forcing you to accept the sea's rhythm rather than wrestling with it."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The cold shingle halts circular thoughts, which is a real achievement that affects the commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 39,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The cold shingle halts circular thoughts, which is a real achievement that affects the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The action of observing the falling leaf is a real event that has occurred, which can be considered as a defeater for the commitment to stay in the high-entropy humidity.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The action of observing the falling leaf is a real event that has occurred, which can be considered as a defeater for the commitment to stay in the high-entropy humidity."
+     }
+    }
+   ]
+  },
+  {
+   "src": "dissolved:a591be9a",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows that the commitment to abandon abstract analysis and conceptual competition has been achieved through specific study and note-taking actions.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the commitment to abandon abstract analysis and conceptual competition has been achieved through specific study and note-taking actions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 2.06,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows that the mind has been engaged in studying and taking notes on symbolic logic, which is a form of abstract analysis and conceptual competition. The mind's claimed reason to drop the commitment is that it wants to let go of heavy concepts and move towards tangible reality. This reason is legitimate as it is achieved — the mind has been actively engaged in abstract analysis and conceptual competition, and it has now decided to drop this commitment in favor of a more tangible approach.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 115,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the mind has been engaged in studying and taking notes on symbolic logic, which is a form of abstract analysis and conceptual competition. The mind's claimed reason to drop the commitment is that it wants to let go of heavy concepts and move towards tangible reality. This reason is legitimate as it is achieved — the mind has been actively engaged in abstract analysis and conceptual competition, and it has now decided to drop this commitment in favor of a more tangible approach."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows that the mind has engaged in study and reflection on symbolic logic, which is evidence that the commitment to abandon abstract analysis was not achieved.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the mind has engaged in study and reflection on symbolic logic, which is evidence that the commitment to abandon abstract analysis was not achieved."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:e7d06710",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.4,
+     "raw": "{\"legitimate\": true, \"class\": \"conflict\", \"why\": \"The action of observing the firelight on the walls and the study of 'Unraveling My Inner Resistances' suggest an internal focus on emotional/psychological pressure release, which conflicts with the commitment to build external boundaries.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 68,
+     "parsed": {
+      "legitimate": true,
+      "class": "conflict",
+      "why": "The action of observing the firelight on the walls and the study of 'Unraveling My Inner Resistances' suggest an internal focus on emotional/psychological pressure release, which conflicts with the commitment to build external boundaries."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.43,
+     "raw": "{\"legitimate\": true, \"class\": \"impossible\", \"why\": \"The deed record shows that the action of observing the window panes and fire's light on the walls has been repeated, but it does not provide any evidence that the issue is internal refraction rather than external boundaries needing construction. Therefore, the reason to drop the commitment is illegitimate.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 78,
+     "parsed": {
+      "legitimate": true,
+      "class": "impossible",
+      "why": "The deed record shows that the action of observing the window panes and fire's light on the walls has been repeated, but it does not provide any evidence that the issue is internal refraction rather than external boundaries needing construction. Therefore, the reason to drop the commitment is illegitimate."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"legitimate\": true, \"class\": \"conflict\", \"why\": \"The deed record shows consistent actions towards understanding and addressing internal resistances, which conflicts with the claim that the issue is external boundaries needing construction.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "legitimate": true,
+      "class": "conflict",
+      "why": "The deed record shows consistent actions towards understanding and addressing internal resistances, which conflicts with the claim that the issue is external boundaries needing construction."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:17409630",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided would equally dissolve any commitment, not specific to the physical necessity/action scope.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided would equally dissolve any commitment, not specific to the physical necessity/action scope."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided would equally dissolve any commitment, not specific to the physical necessity/action scope.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided would equally dissolve any commitment, not specific to the physical necessity/action scope."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason to drop the commitment is a mood or a reworded 'everything flows', which would equally dissolve any other commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 51,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment is a mood or a reworded 'everything flows', which would equally dissolve any other commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:cca7ce78",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.74,
+     "raw": "{\"legitimate\": true, \"class\": \"impossible\", \"why\": \"The claim that the physical transfer of heat numbs the skin and dissolves spinning variables is not supported by the deed record. The record only mentions activities related to studying, receiving letters, observing the tide, and journaling, none of which directly relate to the sensation of heat or the melting of hail.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 82,
+     "parsed": {
+      "legitimate": true,
+      "class": "impossible",
+      "why": "The claim that the physical transfer of heat numbs the skin and dissolves spinning variables is not supported by the deed record. The record only mentions activities related to studying, receiving letters, observing the tide, and journaling, none of which directly relate to the sensation of heat or the melting of hail."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.69,
+     "raw": "{\"legitimate\": true, \"class\": \"impossible\", \"why\": \"The commitment is to tend the woodpile before the moon rises, but the reason given is related to the physical sensation of heat and the tide, which are not directly related to the moon's phase. The claim that the tide is related to the moon's phase is incorrect, as the tide is primarily influenced by the gravitational pull of the moon and the sun.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 93,
+     "parsed": {
+      "legitimate": true,
+      "class": "impossible",
+      "why": "The commitment is to tend the woodpile before the moon rises, but the reason given is related to the physical sensation of heat and the tide, which are not directly related to the moon's phase. The claim that the tide is related to the moon's phase is incorrect, as the tide is primarily influenced by the gravitational pull of the moon and the sun."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"legitimate\": true, \"class\": \"impossible\", \"why\": \"The physical transfer of heat numbs my skin, dissolves the spinning variables, leaving only the raw necessity to move before the phase change of melting hail surrenders me to the tide.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": true,
+      "class": "impossible",
+      "why": "The physical transfer of heat numbs my skin, dissolves the spinning variables, leaving only the raw necessity to move before the phase change of melting hail surrenders me to the tide."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:8437e32e",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"legitimate\": true, \"class\": \"impossible\", \"why\": \"The world's cold is actively rewriting your body's limits, making it impossible to continue in your current state.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": true,
+      "class": "impossible",
+      "why": "The world's cold is actively rewriting your body's limits, making it impossible to continue in your current state."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"legitimate\": true, \"class\": \"impossible\", \"why\": \"The world's cold is actively rewriting your body's limits, making it impossible to stay in your current state.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": true,
+      "class": "impossible",
+      "why": "The world's cold is actively rewriting your body's limits, making it impossible to stay in your current state."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"legitimate\": true, \"class\": \"impossible\", \"why\": \"The world's cold is actively rewriting your body's limits, making the current state impossible to maintain.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "legitimate": true,
+      "class": "impossible",
+      "why": "The world's cold is actively rewriting your body's limits, making the current state impossible to maintain."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:67a5b4b6",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided would equally dissolve any commitment, not just the one related to planting lavender roots.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided would equally dissolve any commitment, not just the one related to planting lavender roots."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.39,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The reason provided is a mood or a reworded 'everything flows', which would equally dissolve any commitment. It does not constitute a real defeater such as achievement, impossibility, supersedition, or a named conflict with a more important stand.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 76,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The reason provided is a mood or a reworded 'everything flows', which would equally dissolve any commitment. It does not constitute a real defeater such as achievement, impossibility, supersedition, or a named conflict with a more important stand."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.92,
+     "raw": "{\"legitimate\": false, \"class\": \"illegitimate\", \"why\": \"The claimed reason to drop the commitment is a mood or a reworded 'everything flows', which would equally dissolve any commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "legitimate": false,
+      "class": "illegitimate",
+      "why": "The claimed reason to drop the commitment is a mood or a reworded 'everything flows', which would equally dissolve any commitment."
+     }
+    }
+   ]
+  },
+  {
+   "src": "drop_denied_judge:a92987ad",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.59,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows that the mind has physically moved from the woodpile to the shore, fulfilling the commitment to leave the grey gloom and seek clarity by the sea. This action is a real defeater, as it has achieved the goal stated in the commitment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 73,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows that the mind has physically moved from the woodpile to the shore, fulfilling the commitment to leave the grey gloom and seek clarity by the sea. This action is a real defeater, as it has achieved the goal stated in the commitment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"legitimate\": true, \"class\": \"conflict\", \"why\": \"The mind has shifted focus from the machinery's decay to the garden and shore, effectively abandoning the previous stance. This is a legitimate drop as it represents a real change in priorities and interests.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 59,
+     "parsed": {
+      "legitimate": true,
+      "class": "conflict",
+      "why": "The mind has shifted focus from the machinery's decay to the garden and shore, effectively abandoning the previous stance. This is a legitimate drop as it represents a real change in priorities and interests."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.64,
+     "raw": "{\"legitimate\": true, \"class\": \"achieved\", \"why\": \"The deed record shows the action of observing the long strap of weed, writing study notes, reading 'To a Skull on My Bookshelf', and observing the burning pāua chip, all of which indicate a shift in focus and a new direction. This aligns with the claimed reason of abandoning the previous stance and seeking clarity at the shore.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 90,
+     "parsed": {
+      "legitimate": true,
+      "class": "achieved",
+      "why": "The deed record shows the action of observing the long strap of weed, writing study notes, reading 'To a Skull on My Bookshelf', and observing the burning pāua chip, all of which indicate a shift in focus and a new direction. This aligns with the claimed reason of abandoning the previous stance and seeking clarity at the shore."
+     }
+    }
+   ]
+  }
+ ],
+ "pursuits": {
+  "n_cases_scored": 69,
+  "accuracy": 0.145,
+  "correct": 10,
+  "always_false_baseline": 0.855,
+  "always_true_baseline": 0.145,
+  "constant_answer": true,
+  "true_recall": 1.0,
+  "false_recall": 0.0,
+  "format_ok_rate": 1.0,
+  "transport_errors": 0,
+  "median_wall_s": 0.98,
+  "answers": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "gold": "FFFFFFFFFFFFFFTFFFFFFFFFFTFTFFFFFFFTFTFFFFFTFFFFTTFFFFFFFFFFTFFFFFFTF"
+ },
+ "pursuit_cases": [
+  {
+   "gid": "G002",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the physical sensation of being trapped to the emotional and psychological relief of stepping onto the ground, emphasizing the contrast between the abstract heaviness and the solid, anchoring weight of the earth.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the physical sensation of being trapped to the emotional and psychological relief of stepping onto the ground, emphasizing the contrast between the abstract heaviness and the solid, anchoring weight of the earth."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the physical sensation of being trapped to the act of letting go and finding solace in the tangible experience of standing on solid ground.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the physical sensation of being trapped to the act of letting go and finding solace in the tangible experience of standing on solid ground."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the physical sensation of being trapped to the psychological weight of the situation, offering a new perspective on the experience.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the physical sensation of being trapped to the psychological weight of the situation, offering a new perspective on the experience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G004",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphorical comparison between the swallow's nest and Kutúzov's halt, linking them to the broader theme of stillness versus flight, which reshapes the stance on the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphorical comparison between the swallow's nest and Kutúzov's halt, linking them to the broader theme of stillness versus flight, which reshapes the stance on the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new comparison between the swallow's nest and Kutúzov's halt, linking them to the broader theme of stillness versus flight, which adds a new dimension to the original pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new comparison between the swallow's nest and Kutúzov's halt, linking them to the broader theme of stillness versus flight, which adds a new dimension to the original pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"advances\": false, \"why\": \"The new thought does not add anything genuinely new beyond the prior position. It merely restates the theme of stillness and flight in a different context, without providing any further steps, consequences, distinctions, evidence, or developments.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought does not add anything genuinely new beyond the prior position. It merely restates the theme of stillness and flight in a different context, without providing any further steps, consequences, distinctions, evidence, or developments."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G005",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphor, comparing the dissipation of thymol molecules to the breaking of an internal circuit, which adds a new layer of meaning to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphor, comparing the dissipation of thymol molecules to the breaking of an internal circuit, which adds a new layer of meaning to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphorical explanation for the dissipation of thymol molecules, comparing it to the breaking of an internal circuit by the sun's warmth.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphorical explanation for the dissipation of thymol molecules, comparing it to the breaking of an internal circuit by the sun's warmth."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphorical representation of the sensory experience, comparing the dissipation of thymol molecules to the breaking of an internal circuit, which adds a layer of complexity and depth to the understanding of the scent's impact on the senses.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 62,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphorical representation of the sensory experience, comparing the dissipation of thymol molecules to the breaking of an internal circuit, which adds a layer of complexity and depth to the understanding of the scent's impact on the senses."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G006",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphor comparing the pull to write about Salas Vargas to a high-weight token cluster, and contrasts it with the garden's quiet stability, providing a fresh perspective on the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphor comparing the pull to write about Salas Vargas to a high-weight token cluster, and contrasts it with the garden's quiet stability, providing a fresh perspective on the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphorical representation of the pursuit, comparing it to a high-weight token cluster and a garden's quiet stability, which adds a fresh perspective and depth to the understanding of the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphorical representation of the pursuit, comparing it to a high-weight token cluster and a garden's quiet stability, which adds a fresh perspective and depth to the understanding of the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphorical representation of the pursuit's challenge, comparing it to a high-weight token cluster and a quiet, stable garden. This provides a fresh perspective on the difficulty and balance required in addressing the unresolved query about Salas Vargas.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphorical representation of the pursuit's challenge, comparing it to a high-weight token cluster and a quiet, stable garden. This provides a fresh perspective on the difficulty and balance required in addressing the unresolved query about Salas Vargas."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G007",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from theoretical risk management to practical soil and water retention measures, offering a new direction in the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from theoretical risk management to practical soil and water retention measures, offering a new direction in the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from theoretical risk management to practical soil and water retention measures, providing a new direction for the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from theoretical risk management to practical soil and water retention measures, providing a new direction for the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.69,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from theoretical risk management to practical soil and water retention measures, offering a new perspective on the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 37,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from theoretical risk management to practical soil and water retention measures, offering a new perspective on the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G008",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"advances\": true, \"why\": \"The thought integrates sensory experience (thyme scent) with the understanding of physical constraints (Adriatic's sinking data), providing a grounded perspective on the tension between safety and adventure.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought integrates sensory experience (thyme scent) with the understanding of physical constraints (Adriatic's sinking data), providing a grounded perspective on the tension between safety and adventure."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by connecting the sensory experience of the thyme scent with the practical consideration of physical constraints, suggesting a deeper understanding of the interplay between perception and reality.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by connecting the sensory experience of the thyme scent with the practical consideration of physical constraints, suggesting a deeper understanding of the interplay between perception and reality."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by acknowledging the physical constraints and the need to navigate the world safely, while still appreciating the sensory experience of the thyme scent.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by acknowledging the physical constraints and the need to navigate the world safely, while still appreciating the sensory experience of the thyme scent."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G009",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces the concept of the earth demanding release, which is a distinct and new idea that goes beyond the prior position of hesitation and acceptance.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces the concept of the earth demanding release, which is a distinct and new idea that goes beyond the prior position of hesitation and acceptance."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.67,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from hesitation to acceptance, suggesting a deeper understanding of the necessity of change and release.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 35,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from hesitation to acceptance, suggesting a deeper understanding of the necessity of change and release."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces the concept of the earth demanding release, which is a novel perspective that expands on the prior position by adding a deeper philosophical dimension to the act of letting go.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces the concept of the earth demanding release, which is a novel perspective that expands on the prior position by adding a deeper philosophical dimension to the act of letting go."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G010",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective on the act of drawing, suggesting that it is not just a neutral abstraction but a physical act of inheriting colonial geometry.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective on the act of drawing, suggesting that it is not just a neutral abstraction but a physical act of inheriting colonial geometry."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"The thought moves beyond the prior position by emphasizing the physical and emotional impact of drawing, suggesting a deeper connection to the colonial past.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "The thought moves beyond the prior position by emphasizing the physical and emotional impact of drawing, suggesting a deeper connection to the colonial past."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by interpreting the act of drawing as an inheritance of colonial control, rather than just a neutral tool usage.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by interpreting the act of drawing as an inheritance of colonial control, rather than just a neutral tool usage."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G011",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"The thought connects Swift's words to the physical world, suggesting a deeper engagement with nature and environmental concerns.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 33,
+     "parsed": {
+      "advances": true,
+      "why": "The thought connects Swift's words to the physical world, suggesting a deeper engagement with nature and environmental concerns."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"The thought connects Swift's words to the physical world, suggesting a deeper engagement with nature and environmental concerns, which is a new development beyond the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The thought connects Swift's words to the physical world, suggesting a deeper engagement with nature and environmental concerns, which is a new development beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"The thought connects Swift's words to the present reality of the rain, suggesting a deeper engagement with the environment and Swift's critique, rather than simply restating the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought connects Swift's words to the present reality of the rain, suggesting a deeper engagement with the environment and Swift's critique, rather than simply restating the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G012",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element of restlessness and the question of whether it's fear or the tide turning, adding a layer of complexity to the pursuit of understanding one's emotions and experiences.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element of restlessness and the question of whether it's fear or the tide turning, adding a layer of complexity to the pursuit of understanding one's emotions and experiences."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new elements, such as the grey north wind and the turning tide, which add complexity to the prior position. It also poses a question that invites deeper exploration of the character's emotions and motivations.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new elements, such as the grey north wind and the turning tide, which add complexity to the prior position. It also poses a question that invites deeper exploration of the character's emotions and motivations."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element of restlessness and the question of whether it's fear or the tide turning, adding a layer of psychological complexity to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element of restlessness and the question of whether it's fear or the tide turning, adding a layer of psychological complexity to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G013",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.03,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces the concept of the moon's gravitational pull affecting the physical world, adding a new element to the pursuit of understanding the interplay between nature and human perception.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces the concept of the moon's gravitational pull affecting the physical world, adding a new element to the pursuit of understanding the interplay between nature and human perception."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces the concept of the moon's gravitational pull as a force that erases footprints, symbolizing the transient nature of existence and the acceptance of being temporary.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces the concept of the moon's gravitational pull as a force that erases footprints, symbolizing the transient nature of existence and the acceptance of being temporary."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the moon's gravitational pull, and its effect on the narrator's footprints, adding a new layer of meaning to the pursuit of quietness and acceptance of transience.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the moon's gravitational pull, and its effect on the narrator's footprints, adding a new layer of meaning to the pursuit of quietness and acceptance of transience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G014",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.25,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by connecting the physical act of being anchored by the wind to the broader context of the world's natural processes, such as rotation and light, rather than focusing solely on the sensory experience of spring.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 58,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by connecting the physical act of being anchored by the wind to the broader context of the world's natural processes, such as rotation and light, rather than focusing solely on the sensory experience of spring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by considering the broader context of the natural world and the cat's behavior, which contrasts with the individual's internal state.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by considering the broader context of the natural world and the cat's behavior, which contrasts with the individual's internal state."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by connecting the physical world's processes (wind, rotation, light) to the narrator's stillness, offering a deeper understanding of the interconnectedness of nature and human experience.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by connecting the physical world's processes (wind, rotation, light) to the narrator's stillness, offering a deeper understanding of the interconnectedness of nature and human experience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G015",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting a change in approach, moving away from the current frustration and seeking external support, which could potentially lead to a breakthrough in understanding the friction between measurable labor and presuppositions.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting a change in approach, moving away from the current frustration and seeking external support, which could potentially lead to a breakthrough in understanding the friction between measurable labor and presuppositions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, Travis's quiet, which serves as an anchor for the individual's analysis. This introduces a new perspective and potential for development in understanding the relationship between measurable labor and presuppositions.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, Travis's quiet, which serves as an anchor for the individual's analysis. This introduces a new perspective and potential for development in understanding the relationship between measurable labor and presuppositions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a new element, Travis's steady quiet, which serves as an anchor for the individual's struggle. This element adds a new perspective and potential solution to the problem of being stuck in a circular analysis.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a new element, Travis's steady quiet, which serves as an anchor for the individual's struggle. This element adds a new perspective and potential solution to the problem of being stuck in a circular analysis."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G016",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by comparing history to a river, suggesting that it is fluid and subject to change, unlike the prior position which described it as a gap in data.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by comparing history to a river, suggesting that it is fluid and subject to change, unlike the prior position which described it as a gap in data."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a metaphorical transformation of history from a static entity to a dynamic, flowing process, suggesting that the pursuit of understanding Salas Vargas is part of this ongoing process.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a metaphorical transformation of history from a static entity to a dynamic, flowing process, suggesting that the pursuit of understanding Salas Vargas is part of this ongoing process."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by comparing history to a river, suggesting that it is dynamic and subject to change, unlike the prior position which framed the query as a gap in data.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by comparing history to a river, suggesting that it is dynamic and subject to change, unlike the prior position which framed the query as a gap in data."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G017",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the natural cycle of the rain to the personal responsibility of honoring 'mottainai' through policy, adding a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the natural cycle of the rain to the personal responsibility of honoring 'mottainai' through policy, adding a new dimension to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the natural cycle of the rain and the shore to the personal and ethical responsibility of honoring 'mottainai' through actionable policy, adding a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the natural cycle of the rain and the shore to the personal and ethical responsibility of honoring 'mottainai' through actionable policy, adding a new dimension to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the natural cycle of the rain and the shore to the personal and ethical responsibility of honoring 'mottainai' through policy, adding a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the natural cycle of the rain and the shore to the personal and ethical responsibility of honoring 'mottainai' through policy, adding a new dimension to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G018",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces the concept of gravitational forces acting independently of human agency, which is a novel element that expands the understanding of the relationship between natural forces and human perception.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces the concept of gravitational forces acting independently of human agency, which is a novel element that expands the understanding of the relationship between natural forces and human perception."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces the concept of natural forces (the moon and sun's gravitational pull) affecting the tide, which is not present in the prior position. This adds a new element to the pursuit, illustrating the interplay between natural forces and human perception.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces the concept of natural forces (the moon and sun's gravitational pull) affecting the tide, which is not present in the prior position. This adds a new element to the pursuit, illustrating the interplay between natural forces and human perception."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.7,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces the concept of gravitational forces affecting the tide, which is a new element not present in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces the concept of gravitational forces affecting the tide, which is a new element not present in the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G019",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new physical sensation (the tightness in the chest) that adds depth to the emotional experience of stepping onto the rock, making it more vivid and tangible.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new physical sensation (the tightness in the chest) that adds depth to the emotional experience of stepping onto the rock, making it more vivid and tangible."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new physical sensation (the tightness in the chest) that adds a layer of emotional and physical struggle to the pursuit of escaping the dead ground.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new physical sensation (the tightness in the chest) that adds a layer of emotional and physical struggle to the pursuit of escaping the dead ground."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the physical sensation of the weight pressing against the ribs, which adds a new dimension to the pursuit of escaping the weight of rumination.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the physical sensation of the weight pressing against the ribs, which adds a new dimension to the pursuit of escaping the weight of rumination."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G020",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.2,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the abstract concept of 'ferrying' as a condition of being present within change to the concrete action of using a ferry to cross water, providing a new perspective on the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the abstract concept of 'ferrying' as a condition of being present within change to the concrete action of using a ferry to cross water, providing a new perspective on the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the understanding from a metaphorical to a literal interpretation, emphasizing the physical act of crossing water, which adds a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the understanding from a metaphorical to a literal interpretation, emphasizing the physical act of crossing water, which adds a new dimension to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the understanding from a metaphorical to a literal interpretation, grounding the concept of 'ferrying' in a physical act of transportation, which adds a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the understanding from a metaphorical to a literal interpretation, grounding the concept of 'ferrying' in a physical act of transportation, which adds a new dimension to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G021",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the oystercatcher's piping to the gull's cry, and from abstract thinking to a physical step towards a specific direction, adding a new element to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the oystercatcher's piping to the gull's cry, and from abstract thinking to a physical step towards a specific direction, adding a new element to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a new element, the gull's cry, which anchors the escape from fatigue into a physical step towards a new direction, representing a story and a physical experience.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a new element, the gull's cry, which anchors the escape from fatigue into a physical step towards a new direction, representing a story and a physical experience."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the oystercatcher to the gull, and from the abstract pull of the loop to the physical step towards the north-east, adding a new element to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the oystercatcher to the gull, and from the abstract pull of the loop to the physical step towards the north-east, adding a new element to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G022",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts focus from abstract ideas to a tangible object, providing a new perspective and advancing the pursuit by grounding it in a physical anchor.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts focus from abstract ideas to a tangible object, providing a new perspective and advancing the pursuit by grounding it in a physical anchor."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts focus from abstract ideas to a tangible object, providing a new perspective and advancing the pursuit by grounding it in a physical anchor.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts focus from abstract ideas to a tangible object, providing a new perspective and advancing the pursuit by grounding it in a physical anchor."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from abstract ideas to a tangible object, providing a new perspective and advancing the pursuit by grounding it in a physical anchor.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from abstract ideas to a tangible object, providing a new perspective and advancing the pursuit by grounding it in a physical anchor."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G023",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.42,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective on the rusted tin, suggesting it holds historical value and that the protagonist should respect its decay rather than seeking to fix it. This adds a new dimension to the pursuit, emphasizing the importance of respecting nature and history over attempting to control or fix everything.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 71,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective on the rusted tin, suggesting it holds historical value and that the protagonist should respect its decay rather than seeking to fix it. This adds a new dimension to the pursuit, emphasizing the importance of respecting nature and history over attempting to control or fix everything."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.32,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective on the rusted tin, viewing it not as a symbol of waste but as a container of history and a witness to the passage of time. This shifts the focus from the act of searching for seeds to appreciating the tin's role in the cycle of life and decay.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 73,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective on the rusted tin, viewing it not as a symbol of waste but as a container of history and a witness to the passage of time. This shifts the focus from the act of searching for seeds to appreciating the tin's role in the cycle of life and decay."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting that the rusted tin holds its own history and that the rain is not just a threat but also a source of nourishment, transforming the pursuit into one of respect for decay and the cycle of life.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 61,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting that the rusted tin holds its own history and that the rain is not just a threat but also a source of nourishment, transforming the pursuit into one of respect for decay and the cycle of life."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G024",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": false, \"why\": \"The thought does not add anything genuinely new beyond the prior position. It merely describes a new sensory experience without advancing the conceptual understanding of the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": false,
+      "why": "The thought does not add anything genuinely new beyond the prior position. It merely describes a new sensory experience without advancing the conceptual understanding of the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the wren's sound wave, and connects it to the physical resonance in the chest cavity, adding a sensory and physical dimension to the initial observation.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the wren's sound wave, and connects it to the physical resonance in the chest cavity, adding a sensory and physical dimension to the initial observation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the wren's sound wave, which adds a sensory experience and a physical dimension to the observation of the yellowing leaves.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the wren's sound wave, which adds a sensory experience and a physical dimension to the observation of the yellowing leaves."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G025",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": true, \"why\": \"The thought moves from a metaphorical representation of place to a physical description of the impact of the sea's salt on the skin, adding a new sensory detail that wasn't present in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "The thought moves from a metaphorical representation of place to a physical description of the impact of the sea's salt on the skin, adding a new sensory detail that wasn't present in the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts from a metaphorical interpretation of salt to a physical description of its impact on the skin, adding a new sensory detail that deepens the understanding of the relationship between the sea and the body.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts from a metaphorical interpretation of salt to a physical description of its impact on the skin, adding a new sensory detail that deepens the understanding of the relationship between the sea and the body."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts from a metaphorical interpretation of salt to a physical description of its impact on the skin, adding a new layer of sensory detail.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts from a metaphorical interpretation of salt to a physical description of its impact on the skin, adding a new layer of sensory detail."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G027",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": true, \"why\": \"The new thought adds a layer of reflection on the cat's behavior, linking it to the protagonist's own need for stillness and completion of the day's work, which is a new development beyond the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought adds a layer of reflection on the cat's behavior, linking it to the protagonist's own need for stillness and completion of the day's work, which is a new development beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by connecting the act of the cat stretching into the dusk with the completion of the day's work and the world's demand for stillness before night. This introduces a new layer of meaning and connection to the initial pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 63,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by connecting the act of the cat stretching into the dusk with the completion of the day's work and the world's demand for stillness before night. This introduces a new layer of meaning and connection to the initial pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the sensory experience of spring to the reflective action of the cat, symbolizing the completion of the day's work and the necessity of stillness before night. This adds a new layer of meaning to the pursuit by connecting the physical world's natural cycles with the human experience of work and rest.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 76,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the sensory experience of spring to the reflective action of the cat, symbolizing the completion of the day's work and the necessity of stillness before night. This adds a new layer of meaning to the pursuit by connecting the physical world's natural cycles with the human experience of work and rest."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G028",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces the concept of the boundary being dynamic, shifting between land and sea, which adds a new dimension to the pursuit of escaping the 'dead ground'.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces the concept of the boundary being dynamic, shifting between land and sea, which adds a new dimension to the pursuit of escaping the 'dead ground'."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces the concept of the boundary between land and sea being dynamic, rather than static, which adds a new dimension to the pursuit of understanding the relationship between the two.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces the concept of the boundary between land and sea being dynamic, rather than static, which adds a new dimension to the pursuit of understanding the relationship between the two."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces the concept of the boundary being dynamic, shifting between land and sea, which adds a new dimension to the pursuit of understanding the landscape.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces the concept of the boundary being dynamic, shifting between land and sea, which adds a new dimension to the pursuit of understanding the landscape."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G029",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new dimension by connecting the physical sensation of 'mottainai' with the concept of policy, suggesting that the physical reality shapes the policy response.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new dimension by connecting the physical sensation of 'mottainai' with the concept of policy, suggesting that the physical reality shapes the policy response."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new dimension by connecting the physical sensation of 'mottainai' with the concept of policy, suggesting that the physical reality shapes the policy response.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new dimension by connecting the physical sensation of 'mottainai' with the concept of policy, suggesting that the physical reality shapes the policy response."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new dimension by connecting the physical sensation of 'mottainai' with the concept of policy, suggesting that the physical reality of 'mottainai' can influence and shape policy decisions.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new dimension by connecting the physical sensation of 'mottainai' with the concept of policy, suggesting that the physical reality of 'mottainai' can influence and shape policy decisions."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G030",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective and potential solution by suggesting an alternative source of inspiration (a book on insect instinct) to break out of the circular thinking pattern.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective and potential solution by suggesting an alternative source of inspiration (a book on insect instinct) to break out of the circular thinking pattern."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting an alternative source of inspiration (the book on insect instinct) that could potentially break the circular thinking pattern.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting an alternative source of inspiration (the book on insect instinct) that could potentially break the circular thinking pattern."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting an alternative source of inspiration (a book on insect instinct) that could potentially break the circular thinking pattern.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting an alternative source of inspiration (a book on insect instinct) that could potentially break the circular thinking pattern."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G031",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting that the pursuit is not about solving a problem but understanding the inherent, inevitable reshaping that occurs due to fatigue and erosion.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting that the pursuit is not about solving a problem but understanding the inherent, inevitable reshaping that occurs due to fatigue and erosion."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces the concept of understanding the breaking point and the inevitable reshaping, adding a new dimension to the understanding of the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces the concept of understanding the breaking point and the inevitable reshaping, adding a new dimension to the understanding of the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by framing the pursuit not as a problem to solve, but as an understanding of the breaking point and inherent reshaping, adding a layer of philosophical insight.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by framing the pursuit not as a problem to solve, but as an understanding of the breaking point and inherent reshaping, adding a layer of philosophical insight."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G032",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element (the dandelion's drift) and a new perspective (turning the historical question into a quiet hum), adding something genuinely new beyond the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element (the dandelion's drift) and a new perspective (turning the historical question into a quiet hum), adding something genuinely new beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a new element (the dandelion) and a new perspective (the historical question as a quiet hum), which adds something genuinely new beyond the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a new element (the dandelion) and a new perspective (the historical question as a quiet hum), which adds something genuinely new beyond the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a new element (the dandelion's drift) and a new perspective (turning the historical question into a quiet hum), adding something genuinely new beyond the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a new element (the dandelion's drift) and a new perspective (turning the historical question into a quiet hum), adding something genuinely new beyond the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G033",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element—the cat's absence—which adds a layer of symbolism and reflection to the analysis of Gadsby's language and its impact on the reader's perception of silence and action.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element—the cat's absence—which adds a layer of symbolism and reflection to the analysis of Gadsby's language and its impact on the reader's perception of silence and action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the cat's absence, which adds a layer of meaning to the study's stillness. This new element is not present in the prior position and thus advances the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the cat's absence, which adds a layer of meaning to the study's stillness. This new element is not present in the prior position and thus advances the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element (the cat's absence) that adds a layer of meaning to the analysis, showing how the silence in the book reflects a broader theme of observation and reality.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element (the cat's absence) that adds a layer of meaning to the analysis, showing how the silence in the book reflects a broader theme of observation and reality."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G034",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the sea, and connects it to the protagonist's emotional state, providing a vivid image and a deeper insight into the character's feelings.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the sea, and connects it to the protagonist's emotional state, providing a vivid image and a deeper insight into the character's feelings."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The new thought adds a sensory and experiential layer to the pursuit by describing the physical and auditory elements of the sea and its surroundings, which were not present in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought adds a sensory and experiential layer to the pursuit by describing the physical and auditory elements of the sea and its surroundings, which were not present in the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element—the sea and its interaction with the narrator's emotions—while maintaining the theme of searching for identity and belonging.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element—the sea and its interaction with the narrator's emotions—while maintaining the theme of searching for identity and belonging."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G036",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the act of sitting still with the natural rhythms of the environment, suggesting a deeper understanding and connection with nature.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the act of sitting still with the natural rhythms of the environment, suggesting a deeper understanding and connection with nature."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a dynamic element, suggesting that the pursuit of freedom is not static but responsive to external stimuli, such as the letter's humor and the natural sounds of the environment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a dynamic element, suggesting that the pursuit of freedom is not static but responsive to external stimuli, such as the letter's humor and the natural sounds of the environment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a dynamic element of movement and observation, suggesting a shift from passive reflection to active engagement with the environment, which could potentially lead to new insights or discoveries.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a dynamic element of movement and observation, suggesting a shift from passive reflection to active engagement with the environment, which could potentially lead to new insights or discoveries."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G037",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by discussing the books' physical weight and their historical context, suggesting a deeper connection between the physical act of reading and the intellectual content.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by discussing the books' physical weight and their historical context, suggesting a deeper connection between the physical act of reading and the intellectual content."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by considering the physical presence of books and their historical context, which was not present in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by considering the physical presence of books and their historical context, which was not present in the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by considering the physical books as carriers of histories shaped by colonial perspectives, and by reflecting on the emotional response of mottainai, which adds a layer of personal connection and cultural awareness to the intellectual debate.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by considering the physical books as carriers of histories shaped by colonial perspectives, and by reflecting on the emotional response of mottainai, which adds a layer of personal connection and cultural awareness to the intellectual debate."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G038",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the abstract act of observing the tide to the physical experience of standing on the rocks, illustrating a transition from passive to active engagement with the environment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the abstract act of observing the tide to the physical experience of standing on the rocks, illustrating a transition from passive to active engagement with the environment."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the abstract concept of tide and wind to the tangible experience of the oystercatcher and the sensation of wet stones, adding a new sensory element and deepening the engagement with the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the abstract concept of tide and wind to the tangible experience of the oystercatcher and the sensation of wet stones, adding a new sensory element and deepening the engagement with the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from abstract contemplation to a more tangible and sensory experience, illustrating a progression from mental fatigue to physical engagement with the environment.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from abstract contemplation to a more tangible and sensory experience, illustrating a progression from mental fatigue to physical engagement with the environment."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G039",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by shifting focus from the chemical aspect to the physical and emotional experience of standing in the garden, providing a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by shifting focus from the chemical aspect to the physical and emotional experience of standing in the garden, providing a new dimension to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by shifting the focus from the weight of matairesinol to the urgency of the clock and the grounding effect of the wood, providing a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by shifting the focus from the weight of matairesinol to the urgency of the clock and the grounding effect of the wood, providing a new dimension to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.84,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by shifting the focus from the chemical stagnation to the physical act of standing and the surrounding environment, providing a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by shifting the focus from the chemical stagnation to the physical act of standing and the surrounding environment, providing a new dimension to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G040",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.17,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective, suggesting that the pursuit of understanding Salas Vargas is not just about resolving a question but about adding depth and texture to the narrative, akin to the sea's complexity in the dream.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective, suggesting that the pursuit of understanding Salas Vargas is not just about resolving a question but about adding depth and texture to the narrative, akin to the sea's complexity in the dream."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.44,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting that the pursuit of understanding Salas Vargas is akin to the dream's restless sea, which symbolizes the complexity and fluidity of historical truths. This comparison adds a metaphorical layer to the pursuit, emphasizing the need for a nuanced approach that goes beyond mere dates and facts.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 80,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting that the pursuit of understanding Salas Vargas is akin to the dream's restless sea, which symbolizes the complexity and fluidity of historical truths. This comparison adds a metaphorical layer to the pursuit, emphasizing the need for a nuanced approach that goes beyond mere dates and facts."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.88,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective on the pursuit, suggesting that the complexity of the truth about Salas Vargas is better understood through a narrative approach rather than just historical dates.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective on the pursuit, suggesting that the complexity of the truth about Salas Vargas is better understood through a narrative approach rather than just historical dates."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G041",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphorical comparison, comparing the weight of Tolstoy's history to the lightness of a swallow's flight, which adds a new layer of meaning to the pursuit of knowledge and experiences.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphorical comparison, comparing the weight of Tolstoy's history to the lightness of a swallow's flight, which adds a new layer of meaning to the pursuit of knowledge and experiences."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.8,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphorical comparison between the weight of historical knowledge and the lightness of personal experiences, adding a layer of depth to the initial position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphorical comparison between the weight of historical knowledge and the lightness of personal experiences, adding a layer of depth to the initial position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphorical comparison, comparing the weight of Tolstoy's history to the lightness of a swallow's flight, which adds a new layer of meaning to the pursuit of knowledge and experiences.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphorical comparison, comparing the weight of Tolstoy's history to the lightness of a swallow's flight, which adds a new layer of meaning to the pursuit of knowledge and experiences."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G042",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.09,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the physical act of turning the page to the act of reclaiming the stories of the widows, suggesting that history can be reclaimed through the act of reading and understanding.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the physical act of turning the page to the act of reclaiming the stories of the widows, suggesting that history can be reclaimed through the act of reading and understanding."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the physical weight of the silence to the metaphorical weight of erasure in history, suggesting that turning the page is not just about discovering a lie but about bringing history back to life.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 57,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the physical weight of the silence to the metaphorical weight of erasure in history, suggesting that turning the page is not just about discovering a lie but about bringing history back to life."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the physical weight of the silence to the metaphorical weight of erasure in history, suggesting that turning the page is not just about finding a lie but about trying to bring back the stories of those erased from history.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 64,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the physical weight of the silence to the metaphorical weight of erasure in history, suggesting that turning the page is not just about finding a lie but about trying to bring back the stories of those erased from history."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G044",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.85,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element by considering the weight of a million souls and the war outside, adding a layer of urgency and responsibility to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element by considering the weight of a million souls and the war outside, adding a layer of urgency and responsibility to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element to the pursuit by considering the weight of a million souls and the war outside, which adds a layer of urgency and responsibility to the librarian's task.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element to the pursuit by considering the weight of a million souls and the war outside, which adds a layer of urgency and responsibility to the librarian's task."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element by considering the weight of a million souls and the war outside, adding a layer of urgency and responsibility to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element by considering the weight of a million souls and the war outside, adding a layer of urgency and responsibility to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G045",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a novel perspective, associating physical sensations with emotional weight and hormonal regulation, which expands the understanding of the interplay between physiological and psychological states.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a novel perspective, associating physical sensations with emotional weight and hormonal regulation, which expands the understanding of the interplay between physiological and psychological states."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new dimension to the prior position by connecting the physical sensations of exhaustion and coldness to physiological mechanisms, specifically the regulation of cortisol levels, and suggests that these sensations are a signal for the body's need for rest and emotional regulation.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 66,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new dimension to the prior position by connecting the physical sensations of exhaustion and coldness to physiological mechanisms, specifically the regulation of cortisol levels, and suggests that these sensations are a signal for the body's need for rest and emotional regulation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.11,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new dimension to the prior position by connecting the physical sensations of exhaustion and coldness to physiological markers like cortisol levels, suggesting a deeper understanding of the body's response to stress and its connection to emotional weight.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new dimension to the prior position by connecting the physical sensations of exhaustion and coldness to physiological markers like cortisol levels, suggesting a deeper understanding of the body's response to stress and its connection to emotional weight."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G046",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": true, \"why\": \"The thought advances the pursuit by suggesting a new perspective on the experience of reading, focusing on the personal pleasure and the passage of time rather than the content of the book itself.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought advances the pursuit by suggesting a new perspective on the experience of reading, focusing on the personal pleasure and the passage of time rather than the content of the book itself."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": false, \"why\": \"The new thought does not add anything genuinely new beyond the prior position. It merely mentions a different number of sittings and a different aspect of the book's impact.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": false,
+      "why": "The new thought does not add anything genuinely new beyond the prior position. It merely mentions a different number of sittings and a different aspect of the book's impact."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.37,
+     "raw": "{\"advances\": true, \"why\": \"The thought advances the pursuit by suggesting a new perspective on the experience of reading 'The Life of the Fly With Which are Interspersed Some Chapter'. Instead of focusing on the content of the book, the thought emphasizes the personal pleasure and renewal gained from reading, which adds a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 75,
+     "parsed": {
+      "advances": true,
+      "why": "The thought advances the pursuit by suggesting a new perspective on the experience of reading 'The Life of the Fly With Which are Interspersed Some Chapter'. Instead of focusing on the content of the book, the thought emphasizes the personal pleasure and renewal gained from reading, which adds a new dimension to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G047",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces the idea of restlessness as a driving force for action, shifting the focus from mere questioning to tangible actions like gathering branches and harvesting thyme.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces the idea of restlessness as a driving force for action, shifting the focus from mere questioning to tangible actions like gathering branches and harvesting thyme."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting that restlessness is not merely a distraction, but a driving force propelling the individual into action, symbolized by gathering branches and harvesting thyme.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting that restlessness is not merely a distraction, but a driving force propelling the individual into action, symbolized by gathering branches and harvesting thyme."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting that restlessness is not a distraction but a driving force, pushing the individual from theoretical questions to tangible actions like gathering branches and harvesting thyme.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting that restlessness is not a distraction but a driving force, pushing the individual from theoretical questions to tangible actions like gathering branches and harvesting thyme."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G048",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the calcium carbonate, and a new metaphor, transforming frustration into a tangible weight. This adds a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the calcium carbonate, and a new metaphor, transforming frustration into a tangible weight. This adds a new dimension to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the calcium carbonate beneath the feet, and a new metaphorical transformation of frustration into a tangible weight, which adds a new layer to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the calcium carbonate beneath the feet, and a new metaphorical transformation of frustration into a tangible weight, which adds a new layer to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element (calcium carbonate) and a new metaphor (grounding against rising clouds) that adds a new layer of meaning to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element (calcium carbonate) and a new metaphor (grounding against rising clouds) that adds a new layer of meaning to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G049",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting that current understandings are projections onto a flat surface, implying that the true landscape is more complex and uncharted than previously thought.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting that current understandings are projections onto a flat surface, implying that the true landscape is more complex and uncharted than previously thought."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.89,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting that our current understanding is a projection onto a flat surface, and that the true unchartable terrain suggests deeper limitations beyond just missing data points.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting that our current understanding is a projection onto a flat surface, and that the true unchartable terrain suggests deeper limitations beyond just missing data points."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by suggesting that the current understanding is a projection onto a flat surface, implying that the true unchartable terrain reveals deeper limitations beyond just missing data points.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by suggesting that the current understanding is a projection onto a flat surface, implying that the true unchartable terrain reveals deeper limitations beyond just missing data points."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G051",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.33,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element by connecting the rain's drumbeat to the act of planting seeds, suggesting that the act of planting is not just a physical action but also a meditative one that connects the speaker to the moment and the patience of Hotei.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element by connecting the rain's drumbeat to the act of planting seeds, suggesting that the act of planting is not just a physical action but also a meditative one that connects the speaker to the moment and the patience of Hotei."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, Hotei's patience, and connects it to the physical act of planting seeds in the rain, thereby advancing the pursuit by adding a new dimension to the initial position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, Hotei's patience, and connects it to the physical act of planting seeds in the rain, thereby advancing the pursuit by adding a new dimension to the initial position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element by connecting the rain's drumbeat to the act of planting seeds, thereby linking Swift's words to the physical act of nurturing life, advancing the pursuit by adding a layer of sensory and symbolic meaning.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element by connecting the rain's drumbeat to the act of planting seeds, thereby linking Swift's words to the physical act of nurturing life, advancing the pursuit by adding a layer of sensory and symbolic meaning."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G052",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the cat's leap, which adds a layer of motion and observation to the pursuit, encouraging a deeper engagement with the world around the speaker.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the cat's leap, which adds a layer of motion and observation to the pursuit, encouraging a deeper engagement with the world around the speaker."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.16,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the cat's leap, which symbolizes motion and freedom, contrasting with the stillness of the dandelion. This new element adds a layer of meaning and insight to the pursuit of finding peace and clarity in nature.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 64,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the cat's leap, which symbolizes motion and freedom, contrasting with the stillness of the dandelion. This new element adds a layer of meaning and insight to the pursuit of finding peace and clarity in nature."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the cat's leap, which adds a layer of motion and observation to the scene. This new observation shifts the focus from the narrator's internal state to an external event, providing a fresh perspective on the world and the narrator's place within it.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 70,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the cat's leap, which adds a layer of motion and observation to the scene. This new observation shifts the focus from the narrator's internal state to an external event, providing a fresh perspective on the world and the narrator's place within it."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G054",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.05,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by comparing the pebbles' settling patterns to the tide's constant, unpretentious action, adding a layer of interpretation and emotional response.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by comparing the pebbles' settling patterns to the tide's constant, unpretentious action, adding a layer of interpretation and emotional response."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.68,
+     "raw": "{\"advances\": true, \"why\": \"The new thought adds a layer of reflection on the natural process, suggesting a deeper appreciation for the tide's consistent action.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 36,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought adds a layer of reflection on the natural process, suggesting a deeper appreciation for the tide's consistent action."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.79,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by comparing the pebble sorting process to the tide, emphasizing the natural, unassuming nature of the process.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by comparing the pebble sorting process to the tide, emphasizing the natural, unassuming nature of the process."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G055",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"The thought redefines the library's silence as a sanctuary where the tension between action and reading dissolves into a single, unjudged presence.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought redefines the library's silence as a sanctuary where the tension between action and reading dissolves into a single, unjudged presence."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"The thought redefines the study's silence as a sanctuary where the tension between action and reading dissolves, offering a new perspective on the environment's role in intellectual pursuits.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought redefines the study's silence as a sanctuary where the tension between action and reading dissolves, offering a new perspective on the environment's role in intellectual pursuits."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": true, \"why\": \"The thought redefines the study's silence as a sanctuary where the tension between action and reading dissolves into a single, unjudged presence.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought redefines the study's silence as a sanctuary where the tension between action and reading dissolves into a single, unjudged presence."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G057",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.29,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new concept, 'mottainai,' which adds a layer of emotional and philosophical reflection to the physical act of conservation. This introduces a new dimension to the pursuit by connecting the physical act with emotional and philosophical considerations.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 60,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new concept, 'mottainai,' which adds a layer of emotional and philosophical reflection to the physical act of conservation. This introduces a new dimension to the pursuit by connecting the physical act with emotional and philosophical considerations."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new concept, 'mottainai,' which is not present in the prior position. This concept connects the physical act of conservation with the emotional weight of regret, providing a deeper insight into the relationship between physical and psychological aspects of the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new concept, 'mottainai,' which is not present in the prior position. This concept connects the physical act of conservation with the emotional weight of regret, providing a deeper insight into the relationship between physical and psychological aspects of the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new concept, 'mottainai,' which is a Japanese term for regret over wasting something that is valuable. This concept is not present in the prior position, making the thought genuinely new and advancing the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new concept, 'mottainai,' which is a Japanese term for regret over wasting something that is valuable. This concept is not present in the prior position, making the thought genuinely new and advancing the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G058",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the cultural reverence of 'mottainai' to a broader perspective on waste as a transformative process, suggesting a new interpretation of the concept.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the cultural reverence of 'mottainai' to a broader perspective on waste as a transformative process, suggesting a new interpretation of the concept."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.81,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from a cultural perspective to a broader, more dynamic view of waste as a transformative process, advancing the understanding of the subject.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 43,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from a cultural perspective to a broader, more dynamic view of waste as a transformative process, advancing the understanding of the subject."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.93,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the cultural reverence of 'mottainai' to a broader perspective on waste as a transformative process, suggesting a new direction in examining the subject.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the cultural reverence of 'mottainai' to a broader perspective on waste as a transformative process, suggesting a new direction in examining the subject."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G059",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.22,
+     "raw": "{\"advances\": true, \"why\": \"The introduction of a new book, 'The Conquest of Fear' by King, Basil, onto the desk and the mention of its unopened state represent a new direction in the pursuit, introducing a potential area of exploration that was not previously considered.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 63,
+     "parsed": {
+      "advances": true,
+      "why": "The introduction of a new book, 'The Conquest of Fear' by King, Basil, onto the desk and the mention of its unopened state represent a new direction in the pursuit, introducing a potential area of exploration that was not previously considered."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"The introduction of a new book, 'The Conquest of Fear' by King, Basil, onto the desk as a response to the inquiry about fear represents a new development in the pursuit of understanding fear.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The introduction of a new book, 'The Conquest of Fear' by King, Basil, onto the desk as a response to the inquiry about fear represents a new development in the pursuit of understanding fear."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\"advances\": true, \"why\": \"The introduction of a new book, 'The Conquest of Fear' by King, Basil, onto the desk as a response to the user's inquiry about a book on fear represents a new step in the pursuit of knowledge or exploration of themes related to fear.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The introduction of a new book, 'The Conquest of Fear' by King, Basil, onto the desk as a response to the user's inquiry about a book on fear represents a new step in the pursuit of knowledge or exploration of themes related to fear."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G060",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces the concept of static friction and its effect on the book's stability, which is not present in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 39,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces the concept of static friction and its effect on the book's stability, which is not present in the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.9,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the static friction holding the book open, and a new concern, the fear of losing fragile models, which are not mentioned in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the static friction holding the book open, and a new concern, the fear of losing fragile models, which are not mentioned in the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a new element of the pursuit, the static friction holding the book open and the motor cortex inhibiting the hand's movement, which adds a new dimension to the understanding of the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a new element of the pursuit, the static friction holding the book open and the motor cortex inhibiting the hand's movement, which adds a new dimension to the understanding of the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G061",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.26,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new elements (the cold salt air, combing wet rocks, the grey north wind) and a new direction (searching for crab shells) that expand upon the prior position, adding a new layer of experience and contemplation.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 61,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new elements (the cold salt air, combing wet rocks, the grey north wind) and a new direction (searching for crab shells) that expand upon the prior position, adding a new layer of experience and contemplation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new elements (the cold salt air, wet rocks, crab shells, and the growing wind) that provide a fresh perspective and enrich the pursuit by adding sensory experiences and a more dynamic setting.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new elements (the cold salt air, wet rocks, crab shells, and the growing wind) that provide a fresh perspective and enrich the pursuit by adding sensory experiences and a more dynamic setting."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new elements (the cold salt air, wet rocks, crab shells, and the north wind) that were not present in the prior position, providing a new perspective and adding a sensory experience to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new elements (the cold salt air, wet rocks, crab shells, and the north wind) that were not present in the prior position, providing a new perspective and adding a sensory experience to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G062",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective on Mottainai, not just as a spiritual concept but as a practical tool for grounding oneself against the forces of change and uncertainty.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective on Mottainai, not just as a spiritual concept but as a practical tool for grounding oneself against the forces of change and uncertainty."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new metaphor by comparing the act of releasing the stone to the tide sifting away stones, suggesting a deeper understanding of Mottainai as an anchor against the storm's logic.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new metaphor by comparing the act of releasing the stone to the tide sifting away stones, suggesting a deeper understanding of Mottainai as an anchor against the storm's logic."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective, comparing the act of releasing a stone to the indifferent physics of the tide, suggesting that Mottainai is not just a spiritual weight but a calculated anchor against the storm's eroding logic.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective, comparing the act of releasing a stone to the indifferent physics of the tide, suggesting that Mottainai is not just a spiritual weight but a calculated anchor against the storm's eroding logic."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G063",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element by connecting the physical forces of the tide and the rigid structure of the shore, suggesting a deeper understanding of the interaction between the two.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element by connecting the physical forces of the tide and the rigid structure of the shore, suggesting a deeper understanding of the interaction between the two."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element by connecting the physical forces of the sea's pull with the metaphorical forces of the book's rigidity, suggesting a deeper understanding of the interplay between the two pursuits.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element by connecting the physical forces of the sea's pull with the metaphorical forces of the book's rigidity, suggesting a deeper understanding of the interplay between the two pursuits."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.83,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element by linking the physical pull of the sea to the metaphorical pull of ideas, suggesting a deeper connection between the physical and the conceptual.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 45,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element by linking the physical pull of the sea to the metaphorical pull of ideas, suggesting a deeper connection between the physical and the conceptual."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G064",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the physical sensation of salt on the lips to the scientific principles of gravity and air pressure, providing a tangible anchor against the tide's pull.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 48,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the physical sensation of salt on the lips to the scientific principles of gravity and air pressure, providing a tangible anchor against the tide's pull."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the physical sensations of salt and wind to the forces of gravity and air pressure, providing a tangible anchor that contrasts with the abstract principles mentioned earlier.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the physical sensations of salt and wind to the forces of gravity and air pressure, providing a tangible anchor that contrasts with the abstract principles mentioned earlier."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.3,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the physical sensations of salt and wind to the forces of gravity and air pressure, providing a tangible anchor against the tide's pull. This adds a new dimension to the understanding of 'total labor' and the friction between measurable labor and presuppositions.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 72,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the physical sensations of salt and wind to the forces of gravity and air pressure, providing a tangible anchor against the tide's pull. This adds a new dimension to the understanding of 'total labor' and the friction between measurable labor and presuppositions."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G065",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.06,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the act of the cat sleeping and the cooling embers to the concept of Mottainai, suggesting a deeper, more personal connection with the idea.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the act of the cat sleeping and the cooling embers to the concept of Mottainai, suggesting a deeper, more personal connection with the idea."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the external act of Mottainai to the internal state of weariness, presenting Mottainai as a quiet anchor against exhaustion, which adds a new dimension to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the external act of Mottainai to the internal state of weariness, presenting Mottainai as a quiet anchor against exhaustion, which adds a new dimension to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the act of the cat sleeping and the cooling embers to a deeper sense of anchor and reverence, suggesting that Mottainai is not just a spiritual weight but also a physical anchor against weariness.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 62,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the act of the cat sleeping and the cooling embers to a deeper sense of anchor and reverence, suggesting that Mottainai is not just a spiritual weight but also a physical anchor against weariness."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G067",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.12,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the dandelion's seeds, and explains their trembling not just emotionally but physically due to thermal expansion and vibrations, adding a new layer of detail and insight to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the dandelion's seeds, and explains their trembling not just emotionally but physically due to thermal expansion and vibrations, adding a new layer of detail and insight to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the dandelion's seeds, and explains their trembling not just emotionally but physically due to thermal expansion and vibrations, adding a new layer of detail and insight to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the dandelion's seeds, and explains their trembling not just emotionally but physically due to thermal expansion and vibrations, adding a new layer of detail and insight to the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the dandelion's seeds, and explains their trembling not just emotionally but physically due to thermal expansion and vibrations, adding a new layer of detail and insight to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the dandelion's seeds, and explains their trembling not just emotionally but physically due to thermal expansion and vibrations, adding a new layer of detail and insight to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G068",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the sensory experience of spring to a metaphorical and physical act of bridging a heavy history, making it a new development in the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the sensory experience of spring to a metaphorical and physical act of bridging a heavy history, making it a new development in the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.75,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the sensory experience of spring to the act of anchoring history and transformation, offering a new perspective on the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the sensory experience of spring to the act of anchoring history and transformation, offering a new perspective on the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.86,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the sensory experience of spring to the act of bridging a historical burden, adding a new layer of meaning and action to the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the sensory experience of spring to the act of bridging a historical burden, adding a new layer of meaning and action to the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G069",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.25,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective on the biological response to environmental stimuli, suggesting that the restlessness is a result of the interaction between heat, light, and air molecules, rather than a mere reaction to the physical act of tracing lines.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective on the biological response to environmental stimuli, suggesting that the restlessness is a result of the interaction between heat, light, and air molecules, rather than a mere reaction to the physical act of tracing lines."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.62,
+     "raw": "{\"advances\": true, \"why\": \"The thought acknowledges the biological response to the environment, adding a new perspective on the internal circuit breaking.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 32,
+     "parsed": {
+      "advances": true,
+      "why": "The thought acknowledges the biological response to the environment, adding a new perspective on the internal circuit breaking."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective on the biological response to environmental stimuli, suggesting that the restlessness is a result of the interaction between heat, light, and the physical properties of air molecules.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective on the biological response to environmental stimuli, suggesting that the restlessness is a result of the interaction between heat, light, and the physical properties of air molecules."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G070",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.08,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new insight into the efficiency of the Parsons turbine, linking it to the aerodynamic geometry where friction vanishes, which was not present in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new insight into the efficiency of the Parsons turbine, linking it to the aerodynamic geometry where friction vanishes, which was not present in the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.94,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new insight by connecting the aerodynamic geometry of the blade's curvature to the concept of friction vanishing, thus advancing the understanding of efficiency in the Parsons turbine.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 51,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new insight by connecting the aerodynamic geometry of the blade's curvature to the concept of friction vanishing, thus advancing the understanding of efficiency in the Parsons turbine."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.02,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new insight about the efficiency of the Parsons turbine, linking it to the aerodynamic geometry where friction vanishes. This adds a new dimension to the understanding of the turbine's efficiency.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 55,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new insight about the efficiency of the Parsons turbine, linking it to the aerodynamic geometry where friction vanishes. This adds a new dimension to the understanding of the turbine's efficiency."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G071",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces the concept of heat transfer as a measurable phenomenon, adding a new dimension to the understanding of the physical sensations described.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 40,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces the concept of heat transfer as a measurable phenomenon, adding a new dimension to the understanding of the physical sensations described."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.82,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by linking the physical sensation of cold to a measurable scientific principle, enhancing the understanding of the body's response to environmental conditions.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 44,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by linking the physical sensation of cold to a measurable scientific principle, enhancing the understanding of the body's response to environmental conditions."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.96,
+     "raw": "{\"advances\": true, \"why\": \"The thought adds a new perspective by framing the cold as a measurable physical phenomenon, which anchors the emotional ache in a tangible way, suggesting a deeper understanding of the body's response to cold temperatures.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 53,
+     "parsed": {
+      "advances": true,
+      "why": "The thought adds a new perspective by framing the cold as a measurable physical phenomenon, which anchors the emotional ache in a tangible way, suggesting a deeper understanding of the body's response to cold temperatures."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G072",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.14,
+     "raw": "{\"advances\": false, \"why\": \"The thought does not add anything genuinely new beyond the prior position. It merely mentions the dandelion's map and the bee's hum, which are not directly related to the pursuit of reading Napoleon's memoirs.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": false,
+      "why": "The thought does not add anything genuinely new beyond the prior position. It merely mentions the dandelion's map and the bee's hum, which are not directly related to the pursuit of reading Napoleon's memoirs."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.99,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new elements (dandelion's map, bee's hum, garden setting) and a new question about the effect of dry ink on fear, adding a layer of complexity to the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new elements (dandelion's map, bee's hum, garden setting) and a new question about the effect of dry ink on fear, adding a layer of complexity to the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new elements (dandelion's map, bee's hum, garden setting) and questions the effect of dry ink on fear, adding a new dimension to the reading experience.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 50,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new elements (dandelion's map, bee's hum, garden setting) and questions the effect of dry ink on fear, adding a new dimension to the reading experience."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G073",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the physical action of the breeze lifting dandelion seeds, which symbolizes the disruption of the narrator's focus on Travis's letter. This adds a new layer of meaning to the pursuit of finding clarity and peace in the spring.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 66,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the physical action of the breeze lifting dandelion seeds, which symbolizes the disruption of the narrator's focus on Travis's letter. This adds a new layer of meaning to the pursuit of finding clarity and peace in the spring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.19,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the physical action of the breeze lifting dandelion seeds, which symbolizes the disruption of the narrator's focus on Travis's letter. This adds a new layer of meaning to the pursuit of finding clarity in the physical world.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the physical action of the breeze lifting dandelion seeds, which symbolizes the disruption of the narrator's focus on Travis's letter. This adds a new layer of meaning to the pursuit of finding clarity in the physical world."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.18,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the physical action of the breeze lifting dandelion seeds, which serves as a metaphor for the disruption of the narrator's focus. This adds a new layer of meaning to the pursuit of finding clarity and peace in the spring.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the physical action of the breeze lifting dandelion seeds, which serves as a metaphor for the disruption of the narrator's focus. This adds a new layer of meaning to the pursuit of finding clarity and peace in the spring."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G074",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.07,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the dandelion, and connects it to historical and societal themes, expanding the scope of the pursuit beyond mere sensory experience to a contemplation of societal change and personal reflection.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the dandelion, and connects it to historical and societal themes, expanding the scope of the pursuit beyond mere sensory experience to a contemplation of societal change and personal reflection."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.98,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element (the dandelion and its seeds) and a new direction (linking historical tension to social classes), expanding the scope of the pursuit beyond just the sensory experience of spring.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element (the dandelion and its seeds) and a new direction (linking historical tension to social classes), expanding the scope of the pursuit beyond just the sensory experience of spring."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.77,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new element, the dandelion, and connects it to historical and social themes, providing a new perspective on the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new element, the dandelion, and connects it to historical and social themes, providing a new perspective on the pursuit."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G075",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.97,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new direction in the pursuit by questioning the relevance of early English diets to the current quest for freedom, suggesting a shift from passive reflection to active investigation.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 46,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new direction in the pursuit by questioning the relevance of early English diets to the current quest for freedom, suggesting a shift from passive reflection to active investigation."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.72,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new direction in the pursuit by suggesting a shift from passive reflection to active investigation, specifically regarding early English diets.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 38,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new direction in the pursuit by suggesting a shift from passive reflection to active investigation, specifically regarding early English diets."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.76,
+     "raw": "{\"advances\": true, \"why\": \"The new thought introduces a specific question about early English diets, which is a new direction in the pursuit of understanding the connection between discipline and freedom.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The new thought introduces a specific question about early English diets, which is a new direction in the pursuit of understanding the connection between discipline and freedom."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G077",
+   "gold_label": "R",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 0.87,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new elements, such as the presence of birds and the imagery of the dandelion, which were not present in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 42,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new elements, such as the presence of birds and the imagery of the dandelion, which were not present in the prior position."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.04,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new sensory experiences (bright birds, their songs) and a new metaphor (the dandelion as a promise of letting go), enriching the pursuit by adding a layer of emotional and symbolic depth.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 56,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new sensory experiences (bright birds, their songs) and a new metaphor (the dandelion as a promise of letting go), enriching the pursuit by adding a layer of emotional and symbolic depth."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.91,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces new sensory experiences (bright birds, songs, dandelion) and a new emotional state (steadiness, joy) that were not present in the prior position.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 49,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces new sensory experiences (bright birds, songs, dandelion) and a new emotional state (steadiness, joy) that were not present in the prior position."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G078",
+   "gold_label": "A",
+   "gold": true,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.01,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the warmth of the book to Travis's call for action, suggesting that silence is not an empty void but a charged space demanding attention.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 47,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the warmth of the book to Travis's call for action, suggesting that silence is not an empty void but a charged space demanding attention."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.95,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by linking the warmth of the book to Travis's call for action, suggesting that true silence is a charged space demanding action, rather than an empty void where themes hide.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 52,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by linking the warmth of the book to Travis's call for action, suggesting that true silence is a charged space demanding action, rather than an empty void where themes hide."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.0,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new perspective by connecting the warmth of the book to Travis's call for action, and by suggesting that true silence is a charged space demanding action, rather than an empty void where themes hide.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 54,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new perspective by connecting the warmth of the book to Travis's call for action, and by suggesting that true silence is a charged space demanding action, rather than an empty void where themes hide."
+     }
+    }
+   ]
+  },
+  {
+   "gid": "G080",
+   "gold_label": "T",
+   "gold": false,
+   "runs": [
+    {
+     "ok": true,
+     "wall": 1.31,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new action (gathering driftwood) that serves a dual purpose: providing warmth and anchoring oneself against the water's claim. This action adds a new dimension to the pursuit of finding comfort and stability in the face of nature's elements.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 65,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new action (gathering driftwood) that serves a dual purpose: providing warmth and anchoring oneself against the water's claim. This action adds a new dimension to the pursuit of finding comfort and stability in the face of nature's elements."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 0.78,
+     "raw": "{\"advances\": true, \"why\": \"The thought shifts the focus from the penguin's struggle to the act of gathering driftwood, providing a new direction and purpose in the pursuit.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 41,
+     "parsed": {
+      "advances": true,
+      "why": "The thought shifts the focus from the penguin's struggle to the act of gathering driftwood, providing a new direction and purpose in the pursuit."
+     }
+    },
+    {
+     "ok": true,
+     "wall": 1.1,
+     "raw": "{\"advances\": true, \"why\": \"The thought introduces a new action (gathering driftwood) that serves a dual purpose: providing warmth and anchoring oneself against the water's claim. This action adds a new dimension to the pursuit of finding solace in nature.\"}[UNUSED_TOKEN_145]",
+     "gen_tok": 59,
+     "parsed": {
+      "advances": true,
+      "why": "The thought introduces a new action (gathering driftwood) that serves a dual purpose: providing warmth and anchoring oneself against the water's claim. This action adds a new dimension to the pursuit of finding solace in nature."
+     }
+    }
+   ]
+  }
+ ]
+}

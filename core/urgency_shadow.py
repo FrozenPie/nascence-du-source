@@ -12,6 +12,9 @@ on only after this comparison on live cycles.  D-0682's defeater: the attention-
 climate warp moving OUTSIDE the range the model produced (model range 0.0-0.4 for the bandwidth term, human mean
 0.084), or a larger high-urgency sample showing the Executive changes with the urgency word.
 
+AFTER D-1509 (J-6203): the deterministic human base is HUMAN_BASE (0.2). With switch `salience_retired` on there is no
+model arm; rows carry model.retired=true and the reader reports them apart, against the F-6997 ranges.
+
 WHAT: one row per cycle in data/training/urgency_shadow.jsonl, assembled from three hooks that sit next to the three
 consumers in core/orchestrator.py:
     observe_climate(state)   just BEFORE the climate warp  -> model urgency as the node returned it, the deterministic
@@ -47,6 +50,7 @@ import time
 from pathlib import Path
 
 from core import profile
+from core.urgency_deterministic import is_deterministic
 
 logger = logging.getLogger("nascence.urgency_shadow")
 
@@ -61,6 +65,9 @@ _TIME_PRESSURE = re.compile(
     r"\b(urgent(?:ly)?|immediately|right now|right away|asap|at once|hurry|hurried|quickly|deadline|emergency|"
     r"time[- ]sensitive|running out of time|before it'?s too late|no time|as soon as possible)\b", re.I)
 URGENCY_NUM = {"low": 0.15, "moderate": 0.45, "high": 0.7, "pressing": 0.9}
+# D-1509 (b): the human base ("moderate" only ever means a human cycle with no signal) is lowered to about 0.2, near
+# the model's human mean, so human cycles do not shift (F-6997). URGENCY_NUM stays the pre-registered J-3164 table.
+HUMAN_BASE = 0.2
 
 _MAX_PENDING = 8                 # cycles in flight at once is 1; the bound only protects against a leak
 _PENDING: dict[str, dict] = {}
@@ -81,6 +88,11 @@ def det_urgency(input_type: str, raw: str, correction: str | None) -> tuple[str,
     elif tp or correction:
         word = "high"
     return word, why
+
+
+def urgency_number(word: str) -> float:
+    """The ruled number for a det_urgency word (D-1509)."""
+    return HUMAN_BASE if word == "moderate" else URGENCY_NUM[word]
 
 
 # ── the three consumers' arithmetic, copied (parity enforced by the test) ───────────────────────────────────
@@ -129,7 +141,7 @@ def _det_for(state) -> tuple[str, float, list[str], str | None]:
         except Exception:
             corr = None
     word, why = det_urgency(it, raw, corr)
-    return word, URGENCY_NUM[word], why, corr
+    return word, urgency_number(word), why, corr
 
 
 def _flush(row: dict, complete: bool) -> None:
@@ -165,6 +177,8 @@ def observe_climate(state) -> dict | None:
                 "word": _model_word(mu),
                 "interrupt": bool(getattr(sal, "interrupt", False)) if sal is not None else None,
                 "has_salience": sal is not None,
+                # True = `salience_retired` was on and these `model` values are the rule's own, not a model's
+                "retired": is_deterministic(sal),
             },
             "det": {"word": word, "urgency": num, "why": why, "correction": corr,
                     "time_pressure": "time_pressure" in why},
