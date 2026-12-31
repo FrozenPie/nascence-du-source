@@ -6,8 +6,9 @@ Idea I-0101 (from thought T-0105; F-3218 item 2). Built by J-2523.
 ```plan-state
 stage: shadow
 phase: Lexical shadow ON (26 rows, not usable for failed_to_object, F-5645); llm_v1 extractor ON (COMMON_GROUND_LLM=True, J-5240) but no llm row yet; failure logging and timeout fix J-5575 merged
-verified: 2026-12-08
-next: Confirm a row in data/common_ground_llm_shadow.jsonl after a boot carrying J-5575, then J-5586 compares at 10 rows (its gate names the wrong file)
+verified: 2026-12-24
+evidence_read: 2026-12-24
+next: Read llm_v1 rows as the source; fix the claim slices (F-7662); a blind second read is needed before anything consumes failed_to_object
 ```
 
 
@@ -69,3 +70,7 @@ note. The flag must be set True (one line, restart-gated) before any row can acc
 ## 7. What this is NOT
 
 Not a correction mechanism, not a sycophancy filter, not memory. It never changes what Du says or remembers.
+
+## Current State — verified 2026-12-24
+
+- **2026-12-24** (F-7659): J-5586 compare done (12 llm_v1 exchanges, 36 Travis claims): lexical_v1 and llm_v1 agree on 4 (F-7659). Claude's non-blind hand labels match llm_v1 28/36, lexical 3/36 (F-7661, inferred). Read llm_v1, not lexical_v1; llm_v1 failed_to_object is right only 5 of 10. It also labels requests as claims. No flag or code change. Claim slices reaching the llm prompt: F-7662.

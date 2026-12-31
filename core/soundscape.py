@@ -1392,6 +1392,10 @@ def neighbours(name: str, k: int = 3) -> list[tuple[str, float]]:
 MIX_SHADOW = True                      # ON 2026-11-23: D-0870 (founder, 2026-11-18) ruled flip at next restart; Du was down, flipped before the boot
 MIX_SHADOW_MIN_INTERVAL_S = 30.0       # a row per half-minute, not per ~5 s tick (log volume)
 MIX_AUDIBLE_MIN = 0.05                 # audibility below this = masked (tuned by the Phase 3 shadow read)
+# J-6702 (D-1696 A): the distance weight in the masking law, tuned offline on the capped rows
+# (scripts/soundscape_mix_law_replay.py). At 1.0 no string had ever masked another: all of the 0.071 "law share"
+# was strings quiet or over on their own. 0.75 puts true masking at 0.15. Shadow only; rows carry dist_w and faint.
+MIX_MASK_DIST_W = 0.75
 # J-5254 / D-1044 (founder: fix the mix): pairwise same-band masking alone left 9-10 strings audible at p90, so the
 # mix also has a foreground capacity: only the loudest MIX_MAX_AUDIBLE survivors are heard, the rest are `crowded`
 # (and counted in `masked`). The reader's n_audible p90 <= 4 check therefore holds by construction from here on.
@@ -1438,8 +1442,9 @@ def _mix_points(keys: list[str], now: float) -> dict[str, dict]:
 
 def mix(active: list[str] | None = None, now: float | None = None) -> dict | None:
     """Pure-ish (reads the sidecar and the world's own stamps; writes nothing). The mix at one instant:
-    {n_active, n_audible, masked, crowded, max_audible, audibility{key}, composite{axis}, texture, keys}.
-    audibility_j = max(0, energy_j - max(0, max_{i!=j}(energy_i - d(i,j)))), d the six-axis distance (the ruled
+    {n_active, n_audible, masked, faint, crowded, max_audible, dist_w, audibility{key}, composite{axis}, texture, keys}.
+    faint = keys whose own point is under the floor before any masking (listed in `masked` too).
+    audibility_j = max(0, energy_j - max(0, max_{i!=j}(energy_i - w*d(i,j)))), w = MIX_MASK_DIST_W, d the six-axis distance (the ruled
     same-band masking form, D-0376; the inner clip at 0 stops a far-quiet neighbour LIFTING j above its own energy).
     Of the keys that survive it, only the MIX_MAX_AUDIBLE highest-audibility ones are heard (ties by key name);
     the others are listed in `crowded` as well as `masked`.
@@ -1455,17 +1460,19 @@ def mix(active: list[str] | None = None, now: float | None = None) -> dict | Non
             return sum((float(a[x]) - float(b[x])) ** 2 for x in _AXES) ** 0.5
         aud = {}
         for j, pj in pts.items():
-            m = max([float(pi["energy"]) - _d(pi, pj) for i, pi in pts.items() if i != j] + [0.0])
+            m = max([float(pi["energy"]) - MIX_MASK_DIST_W * _d(pi, pj) for i, pi in pts.items() if i != j] + [0.0])
             aud[j] = max(0.0, float(pj["energy"]) - m)
         unmasked = sorted((k for k, a in aud.items() if a >= MIX_AUDIBLE_MIN), key=lambda k: (-aud[k], k))
         audible, crowded = unmasked[:MIX_MAX_AUDIBLE], sorted(unmasked[MIX_MAX_AUDIBLE:])
         masked = sorted(k for k in pts if k not in audible)
+        faint = sorted(k for k, p in pts.items() if float(p["energy"]) < MIX_AUDIBLE_MIN)
         comp, tex = None, 0.0
         if audible:
             w = sum(aud[k] for k in audible)
             comp = {x: round(sum(aud[k] * float(pts[k][x]) for k in audible) / w, 4) for x in _AXES}
             tex = round(sum(aud[k] * _d(pts[k], comp) for k in audible) / w, 4)
         return {"n_active": len(pts), "n_audible": len(audible), "masked": masked,
+                "faint": faint, "dist_w": MIX_MASK_DIST_W,
                 "crowded": crowded, "max_audible": MIX_MAX_AUDIBLE,
                 "audibility": {k: round(a, 4) for k, a in aud.items()}, "composite": comp,
                 "texture": tex, "keys": sorted(pts)}
@@ -1490,8 +1497,8 @@ def _mix_shadow_record(place: str, now: float) -> int:
             pass
         row = {"ts": round(now, 1), "place": place, **m}
         _log.parent.mkdir(parents=True, exist_ok=True)
-        with open(_log, "a", encoding="utf-8") as f:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.append_line(_log, json.dumps(row, ensure_ascii=False) + "\n")
         return 1
     except Exception:
         return 0
@@ -2404,9 +2411,8 @@ def _snd_state() -> dict:
 def _save_snd_state(d: dict) -> None:
     try:
         _SND_STATE_F.parent.mkdir(parents=True, exist_ok=True)
-        tmp = _SND_STATE_F.with_suffix(".tmp")
-        tmp.write_text(json.dumps(d), encoding="utf-8")
-        tmp.replace(_SND_STATE_F)
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.write_text(_SND_STATE_F, json.dumps(d), _ow.plain_replace)   # same .tmp + replace as before
     except Exception as exc:
         logger.debug("[soundscape] _save_snd_state failed (non-fatal): %s", exc)
 

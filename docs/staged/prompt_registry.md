@@ -6,12 +6,21 @@
 ```plan-state
 stage: live
 phase: Registry maintained by check; green 2026-12-08 (168 sites, 164 live rows)
-verified: 2026-12-17
+verified: 2026-12-31
 next: Work the open jobs under this slug; J-5468 can run now, most others wait on row/live-hour gates or Du down
 ```
 
 
-## Current State — verified 2026-12-17
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8114): J-6773: internal Critic wording V3 passed the J-6698 replay bar; CRITIC_INTERNAL_NAMES_ON = True (commits 7df6110e, bca4031c). It rejects fewer than the old wording (59/93 vs 72/93); live read is J-6801.
+
+- **2026-12-31** (F-8097): J-6770 (F-8097): off-message approvals trace to the human Critic prompt having no 'does this answer this message' check outside the TASK rider; by hand only 18 of the 39 approved swapped drafts miss their message. No prompt change; candidate replay is J-6791 (needs GPU).
+- **2026-12-29** (F-8090): J-6698: Critic internal wording V2 failed its stored-row replay; CRITIC_INTERNAL_NAMES_ON stays OFF; successor job holds a third wording.
+
+- **2026-12-29** (F-8082): J-6460 replay done (F-8082). Proposal: leave both the TASK rider on conversational turns and the whole-message GOAL ANCHOR as they are; neither loosened the Critic in the replay, and removing either lost catches on swapped drafts. Nothing shipped to the prompt. Axiom-violation drafts were not tested. Open follow-up: the Critic approves most off-topic drafts.
+- **2026-12-24** (F-7687): J-6420: P-0008 Critic re-investigated (verdict fix). Internal cycles: 25/709 rejected, LITERALIST label used on the inverse case (F-7687), some corrections supply answers that reach Du's retry (F-7688). Human: 1/47 rejected, task rider on 17/47 (F-7689). Jobs J-6459, J-6460.
+
+- **2026-12-24** (F-7652): J-5814 / D-1361 read (F-7652): gists reach prompts (111 of 249 served rows in 7 days). Whether a thought takes anything from one is not logged. Ruling 'sit beside' stands unchanged.
 - **2026-12-17** (F-7347): J-6188: removing the Critic VOICE STYLE sentence did not lift role-fault catch (qwen 1->0, gemma 0->1 of 10; rule +3). Line not implicated; no prompt change (F-7347).
 
 - **2026-12-16**: J-6180 (Claude): the two stale consolidation-area tests are fixed, commit bfa0d84e on jobrun/J-6180, awaiting merge; tests only, no prompt or code change.

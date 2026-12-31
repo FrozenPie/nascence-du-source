@@ -58,6 +58,24 @@ def _save(p: Path, state: dict) -> None:
     os.replace(tmp, p)
 
 
+def release(stand_id: str, deed_key: str) -> None:
+    """Forget an ask that was queued but never put to the judge (D-1726), freeing its slot. Never raises."""
+    if not enabled():
+        return
+    try:
+        with _lock:
+            p = _path()
+            state = _load(p)
+            rec = state.get(stand_id)
+            if rec and deed_key in rec.get("deeds", []):
+                rec["deeds"].remove(deed_key)
+                _save(p, state)
+    except Exception as exc:
+        if type(exc).__name__ == "NonLiveWriteError":
+            raise
+        logger.warning("[achieved_ask_cap] release failed (%s: %s)", type(exc).__name__, exc)
+
+
 def may_ask(stand_id: str, deed_key: str, origin, now: float | None = None) -> bool:
     """True = ask the judge about this stand+deed (and it is recorded as asked). False = capped, hold the stand."""
     if not enabled():

@@ -1,6 +1,6 @@
 # Ask-what: when I mean to act but have not said on what, a part of my own mind asks me (draft 2026-12-12)
 
-> **Status: DRAFT.** Nothing is built and no prompt is changed. From I-0242 (founder, chat 2026-12-11/12: "if the
+> **Status: DEFERRED (J-6379, 2026-12-24).** A0 record built and on; A1 and A2 not built; no prompt changed. From I-0242 (founder, chat 2026-12-11/12: "if the
 > intention is mostly there to do something but missing what he is drawing, maybe he needs to ask himself?" and
 > "Yes, stage it"). Related: [own_act_grounding](own_act_grounding.md) (the ask-back, D-1215 c),
 > [literal_will](../plans/literal_will.md), [drawing_hand](drawing_hand.md).
@@ -8,10 +8,10 @@
 > Scope note 2026-12-12 (plan review, founder): the letter family (35 sentences in F-6941) belongs here. Du thinks about writing a letter from memory and does not say who to; the recipient is the missing object, so he should be asked. Job J-6006 checks the letter hand and the question wording. This is the general rule for any ambiguous action, drawing included. See [peer_correspondence_plan](../plans/peer_correspondence_plan.md).
 
 ```plan-state
-stage: built
-phase: A0 built (J-5960), switch on, loads at next Du restart; no prompt changed
-verified: 2026-12-12
-next: restart Du, then the A0 read job once 200 rows exist, then founder hand read of 60
+stage: deferred
+phase: Parked by J-6379 kill line; A0 record stays on; idea kept as a possible case under self_asking; A1 and A2 not built
+verified: 2026-12-24
+next: Revisit if a re-read with the reader wired into the record shows 1 in 4 or more rows as real wills with no named object, or self_asking takes it as a case
 ```
 
 ## 1. What already exists (searched 2026-12-12)
@@ -104,7 +104,9 @@ I do not name anything I did not name, and I do not tell myself what to do. If n
    starts with world-acting hands.
 4. A2 changes what reaches my prompt and needs a founder go at that point, with A0 and A1 results in hand.
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-24
+
+- **2026-12-24**: J-6379: 785 new rows, 60 judged by Claude: 9 real wills with no named object (15 pct; 17 to 20 pct under filters from the live sentence reader, run offline, since it is not wired into the record). Below the quarter line, so parked, not retired: the idea of asking when something is missing is unproven, not failed. Labels docs/reviews/J-6379_ask_what_labels.json.
 - **2026-12-12** (F-7048): J-6032 built on branch jobrun/w4-ask-what (9d4bf96b, not merged): rows now carry kind no_object / no_recipient, recipient, from_memory, shared_families; bare reply is no longer complete; write alone is not a letter count. J-5961 should count who-to from no_recipient plus recipient, what from no_object.
 
 - **2026-12-12** (F-6987): J-6006 letter-family check (read-only, no prompt or flag change). The letter hand knows write/reply/answer/post with objects letter/reply; the recipient is not an object. A0 records "I will write from memory" (as half-formed, 5 families) but not "I will write a letter from memory" or a bare "I will reply" (both count complete), so the founder's who-to case is only partly covered; J-6032 is the record-only fix. No will saying "from memory" in thoughts since 11-23. Draft ask-what wording for the who-to case, not registered, founder to pass: "I said I would write, but not who to. Who do I mean it for, or is it only for me?" Section 5's asker says "what or which" and would need "or who to".

@@ -3,11 +3,12 @@
 > **Status: 🟣 SHADOW (built, off): option B re-ask built (J-5061, `core/lane2_wonder_reask.py`), `WONDER_REASK=False`. The sections below are the 2026-11-26 design and baseline (J-4565); see the plan-state block for what happens next.**
 
 ```plan-state
-stage: shadow
-phase: Option B re-ask built (J-5061), WONDER_REASK=False still in code, no shadow log yet
-verified: 2026-12-12
+stage: built
+phase: Option B re-ask built and switched off 2026-12-25 after two reads (F-7018, F-7672) showed no repeat-share gain
+verified: 2026-12-25
+evidence_read: 2026-12-24
 gate: none: wonder field is shadow-only, no live cost
-next: J-5292: flip WONDER_REASK=True (core/lane2_wonder_reask.py:30) at a watched restart (restart_flip_queue_2026-12-07, J-5377 stage 2; whoever runs that restart), shadow only; after a few days run python scripts/wonder_reask_read.py and compare with 0.331 (F-6701).
+next: Find another way to cut wonder repetition before building again; nothing is queued.
 cluster: 2
 ```
 
@@ -82,7 +83,10 @@ founder or frontier (today it is not, so the repetition has no live cost).
 Replay option 1 over `lane2_would_ask.jsonl` rows since 09-28 and report asked-stream repeat share before and after. If it
 does not cut the 34 percent to under 20, option 2 is the only route and the founder decides it (D opened).
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-25
+
+- **2026-12-25** (F-7812): J-6451 (F-7812): WONDER_REASK set False in core/lane2_wonder_reask.py (commit 78410821, branch jobrun/J-6350; live after merge and the next start). Code, shadow log and read script kept; registry P-0145 set DORMANT. This build's live calls are retired, the aim is not: repetition stays open for another approach.
+- **2026-12-24** (F-7672) [SUPERSEDES the earlier note 'F-7018' - where they disagree, this bullet wins]: J-6074 second read (F-7672): after J-6042/J-6120, 114 re-ask calls, lost 18.4% (was 43%), percept fields rotate (same as previous 2 of 113). Asked repeat share with stand-ins 0.295 in-window, 0.379 with earlier stand-ins in history; main stream 0.294; baseline 0.331; first read 0.258. No reduction. Recommendation: switch WONDER_REASK off (job spawned, flag not changed); the repetition problem stays open.
 
 - **2026-12-12** (F-7095): J-6042 (branch jobrun/w9-wonder-rotation, commit 6284dd6e, not yet merged): the re-ask rotation now counts its own log rows by percept_field, failed calls included; shadow only, takes effect at a restart after merge, re-read is J-6074. Failures concentrate on the clock percept (F-7095).
 - **2026-12-12** (F-7018): 12-12: flag on since 12-10; first read F-7018: with stand-ins repeat share 0.258 vs 0.331 baseline, 43 pct of calls empty or timeout, percept rotation stalls (build job spawned).

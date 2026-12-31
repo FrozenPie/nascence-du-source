@@ -2773,6 +2773,7 @@ _CAT_NOUNS = ("cat", "kitten", "stray", "moggy")
 _WAKE_WORDS = ("wake", "waking", "wakes", "woke", "rouse", "rousing", "roused", "disturb", "disturbing")
 
 _prev_ref_txt = ""   # the anaphora window: previous react() call's lowered thought+intention text
+_last_call: tuple = (("", ""), 0.0, None)   # J-6645: (thought+intention, place), when, line -- one call per thought
 
 # WORD-BOUNDARY MATCHING (Gemini audit of core/cat.py, 2026-11-21, verified): the reference/tend/wake tests were bare
 # substring checks, so "her" matched "here"/"there"/"other", "cat" matched "catch", "tempt" matched "attempt", "tend"
@@ -3140,10 +3141,14 @@ def _maybe_call(thought: str, intention: str, his_location: str) -> str | None:
     """C3 (J-2468): is this thought a CALL to her (core/cat_call.wants_call — a call verb with a cat word, her
     name, or a bare 'her' inside A2's anaphora window)? Then the hand fires and its line is his perception.
     Steps aside for a naming utterance while she is unnamed. Fail-open to None (react carries on)."""
-    global _prev_ref_txt
+    global _prev_ref_txt, _last_call
     try:
         from core import cat_call as _cc
         txt = f"{thought} {intention}".lower()
+        key = (txt, str(his_location))
+        # J-6645: the dispatcher and the literal-will latch both hand react() the same thought (rows 0.2 s apart).
+        if _cc.strict_on() and _last_call[0] == key and time.time() - _last_call[1] < 10.0:
+            return _last_call[2]                          # same line, no second roll and no second ledger row
         name = str(state.get("name") or "")
         if not name and (_extract_name(thought) or _extract_name(intention)):
             return None                                   # "I will call her Ash": the R1 act, not a call
@@ -3163,6 +3168,7 @@ def _maybe_call(thought: str, intention: str, his_location: str) -> str | None:
         line = _cc.call(state, his_location, thought, intention)
         if line:
             _save()
+            _last_call = (key, time.time(), line)
         return line
     except profile.NonLiveWriteError:
         raise

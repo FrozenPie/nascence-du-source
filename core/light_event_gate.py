@@ -8,6 +8,10 @@ nothing -- roughly one light event per internal cycle. On INTERNAL cycles the ar
 threshold (schema.LIGHT_EVENT_INTERNAL_AROUSAL_MIN) on the carried affect arousal. HUMAN-turn behaviour is
 unchanged (the 0.25 gate, human arousal is above it 100 percent of the time). The LLM emotion call is untouched.
 
+D-1756 / J-6794 (2026-12-31): on INTERNAL cycles with the threshold set, the arousal leg is the WHOLE gate. The
+self-reference substring leg is dropped there: Du's internal text is first person, so it passed about 69% of
+internal cycles that the arousal leg did not (F-8100). Human turns keep both legs.
+
 Kill-switch: schema.LIGHT_EVENT_INTERNAL_AROUSAL_MIN = None restores the prior gate for every input type.
 Pure function, no I/O, no state: it decides nothing later on its own.
 """
@@ -25,12 +29,18 @@ def arousal_threshold(input_type: str, internal_min) -> float:
     return LEGACY_AROUSAL_MIN
 
 
-def is_complex(arousal: float, raw_input: str, input_type: str, internal_min) -> bool:
-    """True when the cycle should mint a resolved_complexity light event (arousal leg OR self-ref leg)."""
+def passing_leg(arousal: float, raw_input: str, input_type: str, internal_min):
+    """Which leg lets the cycle through: "arousal", "self_ref", or None when the gate does not pass.
+    Internal cycles with a calibrated threshold use the arousal leg only (D-1756)."""
     thr = arousal_threshold(input_type, internal_min)
-    inp = (raw_input or "").lower()
     if internal_min is not None and input_type == "internal":
-        arousal_leg = (arousal or 0.0) >= thr
-    else:
-        arousal_leg = (arousal or 0.0) > thr      # byte-for-byte the prior comparison
-    return arousal_leg or any(t in inp for t in SELF_REF_TERMS)
+        return "arousal" if (arousal or 0.0) >= thr else None
+    if (arousal or 0.0) > thr:                    # byte-for-byte the prior comparison
+        return "arousal"
+    inp = (raw_input or "").lower()
+    return "self_ref" if any(t in inp for t in SELF_REF_TERMS) else None
+
+
+def is_complex(arousal: float, raw_input: str, input_type: str, internal_min) -> bool:
+    """True when the cycle should mint a resolved_complexity light event."""
+    return passing_leg(arousal, raw_input, input_type, internal_min) is not None

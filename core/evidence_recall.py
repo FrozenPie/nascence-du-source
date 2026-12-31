@@ -106,6 +106,9 @@ _own_reply_stats: contextvars.ContextVar = contextvars.ContextVar("_own_reply_st
 # with his own authored WORKS (core.associative_recall.is_own_work_fragment) left out, before they count toward k.
 # gather(exclude_own_works=True) sets it; default False = unchanged. A ContextVar for the same reason as above.
 _exclude_own_works: contextvars.ContextVar = contextvars.ContextVar("_exclude_own_works", default=False)
+# F-7621 (2026-12-23): gather(exclude_book=title) leaves every fragment naming that book out of the short-list, before it
+# counts toward k, so a book's claim can be weighed against something other than the book. Only core/follow_line.py.
+_exclude_book: contextvars.ContextVar = contextvars.ContextVar("_exclude_book", default="")
 
 
 def _candidates(question: str, k: int = K_CANDIDATES, dedupe: bool = False, stats: dict | None = None) -> list[dict]:
@@ -171,6 +174,8 @@ def _candidates(question: str, k: int = K_CANDIDATES, dedupe: bool = False, stat
             if _os is not None:
                 _os["own_works"] = _os.get("own_works", 0) + 1
             continue                      # his own essay: evidence of interest, never a ground of fact
+        if _exclude_book.get() and _exclude_book.get().lower() in content.lower():
+            continue                      # F-7621: the book that made the claim
         _authored = None if _OWN_REPLY_RE.match(content) else _cycle_shape.authored_parts(content)
         if EXCLUDE_OWN_REPLY_RECORDS and (_authored is not None or _OWN_REPLY_RE.match(content)):
             _os = _own_reply_stats.get()          # J-3800: drop BEFORE dedupe/k so the slot goes to a real episode
@@ -256,7 +261,7 @@ def _observed_shortlist(question: str, cands: list, judged: list, legacy_episode
 
 
 async def gather(question: str, train_id: str | None = None, source: str = "route2", dedupe: bool = False,
-                 exclude_own_works: bool = False) -> dict:
+                 exclude_own_works: bool = False, exclude_book: str = "") -> dict:
     """The full ask: short-list by similarity, panel-judge 'does it bear?', return the survivors
     with provenance. Verdict mapping (2026-08-16, from the live deadlock test — llama True ×6 /
     qwen False ×6 would have silently emptied every ask):
@@ -293,6 +298,7 @@ async def gather(question: str, train_id: str | None = None, source: str = "rout
         _dstats: dict = {}
         _ostats: dict = {}
         _own_reply_stats.set(_ostats)
+        _exclude_book.set(exclude_book or "")
         _exclude_own_works.set(bool(exclude_own_works))   # 2026-11-26: only core/follow_line.py passes True
         if dedupe:     # the plain call stays byte-identical (scripts/r2_signature_test.py stubs _candidates(q, k=))
             cands = await asyncio.to_thread(_candidates, question, K_CANDIDATES, True, _dstats)
@@ -507,6 +513,7 @@ R2_MIN_N = 20   # the plan's own kill-criterion threshold (docs/plans/thought_gr
 R2_SOURCE_AMBIGUOUS_SINCE = 1793252280.0   # datetime(2026, 10, 29, 18, 38).timestamp() on Du's machine
 R2_MATCH_WINDOW_DAYS = 7.0                 # the J-2587 / F-3327 primary window
 R2_EARNED_LEN = 4                          # earned = final length > 4 (train_metrics' own threshold)
+R2_PREREG_TS = 1798275826.0                  # J-6436 pre-registration (docs/reviews/r2_control_pool_prereg_J-6436.md)
 
 
 def _r2_row_source(row: dict, fl_keys: set) -> str:
@@ -527,7 +534,8 @@ def _sign_p(pos: int, neg: int) -> float | None:
     if not n:
         return None
     k = min(pos, neg)
-    return round(min(1.0, 2.0 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n), 4)
+    # J-6436: int / int true division -- 2.0 * <huge int> overflows a float for large n
+    return round(min(1.0, (2 * sum(comb(n, i) for i in range(k + 1))) / (2 ** n)), 4)
 
 
 def _wilcoxon_p(diffs: list[float]) -> float | None:
@@ -604,7 +612,7 @@ def _tfidf(fit_docs: list[str]):
 
 
 def _r2_matched(first_ask: dict, excluded: set, closes: dict, steps: dict,
-                window_days: float = R2_MATCH_WINDOW_DAYS) -> dict:
+                window_days: float = R2_MATCH_WINDOW_DAYS, asked_at: dict | None = None) -> dict:
     """Port of the J-2587 matched-pairs read (F-3327). Grounded G = a closed thought-train in `first_ask`
     (train_id -> ts of its first counted ask) with logged steps. Prior length k = the highest step logged
     at or before that ask. Matched ungrounded U = a closed thought-train that made NO ask of any source
@@ -612,7 +620,10 @@ def _r2_matched(first_ask: dict, excluded: set, closes: dict, steps: dict,
     to ask at all, the survivorship F-3327 found behind F-3243's 3x gap), closed within +/-window_days of
     G's ask, nearest TF-IDF topic over its own step thoughts 1..max(k,1). 1:1 greedy by similarity,
     without replacement. Reports n pairs, earned-length (primary, D-0515) and mean-length (secondary)
-    paired comparisons with exact sign tests and Wilcoxon."""
+    paired comparisons with exact sign tests and Wilcoxon.
+
+    J-6436: with `asked_at` (train_id -> ts of its first ask of any source) the control pool is the RISK SET
+    instead: `excluded` is ignored and a train is a control at step k if it had not asked at or before k."""
     import statistics
 
     def text_upto(t, k):
@@ -625,7 +636,12 @@ def _r2_matched(first_ask: dict, excluded: set, closes: dict, steps: dict,
         k = max([s[1] for s in steps[t] if s[0] <= ats] or [0])
         G.append({"id": t, "ask_ts": ats, "k": k, "len": int(closes[t].get("length", 0) or 0)})
     U = [{"id": t, "ts": float(r.get("ts") or 0.0), "len": int(r.get("length", 0) or 0)}
-         for t, r in closes.items() if t not in excluded and t in steps]
+         for t, r in closes.items() if t in steps and (asked_at is not None or t not in excluded)]
+    asked_step = {t: max([s[1] for s in steps[t] if s[0] <= ats] or [0])
+                  for t, ats in (asked_at or {}).items() if t in steps}
+
+    def at_risk(u, gid, k):
+        return asked_at is None or (u["id"] != gid and (u["id"] not in asked_step or asked_step[u["id"]] > k))
     out = {"window_days": window_days, "n_grounded_with_steps": len(G), "n_ungrounded_pool": len(U),
            "n_pairs": 0}
     if not G or not U:
@@ -640,7 +656,7 @@ def _r2_matched(first_ask: dict, excluded: set, closes: dict, steps: dict,
                 continue
             uv = transform(text_upto(u["id"], k))
             for i in gi_k:
-                if abs(u["ts"] - G[i]["ask_ts"]) <= window_days * 86400:
+                if abs(u["ts"] - G[i]["ask_ts"]) <= window_days * 86400 and at_risk(u, G[i]["id"], k):
                     a, b = (gv[i], uv) if len(gv[i]) <= len(uv) else (uv, gv[i])
                     cand.append((sum(x * b.get(t, 0.0) for t, x in a.items()), i, j))
     cand.sort(reverse=True)
@@ -812,8 +828,17 @@ def r2_signature(matched: bool = True, window_days: float = R2_MATCH_WINDOW_DAYS
         closes = {r["train_id"]: r for r in thought_trains}
         excluded = set(first_any)
         result["matched_pairs"] = _r2_matched(first_own, excluded, closes, steps, window_days)
-        result["matched_pairs_all_sources"] = _r2_matched(first_any, excluded, closes, steps, window_days)
     except Exception as exc:
         result["matched_pairs"] = {"error": str(exc), "n_pairs": 0}
+    # J-6436: each further read has its own guard, so a failure in one never erases another.
+    fresh_own = {t: ts for t, ts in first_own.items() if ts >= R2_PREREG_TS}
+    for key, asks, risk in (("matched_pairs_all_sources", first_any, None),
+                            ("matched_pairs_risk_set", first_own, first_any),
+                            ("matched_pairs_fresh", fresh_own, None),
+                            ("matched_pairs_risk_set_fresh", fresh_own, first_any)):
+        try:
+            result[key] = _r2_matched(asks, excluded, closes, steps, window_days, asked_at=risk)
+        except Exception as exc:
+            result[key] = {"error": str(exc), "n_pairs": 0}
     result["verdict"] = _r2_verdict(result["matched_pairs"])
     return result

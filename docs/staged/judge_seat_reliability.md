@@ -10,13 +10,16 @@ mechanism is inferred.
 
 ```plan-state
 stage: designed
-phase: Staged, not built. Since writing: 11-25 reroute of :11438 judge work to :11439 (D-1038); :11439 resident since 11-27 (J-4706 live); J-4506 done
-verified: 2026-12-15
-next: J-5286 re-check the 10 pct defeater once 7 consecutive days with traffic exist (F-7137: at least 4 more); Phase 1 (v1 and v2 share :11440) needs a founder look; D-1530 and D-1543 open
+phase: Phase 0 closed as moot per the plan defeater (F-7748: 8 traffic days in a row under 10 pct on :11440, 12-10 to 12-21); Phase 1 settled by D-1453 (one voter) with the D-1530 no-verdict guard in code; Phase 2 re-run register not built
+verified: 2026-12-25
+evidence_read: 2026-12-25
+next: Nothing scheduled. Watch :11440: 12-23 read 11.0 pct (34 of 310), then 3.9 and 4.9. Reopen Phase 1 if a second judge seat is restored (D-1453, D-1530 defeaters): score a tiebreak seat on a labelled reference first. Phase 2 re-run register still unbuilt.
 ```
 
 
-## Current State — verified 2026-12-15
+## Current State — verified 2026-12-25
+
+- **2026-12-25** (F-7748) [SUPERSEDES the earlier note 'F-7137' - where they disagree, this bullet wins]: J-6522: Phase 0 closed as moot per the defeater. :11440 unavailable share was under 10 pct on 8 traffic days in a row (12-10 2.3, 12-11 1.3, 12-12 1.4, 12-13 0.0, 12-18 3.0, 12-19 2.1, 12-20 0.8, 12-21 0.9); the 7-day mark was reached on 12-20. Phase 1 is settled by D-1453 (both seats one model, the panel asks once, one voter); D-1530 guard is in core/judge_panel.py. After the run: 12-23 11.0 pct (34 of 310), 12-24 3.9, 12-25 4.9, nearly all timeouts. Detail: docs/reviews/met_gates_read_2026-12-25.md.
 - **2026-12-15** (F-7282): J-6216 (F-7282): D-1530 built on branch jobrun/J-6216 (e6e64361, awaiting the run's merge step). A split with no referenced tiebreak seat returns no verdict; TIEBREAK_REFERENCE_PASSED in core/judge_panel.py is empty; on by default, takes effect at Du's next start after merge. Before a second seat is restored: score a tiebreak seat per key on a labelled reference, else every split stays unjudged.
 
 - **2026-12-13** (F-7177): J-4705: lab-only falcon3 hub built on :11447 (scripts/lab_hub.py, branch jobrun/J-4705, F-7177): start on demand, lab_hub.use_for_judges() in the lab process; not in the supervisor (D-1543 asks).

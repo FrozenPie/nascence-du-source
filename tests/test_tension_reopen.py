@@ -79,7 +79,7 @@ def _lookup(table):
 MEMBERS = [{"event_id": "e1", "timestamp": 900.0, "vec": REF}, {"event_id": "e2", "timestamp": 950.0, "vec": REF},
            {"event_id": "e3", "timestamp": 990.0, "vec": REF}, {"event_id": "e0", "timestamp": 1400.0, "vec": NEAR},
            {"event_id": "e4", "timestamp": 1500.0, "vec": NEAR}]
-TABLE = {"e0": (1400.0, "unresolved_thought", "The lamp again. I am not done with it."),
+TABLE = {"e0": (1400.0, "unresolved_thought", "The lamp again. Am I done with it?"),
          "e4": (1500.0, "unresolved_thought", "I thought the lamp was settled, but it is not. " + LONG)}
 
 
@@ -123,7 +123,8 @@ def test_my_later_unresolved_thought_reopens(tmp_path):
     h = t["reopen_history"]
     assert len(h) == 1 and h[0]["thought_id"] == "e4" and h[0]["prior"]["resolved_ts"] == 1000.0
     assert row["thought_ids"] == ["e0", "e4"] and row["thought_sims"]["e4"] == pytest.approx(0.8944, abs=1e-3)
-    assert row["rule"] == {"thought_sim": 0.70, "min_thoughts": 2, "ref": "resolved_centroid"}
+    assert row["rule"] == {"thought_sim": 0.70, "min_thoughts": 2, "needs_question": True,
+                           "ref": "resolved_centroid"}
     assert h[0]["prior"]["resolving_thought_id"] == "cyc-7" and h[0]["prior"]["resolution_thought"] == LONG
     assert t["resolution_thought"] == LONG and t["resolved_ts"] == 1000.0      # the originals stay where they were
     logged = _rows(tmp_path / "tension_reopens.jsonl")
@@ -207,15 +208,15 @@ def test_window_gives_each_thought_to_one_tension(tmp_path):
     b = _tension(id="t-b", label="unresolved: the well", resolved_centroid=_unit(0, 1, 0.6).tolist())
     c = _tension(id="t-c", label="unresolved: the gate", resolved_centroid=other.tolist())
     d = _tension(id="t-d", label="unresolved: old", resolved_centroid=None)          # closed before the switch
-    rows = [_row("w1", 1500.0, NEAR, text="one"), _row("w2", 1510.0, NEAR, text="two"),     # nearest to b
+    rows = [_row("w1", 1500.0, NEAR, text="one"), _row("w2", 1510.0, NEAR, text="two?"),     # nearest to b
             _row("w3", 1520.0, REF, text="three"),                                           # nearest to a (alone)
             _row("w4", 1530.0, other, source="unresolved_dream", text="a dream"),            # not my mark
-            _row("w5", 1540.0, other, text="five"), _row("w6", 1550.0, other, text="six", blob=True),
+            _row("w5", 1540.0, other, text="five"), _row("w6", 1550.0, other, text="six?", blob=True),
             _row("w7", 900.0, other, text="before the close"), _row("w8", 1560.0, _unit(0, 2, 1.5), text="far"),
             {"event_id": "w9", "timestamp": 1570.0}]                                         # a malformed row is skipped
     out = tension_reopen.reopen_from_window([a, b, c, d], rows, {"w5"}, 2000.0)
     assert [r["tension_id"] for r in out] == ["t-b"]
-    assert out[0]["thought_ids"] == ["w1", "w2"] and out[0]["thought"] == "two"
+    assert out[0]["thought_ids"] == ["w1", "w2"] and out[0]["thought"] == "two?"
     assert b["resolved"] is False and a["resolved"] is True          # w3 alone is one echo
     assert c["resolved"] is True                                      # w5 credited, w4 a dream, w7 early: only w6
     assert d["resolved"] is True
@@ -224,6 +225,16 @@ def test_window_gives_each_thought_to_one_tension(tmp_path):
     out = tension_reopen.reopen_from_window([a, b, c, d], rows, set(), 2100.0)
     assert [r["tension_id"] for r in out] == ["t-c"] and out[0]["thought_ids"] == ["w5", "w6"]
     assert a["resolved"] is True and len(_rows(log)) == 2
+
+
+def test_two_returns_that_ask_nothing_do_not_reopen(tmp_path):
+    """J-5529 / J-5739: of the matching thoughts, at least one must hold a question mark."""
+    _set(tmp_path, tension_reopen=True)
+    t = _tension()
+    flat = {"e0": (1400.0, "unresolved_thought", "The lamp again."),
+            "e4": (1500.0, "unresolved_thought", "The lamp stays by the window.")}
+    assert tension_reopen.reopen_on_return(t, MEMBERS, set(), 2000.0, lookup=_lookup(flat)) is None
+    assert t["resolved"] is True and _rows(tmp_path / "tension_reopens.jsonl") == []
 
 
 def test_window_needs_the_credit_list(tmp_path):
@@ -374,7 +385,7 @@ def test_reopened_tension_is_not_demoted(tmp_path, monkeypatch):
     v = _vec()
     members = [{"event_id": "e1", "timestamp": now - 6 * 86400, "vec": REF},
                {"event_id": "e0", "timestamp": now - 90, "vec": NEAR}, {"event_id": "e4", "timestamp": now - 60, "vec": NEAR}]
-    rows = [_row("e4", now - 60, NEAR, text="it is open again for me"), _row("e0", now - 90, NEAR, text="the lamp, again")]
+    rows = [_row("e4", now - 60, NEAR, text="is it open again for me?"), _row("e0", now - 90, NEAR, text="the lamp, again")]
     t = _tension(centroid=v.tolist(), resolved_ts=now - 5 * 86400, last_ts=now - 6 * 86400, last_decay_ts=now)
     node = _node([t])
     cl = _cluster(v)

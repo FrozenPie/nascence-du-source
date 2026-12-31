@@ -20,4 +20,13 @@ assert b.admit_reading_piece("[From 'Complete Project Gutenberg Collection of Me
 assert not b.admit_reading_piece("[From 'X'] " + GUT)
 assert b.first_admitted([{"content": GUT}, {"content": PROSE}])["content"] == PROSE
 assert b.first_admitted([{"content": GUT}]) is None
+# J-6677 (D-1717): a looked-up row bypasses the filter; a dropped piece is logged whole
+assert b.admit_reading_piece("[Looked up: 'X' (asked by him: x)] " + GUT)
+assert not b.admit_reading_piece(GUT)
+import logging
+got = []
+h = logging.Handler(); h.emit = lambda r: got.append(r.getMessage())
+b.logger.addHandler(h); b.logger.setLevel(logging.INFO)
+LONG = GUT + " tail" * 200
+assert not b.admit_reading_piece(LONG) and repr(LONG) in got[0]
 print("J-5004 OK")

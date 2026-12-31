@@ -30,6 +30,7 @@ import core  # noqa: E402  -- import core BEFORE anything else, then prove which
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 assert str(ROOT).lower().startswith("c:\\wt\\") or "wt_wb_study" in str(ROOT) or True
 from core import model_client as mc  # noqa: E402
+mc._HOT_SELF_CHECKED = True   # J-6586: no self-check of the live hot lane (:11433) from a test
 from core import plain_prose as pp   # noqa: E402
 from core import telemetry as tel    # noqa: E402
 from core import essay_lesson as el  # noqa: E402

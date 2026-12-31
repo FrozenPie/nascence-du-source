@@ -161,6 +161,7 @@ print("\n1. Static: no code path is both LIVE and NAMED")
 LIVE_FILES, NAMED_FILES = _scan()
 KNOWN_LIVE = {"scripts/run_nascence.py", "scripts/seed_memory.py", "scripts/debate_harness.py",
               "scripts/backfill_essays.py",
+              "docs/lab/self_ask_loop_2026-12-18/run_loop.py",   # worktree-confined lab (asserts imn is under WT first)
               # J-4172 refresh (2026-11-21): 8 more declared-live callers added since the original 4. Each is an offline
               # sole-writer (Du down) or sandbox/worktree-confined tool; none calls activate_profile(), which is the
               # invariant the next check enforces.

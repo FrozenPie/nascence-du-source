@@ -529,6 +529,7 @@ def gather_notes(title: str, book: str) -> tuple[str, list[str]]:
             pass
         _most, _most_prior = (None, None) if (essay_sections.on() or essay_chapters.on()) else (80, 15)   # J-5776 (D-1340): on = every note
         _GATHER_META[title] = {"n_own": len(out[:_n_book][:_most])}   # D-0562: the own/cross-book split check_capstone reads
+        out = essay_sources.whole_heads(out)                      # J-6570: book names whole for the model
         notes_text = "\n".join(f"- {c}" for c in out[:_most])
         kept_ids = ids[:_most]
         if essay_sources.SOURCE_LABELS or essay_chapters.on():   # J-5626: other books in their own named block
@@ -964,6 +965,15 @@ def _felt_view(essay: str) -> tuple[str, int]:
     return essay[:n].rstrip() + _FELT_ELIDED + essay[-n:].lstrip(), 2 * n
 
 
+def _felt_sections(essay: str, room: int) -> list[str] | None:
+    """The whole essay as runs of whole lines, each within `room`, in order and with nothing left out: joined by
+    newlines they are the essay again. None when one line alone is over `room` (then it is not sent and not cut)."""
+    from core.essay_grade_groups import pack
+    lines = essay.split("\n")
+    groups = pack(lines, room)
+    return None if groups is None else ["\n".join(lines[i] for i in g) for g in groups]
+
+
 def _takes_served(call_json) -> bool:
     """True when call_json can be handed model_client's `served` recorder (**kwargs or a `served` parameter)."""
     try:
@@ -1010,38 +1020,71 @@ async def self_predict(call_json, base_urls, title: str, essay: str) -> float | 
             "Output ONLY JSON: {\"grounding\": <a number between zero and one>}")
     from core import marked_work                    # D-1380: my last marked essays, whole, before this one
     _past = marked_work.recent("essay")
-    _user = (_past + "\n\nNow the new one.\n" if _past else "") + f"Book: '{title}'\n\nMy essay:\n{_view}"
+    _head = (_past + "\n\nNow the new one.\n" if _past else "") + f"Book: '{title}'\n\n"
+    _asks = [(_sys, _head + f"My essay:\n{_view}", len(_view))]     # (system, user, essay characters in it)
+    # 2026-12-24 (founder: rate in sections): an essay that does not fit one window is rated a section at a time,
+    # every line of it in exactly one section; the number is the sections' numbers weighted by their length.
+    from core import prompt_split
+    _limit = prompt_split.cap_chars(_lane_urls)
+    if len(_asks[0][1]) > _limit:
+        _parts = _felt_sections(_view, _limit - len(_head) - len(_sys) - 100)
+        if _parts is None:
+            _asks = []
+        else:
+            _asks = [(("/no_think\nI just wrote an essay on a book, too long to read back at once. Below is part "
+                       f"{n} of {len(_parts)} of it. I honestly rate how well this part reads as GROUNDED (one = "
+                       "specific, concrete, every claim stated with its particulars; zero = vague, general "
+                       "impressions, little that is particular). Output ONLY JSON: "
+                       "{\"grounding\": <a number between zero and one>}"),
+                      _head + f"My essay, part {n} of {len(_parts)}:\n{part}", len(part))
+                     for n, part in enumerate(_parts, 1)]
     _kw = dict(max_tokens=80, temperature=0.0, timeout=_FELT_TIMEOUT_S)
     _served: dict = {}
     if _takes_served(call_json):
         _kw["served"] = _served
     _rec = {"raw": None, "parsed": False, "seen_chars": _seen, "attempts": 0, "reason": None}
     v: float | None = None
-    for _i in range(_FELT_ATTEMPTS):
-        _rec["attempts"] = _i + 1
-        try:
-            data = await call_json(_lane_urls, _sys, _user, **_kw)
-        except Exception as exc:
-            _rec["reason"] = f"call failed: {type(exc).__name__}"
-            if _i + 1 < _FELT_ATTEMPTS:
-                import asyncio
-                await asyncio.sleep(_FELT_RETRY_PAUSE_S)
-            continue
-        _raw = data.get("grounding") if isinstance(data, dict) else None
-        _rec["raw"] = _raw
-        try:
-            import math
-            _f = float(_raw)
-            if not math.isfinite(_f):
-                raise ValueError("not finite")
-            v = max(0.0, min(1.0, _f))
-            _rec["parsed"] = True
-            _rec["reason"] = None
-        except Exception:
-            _rec["reason"] = "no usable grounding value in the answer"
-        break                                   # the lane answered; a bad answer is "unrated", not re-asked
-    if _served.get("fallback"):                 # cannot happen with one URL; if it ever does, do not rate with it
-        v, _rec["parsed"], _rec["reason"] = None, False, "answered by a fallback lane"
+    _got: list[tuple[float, int]] = []          # (rating, essay characters) per ask
+    _raws: list = []
+    for _ask_sys, _ask_user, _n_chars in _asks:
+        _f = None
+        for _i in range(_FELT_ATTEMPTS):
+            _rec["attempts"] += 1
+            try:
+                data = await call_json(_lane_urls, _ask_sys, _ask_user, **_kw)
+            except Exception as exc:
+                _rec["reason"] = f"call failed: {type(exc).__name__}"
+                if _i + 1 < _FELT_ATTEMPTS:
+                    import asyncio
+                    await asyncio.sleep(_FELT_RETRY_PAUSE_S)
+                continue
+            _raw = data.get("grounding") if isinstance(data, dict) else None
+            _raws.append(_raw)
+            try:
+                import math
+                _x = float(_raw)
+                if not math.isfinite(_x):
+                    raise ValueError("not finite")
+                _f = max(0.0, min(1.0, _x))
+                _rec["reason"] = None
+            except Exception:
+                _rec["reason"] = "no usable grounding value in the answer"
+            break                               # the lane answered; a bad answer is "unrated", not re-asked
+        if _served.get("fallback"):             # cannot happen with one URL; if it ever does, do not rate with it
+            _f, _rec["reason"] = None, "answered by a fallback lane"
+        if _f is None:
+            break                               # a number over part of the essay is not the essay's number
+        _got.append((_f, _n_chars))
+    if _asks and len(_got) == len(_asks):
+        _w = sum(n for _, n in _got)
+        v = sum(f * n for f, n in _got) / _w if len(_got) > 1 and _w else _got[0][0]
+        _rec["parsed"] = True
+    elif not _asks:
+        _rec["reason"] = "one line of the essay is too long for the window; not sent, not cut"
+    if _raws:
+        _rec["raw"] = _raws[0] if len(_asks) == 1 else _raws
+    if len(_asks) > 1:
+        _rec["sections"] = len(_asks)
     _lane = _answering_lane(_t0)
     if _lane is None and _served.get("model"):
         _lane = {"model": _served.get("model"), "node": _served.get("url"), "s": None}

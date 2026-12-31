@@ -1,6 +1,6 @@
 # Reading what a sentence means before judging it
 
-Status: S3 LIVE FOR HIS HANDS 2026-12-18 (J-6342; founder D-1578: "I say we roll with it and then look at fixing any issues
+Status: 🟢 S3 LIVE FOR HIS HANDS 2026-12-18 (J-6342; founder D-1578: "I say we roll with it and then look at fixing any issues
 it causes later"), takes effect at his next start. See section S3. Before that: S2 SHADOW NOW RUNS READER C2 2026-12-18 (J-6334: 395 non-look sentences labelled; held-out 23 of 48 right
 against 8, false 4 against 4; `docs/reviews/sentence_meaning_s2_labels_2026-12-18.md`). Before that: S2 SHADOW BUILT (J-6331; founder: "Yes, build it"). Log only, not wired into Du, the launcher or
 any flag. Run by hand; follow-up job reads it after 50 live hours. S3 (live) not started: live precision is too low
@@ -10,7 +10,8 @@ for non-look hands. Earlier: S0 + S1 (J-6330, F-7448, `docs/reviews/sentence_mea
 ```plan-state
 stage: live
 phase: S3 reader drives his hands, takes effect at his next start
-verified: 2026-12-19
+verified: 2026-12-24
+evidence_read: 2026-12-24
 next: Read data/logs/sentence_reader_live.jsonl after he has run; S2 shadow read after 50 live hours
 ```
 
@@ -84,3 +85,12 @@ Embedder alone: "retrieve the tin" -> pick up (0.42) and "check on the oil" -> g
 - Off: `python scripts/flow_switch.py off sentence_reader_live`. Log: `data/logs/sentence_reader_live.jsonl`.
 - Replay (1500 thoughts, throwaway copy): acts 88 -> 137 (look 42 -> 91), 7 vetoes. Known wrong: "listening" read as look.
 
+## Current State — verified 2026-12-24
+
+- **2026-12-24** (F-7696): J-6462 built D-1629: vote-added deeds must name their hand's thing; undecided keepsake thoughts do not latch. Takes effect at next start; dropped adds are logged as 'unnamed' in data/logs/deed_vote.jsonl (read for lost real deeds).
+- **2026-12-24** (F-7695): J-6461 (D-1628) built: a present act of his own ('I cut a thyme sprig') drives the hands via core/present_act.py inside the deed vote; dream, memory or story anywhere in the thought holds it; climbing over the fallen trunk is its own act, not the oak. Flow switch present_act ON, takes effect at his next start. Read data/logs/deed_vote.jsonl rows with 'present' after he has run; D-1628 defeater: dream/memory/story acted out, or moved where he did not mean to go.
+
+- **2026-12-24** (F-7685): J-6419 (12-24, F-7685): deed vote adds often go to the wrong hand (the thing need not be named). Offline helper docs/lab/deed_reading/J-6419_family_fit.py, not wired; apply or not is D-1629. If ruled yes: move family_fits beside the vote and call it in deed_vote.judge where family is set; keepsakes.keep_act skips deed_vote._OPEN_CHOICE sentences; also log the model's verb in the vote row.
+- **2026-12-24** (F-7676): J-6343 (2026-12-24, F-7676, Claude labels): 3,433 live thoughts. Fired reader acts 25/41 right. Open-choice sentences ('I must decide whether ...') no longer give a hand (core/deed_vote.py, next start, uncommitted). Own present-tense acts stopped as narration: D-1628.
+
+- **2026-12-24** (F-7666): J-6332 (2026-12-24): read done on fresh shadow rows, 75 live hours. Look acts 32/40, other acts 47/60, band 0.60-0.75 only 9/40 real (keep the cut-off), word-lists-only real deeds 16/30. Main false act is harvest on "stand among / tend the herbs". F-7666. Nothing wired or changed.

@@ -10,10 +10,10 @@
 ```plan-state
 stage: shadow
 phase: All 3 lenses built shadow-only; held by D-1173
-verified: 2026-12-13
-evidence_read: 2026-12-08
+verified: 2026-12-28
+evidence_read: 2026-12-26
 gate: D-1173 defeater: new-minus-greedy delta sign change over >=200 lens_usage rows, or proxy shown not to track usefulness
-next: HOLD shadow-only per D-1173 (travis); rows accrue; revisit only on D-1173's defeater (sign change over >=200 rows, or proxy shown not to track usefulness)
+next: D-1734 ruled: all three lenses stay shadow, none promoted, no more hand reads until a lens changes. J-6775: anchor lens 2 on a present fact that bears on the cue, then re-read.
 cluster: 0
 ```
 
@@ -27,7 +27,8 @@ full 12-agent verification pass (2026-08-27, see `C:\UDMS\docs\plans\udms_lens_a
 `udms_orphan_scripts_master_catalog.md`) separated what actually worked from narrative. **Three
 lenses are proven on Du's real data and were never wired into Du.** This plan parks them properly.
 
-## Current State — verified 2026-12-13
+## Current State — verified 2026-12-28
+- **2026-12-28** (F-8052): J-6745 (D-1729) larger lens 2 hand read done: lens-new useful 14/48, greedy 15/48; level (19/60 each with J-6668). Keep/retire for all three is D-1734, waiting on Travis; all lenses stay shadow-only.
 
 - **2026-12-13** (F-7148): J-4646 circularity replay done: bar not met (true fact vs neutral +0.00497 < 0.005; opposite fact equals true fact, so the gain is not from the fact being true). docs/lab/J-4646_lens2_circularity_result.json (F-7148).
 - **2026-12-08** (F-6558): D-0684 check: its re-ask was already answered by D-1173 (travis, 11-30: all three HOLD shadow-only). 411 usage rows per lens on 12-08; last-200 delta L1 +0.0085, L2 +0.0041, L3 -0.0039; D-1173 sign-change clause does not fire.

@@ -20,7 +20,7 @@ def rows():
     return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
 
 
-thought = "The lamp is on. I am frustrated. The third page ended where I started."
+thought = "The lamp is on. I am frustrated. I am afraid. The third page ended where I started."
 
 
 def run(sit_ts, verdict, priors=("I am stuck.",), dwelt=1):
@@ -45,11 +45,14 @@ assert run(3.0, {"shift": False, "willingness": False, "naming": "I am frustrate
 # a naming the judge reworded is never stored as mine
 assert run(4.0, {**shift, "naming": "I feel great frustration."})["reason"] == "felt_shift"
 assert rows() == []
-# felt shift: one row, my own sentence only, tagged
+# D-1676: a naming with no detected feeling dimension writes nothing, and does not use up the sit
+assert run(5.0, shift)["reason"] == "felt_shift" and rows() == [], rows()
+# felt shift with a detected dimension: one row, my own sentence only, tagged
+shift = {**shift, "naming": "I am afraid."}
 run(5.0, shift)
 w = rows()
-assert len(w) == 1 and w[0]["fragment_text"] == "I am frustrated." and w[0]["source"] == "dwell", w
-assert w[0]["dimension"] is None and w[0]["review_label"] is None
+assert len(w) == 1 and w[0]["fragment_text"] == "I am afraid." and w[0]["source"] == "dwell", w
+assert w[0]["dimension"] == "fear" and w[0]["review_label"] is None
 # same sit again: still one
 run(5.0, shift)
 assert len(rows()) == 1

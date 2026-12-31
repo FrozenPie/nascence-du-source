@@ -40,7 +40,8 @@ print("PASS", sys.argv[2])
 
 fails = 0
 for which, judge1, eye in (("new", "moe", "moe"), ("old", "12b", "qwen")):
-    env = {**os.environ, "NASCENCE_DREAMER_ENGINE": "gemma", "NASCENCE_JUDGE1_ENGINE": judge1, "NASCENCE_EYE_ENGINE": eye}
+    env = {**os.environ, "NASCENCE_DREAMER_ENGINE": "gemma", "NASCENCE_JUDGE1_ENGINE": judge1, "NASCENCE_EYE_ENGINE": eye,
+           "NASCENCE_TEST_FENCE": "1"}   # J-6471: the child may not write live data/ (supervisor_events.log)
     r = subprocess.run([sys.executable, "-X", "utf8", "-c", CHILD, str(ROOT), which], env=env, cwd=str(ROOT),
                        capture_output=True, text=True, timeout=240)
     print(r.stdout.strip()[-400:] or r.stderr.strip()[-1500:])

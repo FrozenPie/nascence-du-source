@@ -185,7 +185,8 @@ def ser_frags(frags):
                       sort_keys=True, default=str)
 
 
-def ser(x):
+def ser(x):   # input_type is a key J-5844 (D-1401) added to recall rows after the pinned baseline
+    if isinstance(x, list): x = [{k: v for k, v in r.items() if k != "input_type"} if isinstance(r, dict) else r for r in x]
     return json.dumps(x, sort_keys=True, default=str)
 
 
@@ -217,8 +218,9 @@ try:
           callers)
     orch = (TREE / "core" / "orchestrator.py").read_text(encoding="utf-8")
     l3 = [ln.strip() for ln in orch.splitlines() if "lens3" in ln.lower() and "_ar." in ln]
-    check("orchestrator's only Lens 3 call is an awaited, unassigned shadow_compare_lens3",
-          l3 == ["await asyncio.to_thread(_ar.shadow_compare_lens3, query_text, _cur_ids)"], l3)
+    bg = (TREE / "core" / "recall_shadow_bg.py").read_text(encoding="utf-8")   # F-5458 moved the shadows off the hot path
+    check("orchestrator makes no direct Lens 3 call; recall_shadow_bg runs shadow_compare_lens3 unassigned",
+          l3 == [] and '"shadow_compare_lens3"' in bg and "await asyncio.to_thread(getattr(_ar, _name), query_text, cur_ids)" in bg, l3)
     check("orchestrator never references recall_trail_counterfactual_consensus",
           "recall_trail_counterfactual_consensus" not in orch)
 

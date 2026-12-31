@@ -57,8 +57,11 @@ OTHER_SUBJECT = re.compile(r"\b(?:you|he|she|they|we|it|him|them|travis|darwin|m
 def launcher_flags() -> None:
     """Set the launcher's values for the flags core/actions.py reads at import, so the table is the live one."""
     wanted = set(re.findall(r'environ\.get\("(NASCENCE_\w+)"', (ROOT / "core" / "actions.py").read_text(encoding="utf-8")))
-    text = (ROOT / "Nascence_Control_Panel.ps1").read_text(encoding="utf-8", errors="replace")
-    for name, val in re.findall(r'^\s*\$env:(NASCENCE_\w+)\s*=\s*"([^"]*)"', text, re.M):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_replay_switches", ROOT / "core" / "switches_file.py")
+    switches = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(switches)
+    for name, val in switches.parse().items():
         if name in wanted:
             os.environ[name] = val
 

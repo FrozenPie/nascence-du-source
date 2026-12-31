@@ -38,7 +38,7 @@ SOUND_STRING_SHADOW = True            # kill-switch: False -> record() does noth
 _DATA = Path(__file__).parent.parent / "data"
 _SIDECAR = _DATA / "sound_strings_constructed.json"
 _LOG = _DATA / "sound_strings_shadow.jsonl"      # tests must temp-path this, never truncate the live file
-_MAX_LOG_BYTES = 200 * 1024 * 1024               # runaway guard: stop appending past 200 MB
+_MAX_LOG_BYTES = 200 * 1024 * 1024               # rotate (never stop) past 200 MB, see _rotate()
 
 _AXES = ("brightness", "energy", "onset", "periodicity", "roughness", "continuity")
 _RESET_GAP_S = 600.0                              # absent from census this long -> a new presence starts
@@ -198,6 +198,19 @@ def _nearest_vertex(entry: dict, point: dict, bracket: tuple | None = None) -> t
     return tied[0], True
 
 
+def _rotate(log: Path, ts: float) -> None:
+    """Past the size cap, rename the log to <name>.<stamp>.jsonl and start a fresh one (it used to stop writing
+    silently: 11-21 to 12-20). Nothing is deleted. A failed rename is warned and the append goes on."""
+    try:
+        if not log.exists() or log.stat().st_size <= _MAX_LOG_BYTES:
+            return
+        old = log.with_name(f"{log.stem}.{time.strftime('%Y%m%d-%H%M%S', time.localtime(ts))}{log.suffix}")
+        log.rename(old)
+        logger.warning("[sound-string-shadow] log over %d bytes: rotated to %s", _MAX_LOG_BYTES, old.name)
+    except OSError as exc:
+        logger.warning("[sound-string-shadow] log rotation failed, still appending: %s", exc)
+
+
 def record(active: list | None, source: str = "?", now: float | None = None, n_active: int | None = None) -> int:
     """Append one shadow row per active sound. Returns rows written (0 on any no-op/failure). Never raises."""
     if not SOUND_STRING_SHADOW or not active:
@@ -246,11 +259,7 @@ def record(active: list | None, source: str = "?", now: float | None = None, n_a
                 })
         if not rows:
             return 0
-        try:
-            if _log.exists() and _log.stat().st_size > _MAX_LOG_BYTES:
-                return 0
-        except OSError:
-            pass
+        _rotate(_log, ts)
         _log.parent.mkdir(parents=True, exist_ok=True)
         with open(_log, "a", encoding="utf-8") as f:
             for r in rows:

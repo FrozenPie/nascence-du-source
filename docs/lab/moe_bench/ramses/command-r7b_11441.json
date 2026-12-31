@@ -131,7 +131,7 @@
    "finish": "stop",
    "reasoning_chars": 0,
    "reply_chars": 368,
-   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_my7mnor_\\sol.py\", line 10, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','alice+x@mail.co.uk'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_my7mnor_\\sol.py\", line 10, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','EMAIL'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
    "code": "import re\n\n\ndef extract_emails(text: str) -> list[str]:\n    email_regex = r\"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+\"\n    return sorted(set(re.findall(email_regex, text.lower())))\n",
    "reply_head": "```python\nimport re\n\n\ndef extract_emails(text: str) -> list[str]:\n    email_regex = r\"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+\"\n    return sorted(set(re.findall(email_regex, text.lower())))\n```\n\nThis function uses a regular expression to find all email addresses in the input text, converts the"
   },

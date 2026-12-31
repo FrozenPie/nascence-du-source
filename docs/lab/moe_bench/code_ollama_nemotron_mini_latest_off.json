@@ -106,7 +106,7 @@
    "completion_tokens": 87,
    "finish": "stop",
    "reasoning_chars": 0,
-   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_arjmujsv\\sol.py\", line 9, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','alice+x@mail.co.uk'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_arjmujsv\\sol.py\", line 9, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','EMAIL'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
    "code": "import re\n\ndef extract_emails(text):\n    email_regex = r\"(?i)\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b\"\n    return sorted(set(re.findall(email_regex, text)))\n"
   },
   {

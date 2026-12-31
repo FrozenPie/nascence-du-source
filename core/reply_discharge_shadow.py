@@ -25,6 +25,12 @@ LAWS. D-0434: nothing here reaches a prompt, a percept or a preamble; both hooks
 orchestrator. Fail-open: neither call raises into the cycle. Writes nowhere but SHADOW_LOG (one append per resolved
 discharge, off-thread). Flag REPLY_DISCHARGE_SHADOW defaults OFF; the code is restart-gated either way.
 
+THE CUE LABEL IS BLIND (J-6655, 2026-12-26). actual_correction / actual_class come from verdict cues that match an explicit
+opening "no," / "that's wrong" in a short turn; the corrections a human really makes here ("Ah, but you must be in the
+study") carry none (0 of 6 hand-labelled). Do NOT score the prediction against those fields. The label is made offline, at
+read time, by a reader that is not one of Du's models, blind to the prediction: scripts/reply_discharge_label_sheet.py.
+For that reader the row keeps the reply and the next turn whole (no model of Du's reads the row).
+
 All weights and thresholds are declared below BEFORE any row was read; do not tune them to the outcome.
 """
 from __future__ import annotations
@@ -65,7 +71,6 @@ IGNORE_MIN, IGNORE_MAX = 0.05, 0.60
 UPTAKE_MIN = 1
 UPTAKE_MINLEN = 5         # a content word is >= 5 letters and not in _STOP
 STALE_SECS = 6 * 3600     # a resolution later than this still logs, flagged stale=True
-TEXT_CAP = 240
 CLASSES = ("correction", "land", "ignored")
 
 _STOP = frozenset("""about above after again against because before being below between could doesn didn
@@ -193,7 +198,7 @@ def predict(state, assessment, *, input_type: str = "human") -> dict | None:
         sig = signals(state, assessment)
         pred = prediction(sig)
         pend = {"ts": round(time.time(), 1), "cycle_id": str(getattr(state, "cycle_id", "") or ""),
-                "reply": reply[:TEXT_CAP], "_reply_words": sorted(_content_words(reply)),
+                "reply": reply, "_reply_words": sorted(_content_words(reply)),
                 "signals": sig, **pred}
         with _LOCK:
             _load_pending()
@@ -256,7 +261,7 @@ def resolve(raw_input: str, *, social_spike: float = 0.0, cycle_id: str = "", ba
         row = {"ts": round(now, 1), "pred_ts": pend["ts"], "gap_s": round(now - pend["ts"], 1),
                "stale": (now - pend["ts"]) > STALE_SECS,
                "pred_cycle_id": pend["cycle_id"], "resolve_cycle_id": cycle_id,
-               "reply": pend["reply"], "next_turn": (raw_input or "")[:TEXT_CAP],
+               "reply": pend["reply"], "next_turn": (raw_input or ""),
                "signals": pend["signals"], "predicted": p, "predicted_class": pend["predicted_class"],
                **act,
                "self_surprise": round(abs(p["correction"] - act["actual_correction"]), 3),

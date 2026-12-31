@@ -494,6 +494,10 @@ async def _rule_detail_impl(system: str, user: str, key: str, context: str = "",
     The logged row additionally carries why1/why2/why3 — each family's own 'why' clause from its JSON
     response, when the caller's prompt asked for one (J-0261, 2026-08-25; why3 added 2026-09-09,
     J-0824) — and s1/s2/s3, the wall-clock per ask (J-0500, 2026-09-03, from F-0692)."""
+    try:   # J-6686: shadow name lookup on a live helper-tool input, log only (switch name_resolver_shadow)
+        from core import name_resolver_shadow as _nrs; _nrs.observe(f"judge_panel.{key}", f"{user}\n{context}")
+    except Exception:
+        pass
     try:
         import aiohttp
         import asyncio as _aio

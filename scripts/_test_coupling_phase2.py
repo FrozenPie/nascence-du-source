@@ -15,6 +15,7 @@ ROWS = []
 cr._append = lambda row: ROWS.append(row)
 cr.RESIDUAL_E_ON_NEW_PUBLISH = False   # J-2247: this file pins the original J-1957 per-read prior; the new-publish
                                        # expectation (D-0446) is covered by scripts/_test_j2247_residual_new_publish.py
+cr.COUPLING_RAISED_DOSE = False        # D-0910: the latched climate cup has its own row shape and gates
 cr.RESIDUAL_DROP_CLIMATE = False        # D-0750: this file pins the residual mechanics on climate lines; the drop is
                                        # covered by scripts/_test_j3972_drop_climate_residual.py
 FAILS = 0

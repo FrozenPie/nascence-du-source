@@ -5,9 +5,9 @@
 
 ```plan-state
 stage: partial
-phase: Item bank, rules, scorer and arm harness built (J-5579, J-5740); no arm run
-verified: 2026-12-09
-next: J-5740: run arms 1-3 and score (needs a model server Du does not use, or Du down)
+phase: Arms 1-3 run and scored: no category shows a difference; multi_step and source_evaluation at ceiling for the bare model
+verified: 2026-12-26
+next: A harder bank version, checked on arm 1 alone, before any further arm run (teaching-ablation items not written)
 ```
 
 ## What it would test
@@ -52,6 +52,7 @@ I-0217 (this plan once promoted), I-0159 (three-loop acceptance tests), I-0157 (
 
 ## Current State — verified 2026-12-09
 
+- **2026-12-26** (J-5740): arms 1-3 run (900 rows) and scored; belief_revision null (arm3 12 of 20, arm2 16), other two at ceiling. `docs/reviews/reasoning_battery_results_2026-12-26.md`.
 - **2026-12-09**: 12-09 founder: battery (J-5740) and mixtral calibration (J-4131) parked until Du reasons properly; waits on the memory/grounding/follow-line plans
 - **2026-12-08** (F-6729): J-5740: arm harness, arm definitions and tests built and merged (1c2bed85, docs/lab/reasoning_battery/harness.py and LOOP.md); arm 3 is store recall in the matched loop, not the full cycle (D-1345). No arm run.
 

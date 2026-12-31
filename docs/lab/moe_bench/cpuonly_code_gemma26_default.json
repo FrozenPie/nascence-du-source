@@ -101,7 +101,7 @@
    "completion_tokens": 4096,
    "finish": "length",
    "reasoning_chars": 9493,
-   "detail": "k (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_xrgd_k0c\\sol.py\", line 4, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','alice+x@mail.co.uk'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^\nNameError: name 'extract_emails' is not defined\n"
+   "detail": "k (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_xrgd_k0c\\sol.py\", line 4, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','EMAIL'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^\nNameError: name 'extract_emails' is not defined\n"
   },
   {
    "id": "js_inventory",

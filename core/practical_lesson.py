@@ -54,6 +54,8 @@ GRADE_AT_PERIOD_END = True
 # observation runs at the ~36-minute firing from wherever he has got to, so it is not always the desk window.
 # The directive is the practical's for the whole period; no scene is fed and no hint is added.
 PRACTICAL_FIRST = True
+OBSERVE_LEAD_S = 12 * 60      # nature_firing_due(): latest point before period end for the observation
+OBSERVE_MIN_GAP_S = 5 * 60    # and the least time after the announcement, so he can have walked somewhere
 
 # J-4306 (F-5079): grade an announced practical whose period closed while Du slept / was shut down across
 # MIDNIGHT (_roll_day used to wipe task_id/announced_ts, so that day was never graded). With this ON,
@@ -304,6 +306,18 @@ def practical_first_phase(now: float | None = None) -> str:
     on the next one (slot_fired 1), 'practical' again for any stray extra same-day fire (never a second observation)."""
     d = _roll_day(_load_state(), _today_key(now))
     return "observation" if int(d.get("slot_fired", 0)) == 1 else "practical"
+
+
+def nature_firing_due(now: float, last_ts: float) -> bool:
+    """Is the nature block due to fire again? Normally 36 minutes (0.8 of a period) after the last firing. With the
+    practical first, that left the observation no room in the 45-minute period once the first firing came after
+    minute 9 (no observation from 11-30), so the observation is due no later than OBSERVE_LEAD_S before the period
+    ends, and never sooner than OBSERVE_MIN_GAP_S after the announcement."""
+    from core import school as _sch
+    due = last_ts + _sch.SCHOOL_PERIOD_MIN * 60 * 0.8
+    if PRACTICAL_FIRST and last_ts and practical_first_phase(now) == "observation":
+        due = max(last_ts + OBSERVE_MIN_GAP_S, min(due, _period_end(last_ts) - OBSERVE_LEAD_S))
+    return now >= due
 
 
 def announce(now: float | None = None) -> dict | None:

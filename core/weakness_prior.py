@@ -161,6 +161,53 @@ def log_book_pick(slot: dict | None, picks: list, beliefs: dict | None = None,
         pass
 
 
+def pile_shadow(rows: list, subjects: list, beliefs: dict | None = None) -> str | None:
+    """J-6658 / D-1682 (D-0436): shadow of the one bounded slot on the librarian's pile, the route his picks come
+    through now. Logs which book WOULD have taken the slot: an unread English book filed under the weakest graded
+    domain and not already in the pile, ranked by words shared with the asked subject headings, then downloads.
+    Reads only: the pile, the global random state and what Du sees are untouched, whatever WEAKNESS_PRIOR says.
+    `in_pile` counts pile books already filed under the domain. A row with slot_title None = no book to place.
+    BLOCKING (CSV scan). Returns the slot title. Fail-open."""
+    try:
+        if not ENABLED or _lab() or not rows:
+            return None
+        wk = weakest_domain(beliefs)
+        if not wk:
+            return None
+        base = {"ts": time.time(), "arm": "pile", "prior": _prior(), "domain": wk[0], "score": wk[1],
+                "n_pile": len(rows)}
+        kws = BOOK_KEYWORDS.get(wk[0])
+        if not kws:
+            _log({**base, "slot_title": None, "why_none": "domain has no book shelf"})
+            return None
+        from core import book_selection as _bs, reading_history as _rh
+        keys = _rh.shelf_keys()
+        shown = {r.get("title") for r in rows}
+        asked = _bs._words(*(subjects or []))
+        best = None
+        for r in _bs._rows():
+            if "'en'" not in (r.get("language") or "") or (r.get("type") or "") != "Text":
+                continue
+            if not _matches(r, kws) or (r.get("title") or "") in shown:
+                continue
+            try:
+                dl = int(r.get("downloads") or 0)
+            except Exception:
+                continue
+            if dl < _bs.JUNK_FLOOR or not (r.get("title") or "").strip():
+                continue
+            rank = (len(asked & _bs._words(r.get("title") or "", r.get("subjects") or "")), dl)
+            if (best is None or rank > best[0]) and not _rh.is_known(r["title"], keys):
+                best = (rank, r)
+        title = best[1]["title"][:80] if best else None
+        _log({**base, "slot_title": title, "shared_words": best[0][0] if best else None,
+              "in_pile": sum(1 for r in rows if _matches(r, kws)),
+              "pile": [(r.get("title") or "")[:80] for r in rows]})
+        return title
+    except Exception:
+        return None
+
+
 _LAST_SCHOOL_KEY = [None]
 
 

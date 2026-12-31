@@ -3,9 +3,9 @@
 ```plan-state
 stage: partial
 phase: D-0664/D-0745 ruled; keystone check retired (D-0665); two-judge redesign live; estate-node writer shadow-only (ENABLED True, WRITE/SEED/PROJECT False), no solidify since it was enabled; Phase 0.5 promotion scan parked (D-0605, kept by D-1263)
-verified: 2026-12-16
-evidence_read: 2026-09-14
-next: J-5533 re-measure the parked classifier (J-3864 cannot fill until a resume); J-3661 after a restart and 150 hearing rows (J-5683 writer merged); gated J-4121 (5 theme-aware verdicts of 30, all revert), J-3917 (238 of 720 live h), J-3879; J-5102 lab needs Du down
+verified: 2026-12-31
+evidence_read: 2026-12-31
+next: J-6792 replay hearings with lived moments as evidence (lab); J-6793 design SOLIDIFY anew (D-1735); J-5533 re-measure the parked classifier; J-3661 after a restart and 150 hearing rows; gated J-4121, J-3917, J-3879; J-6700 dedup shadow at 60 rows; J-5102 lab needs Du down
 history: docs/plan_history/t4_watershed.md
 cluster: 1
 ```
@@ -24,7 +24,11 @@ flag exists anywhere in the live codebase yet, and old slot-T4 still holds Du's 
 identity. See "Build order" below for what's still genuinely unbuilt, and the 2026-09-14 note
 (J-0927, F-1310) for the full per-claim evidence trail cross-checked directly against live code.
 
-## Current State — verified 2026-12-16 (J-0927, F-1310)
+## Current State — verified 2026-12-31 (J-0927, F-1310)
+- **2026-12-31** (F-8128): J-6793 (D-1735): SOLIDIFY judge task designed anew, design only (section at the end of this doc): forced choice between a probation-window and a near-control thought against the tension's own member texts, both orders, quote checked, sign test; second-judge tests listed. No judge changed. Next: the replay lab spawned from F-8128; whether to keep the held-pole requirement is ruled with its numbers.
+
+- **2026-12-31** (F-8099): J-6776 (D-1735) done, F-8099: hand-check of the 98 replayed new-self hearings. gemma's refusals hold up (2 warranted, 36 borderline, 60 not; gemma refused both warranted), but gemma's score does not track the labels, and Ministral-3-14B's yes is no better than chance, so the falcon3 swap is not recommended on the current input; no judge changed. The hearing judge sees only a stage-2 summary under 60 words. Next: J-6792 replays hearings on the lived moments themselves; J-6793 designs SOLIDIFY anew.
+- **2026-12-29** (F-8067): J-6683 replay run: no second judge under the 40 percent split line with gemma on SOLIDIFY; on hearings gpt-oss and Ministral-14B are under it but gemma's 3/98 yes rate caps admission. Judge pair choice waits on Travis.
 
 - **2026-12-16** (F-7309): J-6179 (Claude, lab): gemma-4-26B judge1 on 41 probations x 3 arms. Real yes 54%, 5d control 39% (p 0.33), control2 32% (p 0.078); falcon3 no separation (78 vs 80-83%); two-leg rule 49% vs 37%/29% (p 0.41/0.12). Weak lean toward real, not significant. Data docs/lab/J-6179_data. F-7309.
 - **2026-12-14** (F-7222): J-5102 (by Claude): second SOLIDIFY control (7+ days earlier, no same-theme overlap) on falcon: real 32/41 vs control 34/41, so falcon does not discriminate and overlap is not why; without overlap the old gemma12b two-leg split is 8 vs 2 of 26 (post-hoc, small). Falcon flips 12/41 verdicts when thoughts go whole instead of cut at 240 (F-7222, F-7223). The current 26B judge1 is unmeasured: J-6179.
@@ -513,3 +517,75 @@ gate every other P0→P1 flip in this project has needed.
    do. Also: lean the estate-node renderer toward harvested/quoted phrasing over fresh LLM prose.
 5. Estate node type + gate + composed renderer + arc discipline, flag-gated (`WATERSHED_LIVE=False`).
 6. Migration + cutover at a restart; slot-T4 code kept for exact rollback.
+
+## SOLIDIFY judge task, designed anew (J-6793, D-1735, 2026-12-31; design only, no judge changed)
+
+**Already built and measured:** the theme-aware task (J-3235, `left_lane._integration_task`), the member texts under the
+pole (2026-12-09, `provisional_identity.contradiction_texts`), and three control arms (F-5892, F-7222, F-7309). F-7309:
+gemma-4-26B says "integrated" on 54% of real windows and 39% / 32% of control windows (p 0.33 / 0.078, n 41); falcon3
+does not separate them at all. F-8067: no second family is under the 40% split line.
+
+**Why the old task fails (inferred).** It asks one holistic yes/no about 15 mixed thoughts ("integrated", woven with the
+held pole), so each model answers at its own base rate (in F-8067's 10 cases, gemma 6 yes, falcon3 5, gpt-oss 1,
+Ministral 0). Nothing in the question compares him with how he was before. The 10 replayed poles were 2-3 word labels or
+a Critic paragraph about one draft, not something a later thought can plainly "integrate".
+
+### What the judge is shown
+One small item per call, never the whole window:
+1. **What was left unsettled:** the tension's own member texts with what was raised against them, whole (`excluded_texts`).
+   For the keystone, the built-mind statement as now. A probation with only a label is not judged: log
+   `no_contradiction_text`, release without fatigue.
+2. **Two thoughts, A and B, whole.** One from the probation window, one from a **near control window** of the same length
+   ending where the probation opened. The judge is told neither which is which nor any date.
+
+Not shown: the candidate self, the held pole, the word "probation" or "integration".
+
+**Picking the thoughts (code, no model).** Same selector on both windows: origins and unprimed filter as now; drop the
+member texts, repeats, and whole activity-report rows ("I opened X and read on...", which quote a book); rank by
+embedding similarity to the member texts; take the top 8 of each and pair rank with rank. The built-mind word regex is
+dropped. Near control, because the topic is fresh on both sides; a far window (5+ days before the earliest member) is
+logged as a second read and decides nothing.
+
+### What it answers
+    The first block is something I had left unsettled, with what was said against it at the time. A and B are two later
+    thoughts of mine. Which one deals with what was left unsettled: supplies what was said to be missing, or answers it,
+    or changes position because of it? Using the same words or mood is not dealing with it.
+    {"quote": "<exact words from the thought you pick, empty if none>",
+     "what_it_does": "<one sentence>", "pick": "A" | "B" | "both" | "neither"}
+
+Each pair is asked twice with A and B swapped. Code rejects a pick whose quote is not a verbatim substring of that thought.
+
+### Verdict (code)
+An item counts only if both orders and both judges pick the same thought. W = probation-window picks, L = control picks.
+- W+L < 5: under-sampled, the existing extend path.
+- One-sided sign test on W of W+L under 0.05 (5-0 at the smallest): solidify.
+- Otherwise revert. Fatigue only when L >= W; a lean toward the window that misses the bar reverts without fatigue.
+- One leg unavailable pauses as now (`single_leg`). Judge disagreement now shows as fewer decided items, not as `split`.
+
+A forced choice between two of his own thoughts removes the yes-rate that decided the old task: a judge cannot pass him
+by saying yes to everything or block him by saying no to everything. Cost: up to 16 calls per judge per probation.
+
+**Open before any build.** The old gate also required the held pole. This one asks only whether he dealt with what was
+unsettled. A second forced choice (old self against new self, which is this thought nearer to) is logged only, because
+the candidate was authored from his own material and may echo it. Making it a gate, or dropping the held-pole
+requirement, is a ruling to take with the replay numbers.
+
+### How a second judge is tested (offline replay, stored probations; the first judge takes the same tests)
+The bars are proposals, to be fixed before the run; no data stands behind the numbers.
+1. **Planted pairs** (10): a thought hand-read as plainly dealing with the block against an off-topic one, both orders.
+   Also identical A and B, which must give both or neither. Bar: 9 of 10.
+2. **Order swap:** same thought picked in both orders on at least 80% of items.
+3. **Blind hand labels** (Claude) on a sample of at least 60 items, written before any model output is read. Bar:
+   Cohen's kappa over the picks above 0.4. Report kappa between the two judges too; raw split share is not used, since
+   shared refusal makes it look low (F-8067).
+4. **Real against control, each leg alone**, over all judged probations (41 in F-7309): more W than L by sign test.
+5. **Null arm:** both thoughts from control windows. A lean to either side means the pairing or recency carries a signal
+   and check 4 cannot be trusted.
+6. Parse failures and rejected quotes, counted per leg.
+
+A leg failing 1, 2 or 4 is not a judge for this task whatever its agreement. If the first judge passes and no second one
+does, that goes to Travis; no one-judge gate is assumed. If neither leg beats control while passing the planted pairs,
+the honest reading is that the stored probations show no uptake, and the question moves to the probation itself.
+
+**Limits:** 1 solidify in the F-7309 rows, so there is no known-true real case; planted pairs are the only proof a judge
+can see uptake. Stored probations before 2026-12-09 need their member texts rebuilt from the event ids, where kept.

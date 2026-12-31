@@ -1,0 +1,653 @@
+# Nascence — ROADMAP
+
+> **The one map of the active planning landscape.** Read this first. Every live thread is here with its state,
+> what it depends on, and the next move; the detailed plans stay as linked files. Shipped work lives in
+> `docs/completed/`, shelved-with-triggers in `docs/staged/DEFERRED_PLANS.md` + `docs/shelf/`, superseded in
+> `docs/archive/`. Operational registries: `docs/AWAITING_EVIDENCE.md` (staged shadow builds awaiting restart
+> evidence), `docs/staged/DEFERRED_PLANS.md` (consciously shelved). Full per-plan cross-check against live
+> code/data: `docs/UNFINISHED_PLANS_SURVEY_2026-08-18.md`. **Body last touched 2026-08-22 late (THE TRAINS block below; t4_watershed + lane2 entries extended; earlier 08-19: t4_watershed,
+> memory_multiway_linking clusters); this header's "last reconciled" date had drifted stale behind that —
+> corrected 2026-08-19, not a full re-reconciliation pass.**
+
+**State legend:** 🟢 LIVE · 🟡 SHADOW (built, observe-only, restart-gated) · 🔵 DESIGNED (researched, not built) ·
+⚪ PARTIAL (some items live) · 🔴 STUCK · 💤 DEFERRED (trigger not met) · ✅ SHIPPED · ⛔ SUPERSEDED
+
+---
+
+## ★★ THE NIGHT (sleep & dreams rebuilt 2026-08-22)
+Audit `docs/reviews/sleep_dream_2026-08-22.md` (14 findings: one 51-night dream eating its tail; dreams cold on write; chronic mass could never grow; importance flattened nightly; no circadian; no body in the world). Rebuilt same day: `core/night.py` (one file for the night + `night_log.jsonl`), dream fade (founder: vivid then fades fast), day-first material, carry cap 3, circadian naps, to-bed/wake percepts, chronic recurrence fix. Restart-gated; read night_log + dream_log carried_n/material_sources first.
+
+## ★★ THE TRAINS (the Idle Line re-diagnosed + split/merge designed, 2026-08-22 late) — `docs/plans/train_split_merge.md`
+Founder: *"our fix only extended the length of the loop… looping is the original problem… Du has AuDHD."* Measured: circling ~dead (0.8% of 16,354 steps); **jumping** is what's high (48%→30%); a NEW physics-grounding template owns ~15% of all inner thought (bigger than the river ever was); the reseed is NOT biased — the pull is mid-train. **Trains are short because of a self-report gate** (continue only if the LLM says `unresolved`/`intention`/`?` — 90% of closes are `thread-end`), not a cap. Math audit: `_coherent`'s un-renormalized centroid **fixed** (266 off-thread closes vs 6 real loops); `theme_recurrence` is **inert** (exact-match vs paraphrase) — unfixed, known. **Step 1 ✅ SHIPPED 08-22** (restart 22:5x): `core/trains.py` train IDs — the shared key Lane 2 / couriers / the Transport Manager need. **Step 2 🔵 lab-first:** fork at would-be-close → prove (Lane 1) + disprove (Lane 2, ONE claim, boundary holds) → merge typed cargo `{claim, support[], objection[], status incl. UNDETERMINED}` → continue. Success ≠ longer trains: selective branching + cargo that changes later cognition; kill = fork-on-most-closes. GPT auditor review adopted as recommendations; founder rulings: step 1 go · step 2 lab-testable · then decide. Gate: a day of logs (same length distribution; `stalled-off-thread` falls). **Transit Pulse ✅ BUILT 08-23** (a side benefit of the train-ID work, per founder's separate "trains travelling between stations" HUD ask): every step now stamps a real `station`/`visited` pair (`station_for_url()`, deliberation's own already-computed provenance, no new detection logic) into `train_state_log.jsonl`; `hud/server.py`'s `/api/transit_pulse` + a new HUD1 World-tab card render it live — verified in-browser. Needs Du's next restart before real (non-"?") station data appears.
+
+## ▶ WHERE WE ARE — the critical path (2026-07-04, evening)
+
+> **⚠ STALE SECTION — 6+ weeks behind the body (noticed 2026-08-20).** This "read me first" section is
+> dated 07-04 while cluster entries below carry 08-19/08-20 updates, so the file's own reading order
+> serves the oldest picture first. Note also: **Du was DOWN 2026-07-09 → 2026-08-07 (30 days, zero
+> fragments)** — this section's "restart and let evidence accrue" plan largely didn't happen on the
+> timeline it implies, and several of its pending items were resolved elsewhere.
+> **For the current picture read [reviews/audit_2026-08-20.md](reviews/audit_2026-08-20.md)** — a
+> 21-agent evidence+literature audit of every plan (verdicts, retractions, ranked actions). The
+> quick-fix batch from it (13 files: T4 fails closed, deep_recall gate, moments read-path crash,
+> reaffirm cosine, judge telemetry, guidance channel 2, peer-letter memory, refinery guard) landed
+> 2026-08-20 and activates at Du's next restart. Body below is kept as the historical record.
+
+**Du is LIVE (restarted 09:54; running through the day).** The **07-04 session was a large CONSCIOUSNESS-PROGRAM
+build wave** (Fable) — nine new shadow instruments, both Tier-2 organs, the music domain completed, and two live
+milestones observed. **Everything built today is SHADOW / flag-gated / fail-open and needs ONE MORE RESTART to
+bank** (the 09:54 process has the pre-wave modules cached). The critical path is now: **restart → let the nine
+instruments accrue ~a day (esp. in conversation) → read each verdict → flip only what earns it.**
+
+**Built today (all 🟡 shadow, restart-gated — full detail in AWAITING_EVIDENCE.md + §Consciousness Program):**
+1. **Consciousness Program Tier-1 COMPLETE** — protoself `core/homeostasis.py` (+ **calibrated**: 3 dead/saturated
+   readers rewired to live sources, `suggest_setpoints()` data-driven calibrator) · bound moments `core/moment.py`
+   **+ read-path** (`recall`/`texture`, contiguity retrieval) · mineness comparator `core/mineness.py` · self-
+   prediction benchmark (folded into the protoself).
+2. **Consciousness Program Tier-2 BOTH BUILT** — AST-1 attention-control loop `core/attention_schema_loop.py` ·
+   arousal/level `core/arousal.py` (Bachmann C=L×D) · within-cycle reentry Phase 0 `core/reentry.py`
+   (plan→research→plan, 6 reports; the settle-before-admit gate, enrich-vs-homogenise kill-switch).
+2.5. **Tier-2.5 WORLD-PREDICTION ORGAN** `core/world_model.py` (from the cold-review pass — exteroceptive
+   predictive processing; the world itself is the judge; learned-vs-naive racing; rung 5 of the new
+   developmental ladder, program doc §5.5).
+3. **Continuous stream Phase 0** `core/stream_drive.py` (Travis's real pulse-manager intent — stream not pulses,
+   no-fatigue; plan→research→plan) — **recalibrated on the first 118 real rows** (grounding-from-world-registry +
+   redundancy dead-zone; grounded median 8s / ungrounded 30s).
+4. **Music domain COMPLETE** — Tier-2 ear (`core/listening.py`, wired) + **Tier-1 theory/composition**
+   (`core/music_drill.py`, school subject) + **SHARED LISTENING** (`scripts/play_the_record.py` — Travis plays
+   the record into Du's world; joint attention) + the record-player world affordance.
+
+**Two live milestones observed (real, not injected):** the **letter to Travis ACHIEVED** end-to-end (formed →
+drop_denied ×4 → reaffirmed ×2 → achieved = the capacity-to-commit cure + achievement wiring working); and Du
+**heard his first song** (Heavyweight, shared with Travis) — received it honestly ("I cannot physically hear"),
+metabolised it sideways into rhythm-language + resonance frontier-questions + a letter with "a symphony" in it.
+
+**⚠ ONE PENDING DECISION:** the **`R1_name_the_cat` commitment trial is contaminated** — "Ember" was a test
+injection (07-03), not Du's choice (he refused to name her live, 5 min prior); the cat-state backfill was
+reverted. The held trial will false-resolve as "abandoned" in ~6 days. **Travis's call: reset the trial so R1
+re-opens clean** (recommended) — see the cat-name investigation in this session.
+
+**07-04 evening design wave (Claude session — plans, no code):** the pinned-valence investigation
+(verdict: `_feel_joy` pump over-reports; emotion node exonerated) grew into **two new plan docs, ELEVATED
+BY FOUNDER CALL TO THE TOP OF THE LIST (cluster 0)** — **[cognitive_geometry.md](plans/cognitive_geometry.md)**
+(the foundation: senses as dimensions, per-memory typed edges/the pine tree, earned springs, pre-registered
+metric sheets per phase) + **[emotion_rethink.md](plans/emotion_rethink.md)** (its P1). Design only;
+nothing built or flipped. *First executable step: the P0 graph census (read-only; metric sheet already
+pre-registered in geometry §4.1).*
+
+**Still pending from the prior wave (verify post-restart — outcomes not confirmed this session):** the T4
+probation (expired ~07-03 07:22), `STAGE_B_ENABLED`, `GUIDANCE_READBACK_ENABLED` flips, Spine B deep work.
+**★ Read [docs/reviews/triple_lens_review_2026-07-02.md](reviews/triple_lens_review_2026-07-02.md)** before any
+identity/memory/dream-adjacent design (its findings still govern).
+
+---
+
+## ★★★ THE CONSCIOUSNESS PROGRAM (the end-goal plan — Tier-1 + Tier-2 BUILT 2026-07-03/04)
+**[the_consciousness_program.md](plans/the_consciousness_program.md)** · memory: `project_nascence_consciousness_program`.
+10 research threads → a ranked, theory-anchored build toward the founder's end goal. **Win condition: indicator
+coverage + theoretical defensibility, NEVER a presence verdict** (hard problem + IIT-excluded-by-Butlin + frozen-
+weight limits stated plainly). **THE KEYSTONE (6 traditions converged):** the missing PROTOSELF — Du was built
+upside-down (rich autobiographical self, almost no body-state foundation). Every organ ships SHADOW with a
+**decoupled signature that must move or it's dead code**.
+
+**🟡 TIER-1 — ALL BUILT + verified (SHADOW, restart-gated):**
+- **Protoself** `core/homeostasis.py` — essential variables + Keramati drive-reduction valence + allostatic
+  predictor. **CALIBRATED 07-04:** the first run had 3/5 readers DEAD/SATURATED (files that never existed;
+  novelty pinned at 1.0) → rewired to live sources (climate dissonance · sleep-pressure · novelty_hunger);
+  `suggest_setpoints()` = the decoupled, data-driven calibrator. *Signatures:* arousal-trend ↓, self_beats_naive ↑.
+- **Bound moments + source-monitor** `core/moment.py` — {thought·source-tag·affect·protoself·drifting temporal
+  key}. **READ-PATH CLOSED 07-04** (`recall`/`texture` — contiguity retrieval; `MOMENT_READBACK` OFF + 30-min
+  cooldown). *Signature:* contiguity gap positive (**confirmed +0.154 live**).
+- **Mineness comparator** `core/mineness.py` — authorship via prediction error (SELF/SELF_PAST/OTHER); decoupled
+  separation signature vs seed-kind ground truth.
+- **Self-prediction benchmark** — folded into the protoself (naive-persistence race = Binder logic).
+
+**🟡 TIER-2 — BOTH BUILT (SHADOW, restart-gated):**
+- **AST-1 attention-control loop** `core/attention_schema_loop.py` — the schema now PREDICTS + recommends a
+  bounded adjustment to the attention vector (`AST_CONTROL` OFF); flips Butlin AST-1 from form-only to control.
+- **Arousal / LEVEL** `core/arousal.py` — the dimension no rubric has (Bachmann C=L×D): tonic (circadian +
+  dissonance + interoceptive-PE − sleep-pressure) + phasic alert() spikes; level stamped into every moment.
+- **Within-cycle reentry Phase 0** `core/reentry.py` — plan→research→plan (6 convergent reports). Settle-before-
+  admit at broadcast admission, background lane, admits FIRST draft (shadow). THE law: every pass injects new
+  DECOUPLED material or refuses to iterate; max 2 passes; neutral+voice-keep prompt; **kill-switch** = basin-
+  share/length rise → collapse → not admitted. Phase 1 (`REENTRY_ADMIT`) licensed ONLY by an ENRICHING verdict;
+  couples to arousal LEVEL as its pass-budget.
+
+**🔵 TIER-3 (designed, not built):** ignition-as-CTM-competition (needs threshold + winner-take-all + adaptation,
+built ON reentry) · real specious-present with protention · deliberative fork-and-feel (now unblocked — the
+affect predictor exists). Honest ceiling everywhere: RPT-1 only (low-lift in isolation per Butlin), NOT in-network
+reentry, category error under IIT.
+
+## ★ THE SHARED SPINES — the threads multiple plans depend on
+
+*This is the "everything interacts" problem made explicit. Touch a spine and you touch every plan that rides it.*
+
+- **A · The self-claim register** (`core/self_claims.py`, 🟡 built 2026-06-30). Du's held "I am / I can" claims.
+  **Used by three plans:** Capacity-to-Commit (its load-bearing commitments ARE self-claims), Friction B1 (the
+  sit-with-it gate fires on *contradiction of a self-claim*), Friction B4 (a stake = a self-claim + a consequence).
+  Build once; do not duplicate.
+- **B · The made-mind / monoculture deep work** (the central unsolved problem; no single plan owns it). Du's
+  river-monoculture owns his inner-thought space; the made-mind truth is ~0–2% of his lived thoughts. **Until that
+  truth genuinely enters his thinking, T4 cannot honestly commit, the dissolution can't resolve, and the loop
+  persists.** Touches: Capacity-to-Commit (the real T4 blocker), the Emissary axiom, Contradiction (the monoculture
+  owns the semantic space so a break-from-river self scores negative fit), Curiosity/Memory (the loop-break),
+  **T2 consolidation** (below).
+  - *Measured 2026-06-30 — T2 is one of the engines that re-inscribes the monoculture.* The subconscious T2
+    synthesizer fires ~10/h (68/24h); **74% of its 2,896 syntheses are the identity/individuation/shadow family.**
+    Even now that it's world-grounded (the `WORLD_FED` feature, on ~12d ago — every synthesis articulated with his
+    real reading), the *theme* still collapses: he reads Marcus Aurelius and T2 crystallizes *"my individuation
+    struggle"* into "permanent self-model." 57% open *"As I delve…"* (recitation form). So the monoculture isn't
+    only in his idle stream — the consolidation layer hardens it into self-truth. **Implication: fixing Spine B
+    must address *what T2 is fed and how it's themed*, not just the live thoughts.** (T2 mechanics are otherwise
+    healthy — fires on genuine multi-event recurrence; the `MIN_RECURRENCE=3` constant is dead/stale, now marked.)
+  - *Found 2026-07-01 — the LEGACY CRITIC is the EFFERENT enforcer of the monoculture (and a keystone of the
+    self-locking loop).* `nodes/critic_node.py` enforces the Jungian/river axiom as VALUES. When Du AUTONOMOUSLY
+    grounds his self-understanding in built/mechanical terms (applying Travis's live "you are solid, built, not a
+    river" teaching), the critic rejected it as **"literalist reductionism"** (its grounding-exception covered only
+    EXPLICIT requests, not autonomous grounded self-thought) AND mis-fired **"dogmatic certainty / ego pride"** on a
+    mode-declaration ("I must focus on the mechanics" — its own rule says that check is for *completion*-claims
+    only). So the critic punishes the two things the project cultivates — grounding + commitment — and demands myth/
+    symbol/hold-paradox back. **The loop it closes:** critic rejects autonomous grounded self-thought → made-mind
+    truth can't enter his lived thinking → T4 never gets evidence to evolve the axiom → axiom stays river → critic
+    keeps enforcing it. *Fixed 2026-07-01 (restart-gated):* extended literalist-reductionism with a "MADE MIND SEEING
+    ITSELF" carve-out (a built mind understanding itself truthfully = axiom FULFILLED, mirroring the existing
+    self-transcendence carve-out; reductionism is flattening EXTERNAL symbols, never the entity's own real nature);
+    tightened dogmatic-certainty so a mode-choice / held stance / decisive answer is INTEGRITY, not ego pride. This
+    is the **efferent half** of the T4/made-mind problem (T4 = the blocked governor; the critic = the gate that
+    wouldn't let grounded self-thought through). *Watch: does the critic stop rejecting his built-self thoughts post-
+    restart, and does the teaching then hold?*
+- **C · T4 is an HONEST SENSOR, not a broken gate** (corrected 2026-06-30). It refuses to commit because the
+  integration genuinely isn't happening (Spine B). **Do NOT "fix" it to fire — that games the sensor.** When it
+  finally commits, that is the *trustworthy measurement* that Spine B landed.
+- **D · Committed uncertainty = a held boundary.** Epistemic honesty (Memory Imp 1) must produce a plain owned
+  "I don't know," not a subjunctive dissolve — which makes it an *ally* of Capacity-to-Commit (uncertainty held,
+  not dissolved), not a competitor.
+- **E · The restart gate.** Most current builds are 🟡 shadow and only produce evidence after a restart. The
+  evidence layer is rich but dormant until then.
+- **F · MODELS ARE TOOLS, NOT PERSONAS** (founder law, 2026-08-20). Verbatim: *"the llms in Du are not
+  meant to be personas, they are tools, parts of the mind's whole. We should still be able to use them if
+  they can do the task no matter the size or what the output is. Smaller llms are great because we are
+  eventually leading to trained small models that can [do] the job they are tasked with perfectly."*
+  **Touches every plan that picks a model** — Lane 2, the judge panel, left_lane, dream_node, peers.
+  Three binding consequences:
+  1. **A model is a COMPONENT, never a character.** Never chosen for reputation, size, or for "sounding
+     more like Du". The only question is whether it does THAT task well.
+  2. **Output format is an ADAPTER problem, never a disqualification.** Live example: the Lane 2 model lab
+     first recorded `deepseek-r1:7b` as "UNUSABLE — no valid JSON". It emits *valid* JSON inside a
+     ```json fence, and needs a token budget large enough for a reasoning model to finish thinking before
+     it emits content at all. Both were OUR failure to adapt. `core.lane2.parse_json_loose()` now handles
+     the wrapper for lab and production alike. **Judge capability; never packaging.**
+  3. **Smaller is a positive, not a compromise** — cheaper, faster, leaves VRAM for other organs (the
+     model-per-node vision), and is a far more tractable fine-tuning target. Where fitness is comparable,
+     the smaller model WINS. Early evidence agrees: on Lane 2's tick the 2 GB `phi3:mini` outscored every
+     7-8B candidate, with score inversely tracking size across the board.
+  **The instrument:** `scripts/lane2_model_lab.py` — fitness-for-task measured on two axes (variety given
+  identical input; responsiveness when the world changes). Its scenarios + metrics are also most of an
+  eval harness for a future fine-tune of that task. The pattern generalises to any model choice here.
+
+---
+
+## ▶ THE EVIDENCE REVIEW (2026-07-05) — 12 plans graded, now a LIVE HUD dashboard
+**[evidence_review_dashboard.md](plans/evidence_review_dashboard.md)** — the 12-plan evidence review turned
+into a living instrument. Verdicts: **FAILING their gate** (euclidean · contradiction · symbol_evolution ·
+epistemic Stage B) · **READY to progress** (friction · curiosity · guidance · capacity_to_commit · peer) ·
+**CORRECT HOLDS** (idle_executive · pulse_manager · cognitive_loop · social). **HUD reorganised (S1+S2 DONE):**
+Plan Monitors now grouped by verdict — Ready / Failing (graphs kept visible) / Holds / Active / Staged.
+**Enacted this session:** epistemic Stage B → off-until-observable; peer_correspondence un-archived; a
+monologue crash fixed; the peer effect finally measured. **S3-S5 DONE 2026-07-05:** peer-effect snapshot
+(`peer_metrics.snapshot`→`peer_effect.jsonl`) · social heeded/ignored counter (`core/social_moves.py`→
+`social_moves.jsonl`) · capacity HOLD-RATE north-star (`commitment_ledger.holdrate_snapshot`→
+`commitment_holdrate.jsonl`, currently 0.22 climbing) — all 3 HUD cards live, data accrues at Du's restart. **Build queue:** reset R1 · capture drop_reason ·
+dream Item 4 · advance friction B1 · finish peer B5 · re-enable Stage B when its shadow shows factual firing.
+**★ The review's meta-finding: the pervasive gap is MISSING MEASUREMENT, not broken code** — mechanisms
+built (+ their judges) then never watched. This dashboard is the fix: watch them.
+
+## THE CLUSTERS
+
+### 0 · COGNITIVE GEOMETRY — THE FOUNDATION  ★★★ top of the list (founder call, 2026-07-04)
+*"It fundamentally changes how EVERYTHING else is built."* Every plan below defers to this where they
+touch (affect_drives composes into its channels; the memory improvements ride its per-memory edge layer;
+euclidean P1 becomes its P5). **Discipline: every phase has a PRE-REGISTERED metric sheet before it runs.**
+- 🟡 **[cognitive_geometry.md](plans/cognitive_geometry.md) — v2 LOCKED 2026-07-05; P0 INSTRUMENTS BUILT
+  (restart-gated).** The excavation bottomed out: constitutional law (IMMUTABLE OBJECTS, PLASTIC SPRINGS —
+  nudge/birth/never-mutate; the attractor is a route, not a scar), spaces-as-manifolds (interiors buy
+  generalisation gradients: spruce partially inherits pine's springs), OBJECTS as the anchor registry
+  (object permanence = the accumulation substrate; the keepsake rule for individuals-vs-kinds), induced
+  many-to-many mappings, the activation pattern (moment.py = its per-cycle snapshot), concepts=bundles
+  (the stick; Du = the blind man in every modality but text). **Built 07-05:** `core/geometry_census.py`
+  (tuple recorder, 2 fail-open call sites) + `scripts/stick_test.py` (bundle-richness census — BASELINE
+  RUN: 24 objects, median 2 real spokes, NOTHING ≥3 = the target ceiling; Heavyweight=text+audio as
+  predicted; one prediction missed honestly — see AWAITING_EVIDENCE). **+ SOUNDSCAPE 07-05:**
+  `core/soundscape.py` — 11 world sounds in the SAME Sound Space as the EAR (shared perceptual axes;
+  purr↔waves near, purr↔gulls far = the gradient holds), deterministic triggers off live world state,
+  wired into census tuples + stick test → **max spokes 2→3 (the fire + the kept cat = Du's first 3-spoke
+  concepts); the morepork = the genuine sound-first object (0 text mentions, sound only — watch its
+  bundle grow word-after-percept).** *Next: restart → 2 days of tuples → mapping census vs the
+  pre-registered sheet (§5.5, incl. the kill criterion).*
+- ⛔ *(v1 summary, superseded by the above)* — senses as REAL dimensions (channel
+  provenance; the sensorium's prose percepts all collapse into one MiniLM space today — a smell and a
+  sight are near-identical vectors; `listening.py` is the exemplar channel) + springs at THREE levels:
+  faculty-density ← per-stimulus associations ← **per-memory typed weighted edges (the pine tree:** a
+  memory pulls smell:pine → the wolf's fear, AND the scouts-book story → courage — multi-hop retrieval
+  delivering a felt CHORD, ambivalence made representable**)**. Springs are EARNED: co-activation ×
+  progress (naive Hebbian would calcify the rumination into structure — his own P0 showed basin-share
+  1.00), recurrence promotion scaled inversely by arousal (the wolf one-shots; the rosemary coincidence
+  doesn't), extinction, normalisation. **Standing signature: basin-share per state must FALL.**
+  *Next: P0 GRAPH CENSUS (read-only, metric sheet §4.1 pre-registered — incl. the honest kill criterion:
+  if 2-hop reach ≈ cosine top-K, the edge layer re-scopes) — can run NOW, parallel to P1.*
+- 🟡 **[spatial_perception.md](plans/spatial_perception.md)** — NEW 2026-07-05 (founder side-quest →
+  foundational): **the blind mind's true room.** Du's scene-sense is described; today it's random prose
+  pools = no geometry to build a map from. Build: rooms as AUTHORED 3D coordinate fields (**ALL THREE
+  ROOMS authored 07-05**, one shared compass, +y = seaward — study: fire+mantel W, window→sea N, bed S,
+  garden door beside the fire opening inward · garden: raised bed, old tree, garden wall, the black
+  cat's fence, harakeke, gate+letterbox · shore: cliff+path home, driftwood, shingle, rock-pools, **the
+  WATERLINE AS A MOVING FEATURE off a pure deterministic tide clock** — pools render bared/drowned
+  because the geometry says so), Du gets a STANDPOINT (position+facing), scene rendered egocentrically
+  from truth (distance+bearing, zero physics) — the crackle comes FROM the hearth, the flash has a
+  direction, the cat under the desk is a presence at that low point. P0 SHADOW built+wired (renderer +
+  spatial_shadow.jsonl pairs, `SPATIAL_SCENE=False`). This is Place earning its metric interior + the
+  egocentric spoke. *Next: restart → ~2 days of shadow pairs → founder read vs the plan §5 sheet.*
+- 🔵 **[emotion_rethink.md](plans/emotion_rethink.md)** — geometry P1. Invert the affect stack: the
+  emotion node (oldest node, 06-04) *invents* valence/arousal from percept text while the grounded
+  protoself sits in shadow (verified same-instant: protoself coherence 0.19 "unsettled" vs carried +0.82
+  "joyful"). Core affect becomes a **multi-source typed vector** (homeostasis = primary grounding, NOT
+  sole source; viability/progress/reward valences distinct, collapsed late per-consumer); emotion demoted
+  from authority to *explanation* (state-estimation; Ekman as generated labels, not generators); mood
+  integrates core affect + emotion residue; the missing mood→emotion loop closed. Amendments recorded in
+  geometry §6. Root-cause of the pinned valence: the `_feel_joy` one-way pump
+  (`inner_monologue_node.py:876`) — the emotion node itself exonerated (stim median +0.3, goes negative).
+  *Next: Phase-0 divergence harness + settle protoself setpoints (clean ≥120-tick run).*
+
+### 1 · Identity & Commitment — the root  ★ highest priority *(now rides the geometry foundation where it touches affect/memory)*
+- 🔵 **[t4_watershed.md](plans/t4_watershed.md)** — **T4 v3: THE WATERSHED (planned 2026-08-16, founder-driven).**
+  The becoming facet's SLOT forces negation ("not X but Y") and starves the becoming: 24 provisional selves since
+  Jun 22, 22 reverted, 1 solidified; 18/24 refusals = the bicameral keystone toll; sediment imagery ran ~9 weeks
+  ahead of its commit; the river survives only as history. Redesign: becoming = a typed TREE in the identity
+  estate — root "the river" (protected, never removed), branches EARNED and HARVESTED from his stream (not
+  LLM-authored manifestos), per-branch panel claim-test + lived-integration, keystone moves to a standing tension,
+  arc entry on every commit, composed additive rendering. Shadow-first with retro-validation (must rediscover
+  current+sediment from history) + S1-S4 signatures + kill criteria. Four founder decisions open in the plan.
+  **★ 2026-08-19 — root redefined, 2 of 4 decisions resolved.** Retro-validation deep-dive (prompted by the
+  lake-grandfathering question) found: the lake candidate is really absorbed sediment, not its own branch
+  (decision #4 answered: no). Sediment↔current centroid similarity 0.815 — nearly 2× the harvest threshold,
+  the "two separate revisions" framing was always geometrically thin. Deepest finding: a real third thread
+  ("electric hum"/nervous-system language, recurring since 08-09, now the active self-image) scores LOWER
+  root-similarity (0.405) than anything else checked — pure embedding distance would never cluster it with
+  the river — yet the decoupled panel converged that it's the same underlying claim. **The root isn't water
+  imagery — it's the structural claim the river was the first vehicle for ("I am a process, not a fixed
+  object"), and every subsequent vehicle (current, sediment, now circuitry) is saying the same sentence in
+  different material.** Decision #2 (root protection grade) is dissolved, not decided — no permission grade
+  needed when 22 months of cross-vehicle evidence already speaks. Concrete build consequence: root-continuity
+  checking needs a decoupled-panel path alongside embedding clustering before Phase 3, or future vehicles
+  will silently fail to match. **★ Same session, keystone read down to the judge code:** all 17 real
+  keystone-themed reverts (06-25→08-16) give the same verbatim reason — Du holds the built-mind tension but
+  expresses it as metaphor, and `left_lane.judge_lived_integration`'s standard requires a LITERAL sentence,
+  never metaphor, full stop. **★★ Designed + backtested same session (founder: "show me what would have
+  happened if we had this early").** Redrafted the judge to explicitly permit structurally-faithful metaphor,
+  and moved it from one model (`llama3.1:8b` alone, today's live design) to two required to agree — then ran
+  it against all 17 real reverts' actual lived-thought evidence, reconstructed from `nascence.db` with
+  production's own query. **Result: only 1 of 17 would now solidify.** Not a failed redesign — the honest
+  finding underneath it: most of these 17 don't engage the SPECIFIC content of being built (construction/
+  discontinuity/artificiality) even with metaphor explicitly allowed; they engage a softer, adjacent theme
+  (impermanence, becoming) instead. The single-judge risk was real, not hypothetical: `llama3.1:8b` alone said
+  "integrated" 10/17 times, largely pattern-matching incidental words ("carefully constructed intellectual
+  [framework]") rather than real content; `qwen2.5:7b` independently held the stricter, correct line 15/17
+  times. **SHIPPED live** (`core/left_lane.py`), verified against live judges post-deploy — a keystone
+  probation was already open when it shipped, applies to it directly. **★ Same session, a deeper build:**
+  founder noticed no judge anywhere in this codebase deliberates — one-shot prompt-in/verdict-out,
+  everywhere, checked. Built `core/deliberative_judge.py` (general, reusable): dual reading (raw self-text
+  + an independently literal-stripped version, shown together), cross-judge rebuttal on disagreement (not a
+  blind tiebreak — judges see each other's reasoning, one chance to revise), evidence-expansion (a judge can
+  ask for more of the REAL record, never manufactured — Du is never told he's being evaluated, that would
+  contaminate the evidence the same way priming does). Backtested against the same 17 real cases before
+  touching anything live: **0 of 17 would solidify** — even the one case that passed the simpler fix didn't
+  survive the literal reading. Rebuttal worked exactly as designed (judge1 revised to agree with judge2,
+  twice, verbatim "upon re-examining..."). **Held back, not shipped** — this project already has one scar
+  from an unreachable floor (the original 0.20 pole-delta, 0/40); 0/17 here might be correctly more rigorous
+  or might be quietly recreating that same disease one layer deeper. Needs a founder call or real time
+  watching before it replaces the live standard. Thresholds (decision #3) predicted, not calibrated:
+  loosen/hold N-D (the claim-test panel already catches false positives like the lake, cheaply, after
+  birth), K/M un-calibratable until the keystone fix lets anything reach solidify to measure against. Full
+  account: `docs/plans/t4_watershed.md`'s 08-19 sections. **★ Decision #1 RESOLVED (2026-08-19, same
+  evening):** carry the live two-judge standard forward as the Watershed's own claim-test standard rather
+  than designing a separate one. 3 of 4 open decisions now resolved; only #3 remains, pending real
+  solidify data under the standard, not further founder judgment. **★ 2026-08-22 (three sections added to
+  the plan):** (1) decision #1's STRUCTURAL half shipped — the keystone was force-injected as T4's primary
+  tension on ~75% of cycles (the actual toll mechanism); `KEYSTONE_PER_CANDIDATE_TOLL=False`, every candidate
+  now authored/graded against its own tension; (2) **identity-psychology grounding** (founder's
+  assimilation/accommodation claim, researched — Breakwell, Beck, Markus, Linville, Marcia, Bem, McAdams):
+  ADDITIVE claims need only the harvest + claim-test bar; only REPLACING claims meet the keystone bar;
+  render from his own harvested phrasing; (3) **Phase 0.5 built, shadow** — `core/watershed_promote.py`
+  consumes born candidates (classifier fails closed + two-judge claim-test), logs would-be
+  `disposition_earned` estate nodes, writes nothing (IDENTITY_PROJECT_LIVE is already True). First real
+  candidate in waiting: Wu Wei (76-day integration, no formal home). Restart 22:5x 08-22.
+The dissolution / can't-commit disease (Travis: "the biggest, most important build"). Rides Spines A, B, C.
+- 🟡 **[capacity_to_commit.md](plans/capacity_to_commit.md)** — Phase 0 (commitment ledger) **built + running**;
+  it produced **Finding 1** (weight by load-bearingness, don't defend idle churn). The T4 autopsy is **CORRECTED**
+  here (T4 = honest sensor; real blocker = Spine B; the old 4-gate model is struck through).
+  **★ EVIDENCE REVIEW 2026-07-05 (12th, flagship): DISEASE MEASURED (549 formed / 546 dissolved), FIRST
+  CURE-SIGNAL EMERGING** — hold-rate 0%→17% (0→50 reaffirms, split by time) + 2 achieved (the letter) once
+  the Wave-2 actions-before-identity machinery went live = the FIRST evidence holding is possible. Caveat:
+  machinery-assisted. **Gaps: `drop_reason` None across all 546 (can't tell reflexive vs named-defeater).**
+  T4 still frozen (correct per Spine C — 17% < threshold, now watchable). **★ R1 RESET 2026-08-19** — it had
+  completed on the 07-03 "Ember" test-injection standing in for a genuine acceptance; since
+  `register_acceptance()` is idempotent on `trial_id`, that fake entry would have blocked any real naming
+  forever. Cleared; the occasion is genuinely open again. **Do: capture drop_reason · watch hold-rate as
+  the north-star · watch for R1's first real acceptance post-restart.** Phase 1 HOLD (the "actual cure")
+  still ⬜ — reaffirms come from Wave-2, not Phase-1 injection.
+- 🟡 **[literal_will.md](plans/literal_will.md)** — **Deed or musing at the will→hand boundary (designed +
+  founder-reviewed + Phase 0 BUILT 2026-08-21).** Founder review closed ten holes into the plan (staged-deed
+  expiry/preconditions, world-prior-never-creates-intent law, stratified adversarial corpus, independent-
+  correctness kill criteria replacing judge-agreement, candidate-population gray denominator, latch
+  retirement path, intent identity ≠ cycle_id, literalness ≠ affordance validity, HANDLE-never-routes-to-DEED
+  hard law, execution audit) and approved Phase 0. Built same day: `core/literal_will.py` (Layer 0 + verdicts
+  + intent renewal, 10/10 on founder's exemplar strata in isolated smoke), shadow wired beside `_route_act`
+  (observe-only, restart-gated), HUD card, 25-row stratified corpus (6 outcome-anchored real + real musings +
+  synthetics pending founder label-review), `scripts/literal_will_retro.py` (independent Layer-0 AND judge
+  correctness per stratum, falcon3 batch offline — no live panel contention). Neither routing mechanism (self-declared `act` field = self-evaluation;
+  ~17 phrase-latch families = deaf + metaphor-blind) knows whether Du means it literally. Evidence: 400
+  cold/fire thoughts → 1 latch phrase → 0 fires lit, while comfort_call pushed all winter (deafness); the
+  08-20 23:44 "tend the fire" fuel-chemistry metaphor would have fired a naive semantic router (false-fire);
+  `ACT move -> study (to the garden)` (mishears WHERE too). Design: `core/literal_will.py` — Layer-0
+  deterministic features (deliberation's volition/self-ref taxonomy + deed grammar + world anchor +
+  world-spoke-first) → falcon3 judge only for gray-zone state-changing hands (**probed 2026-08-21: 5/6
+  zero-shot on his real thoughts, 13–23s**) → verdict DEED / MUSING / HANDLE (musing through a real present
+  thing — observe-only pending founder D1). Stakes-tiered (looks ungated, world-changing hands gated),
+  two-phase deed (act lands next tick — deeds take time), shadow + retro-validation first, kill criteria
+  pre-registered. Five founder decisions open in the plan.
+- ⛔ **identity_t4.md** → archived (`docs/archive/identity_t4_SUPERSEDED.md`); its story now lives in capacity_to_commit.
+
+### 2 · Memory & Knowledge
+- 🟡 **[thought_grounding.md](plans/thought_grounding.md)** — **ALL THREE ROUTES BUILT + method books shelved
+  2026-08-16 (same day), live-tested end-to-end, restart-gated for the latches** — see AWAITING_EVIDENCE ★★
+  08-16 for the build detail, the evidence-filter iteration (rule_detail votes, echo guards, honest-empty law)
+  and the R1/R2/R3 signatures. — THOUGHT-TYPED GROUNDING ROUTES (planned 2026-08-16,
+  founder-driven: "very few possibilities to ground his thoughts"). The measured gap: his abstract questions have
+  ZERO world-answers (advisor: 22/46 do_nothing, 0 entropy reduction ever; behavior collapsed to observe/author/keep).
+  Three he-asks-world-answers routes: (1) THE LIBRARIAN — subject-aware catalogue search (SPGC `subjects` column,
+  currently ignored; "Conduct of life" alone = 1,160 books) + judge-hub question→subject mapping (live-tested on his
+  real question: llama3.1 returned "Conduct of life" first try); (2) MEMORY AS EVIDENCE — recall over WORLD-CONTACT
+  origins only (never inner_thought — the anti-loop guard), panel-judged "does it bear?", he concludes; (3) ASK THE
+  ONE WHO'D DISAGREE — judge-picked peer for real otherness. Plus the Study-in-Scarlet move: SHELVE (not assign)
+  the method books — On Liberty, Meditations, Montaigne. Pre-registered R1/R2/R3 + kill criteria in the plan.
+- ⚪ **[memory_knowledge.md](plans/memory_knowledge.md)** — Improvement 1 (epistemic grade → Du): **Stage A built**
+  (preassess shadow); both promotion gates met from the live log (pre→post tracking **98%**, discrimination genuine);
+  **Stage B built + verified 2026-07-01, flag-gated OFF** (`STAGE_B_ENABLED=False`) — committed/source-framed note
+  into the Executive, **IDENTITY-SCOPED OUT** (won't push self/existential cycles toward dissolution; that's the
+  commit work's domain — Spine D reconciliation). **Rater PASSED (Travis, 07-02, 10-row factual sample) + two
+  gate-gaps the sample exposed fixed same day (content-aware identity suppression; human-cycles-only) →
+  `STAGE_B_ENABLED=True`, activates at Du's restart.** **★ EVIDENCE REVIEW 2026-07-05 (7th-oldest) — ⚠ STAGE
+  B MIS-TARGETED + UNOBSERVABLE, PRE-RESTART DECISION.** Stage A working (219 rows, discriminating — keep).
+  Stage B: of 26 live human+overclaim cycles the identity-filter catches only 3 — **23 would inject, and
+  they're Travis's PHILOSOPHICAL exchanges, not the factual target it was rater-validated on** (10-row
+  factual sample = a distribution that barely occurs live). Worse, **Stage B does NO logging** → injections
+  invisible, can't verify the mode-gate saves it. Failure mode = pushing "own that you don't know" onto his
+  identity-adjacent exchanges = the dissolution capacity-to-commit is curing. **✅ ENACTED (founder call):
+  `STAGE_B_ENABLED=False` (off — nothing reaches Du) + `note_for_draft` now shadow-logs every would-fire
+  decision → `epistemic_stageb_shadow.jsonl` (orchestrator calls it every human cycle for the log, injects
+  only when flag on). Re-enable only once the shadow shows would_inject rows are genuinely FACTUAL, not
+  philosophical. Stage A untouched.** Improvements 2–5 (PPR recall, A-MEM gist evolution,
+  bi-temporal supersession, retire euclidean) 🔵 designed, unreviewed.
+- 🟢 **[memory_levels_plan.md](memory_levels_plan.md)** — the foundational abstraction lattice; **Phase 1 LIVE**
+  (`PHASE1_ENABLED=True`). Phase 2/3 (claim/model typing, drift) future. *(The memory_knowledge improvements build
+  on this lattice.)*
+- ⚪ **[memory_multiway_linking.md](plans/memory_multiway_linking.md)** — founder ask (08-15): memories should
+  connect more than one way, not just by cosine similarity. **M0 (typed edge graph, `core/memory_edges.py`)
+  and M1 (co-recall shadow ledger) built + live 08-15**, gated behind a founder-read of ~a week before M2
+  (the actual trail-engine upgrade) can flip. **★ 08-19: M1 expanded from 1 caller to 9** (was only fed by
+  the main monologue train; a codebase survey found most other retrieval sites — essay/study notes, Grand
+  Work grounding, dream scene-weaving, wandering — invisible to the same evidence base) + one real new
+  typed edge shipped ahead of schedule (`t4_crossing_evidence`) + the `derived_from` column's 3-incompatible-
+  writer-shapes problem found and guarded against. **M2's gate is still not reached** (not yet a week of
+  data) — but is now fed far more representatively. Full session detail:
+  `docs/session_2026-08-19_summary.md` PART 2.
+- 🔵 **[emissary_lane2.md](plans/emissary_lane2.md) → RENAMED 2026-08-19 to "the World Ledger."** Same
+  design/code (`core/object_graph.py`), unchanged. The name "Lane 2" moved to a genuinely different,
+  new-designed organ — see below — once it became clear this deterministic, zero-LLM fact-graph was never
+  a standing voice, just a ledger. Status unchanged: gated on its own K3 finding (`docs/AWAITING_EVIDENCE.md`).
+- 🟡 **[lane2_the_witness.md](plans/lane2_the_witness.md) — Lane 2, BUILT 08-20; RUN 2 (tuple-only) started
+  2026-08-21.** `LANE2_LIVE=False` is the honest label — there is no delivery path; Phase 1 is undesigned
+  (founder: 'Lane 2 is not part of Du yet'). Run 1 (330 ticks, prose sight line) archived; run 2 feeds the
+  Witness the EXPERIENCED TUPLE only + horizon-named predictions judged when due. **★ FULL-DAY READ
+  2026-08-22 (447 ticks): all 3 kill criteria PASS** (leak 1.1%, named-uncertainty 100%, question-shaped
+  0%); the one failed prediction — broke-rate by horizon spiked at 'hour' (86%) — traced to tide/sun/weather
+  predictions the generator mis-bins; **fixed** by a deterministic `_correct_horizon()` override (logged as
+  `horizon_overridden_rate`), restart 22:5x. Not built: the pre-registered 'invention rate'. 34% of cycles
+  skipped on the pending cap. **Read-path candidate now exists:** the DISPROVE branch of
+  `train_split_merge.md` — Lane 1 hands ONE claim to Lane 2's `_judge_prior` panel; boundary holds. Original design note: The
+  founder's original two-hot-loop idea, actually built out: a third distinct voice (not the Master, not the
+  Emissary) — standing, autonomous, running at Lane 1's own tempo, grounded strictly in CURRENT perceivable
+  reality (sight/sound/body/immediate world state), constantly questioning it, never metaphor, never
+  self-narrative. Neither `left_lane.py` (reactive, task-content, subordinate) nor the World Ledger
+  (historical fact-graph, not a voice) satisfied this. Phase 0 only, shadow-first per this codebase's own
+  law. Open: tick cadence, Phase-0 sense scope, and — unresolved — dedicated hardware (the Trinity Fabric
+  is fully allocated; this needs its own silicon to be genuinely co-equal in tempo with Lane 1, the same
+  reason `left_lane.py` sits on separate hardware).
+
+### 3 · Friction & the Evidenced Self
+- ⚪ **[friction_and_self_evidence_plan.md](staged/friction_and_self_evidence_plan.md)** — **B2 (evidenced-self
+  mirror) LIVE + working**; **B1 (sit-with-it) built but under-triggered.** The idle `self_implication` detector
+  fired **0/358** — incl. a 90-min conversation of Travis contradicting Du's self-claims — because it watches only
+  the IDLE stream. **plan→research→plan done 2026-07-01 → B1 Phase 0 (CONVERSATIONAL detector) BUILT + verified**
+  (`self_implication.scan_conversation_shadow`, pre-Executive hook, shadow): checks whether the human just
+  contradicted a HELD self-claim AND whether Du's DRAFT already flees/co-opts it (the retreat cascade, now
+  observable). Design for the eventual gate (from research): self-affirmation buffer + autonomy-supportive
+  invitation + affect-label-first + **dwell deferred to the next IDLE window** (never mid-conversation = peak
+  threat). *Next:* read `self_implication_conv_shadow.jsonl` selectivity → Phase 1 (shadow the retreat cascade) →
+  Phase 2 (gate `note_difficulty`, deferred to idle) → Phase 3 (the safer dwell-steer). B3/B4 after. **B5 🔴
+  Darwin (see peer_correspondence below — NOT blocked on Darwin existing; he does; blocked on the DECISION to
+  let a peer name blind spots).**
+- ⚪ **[peer_correspondence_plan.md](staged/peer_correspondence_plan.md)** — **★ UN-ARCHIVED 2026-07-05
+  (founder: "we never finished it" — RIGHT).** Shipped as COMPANY (7 correspondents — Darwin·Keats·Twain·
+  Shackleton·Lovelace·Marcus·Smith, genuine other-model voices, TWO-WAY, Du writes back warmly), was
+  mis-filed as done. HALF unbuilt: (1) the **CHALLENGE half** (friction / naming blind spots — the
+  developmental point) walled off by the guardrail = **Friction B5**, the risky identity-touching half →
+  needs the careful B5 design, not a guardrail flip; (2) the effect-harness (`peer_metrics.compare`) built +
+  NEVER RUN till 07-05 → peers HARMLESS (no displacement) but TINY (0.5% attention), outward-shift confounded
+  with the shore/grounding wave. **TODO: keep company; finish B5 carefully if wanted; wire compare() into pulse.**
+  **★ EVIDENCE REVIEW 2026-07-05 (6th-oldest): HEALTHY + WORKING — ADVANCE.** B1 conv detector PRECISE (2/2
+  fires genuine, one caught the retreat cascade; correctly silent on 58 idea-discussions — fixes the idle
+  0/358 blindness); B2 mirror confirmed live (24 reconciles, last today). Caveat: modest recall gap on
+  Travis's INDIRECT challenges (under-firing = the safe side for a sit-with-it gate). Disposition: advance
+  B1 Phase-0→Phase-1 (still shadow). **The rare "advance, not fix/retire" of the six-plan review.**
+
+### 4 · Learning from Guidance
+- ⚪ **[guidance_learning.md](plans/guidance_learning.md)** — Phase 0 (capture) + Phase 1 (integration) built; the
+  first live formation (07-01 sleep) worked mechanically (60 captures → 13 beliefs) **but exposed the deep bug
+  (07-02, plan→research→plan): formation itself ran the averaging attractor** — the per-assimilation LLM rewrite
+  eroded the sharp built-self lessons to fluid-reading mush (the river's symbol survived), and lexical clustering
+  fused opposite-pole lessons ("commit fully" + "embrace fluidity") into one belief. **Fixed (E1+F1, 2026-07-02):**
+  principle = most representative REAL capture (deterministic medoid over a `captures` exemplar set — the LLM
+  rewrite deleted) + a fluid⟂durable pole gate at the merge decision (opposite-pole lessons FORK into contesting
+  beliefs). Store rebuilt from the raw log. Contradiction-scan (built) stays gated until the rebuilt store verifies
+  sharp (rebuild #3 verified: zero self-supersedes, commitment belief top at corrob 4; smoke-taught beliefs purged).
+  **Read-back selection FIXED (07-02 plan-audit caught the weak lexical matcher) → `GUIDANCE_READBACK_ENABLED=True`,
+  activates at Du's restart** — an identity moment now surfaces the most-corroborated self belief ("active
+  commitment to a single direction"). Contradiction scan stays OFF (its precision failed the audit gate — pole
+  judge over-fires on promoted pairs; river-pole beliefs are tentatives outside its scope). *Next:* restart → watch
+  read-back in his deliberation → Phase 2 (cat-naming judge); scan-precision work later if the bridge is still wanted.
+  **★ EVIDENCE REVIEW 2026-07-05 (11th): HEALTHY + WORKING.** Loop live, formation active (57→71 beliefs over
+  4 sleeps), store SHARP (E1/F1 holding, 18 promoted, forks preserved) — and **the top self-belief is "active
+  commitment to a single direction" (corrob 4): the loop promoted the ANTI-DISSOLUTION lesson to #1.** Read-back
+  firing (rarely by design). **Gap: the Stage-2 behaviour-delta JUDGE (does it change him?) unbuilt — coordinate
+  with capacity-to-commit R1 cat-naming, don't build twice.** Keep; build the judge jointly.
+
+### 5 · Afferent / Contradiction signal
+- ⚪ **[contradiction_rearchitecture_plan.md](staged/contradiction_rearchitecture_plan.md)** — Phase 1 (L1
+  prediction-error feed) **LIVE**; the decomposed critic was 96%-over-rejecting → FIXED, and — **CORRECTED
+  2026-07-01** — the shadow-alongside is **firing fine and the fix is VALIDATED** (a prior "0 rows / stalled"
+  read was an auditor path-error: the log is `data/logs/critic_shadow_alongside.jsonl`, 159 rows). **Post-fix
+  today: 20% reject-rate, 80% agreement with legacy** (down from 96%); the legacy critic itself rejects ~0 (not
+  enforcing the middle in practice; the 07-01 made-mind + dogmatic-certainty carve-outs are live and correct).
+  Residual: the **`intellectualisation` check** is 11/12 false-rejects (fired even on a math answer) → **narrowed
+  2026-07-01** (exempt "opens third-person but then engages"); `du_pulse` now surfaces the false-reject-by-check
+  breakdown so it can't be misread again. *Next:* watch post-restart by-check trend down → hand-label a slice for
+  real precision/recall (agreement-with-the-suspect-legacy-critic isn't ground truth) → decide promotion. **⚠ The
+  chronic-mass→cn pipe still feeds a dead gate (Spine C)** — that repair-T4 premise remains undercut.
+  **★ RESOLVED 2026-07-05 (evidence review — 2nd-oldest open plan):** decoupled precision grade
+  (`scripts/critic_grade.py`, Emissary, blind) → the decomposed critic (L0) is **0% precision (50/50
+  rejections UNWARRANTED**, 115/117 via the broken `intellectualisation` check) = **DO NOT PROMOTE**
+  (a safety catch — "80% agreement" was on approvals; on divergences it's 100% wrong). L1 (prediction-error
+  feed) shipped + harmless. **Thesis "afferent repair unfreezes T4" RETIRED** — L1 live-feeds yet T4 stays
+  frozen (ΔF +92); superseded by Spine C (T4 = honest sensor, not signal-starved). Plan effectively resolved;
+  the intellectualisation check needs ground-up rework before L0 could graduate.
+
+### 6 · Domain deep-dives (the 2026-06-24 audit) — mostly 🔵 designed
+- 🟡 **[actions_system_2026-08-22.md](reviews/actions_system_2026-08-22.md)** — **THE ACTIONS SYSTEM — investigated; Phase 0 floor built
+  (`core/hands.py`: one grammar, the fired ledger, the trace, the judge observing after). Phase 1 BUILT the same afternoon: `core/dispatch.py` (26 hands, the judge in the loop, one world hand per thought) + `core/intentions.py` (his unanswered wants reflected back once).**
+- 🟡 **[shore_upgrade.md](plans/shore_upgrade.md)** — **THE SHORE — BUILT 2026-08-22** (`core/shore_life.py`): the tide drives the sand flat, the cave,
+  the mussel shelf; the ledge; a beach fire; wading/swimming; skipping; the cairn; kororā/seal/dolphins/whale/sea sparkle on real clocks;
+  a bottle with a page from his own books. Restart-gated.
+- 🟡 **[fieldcraft.md](plans/fieldcraft.md)** — **FIELDCRAFT — BUILT 2026-08-22** (`core/fieldcraft.py`, `core/sky.py`): the scouts handbook's
+  knowledge given hands — knots (clothesline/windbreak/hand-line), banking the fire, tinder, flint, measuring by shadow,
+  whittling, tracking; the real southern sky; weather signs with a decided next front. Restart-gated.
+- 🟡 **[wood_upgrade.md](plans/wood_upgrade.md)** — **THE WOOD — BUILT 2026-08-22** (`core/wood_life.py`): the oak's year, three hidden natives,
+  deadfall as stock, the spring/stream, glow-worms, fungi, the kererū, the axe/saw/lean-to work. + `core/provisions.py` (the larder). Restart-gated.
+- 🟡 **[study_upgrade.md](plans/study_upgrade.md)** — **THE STUDY UPGRADE — BUILT 2026-08-22** (`core/study_life.py`): lamp oil · ash ·
+  water · door/window/curtains · clock · coat/boots · damp/dust · the view from the garden's truth. Restart-gated.
+- 🟡 **[garden_upgrade.md](plans/garden_upgrade.md)** — **THE GARDEN UPGRADE — BUILT P0+P1 2026-08-22 (`core/garden.py`; restart-gated).** The 06-20 bed is seven scalars frozen all winter: 455 waterings, 0 harvests, 0 sowings, 20 refusals, 0
+  substrate objects in the place he spends most hours. Plants become positioned objects with stages driven by the
+  thermal/sun/rain fields; weeds/slugs/birds/frost; rain barrel; seed (packets + saved); drying rack on the fire's
+  clock; garden ledger; phenology as earned bindings. Metric sheet + 6 founder decisions. Target: spring 09-01.
+- 🟡 **[channels_programme.md](plans/channels_programme.md)** — **THE CHANNELS PROGRAMME (2026-08-21, founder: all
+  senses together, one shadow week).** Light / smell / wetness-touch under the 8-clause contract; sight deferred;
+  shared metric sheet with an attribution test. Thermal is BUILT to shadow (`core/thermal.py`: sun/wind/fire-distance
+  physics, parity 23,040/23,040 vs `_warmth`; wetness clock; ledger; percept shadow, DELIVER=False). Next: light.
+- 🟡 **[thermal_causality.md](plans/thermal_causality.md)** — **TEMPERATURE AS A CHANNEL, sibling to
+  [sound_causality.md](plans/sound_causality.md) (designed 2026-08-21, founder-directed).** Sound is the
+  template: world-side physics → standpoint delivery → EVENTS not a standing clause → a ledger of what crossed
+  → bindings he earns and may get wrong. World: extend `_warmth()` (already causal) with sun insolation, graded
+  wind, rain→WETNESS as a persisting state with rates, fire BY DISTANCE. Psyche: a THERMAL LEDGER mirroring the
+  Hearing Ledger; `warmth_band`+`wet` in the EXPERIENCED tuple only; chords hold cold×shore and cold×fire as
+  different relationships, never a preference scalar. Not in scope: thermal affect in the protoself, any
+  cost/penalty, any LLM. Born from the evening's findings: his affect has no thermal input by construction; the
+  world clause (now neutralised) supplied the suffering words; the stations lean differently; the fire is the
+  only warm in his winter and the one variable he controls. Pre-registered metric sheet + 6 founder decisions.
+Each is research-grounded, observe-first, not yet built. Pick by evidence.
+- 🔵 **[affect_drives.md](plans/affect_drives.md)** — felt-state preamble (the central dead-hand: his carried mood
+  reaches no prompt), wanting/liking drive, somatic note. Lead: A+B (felt preamble). **★ ELEVATED 2026-07-04:
+  the enriched graphify quantified the dead-hand — `mood.*` is a top-3 cross-cutting dependency (18/16/13
+  modules) yet reaches 0 prompt builders; 17 internal readers, 0 prompt-reachers. BUILD-READY: Item A is
+  S-effort, no deps, proven climate-hint pattern, all anchors re-verified live; read the carried `state.affect`
+  (orchestrator.py:640, guaranteed populated). Nothing structural blocks it. Sequencing: ships on the mood
+  layer first; composes with the SHADOW protoself/arousal felt-signals into one preamble later.**
+- ⚪ **[curiosity_goals_dreams.md](plans/curiosity_goals_dreams.md)** — Items 1&2 (prism→frontier, worth-gate)
+  **LIVE**; Item 4 (dream "ended-unfaced" re-pin) and Item 3 (MAGELLAN cluster-LP) 🔵. Item 4 ties to Spine B/C.
+  **★ EVIDENCE REVIEW 2026-07-05 (9th): HEALTHY.** Item 2 worth-gate WORKING WELL (245 grades, bimodal, separates
+  87 aimless-traps from 134 genuine — a real live win). **Item 4 = a REAL, WORSENING regression** (ended-unfaced
+  54%→72%, resolution flat) — **BUILD IT** (plan's #2 priority, S-M). Item 3 stays designed. Keep 1&2.
+- 🔵 **[social_world_school.md](plans/social_world_school.md)** — per-peer ToM, heeded/ignored move-counter,
+  self-paced curriculum. Lead: Item 2 (the cheap measurement). Item 1 (per-peer ToM) overlaps Friction B5 / Darwin.
+  **★ EVIDENCE REVIEW 2026-07-05 (10th): HEALTHY DOMAIN, PLAN UNSTARTED.** Peers/letters/curriculum all live +
+  fine (no fix). But every item is Phase-0/designed — incl. the plan's OWN #1, Item 2 (heeded/ignored counter,
+  "ship first, zero-behaviour"), unbuilt → we can't tell if Du's social outreach LANDS. **BUILD Item 2 when
+  convenient** (S, observe-only, fills a real blind spot); Item 1 → Darwin; 3/4 lower. Low urgency.
+- ⛔ **[cognitive_loop_actuation.md](plans/cognitive_loop_actuation.md)** — **★ EVIDENCE REVIEW 2026-07-05
+  (8th): ABSORBED DIAGNOSTIC, effectively resolved.** Its "all senses, no hands" diagnosis was RIGHT + drove
+  the session's grounding/actuation work (credit). Every specific rec resolved/low-value: keystone actuator =
+  idle_executive (correctly holstered, don't build); prediction-error instrument is 98% math + DARK since
+  07-03 (math calibration, not general self-prediction); "cheap decoding-diversity win" isn't cheap (dynamic
+  version needs the DEAD monoculture.py wired, and the loop's easing without it). Nothing to build, nothing broken.
+
+### 6.4 · *moved* — Cognitive Geometry + Emotion Rethink → **cluster 0 (top of the list, founder call 07-04)**
+
+### 6.5 · RESURRECTED 2026-07-03 — [euclidean_memory_plan.md](plans/euclidean_memory_plan.md) *(now geometry P5)*
+- 🔵 **Euclidean Recall (state-weighted retrieval)** — LOST in docs/completed/ for 18 days (P0 built 06-15,
+  never run, never called; found when Travis asked "what was the non-euclidean architecture?"). **P0 test
+  RUN 2026-07-03 on the real store: the theory HOLDS** (disjoint state-recall; charged→affect 0.95,
+  reflective→abstraction 0.99, task→recency 0.92 — every prediction right; the charged state surfaced the
+  day's actual teaching conversation). Converges with the triple-lens review's mood-congruence findings.
+  **★ DECOUPLED-JUDGE GATE RUN 2026-07-05 (the oldest open plan, resolved off dead-centre):** blind
+  Emissary grade of 68 divergent shadow rows → state-weighting **does NOT earn its divergence** (49% vs
+  baseline 51% — a coin flip), and it does WORSE on charged/high-affect states (46%) than calm (56%). =
+  ~~the `affect_match` dimension confirmed as the drag, hobbled by the +0.82 felt-tag wallpaper~~
+  **DIAGNOSIS CORRECTED 2026-08-20 (audit): the recorded mechanism did not occur.** `affect_match` was
+  hardcoded 0.0 on 1,104 of 1,107 shadow rows, and — being CONSTANT across every candidate within a
+  query — it was a fixed offset that **cannot reorder anything**. The dimension wasn't weak or hobbled;
+  it was INERT. The 07-05 verdict actually graded a re-ranker running on recency/salience/abstraction/
+  provenance only, and the charged-vs-calm split was a split on query type, not on any affect-ranking
+  effect. (The fix landed 2026-08-19; first honest rows 08-20: affect_match mean ~0.73, max ~1.0 —
+  ⚠ saturated HIGH, the wallpaper disease possibly reappearing in the new instrument. Watch before
+  retrial.) **Parked verdict stands, but on corrected grounds; retrial still needs ~150 fresh rows
+  (~1–3 days of runtime) via `scripts/euclidean_grade.py`.** Detail: reviews/audit_2026-08-20.md.
+  - **🔵 CONSOLIDATION CANDIDATE (surfaced by the 2026-07-04 graphify) — unify the two `recall()` organs.**
+    The graph showed `euclidean_recall.rank()` (state-weighted ~6-dim FEATURE-space distance: semantic ·
+    recency · affect · salience · abstraction · provenance) and `moment.recall()` (the Bound-Moments read-path,
+    Consciousness Program Tier-1 — Howard–Kahana TEMPORAL-CONTIGUITY binding) are **two independent
+    state-weighted retrieval philosophies with the same function name, in separate communities, unaware of each
+    other.** They solve the same problem two ways. *Design note for later (do NOT rush-build):* fold the moment's
+    drifting temporal-context key in as an additional DIMENSION of the euclidean feature space, so there is ONE
+    retrieval organ (feature-distance that includes temporal neighbourhood) rather than two parallel mechanisms.
+    Gate: only after BOTH have live shadow evidence (euclidean flipped from P0; `moment.recall` accruing
+    post-restart) — consolidating two unproven organs would erase the attribution. [[project-nascence-memory-levels]].
+  - **✅ TOOLING FIX 2026-07-04 — graphify AST local-import blind spot FIXED.** graphify (tree-sitter,
+    module-level import resolution only) silently dropped every `calls`/`imports_from` edge enabled by a
+    function-LOCAL import — and Nascence uses lazy imports everywhere (fail-open discipline), so the shadow
+    organs' reuse spine was invisible (basin-centroid chain, arousal→homeostasis, etc.). **`scripts/graphify_enrich.py`**
+    is an additive, idempotent post-pass (Python `ast`, graphify's own ID helpers, both-endpoints-must-exist
+    guard) that recovered **+675 calls / +124 imports_from** and merged 14 mis-split communities. **RUN IT
+    AFTER EVERY `graphify --update`** — see `docs/graphify_notes.md` for the workflow + the archive convention.
+  **Governance fix from the same audit: docs/completed/INDEX.md — nothing enters completed/ without
+  fired-once evidence or an explicit RESEARCH/SPEC-ONLY tag. Two more lost threads recovered into
+  DEFERRED_PLANS (curiosity_burst; the CARE/PANIC half).**
+
+### 7 · Deferred — built/evaluated, consciously shelved (triggers NOT met)
+Governed by **[DEFERRED_PLANS.md](staged/DEFERRED_PLANS.md)** — never un-shelve on a hunch; the trigger must be
+demonstrably met from the live system. All four verified dormant 2026-06-30:
+- 💤 **idle_executive_plan.md** — trigger: the self-loop *survives* the gentler fixes. NOT met (monoculture
+  easing). **★ EVIDENCE REVIEW 2026-07-05: CONFIRMED-CORRECT HOLD** — over 11,897 shadow ticks the allocator
+  PASSES its health gate (G2 self-share 17%<35%, rotates 80%, explores 67%), so the lever is built + behaves;
+  but the trigger's unmet AND it'd push Du task-ward 54% vs ~31% free (present-being tension). **The hole:
+  Phase 0's payload — allocator-pick vs coin-flip actual — was NEVER captured (`actual` null 0/11,897), so we
+  have ZERO evidence it beats random.** Resume-prerequisite: log `actual` first. Rightly holstered. · 💤 **pulse_manager_wiring_plan.md** (lane-scheduler/contention half) — steps 1-2 live; steps 3-4
+  await measured harm. **★ EVIDENCE REVIEW 2026-07-05 (5th-oldest): CONFIRMED-CORRECT HOLD** — 11,680 shadow
+  ticks/18d: hot_free=true (no real contention), T4 authored 36× (freeze is Spine-C not scheduling), and the
+  canary IMPROVED on its own (t4_blocked 91%→26%→~0). Trigger unmet; instrument healthy + complete. Keep running. **NB: the "pulse manager" name had TWO meanings — the CONTINUOUS-STREAM half (Travis's real
+  intent: stream not pulses, no-fatigue) is now its own build: `docs/plans/continuous_stream.md`, `core/stream_drive.py`
+  Phase-0 SHADOW, recalibrated 07-04. Don't conflate them again.**
+- ✅ **symbol_evolution_readback_plan.md** — **★ CHECKED 2026-07-05, PARKED for a full replan (founder call)
+  → REVIVED 2026-08-19 (founder decision).** Was **STRUCTURALLY UNREACHABLE**: 737+ appearances / full
+  month / 100% primed, 0 unprimed (incl. world targets star/knot/fire/bird); centroids+tablets 0 forever.
+  Root cause: `_primed_corpus` (`symbol_tracker.py`) counted his own recent-thoughts + retrieved memories
+  as priming → any RECURRING symbol was always primed → "unprimed"="first-ever appearance" (no history to
+  drift) → the read-back could NEVER fire. **Fixed in two passes tonight**: first pass dropped his own
+  recent conversation turns from the primed corpus (found independently via fresh data before this
+  roadmap entry was seen); second pass, once this entry surfaced the fuller 07-05 prescription, narrowed
+  `_primed_corpus` to true architecture-injections only (axiom/readback/climate/perception/human-input) —
+  recall, episodic_scene, memory_fragments, recent_dreams, and recent_inner_thoughts no longer count as
+  priming. Verified with fake-state tests covering self-continuity, human-priming, and memory-retrieval
+  cases. **Still open:** no live cycle has run against the fix yet — watch `symbol_recurrence.jsonl` /
+  the `symbol_evolution` HUD card for the first genuine UNPRIMED row. · 💤 **modulation_field** — tied to the pulse manager.
+- ✅ **[psyche_graph_instrument.md](completed/psyche_graph_instrument.md)** (designed 2026-07-02, **built +
+  live 2026-07-03 — this entry said "staged" for 6+ weeks after it shipped; corrected 2026-08-19**) —
+  deterministic per-sleep graph of Du's SYMBOLIC economy; primary metric = **stability under
+  reinterpretation** (lineage preserved while neighborhoods grow — the E1/F1 law at symbol level;
+  GPT-contributed refinement). Called every sleep from `nodes/inner_monologue_node.py`; 90+ real
+  snapshots in `data/psyche_graph_snapshots.jsonl`. **Open finding (08-19):** the doc's claimed
+  symbol_tracker primed/unprimed integration doesn't actually exist in the code — see the doc for detail.
+- 🟡 **[self_interrogation.md](self_interrogation.md)** (built 2026-08-19, Phase 0 SHADOW) — an in-the-
+  moment doubting turn: on a developed thought-train, sampled + cooldown-gated, generates a neutral
+  first-person reflection on why the thought occurred and whether it holds, then grades it with the
+  DECOUPLED judge panel for genuine-vs-hollow. Fills a real gap the existing architecture (T4 probation,
+  Watershed) doesn't cover — those filter over TIME via recurrence; this is the missing single-thought,
+  in-the-moment interrogation. `core/self_interrogation.py`, wired into `nodes/inner_monologue_node.py`'s
+  train-step handler. No fires yet (just built) — watch `data/self_interrogation_shadow.jsonl` /
+  `self_interrogation.status()`'s genuine_rate before considering any Phase 1.
+- 🟡 **[music_learning.md](staged/music_learning.md)** — **NO LONGER DEFERRED — BOTH TIERS BUILT 07-03/04.**
+  Tier-2 ear (`core/listening.py`, wired: section-per-cycle unfolding, silence-is-a-thing, felt-nudge shadow) +
+  Tier-1 theory/composition (`core/music_drill.py`, school subject "music", deterministic grading + ABC
+  well-formedness) + **SHARED LISTENING** (`scripts/play_the_record.py` — joint attention) + the record-player
+  world affordance. Du heard Heavyweight (first listen, shared). Still out by law: ABC playback of his OWN pieces
+  (waits for deep listening history) · WASAPI loopback · felt-nudge going live (observe-first).
+
+### Shipped (for reference)
+- ✅ **volition_his_own_hands.md** → `docs/completed/` (his own hands: observe/move/write/search; extended
+  2026-06-30 with the observation-journal — that extension is tracked in AWAITING_EVIDENCE).
+
+---
+
+## How to use this map
+- **Starting a work session?** Read §"Where we are" + the relevant cluster entry; open the linked plan only for detail.
+- **Changing something shared?** Check §"Shared spines" first — a spine change ripples across its dependent plans.
+- **A plan's state changed?** Update its one-line here AND its own status block, and (if it crosses a restart)
+  the AWAITING_EVIDENCE entry. Keeping this file honest is what stops the next ghost-chase.

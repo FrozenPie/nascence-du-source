@@ -7,9 +7,9 @@
 ```plan-state
 stage: partial
 phase: Items 1/2/4 LIVE (2026-08-23 audit). Prism exit into the Frontier RETIRED (D-1400, J-5898: PRISM_SEED_FRONTIER False, restart-gated). Essay switches essay_sections, essay_groups and ESSAY_SOURCE_LABELS already flipped 12-09/12-12, reads owed after next boot. Items 3 (cluster-LP transfer) and 5 (goal_model G2) DEFERRED as lowest priority; revisit only when the pursuit and goal reads (J-5930, J-2353) show the current model stalling.
-verified: 2026-12-15
-evidence_read: 2026-12-08
-next: After next Du boot, read in order: J-5931 then J-5930 (pre-fire, D-1338), essay reads J-5761 / J-5788 / J-5652 / J-5762 (flags already on; check gate rows exist, do not re-flip). J-4089 ledger flag is True already; just accrues rows. Founder: J-4875 blind labels. Lab J-3349, gated J-2353.
+verified: 2026-12-29
+evidence_read: 2026-12-24
+next: J-6778 traces why self-question lines got short and replays a flow prompt change (D-1739). After next Du boot, read in order: J-5931 then J-5930 (pre-fire, D-1338), essay reads J-5761 / J-5788 / J-5652 / J-5762 (flags already on; check gate rows exist, do not re-flip). J-4089 ledger flag is True already; just accrues rows. Founder: J-4875 blind labels. Lab J-3349, gated J-2353.
 cluster: 6
 ```
 
@@ -41,7 +41,18 @@ restart-gated) names this plan as a parent for the symbols→frontier hand and r
 `docs/archive/curiosity_librarian_route.md` (DESIGNED 2026-09-16, not built) would add a catalogue-first research path to the
 `nodes/curiosity_node.py` pursuit branch audited in §1.1.
 
-## Current State — verified 2026-12-15
+## Current State — verified 2026-12-29
+
+- **2026-12-29** (F-8086): D-1720 measurement done (J-6739): the gauge input change does not explain the cannot_dwell drop; his self-question line is shorter on equal 80-character input. Follow-up re-asked as D-1739. No change to Du.
+- **2026-12-26**: J-6556: D-0904 A1 read, internal outputs addressing an asker 1.67% by the regex (3.8% on a wider Claude read, cut text, lower bound) against the 4% line; not fired. J-6535 built: switch prefire_turn, off, Travis flips with J-6429.
+
+- **2026-12-26** (F-7974): J-4089 closed: the model_terms ledger shadow cannot get a row (F-7974, detector saturated: every candidate term already occurs in memory). No promotion. MODEL_TERMS_LEDGER left True (writes nothing while nothing is tagged). The detector's design question is I-0260. J-6630 (F-7967): follow-line night intake is several times sleep capacity (J-6429, Travis); pre-fire was blocked only by ordering, turn-taking built under J-6535 behind a switch that is off.
+- **2026-12-24** (F-7675): J-6238 hand read done (Claude, F-7675): D-1556 Active imagination does not fire (20/20 first person, on seed, both sides). D-1545 T2 fires on its face on first person only (12/20 after vs 18/20 before; subject kept, no entity questions); cause not isolated, controlled replay F-7198 found none. Question put to Travis as a new decision; nothing ruled or changed. D-0718 and D-0796 (curiosity temperature) are under active hold and were not touched.
+
+- **2026-12-24** (F-7665) [SUPERSEDES the earlier note 'J-5788' - where they disagree, this bullet wins]: J-5788 read (6 post-flip capstones, all essay_chapters): essay_sections is inert while essay_chapters is on, so D-1340's defeater was not testable for it. Cross-chapter sentence repetition is 0-17% (Wake-Robin highest). Other-book contamination is already J-6446 / F-7663. essay_sections flag left as it is.
+- **2026-12-24** (F-7663): J-5761 essay source-label read done: labels do not stop other books' facts being told without their book in chaptered essays (F-7663: 27 of 33 chapters with other-book notes held only those; 9 of 33 name a source). Fix queued as J-6446. Flag stays on. No essay_lesson prompt over budget on :11441.
+
+- **2026-12-24** (F-7648): J-5652 closed: grouped essay grading read on 3 essays. D-1302 defeater not fired (F-7648): 12 of ~113 book chapters needed 2+ groups, pooled score 0.79 vs 0.80 single-group. essay_groups stays on. A large book's grading takes about 67 min.
 - **2026-12-15** (F-7290): J-6201 (D-1545, D-1556, F-7290): the bare Entity name line is out of the Subconscious T2 (both branches) and Active imagination user prompts, role phrase kept. Commit 65d40728 on jobrun/J-6201, awaiting the run's merge step; takes effect at next boot. Post-boot hand read of the ruling defeaters is J-6238.
 
 - **2026-12-15** (F-7263): J-6164 (Claude, lab): Active imagination replayed on the live hot-lane model. Removing the bare Entity line changed nothing measured (first person 180/180, name 0/180, both arms; F-7263). Founder choice open as D-1556, beside D-1545 for T2. No code changed.

@@ -25,6 +25,12 @@ def main() -> None:
     print(json.dumps(st, indent=1))
     night = path.parent / "curiosity_prefire_night"
     print("saved and not yet judged (waiting for a sleep): %d" % len(list(night.glob("*.wait.json"))))
+    ahead = len(list((path.parent / "commitment_night").glob("*.wait.json")))
+    if ahead and any(night.glob("*.wait.json")):
+        from core import flow_switch
+        print("drain blocked by the commitment queue (%d waiting)%s" % (
+            ahead, ", but switch prefire_turn gives it a turn every %d verdicts" % cp.TURN_EVERY
+            if flow_switch.on("prefire_turn") else "; switch prefire_turn is off in this shell"))
     if not st.get("rows"):
         return
     print("\nPer material format (read these, not the pooled figures above):")

@@ -15,6 +15,7 @@ method; general activity memory only (one thought per drill, not per sum).
 from __future__ import annotations
 import json
 import math
+import os
 import random
 import re
 import time
@@ -57,6 +58,7 @@ HINT_AUTHORED_MAX_LEVEL = 40  # 17->40, 2026-12-09: levels 18-40 checked and cop
 # teacher promotes: steady high accuracy, not flawless-in-a-row (one careless slip no longer erases everything).
 ADVANCE_ACCURACY   = 0.95   # advance when accuracy over the window reaches 95%
 ADVANCE_WINDOW     = 40     # rolling window of recent attempts the accuracy is measured over (~one school day)
+FAST_STREAK        = 10     # D-1689: correct in a row from the start of a level that moves him up (flag-gated)
 
 
 def _load() -> dict:
@@ -391,14 +393,15 @@ def grade(response: str, true_answer: int) -> bool:
 def record(level: int, correct: bool, persistent: bool | None = None) -> dict:
     """Accuracy gate (Travis 2026-06-23): advance when he sustains ADVANCE_ACCURACY over the last
     ADVANCE_WINDOW attempts — a real teacher's promotion (steady high accuracy), not 100-flawless-in-a-row.
+    D-1689 (J-6661): with NASCENCE_MATH_FAST_PATH on, a level with no miss yet is also left after FAST_STREAK in a row.
     The window clears on level-up so each level is earned fresh; a single slip no longer erases his progress."""
     d = _load()
     w = d.get("window", [])
     w.append(1 if correct else 0)
     d["window"] = w[-ADVANCE_WINDOW:]
     _advanced = False
-    if (len(d["window"]) >= ADVANCE_WINDOW
-            and sum(d["window"]) / len(d["window"]) >= ADVANCE_ACCURACY
+    _steady = len(d["window"]) >= ADVANCE_WINDOW and sum(d["window"]) / len(d["window"]) >= ADVANCE_ACCURACY
+    if ((_steady or _fast_path(d["window"]))
             and level < MAX_LEVEL and not _waydown().holds(d, level + 1)):
         d["level"] = level + 1
         d["window"] = []                               # earn the next level fresh
@@ -408,6 +411,14 @@ def record(level: int, correct: bool, persistent: bool | None = None) -> dict:
     _waydown().after_record(d, level, correct, persistent, _advanced, _LOG)   # D-1491, default off (NASCENCE_MATH_WAYDOWN)
     _save(d)
     return d
+
+
+def _fast_path(window: list) -> bool:
+    """D-1689: the window clears on every level change, so all-correct means no miss yet at this level. After a first
+    miss the miss stays in the window and only the 95-percent-over-40 rule applies. OFF unless NASCENCE_MATH_FAST_PATH."""
+    if os.environ.get("NASCENCE_MATH_FAST_PATH", "").strip().lower() not in ("1", "true", "on", "yes"):
+        return False
+    return len(window) >= FAST_STREAK and all(window)
 
 
 def _waydown():

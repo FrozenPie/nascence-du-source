@@ -17,6 +17,9 @@ except Exception:
 assert Path(core.__file__).resolve().is_relative_to(TREE), core.__file__
 from core import model_client, telemetry, speech_timing_shadow  # noqa: E402
 assert Path(model_client.__file__).resolve().is_relative_to(TREE)
+model_client._HOT_SELF_CHECKED = True   # J-6586: no self-check of the live hot lane (:11433) from a test
+import os  # noqa: E402
+os.environ["NASCENCE_HOT_LLAMA"] = "0"   # the stubbed replies below are ollama-shaped
 sys.path.insert(0, str(TREE / "scripts"))
 import prefill_share_report as rep  # noqa: E402
 

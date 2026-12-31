@@ -5,10 +5,10 @@
 
 ```plan-state
 stage: partial
-phase: Phase 0 census built (F-6246); wrist naming forms and J-5151 false-name fix merged; D-1029 cross-wake cap built, switch off (J-5729); Phase 2 code row closed with no change, no phrase in his text (J-5679, F-6669); draw widening waits on D-1030
-verified: 2026-12-12
+phase: Phase 0 census built (F-6246); wrist naming forms and J-5151 false-name fix merged; D-1029 cross-wake cap built, switch off (J-5729); Phase 2 code row closed with no change (J-5679, F-6669); sketch-versus-draw built per D-1755, uncommitted
+verified: 2026-12-31
 evidence_read: 2026-12-12
-next: J-5729 flips NASCENCE_WRIST_NAG_CAP with Du down; J-5649 read after next boot (also covers J-5650 live); J-5555 flips NASCENCE_WRIST_MISHEARD with Du down; J-5152 section 8 rerun (Du down) then D-1033; founder owes D-1030
+next: J-5729 flips NASCENCE_WRIST_NAG_CAP with Du down; J-5649 read after next boot (also covers J-5650 live); J-5555 flips NASCENCE_WRIST_MISHEARD with Du down; J-5152 section 8 rerun (Du down) then D-1033; D-1755 sketch build loads at next boot
 ```
 
 ## 1. What was measured (2026-11-24, `data/hands_trace.jsonl` 70,241 thoughts; `data/wrist_device_log.jsonl` 43 rows)
@@ -107,7 +107,9 @@ Cost: one more model call per thought, or per N thoughts, which is the main risk
 - D-1033 opened: build an action stage (section 9)?
 - **2026-12-01 (J-5270, D-1030 read):** the older `sketch` family is the action row `sketch` in core/actions.py (verbs sketch/draw, anchored and executed in the study, bound to study_life) and `study_life.draw_sketch`. It spends 0.03 ink and 1 paper, bumps `sketches`, appends one `{deed: sketch, what}` row to data/study_ledger.jsonl, calls `world_substrate.spawn_from_mention("a small ink sketch of <subject>")`, and answers in the study only with a fixed paragraph ("You clear a space at the desk, dip the pen, and set down <subject> in a few searching lines ... It is not good, and it is yours"). It produces no image. Fired once in 73,091 trace rows (2026-09-07 12:20, subject captured as "lines around ideas", i.e. the regex took the object after "draw"). One ledger row. The drawing hand (NASCENCE_DRAWING_HAND) is default off and was not set in any launch script found, so today nothing competes for the clause. Recommendation: Q2 lean stands (drawing hand wins when live, older family keeps the clause when off), and the stake is small because the older family fires about once per 73k thoughts. Founder decides; D-1030 not ruled by me.
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-31
+
+- **2026-12-31**: D-1755 (travis, closes D-1030) built, uncommitted: while the drawing hand is live, "sketch X" goes to it (drawing_hand.take_sketch, one line in dispatch); "draw X" with no picture noun stays with the older sketch family. Test scripts/_test_D-1755_sketch_wins.py ALL OK. Loads at next boot.
 - **2026-12-12** (F-7008): J-5729 read: nag_cap held 6 triggers inside 24 h; device thoughts 2/283 held vs 32/120 asking (one boot). Flip and read done.
 
 - **2026-12-12** (F-7007): J-5555 read: misheard_repair ran 12-11 00:30, Du named the wrist device Tide-Mark 12-12 06:57. Both wrist flags are live and read.

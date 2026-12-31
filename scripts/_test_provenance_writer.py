@@ -76,6 +76,11 @@ with lab_env.isolate(db="empty"):
     flow_switch.on = lambda n: n in ("source_record", "label_seed", "label_recall")
     model_client.aiohttp.ClientSession = Session
     tmp = Path(tempfile.mkdtemp())
+    # J-6587 (F-7837): the test fence refused these live-file writes; each store now points at a temp path.
+    import importlib as _il
+    for _mn, _an in (("core.telemetry", "_CALLS"), ("core.telemetry", "_LAT"), ("core.telemetry", "_STATIONS"), ("core.arousal", "_LOG"), ("core.geometry_census", "_LOG"), ("core.provisions", "_F"), ("core.provisions", "_LOG"), ("core.sky_shadow", "_LOG"), ("core.world_objects", "_OBJECTS_F"), ("core.world_substrate", "_SUBSTRATE_F"), ("core.locomotion", "_POS_F")):
+        _mo = _il.import_module(_mn)
+        setattr(_mo, _an, type(getattr(_mo, _an))(tmp / Path(str(getattr(_mo, _an))).name))
 
     # failover: :11439 is down, the second server answers and is the one recorded
     Session.body = {"model": "falcon3:7b", "message": {"content": json.dumps({"letter": LETTER, "echo": HUMAN})}}

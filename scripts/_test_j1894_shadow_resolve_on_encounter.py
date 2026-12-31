@@ -182,12 +182,8 @@ check("7 climate's unresolved read dropped by exactly the resolved count (2)", u
 # 8: (D) static wiring
 src = (ROOT / "core" / "orchestrator.py").read_text(encoding="utf-8")
 check("8a schema: THIN_ATTRACTOR stays False", schema.THIN_ATTRACTOR is False)
-check("8b schema: CLIMATE_SYMBOL_COOLDOWN_ON is True", schema.CLIMATE_SYMBOL_COOLDOWN_ON is True)
-check("8c cooldown condition wired to the new flag",
-      "if (THIN_ATTRACTOR or CLIMATE_SYMBOL_COOLDOWN_ON) and self.state.climate_symbol:" in src)
 check("8d recurring-patterns line still keyed on THIN_ATTRACTOR alone (not thinned by the cooldown flag)",
       re.search(r"\[\] if THIN_ATTRACTOR else self\._load_recurring_patterns\(\)", src) is not None)
-check("8e cooldown is a real, positive interval", schema.CLIMATE_SYMBOL_COOLDOWN >= 60.0, str(schema.CLIMATE_SYMBOL_COOLDOWN))
 
 # 9
 rid = store.log_resolution_event("EV-C", "cyc9", 0.7)

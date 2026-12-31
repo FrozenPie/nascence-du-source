@@ -23,14 +23,16 @@ all opened by this draft, all OPEN.
 ```plan-state
 stage: shadow
 phase: Phase 1 night-mind BUILT and ON (core/night_mind.py, NIGHT_MIND_ENABLED=True, J-2065; 7-sleep read passed D-0399 with zero holds, F-3058); Phase 2 dormant layer BUILT (core/night_dormant.py, J-2018) and ON from the 2026-10-18 19:06 boot (J-2410, Travis go); wake-on-message LIVE (D-0407, F-3045); sleep sweeps moved off-loop/off-process (J-2142, J-2381, J-2384, J-2403, J-2404)
-verified: 2026-12-12
-evidence_read: 2026-12-08
+verified: 2026-12-29
+evidence_read: 2026-12-26
 gate: V5 offline test: top first-word share at most 40 pct and quiet/silence/dust at most 25 pct (D-1303, F-6577)
-next: Fix the polarity wording, add same-topic hard negatives, re-run 4a; founder answers section 6 questions 6 to 8 before 4b
+next: D-1695 ruled reword V5; the reworded V5 failed the image limb (J-6690, F-8089), so its defeater is met: stop tuning the night prompt, live stays V4. Night pair reading: fix polarity wording, add hard negatives, re-run 4a (J-6113); founder answers section 6 questions 6 to 8 before 4b
 history: docs/plan_history/sleep_as_a_mode.md
 ```
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-29
+
+- **2026-12-29** (F-8089): J-6690 (12-29): reworded V5 failed the image limb of the offline gate (first word 27.4 pass, quiet/silence/dust 28.6 fail); D-1695 defeater met, night prompt tuning stops, live stays V4. Same run: V4 scored 83.3/35.7 on today's hot lane (16.7 images originally).
 - **2026-12-12**: J-6058: phase 4b built on branch jobrun/w7-night-and-stand (8da12121), record only, NASCENCE_NIGHT_PAIR_READ off; flip waits for the polarity re-test and Travis (no waking night seed while on)
 
 - **2026-12-11** (F-6904): Phase 4a run (J-5909, F-6904): bears-or-not is usable, polarity and confidence are not; 850 pairs an hour; link count corrected to 916

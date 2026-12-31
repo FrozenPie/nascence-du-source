@@ -147,11 +147,15 @@ def _fmt(sources: list) -> str:
 
 
 def _coverage_line(sources: list, shown: list, wid: str, stream: str) -> str:
-    """Honest counts for the author: how many entries exist, how many days they cover, how many are shown."""
+    """Honest counts for the author: how many entries exist, which days they cover, how many are shown."""
     n, k = len(sources), len(shown)
-    n_days = len({datetime.fromtimestamp(x[1]).date() for x in sources})
+    days = sorted({datetime.fromtimestamp(x[1]).date() for x in sources})
+    n_days = len(days)
+    # J-6421 / F-7610: with a bare count the author once said a day it had been given had no entry. Same
+    # day labels as the entry lines (_fmt).
+    named = ", ".join(d.strftime("%a %b %d") for d in days)
     what = "day-entries" if stream == "did" else "observations"
-    line = f"This week has {n} {what}, on {n_days} of its 7 days."
+    line = f"This week has {n} {what}, on {n_days} of its 7 days: {named}."
     if k < n:
         line += f" These {k} are spread across those days (longest of each day), not all {n}."
     if n_days < 7:

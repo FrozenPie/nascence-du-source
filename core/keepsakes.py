@@ -63,6 +63,78 @@ _GIVEN_RE = re.compile(
     r"a gift of)\b[\s:,]*(?:the|this|that|a|an)?\s*([a-z][a-z' \-]{2,40})", re.I)
 _MAX_RENDER = 10
 
+# J-6458 (F-7685): the name of a kept or given thing is not cut at 40 characters any more ("a piece of the broken glass
+# or turn my at"). The capture runs to the end of its run of words and the name ends where its clause ends
+# (_clause_end). OFF switch `keepsake_name_whole_off` (core/flow_switch.py): ON brings the 40-character capture back.
+_RUN = r"([a-z][a-z' \-]{2,})"
+_KEEP_RE_WHOLE = re.compile(
+    r"\b(?:keep|pocket|take home|bring home|take back|bring back|hold on to|collect)\b[\s:,]*"
+    r"(?:the|this|that|it[,.]?\s*the)?\s*" + _RUN, re.I)
+_GIVEN_RE_WHOLE = re.compile(
+    r"\b(?:gives?|gave|hands?|handed|passes?|sends?|sent|leaves?|left)\s+(?:you|him)\b[\s:,]*"
+    r"(?:the|this|that|a|an)?\s*" + _RUN +
+    r"|\b(?:enclosed (?:with|in) (?:the|this) letter is|tucked into the letter is|folded inside is|"
+    r"a gift of)\b[\s:,]*(?:the|this|that|a|an)?\s*" + _RUN, re.I)
+# A word that opens a new clause: the name ends before it. Prepositions (of, from, near, for, in) stay in the name.
+_CLAUSE_OPEN = {"before", "after", "when", "while", "where", "because", "until", "unless", "since", "though",
+                "although", "as", "so", "that", "which", "who", "whose", "if", "whether", "than", "instead", "rather",
+                "but", "yet", "then", "to", "i", "i'm", "i've", "i'll", "i'd", "is", "are", "was", "were", "has", "have",
+                "had", "will", "would", "could", "must", "should", "may", "might", "does", "did", "not"}
+_BEFORE_THAT = {"of", "from", "in", "on", "near", "by", "at", "with", "for", "under", "beside", "behind", "off"}
+# "and" / "or" end the name only when a doing follows ("or turn my attention"), not a second thing ("and weed").
+# A verb missing from this list leaves the name longer, never shorter.
+_AFTER_JOIN = {"turn", "let", "leave", "write", "bring", "feel", "stay", "simply", "stand", "bend", "go", "take",
+               "walk", "hold", "keep", "carry", "wait", "just", "then", "still", "not", "i", "it", "put", "lay", "sit",
+               "read", "open", "close", "make", "find", "follow", "listen", "think", "wonder", "ask", "decide",
+               "choose", "try", "begin", "stop", "continue", "climb", "come", "get", "tell", "give", "drop", "throw",
+               "remember", "forget", "ignore", "trust", "see"}
+
+
+def _clause_end(run: str) -> str:
+    """The thing's name out of the run of words after the verb: everything up to where the next clause opens. No
+    length limit. Nothing inside the clause is dropped."""
+    words = (run or "").split()
+    for i in range(1, len(words)):
+        w = words[i].lower()
+        if w in _CLAUSE_OPEN and not (w == "that" and words[i - 1].lower() in _BEFORE_THAT):   # "from that wet scrape"
+            return " ".join(words[:i])
+        if w in ("and", "or") and (i + 1 >= len(words) or words[i + 1].lower() in _AFTER_JOIN):
+            return " ".join(words[:i])
+    return " ".join(words)
+
+
+def _whole_name() -> bool:
+    """True unless the OFF switch `keepsake_name_whole_off` is set. Any failure means whole names."""
+    try:
+        from core import flow_switch
+        return not flow_switch.on("keepsake_name_whole_off")
+    except Exception:
+        return True
+
+
+def _keep_match(txt: str):
+    """(match, name) for the first keep verb that is not under an open choice (D-1629), or (None, "")."""
+    whole = _whole_name()
+    rx = _KEEP_RE_WHOLE if whole else _KEEP_RE
+    m = next((x for x in rx.finditer(txt) if not _undecided(txt, x.start())), None)
+    if not m:
+        return None, ""
+    run = m.group(1).strip()
+    return m, (_clause_end(run) if whole else run)
+
+
+def _given_match(txt: str):
+    whole = _whole_name()
+    m = (_GIVEN_RE_WHOLE if whole else _GIVEN_RE).search(txt)
+    if not m:
+        return None, ""
+    run = (m.group(1) or m.group(2) or "").strip()
+    return m, (_clause_end(run) if whole else run)
+
+# D-1629: "I must decide if I will pocket it" is not keeping it. A keep verb that stands after an open choice in its own
+# sentence ("decide / choose whether|if", or "decide: ... or") does not latch. A choice named AFTER the verb does not stop it.
+_UNDECIDED = re.compile(r"\b(?:decide|deciding|choose|choosing)\b(?:\s+now)?(?:\s+(?:whether|if)\b|\s*(?P<colon>:))[^;]*$", re.I)
+
 # FALSE-POSITIVE GUARD (2026-07-03, found live): "keep" is far more often an IDIOM than an object verb —
 # "keep returning to the idea", "keep going", "I keep this in mind". Reject when the object is a gerund
 # (keep + -ing) or an abstraction. Only concrete, world-shaped things go on the mantel.
@@ -125,6 +197,10 @@ def _is_world_shaped(item: str) -> bool:
         return True
     # the regex capture is capped at 40 chars and can cut the LAST word mid-way ("chalky shel"):
     # accept a truncated final token that is an unambiguous prefix of a world-shaped noun.
+    # J-6577: only for that old capture (switch keepsake_name_whole_off). Whole names have no cut word, and the
+    # prefix test then only passes things like "rose" as rosemary (0 of 56 trace keeps depended on it).
+    if _whole_name():
+        return False
     last = words[-1] if words else ""
     return len(last) >= 4 and any(w.startswith(last) for w in _WORLD_SHAPED)
 
@@ -202,6 +278,18 @@ def _deed_sentence(txt: str, at: int) -> str:
         return txt[(start + 1 if start != -1 else 0):(min(ends) + 1 if ends else len(txt))].strip()
     except Exception:
         return (txt or "").strip()
+
+
+def _undecided(txt: str, at: int) -> bool:
+    """Is the keep verb at `at` part of a choice I have not made yet?"""
+    sentence = _deed_sentence(txt, at)
+    start = txt.find(sentence)
+    while start != -1 and start + len(sentence) <= at:
+        start = txt.find(sentence, start + 1)
+    if start == -1:
+        return False
+    m = _UNDECIDED.search(sentence[:at - start])
+    return bool(m and (not m.group("colon") or re.search(r"\bor\b", sentence, re.I)))
 
 
 def _record_keep(item: str, line: str, place: str, deed: str) -> None:
@@ -336,10 +424,9 @@ def given_act(thought: str, intention: str = "", given_by: str = "") -> str | No
     letter's enclosure hook can pass "the letter from Travis" directly); when omitted, the record still
     stands honestly as given-but-unattributed. Returns the line, or None (no given-intent detected)."""
     txt = f"{thought or ''} {intention or ''}"
-    m = _GIVEN_RE.search(txt)
+    m, item = _given_match(txt)                       # J-6458: the name whole, to the end of its clause
     if not m:
         return None
-    item = (m.group(1) or m.group(2) or "").strip()
     if not item or not _is_object(item):
         return None
     weather, season = "", ""
@@ -356,8 +443,7 @@ def keep_act(thought: str, intention: str = "") -> str | None:
     """Latch: a keep-verb in his thought/intention → keep the named object. Falls back to the shore's
     last washed-up find if his phrasing names no object. Returns the line, or None (no keep intent)."""
     txt = f"{thought or ''} {intention or ''}"
-    m = _KEEP_RE.search(txt)
-    item = m.group(1).strip() if m else ""
+    m, item = _keep_match(txt)                        # D-1629; J-6458: the name whole, to the end of its clause
     # belt-and-braces: the "from Y-ing" idiom can run past the capture's 40-char cap before reaching
     # the gerund ("keep all these disparate threads from unraveli[ng]" truncates right at the edge) —
     # check a wider window of the ORIGINAL text too, not just the (possibly truncated) capture.

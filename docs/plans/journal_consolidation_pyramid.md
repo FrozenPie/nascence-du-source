@@ -9,9 +9,9 @@
 stage: partial
 phase: P1 week roll-up live; hard-grounding shadow read n=29 RED on mean only, 0 genuine inventions (F-5077, D-0839)
 verified: 2026-12-12
-evidence_read: 2026-12-08
+evidence_read: 2026-12-26
 gate: data/journal_grounding_shadow.jsonl >= 20 rows MET (n=29); promotion awaits D-0839
-next: J-5655: founder flips week_all_entries, then read the first whole-week page; J-5264 re-reads at 50 rows, splitting rows with and without source_labels. Moon rung is on and its first read (J-5365) is done.
+next: J-5264 re-reads hard grounding at 50 numeric rows (now 37, mean 0.700, 0 genuine, F-7950; D-0839 defeater not met). J-5655: founder flips week_all_entries, then read the first whole-week page. Moon rung is on, first read done (J-5365).
 cluster: 2
 ```
 

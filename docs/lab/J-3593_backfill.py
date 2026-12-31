@@ -12,7 +12,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import core  # noqa: F401  (before lab_env)
 sys.path.insert(0, "C:/Users/USER/.claude/skills/job-queue")
 from lab_env import isolate
-from core import social_cognition_shadow as S, judge_panel as jp
+from core import social_cognition_shadow as S, judge_panel as jp, dreamer_engine as de
 import build_voice_set as B
 
 ap = argparse.ArgumentParser()
@@ -64,16 +64,16 @@ print("remaining this run:", len(todo))
 
 
 async def main():
-    jp.JUDGE_1 = "http://127.0.0.1:11439"
+    jp.JUDGE_1 = de.judge1_url()   # D-1463: the judge-1 seat (:11442 while gemma serves it, else :11439)
     jp.JUDGE_2 = "http://127.0.0.1:11440"
     jp.TIEBREAK = "http://127.0.0.1:11442"
     t0 = time.monotonic()
+    started = time.time()
     n = ok = 0
     for t in todo:
-        sys.path.insert(0, str(ROOT / "docs/reviews/overnight_2026-12-18"))
-        from night_stop import should_stop   # J-5107 overnight: stop file / 07:30
-        if should_stop():
-            print("night stop"); break
+        stop = ROOT / "data/night/STOP"   # only a stop file touched after this run began (12-19 left an old one behind)
+        if stop.exists() and stop.stat().st_mtime > started:
+            print("stop file"); break
         if a.budget_s and time.monotonic() - t0 > a.budget_s:
             print("budget stop"); break
         n += 1
@@ -81,7 +81,7 @@ async def main():
                                  "tracks", context=f"J3593:{t['cycle_id'][:8]}", cycle_id=t["cycle_id"], node="voice")
         row = {"ts": round(time.time(), 1), "cycle_id": t["cycle_id"], "human_ts": t["ts"], "backfill": True,
                "prompt_v": S.PROMPT_V, "kind": S.classify_kind(t["human"]), "src": t["src"],
-               "tracks_intent": d.get("verdict"), "how": d.get("how"), "v1": d.get("v1"), "v2": d.get("v2"),
+               "tracks_intent": d.get("verdict"), "judge1": de.judge1_model(), "how": d.get("how"), "v1": d.get("v1"), "v2": d.get("v2"),
                "err1": d.get("err1"), "err2": d.get("err2")}
         if d.get("verdict") is not None:
             ok += 1

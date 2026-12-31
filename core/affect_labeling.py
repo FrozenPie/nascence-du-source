@@ -129,7 +129,9 @@ _dwell_sits_stored: set = set()   # sit ids already recorded: at most one naming
 
 def would_store_dwell(thought: str, naming: str, sit_ts, log_path: Path | None = None) -> dict | None:
     """Log my own sentence holding `naming`, verbatim. Returns the row, or None (switch off, sit already recorded,
-    or `naming` is not my own words: the release judge quotes it, and a reworded quote is never stored as mine)."""
+    `naming` is not my own words: the release judge quotes it, and a reworded quote is never stored as mine; or
+    detect() finds no feeling dimension in it, D-1676: a release sentence that names no feeling is not a naming, and
+    it does not use up the sit)."""
     if not AFFECT_LABEL_DWELL_WOULD_STORE or sit_ts in _dwell_sits_stored:
         return None
     t = thought or ""
@@ -137,7 +139,9 @@ def would_store_dwell(thought: str, naming: str, sit_ts, log_path: Path | None =
     if not n or n.lower() not in t.lower():
         return None
     hit = detect(n)
-    row = {"ts": time.time(), "dimension": hit[0] if hit else None, "fragment_text": _own_sentence(t, n),
+    if not hit:
+        return None
+    row = {"ts": time.time(), "dimension": hit[0], "fragment_text": _own_sentence(t, n),
            "phrase": n[:60], "dedupe": "would_store", "review_label": None, "source": "dwell"}
     if log_path is None:
         from core import profile

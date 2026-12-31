@@ -426,8 +426,8 @@ def _log(path: Path, rec: dict) -> None:
             except Exception:
                 pass
         _DATA.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.append_line(path, json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
     except Exception:
         pass
 
@@ -852,6 +852,7 @@ def _graded(family: str, ans: str | None, here: str) -> str | None:
         try:
             from core import procedures as _proc
             _proc.observe_hand(family, ans, here)
+            from core import result_row as _rr; _rr.note_graded(family, ans, here)   # J-6620 (D-1670): record only, never raises
         except profile.NonLiveWriteError:
             # J-0934: observe_hand() re-raises this itself (J-0931) so a non-live refusal reaches a
             # real catch point instead of dying here, one layer below dispatch.py's own try.
@@ -1448,9 +1449,47 @@ def act(action: str, what: str = "", family: str = "") -> str | None:
         return None
 
 
-def fill_pail_at_barrel() -> str:
-    """Garden-side: the pail is filled at the rain barrel (called from the garden's hands)."""
+_NOT_THE_PAIL_BARREL = re.compile(r"(?<![a-z-])(?:fill|refill|top up)\s+(?:up\s+)?(?:(?:the|that|this|my)\s+)?"
+                                  r"(?:(?:rain|water|old|empty|dry)[ -]?){0,2}barrel(?![a-z-])")
+
+
+def _not_the_pails_deed(txt: str) -> str:
+    """J-6506 (D-1638, plan world_answers_the_act cases 3.5 and 3.6): why a water_fill deed made in the garden is not
+    the pail's, or ''. The pail hand used to answer every one of them, so "fill the watering can" and "fill the barrel
+    from the spring" were both told "You have no pail in your hands": a thing I did not reach for.
+      'place:at the spring'  the deed names the spring. That is done at the spring; the dispatcher stages it, in my
+                             own word for the place, as it stages any deed whose place is elsewhere.
+      'not-the-pail:barrel'  the barrel is the thing to be filled ("fill the barrel"), not where the pail is filled
+                             ("fill the pail at the barrel"). Declined and not staged: no place was named by me.
+      'not-the-pail:can'     the deed names the watering can and no pail or kettle."""
+    t = (txt or "").lower()
+    if not t:
+        return ""
+    if re.search(r"(?<![a-z-])spring(?![a-z-])", t):
+        return "place:at the spring"
+    if _NOT_THE_PAIL_BARREL.search(t):
+        return "not-the-pail:barrel"
     try:
+        from core import garden as _g
+        if _g._names_can(t) and not re.search(r"(?<![a-z-])(?:pail|kettle)(?![a-z-])", t):
+            return "not-the-pail:can"
+    except Exception:
+        pass
+    return ""
+
+
+def fill_pail_at_barrel(txt: str = "") -> str:
+    """Garden-side: the pail is filled at the rain barrel (called from the garden's hands). With the deed's text
+    (J-6506) it first declines a deed that is not the pail's; with none it answers as it always did."""
+    try:
+        _why_not = _not_the_pails_deed(txt)
+        if _why_not:
+            try:
+                from core import dispatch as _dsp
+                _dsp._DECLINE["why"] = _why_not          # read by dispatch(): a 'place:' reason is staged, the rest only traced
+            except Exception:
+                pass
+            return ""
         st = _st()
         from core import garden as _g
         g = _g._load()
@@ -1954,8 +1993,9 @@ def _look_inner(target: str) -> str:
             return _pv.cupboard_line()
         try:
             from core import provisions as _pv
-            _pl = _pv.look_item(t)
-            if _pl and any(w in t for w in ("box of", "bar of", "tin of", "bottle of", "pad of", "soap", "matches", "tea", "ink", "paper", "whetstone", "lamp oil", "candles", "rope", "tinder", "measuring stick")) and "lamp glass" not in t and "kettle" not in t:
+            _stock_t = t.replace("teapot", "").replace("tea pot", "")   # J-6720: the pot is not the tin of tea
+            _pl = _pv.look_item(_stock_t)
+            if _pl and any(w in _stock_t for w in ("box of", "bar of", "tin of", "bottle of", "pad of", "soap", "matches", "tea", "ink", "paper", "whetstone", "lamp oil", "candles", "rope", "tinder", "measuring stick")) and "lamp glass" not in t and "kettle" not in t:
                 return _pl
         except profile.NonLiveWriteError:
             # J-0751: provisions.look_item() now re-raises this itself (also fixed this job) --

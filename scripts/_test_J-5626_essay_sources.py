@@ -50,4 +50,14 @@ assert "FROM OTHER BOOKS" in outline[1] and "FROM OTHER BOOKS" in outline[0]
 assert "FROM OTHER BOOKS" not in first[1] and "FROM OTHER BOOKS" not in first[0]
 assert last[1].count("Antares") == 1 and "not from 'Time and Tide'" in last[0]
 assert not any("FROM OTHER BOOKS" in s + u for s, u in run("- a\n- b"))   # no block, no new words
+# J-6570: a 50-character match tag is written as the whole title; the stored line is not changed
+cut = "[My study note: 'N' \u00b7 on '%s' \u00b7 subject: s] body"
+full = "The Revelation Explained An Exposition Text by Text"
+es._file_books = lambda: {("x", "y"): full}
+assert es.whole_heads([cut % full[:50]]) == [cut % full] and es.whole_heads([cut % "Pond Life"]) == [cut % "Pond Life"]
+_, other = es.split_by_source("Time and Tide", [cut % full[:50]], ["a"], ["a"])
+assert other == ["- [from %r] " % full + cut % full[:50]], other
+two = ["A Very Long Common Book Title Shared By Volume One", "A Very Long Common Book Title Shared By Volume Two"]
+assert es.whole_title("A Very Long Common Book Title Shared By", two) == "A Very Long Common Book Title Shared By"
+assert es.whole_title("Physics", ["Physics Of The Air"]) == "Physics"
 print("PASS J-5626")

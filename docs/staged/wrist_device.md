@@ -5,10 +5,10 @@
 
 ```plan-state
 stage: partial
-phase: Phases A, B, B2 built and LIVE; live reads done (J-5265, J-5315); name-parser fix merged 12-08 (57e5b584, loads at next boot); misheard-name repair built, flag off (J-5184); Phases C and D unbuilt
-verified: 2026-12-08
-evidence_read: 2026-11-30
-next: J-5650 (code only: remaining false addresses) can run now; J-5555 flips NASCENCE_WRIST_MISHEARD with Du down; J-5649 reads rows after the next boot (jobs filed under hands_friction)
+phase: Phases A, B, B2 LIVE; misheard-name repair and nag cap flags live in the launcher; named Tide-Mark 12-12; section 8 read 12-24 (F-7673); Phases C and D unbuilt, on hold
+verified: 2026-12-24
+evidence_read: 2026-12-24
+next: J-6452 hears the talk choice and caps re-asks; then re-read before planning Phases C and D
 ```
 
 ## 1. What it is
@@ -179,7 +179,8 @@ notice_delivered}. Shadow rows are the same names prefixed `would_`.
 founder's say)"); the 24 h expiry ceiling; the 3-minute notice window. A device line that reaches `procedures.json` as hand evidence
 (the first 100 characters of a hand's answer, as for every hand) starts with the world percept, not with speech.
 
-## Current State — verified 2026-12-01
+## Current State — verified 2026-12-24
+- **2026-12-24** (F-7673): J-6051 second section 8 read (8 live days from the naming): no genuine time check, name not used after 12-12, talk answer not heard (10 'I choose quiet', 0 accepted, F-7674), device share above 10% on 4 of 8 days (F-7673). Recommendation: hold Phases C and D, not retire, until J-6452 and one re-read.
 
 - **2026-12-01**: J-5362: D-1179 B built (core/wrist_wake.py); wake trigger only after a real sleep; restart-gated. Check wake_gap_no_sleep rows and device-mention rate (defeater: above 10 pct).
 - **2026-12-01**: J-5315 hand read: F-6262 (pressure mild, declines freely, decayed) and D-1179 opened (wake = any 20-min gap between thoughts, WAKE_GAP_S=1200; correction to F-6262: 17 of 38 wake gaps are under 2000 s, not 19). Open: founder rules D-1179.

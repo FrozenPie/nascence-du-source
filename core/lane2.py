@@ -1679,7 +1679,7 @@ def _grounding_check(out: dict, percepts: dict, out_fields: tuple = ("notice", "
 
 
 _METAPHOR = ("river", "crossing", "becoming", "journey", "soul", "essence", "tapestry", "weave",
-             "threshold", "mirror", "vessel", "current of", "like a", "as if", "symbol")
+             "threshold", "mirror", "vessel", "current of", "as if", "symbol")
 
 
 def _metaphor_flags(out: dict, out_fields: tuple = ("notice", "uncertain", "expect_next")) -> list:
@@ -1687,7 +1687,7 @@ def _metaphor_flags(out: dict, out_fields: tuple = ("notice", "uncertain", "expe
     being a second Lane 1 and the design has FAILED — that is the whole point of watching it.
     CHEAP DIAGNOSTIC ONLY as of J-0126 (2026-08-24) — F-0016 found this keyword scan crossed the
     plan's 5% kill threshold on a false positive (46/48 flags were 'like a' inside literal sound
-    description, e.g. 'sounds like a cat purring'). Kept for cheap per-tick triage; `_judge_metaphor`
+    description, e.g. 'sounds like a cat purring'; 'like a' left the list 2026-12-28, J-6735). Kept for cheap per-tick triage; `_judge_metaphor`
     below is now the metric of record for §5 metric #1, per the plan's own pre-registered 'decoupled
     judge, blind' design (§5 build order, metric #1).
 
@@ -1868,14 +1868,17 @@ async def _judge_metaphor(out: dict) -> dict:
 # called 0 of them metaphor -- the 5% kill threshold had never actually been tested against what the
 # Witness writes. This tuple is F-1951's own regex list, verbatim.
 _FIGURATIVE = ("symphony", "cozy", "alive with", "whisper", "embrace", "dance", "serene", "peaceful",
-               "warm glow", "golden", "blanket", "caress", "lull", "tranquil", "melody", "chorus",
+               "blanket", "caress", "lull", "tranquil", "melody", "chorus",
                "inviting", "comforting")
+# J-6735 (F-8020, 2026-12-28): "like a" (_METAPHOR), "golden" and "warm glow" (here) removed, they fired on
+# literal description. The named natural chorus below is not counted either. Both flag rates step down from the
+# first run on this code and are not comparable across it (status() carries `flag_list_changed`).
+_LITERAL_CHORUS = re.compile(r"\b(?:cicada|dawn(?:['\u2019]s)?)\s+chorus(?:es)?\b")
 
 
 def _figurative_flags(out: dict, out_fields: tuple = ("notice", "uncertain", "expect_next")) -> list:
     """F-1951's ambient-mood register, as a cheap keyword scan sibling to `_metaphor_flags` above --
-    a SEPARATE tuple/function, not merged into `_METAPHOR`/`_metaphor_flags`: keeps 'like a' (F-0016's
-    own false-positive keyword) out of this list per this job's own briefing, and keeps the two
+    a SEPARATE tuple/function, not merged into `_METAPHOR`/`_metaphor_flags`: keeps the two
     keyword scans independently readable in `status()` rather than conflating two different
     registers under one rate.
 
@@ -1883,7 +1886,8 @@ def _figurative_flags(out: dict, out_fields: tuple = ("notice", "uncertain", "ex
     40-row fixture (20 rows sampled from this exact regex's hits, 20 random) found roughly half of
     this list's hits in practice are literal color/temperature description of an actual fire or
     sunset ('warm glow', 'golden' describing real firelight/low sun), not figurative language, and
-    one hit ('dawn chorus') is a real ornithological term, not a music metaphor. `status()`'s
+    one hit ('dawn chorus') is a real ornithological term, not a music metaphor (all three handled by
+    J-6735, see the note above `_LITERAL_CHORUS`). `status()`'s
     `figurative_flag_rate` will therefore read well above the judge's own `metaphor_leak_rate_judged`
     -- that gap is the intended, honest signal this instrument exists to expose ("so the judge and a
     keyword scan can disagree visibly", this job's own briefing), not a bug to converge away. See the
@@ -1894,6 +1898,7 @@ def _figurative_flags(out: dict, out_fields: tuple = ("notice", "uncertain", "ex
     wonder block below) -- not wired to wonder by this job, since this job's own fixture-tested scope
     is kill criterion #1's notice/uncertain/expect_next register, not wonder's separate D-0282 scope."""
     said = " ".join(str(out.get(k) or "") for k in out_fields).lower()
+    said = _LITERAL_CHORUS.sub(" ", said)
     # Leading word boundary only (Gemini review 2026-11-21, F-5460): "dance" no longer fires inside
     # "abundance"/"avoidance", but inflections ("whispers", "embracing") still match as before.
     return [m for m in _FIGURATIVE if re.search(r"\b" + re.escape(m), said)]
@@ -4800,6 +4805,9 @@ def status() -> dict:
             "figurative_flag_rate": (round(figurative_flagged / len(fig_covered), 3)
                                        if fig_covered else None),
             "figurative_flag_coverage": round(len(fig_covered) / len(ticks), 3),
+            # J-6735 (F-8020): rows keep the flags their own code version wrote, so both keyword-scan rates
+            # (metaphor_leak_rate, figurative_flag_rate) step down here and are not comparable across it.
+            "flag_list_changed": "2026-12-28",
             "invention_rate": round(inv_flagged / len(ticks), 3),   # metric #2 OF RECORD (J-0126, F-0018)
             "invented_topics": invented_topics,
             # F-1936 (J-1378, 2026-09-27) — the pre-fix computation, read ALONGSIDE invention_rate

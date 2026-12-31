@@ -5,8 +5,9 @@ After a cycle ends, the same narrow look is taken again with what I carried in t
 self-concept, mood in words, latest thought, a recent dream, the standing question, the memories that came up) and
 written to data/take_reads_state.jsonl with its time and size.
 It is several short looks, not a bigger window (founder ruling, J-5849): every call gets the moment and the
-small core (commitments, self-concept, concern, mood); each memory, the dream and the latest thought go whole into
-exactly one call. The facts of all calls are listed together; no model merges them. NOTHING reads that file back: no prompt, no store,
+small core (commitments, self-concept, mood); the standing question, each memory, the dream and the latest thought go
+whole into exactly one call, and the moment is repeated after the material (J-6536, F-8017: with the question in every
+call and the material last, the look often stated that question, or a memory's, instead of the moment's). The facts of all calls are listed together; no model merges them. NOTHING reads that file back: no prompt, no store,
 no veto, no route. The live take (core/left_lane.dispatch) is not touched.
 
 Switch `take_reads_state` (core/flow_switch.py), OFF by default; off means this module does nothing at all.
@@ -21,6 +22,7 @@ from core import prompt_call_provenance as _pcp   # J-6157: hash-only row per ra
 import asyncio
 import json
 import logging
+import re
 import time
 from pathlib import Path
 
@@ -36,7 +38,7 @@ WINDOW_TOKENS = 8192              # the take hub's window
 _CHARS_PER_TOKEN = 2.5
 REPLY_TOKENS = 800                # reply room; the live take's 220 could cut the JSON off with several memories
 _TEMPLATE_TOKENS = 64             # chat markers around the two messages
-_CORE = ("commitments", "self_concept", "mood", "concern")
+_CORE = ("commitments", "self_concept", "mood")
 _POLL_S = 0.25                    # how often a call in flight looks for a new cycle
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -54,8 +56,9 @@ _SYSTEM_HEAD = (
 )
 _WHO = {
     "human": "A person is speaking to me; THE MOMENT is what they said. I begin literal_ask with 'The speaker'.",
-    "internal": ("THE MOMENT is a question I asked myself. Nobody else is speaking. I begin literal_ask with "
-                 "'The question asks'."),
+    "internal": ("THE MOMENT comes from inside me; nobody else is speaking. It may be a question or a plain statement. "
+                 "I begin literal_ask with 'The question asks' when it is a question and 'The moment says' when it is "
+                 "not."),
 }
 _SYSTEM_TAIL = (
     "\nI answer only with a JSON object with exactly these three keys: literal_ask (one plain sentence saying what is "
@@ -82,6 +85,8 @@ def system_prompt(input_type: str) -> str:
 def user_prompt(raw_input: str, sources: dict) -> str:
     parts = [f"THE MOMENT:\n{raw_input}\n"]
     parts += [f"{head}\n{sources[key]}" for key, head in _HEADINGS if sources.get(key)]
+    if len(parts) > 1:                                   # J-6536: the ask stays on the moment when it comes last too
+        parts.append(f"\nTHE MOMENT, AGAIN:\n{raw_input}\n")
     return "\n".join(parts)
 
 
@@ -149,7 +154,7 @@ def _read_into(readers: dict, got: dict, missing: list) -> None:
 
 def _items(sources: dict) -> list:
     """(name, source key, whole text) for everything that goes into exactly one call."""
-    items = [(key, key, sources[key]) for key in ("latest_thought", "dream") if sources.get(key)]
+    items = [(key, key, sources[key]) for key in ("concern", "latest_thought", "dream") if sources.get(key)]
     return items + [(f"memory_{n}", "memories", text) for n, text in enumerate(sources.get("memories") or [], 1)]
 
 
@@ -184,6 +189,20 @@ def pack(system: str, raw_input: str, sources: dict) -> tuple[list, list]:
     if not calls and fits([]):
         calls.append([])
     return calls, too_big
+
+
+def _ask_copied_from(ask: str, raw_input: str, sources: dict) -> str:
+    """Log field only, no model reads it: the source the ask is a word-for-word copy of ("" when none, or when the
+    words are the moment's own)."""
+    def flat(text):
+        return " " + " ".join(re.findall(r"\w+", text.lower())) + " "
+    want = flat(ask)
+    if not want.strip() or want in flat(raw_input):
+        return ""
+    for key, value in sources.items():
+        if want in flat("\n".join(value) if isinstance(value, list) else value):
+            return key
+    return ""
 
 
 # --- the record ----------------------------------------------------------------------------------------------------
@@ -317,6 +336,8 @@ async def _record(orch, row: dict, raw_input: str, input_type: str, sources: dic
             look = await _look(orch, url, model, system, user, raw_input, input_type, REPLY_TOKENS)
             looks.append({"items": names, "user_prompt": user, "prompt_chars": len(system) + len(user),
                           "est_tokens": _est_tokens(system, user), **look})
+            if look.get("take"):
+                looks[-1]["ask_copied_from"] = _ask_copied_from(look["take"]["literal_ask"], raw_input, sources)
             outcomes.append(look["outcome"])
             if look["outcome"] == "cancelled_by_cycle":
                 break

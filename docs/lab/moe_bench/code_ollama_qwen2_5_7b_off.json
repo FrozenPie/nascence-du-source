@@ -106,7 +106,7 @@
    "completion_tokens": 134,
    "finish": "stop",
    "reasoning_chars": 0,
-   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_48cjtuey\\sol.py\", line 11, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','alice+x@mail.co.uk'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_48cjtuey\\sol.py\", line 11, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','EMAIL'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
    "code": "import re\n\ndef extract_emails(text):\n    email_pattern = r'\\b([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\\b)'\n    found_emails = re.findall(email_pattern, text)\n    distinct_emails = sorted(set(email.lower() for email in found_emails), key=lambda x: found_emails.index(x))\n    return [email for email in distinct_emails if email.endswith(tuple('abcdefghijklmnopqrstuvwxyz'))]\n"
   },
   {

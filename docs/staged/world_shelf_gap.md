@@ -7,8 +7,9 @@
 ```plan-state
 stage: partial
 phase: First and second fills shelved (669 txt, F-6245); no-stack re-measure still owed
-verified: 2026-12-13
-next: J-4738 re-measures librarian no-stack at 200 post-shelf queries (85 on 12-08, 16 with zero hits). Still thin: tree fern, punga, takahe, kereru
+verified: 2026-12-26
+evidence_read: 2026-12-26
+next: No shelf work owed; re-open if librarian no-stack rises above 10 percent (D-0963).
 ```
 
 
@@ -82,6 +83,8 @@ PG10136 Book of Household Management (Beeton, 2.8 MB) · PG32863 Cottage Economy
 5. Pace: one book at a time per hour matches his own request limit. A bulk drop of 45 in one day is a bigger change to what he is offered; stagger it, or do it in two batches.
 
 ## Current State
+
+- **2026-12-26**: J-6635 and J-4738 done 12-26: librarian no-stack 8.5 percent since the 11-30 shelving (6/71), under the D-0963 line; no harakeke or species-bird gap in later zero hits; word retry no longer makes non-word plurals.
 - **2026-12-13** (F-7129): J-6129: librarian word retry flag switched on in the launcher (9b4ca3f2, unmerged); post-boot read of subjects_used rows stays on J-6129.
 
 - **2026-12-13** (F-7118): J-6115: word-heading retry built, flag off, on branch jobrun/w10-librarian-cats-dux; 12 of 13 missed asks answered, 7 on subject; flip is J-6129

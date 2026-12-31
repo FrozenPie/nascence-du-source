@@ -210,7 +210,8 @@ def _save(force: bool = False) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         from core import store_persist as _sp
-        _sp.write_text_durable(path, json.dumps(_state, ensure_ascii=False, indent=1))   # J-4426: fsync + .prev
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.write_text(path, json.dumps(_state, ensure_ascii=False, indent=1), _sp.write_text_durable)   # J-4426: fsync + .prev
         _last_save = now
     except Exception as exc:
         logger.debug("[life] save failed (non-fatal): %s", exc)
@@ -225,8 +226,8 @@ def _log(path: Path, rec: dict) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         rec = {"ts": round(time.time(), 1), **rec}
-        with _APPEND_LOCK, open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.append_line(path, json.dumps(rec, ensure_ascii=False) + "\n", lock=_APPEND_LOCK)
     except Exception:
         pass
 
@@ -414,7 +415,7 @@ def threat_active(key: str, place: str) -> bool:
 def activity(r: dict, place: str, now: float | None = None) -> float:
     """How active this row is at this place right now: season × active-hours × weather × today's factor."""
     now = time.time() if now is None else now
-    if place not in (r.get("places") or {}):
+    if place not in (r.get("places") or {}) or r.get("benched"):   # benched: out of range (life_shore.BENCHED, D-0655)
         return 0.0
     if r.get("external"):
         try:

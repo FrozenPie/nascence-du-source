@@ -47,12 +47,12 @@ def _index_for(all_rows):
     return idx, False
 
 
-def shadow_ids(idx, sims, all_rows, time_bias, now=None) -> list:
+def shadow_ids(idx, sims, all_rows, time_bias, now=None, tier_slots=None) -> list:
     """The ordered fragment ids retrieve() builds, computed from the index (mirrors its tier loop and recency step)."""
     from . import pool_tier_index as P, store as S
     picked: list[int] = []
     spare = 0
-    for tier, n_slots in S.TIER_SLOTS.items():
+    for tier, n_slots in (tier_slots or S.TIER_SLOTS).items():
         n_slots += spare
         spare = 0
         top = P.top_by_tier(idx, sims, tier, "all" if tier == "archive" else time_bias,
@@ -75,11 +75,14 @@ def shadow_ids(idx, sims, all_rows, time_bias, now=None) -> list:
     return ids
 
 
-def observe(path_label, all_rows, unique, time_bias) -> None:
+def observe(path_label, all_rows, unique, time_bias, tier_slots=None) -> None:
     """retrieve()'s one-line hook. `unique` is its ordered (score, row) list after the recency guarantee."""
     global _calls, _skipped
     try:
         if os.environ.get(ENV) != "1" or path_label != "fast+delta" or _calls >= MAX_CALLS:
+            return
+        from .tier_index_serve import IndexPool
+        if isinstance(all_rows, IndexPool):   # J-6447: the index served this call; nothing to compare
             return
         from core import profile
         t0 = time.perf_counter()
@@ -90,7 +93,7 @@ def observe(path_label, all_rows, unique, time_bias) -> None:
         idx, hit = got
         sims = np.fromiter((r._sim for r in all_rows), dtype=np.float64, count=len(all_rows))
         t1 = time.perf_counter()
-        mine = shadow_ids(idx, sims, all_rows, time_bias)
+        mine = shadow_ids(idx, sims, all_rows, time_bias, tier_slots=tier_slots)
         t2 = time.perf_counter()
         served = [row["fragment_id"] for _, row in unique]
         with _lock:

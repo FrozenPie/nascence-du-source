@@ -59,3 +59,24 @@ change feed (`memory_pool_changes.seq`) or a full read.
 
 Raw numbers (scratch, regenerate with the script):
 `C:\Users\USER\AppData\Local\Temp\claude\ed09728051a08a29\dbad8745-f43a-40b1-acd8-cf7700977b38\scratchpad\dux1_source_change_rate.json`
+
+## Addendum 2026-12-24: the in-place rates, from dated snapshots (J-4742 closed)
+
+Du down, read-only. Script: `scripts/measure_dux1_snapshot_diff.py`. It compares the dated DB backups from 12-01 to
+12-23 and the live DB row by row, and the state-ring copies of `world_substrate.json`. This replaces the interval
+sampling asked for above; `scripts/sample_dux1_source_changes.py` was not run.
+
+- `memory_fragments`, nine intervals: 0 rows deleted, 21,164 inserted.
+- Pool columns (the ones the change log sees): 223 to 484 changed rows per interval in most intervals, 33 and 1,247 at
+  the ends, and one 90,309 (12-11 to 12-13, `embedding`).
+- Any column, five intervals from 12-13: 431 to 1,001 changed rows each. The four earlier intervals changed 188,000 to
+  198,000 rows each, almost all `importance`. The cause of that drop was not looked into.
+- `memory_pool_changes.seq` is not a measure of change. Each `init_db` runs `UPDATE memory_fragments SET temp='cold'
+  WHERE cold=1 AND temp != 'hidden'` (core/memory/store.py:916), which writes a change row for every cold row (89,792
+  today) whether or not the value moves. The seq deltas are about that number times a small integer. The log is then
+  pruned to the newest 10,000, so **it cannot be the converter's change feed** (sec 6c): take a full read, or compare
+  `content_hash` and the wanted columns against the last converted state. It is also blind to `importance`.
+- `memory_edges`: 0 deleted, 0 changed in all nine intervals.
+- The 433 rows "gone" above were re-stamped, not deleted: all 159,811 ids of the 11-02 backup are in the 12-01 one.
+- `world_substrate.json`: 7 of 61 consecutive ring pairs (90 minutes apart or less, 48.5 h) differ; 15 versions in 74
+  copies. This is a floor on rewrites: several writes between two copies count once.

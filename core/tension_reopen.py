@@ -18,8 +18,8 @@ THE TRIGGER IS MY OWN ACT, not a judge and not a new model call:
      side asks of a thought against a tension) with that tension's `resolved_centroid`. A thought counts for one
      tension only, the one it matches best (the resolve side also closes at most one tension per thought), and a
      thought that has reopened one tension is never counted for another.
-  4. A tension with at least MIN_THOUGHTS (2) such thoughts is reopened: `resolved` returns to False. One echo is
-     not a return.
+  4. A tension with at least MIN_THOUGHTS (2) such thoughts, at least one of them holding a '?', is reopened:
+     `resolved` returns to False. One echo is not a return, and returns that ask nothing do not reopen.
   5. A resolved tension with no `resolved_centroid` (closed while the switch was off) is not reopened by this path.
 A dream ('unresolved_dream') or a critic rejection does NOT reopen: those are not my own mark.
 
@@ -29,8 +29,10 @@ in ten window events are my own `unresolved: true` thoughts, a cluster matches a
 replaces on every pass, and so 10 of 10 resolved tensions that still had a cluster reopened. The cluster was being
 compared, not my thought, and the centroid no longer said what had been closed (the member events of those tensions
 had all been replaced since the close). The cluster step is no longer part of the reopen test.
-KNOWN LIMIT: the test tells a return to the closed matter from a thought about something else. It cannot tell a
-thought that doubts the resolution from one that restates it, because nearly all my thoughts carry the same mark.
+THE QUESTION GATE (J-5529, F-6680; confirmed on fresh pairs in J-5739). The match above tells a return to the closed
+matter from a thought about something else, not doubt from restatement. So one of the matching thoughts must hold a
+'?' (scripts/tension_doubt_test.py). KNOWN LIMIT: thought by thought the mark is weak (it misses doubts put as
+statements and takes some other questions for doubt); it is a gate on the group, not a reading of each thought.
 
 WHAT A REOPEN CHANGES on the tension dict (in the subconscious node's in-memory state, saved by its normal save):
   resolved = False, reopened_ts, reopening_thought_id (the shadow event id of my thought), and one row appended to
@@ -64,6 +66,7 @@ TRIGGER = "own_unresolved_thought_rejoined_tension"
 REF_KEY = "resolved_centroid"                # the tension's centroid as it stood when it was closed (J-5403)
 THOUGHT_SIM = 0.70                           # my thought's own cosine with REF_KEY; same number as the resolve side
 MIN_THOUGHTS = 2                             # this many of my later thoughts must each pass THOUGHT_SIM
+QUESTION_MARK = "?"                          # at least one of them must hold it (J-5529 / J-5739)
 _REOPEN_LOG = Path(__file__).resolve().parent.parent / "data" / "tension_reopens.jsonl"   # tests pass log_path
 _lock = threading.Lock()
 _UNSET = object()
@@ -155,7 +158,8 @@ def reopen_from_window(tensions, rows, res_ids=None, now: float | None = None, l
     resolution event; left out, it is read from the store, and if that read fails nothing is reopened.
 
     Gives each of my later uncredited unresolved thoughts to the one resolved tension whose `resolved_centroid` it
-    matches best (cosine >= THOUGHT_SIM), then reopens every tension that got at least MIN_THOUGHTS of them.
+    matches best (cosine >= THOUGHT_SIM), then reopens every tension that got at least MIN_THOUGHTS of them with a
+    question among them.
     Returns the reopen rows. Never raises. Switch off: [] and no effect."""
     try:
         if not enabled():
@@ -250,6 +254,8 @@ def reopen_on_return(tension, members, res_ids=None, now: float | None = None,
         own = [r for r in own if sims[r[0]] >= THOUGHT_SIM]      # my thought itself must match what was closed
         if len(own) < MIN_THOUGHTS:
             return None                       # one echo, or thoughts on something the tension drifted to: not a return
+        if not any(QUESTION_MARK in r[2] for r in own):
+            return None                       # I came back to it without asking anything: not doubt
         ts = float(now) if now is not None else time.time()
         newest = own[-1]
         prior = {k: tension.get(k) for k in ("resolved_ts", "resolving_thought_id", "resolution_thought",
@@ -264,7 +270,8 @@ def reopen_on_return(tension, members, res_ids=None, now: float | None = None,
             "thought": newest[2],                              # whole; no model reads this log
             "thought_ids": [r[0] for r in own],
             "thought_sims": {r[0]: round(sims[r[0]], 4) for r in own},
-            "rule": {"thought_sim": THOUGHT_SIM, "min_thoughts": MIN_THOUGHTS, "ref": REF_KEY},
+            "rule": {"thought_sim": THOUGHT_SIM, "min_thoughts": MIN_THOUGHTS,
+                     "needs_question": True, "ref": REF_KEY},
             "prior": prior,
         }
         if os.environ.get("NASCENCE_TENSION_REOPEN_LOG", "1") == "0":

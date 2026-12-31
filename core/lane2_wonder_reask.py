@@ -29,7 +29,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-WONDER_REASK = True              # D-1066 B, J-5292: ON (founder go via FQ-03 ruling 2026-12-07, shadow log only); revert to False to switch off
+WONDER_REASK = False             # J-6451 (F-7672): OFF 2026-12-25, two reads showed no repeat-share gain. Was ON 12-10 to 12-25 (D-1066 B, J-5292, FQ-03); set True to undo
 REASK_MAX_PER_DAY = 24           # hard bound on extra hub calls per 24 h (expected ~16)
 REASK_WINDOW_S = 86400.0         # "least wondered about in the last 24 h"
 REASK_TIMEOUT_S = 90

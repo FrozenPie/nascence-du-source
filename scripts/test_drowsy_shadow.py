@@ -51,7 +51,7 @@ try:
                 return []
 
         print("[1] D-0441 shape")
-        check("DELIVER False (shadow first)", drowsy.DELIVER is False)
+        check("DELIVER True (D-0495 flipped it live)", drowsy.DELIVER is True)
         check("threshold 0.25 between floor 0.15 and 'depleted' 0.30", somatic.ENERGY_FLOOR < somatic.DROWSY_THRESHOLD == 0.25 < 0.3)
         check("JITTER_ENABLED stays False", somatic.JITTER_ENABLED is False)
         s = somatic.SomaticState(metabolic_energy=0.2, neural_fatigue=0.0)
@@ -75,7 +75,7 @@ try:
         on = next(x for x in r if x["event"] == "onset")
         check("onset energy in zone", 0.15 < on["energy"] <= 0.25)
         check("onset carries would_line from the pool", on.get("would_line") in drowsy.ONSET_LINES)
-        check("onset row logs fatigue + tension (defeater read) and deliver False", "fatigue" in on and "tension" in on and on["deliver"] is False)
+        check("onset row logs fatigue + tension (defeater read) and deliver True", "fatigue" in on and "tension" in on and on["deliver"] is True)
         check(f"rows are not per-cycle ({len(r)} rows for 30 ticks)", len(r) <= 3)
 
         print("[3] fatigue_high marked once, decides nothing")
@@ -130,7 +130,7 @@ try:
         check("_cache_body calls drowsy.observe", "_drowsy.observe(state)" in cb)
         node = (ROOT / "nodes" / "inner_monologue_node.py").read_text(encoding="utf-8")
         i_bed = node.index("_bed = _night.to_bed()")
-        i_perc = node.index("_w_bed.perceive(_bed)", i_bed)
+        i_perc = node.index("_w_bed.perceive(_bed", i_bed)
         i_at = node.index("_drowsy.at_bed(", i_bed)
         i_stage = node.index('_night.stage("to_bed")', i_bed)
         check("at_bed sits after the bed perceive and before stage('to_bed')", i_perc < i_at < i_stage)

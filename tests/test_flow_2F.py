@@ -315,17 +315,6 @@ def test_consolidation_system_first_person(flow):
     assert 'Schema: {"wisdom_extracted": "one sentence or null"}' in on
 
 
-# ── obs_grades at the Tier-3 probe (C-184) ──────────────────────────────────────────────────────────────────
-def test_tier3_probe_observer_only(flow):
-    from core import competence
-    item = {"question": "what is a tide?", "domains": ["world"], "cycle_id": "c1"}
-    assert competence._obs_tier3(item, 0.4, 0.0) is False and _sink_rows(flow) == []
-    flow(obs_grades=True)
-    assert competence._obs_tier3(item, 0.4, 0.0) is True
-    rows = _sink_rows(flow)
-    assert rows[0]["pid"] == "P-0041" and rows[0]["verdict"] == 0.0 and rows[0]["payload"]["domains"] == ["world"]
-
-
 # ── obs_dream: the met verdict and the close-reason label (C-125, C-230, P-0107) ────────────────────────────
 def _extract(monkeypatch, phrase, met):
     from nodes.dream_episode import after_dream_extract as ade

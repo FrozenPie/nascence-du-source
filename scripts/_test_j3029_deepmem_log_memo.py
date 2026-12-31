@@ -201,7 +201,10 @@ check("lookup before the call, caller passed", blk.index('_dmemo(_bq, "monologue
 check("cooldown restarted only for a real call", "if not _dm_reused:" in blk
       and blk.index("if not _dm_reused:") < blk.index("self._last_deepmem_ts = time.time()   # a reused"))
 part = (ROOT / "nodes" / "idle_thought" / "seed_part_deep_memory.py").read_text(encoding="utf-8")
-check("seed text and feed log untouched", "WHAT YOU ALREADY KNOW ABOUT THIS (rising from your own deep memory" in part
+# J-6547: the wording moved out of the helper into core/prompt_lines.py (J-6210); the helper reads it by key.
+lines_src = (ROOT / "core" / "prompt_lines.py").read_text(encoding="utf-8")
+check("seed text and feed log untouched", "WHAT YOU ALREADY KNOW ABOUT THIS (rising from your own deep memory" in lines_src
+      and '_plines.text("idle.seed.deep_memory.known")' in part
       and "seed_parts.append(self._flow_deep_memory(_dm[1], _bq" in blk
       and "import seed_part_deep_memory" in src
       and "[deep-memory] fed his thinking on" in blk)

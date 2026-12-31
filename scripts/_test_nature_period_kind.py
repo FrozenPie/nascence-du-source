@@ -74,7 +74,7 @@ with isolate(also=[
         check(f"observation row where ({where})", row.get("where") == where, row)
         check(f"old keys still there ({where})", {"ts", "score", "feedback", "observation"} <= set(row), row)
     check("the prompt he is given is still only the scene (nothing added)",
-          seen_user.get("user") == "What is before you now:\nSCENE-TEXT", seen_user)
+          seen_user.get("user") == "What is before me now:\nSCENE-TEXT", seen_user)
     check("directive wording untouched", nature_study.directive().startswith("It is your NATURE STUDY now"))
 
     # ── practical rows ──

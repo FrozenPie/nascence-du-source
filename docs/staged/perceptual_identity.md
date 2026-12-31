@@ -10,9 +10,9 @@
 ```plan-state
 stage: shadow
 phase: Phase 1 shadow matcher built, wired (world_substrate.describe_and_observe) and logging; 47 rows to 12-08, 11 natural scored
-verified: 2026-12-08
-evidence_read: 2026-12-08
-next: Wait for J-5331: read when about 100 natural-class re-encounters are scored (so far name-blind 6/10, name-aware 8/10, too few to conclude)
+verified: 2026-12-24
+evidence_read: 2026-12-24
+next: Wait for J-5331: gate now counts scored natural-class re-encounters (37 of 100 on 2026-12-24)
 cluster: 7
 ```
 
@@ -124,7 +124,8 @@ This plan builds the middle row, shadow first.
 - No claim that this resembles animal object recognition. It is a test of whether identity can be earned from
   evidence instead of supplied.
 
-## Current State — verified 2026-11-30
+## Current State — verified 2026-12-24
+- **2026-12-24** (F-7646): J-5331 interim read, no verdict (F-7646): 37 of 100 natural-class re-encounters scored. Name-blind 26/37 = 0.703, name-aware 33/37 = 0.892, same place 21/25 vs 25/25, after move 0/1, zero Du-store writes, place_source present on all 134 rows. The D-0926 3-point defeater cannot be read below 100. All 8 natural plant re-encounters are name-blind wrong (without plants: 26/29), with different plants agreeing fully on features; raise this at the 100 read, since plants count as natural in the Phase 2 gate. J-5331 gate now counts only scored natural re-encounters.
 
 - **2026-11-30**: J-5280 built the Phase 1 shadow matcher core/perceptual_identity.py (F-6255): one try-wrapped call in world_substrate.describe_and_observe, rows to data/perceptual_identity_shadow.jsonl, restart-gated, not yet seen on live data; report via python -m core.perceptual_identity report
 - **2026-11-21** (F-5375): Phase 1 shadow row schema (J-4596; rulings D-0926 score name-blind and name-aware separately, Phase 2 gate on the name-blind number for natural classes only; D-0951 identical items stay identical). One JSON row per tracked-object look in data/perceptual_identity_shadow.jsonl: ts, cycle, look_id, class, natural (bool: false for study_item, garden_item); world_truth_id (registry individual, scoring only, never an input); standpoint {place, place_source, prior_place_of_candidate}, where place is read from Du's own side at the moment of the look (the place his sensorium/state reports when it builds the look line) and place_source names that field (e.g. "du_state.place"), never reconstructed afterwards from the world ledger, the object's registry location or timestamps; if Du's place was not available at the look, place=null and place_source="missing" and the row is excluded from same-place measure (b); same_place_as_candidate and moved_since (bool, from world truth, scoring only); name_blind {guess: same_as:<earlier encounter id>|new|unsure, score, candidates_considered} using features, place and handling only; name_aware {guess, score, candidates_considered} also using the object name; name_blind_status: "scored" or "unmeasurable" (authored items whose features are identical, per D-0951 left identical, are reported unmeasurable name-blind and counted separately, not scored as 0%); correct_name_blind, correct_name_aware (null when unmeasurable); twin_confusion (guess landed on a feature-identical sibling); wrote_to_du_store (must be false, measure e). Reporting: measures (a)-(d) are computed separately for name_blind and name_aware; the Phase 2 gate reads name_blind accuracy on natural classes only; name_aware is reported alongside, authored items appear only as an unmeasurable count. D-0926 defeater check: name-blind vs name-aware within 3 points on natural classes after 100+ scored re-encounters.

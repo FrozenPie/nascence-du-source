@@ -34,6 +34,13 @@ left_lane._note_call = lambda *a, **k: None
 
 LONG = "I hold that the river is me. " * 60
 
+import tempfile as _tf
+from pathlib import Path
+# J-6587 (F-7837): the test fence refused these live-file writes; each store now points at a temp path.
+import importlib as _il
+for _mn, _an in (("core.telemetry", "_LAT"),):
+    _mo = _il.import_module(_mn)
+    setattr(_mo, _an, type(getattr(_mo, _an))(Path(_tf.mkdtemp()) / Path(str(getattr(_mo, _an))).name))
 with isolate(db="empty", also=[(pi, ["_PROV", "_LOG"])]):
     with store._connect() as c:
         for eid, ts, src, draft, corr in (

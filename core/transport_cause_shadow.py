@@ -11,6 +11,10 @@ carry exactly one event id?
 Cause key: `kind:name:place` -> `kind:name` for kinds sound / life / world. Every other line id (cat:state:...,
 cat:change, ...) is its own single-place cause (unchanged identity).
 
+Cold start (J-6537, D-1646, F-7772): a cause line is as old as its oldest place. Its cold-start test uses the
+larger of its own sample count and its place lines' summed count, and the earlier first_ts, read from
+transport_manager state read-only (cause lines were born 11-18/19 with a zero count while places count from 08-28).
+
 Thresholds/constants are IMPORTED from core.transport_manager (never copied); the arithmetic mirrors
 observe()/evaluate() there, with the same edge-trigger arming rules. Zero LLM, deterministic, fail-open
 everywhere (every public function swallows its own errors). Kill switch: TRANSPORT_CAUSE_SHADOW = False
@@ -140,14 +144,63 @@ def _bump(tm, line: dict, ts: float, n: float) -> None:
     line["drought_armed"] = True
 
 
-def evaluate_cause(line: dict, now: float) -> list:
+def place_history(tm=None) -> dict:
+    """J-6537 (D-1646, F-7772): cause id -> (summed n_total, earliest first_ts or None) over every place line in
+    transport_manager state whose cause_key() is that cause. READ-ONLY (tm._load_ro(), never mutated, never
+    written). Fail-open: {} on any error."""
+    out: dict = {}
+    try:
+        tm = tm or _tm()
+        for lid, v in ((tm._load_ro().get("lines") or {}).items()):
+            if not isinstance(v, dict):
+                continue
+            ck = cause_key(lid)
+            n, first = out.get(ck, (0, None))
+            try:
+                n += int(v.get("n_total", 0) or 0)
+            except Exception:
+                pass
+            ft = v.get("first_ts")
+            if ft is not None and (first is None or ft < first):
+                first = ft
+            out[ck] = (n, first)
+    except Exception:
+        return {}
+    return out
+
+
+def cause_cold(line: dict, now: float, hist=None) -> bool:
+    """J-6537 (D-1646): a cause line is in cold start only if its places are too. The test runs on the larger
+    of the cause line's own n_total and its places' summed n_total, and the earlier of the cause first_ts and
+    the earliest place first_ts. `hist` = that cause's (n_sum, first_min) from place_history(), or None for
+    the cause line's own history alone. Thresholds stay transport_manager's (_cold_start, MIN_SAMPLES /
+    MIN_AGE_DAYS); nothing is copied."""
+    tm = _tm()
+    try:
+        n = int(line.get("n_total", 0) or 0)
+    except Exception:
+        n = 0
+    first = line.get("first_ts")
+    if hist:
+        n = max(n, int(hist[0] or 0))
+        if hist[1] is not None and (first is None or hist[1] < first):
+            first = hist[1]
+    return tm._cold_start({"n_total": n, "first_ts": first}, now)
+
+
+def evaluate_cause(line: dict, now: float, cause_id: Optional[str] = None, hist: Optional[dict] = None) -> list:
     """Candidates [(kind, weight)] for one cause line right now (mirrors transport_manager.evaluate();
-    spike re-arm applied in place on the shadow's own state only)."""
+    spike re-arm applied in place on the shadow's own state only). With `cause_id`, the cold-start test also
+    counts the cause's place lines (J-6537); `hist` is a place_history() dict built once per tick, read
+    here when given."""
     tm = _tm()
     out = []
     if line.get("novelty_pending") and not line.get("novelty_fired"):
         out.append(("novelty", 1.0))
-    if tm._cold_start(line, now):
+    ph = None
+    if cause_id is not None:
+        ph = (hist if hist is not None else place_history(tm)).get(cause_id)
+    if cause_cold(line, now, ph):
         return out
     rate_ema, gap_ema = line.get("rate_ema"), line.get("gap_ema")
     if rate_ema and rate_ema > 0:
@@ -234,8 +287,9 @@ def tick(place_candidates: list, threshold: float, now: Optional[float] = None) 
                 by_cause.setdefault(cause_key(c.line_id), []).append(c)
             cause_cands: dict = {}
             _adopt_missing_causes(causes, by_cause, _tm())   # J-5360: event-less place lines get a cause object
+            hist = place_history(_tm())   # J-6537 (D-1646): one read-only pass per tick
             for ck, line in causes.items():
-                cc = evaluate_cause(line, now)
+                cc = evaluate_cause(line, now, ck, hist)
                 if cc:
                     cause_cands[ck] = cc
             rows = []
@@ -268,6 +322,7 @@ def tick(place_candidates: list, threshold: float, now: Optional[float] = None) 
                              "cause_would_fire": cause_fire,
                              "cause_kind": best[0] if best else None,
                              "cause_weight": round(best[1], 3) if best else 0.0,
+                             "cause_cold": cause_cold(line, now, hist.get(ck)),   # J-6537: reader's silent bar counts warm causes only
                              "n_places": len((line.get("places") or {})),
                              "event_ids": [line.get("event_id")] if line.get("event_id") else [],
                              "places": places})

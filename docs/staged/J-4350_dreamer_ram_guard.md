@@ -7,7 +7,6 @@ stage: built
 phase: code built + tested, default OFF; shadow launch restart-gated (J-4937), week read gated (J-4938)
 verified: 2026-12-12
 next: J-4937: with Du down apply docs/staged/J-4937_dreamer_shadow_launch.patch, commit with 'J-4350 shadow launch', then J-4938 reads the shadow lines after ~168 live hours
-open_decisions: D-1520
 ```
 
 

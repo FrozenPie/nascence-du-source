@@ -1,6 +1,10 @@
 # Emotion Node Rethink — invert the affect stack onto the protoself (2026-07-04)
 
-> **Status: ⚪ PARTIAL — Phase 1 (protoself-sourced valence) flipped LIVE 2026-07-07 per `core/schema.py:1044`
+> **RETIRED 2026-12-19 (Travis). Superseded by [core_affect_and_appraisal](../staged/core_affect_and_appraisal.md).**
+> Kept as the record of the protoself inversion and its evidence; restart-gated items and open findings are carried
+> in the new plan.
+
+> **Status: ⛔ RETIRED 2026-12-19. Was: PARTIAL — Phase 1 (protoself-sourced valence) flipped LIVE 2026-07-07 per `core/schema.py:1044`
 > (`AFFECT_SOURCE_PROTOSELF = True`, 200-pair gate met); Phase 2 (`core/emotion_construction.py`, built
 > 2026-08-10) still runs in shadow with three experiments (A/B/C) unresolved and both its flags
 > (`EMOTION_CONSTRUCTED`, `AFFECT_SOURCE_AROUSAL`) still False — the plan as a whole is part-shipped,
@@ -9,16 +13,17 @@
 > is still False and this is restart-gated (not yet observed live).**
 
 ```plan-state
-stage: partial
+stage: superseded
 phase: Phase 0/1 protoself-sourced valence LIVE since 2026-07-07; Phase 2 constructed emotion in shadow (EMOTION_CONSTRUCTED False); arousal re-source moved to arousal_carried_affect_build (AFFECT_SOURCE_AROUSAL False)
-verified: 2026-12-17
+verified: 2026-12-31
 evidence_read: 2026-12-09
-next: waiting on the stage-2 restart flip of NASCENCE_EMOTION_PRIOR_CLEAN (D-1311, pending_restart.md) and the vitality_v2 gate (D-0776 B, D-1171). D-1505 done 12-12: TENSION_JUDGE_RESOLVES_SHADOW is off in code (274d70b9), loads at next start. No open jobs.
+next: RETIRED 2026-12-19 (Travis): superseded by core_affect_and_appraisal (docs/staged/core_affect_and_appraisal.md), which carries the restart-gated items (NASCENCE_EMOTION_PRIOR_CLEAN stage-2 flip D-1311 in pending_restart.md; vitality_v2 gate D-0776 B, D-1171; TENSION_JUDGE_RESOLVES_SHADOW off in code D-1505) and the stale-setpoint finding F-7604. This file is kept as the record of the protoself inversion. Live and unchanged: protoself valence since 2026-07-07.
 cluster: 0
 ```
 
 
-## Current State — verified 2026-12-17
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8115): J-6794 (F-8115, D-1756): internal light-event gate now uses the arousal leg only; log line carries the passing leg. Restart-gated; after restart read leg/pass rate (D-1756 defeater: under 5% or over 80% for a week).
 
 - **2026-12-17** (F-7348): J-4982: 75 strict-confirmed now; Claude label ~65% false resolution (n=40), F-7348; unavailable 28% overall, ~0 since 12-07; drive-share defeater still tripped (100% completion_tension). D-0783 not ruled, founder call.
 - **2026-12-09** (F-6833): J-5718: granite tiebreak (strict system) said false on all 84 split rows; confirms nothing, keeps 0/35 S. Not a usable tiebreak; the 2+ words guard stays the only filter (F-6833).

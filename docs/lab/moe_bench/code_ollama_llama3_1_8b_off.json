@@ -106,7 +106,7 @@
    "completion_tokens": 124,
    "finish": "stop",
    "reasoning_chars": 0,
-   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_t3ggcft8\\sol.py\", line 18, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','alice+x@mail.co.uk'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_t3ggcft8\\sol.py\", line 18, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','EMAIL'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
    "code": "import re\n\ndef extract_emails(text):\n    \"\"\"\n    Extracts distinct email addresses from the given text in order of first appearance, lowercased.\n\n    Args:\n        text (str): The input text to extract email addresses from.\n\n    Returns:\n        list: A list of distinct email addresses.\n    \"\"\"\n    pattern = r'\\b[A-Za-z0-9\\.\\+\\-_]+@[A-Za-z0-9\\.-]+\\.[A-Z|a-z]{2,}\\b'\n    return sorted(set(re.findall(pattern, text, flags=re.IGNORECASE)), key=text.find)\n"
   },
   {

@@ -178,6 +178,13 @@ def _live_writer_loop() -> None:
 
 def _queue_live_write(path: Path, text: str) -> None:
     """Hand the newest snapshot to the writer thread and return at once (starts the thread on first use)."""
+    try:   # J-6489: with NASCENCE_WORLD_WRITES_OFF_LOOP=1 the shared writer thread takes it, so there is one thread
+        from core import offloop_writer as _ow
+        if _ow.enabled():
+            _ow.queue_text(path, text, _write_live_now)
+            return
+    except Exception:
+        pass
     with _writer_cond:
         _writer["pending"] = (path, text)
         t = _writer["thread"]
@@ -198,6 +205,12 @@ def flush_live_write(timeout: float = 2.0) -> bool:
             if left <= 0:
                 return False
             _writer_cond.wait(left)
+    try:   # J-6489: the snapshot may be with the shared writer thread instead
+        from core import offloop_writer as _ow
+        if _ow.enabled():
+            return _ow.flush(max(0.0, deadline - time.monotonic()))
+    except Exception:
+        pass
     return True
 
 

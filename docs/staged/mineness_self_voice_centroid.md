@@ -5,7 +5,7 @@
 ```plan-state
 stage: designed
 phase: design only; replay lab not run
-verified: 2026-12-12
+verified: 2026-12-26
 next: J-5279 replay lab (CPU embeddings on a DB copy, no model calls; Du-down only preferred), then shadow fields in core/mineness.py, then a 14 Du-up-day read (F-6158)
 ```
 
@@ -34,7 +34,8 @@ Keep `arrival_note` at `_READBACK_TAU` 0.62 live until the shadow read. **Defeat
 ## Build jobs (to spawn on go)
 1. Replay lab on held-out Aug thoughts (Du-down ok, needs fragment DB copy). 2. Shadow fields in `core/mineness.py` (restart-gated). 3. Read job after 14 Du-up days.
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-26
+- **2026-12-26** (F-7997): J-6638: no SELF_PAST rows since 11-21 because the principle-voiced broadcast trigger (orchestrator guidance_note) stopped firing 11-22; not a switch-off; D-1343 keeps it unrestored. recall/dream seed kinds are never assigned, so SELF_PAST is broadcast-only; the replay lab and the SELF_PAST defeater have no new SELF_PAST rows to use.
 
 - **2026-12-12** (F-6844): J-6070: shadow fields built (core/mineness_voice.py, commit 12eb1ba8, branch w8-web-and-mineness; record only, loads at Du's next start after merge). 30-day k=1 centroids, in memory, no npz. Read is J-6119, gated 14 voice_epoch days.
 - **2026-12-09** (F-6844): J-5279 replay run 2026-12-09: PASS, voice_sim AUC 0.87, margin 0.94 (F-6844). Next: shadow-fields build (restart-gated), then 14 Du-up-day read.

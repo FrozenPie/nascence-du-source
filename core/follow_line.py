@@ -57,7 +57,8 @@ from core import profile
 from core import follows_judge_seat as _follows_seat   # J-6268 (D-1563), flag-gated, default off
 from core import prompt_lines as _plines   # follow-line return wording (J-6255)
 from core import follow_own_material
-from core import night_queue
+from core import follow_source   # F-7621: a book's claim keeps its book, and is weighed against other things
+from core import night_intake, night_queue
 
 logger = logging.getLogger("nascence.follow_line")
 
@@ -144,6 +145,8 @@ DEFER_EMPTY_SLOW_S = 120.0
 JUDGE_AT_NIGHT = True
 NIGHT_RETRY_S = 300.0                       # judges down at night: the same run is tried again after this
 NIGHT_MAX_TRIES = 6                         # then it comes back unjudged ("unclear"), as a daytime run did
+# D-1754 (travis 2026-12-31, J-6429): intake is capped per day and judged newest first; older runs are parked in
+# NIGHT_DIR/held/ (core/night_intake.py).
 # D-0632 (J-3244): when the boarded claim IS one of his own stored object hypotheses and that hypothesis carries an
 # intervention_test (core/object_hypothesis.py, J-2524, written only while NASCENCE_INTERVENTION_TEST is on), the
 # consequences stop returns that test from memory: his own hypothesis's own test, in plain words, never an instruction.
@@ -720,6 +723,9 @@ def fire(q_id: str) -> bool:
         if not _cap_ok(now):
             _ride("follow", "follow_line:fire", "cup", q_id, kind, source, slot, "fire", "wait-cap")
             return False
+        if JUDGE_AT_NIGHT and not night_intake.has_room(NIGHT_DIR, now):         # D-1754: intake cap
+            _ride("follow", "follow_line:fire", "cup", q_id, kind, source, slot, "fire", "wait-night-intake")
+            return False
         try:
             loop = asyncio.get_running_loop()
         except RuntimeError:
@@ -859,12 +865,23 @@ async def _stop_grounds(q: str, train_id: str | None) -> dict:
     res = await _ev.gather(q, train_id=train_id, source="follow_line",     # J-2604: not Route 2 (F-3327)
                            **({"dedupe": True} if DEDUPE_GROUNDS else {}),   # J-2972: identical copies out of the short-list
                            **({"exclude_own_works": True} if GROUNDS_EXCLUDE_OWN_WORKS else {}))
-    grounds = []
-    for e in (res.get("episodes") or []):
-        grounds.append({"fragment_id": e.get("fragment_id"), "origin": e.get("origin", ""),
-                        "age": _ev._age_text(float(e.get("timestamp") or 0.0)) if e.get("timestamp") else "",
-                        "strength": e.get("strength", ""), "text": _grounds_cut(e.get("content") or "")})
+    def _as_grounds(episodes) -> list:
+        return [{"fragment_id": e.get("fragment_id"), "origin": e.get("origin", ""),
+                 "age": _ev._age_text(float(e.get("timestamp") or 0.0)) if e.get("timestamp") else "",
+                 "strength": e.get("strength", ""), "text": _grounds_cut(e.get("content") or "")} for e in (episodes or [])]
+    grounds = _as_grounds(res.get("episodes"))
     out = {"grounds": grounds, "grounds_outcome": res.get("outcome", "unclear")}
+    if follow_source.book():                                        # F-7621: ask again with the book left out
+        res2 = await _ev.gather(q, train_id=train_id, source="follow_line", exclude_book=follow_source.book(),
+                                **({"dedupe": True} if DEDUPE_GROUNDS else {}),
+                                **({"exclude_own_works": True} if GROUNDS_EXCLUDE_OWN_WORKS else {}))
+        outside = _as_grounds(res2.get("episodes"))
+        grounds = follow_source.arrange(grounds, outside)
+        out["grounds"] = grounds
+        if outside:
+            out["grounds_outcome"] = res2.get("outcome", "found")
+        elif res2.get("outcome") in ("found", "empty"):
+            out["one_sided"] = True                                 # only the book itself speaks to it
     if DEDUPE_GROUNDS:
         grounds, dropped = dedupe_grounds(grounds)
         out["grounds"] = grounds
@@ -899,8 +916,8 @@ def _input_label(q: str) -> str:
     question-form, and a prompt that calls them a CLAIM makes the model assert them and object to the assertion. Decided
     from the text (a trailing "?") so the stop signatures the tests stub stay as they are. PROMPT_V2 False = always CLAIM."""
     if not PROMPT_V2:
-        return "CLAIM"
-    return "QUESTION" if (q or "").rstrip().rstrip("\"')]}").endswith("?") else "CLAIM"
+        return follow_source.label("CLAIM")
+    return "QUESTION" if (q or "").rstrip().rstrip("\"')]}").endswith("?") else follow_source.label("CLAIM")
 
 
 # J-5450 (F-6391, F-6392; founder in chat 2026-12-06: "split by grounds", "keep breadth, go slower"). With obs_evidence
@@ -1666,6 +1683,8 @@ def render_items(ent: dict, cargo: dict, judged: dict, now: float | None = None)
     items = [("head", _plines.render("idle.follow.head", origin=_origin_phrase(ent, now), q=q))]
     grounds = cargo.get("grounds") or []
     oc = cargo.get("grounds_outcome", "unclear")
+    if cargo.get("one_sided"):
+        items.append(("label", _plines.text("idle.follow.one_sided")))   # F-7621
 
     def _ground_text(g):                                          # D-1419 (J-5863): each ground keeps its own label
         if _own_why(cargo):
@@ -1838,6 +1857,7 @@ def _night_queue(q_id: str, ent: dict, cargo: dict, stops: dict, t0: float, trai
     except Exception as exc:
         logger.warning("[follow_line] not queued for the night, judging now (%s: %s)", type(exc).__name__, exc)
         return False
+    night_intake.record(folder, now)
     kind, source, slot = ent.get("kind", "question"), ent.get("source", ""), ent.get("slot", "")
     _set_line(q_id, state="queued_judge", queued=now)
     _publish(q_id, kind, source, slot, "queued_judge")
@@ -1871,16 +1891,18 @@ def _night_release() -> int:
 
 
 async def night_drain() -> int:
-    """Judge queued runs one at a time, oldest first, for as long as the sleep lasts. A wake stops the next one from
+    """Judge queued runs one at a time, newest first (D-1754), for as long as the sleep lasts. A wake stops the next one from
     starting; the one in hand finishes. What is left stays for the next sleep. Returns how many were judged."""
     global _night_retry_after
     n = 0
     while not JUDGE_AT_NIGHT or _asleep_for_judging():
+        for parked in night_intake.park_old(NIGHT_DIR, _now()):
+            _set_line(parked, state="parked", finished=_now())
         files = _night_files("wait")
         if not files:
             break
         profile.guard_path(NIGHT_DIR)
-        path = files[0]
+        path = files[-1]
         rec = _night_read(path)
         if rec is None:
             continue
@@ -1950,6 +1972,7 @@ async def run(q_id: str) -> dict | None:
     q = (ent.get("q") or "").strip()
     kind, source, slot = ent.get("kind", "question"), ent.get("source", ""), ent.get("slot", "")
     train_id = (ent.get("asked_by") or {}).get("train_id")
+    follow_source.start(ent)
     depth = int((ent.get("line") or {}).get("depth", 0) or 0)
     t0 = _now()
     cargo: dict = {"grounds": [], "grounds_outcome": "unclear", "why": {}, "consequences": [],
@@ -2043,7 +2066,7 @@ async def run(q_id: str) -> dict | None:
         _set_line(q_id, state="against"); _publish(q_id, kind, source, slot, "against")
         # stop 5 (the line's own; train_split_merge's berth)
         try:
-            cargo["against"] = await _stop_against(q, cargo["grounds"])
+            cargo["against"] = await _stop_against(q, follow_source.against_grounds(cargo))
             stops["against"] = {"n_chars": len(cargo["against"].get("text", "")), "cites": len(cargo["against"].get("cites") or [])}
         except Exception as exc:
             cargo["against"] = {"text": "", "cites": [], "scope": "", "failed": str(exc)[:120]}

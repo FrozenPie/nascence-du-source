@@ -71,7 +71,7 @@ for mod, attrs in (("core.life", ("_F", "_LEDGER", "_EVENTS")), ("core.study_lif
                    ("core.wood_life", ("_F", "_EVENTS", "_LEDGER")), ("core.cat", ("_STATE_F",)),
                    ("core.world_objects", ("_OBJECTS_F",)),
                    ("core.world_substrate", ("_SUBSTRATE_F", "_SUBSTRATE_LOG", "_LAST_LOOKED_F")),
-                   ("core.fieldcraft", ("_F",)), ("core.intentions", ("_F", "_LOG")), ("core.hands", ("_TRACE",)),
+                   ("core.fieldcraft", ("_F",)), ("core.look_find_verbs", ("_LOG",)), ("core.intentions", ("_F", "_LOG")), ("core.hands", ("_TRACE",)),
                    ("core.procedures", ("_F", "_LOG")), ("core.literal_will", ("_LOG", "_STATE")),
                    ("core.night", ("_LOG", "_RECENT")), ("core.boredom", ("_STATE",))):
     try:

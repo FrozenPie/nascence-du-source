@@ -21,14 +21,15 @@ frontier question, source `witness`" — this doc specifies).
 ```plan-state
 stage: shadow
 phase: Wonder field shadow running (4203 rows on 12-08); W-1 0.753 and W-3 0.306 below bar (F-6240); WONDER_AVOID_LIST False per D-0909
-verified: 2026-12-08
-evidence_read: 2026-11-30
-next: J-5324 weekly read at 168 live hours (39 on 12-08); the live replay J-5105 was closed without running (FQ-04)
+verified: 2026-12-24
+evidence_read: 2026-12-24
+next: No further timed read: J-6455 done (F-7889, third read unchanged, W-1 0.766, W-3 0.358); next read only on a change to wonder generation
 cluster: 6
 ```
 
 
-## Current State — verified 2026-11-30
+## Current State — verified 2026-12-24
+- **2026-12-24** (F-7680): J-5324 weekly read (F-7680), 7 days to 12-24, 458 rows: W-1 0.725, W-1lex 0.236, W-2 1.000, W-3 0.317, 16 asks. Flat against F-6240; W-1 and W-3 still below bar. Next read J-6455 (168 live hours).
 
 - **2026-11-30** (F-6240): J-4064 weekly read (F-6240): 7d to 11-30, avoid list off throughout, 356 rows: W-1 0.753, W-1lex 0.208, W-2 0.986, W-3 0.306, 17 asks. W-1 up slightly from 0.689; W-3 flat, far below 0.9. Next weekly read J-5324.
 - **2026-11-30** (F-5996): J-4015 read (F-5996): avoid-list A/B not scorable; 17 completed avoid rows vs 197 control, line already off per D-0909; echo seen. No case for raising WONDER_AVOID_ARM_FRAC; the redesign outside the model prompt (D-0909) is the open path.

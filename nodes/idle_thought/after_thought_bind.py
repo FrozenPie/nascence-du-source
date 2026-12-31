@@ -26,7 +26,7 @@ own switch and in its own try/except, so one failing step never stops the next a
   4. `raw_thought` (M6): a documented hook, empty in Wave 1 (see `_raw_thought_hook`).
   5. `ask_back` (plan own_act_grounding, D-1215 c): `after_thought_ask_back` is scheduled in the background. It closes
      a question I was shown with this thought, or asks the hot lane one first-person question about this thought.
-  6. `stand_check` (D-1292 part 3): `after_thought_stand_check` is scheduled in the background. Now and then it puts
+  6. `stand_check_v2` (D-1292 part 3, D-1701): `after_thought_stand_check` is scheduled in the background. Now and then it puts
      one old stand to the hot lane and logs the answer. Record only.
 
 Arguments: `thought` the bound thought text (whole); `fid` its memory fragment id (may be None); `mid` the moment id
@@ -264,14 +264,14 @@ async def after_thought_bind(thought, fid, mid=None, call_node_json=None, urls=N
                               "hand": a["hand"], "deed": a["deed"], "answer": a["answer"], "place": a["place"],
                               "engine": a["engine"], "asked_basis": a["asked_basis"],
                               "source_class": "earned_world_percept"})
-            _append(_DEED_F, deeds)
+            from core import result_row as _rr; _append(_DEED_F, _rr.rows_for_write(deeds, thought, fid, mid, c))   # J-6531 (D-1670): `deeds` itself while result_row is off
             if deeds and fid and _on("deed_memory"):
                 try:
                     store = _store_fragment()
                     for d in deeds:
                         if not d["answer"]:
                             continue
-                        store(deed_memory_text(d["thought"], d["hand"], d["deed"], d["answer"]),
+                        store(deed_memory_text(d["thought"], d["hand"], d["deed"], d["answer"]) + _rr.staged_memory_line(d),   # J-6621: "" while deed_memory_staged is off
                               origin="action", derived_from=[str(fid)])
                 except Exception as e:
                     logger.debug("[bind] deed memory failed open: %s", e)
@@ -318,7 +318,7 @@ async def after_thought_bind(thought, fid, mid=None, call_node_json=None, urls=N
 
     # 6. one old stand put to me, record only (J-5607, D-1292 part 3): the answer ends nothing
     try:
-        if _on("stand_check"):
+        if _on("stand_check_v2"):
             from nodes.idle_thought.after_thought_stand_check import after_thought_stand_check as _check
             _hold_background(_check(call_node_json, urls, c))   # never awaited
     except Exception as e:

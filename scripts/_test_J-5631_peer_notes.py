@@ -158,5 +158,47 @@ calls.clear()
 ok = asyncio.run(peers.deliver_daily("darwin", force=True))
 check("no letter, nothing appended", ok is False and not sent and len(peers._read_thread("darwin")) == 30)
 check("cooldown set", peers._on_degenerate_cooldown("darwin"))
+# J-6437 (F-7639): with no fresh letter of his to answer, his last letter is marked as already answered, and kept whole
+import time as _t
+forget(); counted["v"] = None
+def at(day):                                                  # a thread row time in local December 2026
+    return _t.mktime((2026, 12, day, 12, 0, 0, 0, 0, -1))
+nr_rows = [dict(r) for r in rows[:26]]                        # rows[25] is his, the last from him
+for k, r in enumerate(nr_rows):
+    r["ts"] = at(1) - (26 - k) * 86400
+nr_rows += [{"from": "darwin", "text": f"later-{k} " + "word " * 600 + "end.", "ts": at(3 + k)} for k in range(3)]
+def run_nr(rs, no_reply=True, reply=""):
+    return asyncio.run(N.thread_for_letter("darwin", rs, "ctx", reply, None, no_reply))
+b5 = run_nr(nr_rows)
+his_day = N._day(nr_rows[25]["ts"])
+check("no reply: his last letter is said to be already answered, with the count and the days",
+      "You have ALREADY answered it: you have written to him 3 times since, first on 3 December and most recently on "
+      "5 December, and he has not written back." in b5 and f"written on {his_day}" in b5 and his_day)
+check("no reply: the plain latest-exchange heading is not used", N.LATEST_HEAD not in b5)
+check("no reply: his letter and my newest letter are both whole, his first",
+      nr_rows[25]["text"] in b5 and nr_rows[28]["text"] in b5 and b5.index("letter-25") < b5.index("later-2")
+      and "later-1" not in b5 and b5.startswith(N.NOTES_HEAD))
+check("no reply: the letter prompt keeps the block's own heading and the ask for something new",
+      peers._NO_REPLY_LINE in peers._build_user(b5, "ctx", "", None, no_reply=True)
+      and peers._NO_REPLY_THREAD_LABEL not in peers._build_user(b5, "ctx", "", None, no_reply=True))
+one = nr_rows[:27]
+b6 = run_nr(one)
+check("one letter since: said as once, with its day", "you have written to him once since, on 3 December, and" in b6)
+b7 = run_nr(nr_rows[:26], no_reply=False, reply=nr_rows[25]["text"])
+check("he has just written: plain heading, nothing marked", "ALREADY" not in b7 and N.LATEST_HEAD in b7)
+only_mine = [dict(r, **{"from": "darwin"}) for r in nr_rows]
+forget(); b8 = run_nr(only_mine)
+check("he has never written: plain heading, nothing marked", "ALREADY" not in b8 and N.LATEST_HEAD in b8)
+undated = [dict(r, ts=None) for r in nr_rows]
+forget(); b9 = run_nr(undated)
+check("rows without times: still marked, no day invented",
+      "You have ALREADY answered it: you have written to him 3 times since, and he has not" in b9 and " on " not in
+      b9[b9.index("His last letter"):b9.index("letter-25")])
+flow_switch._SWITCH_F.write_text(json.dumps({N.ANSWERED_OFF: True}), encoding="utf-8"); flow_switch._reset_cache()
+forget(); b10 = run_nr(nr_rows)
+check("switch peer_answered_mark_off: the plain block comes back, both letters whole",
+      "ALREADY" not in b10 and N.LATEST_HEAD in b10 and nr_rows[25]["text"] in b10 and nr_rows[28]["text"] in b10)
+flow_switch._SWITCH_F.unlink(); flow_switch._reset_cache()
+check("the off switch is a known switch", N.ANSWERED_OFF in flow_switch.all_switches())
 print("FAILED" if fails else "ALL PASS")
 sys.exit(1 if fails else 0)

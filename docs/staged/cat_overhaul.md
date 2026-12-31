@@ -8,9 +8,9 @@
 ```plan-state
 stage: partial
 phase: Parts A-C built and live (cat voice, body, ears, tom); litter event and tom visit shape flip outstanding
-verified: 2026-12-12
+verified: 2026-12-26
 evidence_read: 2026-12-08
-next: Founder: restock or let the cat's food run dry (new needs_input job, starving since 11-23, D-1497). After next Du boot: watch 24h of tom visit rows (flag already on), then J-2498 litter at 336 live hours; J-2492 food read; J-5772 presence read at 7 live days; J-2496 call ledger 19 of 20.
+next: D-1691 ruled and done: parcel already delivered (D-1652, F-8025), milk line added to the carrier book; redesign only if she is still not fed 14 live days after. J-6714 founder litter questionnaire. After next Du boot: watch 24h of tom visit rows (flag already on), then J-2498 litter at 336 live hours; J-2492 food read; J-5772 presence read at 7 live days; J-2496 call ledger 19 of 20.
 cluster: 6
 ```
 
@@ -311,7 +311,9 @@ Ledger: `data/cat_call_ledger.jsonl` (call, what, heard, answered, came, by-name
 
 > **History folded** — 10 dated Current State section(s) (2026-09-05 … 2026-09-23) moved to `docs/plan_history/cat_overhaul.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py cat_overhaul`.
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-26
+
+- **2026-12-26** (F-8010): J-6645 built in SHADOW (switch cat_call_subject_only, off): cat call only when he is the subject, once per thought; flip with life_flags.py cat_call_strict on after merge. J-2498: hands-wording questionnaire written (docs/reviews/cat_litter_hands_questionnaire_J-2498.md, D-1698); build waits on Travis's answers and the food decision.
 - **2026-12-12** (F-7058): J-6020: the failing cat food and body harnesses were stale tests (live deed_once switch; J-5663 shut door), not a feed regression. Fixed on branch jobrun/w4-cat-and-guard (cbabced3), unmerged.
 
 - **2026-12-12** (F-6964): Cat has been starving since 11-23 (F-6964): all cat_food tins empty. D-1497 asks founder. Plan state note.

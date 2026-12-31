@@ -7,7 +7,7 @@ Jobs J-5392 (design), J-5408 (rulings and the ask-back). Founder ruling D-1190: 
 ```plan-state
 stage: designed
 phase: D-1215..D-1219 ruled; ask-back built behind switch ask_back (off, unit-tested with a fake model only); link record with standing words built behind switch own_act_link (off, J-5424); claim return not built
-verified: 2026-12-16
+verified: 2026-12-28
 next: Reword and replay ask_back (job spawned from F-6755); J-5560 flip own_act_link and J-5557 flip skip_pass3 after a restart that carries them; claim return J-5425 waits on 24/30 linked rows
 ```
 
@@ -161,7 +161,9 @@ D-1215 to D-1219 are ruled (table in section 7). Open: D-1251, what decides when
 
 `factory_flow_plan`, `deed_reading`, `thought_grounding`, `object_permanence`, `closure_producer`, `web_hand`, `hands_friction`, `spark_and_loops`. Findings F-6298, F-6317.
 
-## Current State — verified 2026-12-16
+## Current State — verified 2026-12-28
+
+- **2026-12-28** (F-8060): J-6619 embedder re-join done: J-6540 rules give 1.47 meeting links a day (floor 1.2), one reader 22/32 same thing, 5 loose, 5 not. The rule is live (4 J-6540 rows in data/own_act_links.jsonl on 12-28). J-5425's 30 linked rows need about 3 weeks of Du running. 5 replay rows carry a world line that disagrees with the claim and the row does not say so: check this in J-5425's read and before claim return is built.
 - **2026-12-16** (F-7320): J-6132 not built: it is only worth doing if the founder's 30-row link read shows paraphrased failed-deed echoes matter, and that read (J-5560) has not happened. Held needs_input; no code changed.
 
 - **2026-12-14** (F-7207): J-6026 (F-7207): if the grounder is ever revived (D-1217 defeater), do not port the model-only named-entity judge as Q1: it missed 7 of 9 added names on real groundings. Use a code scan for new capitalised or digit tokens, with the judge's v2-filtered list only as a second source for sentence-initial names, and give the shadow a judge seat from a family other than the grounder's (F-6896). Nothing was changed in core. J-5558 predates deliberation.ENABLED=False and should be re-checked against it.

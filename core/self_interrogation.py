@@ -99,6 +99,13 @@ _GRADE_SYSTEM = (
     "Output ONLY JSON: {\"genuine\": true or false}"
 )
 
+# J-6395 / D-1599 (F-7568): asked before the genuine grade; genuine = about AND genuine.
+_ABOUT_SYSTEM = (
+    "You will see a THOUGHT and a REFLECTION. Answer one question: is the reflection about this thought, taking up "
+    "something the thought actually says? A reflection that deals with a different matter is not, however specific "
+    "it is. Output ONLY JSON: {\"about\": true or false}"
+)
+
 
 REFLECTION_STORE_CHARS = 1000   # J-2949: max_tokens=180 (~700 chars) so this stores the whole reflection; safety cap only
 
@@ -172,7 +179,7 @@ async def interrogate(thought: str, *, train_origin: str = "", cycle_id: str = "
 
         from core import unread_judges      # D-1432: switched off, no model asked (reflection or grade), whole input saved
         if unread_judges.off("self_interrogation"):
-            unread_judges.save("self_interrogation", {"reflection": _SYSTEM, "genuine": _GRADE_SYSTEM}, user,
+            unread_judges.save("self_interrogation", {"reflection": _SYSTEM, "about": _ABOUT_SYSTEM, "genuine": _GRADE_SYSTEM}, user,
                                {"thought": thought, "train_origin": train_origin, "cycle_id": cycle_id,
                                 "train_id": train_id})
             return _skip("judge_off", cycle_id=cycle_id[:8])
@@ -188,6 +195,12 @@ async def interrogate(thought: str, *, train_origin: str = "", cycle_id: str = "
             return _skip("empty-reflection")
 
         from core import judge_panel
+        about = (await judge_panel.rule_detail(
+            _ABOUT_SYSTEM,
+            f"THOUGHT: \"{thought}\"\n\nREFLECTION: \"{reflection}\"",
+            "about", context=f"self_interrogation_about:{cycle_id[:8]}",
+            cycle_id=cycle_id,
+        )).get("verdict")
         grade = await judge_panel.rule_detail(
             _GRADE_SYSTEM,
             f"ORIGINAL THOUGHT: \"{thought}\"\n\nREFLECTION: \"{reflection}\"",
@@ -195,19 +208,23 @@ async def interrogate(thought: str, *, train_origin: str = "", cycle_id: str = "
             cycle_id=cycle_id,   # J-2205: full id logged on the panel row, joinable to data/training/
         )
 
+        # Three-valued AND: either "no" is hollow, both "yes" is genuine, anything else is unjudged.
+        verdicts = (about, grade.get("verdict"))
+        genuine = False if False in verdicts else (True if verdicts == (True, True) else None)
+
         rec = {"ts": round(now, 1), "kind": "interrogate", "cycle_id": cycle_id,
                "thought": thought[:300], "reflection": reflection,  # whole: it comes back to me (D-1358)
-               "grade": grade, "genuine": grade.get("verdict")}
+               "grade": grade, "about": about, "genuine": genuine}   # rows without "about" predate D-1599
         _log_row(rec)
         # J-2008 / D-0396: publish the COORDINATE of this fire (doubted flag + ledger index + train id) to the
         # coupling_rides registry, shadow only. The reflection text is NOT passed (dosed_coupling rule 1).
         try:
             from core import coupling_rides as _cr
-            _cr.publish_si(grade.get("verdict") is True, ledger_idx, train_id=train_id, cycle_id=cycle_id)
+            _cr.publish_si(genuine is True, ledger_idx, train_id=train_id, cycle_id=cycle_id)
         except Exception:
             pass
-        logger.info("[self-interrogation] fired (cycle %s) — genuine=%s (%s)",
-                    cycle_id[:8], grade.get("verdict"), grade.get("how"))
+        logger.info("[self-interrogation] fired (cycle %s) — genuine=%s (about=%s, grade %s)",
+                    cycle_id[:8], genuine, about, grade.get("how"))
         return rec
     except Exception as exc:
         logger.debug("[self-interrogation] interrogate failed (non-fatal): %s", exc)

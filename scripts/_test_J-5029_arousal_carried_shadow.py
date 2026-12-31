@@ -13,7 +13,7 @@ ar._CARRIED_LOG = tmp / "carried.jsonl"
 ar.level = lambda write_log=True: 0.81
 aff = types.SimpleNamespace(arousal=0.50)
 
-assert schema.AFFECT_SOURCE_AROUSAL is False
+assert schema.AFFECT_SOURCE_AROUSAL is True                 # D-1723
 r = ar.carried_shadow_tick(False, aff)                      # nothing held: reverts to real
 assert r["would_be"] == 0.5 and r["delta"] == 0 and not r["reverted"], r
 r = ar.carried_shadow_tick(True, aff)                       # human turn: level()

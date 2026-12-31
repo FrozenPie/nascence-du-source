@@ -94,8 +94,8 @@ task("py_regex_email", "python",
      "Write `extract_emails(text)` returning the list of distinct email addresses in `text` in order of first appearance, lowercased. "
      "An address is local@domain.tld where local may contain letters, digits, dots, plus, underscore, hyphen; trailing punctuation like '.' or ',' is not part of it.",
      """
-s='Mail Bob.Smith@Example.com, or alice+x@mail.co.uk. Again bob.smith@example.com; bad@nodot and @no.com'
-assert extract_emails(s)==['bob.smith@example.com','alice+x@mail.co.uk'] and extract_emails('none')==[]
+s='Mail EMAIL, or EMAIL. Again bob.smith@example.com; bad@nodot and @no.com'
+assert extract_emails(s)==['bob.smith@example.com','EMAIL'] and extract_emails('none')==[]
 """)
 task("js_inventory", "javascript",
      "Write a JavaScript function `craftable(inventory, recipes)` (CommonJS, `module.exports = { craftable }`). `inventory` is an object of item counts. "

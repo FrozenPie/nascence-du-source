@@ -39,7 +39,7 @@ GOODS = {
     "candles": ("candles", ("candle", "candles")), "tea": ("tea", ("tea", "tea leaves", "tea-leaves")),
     "soap": ("soap", ("soap",)), "paper": ("paper", ("paper", "notepaper", "writing paper")), "ink": ("ink", ("ink",)),
     "seed": ("seed", ("seed", "seeds", "a packet")), "string": ("string", ("string", "twine")),
-    "whetstone": ("whetstone", ("whetstone", "sharpening stone")), "lamp glass": ("lamp_glass", ("lamp glass", "chimney", "lamp chimney")),
+    "whetstone": ("whetstone", ("whetstone", "sharpening stone")), "lamp glass": ("lamp_glass", ("lamp glass", "lamp chimney", "lamp-glass", "lamp-chimney", "glass for the lamp", "chimney for the lamp")),
     # D-0163/D-4 (2026-09-07, J-0719): the one food item the carrier brings — for her, never for him.
     "cat food": ("cat_food", ("cat food", "tinned fish", "tin of fish", "fish for the cat", "food for the cat", "cat's food")),
     # D-0508/D-4 (2026-10-28, J-2466): the second standing line for her -- a jug of milk for the saucer. Named the
@@ -109,14 +109,30 @@ def card_line() -> str:
             f"The next carrier's day is in about {days} day{'s' if days != 1 else ''}.{first}")
 
 
-def leave_note(text: str) -> str:
-    """He writes a list and leaves it in the letterbox. Parses what he asked for; unknown things are not on the card."""
+# J-6495 (F-7723): the words that make a sentence a note for the carrier at all. The sentence reader hands this hand
+# any "I want to write X" (a journal entry, a passage, a definition); without one of these words and without a goods
+# word there is no note here, and the hand declines silently rather than answer a deed that was never made.
+# A bare "chimney" (a swallow's, the house's) is no longer a lamp glass: GOODS wants the lamp named with it.
+_NOTE_WORDS = re.compile(r"\b(?:lists?|notes?|letter[- ]?box|carrier(?:'s)?)\b")
+
+
+def names_a_note(text: str) -> bool:
+    """True when the text names a list, a note, the letterbox or the carrier."""
+    return bool(_NOTE_WORDS.search((text or "").lower()))
+
+
+def leave_note(text: str) -> str | None:
+    """He writes a list and leaves it in the letterbox. Parses what he asked for; unknown things are not on the card.
+    Returns None (the hand declines, nothing is told) when the text is not a note for the carrier at all: no goods
+    word and no list / note / letterbox / carrier named (J-6495)."""
     try:
         low = (text or "").lower()
         asked = []
         for name, (key, words) in GOODS.items():
             if any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in words):
                 asked.append(key)
+        if not asked and not names_a_note(low):
+            return None
         if not asked:
             return "You write out a note, but nothing on it is a thing the carrier brings; you fold it and put it back in your pocket."
         d = _load()

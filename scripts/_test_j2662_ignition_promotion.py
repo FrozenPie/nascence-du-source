@@ -30,6 +30,8 @@ sys.path.insert(0, str(ROOT))
 import core                                          # noqa: E402  (before lab_env on purpose)
 from core import climate_engine as ce                # noqa: E402
 from core import ignition_promotion as ip            # noqa: E402
+SHIPPED = ip.PROMOTION_LIVE
+ip.PROMOTION_LIVE = False      # the flag-off cases set it themselves; it ships True since D-1619
 from core import stream_drive as sd                  # noqa: E402
 assert str(Path(core.__file__).resolve()).startswith(str(ROOT)), core.__file__
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")
@@ -74,7 +76,7 @@ SIG_NOTB = dict(SIG_GOOD, building=False)
 with lab_env.isolate(also=[(ip, ["_LOG"]), (ce, ["_IGNITION_LOG", "_STATE_FILE"])], db="empty") as lab:
     eng = ce.ClimateEngine()
     check("engine published as ce._ACTIVE", ce._ACTIVE is eng)
-    check("PROMOTION_LIVE ships False", ip.PROMOTION_LIVE is False)
+    check("PROMOTION_LIVE ships True (D-1619)", SHIPPED is True)
     thr = ce._IGNITION_THRESHOLD
 
     # ---- wire: stream term follows the engine ------------------------------------------------------------

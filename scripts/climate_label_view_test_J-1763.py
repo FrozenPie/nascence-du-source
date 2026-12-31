@@ -7,7 +7,7 @@ What it proves
   1  the new shadow-row keys are present and right (schema v=2) -- the check that FAILS on the pre-change source
   2  completion_tension is dropped from the label view (it keeps its LIVE value there)
   3  the LIVE side is untouched: the nine live fields, pressure(), dominant(), executive_hint(),
-     surfacing_symbol(), both dissonance reservoirs and every ignition decision are byte-identical over a 3 h
+     both dissonance reservoirs and every ignition decision are byte-identical over a 3 h
      scripted world with the label view ENABLED vs DISABLED (and vs a --baseline source when one is given)
   4  _compute_reknee_cluster mutates nothing, returns None on a failed raw_contra, and falls back to the legacy row
   5  OLD-format rows still parse in scripts/read_climate_reknee_shadow_J-1253.py (and so do the new ones)
@@ -151,7 +151,7 @@ def run_world(mod, tmp: Path, tag: str, label_view: bool = True, n_ticks: int = 
                 asyncio.run(eng._ignite(trig))
             trace.append({"field": f.as_dict(), "value": eng.dissonance.value, "explore": eng.dissonance.explore_value,
                           "pressure": f.pressure(), "dominant": f.dominant(), "hint": f.executive_hint(),
-                          "symbol": f.surfacing_symbol(), "trig": trig, "contrib": dict(eng._contrib),
+                          "trig": trig, "contrib": dict(eng._contrib),
                           "last_ign": eng.dissonance.last_ignition_ts})
     p = paths["_REKNEE_LOG"]
     rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
@@ -225,10 +225,10 @@ def check_live_untouched(mod, tmp, baseline_mod):
     on, rows_on, *_ = run_world(mod, tmp, "on", True)
     off, rows_off, *_ = run_world(mod, tmp, "off", False)
     check("instrument really ran in the enabled arm and was off in the disabled arm", len(rows_on) > 100 and not rows_off)
-    check("every tick byte-identical: nine fields, reservoirs, pressure(), dominant(), hint, symbol, trigger",
+    check("every tick byte-identical: nine fields, reservoirs, pressure(), dominant(), hint, trigger",
           on == off, "first diff at tick " + str(next((i for i, (a, b) in enumerate(zip(on, off)) if a != b), None)))
-    check("non-vacuous: defensive + exploratory fires, hints and symbols all occurred",
-          {"defensive", "exploratory"} <= {t["trig"] for t in on} and any(t["hint"] for t in on) and any(t["symbol"] for t in on),
+    check("non-vacuous: defensive + exploratory fires and hints all occurred",
+          {"defensive", "exploratory"} <= {t["trig"] for t in on} and any(t["hint"] for t in on),
           str({t["trig"] for t in on}))
     if baseline_mod is not None:
         base, rows_base, *_ = run_world(baseline_mod, tmp, "base", True)

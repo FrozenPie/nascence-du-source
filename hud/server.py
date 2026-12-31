@@ -781,7 +781,11 @@ MONITOR_REGISTRY = [
     ("idle_executive", "hold", "⏸ Idle Executive (holstered; payload unmeasured)", "logs/idle_shadow.jsonl", None, None),
     ("pulse_manager", "hold", "⏸ Pulse Manager · sleep debt (canary improving)", "sleep_pressure_log.jsonl", None, ["P", "chronic"]),
     ("cognitive_loop_actuation", "hold", "⏸ Cognitive Loop · prediction error (absorbed)", "prediction_error_log.jsonl", None, None),
-    ("social_world_school", "hold", "⏸ Social · world-calls heeded/ignored (Item 2 built)", "social_moves.jsonl", None, ["heeded"]),
+    # J-6554 (F-7794): since J-6425 this file also carries calls that were HELD by earned_only and never said to him
+    # (told=0). One line over both mixed "he answered a call" with "he happened to go out". Two cards, one file,
+    # split by _MONITOR_ROW_FILTERS; rows with no `told` field are from before J-6425 and were said.
+    ("social_world_school", "hold", "⏸ Social · world-calls SAID to him, heeded/ignored (Item 2 built)", "social_moves.jsonl", None, ["heeded"]),
+    ("social_world_school_held", "hold", "⏸ Social · world-calls HELD (never said): did he go out anyway (base rate, J-6425)", "social_moves.jsonl", None, ["heeded"]),
 
     # docs/staged — the staged plans (un-reviewed)
     ("music_learning", "staged", "Music Learning · listening felt", "listening_felt_shadow.jsonl", None, None),
@@ -844,9 +848,9 @@ MONITOR_REGISTRY = [
     # ★ D-0197 DU-LENS GAUGE (2026-11-14, J-3573, plan udms_du_capability_trials): one row per idle thought (kind=idle,
     #   world-context pairs) or hands row of the same thought (kind=hands, act:/obj: pairs). n_present = how many of the
     #   62 corroborated word x context pairs had their context present; n_fired = how many of those also had the word in
-    #   the thought. Per-pair counts + the 24h firing rate: /api/du_lens_gauge. The defeater read is fired/present < 10%
-    #   after two live weeks. HUD ONLY (observe-only; no recall or prompt path reads it).
-    ("du_lens_gauge", "staged", "★ Du-lens gauge · 62 word x context pairs (D-0197: context present vs the word fired)",
+    #   the thought. Per-pair counts, firing rates and lift: /api/du_lens_gauge. Judged on lift_all over chance (D-1621;
+    #   revisit when it falls to about 1), not on the old 10% firing line. HUD ONLY (observe-only; no recall or prompt path reads it).
+    ("du_lens_gauge", "staged", "★ Du-lens gauge · 62 word x context pairs (D-1621: judged on lift over chance, /api/du_lens_gauge)",
      "du_lens_gauge_shadow.jsonl", None, ["n_present", "n_fired"]),
 ]
 _MONITOR_BY_ID = {m[0]: m for m in MONITOR_REGISTRY}
@@ -864,6 +868,10 @@ def _is_shadow_source(source) -> bool:
 # charting them made the card read a kill-switch as co-recall activity. Only this card is filtered.
 _MONITOR_ROW_FILTERS = {
     "co_recall": lambda r: isinstance(r, dict) and not _is_shadow_source(r.get("source")),
+    # J-6554: the world-call counter, split by whether the call was said (same reading of `told` as
+    # core.social_moves.status(): a missing field means said).
+    "social_world_school": lambda r: isinstance(r, dict) and bool(r.get("told", 1)),
+    "social_world_school_held": lambda r: isinstance(r, dict) and not r.get("told", 1),
 }
 
 

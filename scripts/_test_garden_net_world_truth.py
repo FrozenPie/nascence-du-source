@@ -64,6 +64,30 @@ THOUGHT_0928 = ("The tui's click cuts through the circling argument. I stand sti
                 "and more like a start. I am ready to let the words evaporate and simply be here in the garden.")
 THOUGHT_0928_HAND = THOUGHT_0928[:THOUGHT_0928.index(" and more like a start")]
 
+# J-6440 (F-7645): the 2026-12-19 19:06:34 thought (data/hands_trace.jsonl ts 1797660394.7) whose "lift a corner of the
+# netting to see" was carried out as the whole net coming off.
+THOUGHT_1219 = ("The sodden soil and bare stubs confirm environmental failure, not a bird signal. Yet the dream's 'signal' "
+                "persists. I must check the drainage: does the water actually pool there, or is the soil merely heavy? I will "
+                "lift a corner of the netting to see if the roots are drowning or if the birds simply failed to eat the "
+                "water-logged greens.")
+# (thought, the part read) -- '' = not a look under a part: the plain lift-off (or no lift at all), as before.
+PEEK_PARTS = (
+    ("I will lift a corner of the netting to see if the roots are drowning.", "a corner"),
+    ("I lift one edge of the bird netting and look at the soil.", "one edge"),
+    ("I lift the netting's edge to look beneath.", "the edge"),
+    ("I lift the netting at one corner.", "one corner"),
+    ("I lift that side of the net to check the seedlings.", "the side"),
+    ("I lift the netting off the bed.", ""),
+    ("I lift the netting from the bed.", ""),
+    ("I lift the corners of the netting and carry it to the wall.", ""),
+    ("I lift a corner of the netting and roll it back to the wall.", ""),
+    ("I lift one edge of the netting and pull the whole of it away.", ""),
+    ("I take off the netting.", ""),
+    ("I stretch a corner of the netting over the bed.", ""),
+    ("I untangle a corner of the netting.", ""),
+    ("The long shadows lift a corner of the netting.", ""),
+)
+
 # live files the run must never move (checked, not just promised -- a real leak would show up here)
 _LIVE_ROOTS = [ROOT / "data"] + ([Path(r"C:\Nascence\data")] if (ROOT / "data").resolve() != Path(r"C:\Nascence\data") else [])
 _LIVE_NAMES = ("garden.json", "garden_ledger.jsonl", "garden_events.jsonl", "garden_knowledge.json", "garden_life.json",
@@ -199,15 +223,18 @@ FALSE_0902 = (        # (sentence, the one veto reason the guard names): the tab
     (THOUGHT_0928_HAND, "np_subject"),
 )
 MORE_GENUINE_D0344 = (   # (sentence, direction): ordinary first-person wills in the two new words, all pass the guard
-    ("I will untangle the netting and spread it over the seedlings.", "net"),
+    ("I will untangle the netting and spread it over the seedlings.", "untangle"),   # J-6497 / D-1640: 'spread' is not a row verb, so untangle stands alone
     ("I should secure the bed with the netting.", "net"),
     ("Let me secure the netting over the bed.", "net"),
     ("I untangle it and secure the bed.", "net"),
     ("I untangle the netting and lift it off the bed.", "unnet"),     # the LAST passing occurrence ('lift') decides, as ever
     # the voice's STRUCTURED world act reaches the hand as "I will " + act_object (core/dispatch.py): the four real 2026-09-02 acts
     # (data/hands_trace.jsonl: act world "untangle the bird netting" 20:09 and 21:12, "untangle the netting" 21:13 and 23:28)
-    ("I will untangle the bird netting", "net"),
-    ("I will untangle the netting", "net"),
+    ("I will untangle the bird netting", "untangle"),
+    ("I will untangle the netting", "untangle"),
+    # J-6497 / D-1640: untangle has no vote when another row verb passes in the same sentence, whatever the order
+    ("I stretch the netting over the bed and untangle its corner.", "net"),
+    ("I lift the netting off the bed and untangle it.", "unnet"),
 )
 # KNOWN RESIDUALS (probes, NOT corpus: 0 of the 820 corpus texts has any of these shapes; documented, not fixed here -- the guard
 # checks for an agent, not that the verb's object IS the netting; D-0344's defeater (a) -- a net row whose thought is not
@@ -221,12 +248,14 @@ if hasattr(G, "_wills_net") and hasattr(G, "_net_reads"):
           tuple(_row.verbs) == ("net", "cover", "stretch", "take off", "lift", "untangle", "secure"), repr(_row.verbs))
     check("D-0344: the net row's objects are unchanged (the bare 'net' object stays out: the beach-net idiom)",
           tuple(_row.objects) == ("bed", "seedlings", "netting"), repr(_row.objects))
-    check("D-0344: untangle and secure point the NET direction (neither is an un-net verb)",
-          not ({"untangle", "secure"} & set(G._NET_UNNET_VERBS)) and set(G._NET_UNNET_VERBS) == {"lift", "take off"}, repr(G._NET_UNNET_VERBS))
+    check("D-0344 as amended by D-1640: neither untangle nor secure is an un-net verb; untangle alone is the neutral verb",
+          not ({"untangle", "secure"} & set(G._NET_UNNET_VERBS)) and set(G._NET_UNNET_VERBS) == {"lift", "take off"}
+          and tuple(G._NET_NEUTRAL_VERBS) == ("untangle",), repr((G._NET_UNNET_VERBS, G._NET_NEUTRAL_VERBS)))
     for s in GENUINE_0902:
         _r = G._net_reads(s.lower())
-        check(f"D-0344 genuine 09-02 will reaches the hand, reads net, and its verb passes the guard: {s[:62]!r}",
-              G._wills_net(s.lower()) is True and G._net_direction(s.lower()) == "net"
+        _want = "net" if "secure" in s else "untangle"          # J-6497 / D-1640: untangle alone is neither on nor off
+        check(f"D-0344 genuine 09-02 will reaches the hand, reads {_want}, and its verb passes the guard: {s[:62]!r}",
+              G._wills_net(s.lower()) is True and G._net_direction(s.lower()) == _want
               and any(not x[3] and x[2] in ("untangle", "secure") for x in _r), f"gate {G._wills_net(s.lower())} dir {G._net_direction(s.lower())} reads {_r}")
     for s, why in FALSE_0902:
         _r = G._net_reads(s.lower())
@@ -433,6 +462,8 @@ try:
     # -- J-1772 / D-0344 acceptance, driven end to end through act_from_thought(thought, "", family="net"): the two genuine
     # 2026-09-02 wills reach the hand and take the NET direction; the four false reads (and the 09-28 prose) write nothing.
     for s in GENUINE_0902:
+        if "secure" not in s:
+            continue          # the two untangle wills are driven in the J-6497 block below
         st = fresh(); b = snap(st)
         ans = ask(s); a = snap(G._load())
         check(f"D-0344 genuine 09-02, bare bed: {s[:60]!r} -> the net answer, ONE 'net' row, bed netted (never the un-net line)",
@@ -443,6 +474,8 @@ try:
         check(f"D-0344 genuine 09-02, netted bed: {s[:60]!r} -> NET direction answers honestly ('already stretched'), NO row, nothing moved",
               "already stretched over the bed" in (ans or "").lower() and rows() == [] and snap(G._load()) == b, f"{ans!r} {rows()}")
     for s, want in MORE_GENUINE_D0344:
+        if want == "untangle":
+            continue          # driven in the J-6497 block below
         if want == "net":
             st = fresh(); b = snap(st)
             ans = ask(s); a = snap(G._load())
@@ -453,12 +486,93 @@ try:
             ans = ask(s); a = snap(G._load())
             check(f"D-0344 ordinary un-net will, netted bed: {s!r} -> ONE 'unnet' row, netting back by the wall",
                   ans == "You lift the netting off the bed, roll it, and lean it against the wall." and rows() == [{"deed": "unnet"}] and a["netted"] is False, f"{ans!r} {rows()}")
+    # -- J-6497 / D-1640 (F-7725 a): untangle is neither on nor off. Driven end to end, as the dispatcher calls it.
+    UNTANGLE_ONLY = [s for s in GENUINE_0902 if "secure" not in s] + [s for s, w in MORE_GENUINE_D0344 if w == "untangle"]
+    for s in UNTANGLE_ONLY:
+        st = fresh(); b = snap(st)
+        ans = ask(s); st2 = G._load(); a = snap(st2); it2 = st2["items"]["netting"]
+        check(f"J-6497 untangle, bare bed: {s[:56]!r} -> the roll is untangled and NOT stretched: ONE 'untangle' row, bed bare, roll where it was",
+              (ans or "").startswith("You work the tangles out of the netting") and rows() == [{"deed": "untangle"}] and a["netted"] is False
+              and a["pos"] == b["pos"] and it2.get("untangled") is True and a["hist"] == b["hist"] + 1, f"{ans!r} {rows()} {b} -> {a}")
+        b = snap(G._load()); ans = ask(s)
+        check(f"J-6497 untangle again, bare bed: {s[:56]!r} -> 'already free of tangles', NO new row, nothing moved",
+              "already free of tangles" in (ans or "") and rows() == [{"deed": "untangle"}] and snap(G._load()) == b, f"{ans!r} {rows()}")
+        st = fresh_netted(); b = snap(st)
+        ans = ask(s)
+        check(f"J-6497 untangle, netted bed: {s[:56]!r} -> the world says what is true of the netting; NO row, nothing moved, never 'already stretched'",
+              (ans or "").startswith("The netting lies flat over the bed") and "already stretched" not in (ans or "")
+              and rows() == [] and snap(G._load()) == b, f"{ans!r} {rows()}")
+    for _line in ("The netting lies flat over the bed, its edges pegged with stones; there is no tangle in it.",
+                  G._untangle_netting({}, {"untangled": True}, False), G._untangle_netting({}, {"untangled": True, "carried": True}, False)):
+        check(f"J-6497: the untangle answer states the netting and says nothing to do next: {_line[:60]!r}",
+              not any(w in _line.lower() for w in ("should", "could", "try", "stretch", "now you", "next", "you can", "need")), _line)
+    st = fresh(); it = st["items"]["netting"]
+    check("J-6497: a roll never untangled is shown by its stored name and note (tangled ... if untangled)",
+          G._shown_name(it) == it["name"] and "tangled" in G._shown_name(it) and G._shown_bio(it) == it["bio"], f"{G._shown_name(it)!r}")
+    ask("I will untangle the netting"); it = G._load()["items"]["netting"]
+    check("J-6497: once untangled the shown name and note drop 'tangled' / 'if untangled'; the stored fields are untouched",
+          G._shown_name(it) == "a roll of bird netting" and "untangled" not in G._shown_bio(it) and it["name"].endswith("tangled"), f"{G._shown_name(it)!r} {G._shown_bio(it)!r}")
+    st = fresh(); ask("I will stretch the netting over the bed."); st = G._load(); it = st["items"]["netting"]
+    _lk = G._item_look("the bird net", st)   # not "netting": that word contains "tin" and the seed tin answers first (F recorded by J-6497)
+    check("J-6497: a look at the netting while it is over the bed says so and does not say tangled or roll (F-7725 a stale wording)",
+          "stretched over the raised bed" in _lk and "tangled" not in _lk and "roll" not in _lk, repr(_lk))
+    ask("I lift the netting off the bed."); st = G._load(); _lk = G._item_look("the bird net", st)   # not "netting": that word contains "tin" and the seed tin answers first (F recorded by J-6497)
+    check("J-6497: lifted and rolled, a look names a roll of bird netting with no 'tangled'", "a roll of bird netting" in _lk and "tangled" not in _lk, repr(_lk))
+    check("J-6497: an older save (stretched once, no untangled mark) is read as untangled",
+          G._netting_untangled({"history": [{"event": "stretched_over_the_bed_by_du"}]}) is True and G._netting_untangled({"history": [{"event": "x"}]}) is False)
     for s, why in FALSE_0902:
         for bed in ("bare", "netted"):
             st = fresh_netted() if bed == "netted" else fresh(); b = snap(st)
             ans = ask(s)
             check(f"D-0344 false read [{why}], {bed} bed: {s[:64]!r} -> declined (no answer), ZERO ledger rows, nothing moved",
                   not ans and rows() == [] and snap(G._load()) == b, f"{ans!r} {rows()} {b} -> {snap(G._load())}")
+
+    # -- J-6440 (F-7645): a lift of ONE part of the netting is a look under it. Nothing moves, no row is written.
+    import os as _os
+    from core import garden_net_peek as PK
+    _os.environ.pop("NASCENCE_FLOW_GARDEN_NET_PEEK", None)
+    check("J-6440: the switch garden_net_peek is on unless turned off", PK.on() is True)
+    check("J-6440: the net row's verbs are not widened", set(__import__("core.actions", fromlist=["x"]).BY_FAMILY["net"].verbs)
+          == {"net", "cover", "stretch", "take off", "lift", "untangle", "secure"})
+    for s, want in PEEK_PARTS:
+        check(f"J-6440 reading: {s[:70]!r} -> part {want!r}", PK.part(s) == want, repr(PK.part(s)))
+    for s, want in PEEK_PARTS:
+        if not want:
+            continue
+        st = fresh_netted(); st["moisture"] = 0.95; b = snap(st); m0 = st["moisture"]
+        ans = ask(s); st2 = G._load()
+        check(f"J-6440 peek, netted bed: {s[:56]!r} -> the part is lifted, the rest stays, what is under it is said",
+              (ans or "").startswith(f"You lift {want} of the netting; the rest stays pegged over the bed. Under it")
+              and "sodden" in ans, repr(ans))
+        check(f"J-6440 peek, netted bed: {s[:56]!r} -> NO ledger row, the netting and the flag where they were, moisture untouched",
+              rows() == [] and snap(st2) == b and st2.get("netted") is True and st2["moisture"] == m0, f"{rows()} {b} -> {snap(st2)}")
+        check(f"J-6440 peek: the answer says nothing to do next and never claims the net came off: {s[:40]!r}",
+              not __import__("re").search(r"\b(?:should|could|try|you can|need|let it|roll it|against the wall|off the bed)\b", (ans or "").lower()), repr(ans))
+        st = fresh(); b = snap(st)
+        ans = ask(s)
+        check(f"J-6440 peek, bare bed: {s[:56]!r} -> J-1680's honest no-netting line, no row, nothing moved",
+              "no netting over the bed" in (ans or "").lower() and rows() == [] and snap(G._load()) == b, f"{ans!r} {rows()}")
+    st = fresh_netted(); st["moisture"] = 0.5
+    ans = ask(THOUGHT_1219)
+    check("J-6440: the 12-19 19:06 thought, replayed on a netted bed, is a look under a corner (it took the whole net off)",
+          (ans or "").startswith("You lift a corner of the netting; the rest stays pegged over the bed.") and "dark and damp" in ans
+          and rows() == [] and G._load().get("netted") is True, f"{ans!r} {rows()}")
+    for m, word in ((0.95, "sodden"), (0.6, "dark and damp"), (0.3, "pale and dry on top"), (0.1, "cracking")):
+        check(f"J-6440: the soil is said as it looks at moisture {m}", word in PK._soil_seen(m), PK._soil_seen(m))
+    st = fresh_netted()
+    for p in st["plants"].values():
+        p["slot"] = None
+    ans = ask("I lift a corner of the netting.")
+    check("J-6440: an empty bed under the netting is said as bare earth", "Under it the earth is bare." in (ans or ""), repr(ans))
+    _os.environ["NASCENCE_FLOW_GARDEN_NET_PEEK"] = "0"
+    try:
+        st = fresh_netted()
+        ans = ask(THOUGHT_1219)
+        check("J-6440 switch OFF: the same thought is the plain lift-off, as before (one 'unnet' row)",
+              PK.part(THOUGHT_1219) == "" and ans == "You lift the netting off the bed, roll it, and lean it against the wall."
+              and rows() == [{"deed": "unnet"}], f"{ans!r} {rows()}")
+    finally:
+        _os.environ.pop("NASCENCE_FLOW_GARDEN_NET_PEEK", None)
 except Exception as exc:
     import traceback; traceback.print_exc()
     check("part 2 ran", False, repr(exc))

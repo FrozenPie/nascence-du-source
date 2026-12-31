@@ -143,7 +143,8 @@ def _save(d: dict) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         from core import store_persist as _sp
-        _sp.write_text_durable(path, json.dumps(d, ensure_ascii=False))   # J-4426 (F-5128): was in place; now fsync + .prev
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.write_text(path, json.dumps(d, ensure_ascii=False), _sp.write_text_durable)   # J-4426 (F-5128): was in place; now fsync + .prev
     except Exception:
         pass
 
@@ -157,8 +158,8 @@ def _log(path: Path, rec: dict) -> None:
                 _am.record(str(rec["deed"]), str(rec.get("species") or rec.get("item") or rec.get("what") or rec.get("thing") or rec.get("tool") or rec.get("text") or ""))
             except Exception:
                 pass
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.append_line(path, json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
     except Exception:
         pass
 
@@ -704,6 +705,40 @@ def barrow(txt: str = "") -> str:
         return ""
 
 
+_OVER_FALLEN = re.compile(r"\bclimb\w*\s+(?:over|across|past|off)\b|\bfallen\s+(?:\w+\s+)?(?:trunk|tree|log|macrocarpa)\b")
+_THE_TRUNK = re.compile(r"\bclimb\w*\s+(?:\w+\s+){0,3}?(?:trunk|macrocarpa)\b")
+
+
+def _means_the_fallen_trunk(t: str) -> bool:
+    """J-6461: "I climb over the fallen trunk" is no climbing of the oak. A bare "the trunk" is the fallen one only
+    while it lies there; any oak named keeps the oak."""
+    low = (t or "").lower()
+    if re.search(r"\boak\b", low):
+        return False
+    if _OVER_FALLEN.search(low):
+        return True
+    return bool(_THE_TRUNK.search(low) and _fallen_across())
+
+
+def _fallen_across() -> bool:
+    try:
+        ft = _load().get("fallen_tree") or {}
+        return bool(ft.get("across_path") and int(ft.get("trunk_rounds_left", 0)) > 0)
+    except profile.NonLiveWriteError:
+        raise
+    except Exception:
+        return False
+
+
+def climb_over(txt: str = "") -> str:
+    """Over the fallen trunk and down the other side (D-1628). I stay where I am; nothing when no trunk lies there."""
+    if _where() not in ("wood", "garden") or not _fallen_across():
+        return ""
+    _log(_LEDGER, {"deed": "climb_over"})
+    return ("You get a leg over the fallen macrocarpa, the bark rough under your palms, swing the other after it and "
+            "drop down on the far side.")
+
+
 def climb_oak(txt: str = "") -> str:
     """Climb the old oak (2026-08-30, D-0100 Tier 2 — 7 mined climb deeds; only the shore ledge
     climbed before, and the oak is the one NAMED tree of his world). The world answers on its own
@@ -1083,7 +1118,7 @@ def act_from_thought(thought: str, intention: str = "", family: str | None = Non
             # CLIMB THE OAK (2026-08-30, D-0100 Tier 2) — before the tool branches; "climb" collides
             # with nothing below.
             if _ok("climb_tree") and _wills_wood(t, "climb_tree"):
-                r = climb_oak(t)
+                r = climb_over(t) if _means_the_fallen_trunk(t) else climb_oak(t)
                 if r: return r
             # SET DOWN before TAKE: "put the axe down" names the axe and would otherwise be read as a
             # take by the looser take-verbs below. Both now read the table's one 'woodtool' row (J-0737).

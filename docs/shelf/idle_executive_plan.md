@@ -6,7 +6,7 @@
 ```plan-state
 stage: deferred
 phase: Reserve lever, correctly held; D-0011 defeater re-checked 4 times (09-11, 09-23, 09-24), still not met
-verified: 2026-12-12
+verified: 2026-12-29
 evidence_read: 2026-10-16
 gate: data/logs/idle_shadow.jsonl actual field non-null, 0 of 48192 plus rows as of F-1897
 next: Du restart onto a merged master, then J-3698 at 30 repeat_record rows; D-0697 feeling-word quotes call
@@ -47,7 +47,9 @@ design has stabilised; the verdict is "build the measurement layer (Phase 0) nex
 
 ---
 
-## Current State — verified 2026-12-12; D-0011 defeater re-checked 2026-09-11, 2026-09-23, 2026-09-24
+## Current State — verified 2026-12-29; D-0011 defeater re-checked 2026-09-11, 2026-09-23, 2026-09-24
+
+- **2026-12-29** (F-8069): J-6719: replay A/B on the hot lane does not support the lost presence_penalty as the cause of the 12-10 opener-reuse step; no flag proposed. Feedback over many cycles not tested.
 - **2026-12-12** (F-7032): J-3698 read done 2026-12-12: 372 repeat_record rows, data clean on an independent cut-aware check, shipped verifier reports a false STOP (F-7031); 30 picks await Travis in docs/reviews/J-3698_repeat_record_read.md
 
 - **2026-11-20** (F-5175): J-4153 built D-0787 D (opener-diversity seed line, nodes/idle_thought/opener_diversity.py) and B (phrasing cooldown, pooled wander lead-in); restart-gated, takes effect at next boot; two-week opener re-read owed

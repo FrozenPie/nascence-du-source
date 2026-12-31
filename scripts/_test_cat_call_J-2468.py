@@ -557,6 +557,25 @@ r = cat.react("Her name is Mist.", "", "study")
 check(cat.state.get("name") == "Mist" and cat.state["phase"] == "companion" and not ledger(), "the naming latch still names (and is never a call)")
 check(len(STUBS["discharge"]) > 0 and all(a[0] == "expression" for a in STUBS["discharge"]), "the call discharges as EXPRESSION (a voice costs the world nothing)")
 
+# ── J-6645: the strict grammar (switch cat_call_subject_only, default off) ────────────────────────────
+print("\nJ-6645 a call only when HE is the subject")
+for _s in ("I am calling her now.", "I call 'puss-puss'.", "I will call the cat.", "I stop and simply call out, puss-puss.",
+           "The cat chirrups; I call her, and she comes."):
+    check(cat_call.strict_willed(_s.lower(), "", True), f"willed: {_s}")
+for _s in ("The tui's call reaches the cat.", "The staff lines call me back, the cat waits.",
+           "I listen for the Bluebird's call above the cat.", "The silver path seems to call her."):
+    check(not cat_call.strict_willed(_s.lower(), "", True), f"not his: {_s}")
+check(not cat_call.strict_on(), "the switch is off by code default")
+(TMP / "life_flags.json").write_text('{"cat_call_subject_only": true}', encoding="utf-8")
+cat_call._flags_cache["ts"] = 0.0
+fresh_cat(DAY)
+_n = len(ledger())
+_a = cat.react("I call the cat in from the garden, once.", "", "study")
+_b = cat.react("I call the cat in from the garden, once.", "", "study")
+check(bool(_a) and _a == _b and len(ledger()) == _n + 1, "switch on: the same thought twice is one call, one row")
+(TMP / "life_flags.json").write_text("{}", encoding="utf-8")
+cat_call._flags_cache["ts"] = 0.0
+
 # ── the live-store canary ────────────────────────────────────────────────────────────────────────────
 print("\nlive-store canary")
 FP_AFTER = _fingerprint()

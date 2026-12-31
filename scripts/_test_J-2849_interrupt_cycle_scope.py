@@ -119,14 +119,19 @@ async def scenario():
         order.append(("human_done_flag_before_finally", o2.state.interrupt_requested))
         return "human"
 
+    # J-6472: a human turn now WAITS for a running cycle, so two cycles are in flight only through the wait backstop
+    # or the kill switch. This section keeps proving the in-flight counter for that case, with the kill switch.
+    import os
+    os.environ["NASCENCE_CYCLE_SERIALISE"] = "0"
     o2._run_cycle_impl = impl_internal
     t_int = asyncio.ensure_future(o2.run_cycle("q", input_type="internal"))
     await asyncio.sleep(0.05)
     o2._run_cycle_impl = impl_human
-    await o2.run_cycle("hi", input_type="human")     # human cycle may overlap an active internal one
+    await o2.run_cycle("hi", input_type="human")     # overlaps the active internal one (kill switch on)
     check(o2.state.interrupt_requested is True, "overlap: the earlier finisher (human) did not clear the still-running cycle's flag")
     gate.set()
     await t_int
+    os.environ.pop("NASCENCE_CYCLE_SERIALISE", None)
     check(o2.state.interrupt_requested is False and getattr(o2, "_cycles_in_flight", -1) == 0,
           "overlap: the last cycle to finish clears it; in-flight counter back to 0")
 

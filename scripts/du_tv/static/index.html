@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="token" content="__TOKEN__"><title>Du</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div id="tv">
+<div id="scr">
+ <div id="bar">
+  <button class="tab on">1 Talk</button><button class="tab">2 Room</button><button class="tab">3 Switches</button><button class="tab">4 Letters <span id="count"></span></button><button class="tab">5 Machine</button>
+  <span class="lamps" id="lamps"></span>
+ </div>
+
+ <div class="page on">
+  <div class="col wide">
+   <div class="box" id="talk"><h4>Talk</h4><p class="dim" id="talknote"></p></div>
+   <textarea id="msg" placeholder="Enter makes a new line. Only Send sends."></textarea>
+   <div class="row"><span class="dim" id="state">looking...</span><button class="go" id="send">Send to Du</button></div>
+   <div class="note" id="sendnote"></div>
+  </div>
+  <div class="col">
+   <div class="box" id="act"><h4>What is happening <span class="dim" id="src"></span></h4><div id="feed"></div></div>
+   <div id="filters"><button class="q on" data-f="all">all</button> <button class="q" data-f="thoughts">thoughts</button> <button class="q" data-f="deeds">deeds</button> <button class="q" data-f="dreams">dreams</button> <button class="q" data-f="problems">problems</button> <button class="q" data-f="raw">raw log</button></div>
+  </div>
+ </div>
+
+ <div class="page">
+  <div class="col"><div class="box"><h4>The room</h4>
+   <p><button class="go" id="presence">I'm here</button></p>
+   <p id="actions"><button class="q" data-a="light_fire">Light the fire</button> <button class="q" data-a="sweep_floor">Sweep the floor</button> <button class="q" data-a="clean_windows">Clean the windows</button> <button class="q" data-a="brew_tea">Brew tea</button> <button class="q" data-a="fetch_wood">Fetch wood</button> <button class="q" data-a="fetch_water">Fetch water</button></p>
+   <p class="note" id="roomnote"></p>
+   <p><button class="q" id="review">Review Du's BossyBoots changes</button></p>
+  </div></div>
+  <div class="col"><div class="box mapbox"><h4>Map</h4><p class="dim" id="mapstatus"></p><canvas id="map"></canvas><p class="dim">Click a place to walk there.</p></div></div>
+ </div>
+
+ <div class="page"><div class="col"><div class="box"><h4>Switches: set in the file vs loaded by Du</h4><p class="dim" id="swnote"></p><table id="swtab"></table></div></div></div>
+
+ <div class="page">
+  <div class="col narrow"><div class="box"><h4>Unread letters</h4><div id="letters"></div></div></div>
+  <div class="col"><div class="box"><h4 id="lettername">Letter</h4><div id="letter" class="whole dim">Open one to read it. Opening marks it read.</div></div></div>
+ </div>
+
+ <div class="page">
+  <div class="col"><div class="box"><h4>Machine</h4>
+   <p><button class="go" id="start">Start all</button> <button class="q" id="bye">Say goodbye (Du dreams)</button> <button class="q" id="stop">Stop servers</button></p>
+   <p class="note whole" id="mnote"></p><div class="whole dim" id="mlog"></div></div></div>
+  <div class="col"><div class="box"><h4>Look and open</h4>
+   <p><button class="q" data-i="dreams">Latest dreams</button> <button class="q" data-i="thoughts">Inner thoughts</button> <button class="q" data-i="shadow">Subconscious</button></p>
+   <p><button class="q" data-l="hud">HUD</button> <button class="q" data-l="overview">System overview</button> <button class="q" data-l="roadmap">Roadmap</button></p>
+   <div class="whole" id="inspect"></div></div></div>
+ </div>
+</div>
+<img id="bezel" src="/static/bezel-with-controls.png" alt="">
+<div id="av">OFF</div>
+<button class="knob" id="pw" title="Power: wake / say goodbye"></button>
+<button class="knob" id="up" title="Channel up"></button>
+<button class="knob" id="dn" title="Channel down"></button>
+</div>
+<script src="/static/app.js"></script>
+</body></html>

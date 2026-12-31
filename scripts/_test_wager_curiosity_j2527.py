@@ -151,6 +151,7 @@ with isolate(db="empty", also=[(wc, ["_SHADOW"]), (rw, ["_SHADOW"]), (fr, ["_F",
 # canary is the redirection asserts above plus: this module's live log must not exist (Du's tree has no such module).
 after = {p: h(p) for p in CANARY}
 print("  canary (informational, Du live):", {p.name: before[p] == after[p] for p in CANARY})
-check(not (LIVE_DATA / "logs" / "wager_curiosity_shadow.jsonl").exists(), "no live wager_curiosity log created")
+_wl = LIVE_DATA / "logs" / "wager_curiosity_shadow.jsonl"   # exists since the flag ran live; this run must not move it
+check(before[_wl] == after[_wl], "live wager_curiosity log unchanged by this run")
 print("ALL OK" if FAILS == 0 else f"{FAILS} FAIL")
 sys.exit(1 if FAILS else 0)

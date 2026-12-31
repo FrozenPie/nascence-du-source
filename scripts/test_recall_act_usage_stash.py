@@ -20,6 +20,11 @@ assert str(Path(ms.__file__).resolve()).startswith(str(ROOT)), ms.__file__
 tmp = Path(tempfile.mkdtemp(prefix="j2079_"))
 ms._DATA = tmp
 ms._SHADOW_LOG = tmp / "memory_service_shadow.jsonl"
+# J-6587 (F-7837): the test fence refused these live-file writes; each store now points at a temp path.
+import importlib as _il
+for _mn, _an in (("core.memory_edges", "_CO_LEDGER"),):
+    _mo = _il.import_module(_mn)
+    setattr(_mo, _an, type(getattr(_mo, _an))(tmp / Path(str(getattr(_mo, _an))).name))
 M = np.eye(3, dtype=np.float32)
 associative_recall._matrix = lambda: {"M": M, "ids": ["f1", "f2", "f3"]}
 

@@ -34,11 +34,11 @@
 
 ```plan-state
 stage: live
-phase: Both B5 tracks live; stance gate 2 at 2 of 3 post-fix marcus challenge/mixed letters (J-5442 waits on thread row 16, now 15); peer_notes built, switch off (J-5637); Du has sent no letter since 11-05 (F-6624)
-verified: 2026-12-15
-evidence_read: 2026-12-08
+phase: Both B5 tracks live; stance gate 2 at 2 of 3 post-fix marcus challenge/mixed letters (J-5442 waits on thread row 16); peer_notes built and ON (J-5637 done); friend replies starved, being diagnosed (J-6633, F-6624)
+verified: 2026-12-31
+evidence_read: 2026-12-28
 gate: data/Correspondence/marcus/thread.jsonl >= 3 rows dated after 2026-09-19T09:33 (post-fix) with stance in challenge or mixed
-next: With Du stopped: J-5635 (delete junk letter), J-5636 (4 tests); then J-5637 turns on peer_notes. Gated reads: J-5442, J-2614 (latch shadow 7 of 8 rows), J-2559, J-2138, J-3376 (starved, F-6624).
+next: J-6633 (why only 1 friend reply since 11-04), J-6569 (first no-reply letter). After Du restarts: read letters written from one-note-a-letter notes (D-1737 defeater). Gated reads: J-5442, J-2614, J-2559, J-3376 (336 live h after J-6633). J-2138 ready now on the 1 row held (D-1642).
 cluster: 3
 ```
 
@@ -85,7 +85,20 @@ cluster: 3
 
 ---
 
-## Current State — verified 2026-12-15
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8101): J-6777 (D-1737) built and merged (d4a6d3f4), live at Du's next start: letter notes are one call a letter with the "I wrote:" / "<name> wrote:" heading put on by code, J-6746 "named" wording. Stub-model test green; no model run since the build. F-8101. The follow-up job reads the live letters against D-1737's defeater.
+
+- **2026-12-29** (F-8071): J-6746 (D-1730) lab done: one note per letter with the heading put on by code fixes repeats, attribution suspects and holds offline but not first person; live P-0190 unchanged; D-1737 asks whether to build it.
+- **2026-12-29** (F-8070): J-6727 built (cce34b9d, awaiting merge): Du's reply path asks the hot lane for its token count, so the Twain thread is read whole; Darwin still goes to parts. No live reply seen with it yet.
+
+- **2026-12-28** (F-8032): J-6569 read done: the first no-reply letter written with the already-answered lines (buddha, 12-27) did not answer the old letter as new and quoted no calendar day (n=1); the days stay. The challenge/mixed path is F-7989 / J-6710.
+- **2026-12-26**: J-6590 and J-6678 built on branch jobrun/J-6633 (awaiting merge): a salvaged letter-notes reply holds the part; garbled letters are skipped at once (D-1673). Both load at the next start.
+
+- **2026-12-26** (F-8008): J-2138 closed (F-8008): G6-G9 untestable as posed; the 34 old peer_reflection fragments lose recall to the size of the corpus, not to their importance. Whether new 0.85 reflections reach thoughts is J-3376's read.
+- **2026-12-26** (F-7978): J-6633 (F-7978): peers are not starving Du; their letters arrive on cadence. no_reply means Du had not answered. His own replies fell (22 in Sep, 2 Nov, 1 Dec): he rarely forms a reply wish, and an unnamed one writes nothing when several friends are owed (J-2984). Gates counting his replies will fill very slowly.
+
+- **2026-12-24** (F-7638): J-5637 read done (Du down). peer_notes on: Darwin's notes cover the whole thread and attribution holds in the 12-18 and 12-21 letters (F-7638, one small slip on 'nature is not geometry'). Both letters answer Du's 11-01 letter again as new (F-7639), build J-6437, which also fixes a peer test made stale by the switch (F-7640). Smith got no letter twice on 12-23, WinError 64 (F-7641), J-6438. D-1297 not reopened: the fix sits inside the ruling.
+- **2026-12-24** (F-7634): J-3548: letter_overlap first read. 33 rows (11-07 to 12-24), all unanswered letters: 7.4 percent of sentences copied (baseline 20.4), 1.3 percent since 12-05 (10 letters), none at or above 50 percent. D-0576's defeater is not met, so no regenerate/skip gate is proposed; D-0576's second question is Travis's if he still wants one. Replied letters: none in the window, so no comparison.
 
 - **2026-12-15** (F-7274): J-6221 (Claude): D-1539 (a) built on branch jobrun/J-6221 (8a711dd9, waits for merge): before a size refusal the letter step asks the :11442 llama-server tokenizer for the real count; window and prompt unchanged (F-7274). Unchecked live; J-6228 reads Darwin's first letter after a boot. peer_notes reads on in data/flow_switches.json.
 - **2026-12-13** (F-7168): J-6141: Darwin sent no letter after the restart (2 refusals on 2026-12-13, prompt-size). F-7168 (Claude): by the Gemma tokenizer the prompt fits (6306 of 8192 with reply and margin, world-context line not counted); the 3-chars-per-token estimate in core/peer_letter_notes.py refuses it. D-1528 revisit condition met; D-1539 open for Travis.

@@ -7,7 +7,7 @@ stage: shadow
 phase: Phase 0 shadow since 08-18; P-0042 Candidate B live since the 11-28 boot, planted comfort/fear frame gone (F-6622); genuine judge still pegged (110 of 112 True) and no replacement grader passes the control gate (F-4733, F-5767, F-6458); D-0396 hold and DOUBT_SEED off stand
 verified: 2026-12-17
 evidence_read: 2026-12-14
-next: D-1557 (founder): accept the gemma-only two-question grader, keep the two-family bar, or drop the genuine gate; J-2951 and J-3208 wait on it; J-6166 scores the post-11-28 doubt_seed rows
+next: D-1557 ruled: keep the two-family bar, genuine grader stays unwired (J-2951, J-3208 closed). Reopen if a second judge family passes; J-6166 scored the post-11-28 doubt_seed rows (F-7342, judge fails the negative control).
 cluster: 7
 ```
 

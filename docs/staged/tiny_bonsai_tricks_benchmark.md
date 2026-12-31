@@ -8,7 +8,7 @@
 ```plan-state
 stage: partial
 phase: Phases 0-3 done; Phase 4 shadow live since the 11-21 restart; two-week calibration read inconclusive (46 judged pairs, F-6451)
-verified: 2026-12-14
+verified: 2026-12-29
 next: J-5587 re-reads calibration near 200 judged pairs (not before 12-28); the two offline follow-ups closed null (J-5695, F-7231, F-7232)
 ```
 
@@ -157,6 +157,7 @@ about 0.25 grade points are not excluded. Data: `docs/lab/J-5695_data/`.
 1. Which "tiny" Bonsai size, and is the CPU spare-port track enough, or is the 3070 on Ramses allowed for the smoke test?
 2. Is moving the hot lane to llama.cpp in scope at all, or only as a fork for the control-vector lane?
 
-## Current State — verified 2026-12-14
+## Current State — verified 2026-12-29
+- **2026-12-29** (F-8074): J-5587: surprisal_prior calibration at n=135 judged pairs: AUC 0.63 live vs 0.86 offline, overconfident at p>=0.9 (held 0.83); no gate. Final read J-6767, not before 2027-01-16.
 
 - **2026-12-14**: J-5695: targeted control vector on the gold banks and the downstream answer test for curvature walks both ran on CPU; both null, follow-ups closed (F-7231, F-7232).

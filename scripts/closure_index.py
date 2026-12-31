@@ -76,8 +76,6 @@ CODE_PATHS = [
     ("self_claims.held_claims -> garden B4 bind on a sown plant's death", "core/garden.py",
      "That sits against something you've said about yourself", "keyword-matched statement -> raw difficulty",
      "REACT"),
-    ("self_claims.held_claims -> self_implication.scan_shadow (idle)", "core/self_implication.py",
-     "held = self_claims.held_claims()", "judge input, logs would-fire only", "LOG"),
     ("concerns.current_concerns -> emotion_construction fear weight", "core/concerns.py",
      "a stand you hold: ", "first load-bearing stand as a 'hold' concern; fear uses KIND weight 0.8, text "
      "only logged; primary_concern() (the idle anchor) never returns a hold", "SCALAR"),

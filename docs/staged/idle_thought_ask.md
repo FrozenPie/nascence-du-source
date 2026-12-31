@@ -6,7 +6,7 @@
 stage: live
 phase: conditional closing line on since the 2026-11-28 22:15 boot; live reads done (F-6437, F-6449: claim 74 of 99 vs base 25; I-trace opener up)
 verified: 2026-12-08
-next: Travis reads docs/reviews/J-5120_founder_read_20.md, then the D-1093 defeater is applied (J-5167)
+next: D-1672 ruled: leave the idle ask wording on for now (reads J-5167, J-6555, J-6602). Nothing waits on a founder read.
 ```
 
 

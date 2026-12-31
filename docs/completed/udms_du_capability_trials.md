@@ -11,10 +11,9 @@
 ```plan-state
 stage: shipped
 phase: All 8 trials verdicted (D-0059 defeater met); Du-lens A/B/C done; window re-score J-4484 done, D-1275 keeps newest-450 pending more edits; J-4485 fix built on a UDMS branch, held by D-1310
-verified: 2026-12-15
-evidence_read: 2026-09-06
+verified: 2026-12-29
+evidence_read: 2026-12-24
 next: Closed 2026-12-08 (founder). J-3883, J-3943, J-4485, J-4486, J-5667 stay open.
-open_decisions: D-1559
 cluster: 0
 ```
 
@@ -33,7 +32,15 @@ all. Ground rules inherited from the UDMS audit and F-0399:
    founder decision.
 4. **A "not helpful" verdict is a success of the trial**, recorded the same way as a win.
 
-## Current State — verified 2026-12-15
+## Current State — verified 2026-12-29
+
+- **2026-12-29** (F-8077): J-4486: doc tie-break fixed on UDMS branch J-4486-docties, merge waits for J-6753; file:// mapping (0.4% of calls) and deleted-file RESOLVED (0) not built; uncommitted 12-23 git-ignore change in C:/UDMS is live.
+- **2026-12-28** (F-8040): J-4485 done: fix merged and switched; after-run not yet scorable (edits n 27 of 30), handed to the gated successor job.
+
+- **2026-12-26** (F-7991): J-4485 after-run interim (F-7991): reads hold, edit cell 27 of 30. J-6441 built: the gauge's hands join no longer depends on write order (branch jobrun/J-4451, pending merge).
+- **2026-12-24**: J-6469 (D-1621): Du-lens gauge is judged on lift over chance, not the 10 percent line; revisit when lift falls to about 1. No recall anchors. Lift fills from the next Du start (/api/du_lens_gauge, HUD restart too). Hands half remains J-6441.
+
+- **2026-12-24** (F-7647): J-3943 (Claude): D-0197 Du-lens gauge read after six weeks: 2.85% firing where context present, below the 10% defeater; 20% of idle thoughts fire at least one pair; lift 1.85 over base rate. Hands half never accrued (ordering bug, J-6441). D-1621 open for the founder.
 - **2026-12-15** (F-7292): J-6223 (Claude): D-1544 (b) built in UDMS: window kept, judged by lift over chance (020444c, F-7292). J-4485 merged into UDMS master under D-1310 (c55e6d6, switch 2026-12-15T02:17:37Z); after-run not scored yet, J-4485 gated on new dossier calls. Read strictly the new defeater already fires on reads (1.94 vs 2.05): D-1559 open.
 
 - **2026-12-14** (F-7182): J-5667 (Claude): newest-450 window re-scored at pooled edits n 107. Reads 5.29 vs baseline 6.28 percent, edits 1.69 vs 3.71, so the D-1275 defeater fires (F-7182). Not reverted; D-1544 open for the founder. J-4485 (D-1310) waited on this run; its merge is not done.

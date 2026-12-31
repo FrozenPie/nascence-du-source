@@ -1,6 +1,7 @@
 """J-6272 / F-7359: bed_summary skips dead weeds, says a repeated dead crop once with a count. Temp copy only."""
 import json, shutil, sys, tempfile
 from pathlib import Path
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import core  # noqa  (before lab_env)
 from core import garden as g
 

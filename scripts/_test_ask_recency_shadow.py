@@ -64,7 +64,9 @@ queries = [(M[i] + 0.05 * rng.normal(size=D)).astype(np.float32) for i in range(
 texts = [f"cue {i}" for i in range(len(queries))]
 def fake_embed(t): return queries[texts.index(t)] if t in texts else None
 
-def canon(x): return json.dumps(x, sort_keys=True, default=str)
+def canon(x):  # input_type is a key J-5844 (D-1401) added to recall rows after the pinned baseline
+    if isinstance(x, list): x = [{k: v for k, v in r.items() if k != "input_type"} if isinstance(r, dict) else r for r in x]
+    return json.dumps(x, sort_keys=True, default=str)
 
 with lab_env.isolate(db="empty", also=[(ms, ["_RECENCY_SHADOW_LOG", "_SHADOW_LOG"]), (ar, ["_SEED_SHARE_LOG"]),
                                        (ar_head, ["_SEED_SHARE_LOG"])]) as lab:

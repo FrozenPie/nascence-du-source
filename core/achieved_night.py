@@ -6,6 +6,9 @@ holds the stand. Asleep, items are judged one at a time, oldest first. Stages:
   <ms>_<key>.ready.json  judged 'fulfilled', stand not yet retired (applied by the next commitment scan, even when the
                          deed has since left the recent-deeds window)
   done/<key>.json        settled (not_fulfilled / unclear / applied): never asked again, across restarts
+  <ms>_<key>.gone.json   set aside: its stand was no longer held when its turn came (D-1726), or it offers composed text
+                         to a stand that does not name the writing (J-6802, may have been judged already). Kept on disk;
+                         known() does not read it, so the same stand+deed is queued again if that stand id returns
 A judge failure is not a verdict: the item stays queued; after NIGHT_MAX_TRIES it goes to the back of the queue."""
 from __future__ import annotations
 
@@ -86,6 +89,20 @@ def _settle(path: Path, rec: dict, verdict: str | None) -> None:
     path.unlink()
 
 
+def _offered(rec: dict) -> bool:
+    """J-6802: an item already queued on composed text for a stand that does not name the writing is not judged or applied."""
+    from core import achieved_composed
+    return achieved_composed.offered(str(rec["full"].get("statement", "")), rec["row"].get("deed_origin"))
+
+
+def _set_aside(path: Path, rec: dict) -> None:
+    """Keep an unjudged item as .gone.json and give its ask back to the per-stand cap, so a returning stand is not held
+    back for a question the judge never saw."""
+    os.replace(path, path.with_name(path.name.replace(".wait.json", ".gone.json").replace(".ready.json", ".gone.json")))
+    from core import achieved_ask_cap
+    achieved_ask_cap.release(rec["row"].get("stand_id"), rec["row"].get("deed_key"))
+
+
 def fulfilled(active_ids: set) -> dict:
     """{stand_id: record} for 'fulfilled' verdicts whose stand is still held (oldest first). A record whose stand is gone
     (retired or dissolved, as saved on disk) is moved to done/. A file stays ready until then, so a scan that dies before
@@ -97,7 +114,10 @@ def fulfilled(active_ids: set) -> dict:
             if rec is None:
                 continue
             sid = rec["row"].get("stand_id")
-            if sid in active_ids:
+            if not _offered(rec):
+                profile.guard_path(folder())
+                _set_aside(path, rec)
+            elif sid in active_ids:
                 out.setdefault(sid, rec)
             else:
                 profile.guard_path(folder())
@@ -112,7 +132,7 @@ async def drain() -> int:
     Returns how many got a verdict."""
     global _retry_after
     from core import commitment_ledger as cl
-    n = 0
+    n = gone = unnamed = 0
     while not JUDGE_AT_NIGHT or _asleep_for_judging():
         files = night_queue.files(folder(), "wait")
         if not files:
@@ -121,6 +141,17 @@ async def drain() -> int:
         path = files[0]
         rec = _read(path)
         if rec is None:
+            continue
+        held = {c.get("id") for c in cl._load_active()}   # D-1726: empty = unreadable or nothing held: skip nothing
+        if held and rec["row"].get("stand_id") not in held:
+            _set_aside(path, rec)
+            gone += 1
+            await asyncio.sleep(0)
+            continue
+        if not _offered(rec):                                    # J-6802
+            _set_aside(path, rec)
+            unnamed += 1
+            await asyncio.sleep(0)
             continue
         row = {**rec["row"], "night_wait_s": round(time.time() - float(rec.get("queued") or time.time()))}
         if cl._flow_on("whole_text"):
@@ -142,9 +173,12 @@ async def drain() -> int:
         else:
             _settle(path, rec, verdict)
         n += 1
+        from core import curiosity_prefire; await curiosity_prefire.turn()   # J-6535, off by default
         await asyncio.sleep(0)
-    if n:
-        logger.info("[%s] night judging: %d judged, %d still queued", _WHO, n, len(night_queue.files(folder(), "wait")))
+    if n or gone or unnamed:
+        logger.info("[%s] night judging: %d judged, %d set aside (stand no longer held), %d set aside (composed text, "
+                    "stand does not name the writing), %d still queued",
+                    _WHO, n, gone, unnamed, len(night_queue.files(folder(), "wait")))
     return n
 
 

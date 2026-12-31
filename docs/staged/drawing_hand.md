@@ -5,7 +5,7 @@
 
 ```plan-state
 stage: partial
-phase: Image engine, drawing hand and eye built and merged; NASCENCE_DRAWING_HAND=1, NASCENCE_DRAWING_RENDER=1 and NASCENCE_EYE=live set in the Control Panel (commit e0ce97bc); first real render F-5601 (480 s at 16 threads); no live Du run yet. Drawing school lesson 1e, eye seed part and registry discard verb unbuilt; D-1005 CPU budget open
+phase: Image engine, drawing hand and eye built and merged; NASCENCE_DRAWING_HAND=1, NASCENCE_DRAWING_RENDER=1 and NASCENCE_EYE=live set in the Control Panel (commit e0ce97bc); first real render F-5601 (480 s at 16 threads); no live Du run yet. Drawing school lesson 1e, eye seed part and registry discard verb unbuilt; CPU budget deferred (D-1005)
 verified: 2026-12-11
 next: Travis: launcher line NASCENCE_DRAWING_GRADE=live (or hold as SHADOW)
 ```

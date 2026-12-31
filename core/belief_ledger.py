@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 _PATH = Path(__file__).parent.parent / "data" / "belief_ledger.jsonl"
-SOURCES = ("look", "use", "carry")
+SOURCES = ("look", "use", "carry", "scene")   # J-6659: core/belief_feed.py adds use and scene
 
 
 def enabled() -> bool:
@@ -77,7 +77,8 @@ def note(key: str, truth_item: dict, source: str, now: float | None = None, path
         pass
 
 
-def report(registry_keys, path: Path | None = None, lamp_key: str = "oil_lamp") -> dict:
+def report(registry_keys, path: Path | None = None, lamp_key: str = "oil_lamp",
+           since: float = 0.0) -> dict:
     """Offline gate read for the pre-registered metrics (a coverage, b drift share, c quartiles)."""
     p = path or _PATH
     seen, drift_n, reads_n, ages = set(), 0, 0, []
@@ -87,6 +88,8 @@ def report(registry_keys, path: Path | None = None, lamp_key: str = "oil_lamp") 
                 try:
                     r = json.loads(ln)
                 except Exception:
+                    continue
+                if float(r.get("ts", 0) or 0) < since:
                     continue
                 if r.get("kind") == "belief":
                     seen.add(r.get("item_key"))

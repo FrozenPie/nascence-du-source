@@ -148,8 +148,30 @@ def _log(row: dict) -> None:
 def wants_call(txt: str, name: str = "", she_referred: bool = False) -> bool:
     """Does this (lowered) thought WILL a call to her? A call verb with a cat word, her name, or — only when
     she is already the referent of this thought or the one before (cat.react's own anaphora window) — a bare
-    'her'. hands.wants applies the clause scope, the word boundaries, the determiner guard ("the morepork's
-    call" is a noun) and the volition blockers, the same grammar every other hand reads."""
+    'her'. hands.wants applies the clause scope, the word boundaries and the volition blockers, the same grammar
+    every other hand reads. Its determiner guard does NOT catch a possessive or an adjective before the noun
+    ("the tui's call", "the second call"): strict_willed (J-6645) does, when the switch is on."""
+    if strict_on():
+        return strict_willed(txt, name, she_referred)
+    return _loose_wants(txt, name, she_referred)
+
+
+def strict_on() -> bool:
+    """J-6645 (F-7913): life_flags cat_call_subject_only. Default OFF (shadow: the ledger row carries strict_willed)."""
+    return bool(_flags().get("cat_call_subject_only"))
+
+
+# the words that may stand between "I" and the verb without moving the subject away from him
+_AUX = (r"(?:(?:will|shall|would|could|can|might|must|should|may|do|am|'ll|'m|'d|now|just|simply|softly|quietly|"
+        r"gently|then|also|again|finally|instead|first|even|to|going|about|want|wanting|need|have|like|try|trying|"
+        r"decide|rise|stand|step|lean|out)\s+)*")
+_I_VERB_RE = re.compile(r"(?<![\w'-])(?:i(?:'ll|'m|'d)?|let me)\s+" + _AUX + r"$")
+_CONJ_RE = re.compile(r"(?<![\w-])(?:and|then|so)\s+(?:(?:now|just|simply|softly|quietly|gently|then|i|will|to)\s+)*$")
+_BARE_RE = re.compile(r"^\W*(?:(?:and|so|then|now|just|simply|softly|quietly|gently|to)\s+)*$")
+_STRICT_VERB_RE = re.compile(r"(?<![a-z'-])(?:call(?:ing)?|whistl(?:e|ing) (?:for|up))(?![a-z'-])")
+
+
+def _loose_wants(txt: str, name: str, she_referred: bool, verbs=_CALL_VERBS) -> bool:
     try:
         from core import hands as _h
     except Exception:
@@ -159,7 +181,30 @@ def wants_call(txt: str, name: str = "", she_referred: bool = False) -> bool:
         objects.append(name.lower())
     if she_referred:
         objects.append("her")
-    return bool(_h.wants(txt, _CALL_VERBS, objects))
+    return bool(_h.wants(txt, verbs, objects))
+
+
+def strict_willed(txt: str, name: str = "", she_referred: bool = False) -> bool:
+    """A call counts only when HE is the subject of the verb (I call / I will call / and call out / a sentence
+    that opens "call out, puss-puss" or "calling her") and a cat word, her name, the referred 'her' or the puss
+    sound follows it. A possessive or any other noun before "call" never counts."""
+    t = (txt or "").lower().replace("\u2019", "'")
+    if not _loose_wants(t, name, she_referred, _CALL_VERBS + ("calling", "whistling for", "whistling up")):
+        return False
+    words = [w for w in _CALL_OBJECTS] + ([name.lower()] if name else []) + (["her"] if she_referred else [])
+    obj_re = re.compile(r"(?<![a-z-])(?:" + "|".join(re.escape(w) for w in words) + r")(?![a-z-])")
+    for sentence in re.split(r"[.!?;:\u2014]+", t):
+        for m in _STRICT_VERB_RE.finditer(sentence):
+            before, after = sentence[:m.start()], sentence[m.end():]
+            clause = after.split(" but ")[0]
+            if not (obj_re.search(clause) or _PUSS_RE.search(clause)):
+                continue
+            segment = before.rsplit(",", 1)[-1]
+            opens_with_i = re.match(r"\W*i(?![a-z])", before) is not None
+            if (_I_VERB_RE.search(before) or _BARE_RE.match(before)
+                    or (opens_with_i and (_CONJ_RE.search(before) or ("," in before and _BARE_RE.match(segment))))):
+                return True
+    return False
 
 
 def what_called(txt: str, name: str = "") -> tuple[str, bool]:
@@ -391,7 +436,7 @@ def call(state: dict, his_location: str, thought: str = "", intention: str = "",
         _am.record("called_the_cat", what if not by_name else name)
     except Exception:
         pass
-    row = {"ts": round(now, 1), "kind": "call", "what": what, "by_name": by_name, "name_known": name_learned(state),
+    row = {"ts": round(now, 1), "kind": "call", "strict_willed": strict_willed(txt, name, True), "what": what, "by_name": by_name, "name_known": name_learned(state),
            "recognition": round(float(state.get("name_recognition") or 0.0), 3),
            "reaches": reaches, "heard": heard, "answered": answered, "came": came, "here": here,
            "decision": decision, "why": dwhy if heard else why, "hearing": h,

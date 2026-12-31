@@ -1,5 +1,5 @@
 """J-1880 / F-2503: unit tests for model_client.lane_is_tripped and the two single-endpoint callers that use it
-(core/sitting.py judge_dwell_release, core/competence.py run_tier3_probe_loop).
+(core/sitting.py judge_dwell_release, core/witness_sample.py probe).
 
 ISOLATED: no network, no hub. The breaker's clock is fake, call_node is a fake, sitting's state/log paths and every
 telemetry path are redirected to a temp dir. `import core` comes first and its __file__ is asserted to lie in the
@@ -20,7 +20,7 @@ assert Path(core.__file__).resolve().is_relative_to(ROOT), core.__file__
 from core import model_client as mc            # noqa: E402
 from core import telemetry as tel              # noqa: E402
 from core import sitting                       # noqa: E402
-from core import competence                    # noqa: E402
+from core import witness_sample                # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="j1880_failfast_"))
 tel._DATA = TMP
@@ -145,51 +145,24 @@ def t_sitting_breaker_error_fails_open():
     assert len(calls) == 1 and r is not None
 
 
-def _tier3_stub():
-    return types.SimpleNamespace(
-        _tier3_queue=[{"question": "q one", "domains": ["d"], "answer": "orig answer", "cycle_id": "c"}],
-        _stability_score=lambda xs: None, _record_external_accuracy=lambda *a, **k: None, _save=lambda: None)
-
-
-def _run_tier3(stub):
-    async def go():
-        real_sleep = asyncio.sleep
-
-        async def fast_sleep(_):
-            await real_sleep(0)
-        competence.asyncio.sleep = fast_sleep
-        try:
-            state = types.SimpleNamespace(last_human_ts=0.0, interrupt_requested=False)
-            t = asyncio.create_task(competence.CompetenceTracker.run_tier3_probe_loop(stub, state))
-            for _ in range(20):
-                await real_sleep(0)
-            t.cancel()
-            try:
-                await t
-            except asyncio.CancelledError:
-                pass
-        finally:
-            competence.asyncio.sleep = real_sleep
-    asyncio.run(go())
-
-
-def t_tier3_failfast_when_tripped():
+def t_witness_failfast_when_tripped():
     calls = []
 
     async def fake(base_url, *a, **k):
         calls.append(base_url)
         return "Not sure."
     mc.call_node = fake
-    stub = _tier3_stub()
+    item = {"question": "q one", "answer": "orig answer", "domains": ["science"], "cycle_id": "c", "stability": 1.0}
+    from core import observer_sink
+    observer_sink._SINK_F = TMP / "judge_verdicts.jsonl"
     trip()
-    _run_tier3(stub)
-    assert calls == [] and stub._tier3_queue == [], (calls, stub._tier3_queue)   # probe skipped, nothing sent anywhere
+    assert asyncio.run(witness_sample.probe(item)) is False
+    assert calls == [], calls                                   # probe skipped, nothing sent anywhere
     assert mc._BREAKER[A]["skipped"] >= 1
-    # closed lane: the probe goes to the SAME single endpoint (and only it)
+    # closed lane: both calls go to the SAME single endpoint (and only it)
     mc._BREAKER.clear()
-    stub = _tier3_stub()
-    _run_tier3(stub)
-    assert calls == [competence._TIER3_WITNESS_URL], calls
+    assert asyncio.run(witness_sample.probe(item)) is True
+    assert calls == [witness_sample.WITNESS_URL] * 2, calls
 
 
 if __name__ == "__main__":

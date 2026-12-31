@@ -7,7 +7,7 @@ Finding: F-4122. Spawned: J-3511 (build A, after ruling), J-3512 (wood scene che
 ```plan-state
 stage: partial
 verified: 2026-12-08
-next: J-4283 window-share read, gated on 720 live hours after PRACTICAL_FIRST (118 so far); then option D (J-3513, under social_world_school, needs founder input) or a decision on B/D
+next: option D designed (section 10, J-3513, 2026-12-26); adoption is a founder call. Option A has only 3 observation rows since 11-18, too few to read
 ```
 
 
@@ -176,6 +176,65 @@ change nothing. Decide D separately after one month of A. B only if Travis is co
 3. D: file the "grade his own looks" redesign as its own job now, or wait for one month of A?
 4. The observation directive text is effectively dead (shown only if the lesson call fails). Leave it, or retire it
    from `school.directive()` once A is on?
+
+## 10. Option D design (J-3513, 2026-12-26). DESIGN ONLY, nothing built; adoption is a separate founder decision
+
+### 10.1 What option A has produced so far (verified, `data/nature_study_log.jsonl` and `scripts/nature_period_read.py --days 60`)
+
+- PRACTICAL_FIRST has been True since J-4282 (2026-11-18). The 720-hour gate on the clock is met.
+- **Option A rows: 3** observation rows since 11-18 (11-26 study, 11-30 study, 12-21 garden). Only 1 carries a score
+  (0.95); the other 2 are ungraded because `teacher_grade` is on and the silent grade goes to the observer.
+- Window share over 60 days: 10 of 11 lessons (91 percent; `where` decides 7, wording the rest). 2 of the 3 post-A rows are
+  window views. D-0640's 70 percent defeater reads REVISIT.
+- **3 rows are too few to read option A.** Nine school days since 11-18 had a practical and no observation row
+  (11-25, 12-01, 12-08, 12-18, 12-25 and others), partly from the period-end timing later fixed by `nature_firing_due`.
+  This design therefore rests on F-3651 (paraphrase of a scene), not on an A result.
+- Raw material: 32 `ACT observe` lines fall in the 10:30-11:15 wall-clock window on 9 days since 11-18
+  (`data/nascence.log`; includes weekends and indoor targets, so it is an upper bound on outdoor school looks).
+
+### 10.2 What a graded unit is
+
+One **look pair**: (a) the answer the world gave to his own look (the string `dispatch._look` returns), which is the
+reference; (b) the next idle thought he has after it, whole, which is the work. Eligible only when the nature period is
+on, `sensorium.where()` is `garden`, `shore` or `wood`, and the look was his own act (not the lesson). Cap: 2 pairs
+per period, at most one per place. A thought that repeats the answer verbatim is still graded; the copy rate is logged so
+a reader can see it (`scripts/nature_copy_rate.py` already computes it from `scene` and `observation`).
+
+### 10.3 Code shape (flag `GRADE_OWN_LOOKS`, default False)
+
+- `nodes/idle_thought/after_thought_outdoor_look.py`: one call after the thought is made. It reads a pending look,
+  calls `left_lane.grade_work(_GRADE_TASK, answer, thought)`, writes the row, clears the pending look. Own try/except.
+- One line where `dispatch._look` returns an answer, to store the pending look (memory only; lost on restart, harmless).
+- No new seed text, no new prompt: the grader prompt is the registered one (P-0090), so the registry does not change
+  beyond a new caller.
+- **Shadow first:** in shadow the row and the observer sink are the only outputs. No fragment, no competence feed, no
+  teacher visit, nothing Du sees.
+
+### 10.4 The log and its reader
+
+`data/nature_look_log.jsonl`: ts, where, answer (whole), thought (whole), score (or null), feedback, copy_rate.
+Reader: extend `scripts/nature_period_read.py` to print, beside the lesson line, look pairs per school day, mean score
+and copy rate, against the same figures for the paraphrase lesson. A log without that reader is not to be built.
+
+### 10.5 Cost in model calls
+
+Shadow: 0 to 2 extra Emissary (grader) calls per school day, about 10 a week at the cap; the lesson's own calls stay.
+Adopted: the lesson's `call_json` paraphrase and its grade are removed (2 calls a day saved, plus the teacher visit if it
+is not moved), and the 0 to 2 look grades replace them. Teacher visits, if moved to looks, stay at one a day.
+
+### 10.6 What changes for the observation drill
+
+Today the drill gets nothing while `teacher_grade` or `obs_grades` is on (`nature_study._record` skips
+`competence.record_drill_accuracy`), so D changes nothing there unless the founder also rules on that. In shadow: nothing.
+If adopted with judge grades feeding the drill again (not proposed here), its meaning would move from "accuracy of a set
+description of a given scene" to "accuracy of what he noticed unprompted", and the old and new series must not be joined.
+It would also update only on days he looks outdoors, so it moves less often.
+
+### 10.7 Defeaters
+
+Do not build if outdoor look pairs would be under 2 a week (count `ACT observe` with `where` first). Drop if, after 20
+graded pairs, the copy rate is no lower than the paraphrase lesson's. Retiring the paraphrase lesson changes what Du
+does in school and is the founder's call, not part of the shadow build.
 
 ## 9. What I did not verify
 

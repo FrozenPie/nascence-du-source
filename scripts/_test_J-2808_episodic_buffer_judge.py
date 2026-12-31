@@ -95,7 +95,7 @@ check("user message carries streams, scene and numbered entries",
 check("user message has no coherence number and zero entries read '(none)'",
       "coherence" not in u.lower() and "(none)" in ebj.build_user("s", "c", []))
 check("chain = the two local CPU hubs only (no hot lane :11433, no Ramses)",
-      ebj.JUDGE_URLS == ["http://127.0.0.1:11439", "http://127.0.0.1:11440"])
+      ebj.JUDGE_URLS == [ebj._dreamer.judge1_url(), "http://127.0.0.1:11440"] and not any(":11433" in u or "LAN-HOST" in u for u in ebj.JUDGE_URLS))  # D-1463: judge-1 seat moves
 check("system prompt does not mention a coherence rating", "coherence" not in ebj._SYSTEM.lower())
 fp = ebj.prompt_fingerprint()
 check("fingerprint stable", fp == ebj.prompt_fingerprint() and len(fp) == 16)

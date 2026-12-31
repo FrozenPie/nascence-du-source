@@ -5,8 +5,9 @@
 ```plan-state
 stage: shadow
 phase: night stage built (J-5865): waking records, night matches all hypotheses; record only, nothing Du reads changes
-verified: 2026-12-11
-next: Founder hand-reads J-5866 sheet; then rule on open-first vs faded ranking, dream feed
+verified: 2026-12-31
+evidence_read: 2026-12-26
+next: J-6772 step 1 built (F-8131). Next: run the pair reader over the 36 non-self pairs in docs/lab/J-6772_data/pairs.json (needs :11433), blind hand read of the bearing ones; the fixed line stays >=15 would-show yes.
 cluster: 7
 ```
 
@@ -75,7 +76,10 @@ fine (birds matched through his own knowledge though the passage names none); th
 - Subjects come from the sources themselves, not from clustering (clustering failed 12-09).
 - A link only grows when a match is confirmed.
 
-## Current State — verified 2026-12-11
+## Current State — verified 2026-12-31
+
+- **2026-12-31** (F-8131): 2026-12-31 J-6772 step 1 (F-8131): night arrivals VERSION 3 drops self-matches from recording and surfacing (verbatim, same study session, born during the sitting); shadow row carries self_dropped, self_dropped_by, self_dropped_at_selection. Record only. Replay over the J-6667 selected pairs leaves 36 (docs/lab/J-6772_data/pairs.json). Step 2 (reader over them, blind hand read) needs the model and is open. The likelihood sensor's own pool is unchanged. Unproven on a live night.
+- **2026-12-29** (F-8088): J-6667 / D-1706: offline pair read over selected pairs fails its line (would-show 2 of 30, line 15). 209 of 272 selected pairs are self-matches (question taken from the same sitting's study note). Stage stays record only; J-6772 drops self-matches and reads the 63 non-echo pairs.
 
 - **2026-12-11**: 916 links from 24 arrivals over 3 nights (corrected the same day: 14,626 was a character count) say similar, not how they bear; offline pair reading J-5909 (F-6904) said does not bear for 50 of 100; links live in data/arrival_links.jsonl, not memory_edges (F-6901). Pair reading design: sleep_as_a_mode 3.8
 - **2026-12-09** (F-6853): 12-09 J-5866: night arrivals v2. Recording split from surfacing: every pair >= 0.50 appended to data/arrival_links.jsonl (ids + sim, ~16 B/link); 10 surfaced a night with 7-night rest and 7-night competition window; no queue file; arrival vectors kept 7 nights so late-embedded hypotheses meet them. Replay F-6853: 748 KB per 120-arrival night (v1 5.7 MB), 0.7 s warm nights. VERSION 2, switch unchanged. Hand-read of 30 pairs pending (docs/lab/J-5866_night_arrivals_v2_handread.md, uncommitted).

@@ -12,8 +12,11 @@ data/recall_served_log.jsonl, written from core/orchestrator.py immediately befo
 runs (so state.memory_fragments is the final set Recall/Reflection/Executive/Voice saw this cycle,
 including introspective re-bind, library and epistemic-search additions). Row:
   {ts, cycle_id, input_type, path: "voice", recall_ran, recall_confidence, introspective_passes,
-   content_mode, n, fragments: [{fragment_id, origin, layer, abstraction_level, relevance}],
-   founder_recall_ids}
+   content_mode, n, fragments: [{fragment_id, origin, layer, abstraction_level, relevance,
+   source_label, written_by, via, via_age_s}], founder_recall_ids}
+J-6607: the last four columns are the source of each served memory (the label my nodes show for it, the cycle
+kind that wrote it, and which query sources selected it), from core/served_source.py. Log only, no ranking
+change. Off switch: flow switch `served_source_label_off` (rows then have the first five columns only).
 
 CONTRACT. Feeds nothing Du experiences (D-0434): no node reads this file or this module. Never
 raises, never blocks the cycle (fail-open, debug log only). Fenced with profile.guard_path (D-0179):
@@ -49,13 +52,32 @@ def _frag_row(f) -> dict | None:
         rel = round(float(rel), 3) if rel is not None else None
     except Exception:
         rel = None
-    return {
+    row = {
         "fragment_id":       str(fid),
         "origin":            getattr(f, "origin", None),
         "layer":             getattr(f, "layer", None),
         "abstraction_level": getattr(f, "abstraction_level", None),
         "relevance":         rel,
     }
+    row.update(_source_columns(f))   # J-6607: source_label, written_by, via, via_age_s (core/served_source.py)
+    return row
+
+
+def _source_columns(f) -> dict:
+    """J-6607: the source columns of one served memory. {} on any failure or with the off switch on."""
+    try:
+        from core import served_source
+        return served_source.columns_for(f) or {}
+    except Exception:
+        return {}
+
+
+def _end_source_row() -> None:
+    try:
+        from core import served_source
+        served_source.end_row()
+    except Exception:
+        pass
 
 
 def build_row(state) -> dict:
@@ -64,6 +86,7 @@ def build_row(state) -> dict:
         r = _frag_row(f)
         if r:
             frags.append(r)
+    _end_source_row()   # J-6607: the next row's `via` starts clean
     rec = getattr(state, "recall", None)
     conf = getattr(rec, "confidence", None) if rec is not None else None
     fr_ids = []

@@ -11,7 +11,6 @@ stage: staged
 phase: draft plan; nothing built; no prompt changed
 verified: 2026-12-13
 next: F0 arm B passes all four lines on the same pack (F-7135: false fires 1/0, schema 2.1 pct, agreement 95.7 pct; catches 9 of 18 deeds); held-out check J-6140 before M2; labels J-6139; founder answers section 8
-open_decisions: D-1535
 ```
 
 ## 1. What already exists (searched 2026-12-12)

@@ -16,7 +16,7 @@ organ-by-organ verdict.
 ```plan-state
 stage: partial
 phase: MIXED: Mineness live but NOT a confirmed win (D-0698, F-4317, about +0.03 like-for-like); Butlin scorecard strict (D-0990); keystone: D-0279 ruled 09-24, pooled cross-regime read chosen 10-08 (F-2609): coherence causal self-model wins (MAE 0.069 vs 0.265), novelty re-anchored wins in shadow (J-2010), vitality v2b not a win (F-6596); recall-wager introspection untestable (F-6748); within-cycle re-entry (Tier-2 A) tried and not successful, closed 12-12, not counted as built
-verified: 2026-12-12
+verified: 2026-12-24
 evidence_read: 2026-12-08
 next: J-5732 and J-5275 memory benchmark (needs per-download yes and Du down; Du is down in the 12-12 lab window). J-2546 critical-periods re-read needs one >7d uninterrupted window; its live-hours gate only re-defers. J-6025 finds a different outcome source for thick introspection.
 history: docs/plan_history/the_consciousness_program.md
@@ -26,7 +26,9 @@ cluster: 0
 
 ---
 
-## Current State — verified 2026-12-12 (see 2026-09-24 dated note at the end of this section for why the stamp jumped straight from 08-23; 2026-09-25's own update is the D-0279 gate-redefinition dated entry in the causal-substrate chain below; 2026-09-27's own touch is J-1356's regime-supersession re-check in that same chain — a real evidence-bearing check of the one active thread, not a full re-review of every section)
+## Current State — verified 2026-12-24 (see 2026-09-24 dated note at the end of this section for why the stamp jumped straight from 08-23; 2026-09-25's own update is the D-0279 gate-redefinition dated entry in the causal-substrate chain below; 2026-09-27's own touch is J-1356's regime-supersession re-check in that same chain — a real evidence-bearing check of the one active thread, not a full re-review of every section)
+
+- **2026-12-24** (F-7637): J-2546 critical-periods re-read (2026-12-24): still cannot run. No uptime window over 7 days in either pass; longest since 11-28 is 3.595 d. MIXED/INSUFFICIENT, no verdict on clustering either way. J-2546 stays open, now gated on one single boot of 192 h (the old summed live-hours gate came due without the condition being met).
 - **2026-12-12** (F-7004): J-6025: no existing log can carry a new thick-introspection test (drill per-item ratings are constant; other logs lack a confidence, a self-report or a varying outcome). The route to one is the self_rating_redesign offline trial.
 
 - **2026-12-09** (F-6748): Recall-wager introspection is untestable: the outcome never varies; needs a different outcome source.

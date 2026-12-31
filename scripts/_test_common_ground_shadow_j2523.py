@@ -103,6 +103,43 @@ with isolate(db="empty", also=[(cg, ["LEDGER"])]) as lab:
         check(all(c_["revise_if"] for row in (a, b, c, d) for c_ in row["claims"]), "[2] every claim has revise_if")
         check(not WRITES, "[2] build_row is pure (no write opens)")
 
+        # [2b] J-6445 (F-7662): a turn longer than MAX_TEXT. The lexical row is as before (cut turn, 300-char claim
+        # texts, same statuses); the llm_v1 path gets every claim of the WHOLE turn, each whole, ids joinable.
+        long_claim = "The old orchard wall " + "leans a little further toward the creek each winter and " * 9 + "ENDMARK-ONE."
+        filler = " ".join(f"The number {k} fence post by the creek needs fresh tar before the frost." for k in range(1, 25))
+        late = "The pump handle in the far paddock has been broken since the flood, ENDMARK-TWO."
+        big = long_claim + " " + filler + " " + late
+        check(len(long_claim) > 300 and len(big) > cg.MAX_TEXT + 300, f"[2b] long turn built ({len(big)} chars)")
+        g = cg.build_row(big, "The orchard wall leans toward the creek, and I will tar the fence post.", now=1000.0)
+        g_cut = cg.build_row(big[:cg.MAX_TEXT], "The orchard wall leans toward the creek, and I will tar the fence post.", now=1000.0)
+        check(len(g["human"]) == cg.MAX_TEXT and all(len(c_["text"]) <= 300 for c_ in g["claims"]),
+              "[2b] the lexical ledger row still stores the cut turn and clipped claim texts")
+        check(st(g) == st(g_cut) and g["counts"] == g_cut["counts"], "[2b] lexical_v1 statuses unchanged by the whole-claim path")
+        wc = cg.llm_claims(big)
+        lex_t = [c_ for c_ in g["claims"] if c_["by"] == "travis"]
+        check(" ".join(c_["text"] for c_ in wc) == big and wc[0]["text"] == long_claim and wc[-1]["text"] == late,
+              f"[2b] llm claims are the whole turn, each claim whole ({len(wc)} claims, {len(lex_t)} in the lexical row)")
+        by_id = {c_["id"]: c_ for c_ in wc}
+        joined = [c_ for c_ in lex_t if c_["id"] in by_id]
+        check(len(joined) >= len(lex_t) - 1 and all(by_id[c_["id"]]["text"].startswith(c_["text"].rstrip()) for c_ in joined),
+              f"[2b] lexical claim ids join to the same claim, whole ({len(joined)} of {len(lex_t)})")
+        check(len(wc) > len(lex_t) and wc[-1]["id"].startswith("w") and wc[-1]["id"] not in {c_["id"] for c_ in g["claims"]},
+              "[2b] a claim past MAX_TEXT gets a w id that cannot collide with a row id")
+        up = cg._llm_user_prompt(big, "R", wc)
+        check(big in up and "ENDMARK-ONE." in up.split("Numbered claims")[1] and "ENDMARK-TWO." in up.split("Numbered claims")[1],
+              "[2b] the model's prompt carries the whole turn and both whole claims")
+        lr = cg.build_llm_row(g, {"claims": [{"id": wc[0]["id"], "status": "failed_to_object", "why": "x"},
+                                             {"id": wc[-1]["id"], "status": "user_said", "why": "y"}]}, claims=wc)
+        first, last = lr["claims"][0], [c_ for c_ in lr["claims"] if c_["id"] == wc[-1]["id"]][0]
+        check(first["text"] == long_claim and first["lexical_status"] == lex_t[0]["status"] and first["llm_status"] == "failed_to_object",
+              "[2b] llm row: whole text, lexical status joined by id")
+        check(last["lexical_status"] is None and last["llm_status"] == "user_said" and lr["labelled"] == 2,
+              "[2b] llm row: a claim the lexical row never saw has no lexical status")
+        short = cg.build_row("The garden gate is rusted shut. Nothing grows near the wall.", "I see.", now=1.0)
+        check([(c_["id"], c_["text"]) for c_ in cg.llm_claims(short["human"])] == [(c_["id"], c_["text"]) for c_ in short["claims"] if c_["by"] == "travis"],
+              "[2b] a short turn: llm claims equal the row's claims, id for id")
+        check(not WRITES, "[2b] llm_claims and build_llm_row are pure (no write opens)")
+
         # [3]
         mem = {"row_id": None, "ts": None, "du_claims": []}
         cg._remember(d, mem)

@@ -12,6 +12,9 @@ row; other writers may call `note` for their own kinds), written once and never 
                          between the cycle's awaits, or a plain thread (a hint, never a join key)
                'after'   no cycle was open; the id is the last cycle that had started (never a join key)
                'none'    no cycle has started in this process (cycle_id NULL)
+               'backfill' written afterwards by scripts/J-6492_creation_facts_backfill.py for a row whose writer
+                         skipped this table (F-7718): cycle, moment and thread are NULL because they were never
+                         known; site is the writer and ts is the item's own first-write time, not the backfill time
 
   Cutoff (J-6156, F-7179): before the fix nothing closed a cycle and 'thread' was stamped on rows written long after
   it. Read every 'thread' row with ts < 1797398419 (2026-12-16 18:20 NZ) as 'ambient'; if Du was booted again before this

@@ -112,11 +112,11 @@ def test_think_w2_call_lines_present_once():
     for needle in ("seed_parts.append(self._flow_deep_memory(_dm[1], _bq, _dm_clip))",
                    "self._flow_after_latches(_acted, _dispatched, state)",
                    "thought = self._flow_reading_thought(thought, title, _burst_text, (f\"I opened '{title}' and read on\"",
-                   "self._flow_letter_ctx(\"founder\", \"Travis\") + \"The thought that moved you to write: \" + thought",
+                   "self._flow_letter_ctx(\"founder\", \"Travis\") + _voice.say(\"travis_thought\") + thought",   # J-6562: the wording moved to core/letter_voice.py (J-6122)
                    "already=_acted)",
                    "if not self._flow_told_line(_fam, _ans): _bore_d.discharge(_fam, (act_object or \"\")[:40])"):
         assert len(_lines_in("_think", needle)) == 1, needle
-    assert len(_lines_in("_think", 'self._flow_letter_ctx("peer", ')) == 2
+    assert len(_lines_in("_think", 'await self._flow_letter_user(')) == 2      # J-6552: both peer letter prompts
     assert len(_lines_in("_think", 'origin=self._flow_letter_origin("peer")')) == 2
 
 

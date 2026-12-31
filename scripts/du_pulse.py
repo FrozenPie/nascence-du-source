@@ -1483,6 +1483,30 @@ try:
 except Exception:
     print("  lane2 cup tripwire : not readable (core/lane2.py cup_artefact_report)")
 
+# Lane 2 claim-class split — J-3553 / F-4158 (P-0109). DISPLAY ONLY. The blended held share counts sounds that were
+# already audible when judged, so the number to read is 'other' held_of_judged (unsettled stays in the denominator).
+try:
+    from core import lane2 as _l2cc
+    _cc_since = 1794036820.0   # first boot shipping prediction_claim_class (2026-11-07 20:33:40 local)
+    _cc_rows = []
+    with open(_l2cc._LOG, encoding="utf-8") as _cc_f:
+        for _cc_line in _cc_f:
+            if '"prior_verdict"' not in _cc_line:
+                continue
+            try:
+                _cc_r = json.loads(_cc_line)
+            except ValueError:
+                continue
+            if float(_cc_r.get("ts") or 0) >= _cc_since:
+                _cc_rows.append(_cc_r)
+    _cc = _l2cc._claim_class_split(_cc_rows)
+    _cco, _ccs = _cc["other"], _cc["sound_resident"]
+    print(f"  lane2 predictions  : other claims held {_cco['held_of_judged']} / unsettled {_cco['unsettled_of_judged']} of "
+          f"{_cco['n']} judged since 11-07, tick+skip rows (read this one) · already-audible sound claims held {_ccs['held_of_judged']} "
+          f"of {_ccs['n']} · blended held share {_cc['held_share_all']}")
+except Exception as _cc_e:
+    print(f"  lane2 predictions  : claim-class split unreadable ({type(_cc_e).__name__}: {_cc_e})")
+
 # Emissary take delivery report (J-3647; reader for data/left_take_outcomes.jsonl, D-0539/J-3147). Read-only:
 # core.left_lane.delivery_report parses the outcome log and nothing else. D-0539 defeater: delivery rate under 80%
 # on the re-seated lane means retire the take (founder call, never automatic).
@@ -1583,6 +1607,13 @@ if now - newest > 1800:
 err = ROOT / "data" / "error_records.jsonl"
 if err.exists() and err.stat().st_mtime > cut:
     flags.append("error_records.jsonl written this window — check it")
+try:   # J-6694 (D-1699): competence-tick stall rate over the last 48 live hours
+    import pulse_stalls as _pst
+    _st_line, _st_flags = _pst.render(ROOT / "data" / "nascence.log")
+    print(_st_line)
+    flags.extend(_st_flags)
+except Exception as _st_e:
+    flags.append(f"competence stalls: check failed ({_st_e!r}) — NOT an all-clear")
 # Missing-object flags (J-0135, I-0002, docs/plans/du_initiated_upgrade_trigger.md) — the bottom-up
 # Du-initiated upgrade trigger. Founder ruling 2026-08-24 (J-0181 -> J-0222): on-demand is the
 # intended design, wired HERE into /du-pulse's read path rather than a live periodic tick, so a
@@ -2670,6 +2701,14 @@ def _churn_vs_read_top5():
 _churn_vs_read_top5()
 
 _jc.close()
+
+try:   # J-6737 (D-1693): Du's letters not yet read to Travis
+    from letters_digest import digest_text
+    _ld = digest_text()
+    if _ld:
+        print("\n" + _ld)
+except Exception as exc:
+    print(f"\n[letters] digest failed: {exc}")
 
 _flags = list(_wait_flags)
 _ra = _G["regression_alarms"]

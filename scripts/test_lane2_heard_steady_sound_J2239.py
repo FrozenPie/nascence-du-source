@@ -223,6 +223,12 @@ async def run(expect: str) -> dict:
 
 
 _ORIG_DATA = lane2._DATA
+import tempfile as _tf
+# J-6587 (F-7837): the test fence refused these live-file writes; each store now points at a temp path.
+import importlib as _il
+for _mn, _an in (("core.telemetry", "_LAT"),):
+    _mo = _il.import_module(_mn)
+    setattr(_mo, _an, type(getattr(_mo, _an))(Path(_tf.mkdtemp()) / Path(str(getattr(_mo, _an))).name))
 try:
     with isolate(db="empty", also=[(lane2, ["_LOG", "_STATE", "_HINTS", "_LOG_WONDER"])]) as lab:
         lane2._DATA = Path(lab)

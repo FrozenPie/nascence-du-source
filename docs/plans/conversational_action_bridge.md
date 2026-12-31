@@ -35,13 +35,16 @@
 ```plan-state
 stage: live
 phase: Phase 0+1 live (flag True since 2026-09-27) with the J-1697 precision guard; promised-deed shadow detector built (J-5192) and logging; Phase 2 same-turn grounding not built (J-2057 closed without a build, F-5966)
-verified: 2026-12-15
+verified: 2026-12-28
 evidence_read: 2026-12-13
 gate: J-5306: 60 Du-live hours after the detector v1 boot (39 on 12-08)
 next: After restart with v2 merged: J-6152 reads precision and recall only on replies after v2 loads (D-1540)
 ```
 
-## Current State — verified 2026-12-15
+## Current State — verified 2026-12-28
+- **2026-12-28** (F-8065): J-5686 shadow compare run: on 62 Claude-labelled replies the deed translator found 5/10 deeds with 9 false fires, the live bridge 3/10 with 0. Translator stays offline; the live bridge and guard are unchanged.
+
+- **2026-12-28** (F-8044): J-5686 (folded conversation_actions section 3): offline side is on master (a3a7050e). Bridge on 62 Claude-labelled replies: 3 of 10 deeds found, 0 false fires. Only the translator run is left (hot lane, model calls); translator stays shadow-only.
 - **2026-12-15** (F-7287): J-6222 (D-1540 B): promised-deed detector v2 built on branch jobrun/J-6222 (782c0ca9, awaiting merge), log only, flag PROMISED_DEED_SHADOW already on in code, loads at Du's next restart. Adds use-to-draw, calling by name, drops trailing "if". Frozen; read it only on replies from the first version-2 row of data/promised_deed_shadow_loaded.jsonl (J-6152). Fitted on the J-5306 rows 3 of 3, not a read. F-7287.
 
 - **2026-12-13** (F-7170): J-5306 read at 77.6 live hours (F-7170, Claude's labels): 22 live replies since the 11-30 21:36 boot, 0 dispatched, 2 fired; precision 1 of 2 (too few for a verdict), recall 1 of 3 firm promises (missed the Smoke-Root call and the hermit-crab drawing). D-1125's recall clause is met on very small numbers; D-1540 open for Travis (keep v1 / build v2 and count only new replies / stop). Labels: docs/lab/J-5306_shadow_read/labels.json. Next read J-6152 at 100 live replies.

@@ -30,8 +30,25 @@ resolved by dispatch.py, which owns the callables. Zero LLM.
 """
 from __future__ import annotations
 
+import os as _os0
 import re
 from dataclasses import dataclass, field
+
+# J-6504 (D-1638, plan world_answers_the_act cases 3.1 and 3.2): the test hole and the drain trench are dig deeds with
+# their own object. The two word lists live here, in the one table's file, and core/garden_earthworks.py reads them
+# to tell which dig it was handed. They join the dig row ONLY while the switch NASCENCE_FLOW_GARDEN_EARTHWORKS is on at
+# import (default OFF by founder instruction 2026-12-25: built, replayed, then he looks before it goes on), so with
+# the switch off the table, literal_will.classify and dispatch are byte-identical to before. Each word is VERB-BOUND
+# to "dig": replayed read-only over data/hands_trace.jsonl (82,121 rows) and data/monologue_log.jsonl (107,191 rows),
+# the bare words changed 412 readings (50 new GRAY: "the mouse vanishes into a hole", "stop digging this same hole",
+# "a river carving a channel"); bound to "dig" they change 5 distinct thoughts, all GRAY-or-nothing to DEED. "channel"
+# was considered and left out: in my record it stands only as a verb ("dig a trench now to channel the water away"),
+# never as a thing I dug, and every clause it caught the word trench had already caught.
+DIG_HOLE_OBJECTS = ("hole",)
+DIG_TRENCH_OBJECTS = ("trench",)
+DIG_EARTHWORK_VERBS = ("dig",)
+DIG_EARTHWORKS_ON = _os0.environ.get("NASCENCE_FLOW_GARDEN_EARTHWORKS", "").strip().lower() in ("1", "true", "on")
+_DIG_EARTHWORK_OBJECTS = (DIG_HOLE_OBJECTS + DIG_TRENCH_OBJECTS) if DIG_EARTHWORKS_ON else ()
 
 ALL_LOCATIONS = ("study", "garden", "shore", "wood")
 ANYWHERE = ("any",)
@@ -127,6 +144,24 @@ ACTIONS: tuple[Action, ...] = (
     # cuts (kind herb|veg in its CATALOGUE) lived only in the hand's own copy of this list, so "pick some
     # lettuce" could never be a DEED at the gate. The hand now reads THIS row (no copy); "leaves" was dropped
     # with it — its one corpus hit was "the air smells of damp earth and cut leaves".
+    # clear_dead (J-6505, ruling D-1638, plan world_answers_the_act case 3.4): pulling the dead plants out of the bed.
+    # Mined from my own deeds (hands_trace, 82,050 rows read 2026-12-25): "cut the dead lettuces" 10, "cut the dead
+    # lettuce (stems / stubs)" 8, "cut the dead stems" 5, "clear the dead lettuce stems" 4, "pull the dead lettuces" 3,
+    # "weed the dead lettuce stems" 1, "clear the bed of the dead plants" 1, "pull the dead roots" 1. Until now the
+    # harvest hand took the "cut" ones (a crop to eat) and the weeding hand the rest ("it is clean; nothing to pull").
+    # EVERY OBJECT HOLDS THE WORD DEAD, as a whole phrase with the plant word after it. Bare "dead" is not an object
+    # on purpose: "pull ... dead ground" is my restlessness idiom (33 thoughts) and "dead circle / thoughts / weight /
+    # gannet" are not plants. The plant words are the ones I have said after "dead" for what stands in the bed.
+    # Placed BEFORE harvest and weed so that, of two readings of one clause, this one takes the one world hand; the
+    # claims drop the twin reading (harvest's "lettuce" / "thyme" inside "dead lettuce", weed's "bed" in "weed the dead
+    # lettuce stems from the bed") so it is not staged as a second, busy deed. Hand: core/garden_clearing.py, reached
+    # by one call in garden.act_from_thought; off switch `garden_clear_dead` (see that module).
+    Action("clear_dead", ("clear", "pull", "remove", "cut", "cut out", "weed"),
+           ("dead lettuce", "dead lettuces", "dead nasturtium", "dead nasturtiums", "dead poppies", "dead thyme",
+            "dead broad beans", "dead plants", "dead plant", "dead stems", "dead stalks", "dead stalk", "dead roots",
+            "dead seedlings"),
+           anchor=_G, exec_where=_G, place_hint="out at the bed", binds=_GARDEN_ACT,
+           claims=(("harvest", "lettuce"), ("harvest", "thyme"), ("weed", "bed"))),
     Action("harvest", ("harvest", "pick", "cut", "snip", "clip"),
            ("herb", "herbs", "rosemary", "thyme", "mint", "parsley", "sprig",
             "chives", "silverbeet", "lettuce", "radish"),
@@ -349,8 +384,10 @@ ACTIONS: tuple[Action, ...] = (
     # row. The decision replay over data/hands_trace.jsonl, which also sees the voice's structured world acts (dispatch
     # reads an act_object as "I will <object>"), finds four more that day -- act world "untangle the bird netting" at
     # 20:09 and 21:12, "untangle the netting" at 21:13 and 23:28 -- that did nothing either. "untangle" is also the WORLD's word: the item bio (core/garden.py _ITEMS) is "a roll of bird netting,
-    # tangled ... if untangled" and net() answers "You untangle the netting". Both point the NET direction (they are not
-    # in garden._NET_UNNET_VERBS = lift / take off). They are safe ONLY on top of J-1749's hand-level agent guard
+    # tangled ... if untangled" and net() answers "You untangle the netting". Neither is an un-net verb (garden._NET_UNNET_VERBS
+    # = lift / take off). AMENDED 2026-12-25 (J-6497 / D-1640, ruled by Claude under the founder delegation of that day;
+    # F-7725 a): secure still points the NET direction, but untangle is NEITHER on nor off (garden._NET_NEUTRAL_VERBS) --
+    # alone it untangles the roll and stretches nothing; the row itself is unchanged. They are safe ONLY on top of J-1749's hand-level agent guard
     # (garden._wills_net / _net_reads, commit 31ad4e5): unguarded the two words read 6 distinct corpus events, 4 of them
     # false (two refusals, a felt urge, the 09-28 "light stretch" prose); guarded, exactly the 2 genuine wills reach the
     # hand. NO other verb: "reach for" (1 of its 2 corpus reads false), "tend" (39 ordinary tend-the-bed wills), touch
@@ -426,10 +463,17 @@ ACTIONS: tuple[Action, ...] = (
     # pail-at-spring up in the wood). This is D-0097's retrofit: fill_barrel_from_spring() reached the
     # world only through the ungated fallback's substring test and now has a real registered route.
     # NB 'fill' is deliberately not a 'tool' verb, so "fill the bucket" cannot be read as picking it up.
+    # "watering can" added 2026-12-25 (J-6506, D-1638, plan world_answers_the_act case 3.5): "fill the watering can"
+    # was answered "You have no pail in your hands" (R21). It is VERB-BOUND to the filling verbs, so "fetch / carry /
+    # get the watering can" stays the tool family's (picking it up). The bare word "can" is NOT an object, by replay
+    # of hands_trace (82,064 rows): a water_fill verb reaching "can" in one clause was the modal verb 11 times ("fetch
+    # ink before I can write") and a noun 5 times, 2 of those the lamp-oil can in the study ("fill the lamp from the
+    # can"). The hand itself (garden._wills_fill_can) also reads "the can" once the gate has passed the deed.
     Action("water_fill", ("fill", "fetch", "get", "carry", "top up", "refill", "draw"),
-           ("pail", "bucket", "barrel", "kettle", "water", "spring"),
+           ("pail", "bucket", "barrel", "kettle", "water", "spring", "watering can"),
            anchor=("study", "garden", "wood"), exec_where=("garden", "wood"),
-           place_hint="at the barrel, or up at the spring in the wood", binds=_GARDEN_ACT),
+           place_hint="at the barrel, or up at the spring in the wood", binds=_GARDEN_ACT,
+           verb_bound=(("watering can", ("fill", "refill", "top up")),)),
     # acorn — gathering acorns under the oak (wood_life.act_from_thought:515). 'gather' does not carry
     # acorns among its objects (it is the firewood hand) and 'save_seed' is the garden's seed-heads.
     Action("acorn", ("gather", "pick", "pocket", "collect", "fill"), ("acorn", "acorns"),
@@ -445,8 +489,9 @@ ACTIONS: tuple[Action, ...] = (
     # "turn over" or "fork over"; nothing real is orphaned. A future "I'll turn the bed" still reaches
     # GRAY (volition + object) — the judge's question, never a bare fire.
     Action("dig", ("dig", "turn over", "fork over"),
-           ("soil", "earth", "ground", "bed", "patch", "plot", "clods"),
-           anchor=_G, exec_where=_G, place_hint="out at the bed", binds=_GARDEN_ACT),
+           ("soil", "earth", "ground", "bed", "patch", "plot", "clods") + _DIG_EARTHWORK_OBJECTS,   # J-6504: hole, trench (switch-gated, see the top of this file)
+           anchor=_G, exec_where=_G, place_hint="out at the bed", binds=_GARDEN_ACT,
+           verb_bound=tuple((o, DIG_EARTHWORK_VERBS) for o in _DIG_EARTHWORK_OBJECTS)),
     # SOIL LIFE (2026-09-03, J-0505): turn the heap; barrow and spread the finished compost
     Action("compost", ("turn", "fork", "turn over", "fork over", "spread", "barrow", "fork in", "dig in"),
            ("compost", "heap", "compost heap"),
@@ -627,7 +672,7 @@ ACTIONS: tuple[Action, ...] = (
     # willed look then SEES is nodes/inner_monologue_node.py's _OBS_TARGETS tin cue and sensorium.look()'s own
     # answer -- an item lying elsewhere answers exactly as the structured observe route already does.
     Action("look", ("look", "watch", "observe", "see"),
-           ("window", "fire", "sea", "sky", "desk", "shelf", "room", "garden",
+           ("screen", "window", "fire", "sea", "sky", "desk", "shelf", "room", "garden",
             "tideline", "pools", "rock-pool", "rock-pools", "cat", "letterbox", "mailbox",
             "tide", "spray", "shingle", "surf", "cloud", "gull", "book", "books", "page",
             "seed tin", "dented tin", "the tin", "this tin", "that tin", "my tin", "packet", "packets"),
@@ -729,7 +774,7 @@ if _os.environ.get("NASCENCE_DRAWING_DISCARD", "0").strip().lower() in ("1", "tr
 # J-4729 (docs/staged/drawing_hand.md, drawing hand 1a; D-0955..D-0959, D-0994): the DRAWING HAND, SHADOW only.
 # A drawing verb plus a medium noun ("I will paint a watercolour of the tide"); core/drawing_hand.consult parses the
 # subject from his own clause, logs the would-be prompt to data/drawing_log.jsonl and renders nothing. Appended LAST so
-# it never changes which existing hand wins a thought (the older `sketch` family keeps "sketch the cat"). No affordance
+# the table order is unchanged. D-1755: while the hand is live, drawing_hand.take_sketch() gives it "sketch X" over `sketch`. No affordance
 # text names it. OWN kill switch, default OFF: NASCENCE_DRAWING_HAND=1 at import adds the row, otherwise the table is as it was.
 if _os.environ.get("NASCENCE_DRAWING_HAND", "0").strip().lower() in ("1", "true", "on", "yes"):
     ACTIONS = ACTIONS + (

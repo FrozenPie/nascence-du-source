@@ -75,7 +75,8 @@ def main() -> None:
         # 3. flag ON, internal + timer
         for t in ("internal", "timer"):
             st = state(t)
-            check(f"flag ON / {t}: internal system prompt", n.system_prompt_for(st) == CriticNode._SYSTEM_INTERNAL)
+            check(f"flag ON / {t}: internal system prompt", n.system_prompt_for(st) == (CriticNode._SYSTEM_INTERNAL_V3 if schema.CRITIC_INTERNAL_NAMES_ON
+                                                                      else CriticNode._SYSTEM_INTERNAL))
             p = n._build_prompt(st)
             check(f"flag ON / {t}: no 'What the human said'", "What the human said" not in p)
             check(f"flag ON / {t}: internal stimulus label then the question",

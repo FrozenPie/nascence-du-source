@@ -49,6 +49,9 @@ _becoming_floor_cache: dict = {"mtime": None, "floor": None}
 
 _cache: dict = {"sig": None, "nodes": None, "embs": None, "floor": None}
 _last = {"ts": 0.0}
+# J-6721 (F-8006): while the estate-sync thread re-seeds and rebuilds the cache, the loop-side reader keeps the cache it
+# has; the new one is swapped in whole by warm(). Set and cleared by identity_estate.sync_offloop().
+_hold = {"on": False}
 # TUNING (2026-07-07 founder-read fix): the shadow was same-y — the same ~6 high-weight nodes surfaced nearly
 # every projection (only 27 of 122 nodes ever appeared). Two fixes: a RELEVANCE FLOOR (don't pad with a
 # high-weight node that isn't about THIS thought — fewer, truer) + a decaying RECENCY penalty (rotate through
@@ -85,9 +88,17 @@ def _floor() -> str:
     return txt
 
 
-def _projectable() -> list:
+def warm() -> None:
+    """J-6721: build the projection cache on the calling (estate-sync) thread."""
+    _projectable(force=True)
+
+
+def _projectable(force: bool = False) -> list:
     """Estate nodes eligible to project: everything except the drill-down leaves (parents/singletons stand
-    for their children). Re-embeds only when the estate file changes."""
+    for their children). Rebuilds only when the estate file changes; vectors already in identity_estate's embed
+    cache are reused. ``force`` is warm()'s own call, which builds through the hold."""
+    if not force and _hold["on"] and _cache["nodes"] is not None:
+        return _cache["nodes"]
     try:
         raw = _ESTATE_F.read_text(encoding="utf-8")
     except Exception:
@@ -118,11 +129,8 @@ def _projectable() -> list:
         nodes = deed_claims.competence_nodes(nodes, claimed)
     embs = {}
     try:
-        from core.memory.store import _embed
-        for n in nodes:
-            e = _embed(n["text"])
-            if e is not None:
-                embs[n["id"]] = list(e)
+        from core.identity_estate import _embed_values
+        embs = {i: list(e) for i, e in _embed_values(nodes).items()}
     except Exception:
         pass
     _cache.update({"sig": sig, "nodes": nodes, "embs": embs})

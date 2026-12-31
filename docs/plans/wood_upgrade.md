@@ -12,11 +12,11 @@ garden and the study.*
 > 0 rows — see §5 (F-0599) for why that is season/offline-gating, not a bug.**
 
 ```plan-state
-stage: live
-phase: Live; FALLEN_TREE_CONSEQUENCE=True since the 11-21 boot; wood_ledger 11 rows, still no chop rows
-verified: 2026-12-08
+stage: shipped
+phase: Closed as built, live and unused (D-1674); every switch stays on; 0 chop rows ever (F-7877)
+verified: 2026-12-26
 evidence_read: 2026-09-27
-next: J-4934 reads wood_ledger chop rows and journey timings after 336 live hours (105 on 2026-12-08)
+next: none; reopen only if a chop, hew or limb row appears on the fallen trunk, or noticing/motor work needs a wood-side change (D-1674)
 cluster: 6
 ```
 

@@ -101,6 +101,9 @@ def band_budget(n: int) -> dict[str, float]:
 def _band_counts(rows, now: float) -> dict[str, int]:
     """rows: an iterable of sqlite3.Row (or any mapping exposing `timestamp`). See module docstring's
     "AGE BASIS" paragraph for why `timestamp`, not fragment_context's `tuple_ts`."""
+    fast = getattr(rows, "band_counts", None)   # J-6447: tier_index_serve.IndexPool counts from its arrays
+    if fast is not None:
+        return fast(AGE_BANDS, now)
     counts: dict[str, int] = {name: 0 for name, _ in AGE_BANDS}
     for row in rows:
         try:

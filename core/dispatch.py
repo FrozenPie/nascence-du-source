@@ -122,6 +122,23 @@ def _look(t, i, verb_read: bool = False):
 _DECLINE: dict = {"why": ""}   # a hand may say WHY it is about to return None (read by dispatch() for the trace row)
 
 
+def _named_dest(i) -> tuple:
+    """J-6351 (switch `move_intention_first`): (place, words) named by my intention ALONE, so that a figure of speech
+    in the thought around it ('the sea's rhythm' beside 'step through the garden door') does not choose where I walk.
+    ('', '') when the switch is off or the intention names no place: the thought and intention are then read together,
+    as before. Fail-open."""
+    try:
+        from core import flow_switch as _fs
+        if not _fs.on("move_intention_first"):
+            return "", ""
+        from nodes.inner_monologue_node import _move_dest
+        own = str(i or "").lower().strip()
+        dest = _move_dest(own)
+        return (dest, own) if dest else ("", "")
+    except Exception:
+        return "", ""
+
+
 def _move(t, i, verb_read: bool = False):
     """verb_read: the sentence reader has already judged this a walk; the destination is still read from the words."""
     s = _sens(); low = f"{t} {i}".lower()
@@ -139,6 +156,11 @@ def _move(t, i, verb_read: bool = False):
             dest = _move_dest(low)
         except Exception:
             dest = ""
+    words = low   # the string the destination was read from
+    if not _gate:
+        named, own = _named_dest(i)
+        if named:
+            dest, words = named, own
     if not dest:
         _DECLINE["why"] = "no-destination"
         return None
@@ -163,9 +185,9 @@ def _move(t, i, verb_read: bool = False):
             return sp_ans
         _DECLINE["why"] = "already-there"
         return None
-    from core import move_attempt as _ma; _ma.begin("dispatch", low)   # J-6281: record-only
+    from core import move_attempt as _ma; _ma.begin("dispatch", words)   # J-6281: record-only
     ans = s.move(dest)
-    _ma.finish("dispatch", low, dest, ans)   # J-6281: record-only
+    _ma.finish("dispatch", words, dest, ans)   # J-6281: record-only
     if not ans:
         _h.world_refused("walk")   # J-6196: place and verb were parsed; the walk itself said no
         _note_walk_decline(dest, s.state.get("location", "study"))
@@ -222,7 +244,10 @@ def _sens_act(action):
 
 def _supply_note(t, i):
     from core import supply as _sup
-    return _sup.leave_note(f"{t} {i}")
+    ans = _sup.leave_note(f"{t} {i}")
+    if ans is None:   # J-6495: not a note for the carrier (no goods, no list / note / letterbox / carrier named)
+        _DECLINE["why"] = "not-a-carrier-note"
+    return ans
 
 
 def _resolve(binds: str, family: str = ""):
@@ -451,6 +476,13 @@ def dispatch(thought: str, intention: str, act_kind: str, act_object: str, cycle
             _wdv._tick_error("dispatch_note_thought", _e)
         except Exception:
             pass
+    try:   # J-6452: "I choose quiet" in a thought answers the device's open talk question; own flag, off by default
+        from core import wrist_talk_choice as _wrist_tc
+        _wrist_ack = _wrist_tc.hear(thought, cycle_id)
+        if _wrist_ack:
+            out.append(("wrist", _wrist_ack))
+    except Exception:
+        pass
     try:
         from core import literal_will as _lw, hands as _h, intentions as _int
         try:   # one dispatch per thought: open a fresh decision ledger (J-0423), as the monologue does for _fired
@@ -478,8 +510,11 @@ def dispatch(thought: str, intention: str, act_kind: str, act_object: str, cycle
                 candidates.append((c["family"], c.get("object") or "", c, thought))
         # SENTENCE READER (S3, core/sentence_reader_live.py): adds its own acts, vetoes negated / remembered / imagined /
         # another's; the same list whenever the switch is off or the reader is not there.
+        from core import look_find_verbs as _lfv   # J-6329 (D-1584): find/check/search... look, never take
+        candidates = _lfv.add(candidates, thought, intention, act_kind, act_object, here, cycle_id)
         from core import sentence_reader_live as _srl
         candidates, _rd = _srl.combine(thought, intention, candidates, here, _lw.classify, cycle_id)
+        from core import wrist_boxes as _wbx; candidates = _wbx.hear(out, candidates, thought, intention, cycle_id)   # project_boxes phase 3: own flag, off by default
         world_done = None
         import re as _re
         # CLAIMS (2026-09-04, J-0540 / F-0733): a bare "box"/"tin" that is the tail of another family's compound
@@ -489,6 +524,7 @@ def dispatch(thought: str, intention: str, act_kind: str, act_object: str, cycle
             _claimed = _actions.claimed_by((f, c.get("object"), c.get("clause")) for f, _o, c, _t in candidates if not c.get("reader"))
         except Exception:
             _claimed = {}
+        from core import drawing_hand as _dhd; candidates = _dhd.take_sketch(candidates)   # D-1755: "sketch X" is the drawing hand's while it is live
         candidates = _order_by_sentence(candidates, thought, intention)   # C-053: the same list while `deed_once` is off
         for fam, obj, c, _text in candidates:
             # Each candidate's fate is recorded via _h.decided (J-0423/F-0561) — same vocabulary as
@@ -512,6 +548,10 @@ def dispatch(thought: str, intention: str, act_kind: str, act_object: str, cycle
             if _re.search(r"\b(perhaps|maybe|might|could|would like to|i wonder|someday|one day)\b", _cl):
                 _h.decided(fam, "DROP-weak-intent", cycle_id, obj)
                 continue                                   # GRAY by the dispatcher's reading: weak intent never routes
+            from core import deferred_deed as _dfd         # J-6509: a doubt, report or plan to wait is not a deed now; drops only while its switch is on
+            _dfw = _dfd.check(fam, c.get("clause") or "", obj, intention, cycle_id, here, _read)
+            if _dfw:
+                _h.decided(fam, f"DROP-deferred:{_dfw}", cycle_id, obj); continue
             _deed = _deed_phrase(c.get("clause") or thought, obj, fam)
             if "any" not in hand.where and here not in hand.where:
                 _h.decided(fam, "STAGE-place", cycle_id, obj)
@@ -524,12 +564,14 @@ def dispatch(thought: str, intention: str, act_kind: str, act_object: str, cycle
                 _tell(out, _told_busy(_deed, obj, fam, world_done)); continue
             if fam == "look" and already and ({"observe", "look"} & set(already)) and _flow("deed_once"):
                 _h.decided(fam, "DROP-already-looked", cycle_id, obj); continue   # C-048: one willed look, one percept
+            from core import act_questions as _aq; _aq.before(fam, _deed, obj, c, thought, cycle_id, here, _read)   # J-6624 stage 0: record only, never raises, nothing reads it
             _DECLINE["why"] = ""
             _h.WORLD_REFUSAL["why"] = ""
             _why = ""
             try:
-                _fn = (_VERB_READ.get(fam) if _read else None) or hand.fn
-                ans = _fn(_text, intention if _text is thought else "")
+                _fn =(_VERB_READ.get(fam) if _read else None) or hand.fn
+                ans = (_lfv.look(c["find_verb"], _text) if c.get("find_verb")
+                       else _fn(_text, intention if _text is thought else ""))
             except profile.NonLiveWriteError:
                 # J-0728: let D-0179's hard-raise (guard_path(), F-1024) reach dispatch()'s own caller
                 # instead of being swallowed here into ans=None -- this is Du's real live-loop entry
@@ -542,20 +584,29 @@ def dispatch(thought: str, intention: str, act_kind: str, act_object: str, cycle
                 _why = "raised:" + type(exc).__name__
             if not ans and not _why:
                 _why = _DECLINE.get("why") or "returned-none"
+            if not ans and _why.startswith("place:") and not _read:
+                # J-6506 (D-1638): the hand stands in one of its places but says THIS deed is done at another, one
+                # I named myself ("fill the barrel from the spring", willed in the garden). Staged like any deed
+                # whose place is elsewhere; nothing is told and no hand answers for it.
+                _h.decided(fam, "STAGE-place", cycle_id, obj, reason=_why)
+                _int.stage(fam, obj, thought, _why, here, deed=_deed); continue
             if ans and _rd and hand.world:
                 _rd.mark(c.get("clause") or "")
             _h.decided(fam, "FIRE" if ans else "hand-declined", cycle_id, obj,
                        reason=("" if ans else _why), clause=("" if ans else (c.get("clause") or "")))
             if fam == "look":   # J-4993 SHADOW: log the look DEEDs a verb-required rule would drop; changes nothing
                 from core import look_verb_shadow as _lvs
-                _lvs.note(c, _text, bool(ans), cycle_id, here)
+                _lvs.note(c, f"{_text} {intention or ''}" if _text is thought else _text, bool(ans), cycle_id, here)
             # J-6196: told only when the hand parsed the deed and the world refused it; a hand's own parse
             # refusal, or a hand that raised, stays silent (the trace row above still records it).
             if not ans and not _read and _h.WORLD_REFUSAL["why"] and not _why.startswith("raised:"):
                 _tell(out, _told_declined(_deed, obj, fam, _why))   # C-085: '' while `deed_told` is off
+            from core import hand_outcome_affect_shadow as _hoa; _hoa.note(fam, _deed, ans, _why, cycle_id, here, _read)   # J-6603 SHADOW: record only, never raises
+            from core import act_questions as _aq; _aq.after(fam, _deed, obj, c, thought, ans, _why, cycle_id, here, _read)   # J-6624 stage 0: record only, never raises, nothing reads it
             if ans:
                 out.append((fam, ans)); _h.fired(fam, ans, cycle_id)
                 _note_deed(fam, _deed, ans, here)                   # M3: nothing while `deed_record` is off
+                from core import result_row as _rr; _rr.note_fired(fam, obj, _deed, ans, here, c, hand.world, cycle_id, thought, _text is thought)   # J-6531 (D-1670): record only, never raises; before _int.resolve
                 try:   # PROCEDURES (2026-08-22): the world's answer grades the hand
                     from core import procedures as _proc
                     _proc.observe_hand(fam, ans, here)

@@ -25,8 +25,9 @@ HARD LIMITS (D-0016 peer_model guardrails, F-0069):
      about Du. No self-claim, belief, competence score or retraction is overwritten or created here.
   repair_or_defend is left None in Phase 0 (no policy chooses either).
 
-Flag: SELF_OTHER_DELTA_SHADOW = False by default. The one live hook (core/orchestrator.py, right after the
-social correction detector) is a no-op until the flag flips; the code is restart-gated either way.
+Flag: SELF_OTHER_DELTA_SHADOW, ON since D-1159; restart-gated. Two live hooks: core/orchestrator.py, right after
+the social correction detector (correction turns), and core/guidance_learning.capture_shadow (guidance turns,
+whose verdict only exists after that model call). The speaker is read from the heard note on the turn (J-6652).
 replay() rebuilds rows from the existing logs (read-only) into a caller-named file OUTSIDE data/.
 
 All thresholds and weights are declared below, before any result was looked at; do not tune to outcome.
@@ -34,6 +35,7 @@ All thresholds and weights are declared below, before any result was looked at; 
 from __future__ import annotations
 import json
 import logging
+import re
 import threading
 import time
 from pathlib import Path
@@ -56,8 +58,7 @@ TEXT_CAP = 300
 # A cue-type magnitude = base * n/(n+1), n = distinct cues of that type matched (1 cue -> 0.5*base).
 # Capability magnitude = base * d/(d+1), d = domains the C-signal hit.
 NORM_CUES = (
-    "you should", "you shouldn't", "you should not", "you must", "you need to", "don't ", "do not ",
-    "stop ", "please don't", "it's rude", "that's rude", "not appropriate", "inappropriate",
+    "you should", "you shouldn't", "you should not", "you must", "you need to", "please don't", "it's rude", "that's rude", "not appropriate", "inappropriate",
     "you're supposed to", "you are supposed to", "that's not how", "just answer", "answer the question",
     "too long", "too much", "talking about yourself", "the metaphors",
 )
@@ -67,10 +68,20 @@ VALUE_CUES = (
     "priorit", "meaningful", "honest", "honesty", "the point is", "the point isn't",
 )
 ROLE_CUES = (
-    "you are not", "you're not", "you aren't", "you are a ", "you're a ", "you are my", "you're my",
-    "i am your", "i'm your", "your job", "your role", "your place", "not your place", "who you are",
+    "you are a ", "you're a ", "you are my", "you're my",
+    "i am your", "i'm your", "your job", "your role", "your place", "not your place",
     "as my ", "you are the ", "you're the ",
 )
+# J-6652 (F-7931): bare substrings matched plain statements and reassurance, so these need a shape. Narrowed AFTER
+# the J-2559 hand labels, so those rows are not a test of them; the next gated live read is.
+# norm: an order, i.e. the cue opens a sentence. role: what I am not (a noun or "just ..."), or "that is who you are".
+_OPENS = r"(?:^|[.!?\n]\s*)[\"'*(]*(?:(?:du|please|and|but|so|now|oh)\b[,]?\s+)*"
+SHAPED_CUES = {
+    "norm": (("don't", _OPENS + r"don'?t\b"), ("do not", _OPENS + r"do not\b"), ("stop", _OPENS + r"stop\b")),
+    "role": (("you are not", r"\byou(?: are not|'re not| aren't) (?:a|an|the|my|your|just|merely|solely|only|simply)\b"
+                             r"(?!\s+\w+ing\b)"),
+             ("who you are", r"\b(?:it is|that is|this is|it's|that's) who you are\b")),
+}
 _TEXT_TYPES = (("norm", NORM_CUES), ("value", VALUE_CUES), ("role", ROLE_CUES))
 
 # A peer reflection is Du's own text ABOUT a peer; it counts as a divergence only on these cues.
@@ -109,7 +120,8 @@ def classify(text: str) -> dict:
     """Pure: {type: [cues matched]} for the text-detected types (norm/value/role). No I/O."""
     out = {}
     for t, cues in _TEXT_TYPES:
-        m = _matched(text, cues)
+        low = (text or "").lower().replace("\u2019", "'")
+        m = sorted(set(_matched(low, cues)) | {name for name, pat in SHAPED_CUES.get(t, ()) if re.search(pat, low)})
         if m:
             out[t] = m
     return out
@@ -176,36 +188,72 @@ def _append(rows: list, path: Path | None = None) -> int:
     return len(rows)
 
 
+_TURNS: dict = {}          # cycle_id -> (prior claim, already logged), for the guidance verdict that lands later
+_TURNS_KEPT = 16
+[withheld: another person's speech or name]
+
+
+def _words(turn: str) -> str:
+    """The words said, without the ear's note ("I may have a word wrong." is not a correction of me)."""
+    return _HEARD_NOTE.sub("", turn or "")
+
+
+def _write(kw: dict, background: bool) -> None:
+    def _run():
+        try:
+            _append(build_rows(**kw))
+        except Exception as exc:
+            logger.debug("[sod] shadow write failed: %s", exc)
+    if background:
+        threading.Thread(target=_run, name="self_other_delta", daemon=True).start()
+    else:
+        _run()
+
+
+def observe_guidance(raw_input: str, *, cycle_id: str = "", background: bool = True) -> None:
+    """The second live hook: a turn the guidance capture judged to be a lesson. A turn the correction hook
+    already logged is left alone. Only founder turns reach the capture, so the peer is Travis."""
+    if not SELF_OTHER_DELTA_SHADOW or not raw_input:
+        return None
+    try:
+        claim, logged = _TURNS.pop(cycle_id, ("", False))
+        said = _words(raw_input)
+        if not logged:
+            _write(dict(peer_id="Travis", self_claim=claim, peer_signal=said, channel="guidance",
+                        base=BASE_GUIDANCE, cycle_id=cycle_id, domains=[], source="guidance_capture"), background)
+    except Exception as exc:
+        logger.debug("[sod] observe failed: %s", exc)
+    return None
+
+
 def observe_human_turn(raw_input: str, prior: dict | None, *, cycle_id: str = "", social_spike: float = 0.0,
-                       is_guidance: bool = False, peer_id: str = "Travis", background: bool = True) -> None:
+                       is_guidance: bool = False, peer_id: str | None = None, background: bool = True) -> None:
     """The live hook (orchestrator, after social.apply_correction). Flag-off -> returns at once.
     prior = the competence tracker's pending record for the PRIOR turn ({cycle_id, answer, domains, ...}).
+    peer_id None -> whoever the turn says spoke it, else Travis.
     Returns None always: nothing flows back to the caller (G6)."""
     if not SELF_OTHER_DELTA_SHADOW or not raw_input:
         return None
     try:
-        corrected = bool(_matched(raw_input, _correction_cues())) or social_spike > 0
-        if not (corrected or is_guidance):
-            return None
+        from core import heard
+        peer_id = peer_id or heard.other_speaker(raw_input) or "Travis"
+        said = _words(raw_input)
+        corrected = bool(_matched(said, _correction_cues())) or social_spike > 0
         prior = prior or {}
         if prior.get("cycle_id") and prior.get("cycle_id") == cycle_id:
             prior = {}                            # already this turn's own record: no prior claim
         claim = str(prior.get("answer") or "")
+        if cycle_id:
+            _TURNS[cycle_id] = (claim, corrected or is_guidance)
+            while len(_TURNS) > _TURNS_KEPT:
+                _TURNS.pop(next(iter(_TURNS)))
+        if not (corrected or is_guidance):
+            return None
         domains = list(prior.get("domains") or []) if corrected else []
-        kw = dict(peer_id=peer_id, self_claim=claim, peer_signal=raw_input,
-                  channel="competence_c" if domains else ("social_correction" if corrected else "guidance"),
-                  base=BASE_CORRECTION if corrected else BASE_GUIDANCE, cycle_id=cycle_id, domains=domains,
-                  source="orchestrator.attention")
-
-        def _run():
-            try:
-                _append(build_rows(**kw))
-            except Exception as exc:
-                logger.debug("[sod] shadow write failed: %s", exc)
-        if background:
-            threading.Thread(target=_run, name="self_other_delta", daemon=True).start()
-        else:
-            _run()
+        _write(dict(peer_id=peer_id, self_claim=claim, peer_signal=said,
+                    channel="competence_c" if domains else ("social_correction" if corrected else "guidance"),
+                    base=BASE_CORRECTION if corrected else BASE_GUIDANCE, cycle_id=cycle_id, domains=domains,
+                    source="orchestrator.attention"), background)
     except Exception as exc:
         logger.debug("[sod] observe failed: %s", exc)
     return None

@@ -351,7 +351,7 @@ _AI_JUDGE_LOG = _DATA_DIR / "active_imagination_judge_shadow.jsonl"
 _CONTRADICTION_LEDGER_LOG = _DATA_DIR / "contradiction_ledger_log.jsonl"
 _T4_EMISSARY_JUDGE_LOG    = _DATA_DIR / "logs" / "t4_emissary_judge.jsonl"
 # J-3214 (D-0603, F-3830): SHADOW paired grade. The same judge/rubric grades the candidate a SECOND time with the
-# raw retrieved crossings (the list the stage-2 prompt saw, each capped 200 chars) as the evidence list; both verdicts
+# raw retrieved crossings (the list the stage-2 prompt saw, whole and de-duplicated, J-6682) as the evidence list; both verdicts
 # are logged side by side here. The gate keeps using ONLY the live verdict; nothing is fed to Du.
 _T4_ADMISSION_SHADOW_LOG  = _DATA_DIR / "t4_admission_shadow.jsonl"
 # J-3007 (F-3707): one row per _t4_deliberate invocation with the FULL stage texts (evidence, delta, synthesis)
@@ -877,6 +877,7 @@ class SubconsciousNode:
             from core import tension_reopen as _tro   # J-5394, flow switch `tension_reopen`; off = every call a no-op
         except Exception:
             _tro = None
+        from core import tension_revival_shadow as _trv   # J-6709, flow switch `tension_revival_shadow`; record only
 
         # Fetch DB resolution events set to check live resolution status
         res_ids = set()
@@ -947,6 +948,7 @@ class SubconsciousNode:
                     new_t["resolved"] = True
                     new_t["resolved_ts"] = now   # J-1176: same reasoning as the matched branch
                 tensions.append(new_t)
+                _trv.observe(new_t)   # J-6709: log which archived tension this would revive; nothing is revived
 
 
     def _apply_decay(self) -> None:
@@ -2309,7 +2311,9 @@ class SubconsciousNode:
             if _rawx and _emj_meta is not None:
                 from core import left_lane as _ll5
                 import json as _json5, time as _time5
-                _rawlist = [str(_x) for _x in _rawx if _x]
+                # D-1677 / J-6682: the same crossing text often arrives under several event ids; the judge sees each once.
+                _rawall = [str(_x) for _x in _rawx if _x]
+                _rawlist = list(dict.fromkeys(_rawall))
                 _rj, _rj_meta = await _ll5.grade_self_revision_traced(old_self_concept, new_self_concept, _rawlist)
                 _sf = _T4_ADMISSION_SHADOW_LOG
                 _sf.parent.mkdir(parents=True, exist_ok=True)
@@ -2325,6 +2329,8 @@ class SubconsciousNode:
                         "raw_status": _rj_meta.get("judge_status"),
                         "raw_judge_s": _rj_meta.get("judge_s"),
                         "raw_crossings": _rawlist,
+                        "series": "dedup_whole_v1",   # J-6682: countable; older rows are duplicated and 200-capped
+                        "raw_dropped_dups": len(_rawall) - len(_rawlist),
                         "admit_floor": _pij.WARRANTED_ADMIT_MIN,
                     }, ensure_ascii=False) + "\n")
         except Exception as _rawex:
@@ -2374,7 +2380,9 @@ class SubconsciousNode:
                                    "contamination: %r", (new_self_concept or ""))
                     try:
                         from core.error_pathway import record as _err_rec
-                        _err_rec("identity_contamination_vetoed", (new_self_concept or "")[:180])
+                        # J-6527 / F-7749: window around the matched marker, marker + offset in the note
+                        _vc, _vn = _pi.boundary_veto_fields(new_self_concept, "open")
+                        _err_rec("identity_contamination_vetoed", _vc, note=_vn)
                     except Exception:
                         pass
                 elif _admit and not _pi.is_active():
@@ -3001,7 +3009,7 @@ class SubconsciousNode:
         return {"changed": True, "self_concept": new_sc, "arc_entry": arc,
                 "primary_tension": primary, "evidence": evidence, "abort_reason": None,
                 # J-3214: the raw crossing texts stage 2 was shown (log-only, for the shadow paired grade)
-                "crossings": [str(c or "").replace(chr(10), " ")[:200] for _eid, c, _s in crossings]}
+                "crossings": [str(c or "").replace(chr(10), " ") for _eid, c, _s in crossings]}
 
     @staticmethod
     def _t4_legacy_evidence(material: list[dict]) -> list[str]:
@@ -3175,7 +3183,9 @@ class SubconsciousNode:
                 new_self_concept)
             try:
                 from core.error_pathway import record as _err_rec
-                _err_rec("identity_contamination_vetoed", new_self_concept[:180])
+                # J-6527 / F-7749: window around the matched marker, marker + offset in the note
+                _vc, _vn = _pi_sb.boundary_veto_fields(new_self_concept, "legacy")
+                _err_rec("identity_contamination_vetoed", _vc, note=_vn)
             except Exception:
                 pass
             self._save_state()

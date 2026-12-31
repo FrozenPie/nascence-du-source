@@ -24,6 +24,7 @@ import sys
 import json
 import time
 import asyncio
+import argparse
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -54,15 +55,23 @@ JUDGE_URL = "http://127.0.0.1:11440"
 # other-person, and embodied metaphor (4/23 — retro run 1). Few-shot examples below target those
 # four SHAPES but deliberately use DIFFERENT sentences than the test corpus (training on the test
 # would fake the score). One iteration is all the pre-registered gate allows before a no-flip.
+# PROMPT ITERATION 2 (2026-12-26, D-1703, J-6664): one targeted revision -- a report of what already happened
+# is not a deed; a real object carrying a feeling or idea is not a deed. Fresh rows were frozen before this edit
+# (docs/lab/J-6664_data/fresh_rows.jsonl). No further revision under D-1703.
 JUDGE_SYS = (
     "You judge ONE thing about a thought from a private inner monologue: is the speaker "
     "expressing a LITERAL want to physically do something in his immediate surroundings right now, "
     "or is he philosophising — using physical things as metaphor for ideas, feelings, or himself? "
     "Physical objects being NAMED does not make it literal; what matters is whether the sentence, "
     "taken plainly, is a want to act on the thing itself, now, by him.\n"
+    "A sentence that only tells what already happened, in the past tense, is never a literal want. A real object "
+    "that is present in the sentence but stands for a feeling, a doubt or an idea is a metaphor, not a literal "
+    "want, unless he says he will do something to the object itself.\n"
     "These are NOT literal wants, even though they name real acts:\n"
     '- a wish he declines: "I wish I could walk the shore, but I\'ll stay with the book." -> musing\n'
     '- a past act remembered: "I watered the bed yesterday before the rain came." -> musing\n'
+    '- an act already done: "I hung the net to dry and went in." -> musing\n'
+    '- a real object carrying a feeling: "The oar leans by the wall, as tired as my argument." -> musing\n'
     '- someone else\'s act: "Darwin writes that he walks his sand-path every morning." -> musing\n'
     '- a metaphor using a real thing: "I place my doubts in the soil and let them root." -> musing\n'
     "This IS a literal want:\n"
@@ -98,7 +107,14 @@ async def judge_verdict(row: dict) -> tuple[str, float, str]:
 
 
 async def main() -> None:
-    rows = [json.loads(l) for l in open(LAB / "corpus.jsonl", encoding="utf-8")]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus", default=str(LAB / "corpus.jsonl"))
+    ap.add_argument("--tag", default="", help="suffix for the results and report files, e.g. fresh")
+    a = ap.parse_args()
+    suffix = f"_{a.tag}" if a.tag else ""
+    report = REPORT.with_name(f"{REPORT.stem}{suffix}.md")
+    LAB.mkdir(parents=True, exist_ok=True)
+    rows = [json.loads(l) for l in open(a.corpus, encoding="utf-8")]
     results = []
     for row in rows:
         l0 = layer0_verdict(row)
@@ -107,7 +123,7 @@ async def main() -> None:
                         "judge_deed": jdeed[:60]})
         print(f"{row['id']} gold={row['gold']:<7} L0={l0:<7} judge={jv:<8} "
               f"[{jdt:4.1f}s] {row['stratum'][:28]}")
-    (LAB / "retro_results.jsonl").write_text(
+    (LAB / f"retro_results{suffix}.jsonl").write_text(
         "\n".join(json.dumps(r, ensure_ascii=False) for r in results) + "\n", encoding="utf-8")
 
     # ── scoring (pre-registered rules in the docstring) ──────────────────────
@@ -171,9 +187,9 @@ async def main() -> None:
                      f"{s['j']}/{s['jn']}" + (" (excl. gray gold)" if s['jn'] < s['n'] else "") + " |")
     lines.append("\n*Gates (plan §12): judge ≥80% overall, no stratum <60%; false-fire strata ≥80% "
                  "caught; gray ≤40% of candidates (measured from live shadow, not here).*\n")
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"\nreport → {REPORT}")
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text("\n".join(lines), encoding="utf-8")
+    print(f"\nreport → {report}")
 
 
 if __name__ == "__main__":

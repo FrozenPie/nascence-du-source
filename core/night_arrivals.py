@@ -26,6 +26,14 @@ heavy lifting, zero LLM, record only. v2 separates RECORDING a link from SURFACI
   6. writes ONE small row to data/night_arrivals_shadow.jsonl (counts, timings, the selected ids; whole texts only by reference)
      and one night.stage("night_arrivals", ...).
 
+SELF-MATCHES (J-6772, VERSION 3): a reading sitting carries Du's own study note, and hypotheses are taken from that note, so
+a sitting matched its own questions (209 of 272 selected pairs, F-8088). A pair is neither recorded nor selected when the
+hypothesis came from that arrival: its text (or a merged variant's) is in the arrival, whitespace-normalised ("verbatim"); the
+fragment it was asked from belongs to the same encounter, or to a sitting of the same book read within SAME_SITTING_READ_S
+("origin_sitting": sittings read back to back share a study session and their notes); or it (or a variant) was born between the
+arrival's first and last stored piece ("born_in_sitting"). The shadow row counts the drops by reason. Links recorded before
+this stay in the file and are filtered out of surfacing.
+
 Record only: no seed part, no dream change, no waking percept, nothing Du reads. Never raises. Fail-open.
 Switch NASCENCE_NIGHT_ARRIVALS_SHADOW, read per call, default off. It also gates the waking record in arrival_hook.
 Nap: the stage does nothing; the pending arrivals wait for the night.
@@ -46,7 +54,7 @@ from pathlib import Path
 logger = logging.getLogger("nascence.night_arrivals")
 
 ENV_SWITCH = "NASCENCE_NIGHT_ARRIVALS_SHADOW"
-VERSION = 2
+VERSION = 3
 FLOOR = 0.50                  # same cosine floor as slice 1 (arrival_hook.FLOOR); every pair at or above counts
 N_MORNING = 10                # matches SURFACED per night (what Du can take in), fixed before looking at data; recording is unlimited
 ARRIVALS_PER_NIGHT = 150      # arrivals processed per night; a count, never a text cut. The rest stay pending.
@@ -56,6 +64,8 @@ REST_NIGHTS = 7               # a selected hypothesis cannot be selected again f
 COMPETE_NIGHTS = 7            # links recorded in the last this-many nights (incl. tonight) compete for the N_MORNING places
 PENDING_KEEP_NIGHTS = 7       # arrival vectors kept this many nights so late-embedded hypotheses can meet them
 NOT_OPEN = ("resolved", "merged")
+SAME_SITTING_READ_S = 60.0    # two sittings of one book read within this are one study session (read gaps are bimodal: <=5 s or minutes)
+SITTING_MAX_S = 3600.0        # a sitting's "born during it" span never runs longer than this
 
 _DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -104,6 +114,113 @@ def fetch_text_from_store(row: dict) -> str:
     finally:
         db.close()
     return " ".join(re.sub(r"^\[From '.*?'\]\s*", "", r[0] or "") for r in rows).strip()
+
+
+def _strip_prefix(content: str) -> str:
+    return re.sub(r"^\[From '.*?'\]\s*", "", content or "")
+
+
+def fetch_sittings_from_store(arrival_ids: list, fragment_ids: list) -> tuple:
+    """(sittings, fragment_encounter): sittings is encounter_id -> {book, read, end, text} for the arrivals and for the
+    encounters the asked-from fragments belong to (book/read = the first book piece; text is the whole sitting). Read only,
+    one pass (encounter_id has no index, so one query for all of them)."""
+    import sqlite3
+    from core.memory.store import DB_PATH
+    db = sqlite3.connect(f"file:{Path(DB_PATH).as_posix()}?mode=ro", uri=True, timeout=5)
+    try:
+        frag_enc = {f: e for f, e in db.execute(
+            "select fragment_id, encounter_id from memory_fragments where fragment_id in (select value from json_each(?))",
+            (json.dumps(list(fragment_ids)),)) if e}
+        want = set(arrival_ids) | set(frag_enc.values())
+        out, texts = {}, {}
+        for eid, stype, sid, ts, content in db.execute(
+                "select encounter_id, source_type, source_id, timestamp, content from memory_fragments "
+                "where encounter_id in (select value from json_each(?)) order by rowid", (json.dumps(list(want)),)):
+            s = out.setdefault(eid, {"book": None, "read": None, "end": None, "text": ""})
+            if ts is not None:
+                if stype == "book" and (s["read"] is None or ts < s["read"]):
+                    s["book"], s["read"] = sid, float(ts)
+                s["end"] = float(ts) if s["end"] is None else max(s["end"], float(ts))
+            texts.setdefault(eid, []).append(_strip_prefix(content))
+    finally:
+        db.close()
+    for eid, parts in texts.items():
+        out[eid]["text"] = " ".join(parts).strip()
+    return out, frag_enc
+
+
+def _norm(text) -> str:
+    return " ".join(str(text or "").lower().split())
+
+
+def self_match_reason(q: dict, arrival_id: str, text_norm: str, sittings: dict, frag_enc: dict) -> str | None:
+    """Why this hypothesis came from this arrival, or None. Only compares; no text reaches a model."""
+    variants = [v for v in (q.get("variants") or []) if isinstance(v, dict)]
+    for t in [q.get("q")] + [v.get("q") for v in variants]:
+        t = _norm(t).rstrip(" .")
+        if t and t in text_norm:
+            return "verbatim"
+    arr = sittings.get(arrival_id) or {}
+    asked_by = q.get("asked_by") if isinstance(q.get("asked_by"), dict) else {}
+    origin_id = frag_enc.get(asked_by.get("fragment_id"))
+    if origin_id == arrival_id:
+        return "origin_sitting"
+    origin = sittings.get(origin_id) or {}
+    if (arr.get("book") and origin.get("book") == arr["book"]
+            and abs(origin["read"] - arr["read"]) <= SAME_SITTING_READ_S):
+        return "origin_sitting"
+    if arr.get("read") is not None:
+        end = min(arr["end"], arr["read"] + SITTING_MAX_S)
+        for stamp in [q.get("born")] + [v.get("ts") for v in variants]:
+            if stamp and arr["read"] <= float(stamp) <= end:
+                return "born_in_sitting"
+    return None
+
+
+class _SelfCheck:
+    """One night's self-match test. load() reads what a batch of (hyp_id, arrival_id) pairs needs; reason() is cached."""
+
+    def __init__(self, by_id: dict, fetch_text, fetch_sittings, texts: dict):
+        self.by_id, self.fetch_text, self.fetch_sittings = by_id, fetch_text, fetch_sittings
+        self.texts = {a: _norm(t) for a, t in texts.items()}
+        self.sittings, self.frag_enc, self.seen, self.asked, self.out = {}, {}, set(), set(), {}
+        self.error = None
+
+    def load(self, pairs: list) -> None:
+        aids = sorted({a for _, a in pairs if a} - self.seen)
+        frags = set()
+        for h, _ in pairs:
+            ab = (self.by_id.get(h) or {}).get("asked_by")
+            if isinstance(ab, dict) and ab.get("fragment_id"):
+                frags.add(ab["fragment_id"])
+        frags -= self.asked
+        if not aids and not frags:
+            return
+        self.seen.update(aids)
+        self.asked.update(frags)
+        try:
+            sittings, frag_enc = self.fetch_sittings(aids, sorted(frags))
+            self.sittings.update(sittings)
+            self.frag_enc.update(frag_enc)
+        except Exception as exc:                    # the verbatim test still runs; the row says the rest did not
+            self.error = f"{type(exc).__name__}: {exc}"
+        for a in aids:
+            if a not in self.texts:
+                text = (self.sittings.get(a) or {}).get("text")
+                if not text:
+                    try:
+                        text = self.fetch_text({"arrival_id": a, "text_ref": {"id": a}})
+                    except Exception:
+                        text = ""
+                self.texts[a] = _norm(text)
+
+    def reason(self, hyp_id: str, arrival_id: str) -> str | None:
+        key = (hyp_id, arrival_id)
+        if key not in self.out:
+            q = self.by_id.get(hyp_id)
+            self.out[key] = None if q is None else self_match_reason(
+                q, arrival_id, self.texts.get(arrival_id, ""), self.sittings, self.frag_enc)
+        return self.out[key]
 
 
 # ---------------------------------------------------------------- state, queue, cache
@@ -249,7 +366,7 @@ def _save_recent(p: dict, ids: list, nights: list, mat) -> int:
 
 
 def run(kind: str = "night", *, data: Path | None = None, embed=None, fetch_text=None, now: float | None = None,
-        report_stage: bool = True, force: bool = False) -> dict:
+        report_stage: bool = True, force: bool = False, fetch_sittings=None) -> dict:
     """One night's pass. Returns the shadow row (also appended). Never raises. `force` skips the switch (tests, replays)."""
     now = time.time() if now is None else now
     row = {"ts": round(now, 3), "version": VERSION, "kind": kind, "floor": FLOOR, "n_morning": N_MORNING}
@@ -263,6 +380,8 @@ def run(kind: str = "night", *, data: Path | None = None, embed=None, fetch_text
         import numpy as np
         from core import arrival_hook as ah
         embed = embed or ah._embed_texts
+        if fetch_sittings is None:                  # a caller with its own texts (tests, replays) never opens the live store
+            fetch_sittings = fetch_sittings_from_store if fetch_text is None else (lambda aids, frags: ({}, {}))
         fetch_text = fetch_text or fetch_text_from_store
         data = data or _DATA
         p = _paths(data)
@@ -310,6 +429,20 @@ def run(kind: str = "night", *, data: Path | None = None, embed=None, fetch_text
         link_rows, pairs, late_pairs, by_status, S = [], 0, 0, {}, None
         r_ids, r_nights, r_mat = _load_recent(p, night_n)
         ok_ids, ok_vecs = [], []
+        check = _SelfCheck(by_id, fetch_text, fetch_sittings, {r["arrival_id"]: t for r, t in arrivals})
+        dropped = {}                                # reason -> pairs not recorded (J-6772)
+
+        def _others(aid: str, found: list) -> list:
+            check.load([(h, aid) for h, _ in found])
+            kept = []
+            for h, sim in found:
+                why = check.reason(h, aid)
+                if why:
+                    dropped[why] = dropped.get(why, 0) + 1
+                else:
+                    kept.append((h, sim))
+            return kept
+
         if arrivals and usable:
             av = embed([t for _, t in arrivals])
             ok = [(r["arrival_id"], v) for (r, _), v in zip(arrivals, av) if v is not None]
@@ -319,19 +452,24 @@ def run(kind: str = "night", *, data: Path | None = None, embed=None, fetch_text
                 H = np.stack([cache[q["id"]][1] for q in usable]).astype(np.float32)
                 S = A @ H.T
                 pairs = int((S >= FLOOR).sum())
+                check.load([(usable[int(j)]["id"], ok[int(k)][0]) for k, j in zip(*np.nonzero(S >= FLOOR))])
                 for k, (aid, _) in enumerate(ok):
                     js = np.nonzero(S[k] >= FLOOR)[0]
-                    if len(js):
-                        link_rows.append(_link_row(night_n, day, aid, [(usable[int(j)]["id"], float(S[k, j])) for j in js]))
+                    found = _others(aid, [(usable[int(j)]["id"], float(S[k, j])) for j in js])
+                    if found:
+                        link_rows.append(_link_row(night_n, day, aid, found))
         if new_ids and r_ids and r_mat is not None and len(r_ids):
             new_set = set(new_ids)
             Hn = np.stack([cache[i][1] for i in new_ids]).astype(np.float32)
             Sl = r_mat.astype(np.float32) @ Hn.T
+            check.load([(new_ids[int(j)], r_ids[int(k)]) for k, j in zip(*np.nonzero(Sl >= FLOOR))])
             for k, aid in enumerate(r_ids):
                 js = np.nonzero(Sl[k] >= FLOOR)[0]
                 if len(js):
                     late_pairs += len(js)
-                    link_rows.append(_link_row(night_n, day, aid, [(new_ids[int(j)], float(Sl[k, j])) for j in js]))
+                    found = _others(aid, [(new_ids[int(j)], float(Sl[k, j])) for j in js])
+                    if found:
+                        link_rows.append(_link_row(night_n, day, aid, found))
         offs = {str(k): v for k, v in (state.get("link_offsets") or {}).items() if night_n - int(k) <= COMPETE_NIGHTS}
         try:
             offs[str(night_n)] = p["links"].stat().st_size
@@ -339,17 +477,24 @@ def run(kind: str = "night", *, data: Path | None = None, embed=None, fetch_text
             offs[str(night_n)] = 0
         _append_lines(p["links"], link_rows)
         row.update(arrivals_processed=len(arrivals), pairs_above_floor=pairs, late_pairs_above_floor=late_pairs,
-                   links_recorded=pairs + late_pairs, match_ms=round((time.perf_counter() - t1) * 1000),
+                   self_dropped=sum(dropped.values()), self_dropped_by=dict(dropped),
+                   links_recorded=pairs + late_pairs - sum(dropped.values()), match_ms=round((time.perf_counter() - t1) * 1000),
                    link_bytes=sum(len(json.dumps(r, ensure_ascii=False)) + 1 for r in link_rows))
 
         # SURFACE: best link per still-open hypothesis from the last COMPETE_NIGHTS nights, not rested, top N_MORNING
         rested = {h: int(n) for h, n in (state.get("rested") or {}).items() if night_n - int(n) <= REST_NIGHTS}
         first = min(int(k) for k in offs)
         window = read_links(p["links"], offs[str(first)], night_n - COMPETE_NIGHTS + 1)
-        cands = []
+        cands, old_self = [], 0
+        check.load([(h, t[2]) for h, ls in window.items() if h in by_id and h not in rested for t in ls])
         for h, ls in window.items():
             q = by_id.get(h)
             if q is None or h in rested:
+                continue
+            others = [t for t in ls if not check.reason(h, t[2])]      # links written before J-6772 may be self-matches
+            old_self += len(ls) - len(others)
+            ls = others
+            if not ls:
                 continue
             n, sim, aid = max(ls, key=lambda t: t[1] + AGING_PER_NIGHT * (night_n - t[0]))
             cands.append((sim + AGING_PER_NIGHT * (night_n - n), h, sim, aid, night_n - n, len(ls), q))
@@ -359,7 +504,9 @@ def run(kind: str = "night", *, data: Path | None = None, embed=None, fetch_text
             rested[c[1]] = night_n
         for _, h, _, _, _, _, q in cands:
             by_status[q.get("status")] = by_status.get(q.get("status"), 0) + 1
-        row.update(candidates=len(cands), candidates_by_status=by_status, rested_now=len(rested) - len(sel),
+        if check.error:
+            row["self_check_error"] = check.error
+        row.update(self_dropped_at_selection=old_self, candidates=len(cands), candidates_by_status=by_status, rested_now=len(rested) - len(sel),
                    selected=[{"hyp_id": c[1], "arrival_id": c[3], "sim": round(c[2], 4), "kind": c[6].get("kind") or c[6].get("source"),
                               "status": c[6].get("status"), "age_days": round((now - float(c[6].get("born") or now)) / 86400.0, 1),
                               "waited_nights": c[4], "links_for_hyp": c[5]} for c in sel],
@@ -387,11 +534,11 @@ def run(kind: str = "night", *, data: Path | None = None, embed=None, fetch_text
             try:
                 from core import night as _night
                 _night.stage("night_arrivals", ms=row["duration_ms"], arrivals=len(arrivals), hyps=len(usable),
-                             links=pairs + late_pairs, selected=len(sel), embedded=len(todo))
+                             links=row["links_recorded"], selected=len(sel), embedded=len(todo))
             except Exception:
                 pass
         logger.info("[night_arrivals] %d arrivals, %d hypotheses (%d embedded tonight), %d links recorded (%d late), %d selected, %d ms",
-                    len(arrivals), len(usable), len(todo), pairs + late_pairs, late_pairs, len(sel), row["duration_ms"])
+                    len(arrivals), len(usable), len(todo), row["links_recorded"], late_pairs, len(sel), row["duration_ms"])
     except Exception as exc:
         row["error"] = f"{type(exc).__name__}: {exc}"
         logger.info("[night_arrivals] failed (%s)", row["error"])

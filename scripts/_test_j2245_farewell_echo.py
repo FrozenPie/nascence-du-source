@@ -29,6 +29,7 @@ TREE = Path(__file__).resolve().parent.parent
 if str(TREE) not in sys.path:
     sys.path.insert(0, str(TREE))
 
+import os as _os; _os.environ.setdefault("HF_HUB_OFFLINE", "1")   # J-6597: load the embedder from the local cache, never the network
 import core  # noqa: E402  (must precede lab_env, F-2423)
 assert Path(core.__file__).resolve().is_relative_to(TREE), f"core from {core.__file__}, not {TREE}"
 sys.path.insert(1, str(Path.home() / ".claude" / "skills" / "job-queue"))

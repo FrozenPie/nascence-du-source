@@ -59,9 +59,36 @@ def _load_objects() -> Dict[str, Any]:
     else:
         _objects_cache = json.loads(json.dumps(_DEFAULT_OBJECTS))
         _save_objects()
-        
+
+    _return_surge_strays()
     _last_load = time.time()
     return _objects_cache
+
+
+def _return_surge_strays() -> None:
+    """Repair: the surge used to move an object by height alone, so it could take one from indoors. An object not on the
+    shore whose latest move was a storm surge goes back to where that surge found it. Idempotent (the repair becomes the
+    latest move); the live process only; fail-open."""
+    if not profile.LIVE:
+        return
+    try:
+        changed = False
+        for obj in _objects_cache.values():
+            if obj.get("location") in ("shore", "gone"):
+                continue
+            moves = [h for h in obj.get("history") or [] if h.get("to") is not None and h.get("from") != h.get("to")]
+            if not moves or not str(moves[-1].get("cause", "")).startswith("STORM_SURGE"):
+                continue
+            back = list(moves[-1]["from"])
+            obj["history"].append({"ts": time.time(), "cause": "repair_indoor_surge",
+                                   "event": "returned_after_a_surge_that_could_not_have_reached_it",
+                                   "from": list(obj["position"]), "to": back})
+            obj["position"] = list(back)
+            changed = True
+        if changed:
+            _save_objects()
+    except Exception as exc:
+        logger.warning("[world-objects] surge stray repair failed (non-fatal): %s", exc)
 
 
 def _save_objects() -> None:
@@ -153,7 +180,7 @@ def process_storm_surge(weather: str, weather_dir: int = 270) -> List[str]:
     now = time.time()
 
     driftwood = objs.get("driftwood_17")
-    if driftwood:
+    if driftwood and driftwood.get("location") == "shore":   # the sea cannot take what is indoors or kept
         pos = driftwood.get("position", [5.0, 1.2, 0.0])
         # If driftwood is down on the flat bedrock ([5.0, 1.2, 0.0]), storm surge pushes it up to high shingle ([12.4, 4.1, 0.2])
         if pos[1] < 3.0:
@@ -198,7 +225,8 @@ _PLACEMENT = {
     "garden": {"floor": ((1.0, 9.5), (1.0, 11.5))},
     "study": {"floor": ((0.4, 3.8), (0.4, 4.8))},
 }
-_MARINE_CLASSES = {"stone", "shell", "bone", "egg_case", "sea_glass", "kelp", "feather", "driftwood"}
+_MARINE_CLASSES = {"stone", "shell", "bone", "egg_case", "sea_glass", "kelp", "feather", "driftwood",
+                   "cork_float", "seed_pod"}
 
 
 def _spawn_position(object_id: str, location: str, object_class: str) -> List[float]:

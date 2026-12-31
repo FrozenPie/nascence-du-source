@@ -7,6 +7,7 @@ instead let REALITY grade durability. A candidate that clears a deliberately-WEA
 PROVISIONALLY; the probation window then grades it by what happens NEXT; it is SOLIDIFIED only if the decoupled
 lived-integration judges (left_lane.judge_lived_integration, two legs) say his own unprimed thoughts took it up,
 else REVERTED (with a fatigue penalty for a reword; none for an uncertain-positive or a judge outage).
+A hearing with only one judge, or with two who disagree, is PAUSED and re-asked (J-5820, D-1622).
 
 This module is the engine; it is OBSERVE-FIRST and FLAG-GATED — importing/calling it changes nothing until the
 T4 path is wired to it (Phase B) and ENABLED is flipped. Everything fail-open: a fault never disturbs T4.
@@ -234,6 +235,51 @@ def speaker_boundary_hit(text: str) -> bool:
     return any(m in claim for m in SPEAKER_BOUNDARY_MARKERS)
 
 
+_VETO_WINDOW = 180      # error_pathway.record keeps claim[:200]; the window plus two ellipses stays under that
+
+
+def boundary_veto_fields(text: str, where: str = "", limit: int = _VETO_WINDOW) -> tuple:
+    """J-6527 / F-7749: the (claim, note) pair for an identity_contamination_vetoed row. NO MODEL READS THIS ROW
+    (data/error_records.jsonl is firewalled; code reads only its `kind`), so it may be bounded. The old record kept
+    the first 180 characters, and in both live vetoes the marker lay past them, so the row could not show whether
+    the candidate claimed to BE the interlocutor or only mentioned him. The claim is now a window of about `limit`
+    characters AROUND the first matched marker, snapped to word edges, with "..." where text was left out; the note
+    names every marker hit, its offset and the full length. Never raises; no hit returns the bounded head."""
+    try:
+        from core.text_clip import clip_field
+        raw = text or ""
+        low = raw.lower()
+        hits = [(low.find(m), m) for m in SPEAKER_BOUNDARY_MARKERS if m in low]
+        if not hits:
+            return clip_field(raw, limit), (f"where={where}; " if where else "") + f"no marker; len={len(raw)}"
+        hits.sort()
+        idx, marker = hits[0]
+        m_end = idx + len(marker)
+        if len(raw) <= limit:
+            start, end = 0, len(raw)
+        else:
+            start = max(0, idx - (limit - len(marker)) // 2)
+            end = min(len(raw), start + limit)
+            start = max(0, end - limit)
+            if start > 0:                          # snap forward to a word start, never past the marker
+                sp = raw.find(" ", start, min(idx, start + 24))
+                if sp != -1:
+                    start = sp + 1
+            if end < len(raw):                     # snap back to a word end, never before the marker's end
+                sp = raw.rfind(" ", max(m_end, end - 24), end)
+                if sp != -1:
+                    end = sp
+        window = raw[start:end]
+        claim = ("..." if start > 0 else "") + window + ("..." if end < len(raw) else "")
+        parts = [f"where={where}"] if where else []
+        parts.append("markers=" + ",".join(f"{m!r}@{i}" for i, m in hits))
+        parts.append(f"len={len(raw)}")
+        parts.append(f"window={start}-{end}")
+        return claim, "; ".join(parts)
+    except Exception:
+        return (text or "")[:limit], ""
+
+
 def _record_boundary_veto(where: str, text: str) -> None:
     """Warn + firewalled error record (same kind string as the legacy branch). Never raises."""
     try:
@@ -244,7 +290,8 @@ def _record_boundary_veto(where: str, text: str) -> None:
         pass
     try:
         from core.error_pathway import record as _err_rec
-        _err_rec("identity_contamination_vetoed", (text or "")[:180])
+        _claim, _note = boundary_veto_fields(text, where)
+        _err_rec("identity_contamination_vetoed", _claim, note=_note)
     except Exception:
         pass
 
@@ -506,16 +553,19 @@ def evaluate(now: float | None = None, integration: dict | None = None) -> dict:
         integration = None     # extensions exhausted → fall through to the ΔF fallback below
     # NOT ENOUGH JUDGES (J-5820): one leg answering is no hearing, whichever way it voted. Pause and re-ask; never
     # revert, never fatigue, never consume `extends`. A heard leg also ends any run of total absence.
-    if integration is not None and integration.get("agreed_verdict") == "single_leg":
-        waits = int(rec.get("single_leg_waits", 0) or 0) + 1
-        rec["single_leg_waits"] = waits
+    # SPLIT (D-1622, J-6464): two judges who disagree give no verdict either. Same pause, counted on its own key;
+    # no cap on re-asks (the ruling's defeater is split hearings piling up and never closing).
+    verdict_kind = integration.get("agreed_verdict") if integration is not None else None
+    if verdict_kind in ("single_leg", "split"):
+        key, event, why = (("split_waits", "paused_split_judges", "split_judges_paused") if verdict_kind == "split"
+                           else ("single_leg_waits", "paused_single_judge", "single_judge_paused"))
+        waits = int(rec.get(key, 0) or 0) + 1
+        rec[key] = waits
         rec.pop("judge_wait_since", None)
         rec["expires_ts"] = now + PAUSE_RECHECK_S
         _atomic_write_prov(rec)
-        _log({"event": "paused_single_judge", "theme": rec.get("theme"), "waits": waits,
-              "integration": integration, "dF": df})
-        return {"decision": "extend", "why": "single_judge_paused",
-                "remaining_h": round(PAUSE_RECHECK_S / 3600, 2)}
+        _log({"event": event, "theme": rec.get("theme"), "waits": waits, "integration": integration, "dF": df})
+        return {"decision": "extend", "why": why, "remaining_h": round(PAUSE_RECHECK_S / 3600, 2)}
     # PRIMARY gate: the decoupled lived-integration verdict (genuine integration of both poles, not a reword).
     if integration is not None:
         if bool(integration.get("integrated")) and float(integration.get("confidence", 0.0)) >= INTEG_CONF_MIN:

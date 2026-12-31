@@ -63,7 +63,7 @@ s/tick = 50–59% of the 1.1123 s/tick residual, still not clearly "most"), F-14
 ```plan-state
 stage: live
 phase: Part A (light sidecars) LIVE since 09-09; Part B (retention) live; D-0216 HELD; D-0242 boot sweeper live (lab_sweep ran at the 12-06 and 12-07 boots, 0 candidates)
-verified: 2026-12-08
+verified: 2026-12-29
 evidence_read: 2026-11-20
 gate: J-1705 done; C: free space still falling below ~65 GiB or data/_lab above 100 GB would revisit D-0242 (F-2320)
 next: Wait on boot-length gates: J-2242 (a boot of 4.5+ days), J-2645 and J-2651 (3100 heartbeat rows in one boot). No build owed; D-0216 stays the founder's Hold
@@ -71,7 +71,9 @@ cluster: 6
 ```
 
 
-## Current State — verified 2026-11-30
+## Current State — verified 2026-12-29
+
+- **2026-12-29** (F-8083): J-6721: estate projection warm-up is off the loop (eb522226, live on master); cold build timed at 3.4 s on 403 nodes. Boot's first cold build still on the loop. D-0216 Hold stands.
 - **2026-11-30** (F-6115): J-2242 11-30 re-read: no boot since 10-16 has reached the 4.5 day knee (longest 37.5 h in du_uptime_samples.jsonl); knee question still untestable, job stays open pending a boot of 4.5+ days.
 
 - **2026-11-20**: J-2242 read 2026-11-20 inconclusive: no boot since 10-16 reached 4.5 days; within-boot period creeps +0.05-0.07 s/day on the two 3-day boots, day-0 baseline now 5.17-5.32. Sampling log requested as J-4477; job stays open.

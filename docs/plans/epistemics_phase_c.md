@@ -8,18 +8,21 @@
 
 ```plan-state
 stage: shadow
-phase: C0 Path 1 contradiction-triggered BUILT and wired into start_background; 47 rows in accuracy_observations.jsonl, 5 tier3_model (gate needs >=50, unmet); C1 and Path 2 remain design-only
-verified: 2026-12-12
+phase: C0 Path 1 contradiction-triggered BUILT and wired into start_background; 47 rows in accuracy_observations.jsonl, 5 tier3_model; Path 2 witness probe ruled build, replacing Path 1 (D-1732), not yet built; C1 design-only
+verified: 2026-12-31
 evidence_read: 2026-12-08
 gate: data/accuracy_observations.jsonl source=tier3_model >= 50 rows
-next: J-5243 reads D-0532's defeater (60 live days after the J-3106 fix, gated by live hours); J-2581 is a passive trigger (D-1508, 5 retracted rows, no date expected); C1 and Path 2 stay design-only.
+next: Read the witness sample at 50 sink rows (follow-up job from J-6774). J-2581 is a passive trigger (D-1508). J-5243 (D-0532 defeater) concerns the removed Path 1.
 cluster: 2
 ```
 
 
 > **History folded** — 1 dated Current State section(s) (2026-09-24 … 2026-09-24) moved to `docs/plan_history/epistemics_phase_c.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py epistemics_phase_c`.
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8129): J-6774: Path 2 witness sample BUILT (core/witness_sample.py, commit 030b88e2, F-8129) and Path 1 removed. Observer log only (data/observer/judge_verdicts.jsonl, site witness_sample); switch NASCENCE_FLOW_WITNESS_SAMPLE=1 in config/du_switches.env, live from Du's next start, unproven live. command-r7b compares weakly (F-8130). No code now writes new tier3_model rows, so the 50-row tier3_model gate and the D-0532 keep-gathering ruling are replaced by D-1732.
+
+- **2026-12-28** (F-8036): J-6744: Path 2 designed (docs/reviews/epistemics_path2_design_2026-12-28.md), not built; observer sink only; build or retire is D-1732.
 - **2026-12-12** (F-7053): J-5997: Tier-3 probe not broken, never triggered. No opening correction or confirmation cue in 59 human turns since the J-3106 fix; knowledge stabilities 0.73-0.89 so confirmation cannot trigger. The 50-row gate will not fill at current usage; J-5243 reads D-0532's defeater.
 
 - **2026-12-12** (F-6993): J-5999: the 6-retraction gate is unreachable (no retraction since 07-07; 3 testable even replaying error_records, needs 5). D-1508 keeps J-2581 as a passive trigger at 5 rows with status retracted, no date expected.

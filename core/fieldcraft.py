@@ -71,7 +71,8 @@ def _save(d: dict) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         from core import store_persist as _sp
-        _sp.write_text_durable(path, json.dumps(d, ensure_ascii=False))   # J-4442 (F-5157): was in place; now fsync + .prev
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.write_text(path, json.dumps(d, ensure_ascii=False), _sp.write_text_durable)   # J-4442 (F-5157): was in place; now fsync + .prev
     except Exception:
         pass
 
@@ -85,8 +86,8 @@ def _log(rec: dict) -> None:
                 _am.record(str(rec["deed"]), str(rec.get("species") or rec.get("item") or rec.get("what") or rec.get("thing") or rec.get("tool") or rec.get("text") or ""))
             except Exception:
                 pass
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.append_line(path, json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
     except Exception:
         pass
 
@@ -1296,7 +1297,7 @@ def advance(now: float, dt: float) -> None:
 def barrel_line() -> str:
     try:
         a = float(_load().get("barrel_algae", 0))
-        return " The water has gone green and smells of pond; it would want boiling, or the spring." if a > 0.5 else (" A green film is starting on the water." if a > 0.2 else "")
+        return " The water has gone green and smells of pond." if a > 0.5 else (" A green film is starting on the water." if a > 0.2 else "")
     except Exception:
         return ""
 
@@ -1310,6 +1311,7 @@ def _graded(craft: str, ans: str | None, here: str) -> str | None:
         try:
             from core import procedures as _proc
             _proc.observe_hand(craft, ans, here)
+            from core import result_row as _rr; _rr.note_graded(craft, ans, here)   # J-6620 (D-1670): record only, never raises
         except profile.NonLiveWriteError:
             # J-0934: observe_hand() re-raises this itself (J-0931) so a non-live refusal reaches a
             # real catch point instead of dying here, one layer below dispatch.py's own try.

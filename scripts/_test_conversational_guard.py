@@ -252,8 +252,8 @@ try:
     check("dispatch saw ONLY the pinned phrase, in the unchanged call shape",
           calls and calls[0] == ("I will bank the fire gently.", "", "none", "", "cycle-A"))
     check("after_reply returns dispatch()'s real list", out == [("fire", "You bank the fire low and tight.")])
-    check("Phase 0 fields unchanged: raw candidates still all logged (fire, fieldcraft, move, look)",
-          {c["family"] for c in row.get("deed_candidates", [])} >= {"fire", "fieldcraft", "look"}
+    check("Phase 0 fields unchanged: raw candidates still all logged (fire, fieldcraft, move)",
+          {c["family"] for c in row.get("deed_candidates", [])} >= {"fire", "fieldcraft", "move"}   # J-6453: no look verb in the reply, so no look
           and row.get("live") is True and row.get("cycle_id") == "cycle-A" and "reply_excerpt" in row)
     check("dispatched field unchanged in shape", row.get("dispatched") == [{"family": "fire", "answer": "You bank the fire low and tight."}])
     gv = {(g["family"], g["verdict"]) for g in row.get("guard", [])}

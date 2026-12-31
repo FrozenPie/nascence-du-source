@@ -190,44 +190,6 @@ _STABILITY_INTERVAL  = 120.0   # seconds between background checks
 _STABILITY_IDLE_SECS = 60.0    # only probe when no human input for this long (don't starve hot lane)
 _STABILITY_QUEUE_MAX = 50      # bounded pending queue
 _STABILITY_MAXTOK    = 160     # short answers — we compare them, not use them
-# Phase C0, Path 1 (2026-09-25, docs/plans/epistemics_phase_c.md, J-1343) — contradiction-triggered
-# Tier 3 external-witness probe. When a Tier-4 correction/confirmation lands and DISAGREES with what
-# the domain's own stability axis implied (stability was high but the user just corrected it, or
-# stability was low but the user just confirmed it), the contradiction itself is the trigger: an
-# INDEPENDENT model (command-r7b, genuinely distinct lineage from the qwen hot lane that generated
-# the original answer) is asked the same question, and its agreement/disagreement with the original
-# answer becomes one more accuracy observation (source="tier3_model"). Rare by construction (needs a
-# live human correction/confirmation to fire at all) — Path 1 only; Path 2 (proactive sampling) stays
-# explicitly out of scope until the 3070 VRAM headroom question is resolved (the plan's own gate).
-_TIER3_QUEUE_MAX      = 50      # bounded pending queue, same cap as the stability queue
-_TIER3_INTERVAL       = 120.0   # seconds between background checks — mirrors the stability engine
-_TIER3_IDLE_SECS      = 60.0    # only probe when no human input for this long (don't starve hot lane)
-_TIER3_MAXTOK         = 160     # short witness answers — we compare them, not use them
-# "Stability was high/low" reads the domain's rolling stability AXIS (CapabilityBelief.stability),
-# not a fresh per-cycle score — Phase B's async stability check for THIS cycle may not have completed
-# yet by the time a correction/confirmation lands on the NEXT turn (the stability queue drains on its
-# own clock, independent of conversation pace). A symmetric band around the belief's own 0.5 seed
-# default, with a genuine MIDDLE where stability doesn't clearly imply either verdict — deliberately
-# does NOT fire there (a raw 0.5 midpoint split would over-trigger on noise, and would also fire on a
-# belief that has never actually been stability-checked, since 0.5 is also the unmeasured seed —
-# guarded separately below via stability_count > 0). Open per the plan doc's own flagged question:
-# "needs its own threshold tuning" — these are reasoned starting values, not measured.
-_TIER3_STABILITY_HIGH = 0.65
-_TIER3_STABILITY_LOW  = 0.35
-# Witness-agreement threshold — cosine similarity (reuses _stability_score's _embed/_cosine machinery
-# below) between the witness's independent answer and the ORIGINAL claim (the response that was
-# corrected/confirmed). No existing constant in this file scores agreement between two DIFFERENT
-# answers (only stability's own K-resample self-agreement) — this is a new, reasoned default, same
-# provisional/tune-with-real-data status as the pair above.
-_TIER3_AGREEMENT_SIM  = 0.55
-# Single-endpoint, NOT the shared SERVE_CHAINS["background"] chain — same reasoning as
-# core/sitting.py's own _JUDGE_URLS precedent on this identical hub (see its 2026-08-29 comment):
-# that chain's failover falls through to the HOT lane (qwen3.5:9b, :11433) on a down Ramses — the
-# same model family that generates the original answer being witnessed here. A silent fallback would
-# defeat the whole point of Path 1 ("the thing being measured cannot be allowed to grade itself",
-# docs/archive/epistemics_plan.md) — so a down Ramses fails OPEN (probe skipped, logged) instead of
-# silently re-coupling the witness to the generator.
-_TIER3_WITNESS_URL    = "http://LAN-HOST:11441"   # command-r7b, Ramses 3070
 # Abstention cues — a CONSISTENT "I don't know" scores high text-similarity but is NOT stable
 # knowledge (it's honest uncertainty). We separate assertions from abstentions so the stability
 # axis measures agreement among actual KNOWLEDGE CLAIMS, not agreement among refusals.
@@ -498,24 +460,6 @@ def _append_stability_observation(entry: dict) -> None:
         logger.debug("[competence] _append_stability_observation failed (non-fatal): %s", exc)
 
 
-def _obs_tier3(item: dict, sim, measured) -> bool:
-    """Factory flow C-184 (lane 2F; switch `obs_grades`, off by default). The Tier-3 probe (P-0041) scores one of
-    my answers by another model's answer. With the switch on that score goes to the observer log and True comes
-    back, so the caller writes nothing into my capability beliefs. Off, or on any error: False. Never raises."""
-    try:
-        from core import flow_switch
-        if not flow_switch.on("obs_grades"):
-            return False
-        from core import observer_sink
-        observer_sink.observe("P-0041", measured,
-                              {"question": item.get("question", ""), "domains": list(item.get("domains") or []),
-                               "witness_sim": sim, "cycle_id": item.get("cycle_id", "")},
-                              site="competence.tier3_probe")
-        return True
-    except Exception:
-        return False
-
-
 def _is_abstention(answer: str) -> bool:
     """True if the answer is an 'I don't know'-type non-claim (honest uncertainty), which must not
     be counted as stable knowledge even when consistently repeated."""
@@ -635,8 +579,6 @@ class CompetenceTracker:
         self._surprises: list[dict] = _load_surprise_log()
         # Phase B in-memory queue of knowledge questions awaiting a background stability check.
         self._stability_queue: list[dict] = []
-        # Phase C0, Path 1 in-memory queue of contradiction-triggered Tier-3 witness probes.
-        self._tier3_queue: list[dict] = []
 
     # -- persistence -------------------------------------------------------
 
@@ -757,10 +699,6 @@ class CompetenceTracker:
             if is_human and prior and prior.get("domains"):
                 corrected = self._is_correction(state.raw_input)
                 confirmed = (not corrected) and self._is_confirmation(state.raw_input)
-                # (C0 Path 1) knowledge domains where the STABILITY axis disagreed with this same
-                # verdict — stability-high + corrected, or stability-low + confirmed. Collected across
-                # the loop below, then queued as ONE Tier-3 probe on this cycle's shared question.
-                tier3_domains: list[str] = []
                 for dom in prior["domains"]:
                     if corrected:
                         exp, s = self._update(dom, outcome=0.15, lr=_LR_C)   # fluency dock (existing)
@@ -770,21 +708,6 @@ class CompetenceTracker:
                         self._record_external_accuracy(dom, 0.0 if corrected else 1.0,
                                                        source="tier4_user", cycle_id=prior.get("cycle_id", ""),
                                                        question=prior.get("question", ""))
-                        # Only evaluate contradiction once stability has actually been measured at
-                        # least once — a never-checked belief sits at the 0.50 seed, which is also
-                        # this band's own midpoint, and must not be misread as "stability implied
-                        # nothing either way" being itself a verdict.
-                        b_dom = self._belief(dom)
-                        if b_dom.stability_count > 0:
-                            stab = b_dom.stability
-                            if ((corrected and stab >= _TIER3_STABILITY_HIGH) or
-                                    (confirmed and stab <= _TIER3_STABILITY_LOW)):
-                                tier3_domains.append(dom)
-                if tier3_domains and (prior.get("question") or "").strip():
-                    logger.info("[competence] C0 Path 1 contradiction: domains=%s corrected=%s "
-                                "confirmed=%s -> queueing Tier-3 probe", tier3_domains, corrected, confirmed)
-                    self.enqueue_tier3_probe(prior["question"], tier3_domains,
-                                             prior.get("cycle_id", ""), prior.get("answer", ""))
                 self._pending = None
 
             # (A — fluency) coherence/bind outcome. Requires a bound scene (substantive cycle).
@@ -796,8 +719,7 @@ class CompetenceTracker:
             domains = self._classify(self._cycle_text(state))
             cycle_id = getattr(state, "cycle_id", "")
             question = state.raw_input or ""
-            # Captured once, used for the Tier 1 check below AND (C0 Path 1) carried into _pending so
-            # a LATER contradiction-triggered Tier-3 probe has something to score the witness against.
+            # Captured once: the Tier 1 check below, and the stability queue (the witness sample compares it).
             answer_text = self._voice_text(state)
 
             # (Tier 1) deterministic ground truth — arithmetic checked with no LLM → accuracy axis.
@@ -828,9 +750,9 @@ class CompetenceTracker:
             # ties the eventual stability score back to any accuracy verdict on this same question.
             know = [d for d in domains if self._belief(d).domain_type == "knowledge"]
             if know and question.strip():
-                self.enqueue_stability(question, know, cycle_id)
+                self.enqueue_stability(question, know, cycle_id, answer_text)
 
-            # remember for next turn's C/Tier-4 signal (+ the answer text, for C0 Path 1's witness compare)
+            # remember for next turn's C/Tier-4 signal
             self._pending = {"cycle_id": cycle_id, "question": question, "domains": domains,
                              "answer": answer_text}
             self._surprises = self._surprises[-_SURPRISE_LOG_MAX:]
@@ -860,25 +782,13 @@ class CompetenceTracker:
 
     # -- Phase B: stability engine (Tier 2 self-consistency) ----------------
 
-    def enqueue_stability(self, question: str, domains: list[str], cycle_id: str) -> None:
+    def enqueue_stability(self, question: str, domains: list[str], cycle_id: str, answer: str = "") -> None:
         """Queue a knowledge question for a background stability check. Bounded; newest kept."""
         self._stability_queue.append({"question": question, "domains": list(domains),
-                                      "cycle_id": cycle_id, "ts": time.time()})
+                                      "cycle_id": cycle_id, "answer": answer, "ts": time.time()})
         self._stability_queue = self._stability_queue[-_STABILITY_QUEUE_MAX:]
         logger.info("[stability] ENQUEUED q=%r domains=%s (queue_size=%d)",
                     question, domains, len(self._stability_queue))
-
-    def enqueue_tier3_probe(self, question: str, domains: list[str], cycle_id: str,
-                            answer: str = "") -> None:
-        """Queue a Tier-3 external-witness probe (C0 Path 1): a Tier-4 correction/confirmation just
-        landed and disagreed with what the domain's own stability axis implied. `answer` is the
-        ORIGINAL claim (the response that got corrected/confirmed) — what the witness's independent
-        answer will be scored against. Bounded; newest kept. Mirrors enqueue_stability."""
-        self._tier3_queue.append({"question": question, "domains": list(domains), "cycle_id": cycle_id,
-                                  "answer": answer, "ts": time.time()})
-        self._tier3_queue = self._tier3_queue[-_TIER3_QUEUE_MAX:]
-        logger.info("[tier3] ENQUEUED q=%r domains=%s (queue_size=%d)",
-                    question, domains, len(self._tier3_queue))
 
     def _stability_score(self, answers: list[str]) -> "float | None":
         """Mean pairwise cosine of the resampled answers' embeddings → [0,1]. High = the model
@@ -962,102 +872,12 @@ class CompetenceTracker:
                     _append_stability_observation(obs)
                     logger.info("[stability] q=%r domains=%s stability=%.2f (assert=%d/%d) persisted=1",
                                 item["question"], item["domains"], score, len(assertions), len(answers))
+                    from core import witness_sample    # J-6774 (D-1732): observer log only, never raises
+                    witness_sample.offer(item, len(assertions), n_abstain, score)
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
                 logger.debug("[stability] loop error (non-fatal): %s", exc)
-
-    # -- Phase C0, Path 1: contradiction-triggered Tier-3 external-witness probe -------------
-
-    async def run_tier3_probe_loop(self, state) -> None:
-        """Background lane (Phase C0, Path 1 — contradiction-triggered only; Path 2/proactive
-        sampling is explicitly out of scope, see docs/plans/epistemics_phase_c.md). Periodically pops
-        a queued Tier-3 probe (a Tier-4 correction/confirmation that disagreed with the domain's own
-        stability axis), asks an INDEPENDENT model (command-r7b, Ramses — genuinely distinct lineage
-        from the qwen hot lane that generated the original answer) the same question, and scores its
-        agreement with the original answer as one more accuracy observation (source="tier3_model").
-        Idle-gated so it never starves the live conversation — mirrors run_stability_loop's shape
-        exactly (bounded queue, idle-gated asyncio loop, same heartbeat-logging discipline).
-        OBSERVE-ONLY: feeds no behaviour (no confidence capping, no abstention, no world_model_strain)
-        — only the bootstrap corpus."""
-        from core import model_client
-        logger.info("[tier3] probe engine started (interval=%.0fs, idle>%.0fs)",
-                    _TIER3_INTERVAL, _TIER3_IDLE_SECS)
-        sys_prompt = ("Answer the question as accurately and concisely as you can, in one or two "
-                      "sentences. If you are not sure, say you are not sure.")
-        ticks = 0
-        while True:
-            try:
-                await asyncio.sleep(_TIER3_INTERVAL)
-                ticks += 1
-                qn = len(self._tier3_queue)
-                idle = time.time() - getattr(state, "last_human_ts", 0.0)
-                interrupted = bool(getattr(state, "interrupt_requested", False))
-                # Heartbeat (instrumentation) — every tick, so one session reveals WHY probes do or
-                # don't happen: queue depth, idle window, interrupt, and the skip reason.
-                skip = ("queue_empty" if qn == 0 else
-                        ("not_idle(%.0fs<%.0f)" % (idle, _TIER3_IDLE_SECS) if idle < _TIER3_IDLE_SECS else
-                         ("interrupt" if interrupted else None)))
-                logger.info("[tier3] tick #%d queue_size=%d idle=%.0fs %s",
-                            ticks, qn, idle, ("skip=%s" % skip) if skip else "-> RUN")
-                if skip:
-                    continue
-                item = self._tier3_queue.pop(0)
-                logger.info("[tier3] dequeued q=%r (domains=%s) — probing witness",
-                            item["question"], item["domains"])
-                original = (item.get("answer") or "").strip()
-                if not original:
-                    logger.info("[tier3] q=%r no original answer captured — skipped", item["question"])
-                    continue
-                # J-1880 / F-2503: single-endpoint witness -- while the J-1832 breaker has this lane tripped
-                # (Ramses stall), take the existing fail-open path at once instead of waiting a full call
-                # timeout. Never falls back to another endpoint. Fail-open on any breaker problem.
-                try:
-                    if model_client.lane_is_tripped(_TIER3_WITNESS_URL, note_skip=True):
-                        logger.info("[tier3] witness lane breaker open (fail-open, skipped): q=%r",
-                                    item["question"])
-                        continue
-                except Exception:
-                    pass
-                try:
-                    witness_answer = await model_client.call_node(
-                        _TIER3_WITNESS_URL, sys_prompt, item["question"],
-                        max_tokens=_TIER3_MAXTOK, temperature=0.2, json_mode=False, tier=3)
-                except Exception as exc:
-                    # Fail OPEN (skip this probe) rather than fall back to any other endpoint —
-                    # see _TIER3_WITNESS_URL's own comment on why silent fallback is unsafe here.
-                    logger.info("[tier3] witness call FAILED (fail-open, skipped): %s", exc)
-                    continue
-                if not witness_answer or not witness_answer.strip():
-                    logger.info("[tier3] q=%r witness returned empty — skipped", item["question"])
-                    continue
-                if _is_abstention(witness_answer):
-                    # Same abstention guard as Phase B: an honest "I don't know" from the witness is
-                    # not a verdict on the original claim either way — no accuracy evidence either way.
-                    logger.info("[tier3] q=%r witness ABSTAINED — no accuracy verdict, skipped",
-                                item["question"])
-                    continue
-                # Reuse _stability_score's cosine machinery: for exactly two answers, its mean-
-                # pairwise-cosine IS the plain agreement score between them — same _embed/_cosine
-                # path Phase B already uses, no new embedding logic needed.
-                sim = self._stability_score([original, witness_answer.strip()])
-                if sim is None:
-                    logger.info("[tier3] q=%r embedding failed — skipped", item["question"])
-                    continue
-                measured = 1.0 if sim >= _TIER3_AGREEMENT_SIM else 0.0
-                if _obs_tier3(item, sim, measured):   # factory flow C-184 (obs_grades): logged for the observer, not written into my capability beliefs
-                    continue
-                for dom in item["domains"]:
-                    self._record_external_accuracy(dom, measured, source="tier3_model",
-                                                    cycle_id=item.get("cycle_id", ""),
-                                                    question=item.get("question", ""))
-                self._save()
-                logger.info("[tier3] q=%r domains=%s witness_sim=%.2f -> measured=%.1f persisted=%d",
-                            item["question"], item["domains"], sim, measured, len(item["domains"]))
-            except asyncio.CancelledError:
-                raise
-            except Exception as exc:
-                logger.debug("[tier3] loop error (non-fatal): %s", exc)
 
     # -- helpers -----------------------------------------------------------
 

@@ -15,19 +15,30 @@ def _expr(node):
     return compile(ast.Expression(node), "inner_monologue_node", "eval")
 
 
+def _assigned(name):
+    """Every value assigned to `name` in _think, in source order. J-6552: an awaited value is given as its call (a
+    coroutine when evaluated), since both letter prompts now come from `self._flow_letter_user(...)`."""
+    found = [n for n in ast.walk(_method("_think"))
+             if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == name]
+    found.sort(key=lambda n: n.lineno)
+    return [_expr(n.value.value if isinstance(n.value, ast.Await) else n.value) for n in found]
+
+
 def _reply_expr():
-    for n in ast.walk(_method("_think")):
-        if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "call_node_json" and len(n.args) > 2 \
-                and "letter_heading" in ast.get_source_segment(SRC, n.args[2]):
-            return _expr(n.args[2])
-    raise AssertionError("reply prompt expression not found")
+    exprs = _assigned("_ru")
+    assert len(exprs) == 1, "reply prompt expression not found"
+    return exprs[0]
 
 
-def _first_expr():
-    for n in ast.walk(_method("_think")):
-        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "_iu":
-            return _expr(n.value)
-    raise AssertionError("write-first prompt expression not found")
+def _first_exprs():
+    exprs = _assigned("_iu")
+    assert len(exprs) == 2, "write-first prompt expressions not found"
+    return exprs
+
+
+def _run(coro):
+    import asyncio
+    return asyncio.run(coro)
 
 
 def _cap():
@@ -36,9 +47,10 @@ def _cap():
 
 
 def _stand():
-    body = "\n\n".join(_text(_method(m)) for m in ("_flow_on", "_flow_cut", "_flow_letter_ctx", "_flow_letter_front"))
+    body = "\n\n".join(_text(_method(m)) for m in ("_flow_on", "_flow_cut", "_flow_letter_ctx", "_flow_letter_front",
+                                                    "_flow_letter_user"))
     ns = {"logger": __import__("logging").getLogger("test.j6121")}
-    exec("class Stand:\n" + body + "\n", ns)
+    exec("class Stand:\n    conscious_urls = ['http://test-lane']\n" + body + "\n", ns)
     return ns["Stand"]()
 
 
@@ -64,16 +76,22 @@ def _rows(newest="Third letter, about worms."):
 def _reply_prompt():
     from core import peers
     last = peers._read_thread("darwin")[-1]
-    return eval(_reply_expr(), {"self": _stand(), "_rpresent": "", "_nm": peers.PERSONAS["darwin"]["name"],
-                                "_pk": "darwin", "_lr": last, "_last": last["text"], "_peers": peers,
-                                "_REPLY_LETTER_CAP": _cap()})
+    from core import letter_voice
+    return _run(eval(_reply_expr(), {"self": _stand(), "_rpresent": "", "_nm": peers.PERSONAS["darwin"]["name"],
+                                     "_pk": "darwin", "_lr": last, "_last": last["text"], "_peers": peers,
+                                     "_REPLY_LETTER_CAP": _cap(), "_REPLY_MAX_TOKENS": 700, "_rsys": "system",
+                                     "_voice": letter_voice}))
 
 
 def _first_prompt():
     from core import peers
-    return eval(_first_expr(), {"self": _stand(), "_nm2": peers.PERSONAS["darwin"]["name"], "_ik": "darwin",
-                                "_ictx": peers._thread_context("darwin", n=2, for_me=True), "_ibook": "",
-                                "_peers2": peers, "thought": "the tide"})
+    from core import letter_voice
+    tail, whole = _first_exprs()
+    ns = {"self": _stand(), "_nm2": peers.PERSONAS["darwin"]["name"], "_ik": "darwin",
+          "_ictx": peers._thread_context("darwin", n=2, for_me=True), "_ibook": "", "_peers2": peers,
+          "thought": "the tide", "_REPLY_MAX_TOKENS": 700, "_isys": "system", "_voice": letter_voice}
+    ns["_iu"] = eval(tail, ns)
+    return _run(eval(whole, ns))
 
 
 @pytest.mark.parametrize("whole", [True, False])

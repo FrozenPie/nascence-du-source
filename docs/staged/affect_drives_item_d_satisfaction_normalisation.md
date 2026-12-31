@@ -5,10 +5,10 @@
 
 ```plan-state
 stage: shadow
-phase: Shadow running (NASCENCE_SATISFACTION_NORM_SHADOW=1); 640 rows = 160 steps on 12-08, J-5283 gate is 672 rows (about 8 more live hours)
-verified: 2026-12-12
-evidence_read: 2026-12-12
-next: J-6029 reads gate (b) loop correlation and gate (c) missing event types; no drive_note design before both
+phase: Old windowed-gap shadow kept; no drive_note or ignition term (D-1704); per-item pursuit shadow log built, merged and on (J-6708)
+verified: 2026-12-26
+evidence_read: 2026-12-26
+next: J-6728 pre-registered read of the pursuit shadow log at 28 live days.
 cluster: 6
 ```
 
@@ -66,7 +66,9 @@ Windowed counts can still flatten if one event type dominates (CAP handles that)
 D-D1: go-ahead to build the shadow writer only. D-D2: keep 6h/6h or restore 6h liking / 36h wanting. D-D3: should the
 live T4 path emit `t4_commit` (separate plan).
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-26
+
+- **2026-12-26**: J-6708: the section 9 pursuit shadow log is built (jobrun/J-6708, 544b9683, unmerged). SHADOW: data/satisfaction_pursuit_shadow.jsonl, flag NASCENCE_SATISFACTION_PURSUIT_SHADOW=1 in the launcher, read by nothing; starts writing after merge and a Du restart. Relational not backfilled. Pre-registered read is J-6728, gated on 28 live days.
 - **2026-12-12** (F-7029): J-6029: gates b and c read. (b) no dependable relation between the windowed gap and loop markers (F-7029). (c) events with no live writer accepted as absent (D-1517); D-0950 still holds t4_commit and tension_discharged. No drive_note or ignition term is designed; whether to design one is open.
 
 - **2026-12-12** (F-6983): J-6001 re-read on 800 rows: D-0871 defeater not triggered (self 13 percent, world 65.5 percent pinned); gate (a) holds. Newest 27 steps have world 93 percent pinned; relational and world are structurally one-sided. Gates (b) and (c) are J-6029.
@@ -81,3 +83,46 @@ live T4 path emit `t4_commit` (separate plan).
 
 ### What we're doing next
 - Build the shadow writer after D-D1; then at least 7 days of shadow rows before any graduation read (section 4).
+
+## 9. Redesign (J-6665, D-1704 b, designed 2026-12-27, nothing built)
+
+**Why the old signal cannot work.** World wanting has one event type, `frontier_born` (about 396 a day, weight
+0.18, so the 1.0 cap is reached after 6 births). It measures how many questions were opened, not pursuit. World
+liking is `study_tablet` and `frontier_resolved` (a few a day). `curiosity_fired` sits behind the
+`satisfaction_callers` switch. Relational has no wanting event at all. The self gap follows activity (F-7029,
+rho 0.30 with thought count).
+
+**What research supports** (web search, abstracts and summaries only; no validated measure of a wanting-liking gap
+from daily life was found). Wanting is measured as approach and effort toward a particular cue or item, liking
+separately at consumption (Zhang, Berridge and others 2009, https://pmc.ncbi.nlm.nih.gov/articles/PMC2703828/).
+Affect about pursuit tracks the rate of progress against one's own criterion, not the size of what is left (Carver
+and Scheier; experience sampling in Fulford et al. 2010, https://pmc.ncbi.nlm.nih.gov/articles/PMC3045658). So:
+score per item, as a share (volume-free), against his own baseline.
+
+**Events (new shadow log `data/satisfaction_pursuit_shadow.jsonl`, each row with the item id).** Not written to
+`satisfaction_log.jsonl`: relational liking there is read by homeostasis, so new rows would change behaviour.
+
+| domain | wanting (a return) | liking (a landing) |
+|---|---|---|
+| world | `question_return`: an open frontier question is offered or pursued again (the sites that bump `offers`) | `question_progress`: new fragments or a finding arrive on it; `question_resolved`: resolved |
+| relational | `letter_sent` | `letter_answered` |
+
+`question_born` is deliberately not wanting. Self is left as it is and not re-read.
+
+**Signal.** Per 6 h block and domain: `unmet = returns with no landing on that item in the block / returns`.
+None when fewer than 3 returns. Relational also records `overdue`: letters unanswered longer than the median
+reply time of the letters before them. Relational can be backfilled from `data/letter_store/status_events.jsonl`
+(54 sent rows); world cannot (`offers` is a running count with no times), so it needs forward logging.
+
+**Pre-registered read (written before any row exists).**
+- Data: 28 live days of rows, at least 112 non-overlapping 6 h blocks with 3 or more returns.
+- Spread gate: `unmet` is at 0 or 1 in no more than 50 percent of blocks.
+- Primary outcome (world only): the too-similar rejection rate per thought in the NEXT 6 h block. Secondary:
+  meta-loop detections per thought in the next block.
+- Line: Spearman rho at least +0.25, circular-shift p below 0.025 (two outcomes), and still at least +0.20 after
+  the block's thought count is regressed out. Sign is fixed in advance: more unmet, more looping.
+- Relational is described only; 54 letters are too few to test.
+- Fail on the spread gate or the line: D-1704's defeater applies, stop and close as measured, no signal.
+  Pass: it opens a decision about a `drive_note`; it does not build one. D-0434 still applies.
+
+The old windowed shadow (launcher line 368) stays on.

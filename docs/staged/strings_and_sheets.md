@@ -15,10 +15,10 @@ F-2017 (the first ribbon).
 ```plan-state
 stage: shadow
 phase: Phase 0 run+verified; Phase 3 MIX_SHADOW=True since 11-23; J-4935 read FAIL (F-5661), D-1044 ruled 11-26: fix the mix then re-read; Phase 4 re-seed applied (F-3101); P5 waits on recordings
-verified: 2026-12-11
-evidence_read: 2026-11-30
+verified: 2026-12-28
+evidence_read: 2026-12-26
 gate: recordings exist for >=2 more of the 6 cached pieces (to test P5)
-next: J-5733 reads the capped mix (--capped-only) after the next boot (D-1044); J-5369 re-reads Phase 2 cause grouping 7 live days after the J-5360 boot. P5 waits on recordings for 2 more of the 6 cached pieces
+next: J-6730 reads 7 days of weight-0.75 rows. J-6545 waits on the first boot with d413c396 plus 7 live days. P5 waits on recordings for 2 more cached pieces.
 history: docs/plan_history/strings_and_sheets.md
 ```
 
@@ -33,7 +33,11 @@ history: docs/plan_history/strings_and_sheets.md
 
 ---
 
-## Current State — verified 2026-12-11
+## Current State — verified 2026-12-28
+- **2026-12-28** (F-8031): J-6545: d413c396 is loaded (first cause_cold row ts 1798358330) but only 0.63 live days of ticks by 2026-12-28; D-1646 bar not read yet. Successor J-6749 waits for 7 live days.
+
+- **2026-12-26** (F-8012): J-6702: offline tune done (F-8012). The old 0.071 law share was all self-quiet strings; MIX_MASK_DIST_W=0.75 (shadow only, commit 188a9b31, branch jobrun/J-6702) puts true masking at 0.154 on old rows; rows now carry faint and dist_w. masked_share still 0.54; the mix stays shadow.
+- **2026-12-26**: J-6691 done 12-26 (c6901142): masking law alone 7.1 percent of active keys (study 25, garden 4, shore 3, wood 0), proposed band 10-30 percent, not in the verdict; J-6702 tunes it. J-6545 not due: no cause row carries cause_cold yet.
 
 - **2026-12-11** (F-6877): J-5733: second soundscape mix shadow read PASS on 844 capped rows (masked 0.28, crowded 0.25, p90 audible 4, tick<place; only 5 place changes). D-1044 Phase 3 second read satisfied.
 - **2026-12-08** (F-6675): J-5254 built the D-1044 mix fix (e22f0751, D-1331): pairwise masking unchanged, plus at most 4 heard strings in the shadow mix. Replay PASS (F-6675); the live second read is J-5733, gated on 200 rows after the next boot. Shadow only, no switch.

@@ -99,6 +99,14 @@ S._save_now = lambda *a, **k: None
 S._STATE_F = TMP / "room_state.json"
 L._POS_F = TMP / "position.json"
 AM.record = lambda *a, **k: None
+# the parcel note is kept as Travis's words (C-071): never let that reach the live memory DB from here
+from core.memory import store as MS
+from core import flow_switch as FS
+MS.DB_PATH = TMP / "nascence.db"                # backstop for any other store made in this process
+KEPT = []
+MS.store_founder_utterance = lambda text, *a, **k: (KEPT.append(text), "test-fid")[1]
+_fs_on = FS.on
+FS.on = lambda name, *a, **k: True if name == "canon_whole" else _fs_on(name, *a, **k)
 SL._register_all = lambda: None              # world_objects mirror of study items: out of scope here
 S.state.clear()
 S.state.update({"location": "shore", "weather": "clear"})
@@ -323,6 +331,7 @@ check("sync did not eat the delivery back", all(abs(PV.stock(k) - after[k]) < 1e
 check("study counts credited", st["paper"] == PV.stock("paper") and st["cat_food"] == PV.stock("cat_food"))
 check("origin is Travis", any(o["origin"] == "Travis" for o in json.loads(PV._F.read_text(encoding="utf-8"))["objects"]))
 check("status opened", CP._load()["status"] == "opened")
+check("the note is kept once, whole, in the test's own list", KEPT == [CP.PARCEL_MARK + FIXTURE["note"].strip()], str(KEPT))
 check("second open: already open", "already open" in (CP.open_parcel("open the parcel") or ""))
 check("look note after: the full note", "— Travis" in CP.look_line("travis's note"))
 check("look parcel after: empty wrapping", "empty" in CP.look_line("the parcel"))

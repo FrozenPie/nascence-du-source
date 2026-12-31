@@ -136,6 +136,14 @@ class AffectState:
     # observed long-term emotional signature — the mechanism for trait formation.
     baseline: dict = field(default_factory=lambda: dict(AFFECT_BASELINE))
 
+    # D-1723 / J-6742: the arousal carried WITHOUT the level() overwrite (core/arousal.apply_to). None until the
+    # first overwrite (then identical to `arousal`); integrate/tick/apply_prior move both. The internal-cycle
+    # light-event gate reads real_arousal(), so AFFECT_SOURCE_AROUSAL does not move that gate.
+    arousal_real: float | None = None
+
+    def real_arousal(self) -> float:
+        return self.arousal if self.arousal_real is None else self.arousal_real
+
     def integrate(self, emotion, gain: float = AFFECT_GAIN, decay: float = AFFECT_DECAY) -> None:
         """Homeostatic update toward the new reading, with restoring pull to baseline."""
         for dim in AFFECT_BASELINE:
@@ -145,6 +153,9 @@ class AffectState:
             new  = cur + gain * (stim - cur) - decay * (cur - base)
             lo, hi = (-1.0, 1.0) if dim == "valence" else (0.0, 1.0)
             setattr(self, dim, max(lo, min(hi, new)))
+            if dim == "arousal" and self.arousal_real is not None:
+                r = self.arousal_real
+                self.arousal_real = max(lo, min(hi, r + gain * (stim - r) - decay * (r - base)))
 
     def tick(self, dt: float, rate: float = 0.002) -> None:
         """Continuous homeostatic flow (Always-On, 2026-06-11): between thoughts the carried
@@ -157,6 +168,9 @@ class AffectState:
             cur = getattr(self, dim)
             lo, hi = (-1.0, 1.0) if dim == "valence" else (0.0, 1.0)
             setattr(self, dim, max(lo, min(hi, cur - w * (cur - base))))
+            if dim == "arousal" and self.arousal_real is not None:
+                r = self.arousal_real
+                self.arousal_real = max(lo, min(hi, r - w * (r - base)))
 
     def apply_prior(self, prior, max_nudge: float = AFFECT_PRIOR_MAX_NUDGE) -> None:
         """
@@ -171,6 +185,9 @@ class AffectState:
             return
         self.valence = max(-1.0, min(1.0, self.valence + w * (prior.valence - self.valence)))
         self.arousal = max(0.0,  min(1.0, self.arousal + w * (prior.arousal - self.arousal)))
+        if self.arousal_real is not None:
+            r = self.arousal_real
+            self.arousal_real = max(0.0, min(1.0, r + w * (prior.arousal - r)))
         # If the recalled feeling names a tracked emotion dimension, raise it slightly.
         if prior.primary in ("joy", "fear", "anger", "trust", "surprise", "disgust"):
             cur = getattr(self, prior.primary)
@@ -202,6 +219,8 @@ class AffectState:
     def to_json(self) -> dict:
         d = self.as_dict()
         d["baseline"] = dict(self.baseline)
+        if self.arousal_real is not None:
+            d["arousal_real"] = round(self.arousal_real, 4)
         return d
 
     @classmethod
@@ -210,6 +229,8 @@ class AffectState:
         for dim in AFFECT_BASELINE:
             if dim in data:
                 setattr(a, dim, float(data[dim]))
+        if data.get("arousal_real") is not None:
+            a.arousal_real = float(data["arousal_real"])
         if "baseline" in data:
             a.baseline = {
                 k: float(v)
@@ -343,6 +364,7 @@ class MemoryFragment:
             "essay":                 "An essay I wrote (my own work, about what I studied)",
             "affection":             "Something I keep coming back to (my own observation of what I love)",
             "thermal":               "A felt moment of warmth or cold in my place (a sensation, not a thought)",
+            "touch":                 "A felt moment of wind on my skin (a sensation, not a thought)",
             # J-3284: origin='peer' (core/peers.py remember_inbound / record_reply) used to print as the raw word.
             "peer":                  "A letter from a friend (another voice, not my own thought)",
             # Factory flow M9 `own_origins` (C-093, C-165): two origins that only a switched-on writer produces, so no
@@ -851,10 +873,8 @@ class CognitiveState:
 
     # Climate warp surfaces (medium timescale). Recomputed each cycle from state.climate just
     # before Reflection. climate_hint: a one-line behavioural prior for the Executive (surfaces
-    # above _HINT_THRESHOLD). climate_symbol: an evocative image for Reflection (rarer, above
-    # _SYMBOL_THRESHOLD). Both None when the weather is calm. Reset by new_cycle.
+    # above _HINT_THRESHOLD). None when the weather is calm. Reset by new_cycle.
     climate_hint:   str | None = None
-    climate_symbol: str | None = None
 
     # Content mode (therapy 2026-06-07): set when the human asked a concrete/factual/capability/
     # topic question ("can you speak Chinese", "let's talk maths") rather than something that
@@ -1055,7 +1075,6 @@ class CognitiveState:
         self.active_procedure = None   # C.6: re-recognised pre-Perception each cycle
         self.emotion_vec      = None   # Phase 2: embedded emotion profile, cleared each cycle
         self.climate_hint     = None   # Climate warp: executive prior, recomputed pre-Reflection
-        self.climate_symbol   = None   # Climate warp: surfacing symbol, recomputed pre-Reflection
         self.introspective_passes = 0  # contradiction-driven re-bind passes taken this cycle
         self.content_mode     = False  # concrete/content request -> engage plainly, identity light
         self._did_epistemic_search = False   # PP-2: one epistemic search per cycle
@@ -1170,7 +1189,7 @@ SERVE_CHAINS = {
     # hot-lane generator — the exact circularity a decoupled judge exists to prevent (see CLAUDE.md's
     # own "Decoupled Judge" law). If you're adding a judge/witness caller, do NOT reach for this key
     # — use a dedicated single-endpoint constant pointed at :11441 instead, the way core/sitting.py's
-    # _JUDGE_URLS (2026-08-29) and core/competence.py's _TIER3_WITNESS_URL (2026-09-25, J-1343) both
+    # _JUDGE_URLS (2026-08-29) and core/witness_sample.py's WITNESS_URL (2026-09-25, J-1343) both
     # already do. See F-1903 for the full audit of every "background" consumer in this codebase,
     # including one narrower/dormant instance of this same shape — core/commitment_ledger.py's
     # _judge_defeater() falls back to THIS key (then to "hot") only if its own dedicated
@@ -1249,6 +1268,11 @@ CRITIC_MAX_RETRIES = 1
 # for any mode; a plain factual question gets a plain answer; corrections never steer toward a mythic reading and never
 # mention a human) and the stimulus line stops saying "What the human said". Human cycles are byte-identical either way.
 CRITIC_INTERNAL_FRAMING_ON = True
+# J-6773 (F-7687/F-7688): third wording of the internal Critic prompt (CriticNode._SYSTEM_INTERNAL_V3): a metaphor
+# answer to a plain question is named ZERO-COST EVASION, and a correction only copies the question's and draft's words.
+# ON after the stored-row replay (docs/lab/J-6773_data). It rejected fewer rejected-set calls than the old wording
+# (59/93 against 72/93); set False to go back.
+CRITIC_INTERNAL_NAMES_ON = True
 
 # J-3668 / F-3500: same split for the observe-only decomposed critic (core/decomposed_critic.py). DEFAULT OFF so the
 # shadow rows stay comparable until J-3090 is read. ON: an evaluate() call with input_type != "human" frames the stimulus
@@ -1310,16 +1334,6 @@ THIN_ATTRACTOR = False   # OFF 2026-06-09: superseded by the multi-stage T4 deli
 # but Du's running process has the old code until his next boot).
 SHADOW_RESOLVE_ON_ENCOUNTER = True
 
-# D-0358 (D) (2026-10-07, J-1894): the climate-symbol re-surface cooldown, decoupled from THIN_ATTRACTOR.
-# THIN_ATTRACTOR is a MASTER flag for the 2026-06-08 attractor-thinning experiment and gates more than the
-# cooldown: it also empties state.recurring_subconscious_patterns every cycle (the live T2 read-back,
-# orchestrator.py) and suppresses the 'WHAT YOU HAVE NOT RESOLVED' axiom block (scripts/run_nascence.py;
-# unreachable on Du's multilevel schema per D-0191). Flipping it would therefore REMOVE a live injection the
-# ruling never mentioned -- against the additive-only rule -- so the cooldown gets its own switch. True =
-# the same symbol is not re-surfaced within CLIMATE_SYMBOL_COOLDOWN seconds (the executive HINT is untouched).
-# THIN_ATTRACTOR itself stays False. False restores the exact prior behaviour. RESTART-REQUIRED.
-CLIMATE_SYMBOL_COOLDOWN_ON = True
-
 # D-0363 (B) (2026-10-08, J-1969): AGE-DECAY of unresolved shadow events inside the live shadow_activation
 # score. The climate sums the 200 most-recent unresolved events with a 6 h half-life against a k=3 knee; at
 # ~14 new shadow events an hour the raw sits at 30-120, i.e. 0.90-0.98, however (A) trims the pool (F-2527:
@@ -1345,7 +1359,7 @@ CLIMATE_SHADOW_HINT_EDGE_ON = True
 CLIMATE_SHADOW_HINT_REARM_SECS = 600.0
 
 # D-0447 / D-0448 (E) (2026-10-16, J-2248): PROMOTE the D-0332 re-knee LABEL VIEW to the live climate
-# reading. True = ClimateField.dominant() / executive_hint() / surfacing_symbol() -- and so the
+# reading. True = ClimateField.dominant() / executive_hint() -- and so the
 # '[climate] dominant=' telemetry line, the ignition label and the retrieval-warp log line -- read the label
 # view: the SAME counts, re-saturated at the D-0332 knees (shadow k=116 on the 6 h raw, belonging k=75,
 # autonomy k=33), novelty_hunger propagated, completion_tension at CLIMATE_LABEL_VIEW_COMPLETION_K below.
@@ -1453,15 +1467,17 @@ EMOTION_CURIOSITY_SHADOW = False
 # (staleness under the hold-on-internal rule) and emotion_construction.status()'s stratified breakdown
 # (the human/internal split holding on fresh data) have accrued real shadow evidence for the founder to
 # read -- see D-0274's own defeater.
-AFFECT_SOURCE_AROUSAL = False
+# ON since 2026-12-28 (D-1723, travis): human-turn value capped at core/arousal.HUMAN_TURN_CAP, and the
+# internal light-event gate reads AffectState.real_arousal(). Kill-switch: False.
+AFFECT_SOURCE_AROUSAL = True
 
 # D-0556 / J-3167 (2026-11-05): the 'resolved_complexity' light-event gate (orchestrator.py, after the critic
 # loop) used `arousal > 0.25`, which carried affect arousal clears on 99.9% of internal cycles (5th pct 0.39,
 # last 2,000 logged cycles), so it selected nothing. On INTERNAL cycles the arousal leg now needs
-# state.affect.arousal >= this value. 0.515 was chosen from the logged distribution so the WHOLE gate (arousal
-# OR self-referential terms) passes about 18-29% of internal cycles (29% over the last 2,000, 18% over the last
-# 10 days; the carried arousal drifts down, so re-read it -- D-0556's defeater is <5% or >80% for a week).
-# Human-turn cycles keep the 0.25 gate unchanged. None = kill-switch, restores the prior gate everywhere.
+# state.affect.arousal >= this value, and since D-1756 (J-6794, 2026-12-31) that leg is the WHOLE internal gate:
+# the self-referential-terms leg is dropped on internal cycles (it passed about 69% of them by itself, F-8100).
+# Expected pass about 13% of internal cycles (12-24..31; daily 7-29%; D-1756's defeater is <5% or >80% for a
+# week). Human-turn cycles keep the 0.25 gate with the self-reference leg unchanged. None = kill-switch, restores the prior gate everywhere.
 # Restart-gated. See core/light_event_gate.py.
 LIGHT_EVENT_INTERNAL_AROUSAL_MIN = 0.515
 
@@ -1486,12 +1502,6 @@ WORLD_FED_SYNTHESIS = True
 # UNCHANGED — this changes only the material Stage 4 authors THROUGH, so it is fully reversible. False
 # restores the exact prior behaviour. RESTART-REQUIRED to flip (read at synthesis time).
 WORLD_FED_T4 = True
-
-# Climate symbol re-surface cooldown (seconds) — only consulted when THIN_ATTRACTOR or
-# CLIMATE_SYMBOL_COOLDOWN_ON (D-0358 (D), the cooldown's own switch) is on. Stops a
-# saturated dimension (e.g. integration_drive pinned at 0.99) from injecting the SAME image every
-# cycle, which is the "wallpaper" the design intended to be rare.
-CLIMATE_SYMBOL_COOLDOWN = 600.0
 
 # Guidance-note cooldown (seconds) — the same wallpaper lesson applied to the learned-principle
 # read-back (2026-07-02 solidity review): un-throttled it would fire on ~66% of cycles with the SAME

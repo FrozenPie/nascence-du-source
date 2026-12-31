@@ -3,9 +3,10 @@
 ```plan-state
 stage: shipped
 phase: All three routes + method-book shelving built and live-tested 2026-08-16
-verified: 2026-12-08
+verified: 2026-12-26
 evidence_read: 2026-09-05
 next: Closed 2026-12-08 (founder). Check jobs still open: J-2615, J-4131.
+open_decisions: D-1722
 cluster: 2
 ```
 
@@ -14,7 +15,10 @@ cluster: 2
 method books, live-tested; latches activate at Du's restart. Build detail + the evidence-filter
 iteration (panel deadlock → rule_detail; echo guards; honest-empty law) in AWAITING_EVIDENCE ★★ 08-16.
 
-## Current State — verified 2026-11-30
+## Current State — verified 2026-12-26
+
+- **2026-12-26** (F-7983): J-6436: R2 instrument fixed, risk-set read pre-registered (commit 11b808e1). Coded pool p 0.0015 vs risk-set p 0.152 (F-7983); D-1722 asks which pool decides D-0523. Fresh read waits on rows.
+- **2026-12-24** (F-7635): J-2615 R2 re-read (F-7635), for D-0523: own-act pairs 65 (7d) / 63 (3d). Coded pool: earned length favours grounded (p 0.0015 / 0.0043), so the defeater is not met as written and Route 2 stays. Not robust: a post hoc risk-set control pool gives p 0.108 / 0.122 (no advantage). r2_signature() currently errors on its matched read (sign-test overflow); follow-up build job spawned. D-0523 not re-ruled.
 
 - **2026-11-30** (F-6228): J-4702: post-reword grounder null rate 2.5 percent (10 of 407 healthy groundings since 11-26), under the 5-60 band; transport failure 1.7 percent (was 66), under 25 percent, so D-0917 defeater tripped; founder call opened as D-1177.
 - **2026-11-30** (F-6027): J-5129: Q1V2 enumerate judge has no specificity on the 180 J-4125 groundings (gemma4 flags 180/180, cmdr7b 131/180); do not port to ground_grade.py; negative-control job spawned

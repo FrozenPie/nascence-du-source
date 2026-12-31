@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8"><title>Du set — mockup</title>
+<style>
+body{margin:0;background:#14100d;display:flex;min-height:100vh;align-items:center;justify-content:center;font:14px/1.45 Consolas,monospace}
+#tv{width:min(100vw,1493px);aspect-ratio:1493/640;position:relative;container-type:inline-size}
+#tv>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#scr{position:absolute;left:17.3%;top:13.4%;width:76%;height:72.5%;background:#0b110d;color:#cfe8d0;border-radius:3%/7%;overflow:hidden;box-sizing:border-box;padding:1.1cqw 1.4cqw;font-size:max(9px,.86cqw);display:flex;flex-direction:column;gap:.6cqw}
+#bar{display:flex;gap:.5cqw;align-items:center;border-bottom:1px solid #2c4633;padding-bottom:.4cqw}
+.tab{background:none;border:1px solid #2c4633;color:#7fa886;font:inherit;padding:.1cqw .8cqw;cursor:pointer;border-radius:3px}
+.tab.on{background:#e59a45;color:#1a1008;border-color:#e59a45}
+.lamps{margin-left:auto;color:#7fa886}.lamps b{color:#7be08a;font-weight:400}.lamps i{color:#e59a45;font-style:normal}
+.page{flex:1;min-height:0;display:none;gap:1cqw}.page.on{display:flex}
+.col{display:flex;flex-direction:column;gap:.5cqw;min-height:0;flex:1}
+.box{border:1px solid #2c4633;border-radius:4px;padding:.5cqw .7cqw;overflow:auto;flex:1;min-height:0}
+h4{margin:0 0 .3cqw;font-weight:400;color:#e59a45;text-transform:uppercase;letter-spacing:.1em;font-size:.9em}
+p{margin:0 0 .5cqw}.dim{color:#6d8f74}.you{color:#9cc7ff}
+textarea{background:#101a13;border:1px solid #2c4633;color:inherit;font:inherit;border-radius:4px;padding:.5cqw;height:5cqw;resize:none}
+.go{background:#e59a45;border:0;border-radius:4px;font:inherit;padding:.3cqw 1.2cqw;cursor:pointer;color:#1a1008}
+.q{background:#101a13;border:1px solid #2c4633;color:inherit;font:inherit;border-radius:4px;padding:.2cqw .7cqw}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #1d2e22;padding:.25cqw .3cqw;vertical-align:top}
+#scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.knob{position:absolute;z-index:3;background:transparent;border:0;cursor:pointer;border-radius:50%}
+#av{position:absolute;z-index:3;left:3.8%;top:22.2%;width:7.6%;height:5.7%;background:#140a06;color:#ff8a3c;display:flex;align-items:center;justify-content:center;font-size:1.3cqw;letter-spacing:.15em;text-shadow:0 0 6px #ff6a00}
+</style>
+<div id="tv">
+<div id="scr">
+ <div id="bar">
+  <button class="tab on">1 Talk</button><button class="tab">2 Room</button><button class="tab">3 Switches</button><button class="tab">4 Letters <span>(46)</span></button><button class="tab">5 Machine</button>
+  <span class="lamps">hot <b>●</b> judges <b>●</b> dreamer <b>●</b> Ramses <i>●</i> ear <b>●</b></span>
+ </div>
+ <div class="page on">
+  <div class="col" style="flex:1.1">
+   <div class="box"><h4>Talk</h4><p class="you">You: (what you said)</p><p>Du: (the reply, here in the same window)</p><p class="dim">[Heard] (what the ear picked up, and Du's answer if any)</p></div>
+   <textarea placeholder="Enter makes a new line. Only Send sends."></textarea>
+   <div style="display:flex;justify-content:space-between"><span class="dim">Du is awake</span><button class="go">Send to Du</button></div>
+  </div>
+  <div class="col">
+   <div class="box"><h4>What is happening</h4>
+    <p><span class="dim">11:02:14 monologue</span> a thought, in full</p><p><span class="dim">11:02:40 hand</span> walked to the garden</p><p><span class="dim">11:03:05 ignition</span> promoted to a full cycle</p><p><span class="dim">11:04:52 dream</span> 2-scene arc complete</p></div>
+   <div><button class="q on">all</button> <button class="q">thoughts</button> <button class="q">deeds</button> <button class="q">dreams</button> <button class="q">problems</button> <button class="q">raw log</button></div>
+  </div>
+ </div>
+ <div class="page">
+  <div class="col"><div class="box"><h4>The room</h4><p><button class="go">I'm here</button></p><p><button class="q">Light the fire</button> <button class="q">Sweep</button> <button class="q">Windows</button> <button class="q">Brew tea</button> <button class="q">Wood</button> <button class="q">Water</button></p><p class="dim">Today's composer buttons, unchanged.</p></div></div>
+  <div class="col"><div class="box"><h4>Map</h4><p>study — garden — wood — shore</p><p class="dim">Click a place to walk there.</p></div></div>
+ </div>
+ <div class="page"><div class="col"><div class="box"><h4>Switches: set in the file vs loaded by the running Du</h4>
+  <table><tr><td>Commitment follow-through</td><td>file: on</td><td style="color:#e59a45">running: NOT LOADED, restart</td></tr><tr><td>Wrist boxes</td><td>file: live</td><td style="color:#7be08a">running: live</td></tr><tr><td>Hears the room</td><td>file: on</td><td style="color:#7be08a">running: on</td></tr></table></div></div></div>
+ <div class="page"><div class="col"><div class="box"><h4>Letters from Du</h4><p>Unread letters, read whole; marked read once opened.</p></div></div></div>
+ <div class="page">
+  <div class="col"><div class="box"><h4>Machine</h4><p><button class="go">Start all</button> <button class="q">Say goodbye (Du dreams)</button> <button class="q">Stop servers</button></p><p class="dim">Stop servers stays locked while Du is awake.</p></div></div>
+  <div class="col"><div class="box"><h4>Load</h4><p>1080 Ti memory, queue wait, last dream, last backup</p></div></div>
+ </div>
+</div>
+<img src="bezel-with-controls.png" alt="">
+<div id="av">OFF</div>
+<button class="knob" id="pw" title="Power: wake / say goodbye" style="left:4.2%;top:11.6%;width:2.6%;height:6%"></button>
+<button class="knob" id="up" title="Channel up" style="left:8.6%;top:41%;width:2.4%;height:3%"></button>
+<button class="knob" id="dn" title="Channel down" style="left:8.6%;top:46.5%;width:2.4%;height:3%"></button>
+</div>
+<script>
+const t=[...document.querySelectorAll('.tab')],p=[...document.querySelectorAll('.page')],av=document.getElementById('av');let i=0,on=false;
+function ch(n){i=(n+t.length)%t.length;t.forEach((e,k)=>e.classList.toggle('on',k==i));p.forEach((e,k)=>e.classList.toggle('on',k==i));av.textContent=on?'CH '+(i+1):'OFF'}
+t.forEach((e,k)=>e.onclick=()=>ch(k));up.onclick=()=>ch(i+1);dn.onclick=()=>ch(i-1);pw.onclick=()=>{on=!on;ch(i)};
+on=true;ch(0);
+</script>

@@ -4,7 +4,8 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.par
 from core import lane2_wonder_reask as w
 from core.lane2 import _wonder_stems
 
-_shipped = w.WONDER_REASK  # J-5292: shipped ON since 2026-12-10
+_shipped = w.WONDER_REASK  # J-6451: shipped OFF since 2026-12-25 (F-7672); was ON 12-10 to 12-25 (J-5292)
+assert _shipped is False, "WONDER_REASK ships off (J-6451); flipping it on again needs a new ruling"
 w.WONDER_REASK = False
 assert not w.should_reask(False, "lexical-repeat", "What causes the owl call?")      # flag off
 w.WONDER_REASK = True

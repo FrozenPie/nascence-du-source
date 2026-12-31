@@ -40,6 +40,8 @@ POOL_TOP_K = 40
 POOL_RANDOM = 10
 DEFAULT_BUDGET = 400
 DEFAULT_SECONDS = 5400
+ENV_QUIET = "NASCENCE_NIGHT_LIKELIHOOD_QUIET_S"  # J-6579: seconds the hot server must have been idle
+DEFAULT_QUIET_S = 10
 HOT_URL = "http://127.0.0.1:11433"
 _DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -77,11 +79,23 @@ def _score_via_lane(prompt: str, url: str, timeout: float = 120.0):
     return la - lb, la, lb
 
 
-def _lane_free() -> bool:
+def _lane_free(url: str = HOT_URL) -> bool:
+    """J-6579 / F-7831: free = nothing in flight on the sensor's own server, none for QUIET seconds, a lane slot to
+    spare and nobody waiting. The old "no slot held anywhere" test (a CPU judge holds one most of the night) is kept
+    for when the per-server counts cannot be read."""
     try:
         from core import lane_scheduler as ls
         st = ls.status()
-        return int(st.get("active", 0)) == 0 and int(st.get("waiting", 0)) == 0
+        if int(st.get("waiting", 0)) != 0:
+            return False
+        try:
+            from core import lane_server_slots as ss
+            q = ss.server_quiet(url)
+            idle = q["idle_s"]
+            return (q["inflight"] == 0 and (idle is None or idle >= _int_env(ENV_QUIET, DEFAULT_QUIET_S))
+                    and int(st.get("active", 0)) < int(st.get("max", 3)))
+        except Exception:
+            return int(st.get("active", 0)) == 0
     except Exception:
         return True
 
@@ -124,7 +138,7 @@ def after_night_arrivals_likelihood(*, night_n: int, S, arrival_ids: list, hyp_i
                 return summ
             scorer = lambda prompt: _score_via_lane(prompt, url)       # noqa: E731
         asleep_fn = asleep_fn or (lambda: not _awake())
-        lane_free_fn = lane_free_fn or _lane_free
+        lane_free_fn = lane_free_fn or (lambda: _lane_free(url))
         if S is None or not len(arrival_ids) or not len(hyp_ids):
             summ["stopped"] = "nothing to compare"
             return summ

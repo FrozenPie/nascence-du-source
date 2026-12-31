@@ -153,6 +153,27 @@ async def main():
         assert got == {r["fragment_id"] for r in rows[:-1]}
         assert any(c["edge_type"] == "about" for c in memory_edges.edge_aware_neighbors([ch0]))  # same subject
 
+        # J-6758: the writer is taken when the chapter is written and is on the row although the reply ring is empty
+        from core import source_record
+        source_record.on = lambda: True
+
+        async def heard_call(url, system, user, **kw):
+            reply = "Glaciers carve wide valleys over many thousands of cold years, and leave long ridges of stone."
+            source_record.heard("http://127.0.0.1:11433", "model-x", reply, system + user, "site-x", "fn-x")
+            return {"chapter": reply}
+
+        kept = {"notes": [{"text": "- a", "wider": False}], "subjects": {}, "chapters": [
+            {"heading": "Ice", "subject": "Ice", "notes": [0], "text": ""}]}
+        assert await ec._write_chapters(heard_call, "Ice book", kept)
+        assert ec._load()["Ice book"]["chapters"][0]["written_by"]["model"] == "model-x"
+        source_record._HEARD.clear()
+        kept["essay"] = ec._essay(kept["chapters"])
+        ec._put("Ice book", kept)
+        ice_box = ec.store(kept["essay"], "[Essay]", dict(layer="semantic", origin="essay", source_type="essay"))
+        with _connect() as conn:
+            named = dict(conn.execute("SELECT id, model FROM written_by WHERE kind='fragment'").fetchall())
+        assert named == {ec._load()["Ice book"]["chapters"][0]["fragment_id"]: "model-x"} and ice_box not in named, named
+
         ec.recorded(TITLE)
         fresh = Fake()
         await ec.compose(fresh, TITLE, "- one new note")

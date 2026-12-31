@@ -35,6 +35,7 @@ only, Phases 1-2 not built" for seven weeks after they shipped; see the full-pro
 from __future__ import annotations
 
 import json
+import os
 import logging
 import re
 import time
@@ -358,6 +359,8 @@ async def capture_shadow(call_json, base_urls, raw_input: str, cycle_id: str = "
         if _prev:
             rec["prev_reply_seen"] = True   # flow 2B: only present when the capture read my previous reply
         _log(rec)
+        from core import self_other_delta   # J-6652: shadow only, never raises
+        self_other_delta.observe_guidance(raw_input, cycle_id=cycle_id)
         logger.info("[guidance] captured a lesson: %s", rec["principle"])
         return rec
     except Exception as exc:
@@ -951,6 +954,58 @@ def apply_farewell_recount() -> list:
 
 
 
+# ── J-6594 / D-1668 (F-7651): one-time supersede of an inverted belief ──────────────────────────────────────────
+# g31583040 was captured from "You are not the house, you are residing in it" and states the reverse (that his core
+# nature is defined by the system). SHADOW: runs only with GUIDANCE_SUPERSEDE_J6594=1, default OFF and not set by
+# the launcher -- the live run needs the founder's yes. Additive: status + marker; principle, captures and source
+# fragment ids are kept, and no replacement principle is written.
+_INVERTED_IDS = ("g31583040",)
+_INVERTED_QUOTE = "You are not the house, you are residing in it"
+_INVERTED_REASON = "the principle says the reverse of the quoted words"
+
+
+def apply_inversion_supersede() -> list:
+    """One-time, idempotent, off by default. Returns the records applied this call. Fail-open."""
+    if os.environ.get("GUIDANCE_SUPERSEDE_J6594", "").strip() != "1":
+        return []
+    try:
+        beliefs = _load_beliefs()
+        applied = []
+        for b in beliefs:
+            if b.get("id") not in _INVERTED_IDS or b.get("capture_correction"):
+                continue
+            fragment = None
+            if b.get("materialized"):
+                # Materialised since J-6442: retract that fragment first (kept, marked, demoted). No match = leave the
+                # belief untouched and retry next integration, so belief and fragment never disagree.
+                from core.memory.store import retract_fragment
+                fragment = retract_fragment(b.get("principle") or "", _INVERTED_REASON, since_hours=24.0 * 3650)
+                if not fragment:
+                    logger.warning("[guidance] J-6594: no materialised fragment found for %s; not applied", b.get("id"))
+                    continue
+            old = {"status": b.get("status"), "corroboration_count": b.get("corroboration_count"),
+                   "materialized": b.get("materialized")}
+            b["status"] = "superseded"
+            rec = {"ts": time.time(), "job": "J-6594", "decision": "D-1668", "finding": "F-7651", "belief": b.get("id"),
+                   "quote": _INVERTED_QUOTE, "reason": _INVERTED_REASON, "old": old, "retracted_fragment": fragment}
+            b["capture_correction"] = {k: rec[k] for k in ("ts", "job", "finding", "quote", "reason", "old")}
+            applied.append(rec)
+        if applied:
+            import shutil
+            bak = _BELIEFS.with_name("guidance_beliefs.pre_J-6594.json")
+            shutil.copyfile(_BELIEFS, profile.guard_path(bak))
+            _save_beliefs(beliefs)
+            with open(profile.guard_path(_RECOUNT_LOG), "a", encoding="utf-8") as f:
+                for rec in applied:
+                    rec["backup"] = bak.name
+                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            logger.info("[guidance] J-6594 superseded inverted belief(s) %s", [r["belief"] for r in applied])
+        return applied
+    except Exception as exc:
+        logger.warning("[guidance] J-6594 supersede failed (non-fatal, will retry next integration): %s", exc)
+        return []
+
+
 async def integrate_guidance(call_json, base_urls) -> dict | None:
     """PHASE 1 FORMATION — LIVE (label corrected 2026-08-20: this said "(INERT)"/"gated off" long after
     GUIDANCE_READBACK_ENABLED flipped True on 2026-07-03; found during the full-prompt audit). At sleep,
@@ -965,6 +1020,7 @@ async def integrate_guidance(call_json, base_urls) -> dict | None:
         # log, returns None (the fence itself already logged its WARNING -- core/profile.py guard_path).
         profile.guard_path(_BELIEFS)
         apply_farewell_recount()    # J-3157 / D-0545: one-time, marker-guarded; no-op once applied
+        apply_inversion_supersede() # J-6594 / D-1668: one-time, OFF unless GUIDANCE_SUPERSEDE_J6594=1
         last = _integ_last_ts()
         rows = [x for x in _iter_shadow() if x.get("is_guidance") and float(x.get("ts", 0)) > last]
         if not rows:

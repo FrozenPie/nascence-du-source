@@ -11,7 +11,7 @@ line if the two ever disagree again.
 ```plan-state
 stage: partial
 phase: Phase 1 live; Phase 2 partly built; Phase 3 gate read (not passed), shadow paused
-verified: 2026-12-17
+verified: 2026-12-26
 evidence_read: 2026-12-13
 next: Drift: J-6264 (specified seats re-run, arms A/M/P); founder same-memory sheet unfilled
 history: docs/plan_history/memory_levels_plan.md
@@ -20,7 +20,10 @@ history: docs/plan_history/memory_levels_plan.md
 
 ---
 
-## Current State — verified 2026-12-17
+## Current State — verified 2026-12-26
+
+- **2026-12-26**: J-6447 built D-1624 on branch jobrun/J-6447 (6816ef43): retrieve() serves fast+delta recall from the tier index, flag NASCENCE_TIER_INDEX_SERVE on in the launcher; same ids and scores on a DB copy, live timing not yet read (J-6722). J-6634: no GC change proposed, docs/reviews/retrieve_gc_tuning_proposal_2026-12-26.md.
+- **2026-12-24** (F-7664): J-5749: tier index shadow read (316 calls, 310 match; all 6 misses are the J-6107 farewell skip the index does not apply, F-7664). D-1624 (claude): serve from the index behind NASCENCE_TIER_INDEX_SERVE; build is J-6447. NASCENCE_TIER_INDEX_SHADOW set to 0 in the launcher.
 
 - **2026-12-17** (F-7340): J-6174 (F-7340, hot seat only): a meaning-sentence-only arm barely moves (recall-3 distance max 0.09) and the grader snaps it because it counts the added sentence as invented; a same-person instruction cuts third-person-to-claimed-experience from 12/13 to 5/13 but freezes retellings. Specified-seat re-run is J-6264. Founder sheet still blank.
 - **2026-12-16** (F-7315): J-6153 (Claude): pool TIDY check moved off retrieve()'s calling path to its own thread, probe row gains tidy_ms; commit 26ed2f93 on jobrun/J-6153, restart-gated, not measured live.

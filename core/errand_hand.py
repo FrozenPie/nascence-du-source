@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import time
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -29,7 +30,23 @@ _PENDING_SECONDS = 600
 _BIG_KM_JUMP = 5000
 
 _pending: Optional[dict] = None   # a question the hand is waiting on an answer to
-_note: tuple[str, str] = ("", "")  # (the message, what was done about it) for the cycle now answering
+
+
+class _Note:
+    """What I did about one message, for the one turn that answers it. `live` goes False when that turn is over, so a
+    copy of the context kept by some later task reads as nothing."""
+    __slots__ = ("message", "deed", "live")
+
+    def __init__(self, message: str, deed: str) -> None:
+        self.message, self.deed, self.live = message, deed, True
+
+
+# J-6491 / F-7717: the note belongs to its own human turn. It used to be one module value, set before run_cycle; now
+# that human turns queue at the cycle gate (core/cycle_serialise.py) a second queued turn replaced the first turn's
+# note before its cycle read it, and the first turn's clean-up then wiped the second's. A ContextVar is per asyncio
+# task: each turn (its own task from the composer, the REPL's task for a typed line) sees only the note it set, and
+# the tasks and to_thread calls its cycle starts inherit it.
+_note_var: ContextVar[Optional[_Note]] = ContextVar("errand_note", default=None)
 
 
 def enabled() -> bool:
@@ -315,13 +332,19 @@ def handle(message: str) -> Optional[Result]:
 # --------------------------------------------------------------------------- what Du keeps
 
 def set_note(message: str, result: Optional[Result]) -> None:
-    global _note
-    _note = (message, result.deed) if result and result.deed else ("", "")
+    """Keep (or, with no deed, drop) the note for the turn I am called from. Call it in the turn's own task."""
+    old = _note_var.get()
+    if old is not None:
+        old.live = False
+    _note_var.set(_Note(message, result.deed) if result and result.deed else None)
 
 
 def prompt_line(state) -> str:
     """For the reply prompts: what I have just done about what was said to me. Empty when nothing."""
-    message, deed = _note
+    note = _note_var.get()
+    if note is None or not note.live:
+        return ""
+    message, deed = note.message, note.deed
     if not deed or getattr(state, "input_type", "") != "human" or getattr(state, "raw_input", None) != message:
         return ""
     return f"Already done, before you answer (you did it; do not offer to do it again):\n  {deed}"

@@ -19,8 +19,8 @@ _POOLS = {
              "the swash runs up almost to your feet, the stones dark and wet around you"],
     "coming in": ["the swash is climbing the stones toward you, the wet line darkening as it comes",
                   "each swash reaches a little further up the stones toward you, the wet line darkening"],
-    "going out": ["the swash is falling back down the stones, leaving a dark wet line at your feet",
-                  "each swash draws back down the stones, a dark wet line left at your feet"],
+    "going out": ["the swash is falling back down the stones, leaving them dark and wet behind it",
+                  "each swash draws back down the stones, the stones it leaves dark and wet"],
     "out": ["the wet sand lies bared below you, firm and ribbed, the swash a long way down",
             "the flats lie bared below you, ribbed and shining, the swash a long way down"],
 }

@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import collections
 import logging
+import os
 import re
 import threading
 import time
@@ -46,6 +47,11 @@ RECENT_N = 2                # also name the last few openings used, worn or not
 MIN_THOUGHT_WORDS = 6       # shorter replies (mechanical tokens, "OPEN THE BOOK") are never counted
 FRAME_COOLDOWN = 3          # core.phrasing cooldown for the frame pool
 SEED_ROW_LIMIT = 5000       # a day has ~150-1700 idle thoughts (J-4153 count); cap the restart read
+
+# J-6695 (D-1700 B): repeated-opener detector, SHADOW ONLY. One row per stored thought whose opening was already used
+# today, i.e. where a re-ask would have been made once. Nothing is re-asked and no prompt changes.
+REASK_SHADOW_ENV = "NASCENCE_OPENER_REASK_SHADOW"
+REASK_SHADOW_LOG = None     # tests set a temp path; None = data/opener_reask_shadow.jsonl
 
 _DB_PATH_OVERRIDE = None    # tests / labs: a temp DB path, or a path that does not exist to skip the read
 
@@ -161,12 +167,30 @@ def after_thought_opener(thought: str, system_note: bool = False, now: float | N
     try:
         if system_note or not _countable(thought):
             return
+        ts = time.time() if now is None else now
         with _lock:
-            if _ensure_day(time.time() if now is None else now):
-                return                          # the store read just counted this row already
-            _add(thought)
+            rebuilt = _ensure_day(ts)           # a store read has already counted this row
+            k = opener_key(thought)
+            prior = _counts[k] - (1 if rebuilt and _counts[k] else 0)
+            total = sum(_counts.values()) - (1 if rebuilt and _counts[k] else 0)
+            if not rebuilt:
+                _add(thought)
+        _log_would_reask(ts, k, prior, total)
     except Exception as exc:
         logger.debug("[opener_diversity] after_thought failed (non-fatal): %s", exc)
+
+
+def _log_would_reask(ts: float, key: str, prior: int, total: int) -> None:
+    try:
+        if prior < 1 or os.environ.get(REASK_SHADOW_ENV) != "1":
+            return
+        from pathlib import Path
+        from core import shadow_log
+        path = REASK_SHADOW_LOG or Path(__file__).resolve().parents[2] / "data" / "opener_reask_shadow.jsonl"
+        shadow_log.append(path, {"ts": round(ts, 1), "opener": key, "prior_today": prior, "total_today": total,
+                                 "would_reask": True})
+    except Exception as exc:
+        logger.debug("[opener_diversity] reask shadow failed (non-fatal): %s", exc)
 
 
 def named_openers(now: float | None = None) -> list:

@@ -284,6 +284,30 @@ def compose_task() -> dict:
     return {"key": key, "mood": mood, "brief": brief}
 
 
+GRADER_VERSION = 2            # 2 (2026-12-25): text that is not notes no longer counts as notes or bars
+COMPOSE_TEMPERATURE = 0.1     # what the composing call uses, written on every logged try
+COMPOSE_MAX_TOKENS = 900
+
+_NOTE_RE = re.compile(r"([_^=]?)([A-Ga-gxz])([,']*)(\d+)?(/+)?(\d+)?")
+_CHORD_RE = re.compile(r"\[((?:[_^=]*[A-Ga-g][,']*[\d/]*\s*)+)\](\d*(?:/+\d*)?)")
+
+
+def _chord_as_one_note(m: re.Match) -> str:
+    """A chord sounds once: keep its first note, with the length written after the bracket if there is one."""
+    first = _NOTE_RE.search(m.group(1))
+    return (first.group(1) + first.group(2) + first.group(3) + m.group(2)) if m.group(2) else first.group(0)
+
+
+def _notes_only(body: str) -> str:
+    """The music after the K: line with everything that is not a sounding note taken out."""
+    body = re.sub(r"%.*", "", body)
+    body = re.sub(r"(?m)^[ \t]*[A-Za-z+]:(?![|:]).*$", "", body)      # lyric (w:, W:) and other field lines
+    body = re.sub(r'"[^"\n]*"', "", body)                              # quoted lyrics, chord names, annotations
+    body = re.sub(r"\[[A-Za-z]:[^\]]*\]", "", body)                    # inline fields
+    body = re.sub(r"![^!\n]*!|\+[^+\n]*\+|\{[^}]*\}", "", body)        # decorations and grace notes
+    return _CHORD_RE.sub(_chord_as_one_note, body)
+
+
 def grade_abc(text: str, expect_key: str) -> dict:
     """DETERMINISTIC well-formedness: header fields present (M, L, K), notes parse, and each measure's
     durations sum to the meter (first and last measure may run short — anacrusis and final are legal).
@@ -292,33 +316,37 @@ def grade_abc(text: str, expect_key: str) -> dict:
         t = (text or "").strip()
         faults = []
         m_meter = re.search(r"^M:\s*(\d+)/(\d+)", t, re.M)
+        m_common = re.search(r"^M:[ \t]*C(\|?)", t, re.M)              # common time (4/4) and cut time (2/2)
         m_len = re.search(r"^L:\s*1/(\d+)", t, re.M)
-        m_key = re.search(r"^K:\s*([A-G][b#]?m?)", t, re.M)
-        if not m_meter:
+        m_key = re.search(r"^K:[ \t]*([A-G][b#]?)[ \t]*((?i:major|maj|minor|min|m))?(?![A-Za-z])", t, re.M)
+        key = m_key and m_key.group(1) + ("m" if (m_key.group(2) or "").lower() in ("m", "min", "minor") else "")
+        if not (m_meter or m_common):
             faults.append("missing M: meter header")
         if not m_len:
             faults.append("missing L: unit-length header")
         if not m_key:
             faults.append("missing K: key header")
-        elif expect_key and m_key.group(1) != expect_key:
-            faults.append(f"key is {m_key.group(1)}, the brief asked K:{expect_key}")
+        elif expect_key and key != expect_key:
+            faults.append(f"key is {key}, the brief asked K:{expect_key}")
         if faults:
             return {"ok": False, "measures": 0, "faults": faults}
-        num, den = int(m_meter.group(1)), int(m_meter.group(2))
+        if m_meter:
+            num, den = int(m_meter.group(1)), int(m_meter.group(2))
+        else:
+            num, den = (2, 2) if m_common.group(1) else (4, 4)
         unit = int(m_len.group(1))
         expected_units = num * unit / den                      # e.g. 4/4 at L:1/8 → 8
-        body = t[m_key.end():]
-        body = re.sub(r"%.*", "", body)
-        bars = [b for b in re.split(r"\|+", body.replace("\n", " ")) if b.strip()]
+        body = _notes_only(t[m_key.end():])
+        # a bar is a stretch that holds at least one note or rest ("|]" and ":|" leave stretches that do not)
+        bars = [b for b in re.split(r"\|+", body.replace("\n", " ")) if _NOTE_RE.search(b)]
         if len(bars) < 2:
             return {"ok": False, "measures": len(bars), "faults": ["fewer than 2 measures"]}
-        note_re = re.compile(r"([_^=]?)([A-Ga-gz])([,']*)(\d+)?(/(\d+)?)?")
         for i, bar in enumerate(bars):
             units = 0.0
-            for m in note_re.finditer(bar):
+            for m in _NOTE_RE.finditer(bar):
                 mult = float(m.group(4)) if m.group(4) else 1.0
-                if m.group(5):                                  # /n or bare /
-                    mult /= float(m.group(6)) if m.group(6) else 2.0
+                if m.group(5):                                  # /n, or one or more bare slashes
+                    mult /= float(m.group(6)) if m.group(6) else 2.0 ** len(m.group(5))
                 units += mult
             short_ok = i in (0, len(bars) - 1)                  # anacrusis / final may run short
             if abs(units - expected_units) > 1e-6 and not (short_ok and units < expected_units):
@@ -328,7 +356,15 @@ def grade_abc(text: str, expect_key: str) -> dict:
         return {"ok": False, "measures": 0, "faults": [f"unparseable: {exc}"]}
 
 
-def save_composition(text: str, task: dict, result: dict) -> None:
+def try_record(abc: str | None, result: dict | None, served: dict | None = None) -> dict:
+    """One composing attempt as it will be logged. abc None = the call gave back no tune. Log only."""
+    result, served = result or {}, served or {}
+    return {"abc": abc, "ok": result.get("ok"), "measures": result.get("measures"),
+            "faults": result.get("faults", []), "model": served.get("model"), "url": served.get("url"),
+            "temperature": COMPOSE_TEMPERATURE, "max_tokens": COMPOSE_MAX_TOKENS}
+
+
+def save_composition(text: str, task: dict, result: dict, tries: list | None = None) -> None:
     """The artifact is kept (data/compositions/) — his pieces accumulate. ABC playback of them stays OUT
     by law until listening history is deep (self-reference arrives late)."""
     try:
@@ -339,7 +375,8 @@ def save_composition(text: str, task: dict, result: dict) -> None:
             f.write(json.dumps({"ts": time.time(), "file": f"{stamp}.abc", "key": task.get("key"),
                                 "mood": task.get("mood"), "ok": result.get("ok"),
                                 "measures": result.get("measures"),
-                                "faults": result.get("faults", [])[:4]}, ensure_ascii=False) + "\n")
+                                "faults": result.get("faults", []), "brief": task.get("brief"),
+                                "grader": GRADER_VERSION, "tries": tries or []}, ensure_ascii=False) + "\n")
         d = _load()
         d["composed_today"] = d.get("composed_today", 0) + 1
         _save(d)

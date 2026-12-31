@@ -248,7 +248,8 @@ c.commit()
 c.close()
 snap = lambda p: sqlite3.connect(str(p)).execute("SELECT fragment_id, content, origin FROM memory_fragments ORDER BY fragment_id").fetchall()
 c = sqlite3.connect(str(src))
-c.execute("ALTER TABLE memory_fragments ADD COLUMN replay_count INTEGER NOT NULL DEFAULT 0")   # the live table has it
+if "replay_count" not in [r[1] for r in c.execute("PRAGMA table_info(memory_fragments)")]:
+    c.execute("ALTER TABLE memory_fragments ADD COLUMN replay_count INTEGER NOT NULL DEFAULT 0")   # the live table has it
 c.commit()
 c.close()
 content_before = snap(src)

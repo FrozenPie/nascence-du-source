@@ -10,7 +10,8 @@ def check(c, m):
     print(("PASS " if c else "FAIL ") + m)
     if not c: fails.append(m)
 check(cg.COMMON_GROUND_LLM is True, "flag shipped on (J-5240, 2026-12-01)")
-row = cg.build_row("The garden gate is rusted shut. Nothing grows near the wall.", "I will walk the garden gate path.", now=1.0)
+H = "The garden gate is rusted shut. Nothing grows near the wall."   # J-6445: the extractor builds its claims from the turn itself
+row = cg.build_row(H, "I will walk the garden gate path.", now=1.0)
 d = {"claims": [{"id": "c1", "status": "corrected", "why": "x"}, {"id": "c2", "status": "bogus"}, {"id": "zz", "status": "user_said"}]}
 r = cg.build_llm_row(row, d)
 check(r["method"] == "llm_v1" and r["labelled"] == 1 and r["claims"][0]["llm_status"] == "corrected" and r["claims"][1]["llm_status"] is None, "join drops unknown ids/statuses")
@@ -32,7 +33,7 @@ cg.logger.addHandler(_H())
 # on, model unavailable: fail-open, slot freed, nothing written to live data
 cg.COMMON_GROUND_LLM = True
 tmp = Path(tempfile.mkdtemp()) / "x.jsonl"; cg.LLM_LEDGER = tmp; cg.LLM_URLS = ["http://127.0.0.1:1"]; cg.LLM_TIMEOUT_S = 2
-cg.after_exchange_llm(row, "h", "r")
+cg.after_exchange_llm(row, H, "r")
 for _ in range(60):
     if not cg._llm_state["inflight"]: break
     time.sleep(0.25)
@@ -47,7 +48,7 @@ check(not cg._llm_state["inflight"] and any("did not start" in m and "no thread"
 import core.model_client as mc
 async def fake(*a, **k): return d
 mc.call_node_json = fake
-cg.after_exchange_llm(row, "h", "r")
+cg.after_exchange_llm(row, H, "r")
 for _ in range(40):
     if tmp.exists(): break
     time.sleep(0.25)

@@ -99,4 +99,36 @@ try:
     raise AssertionError("lab gate weakened")
 except SystemExit:
     pass
+# 7 degenerate arms: a one-part fixture is skipped and listed; the selector never picks every part
+single = {s["fixture"] for s in res["skipped_arms"]}
+assert single and not any(r["fixture"] in single for r in res["ablation"] + res["selector"])
+for r in res["selector"]:
+    fx = next(f for f in fixtures if f["fixture_id"] == r["fixture"])
+    assert len(r["picked"]) < len(lab.fixture_parts(fx, samples))
+
+# 8 resume: a run that dies part way costs only the missing calls the second time, and ends with the same result
+import tempfile
+with tempfile.TemporaryDirectory() as td:
+    j = Path(td) / "j.jsonl"
+    inner, made = make_caller(), []
+
+    def dying(*a, **kw):
+        if len(made) == 40:
+            raise KeyboardInterrupt
+        made.append(1)
+        return inner(*a, **kw)
+
+    try:
+        ad.run_prong_c(specs(), fixtures, samples, n=2, caller=ad.JournaledCaller(j, dying), cpu_spare_port=True)
+        raise AssertionError("did not die")
+    except KeyboardInterrupt:
+        pass
+    j.open("a", encoding="utf-8").write('{"key": "half')
+    before = len(calls)
+    jc = ad.JournaledCaller(j, make_caller())
+    r4 = ad.run_prong_c(specs(), fixtures, samples, n=2, caller=jc, cpu_spare_port=True)
+    total = sum(v["calls"] for v in r4["cost"].values())
+    assert jc.replayed == 40 and len(calls) - before == total - 40
+    r5 = ad.run_prong_c(specs(), fixtures, samples, n=2, caller=make_caller(), cpu_spare_port=True)
+    assert r4["matrix"] == r5["matrix"] and r4["selector"] == r5["selector"] and r4["ablation"] == r5["ablation"]
 print("OK prompt_writer_adapter tests")

@@ -47,7 +47,7 @@ _SCHEMA = ("CREATE TABLE IF NOT EXISTS source_state (kind TEXT NOT NULL, id TEXT
 
 _BY_SCHEMA = ("CREATE TABLE IF NOT EXISTS written_by (kind TEXT NOT NULL, id TEXT NOT NULL, model TEXT NOT NULL, "
               "server TEXT, site TEXT, fn TEXT, share REAL, others TEXT, ts REAL, PRIMARY KEY (kind, id))")
-PERCEPT_ORIGINS = frozenset({"thermal", "sound", "smell", "light", "listening"})
+PERCEPT_ORIGINS = frozenset({"thermal", "touch", "sound", "smell", "light", "listening"})
 # What kind of thing a memory of this origin is. An origin not listed here (lived, letter, peer, ...) is 'unknown'
 # unless its writer says: those origins hold more than one kind of thing.
 ORIGIN_SOURCE_KIND = {

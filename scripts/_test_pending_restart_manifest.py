@@ -73,8 +73,9 @@ flags = ("ORPHANED_SHADOW = False   # shadow, restart-gated\nOWNED_SHADOW = Fals
          "def hand():\n    return os.environ.get('NASCENCE_HAND', '') == 'live'\n")
 (repo / "data" / "life_flags.json").write_text(json.dumps({"hot_render": True, "cold_render": False, "loose_key": True}), encoding="utf-8")
 (repo / "Panel.ps1").write_text("x\n", encoding="utf-8")
-(repo / pm.PANEL).write_text('    $env:NASCENCE_ENVON_SHADOW = "1"\n    $env:NASCENCE_HAND = "live"\n'
-                             '    # $env:NASCENCE_COMMENTED = "1"\n    $env:NASCENCE_MODEL_DIR = "some/dir"\n', encoding="utf-8")
+(repo / "config").mkdir(exist_ok=True)
+(repo / pm.SWITCHES).write_text('NASCENCE_ENVON_SHADOW=1\nNASCENCE_HAND=live\n'
+                             '# NASCENCE_COMMENTED=1\nNASCENCE_MODEL_DIR=some/dir\n', encoding="utf-8")
 (repo / "core" / "a.py").write_text(flags, encoding="utf-8")
 commit("J-1001 old work before the boot", boot - 86400)
 (repo / "nodes" / "n.py").write_text("X = 1\n", encoding="utf-8")
@@ -88,7 +89,7 @@ commit("no job id here", boot + 9500)
 (repo / "core" / "c.py").write_text("def use():\n    return BORN_OFF_SHADOW, RELATE_ENABLED, RELATE_PAUSED\nBORN_OFF_SHADOW = False\n"
                                     "RELATE_ENABLED = False\nRELATE_PAUSED = True\n", encoding="utf-8")
 commit("J-4004 add a flag that ships off", boot + 9600)
-(repo / pm.PANEL).write_text((repo / pm.PANEL).read_text(encoding="utf-8") + '    $env:NASCENCE_LATE = "1"\n', encoding="utf-8")
+(repo / pm.SWITCHES).write_text((repo / pm.SWITCHES).read_text(encoding="utf-8") + 'NASCENCE_LATE=1\n', encoding="utf-8")
 commit("J-4005 set a new env flag in the panel", boot + 9700)
 
 (repo / "data" / "nascence.log").write_text(

@@ -47,6 +47,7 @@ _TONIC_TTL = 30.0       # recompute the tonic at most this often (cheap, but no 
 _PHASIC_TAU = 600.0     # phasic spike half-life scale (~10 min exponential decay)
 _PHASIC_CAP = 0.45      # phasic can never exceed this (alerting raises the level, never owns it)
 _LOG_EVERY = 60.0       # shadow-log cadence cap
+HUMAN_TURN_CAP = 0.90   # D-1723: ceiling on the level() value carried on a human turn (F-7987 replay)
 
 # tonic weights — provisional; the shadow run recalibrates them (same pattern as the protoself setpoints)
 W_DISSONANCE = 0.20
@@ -178,13 +179,18 @@ def apply_to(affect, human_turn: bool) -> bool:
     triggered cycles (86% of the log) neither level() nor 4 other tested grounded candidates showed any
     established relationship (F-1842) -- so a non-human-turn cycle leaves carried arousal UNCHANGED
     (holds its last value) rather than being fed a signal with no shown relationship there. Mirrors
-    homeostasis.apply_to()'s contract exactly: flag-gated by the CALLER (AFFECT_SOURCE_AROUSAL stays
-    False as of this build -- see D-0274's own defeater before ever flipping it). Returns True if
-    applied, False if held; never raises."""
+    homeostasis.apply_to()'s contract exactly: flag-gated by the CALLER (AFFECT_SOURCE_AROUSAL, on since
+    D-1723). The value is capped at HUMAN_TURN_CAP, and the pre-overwrite arousal is kept in
+    affect.arousal_real for the light-event gate. Note that integrate() still runs on later cycles, so a
+    non-human turn relaxes the overwritten value toward the LLM reading. Returns True if applied, False if
+    held; never raises."""
     if not human_turn:
         return False
     try:
-        affect.arousal = max(0.0, min(1.0, float(level())))
+        value = max(0.0, min(HUMAN_TURN_CAP, float(level())))
+        if getattr(affect, "arousal_real", None) is None:
+            affect.arousal_real = affect.arousal
+        affect.arousal = value
         return True
     except Exception:
         return False
@@ -243,18 +249,20 @@ _carried = {"held": None, "cycles": 0}
 
 def carried_shadow_tick(human_turn: bool, affect, now: float | None = None) -> dict:
     """J-5029 / F-5737 (D-1021 A): SHADOW-ONLY value of what carried arousal WOULD be if AFFECT_SOURCE_AROUSAL
-    were on, logged beside the real carried value to data/arousal_carried_shadow.jsonl. Rule: on a human turn the
-    would-be value is level(); on any other cycle it HOLDS the last would-be value, for at most
+    were on (ON since D-1723), logged beside the real (never overwritten) carried value to data/arousal_carried_shadow.jsonl. Rule: on a human turn the
+    would-be value is level() capped at HUMAN_TURN_CAP; on any other cycle it HOLDS the last would-be value, for at most
     CARRIED_CEILING_CYCLES non-human cycles; after that (or with nothing held yet) it reverts to the real
-    LLM-integrated value, so no stale value outlives the ceiling. Reads `affect.arousal`, never writes it, so
-    behaviour is unchanged. The number is a log field only and is never shown to Du (D-0434). Held state is
+    LLM-integrated value, so no stale value outlives the ceiling. `carried` logs the live affect.arousal. Reads
+    `affect`, never writes it, so behaviour is unchanged. The number is a log field only and is never shown to Du (D-0434). Held state is
     in-memory: a restart reverts to the real value (the conservative side). Returns the logged row ({} on
     failure); never raises."""
     try:
-        real = float(affect.arousal)
+        carried = float(affect.arousal)
+        kept = getattr(affect, "arousal_real", None)
+        real = carried if kept is None else float(kept)
         reverted = False
         if human_turn:
-            would = max(0.0, min(1.0, float(level(write_log=False))))
+            would = max(0.0, min(HUMAN_TURN_CAP, float(level(write_log=False))))
             _carried["held"], _carried["cycles"] = would, 0
         elif _carried["held"] is not None and _carried["cycles"] < CARRIED_CEILING_CYCLES:
             _carried["cycles"] += 1
@@ -264,7 +272,7 @@ def carried_shadow_tick(human_turn: bool, affect, now: float | None = None) -> d
             _carried["held"], _carried["cycles"] = None, 0
             would = real
         row = {"ts": round(time.time() if now is None else now, 1), "human_turn": bool(human_turn),
-               "real": round(real, 4), "would_be": round(would, 4), "delta": round(would - real, 4),
+               "real": round(real, 4), "carried": round(carried, 4), "would_be": round(would, 4), "delta": round(would - real, 4),
                "held_cycles": _carried["cycles"], "reverted": reverted}
         from core.shadow_log import append as _append
         _append(_CARRIED_LOG, row)

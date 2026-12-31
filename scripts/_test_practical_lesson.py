@@ -118,6 +118,7 @@ with isolate(also=[
               f"is_school_time={school.is_school_time()} subject={school.current_subject()}")
 
         # ── slot alternation: observe first, practical second, under the SAME 36-minute gate ──────
+        practical_lesson.PRACTICAL_FIRST = False   # D-0720 puts the practical first; this walk pins the two-slot order
         check("slot 1 before any firing today", practical_lesson.slot_today() == 1)
         d1 = school.directive()
         check("slot-1 directive is the unchanged observation directive", "GO AND OBSERVE" in d1, d1)

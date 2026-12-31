@@ -88,6 +88,25 @@ with tempfile.TemporaryDirectory() as td:
             return cp._night_task
 
         check("tick waits for the commitment queue", asyncio.run(one_tick()) is None)
+
+        # J-6535: the turn inside the commitment drain (switch prefire_turn)
+        from core import flow_switch
+        real_on, on = flow_switch.on, [False]
+        flow_switch.on = lambda name: on[0] if name == "prefire_turn" else real_on(name)
+        try:
+            cp.shadow_spawn(CANDS, CANDS[0], STUDY)
+            waiting = lambda: len(night_queue.files(folder, "wait"))
+            before = waiting()
+            turns = lambda k: [asyncio.run(cp.turn(score_fn=scores_ok)) for _ in range(k)]
+            cp._retry_after, cp._night_task, cp._since_turn = 0.0, None, 0
+            check("switch off: no turn", sum(turns(2 * cp.TURN_EVERY)) == 0 and waiting() == before)
+            on[0] = True
+            check("on: nothing before the Nth verdict", sum(turns(cp.TURN_EVERY - 1)) == 0 and waiting() == before)
+            check("on: the Nth verdict judges exactly one", turns(1) == [1] and waiting() == before - 1, waiting())
+            asleep[0] = False
+            check("awake: no turn", sum(turns(cp.TURN_EVERY)) == 0 and waiting() == before - 1)
+        finally:
+            flow_switch.on = real_on
     finally:
         cp._SHADOW, cp.NIGHT_DIR, achieved_night.NIGHT_DIR, night_queue.asleep_for_judging, profile.LIVE = old
 

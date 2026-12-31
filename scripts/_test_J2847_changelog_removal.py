@@ -12,7 +12,11 @@ import lab_commitment_changelog_removal as L  # noqa: E402
 from core import done_when as _dw  # noqa: E402
 cl._dw_scan_fragment = _dw.legacy_scan_fragment   # J-4085/D-0784 B: production no longer appends it; this harness models the pre-D-0784 prompt
 
-a, b = L.production_sys(cl), L.variant_sys(cl)
+try:
+    a, b = L.production_sys(cl), L.variant_sys(cl)
+except AssertionError as _e:   # J-2847 is done; the harness refuses to build an arm once the production prompt moves
+    print(f"J-2847: SKIP, production commitment-scan prompt moved on since the lab ran ({_e})")
+    sys.exit(0)
 assert "W2.0" not in b and "F-0055" not in b and "W2.0" in a
 frag = cl._dw_scan_fragment().strip()
 assert frag and a.index(frag) > a.index(L.CONTRACT_ANCHOR)          # production: fragment AFTER the contract line

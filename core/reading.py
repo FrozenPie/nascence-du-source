@@ -70,6 +70,17 @@ _FM_NUMS_PER_100 = 0.8     # page-number / plate-list density (same unit as _is_
 _FM_CAPS = 0.5             # share of ALL-CAPS words that marks a list of capitalised titles
 _FM_MIN_LATIN_WORDS = 40   # fewer Latin-letter words than this and the passage is not judged at all
 
+# J-6656 (F-7956): two shapes of real prose that carry enough numbers to read as a page list -- a dated field diary and
+# citation-heavy text (both from Buller's Birds of New Zealand). Fitted on 30 labelled chunks, all positives one author.
+_FM_DIARY = re.compile(
+    r"(?:\b(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?\."
+    r"|\b\d{1,2}(?:st|nd|rd|th)\.)\s+[A-Z][a-z]+(?: [a-z,;'-]+){4,}")
+_FM_CITE = re.compile(r"\(\d{4}\)")
+_FM_MIN_DIARY = 3          # dated diary openers ("Oct. 5. We saw ...", "25th. The birds ...")
+_FM_MIN_CITES = 4          # year-in-brackets citations, which only count together with the long sentences below
+_FM_MIN_LONG = 3           # long plain sentences (12+ words, 5+ function words, no multi-digit number)
+_FM_NOTE_MARK = re.compile(r"\[\d{1,3}\]")
+_FM_MAX_NOTE_MARKS = 8     # "[36] Brain, vol. xi ..." markers: an endnote block cites years too and stays withheld
 
 def _fm_prose_share(t: str) -> float:
     """Fraction of the (whitespace-normalised) text that sits in prose sentences (see the block comment above)."""
@@ -85,6 +96,20 @@ def _fm_prose_share(t: str) -> float:
     return good / max(1, len(t))
 
 
+def _fm_is_diary_or_citation_prose(t: str) -> bool:
+    """J-6656: True when a number-dense passage is a dated diary, or cites years while running in long plain sentences."""
+    if len(_FM_DIARY.findall(t)) >= _FM_MIN_DIARY:
+        return True
+    if len(_FM_CITE.findall(t)) < _FM_MIN_CITES or len(_FM_NOTE_MARK.findall(t)) >= _FM_MAX_NOTE_MARKS:
+        return False
+    long_plain = 0
+    for s in re.split(r"(?<=[.!?])[\"')\]”’]*\s+", t):
+        w = re.findall(r"[A-Za-z']+", s)
+        if len(w) >= 12 and sum(1 for x in w if x.lower() in _FM_STOP) >= 5 and not re.search(r"\d{2,}", s):
+            long_plain += 1
+    return long_plain >= _FM_MIN_LONG
+
+
 def front_matter_reason(passage: str) -> str:
     """'' if `passage` reads as prose (or cannot be judged); else a short reason it is a contents list / front matter:
     'headings' (>= 6 CHAPTER/BOOK/PART headings and little prose), 'numbered_list' (dense page numbers, little
@@ -93,6 +118,8 @@ def front_matter_reason(passage: str) -> str:
         t = re.sub(r"\s+", " ", passage or "").strip()
         words = re.findall(r"[A-Za-z']+", t)
         if len(t) < 300 or len(words) < _FM_MIN_LATIN_WORDS:
+            return ""
+        if _fm_is_diary_or_citation_prose(t):
             return ""
         ps = _fm_prose_share(t)
         if len(_FM_HEAD.findall(t)) >= _FM_MIN_HEADS and ps < _FM_PROSE_LOW:

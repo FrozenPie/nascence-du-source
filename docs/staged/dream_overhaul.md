@@ -30,9 +30,8 @@ stage: built
 phase: Phase 1 instrument live and read (J-1849); collision dream live since 11-27; frontier archive and follow-line offload live since 11-30 and read good (F-6425, F-6412); RESTING_ENDING still shadow
 verified: 2026-12-11
 evidence_read: 2026-12-07
-gate: J-4893 168 live hours (113 on 12-08); D-1335 for the rest rule
-next: J-3360 read (F-6682): RESTING_ENDING stays shadow; D-1335 open for the founder (D-0940 option c cannot work as worded). J-4454 read (F-6692): D-0834 defeater not met, archive stays on. Then: J-4893 at 168 live hours; collision-dream plan owns the dream reads
-open_decisions: D-1457
+gate: J-4893 168 live hours (113 on 12-08)
+next: D-1335 ruled: RESTING_ENDING stays shadow, D-0940 option c dropped, carry capped at 3 nights. J-4454 read (F-6692): D-0834 defeater not met, archive stays on. Then: J-4893 at 168 live hours; collision-dream plan owns the dream reads
 cluster: 6
 ```
 

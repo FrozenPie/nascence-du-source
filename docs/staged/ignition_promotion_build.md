@@ -1,15 +1,16 @@
 # Ignition Promotion — shadow-first build plan (staged, 2026-11-26)
 
 ```plan-state
-stage: shadow
-phase: Phase 2 scan-saw skip built (J-5781, D-1327, 1782dbe5); PROMOTION_LIVE=False
-verified: 2026-12-08
-evidence_read: 2026-12-08
-next: Founder go for PROMOTION_LIVE (Phase 3); J-5786 runs the two older tests with Du down.
+stage: live
+phase: Phase 3 live window at threshold 0.8; PROMOTION_LIVE=True since 2026-12-24 (D-1619); first read F-7710
+verified: 2026-12-31
+evidence_read: 2026-12-31
+next: Founder ruling on the repeated-topic hit (D-1757); Recall self-match job from F-8123; check pre-affect lines on promoted cycles after the next start.
+open_decisions: D-1757
 cluster: 2
 ```
 
-**Status:** SHADOW (Phase 0 built, `PROMOTION_LIVE` False). Written from D-1020 (ruled A by travis, 2026-11-23), parent plan `docs/completed/regulatory_loop_closure.md`,
+**Status:** LIVE (Phase 3 window at threshold 0.8, `PROMOTION_LIVE` True since 2026-12-24, D-1619). Written from D-1020 (ruled A by travis, 2026-11-23), parent plan `docs/completed/regulatory_loop_closure.md`,
 evidence in `docs/reviews/regulatory_loop_candidates.md` section 1, original design `docs/staged/ignition_pressure_and_time.md` Option E.
 Doc only: this plan writes nothing to `core/` or `nodes/` and flips no flag. Source job J-4941.
 
@@ -90,7 +91,11 @@ and any threshold outside the grid before Phase 3 has been read.
 Phase 0 build (code, restart-gated); Phase 1 read (lab, gated by evidence of 72 live hours of `would_have_awaited` rows, not a date);
 Phase 2 decide; Phase 3 live window (needs_input, founder go).
 
-## Current State — verified 2026-12-08
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8123): J-6797 (F-8123): the F-8106 pre-affect self-match is fixed (33f5e87e, on at the next start). Recall has the same self-match and is a separate open job. PROMOTION_LIVE and D-1757 untouched.
+
+- **2026-12-31** (F-8105): J-6486 second window read (F-8105): the repeated-topic defeater of D-1619/D-1633 is hit (road-scrapings twice running on 12-31); cap, completion, added-cycle share and silence share are inside limits. HELD for the founder, PROMOTION_LIVE unchanged. F-8106: every promoted cycle's pre-affect matches the thought itself (sim 1.00).
+- **2026-12-25** (F-7710): J-6434 first Phase 3 window read (F-7710): PROMOTION_LIVE is True in code since 2026-12-24 23:17 (D-1619). 10 promoted cycles in 14.3 wall hours (0.70 an hour, never over 2 in an hour), all completed, median 69 s against 71 s for other internal cycles, 0 scan-caught duplicates, no consecutive repeated topic; the word silence is in 4 of 10 promoted thoughts (watch). Accumulator fires did not fall (44 in window); added deliberate cycles about 23 percent. No stop condition hit. D-1633 (claude): keep on at 0.8, read again at 48 live hours.
 
 - **2026-12-08** (F-6737): J-5781: D-1327 (a) built. A thought the ledger scan already saw is not promoted; shadow rows list blocker ledger_scan_saw. PROMOTION_LIVE stays False. Older lab_env tests not yet run (J-5786).
 - **2026-12-08** (F-6658): J-5255 Phase 1 read done (F-6658): at 0.8, 1.10 promotions per live hour, net +6.7 percent deliberate cycles, 77 percent scan-caught (trips the D-1020 duplicate defeater). Phase 2 question opened as D-1327; PROMOTION_LIVE still False.

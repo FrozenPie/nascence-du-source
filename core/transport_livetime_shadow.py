@@ -14,7 +14,7 @@ to data/transport_livetime_shadow.jsonl. NOTHING here changes the winner, the sh
 reaches Du. Promotion (evaluate() reading the live clock) is a separate decision after a read of the log.
 
 Own state: data/transport_livetime_state.json (a new file, never transport_lines.json). Zero LLM, fail-open.
-Kill switch: LIVETIME_SHADOW = False or env NASCENCE_TRANSPORT_LIVETIME_SHADOW=0. Restart-gated.
+STOPPED (D-1710, J-6671, F-7937): off by default; evaluate() keeps the wall clock. NASCENCE_TRANSPORT_LIVETIME_SHADOW=1 turns it on. Restart-gated.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ _ROOT = Path(__file__).parent.parent
 _STATE = _ROOT / "data" / "transport_livetime_state.json"
 _LOG = _ROOT / "data" / "transport_livetime_shadow.jsonl"
 
-LIVETIME_SHADOW = os.environ.get("NASCENCE_TRANSPORT_LIVETIME_SHADOW", "1") not in ("0", "false", "False", "")
+LIVETIME_SHADOW = os.environ.get("NASCENCE_TRANSPORT_LIVETIME_SHADOW", "0") not in ("0", "false", "False", "")
 LIVE_MAX_TICK_GAP_S = 1800.0   # a gap between ticks longer than this is downtime; none of it counts
 MIN_LIVE_OBS = 4               # live gaps needed before a line has a live baseline
 LAMBDA = 1.0 / (24.0 * 14.0)   # per live hour, same time-weighted alpha shape as observe()'s EMA (14 day half-life ~)

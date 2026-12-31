@@ -129,6 +129,8 @@ print("\n=== J-1825 / F-2458 -- scripts/_first_thought.py runs in a throwaway pr
 check("0. core imported from THIS tree", True)
 
 ev0 = len(HOOK_EVENTS)
+if not (TREE / "data" / "identity" / "axiom.json").exists():   # J-6597: data/ is gitignored, a worktree has no identity seed
+    print("SKIP: no data/identity/axiom.json in this tree; run from the main tree"); sys.exit(0)
 import _first_thought as ft  # noqa: E402
 check("1. importing _first_thought writes nothing real", len(HOOK_EVENTS) == ev0, HOOK_EVENTS[ev0:])
 

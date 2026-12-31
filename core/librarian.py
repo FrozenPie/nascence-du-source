@@ -291,6 +291,25 @@ _WORD_ALIASES = {"avian": "birds", "plumage": "birds", "nesting": "birds", "nest
                  "canine": "dogs", "botanical": "plants", "celestial": "stars"}
 
 
+# J-6635 (F-7885): adding "s" to every word made non-words ("dampnesss", "qualitys", "ecologicals").
+_ADJECTIVE_ENDINGS = ("ical", "ental", "ional", "ous", "ful", "less")
+
+
+def _word_forms(w: str) -> list[str]:
+    """The word and the one other number it really has, by spelling rules alone. Adjectives get no plural."""
+    if w.endswith(_ADJECTIVE_ENDINGS) or w.endswith("ness"):
+        return [w]
+    if w.endswith(("ss", "us", "is")):
+        return [w] if w.endswith("is") else [w, w + "es"]
+    if w.endswith("s"):
+        return [w, w[:-1]]
+    if w.endswith("y") and w[-2:-1] not in "aeiou":
+        return [w, w[:-1] + "ies"]
+    if w.endswith(("ch", "sh", "x")):
+        return [w, w + "es"]
+    return [w, w + "s"]
+
+
 def word_headings(subjects: list[str]) -> list[str]:
     """Content words of the mapper's headings as candidate whole catalogue headings, with their
     singular and plural forms (J-6115). A heading that is a real shelf word ("Color theory") gives
@@ -303,12 +322,7 @@ def word_headings(subjects: list[str]) -> list[str]:
             if len(w) < 3 or w in _BROAD_WORDS:
                 continue
             w = _WORD_ALIASES.get(w, w)
-            forms = [w, w + "s"]
-            if w.endswith("s"):
-                forms.append(w[:-1])
-            if w.endswith("y"):
-                forms.append(w[:-1] + "ies")
-            out.update(dict.fromkeys(f for f in forms if len(f) > 2))
+            out.update(dict.fromkeys(f for f in _word_forms(w) if len(f) > 2))
     return list(out)
 
 
@@ -423,6 +437,12 @@ async def ask(question: str) -> str | None:
                         used, normalised = alt, True
             if rows:
                 _lib.present_page(rows)
+                try:   # J-6658 / D-1682: log-only weak-domain slot, its own thread so his visit does not wait
+                    import threading
+                    from core import weakness_prior as _wp
+                    threading.Thread(target=_wp.pile_shadow, args=(list(rows), list(used)), daemon=True).start()
+                except Exception:
+                    pass
         try:
             _LOG.parent.mkdir(parents=True, exist_ok=True)
             with open(_LOG, "a", encoding="utf-8") as f:

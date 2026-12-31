@@ -21,7 +21,8 @@ are stat-ed / hashed before and after.
                                    the persona is still overdue (a skipped cycle is not "delivered"), cooldown set
   [5] rate limit (deliver_due)  -> the skipped persona is NOT retried inside the cooldown and the next persona
                                    delivers instead (no starvation); retried once the cooldown has expired
-  [6] compose exception         -> on a retry: False + cooldown; on attempt 1: unchanged (False, no cooldown)
+  [6] compose exception         -> on a retry: False + cooldown; on attempt 1: False, and no cooldown with switch
+                                   peer_notes off, cooldown set with it on (J-5631); both states pinned (J-6437)
   [7] _flag_if_degenerate       -> verdict semantics, fail-open, a log-write failure does not flip a verdict
   [8] compose_letter request    -> attempt 1 / default is byte-identical to the shipped request (temp 0.85, same
                                    prompt); retries vary the temperature only (0.75, 0.65), never the prompt
@@ -179,6 +180,19 @@ def fresh():
     h.reset()
 
 
+_PIN: dict = {"file": None, "base": {}}
+
+
+def pin_switches(**switches) -> None:
+    """J-6437 (F-7640): this run reads its switches from a file of its own in the lab dir: the live file's content as it
+    was at the start, with `switches` laid over it. The suite was written with `peer_notes` off."""
+    from core import flow_switch
+    assert _PIN["file"] is not None and "_lab" in str(_PIN["file"]), "switch pin not set up"
+    Path(_PIN["file"]).write_text(json.dumps({**_PIN["base"], **switches}), encoding="utf-8")
+    flow_switch._SWITCH_F = _PIN["file"]
+    flow_switch._reset_cache()
+
+
 def log_rows() -> list[dict]:
     p = Path(peers._PEER_LETTER_QUALITY_LOG)
     rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] if p.exists() else []
@@ -269,6 +283,27 @@ def s4_always_degenerate():
     check("cooldown recorded for twain", ts is not None and t0 - 1 <= ts <= time.time() + 1, str(ts))
 
 
+def s0_default_skips_at_once():
+    print("[0] default (D-1673): a flagged letter is skipped at once")
+    peers.compose_letter = fake_compose
+    peers._choose_stance = fake_choose_stance
+    peers._du_world_context = lambda: "DU-WORLD-CONTEXT"
+    peers._self_affirmation_buffer = fake_buffer
+    peers._stance_compliance_judge = fake_judge
+    sensorium.deliver_letter = fake_deliver
+    peer_metrics.freeze_baseline_if_absent = lambda *a, **k: False
+    fresh()
+    h.script["twain"] = [DEG[0], coherent(5)]
+    ok = run(peers.deliver_daily("twain", force=True))
+    lr = log_rows()
+    check("default retries is 0", peers._DEGENERATE_MAX_RETRIES == 0)
+    check("one attempt, skipped, nothing delivered", ok is False and len(h.compose_calls) == 1 and h.delivered == [])
+    check("the one row is marked skipped", [bool(r.get("skipped")) for r in lr] == [True], str(lr)[:300])
+    check("cooldown set, and over after the window", peers._on_degenerate_cooldown("twain")
+          and not peers._on_degenerate_cooldown("twain", time.time() + peers._DEGENERATE_SKIP_COOLDOWN_H * 3600 + 1))
+    peers._degenerate_skip_ts.clear()
+
+
 def s5_rate_limit_via_deliver_due():
     print("[5] rate limit through deliver_due")
     fresh()
@@ -327,11 +362,21 @@ def s6_compose_exception():
     check("exception on a retry: the attempt-1 flag is logged, not marked skipped",
           [(r.get("attempt"), "skipped" in r) for r in log_rows()] == [(1, False)])
     check("exception on a retry: cooldown set (no spin)", HAS_FEATURE and "twain" in peers._degenerate_skip_ts)
-    fresh()
-    h.script["twain"] = [RuntimeError("hub down")]
-    ok = run(peers.deliver_daily("twain", force=True))
-    check("exception on attempt 1: unchanged (False, 1 attempt, no log, NO cooldown)",
-          ok is False and attempts() == [1] and log_rows() == [] and not (HAS_FEATURE and peers._degenerate_skip_ts))
+    # J-6437 (F-7640): the cooldown on a first-attempt exception depends on switch `peer_notes` (J-5631: with it on, a
+    # failing peer must not hold the others back). Both states are pinned and checked; the live switch file is not read.
+    for notes_on in (False, True):
+        pin_switches(peer_notes=notes_on)
+        fresh()
+        h.script["twain"] = [RuntimeError("hub down")]
+        ok = run(peers.deliver_daily("twain", force=True))
+        base = ok is False and attempts() == [1] and log_rows() == []
+        if notes_on:
+            check("exception on attempt 1, peer_notes ON: False, 1 attempt, no log, cooldown SET (J-5631)",
+                  base and HAS_FEATURE and "twain" in peers._degenerate_skip_ts, str(peers._degenerate_skip_ts))
+        else:
+            check("exception on attempt 1, peer_notes off: unchanged (False, 1 attempt, no log, NO cooldown)",
+                  base and not (HAS_FEATURE and peers._degenerate_skip_ts), str(peers._degenerate_skip_ts))
+    pin_switches(peer_notes=False)
 
 
 def s7_flag_semantics():
@@ -427,9 +472,18 @@ def main() -> int:
     }
     orig_deliver = sensorium.deliver_letter
     orig_freeze = peer_metrics.freeze_baseline_if_absent
+    from core import flow_switch
+    orig_switch_f = flow_switch._SWITCH_F
     try:
         with isolate(also=[(peers, ["_CORR_DIR", "_PEER_LETTER_QUALITY_LOG"])], db="empty") as lab_dir:
             print("lab dir:", lab_dir)
+            _PIN["base"] = dict(flow_switch._file_switches())      # J-6437: read once, then never the live file
+            _PIN["file"] = Path(lab_dir) / "J-6437_flow_switches.json"
+            pin_switches(peer_notes=False)
+            check("switch pin holds: peer_notes reads off whatever the live file says",
+                  flow_switch.on("peer_notes") is False and str(flow_switch._SWITCH_F) == str(_PIN["file"]))
+            s0_default_skips_at_once()
+            peers._DEGENERATE_MAX_RETRIES = 2       # J-6678 (D-1673): default is 0; the kept retry code is tested at 2
             peers.compose_letter = fake_compose
             peers._retry_sleep = _no_sleep           # J-2062: no real 370 s waits for the :11439 personas
             peers._choose_stance = fake_choose_stance
@@ -458,6 +512,8 @@ def main() -> int:
             setattr(peers, k, v)
         sensorium.deliver_letter = orig_deliver
         peer_metrics.freeze_baseline_if_absent = orig_freeze
+        flow_switch._SWITCH_F = orig_switch_f
+        flow_switch._reset_cache()
     print("[10] live stores untouched")
     check("every watched live file is byte/stat-identical to before", _snap() == LIVE_BEFORE,
           str({k: (LIVE_BEFORE[k], v) for k, v in _snap().items() if LIVE_BEFORE[k] != v}))

@@ -12,7 +12,7 @@
 ```plan-state
 stage: designed
 phase: Phase 0 built (scripts/prompt_writer_lab.py harness and fidelity checker, stub tests, J-4904 b3f2a2b3); no model called; D-1012 ruled yes for offline arms
-verified: 2026-12-08
+verified: 2026-12-29
 next: J-5033 (MoE benchmark, Du down, needs hands) then J-5326 real run
 cluster: 6
 ```
@@ -164,7 +164,10 @@ meta-prompt. Extends, additively, the fixtures file and the benchmark runner's a
 - 2026-11-22: staged from the founder conversation after F-5579..F-5585 and the uptake measurement. D-1012 opened. No build, no run.
 - 2026-11-22: D-1012 ruled yes by the founder in chat. The stateless-writer reading (section 2) and the third-family judge (section 10 items 2 and 3) are still unconfirmed.
 
-## Current State — verified 2026-11-30
+## Current State — verified 2026-12-29
+
+- **2026-12-29** (F-8073): J-5326: real Prong C run not done (gate J-5033 open, no model called). Adapter now resumes from a journal and skips degenerate arms (branch jobrun/J-5326, a0d3c9e3); selector and ablation evidence only from P-0022 and P-0039. Run moved to J-6766, gated on J-5033 done.
+- **2026-12-24**: J-5326 attempted 2026-12-24 13:28, not run, no model called. Blocked: J-5033 (needs_hands) has not loaded candidate models, and about 7.5 GB RAM was free. Size at n=5 with 3 families: up to 747 calls (27 ablation, 180 selector, 540 matrix), several hours on CPU (guess about 8 h). The adapter writes results only at the end, so it is not resumable. P-0035 and P-0038 fixtures each split into a single part, so their ablation arm sends an empty prompt and their selector arm has nothing to choose; fix fixtures or the split before the real run.
 
 - **2026-11-30** (F-6248): J-5287: Phase 1 adapter built, stub-tested, no model called: scripts/prompt_writer_adapter.py + scripts/_test_prompt_writer_adapter.py. Refuses Du ports always, then the suite's du-down gate. Real run is the spawned lab job after J-5033. P-0022/P-0039 have no stored baseline output (F-6248).
 - **2026-11-27** (F-5851): Phase 0 built (J-4904): scripts/prompt_writer_lab.py + tests, stub only, gate met, meta-prompt P-0143. Phase 1 (real models, Du stopped, MoE Prong C) not built; needs real Stage-B gold banks wired and a real-model adapter behind the du_prompt_benchmark_suite gates.

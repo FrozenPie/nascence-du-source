@@ -5,13 +5,16 @@
 ```plan-state
 stage: designed
 phase: design; Phase 0.5 would-store sidecar on master with AFFECT_LABEL_WOULD_STORE True (J-5271, F-7178); no rows yet; Phase-0 review gates any write (D-0861)
-verified: 2026-12-14
-evidence_read: 2026-12-08
-next: D-1342 ruled and built. J-5787 re-reads 30 detector=2 namings (limit 10 percent) before any write path; J-6016 reads the would-store sidecar at 20 rows. Both collect only once Du runs.
+verified: 2026-12-26
+evidence_read: 2026-12-26
+next: D-1676: wait for 20 labelled rows per path in data/affect_label_would_store.jsonl (J-5787 offline read did not pass: pooled 6/57). No write path.
 cluster: 6
 ```
 
-## Current State — verified 2026-12-14
+## Current State — verified 2026-12-26
+
+- **2026-12-26**: D-1676 recorded: false-naming ceiling 10 percent, read PER PATH on at least 20 hand-labelled rows of that path. J-6681 (branch jobrun/J-6681, 2251fcb4): would_store_dwell now writes only when detect() finds a feeling dimension. Note: all 5 dwell rows so far detect none, so the filter would have dropped all of them (2 labelled genuine, 1 rumination, 2 false); the dwell path may fill very slowly (D-1676 defeater: 60 live days). No memory write is on.
+J-5787 offline read: monologue phrase path 1 of 13 false (3 of 13 counting hedges), other own-voice writing 5 of 44, pooled 6 of 57 = 10.5 percent. No path has passed.
 - **2026-12-14** (F-7178): J-5271: AFFECT_LABEL_WOULD_STORE is True on master (210dc761); tests pass 2026-12-14; no sidecar rows yet. J-6016 reads the sidecar at 20 rows.
 
 - **2026-12-13** (F-7111): J-6086: dwell would-store switch set on (branch jobrun/w10-flags-and-seats, needs merge and restart). J-6016 must score source=dwell rows apart from monologue rows; its file gate counts both toward 20.

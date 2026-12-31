@@ -3,7 +3,7 @@ import sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from core import flow_switch  # import core BEFORE lab_env
-assert "wt_J-5922" in flow_switch.__file__, flow_switch.__file__
+assert Path(flow_switch.__file__).resolve().is_relative_to(Path(__file__).resolve().parent.parent), flow_switch.__file__
 from nodes.dream_episode import after_scene_guard as g, attempt_collision_scene as a, seed_part_tensions as t
 tmp = Path(tempfile.mkdtemp()); flow_switch._SWITCH_F = tmp / "fs.json"
 

@@ -9,7 +9,6 @@ phase: Phase 0 complete (J-5249, J-5316, F-6261); threshold adopted (D-1176)
 verified: 2026-12-15
 gate: D-1552 ruled
 next: D-1552 (lean: close the experiment; no visitor-talk arm to be built for it).
-open_decisions: D-1552
 cluster: judges
 ```
 

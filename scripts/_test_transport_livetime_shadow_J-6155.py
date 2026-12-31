@@ -15,6 +15,7 @@ tmp = Path(tempfile.mkdtemp())
 lt._STATE = tmp / "state.json"
 lt._LOG = tmp / "log.jsonl"
 lt._CACHE = None
+lt.LIVETIME_SHADOW = True   # J-6671: off by default now; the test turns it on
 lt.profile.guard_path = lambda p: p   # temp paths only
 results = []
 

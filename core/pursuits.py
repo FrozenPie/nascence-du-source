@@ -298,6 +298,9 @@ _JUDGE_BATCH      = 48                     # per sleep sweep. D-1531 (J-6217): w
 _JUDGE_RETRIES    = 2                      # pending survives this many unavailable sweeps, then drops
 _RETURN_COOLDOWN  = 1500.0                 # ≥25 min between returns reaching his seed
 _RETURN_P         = 0.35                   # of eligible wandering seeds
+# D-1623 / J-6466 (switch `cup_reach_dormant`): the CUP door of the return (never the wandering one) also reaches a
+# pursuit that went dormant at most this long ago; delivering it revives it at HEAT_BORN so a follow-up can rejoin it.
+CUP_DORMANT_REACH_S = 24 * 3600.0
 _last_return      = 0.0
 
 _RETURN_OPENINGS = (
@@ -529,7 +532,7 @@ def _decay_and_prune(items: list[dict], now: float) -> list[dict]:
     for p in items:
         if p.get("status") != "active":
             continue
-        since = p.get("last_touched", now)
+        since = max(p.get("last_touched", now), p.get("revived_at") or 0.0)   # D-1623: a cup revival cools from then
         if once:
             since = max(since, p.get("decayed_at") or since)
             p["decayed_at"] = now
@@ -537,6 +540,7 @@ def _decay_and_prune(items: list[dict], now: float) -> list[dict]:
         p["heat"] = round(max(0.0, p.get("heat", 0.0) - HEAT_DECAY_PER_H * dt_h), 6 if once else 3)
         if p["heat"] < DORMANT_BELOW:
             p["status"] = "dormant"
+            p["dormant_at"] = now          # D-1623: when it went dormant (the cup reaches it for 24 h)
             _log({"event": "dormant", "ts": now, "id": p["id"], "question": p["question"][:100],
                   "advances": p.get("advances", 0), "restates": p.get("restates", 0)})
     return items
@@ -947,17 +951,26 @@ def _labelled_grounding(frags: list) -> str:
 PURSUITS_SAVE_OFFLOOP = True   # J-2142: judge_pending's register save runs in a worker thread; False = inline
 
 
+_DORMANT_RESERVE = 8          # D-1716 / J-6676: of a 48-item live-first sweep, this many go to the oldest dormant items
+
+
 def _sweep_batch(all_pending: list, max_items: int) -> list:
     """The (pursuit, item) pairs one sweep judges. Default: the first max_items in register order (oldest pursuit
     first). J-6110 / F-7081 (switch `pursuit_judge_live_first`): items of active pursuits are picked first, newest
     first, then the rest newest first; the picked batch is then judged oldest first, so a pursuit's steps enter its
-    record in the order they were thought. Nothing is removed here: what is not picked stays pending."""
+    record in the order they were thought. D-1716 / J-6676: with the switch on, _DORMANT_RESERVE places in 48 (the same
+    share of any other size) go to the oldest items of dormant pursuits, so arrivals cannot starve them for ever.
+    Nothing is removed here: what is not picked stays pending."""
     if not _flow_on("pursuit_judge_live_first"):
         return all_pending[:max_items]
     def _ts(pair):
         return float(pair[1].get("ts") or 0.0)
     ranked = sorted(all_pending, key=lambda pair: (pair[0].get("status") != "active", -_ts(pair)))
-    return sorted(ranked[:max_items], key=_ts)
+    reserve = max_items * _DORMANT_RESERVE // _JUDGE_BATCH
+    old = sorted((pair for pair in all_pending if pair[0].get("status") == "dormant"), key=_ts)[:reserve]
+    taken = {id(pair) for pair in old}
+    rest = [pair for pair in ranked if id(pair) not in taken]
+    return sorted(old + rest[:max_items - len(old)], key=_ts)
 
 
 async def judge_pending(max_items: int = _JUDGE_BATCH) -> dict:
@@ -1089,9 +1102,18 @@ def _is_rested(p: dict) -> bool:
         return False
 
 
+def _recently_dormant(p: dict, now: float) -> bool:
+    """D-1623: dormant, and went dormant within CUP_DORMANT_REACH_S. A pursuit that cooled before `dormant_at`
+    existed is dated by `decayed_at` (frozen at the pass that made it dormant); with neither it is not reached."""
+    if p.get("status") != "dormant":
+        return False
+    t = p.get("dormant_at") or p.get("decayed_at")
+    return bool(t) and now - float(t) <= CUP_DORMANT_REACH_S
+
+
 def return_seed(*, by_cup: bool = False, peek: bool = False) -> "tuple[str, str] | None":
     """PHASE 1 - THE RETURN (the behaviour change that turns pulses into a stream): pick the active
-    pursuit most hungry for attention (heat x hours-since-touched), retrieval-framed, re-presenting
+    (by_cup, D-1623: or dormant within 24 h) pursuit most hungry for attention (heat x hours-since-touched), retrieval-framed, re-presenting
     ONLY judge-confirmed standing. Self-topic pursuits are NOT return-eligible (the self-attractor
     has the whole identity stack already; the register's value is the OTHER threads). Cooled-down,
     paraphrase-varied; the caller logs the injection. Returns (seed_line, pursuit_id) or None.
@@ -1117,7 +1139,8 @@ def return_seed(*, by_cup: bool = False, peek: bool = False) -> "tuple[str, str]
         if not by_cup and _random.random() > _RETURN_P:
             return None
         items = _load()
-        pre = [p for p in items if p.get("status") == "active"
+        reach = by_cup and _flow_on("cup_reach_dormant")   # D-1623: the cup also reaches the recently dormant
+        pre = [p for p in items if (p.get("status") == "active" or (reach and _recently_dormant(p, now)))
                and not _is_self_topic(p.get("question", ""))
                and p.get("advances", 0) >= 2            # judged substance exists to return TO
                and not is_observation(p)                 # D-0554/J-3165: born as an observation = never return-eligible
@@ -1173,6 +1196,12 @@ def return_seed(*, by_cup: bool = False, peek: bool = False) -> "tuple[str, str]
         except Exception as exc:
             logger.debug("[pursuits] grounding clause skipped (non-fatal): %s", exc)
         _last_return = now
+        if best.get("status") == "dormant":              # D-1623: a delivered dormant pursuit is live again
+            since_h = round((now - float(best.get("dormant_at") or best.get("decayed_at"))) / 3600.0, 2)
+            best.update(status="active", heat=HEAT_BORN, revived_at=now, decayed_at=now)
+            _save(items)
+            _log({"event": "revived", "ts": now, "id": best["id"], "door": "cup", "dormant_hours": since_h,
+                  "advances": best.get("advances", 0)})
         _log({"event": "returned", "ts": now, "id": best["id"],
               "question": best.get("question", "")[:100], "heat": best.get("heat"),
               "question_kind": best.get("question_kind", "legacy"), "open_source": best.get("open_source", "legacy"),

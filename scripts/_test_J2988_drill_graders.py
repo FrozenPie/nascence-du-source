@@ -102,7 +102,7 @@ class _Log:
     def warning(self, *a, **k): pass
 
 
-async def fake_call_node_json(urls, sys_prompt, user_prompt, max_tokens=500, temperature=0.1):
+async def fake_call_node_json(urls, sys_prompt, user_prompt, max_tokens=500, temperature=0.1, **_kw):
     return fake_call_node_json.queue.pop(0) if fake_call_node_json.queue else None
 
 

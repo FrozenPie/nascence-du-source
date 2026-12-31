@@ -1,0 +1,598 @@
+core/__init__.py	infrastructure and cycle
+core/achieved_ask_cap.py	infrastructure and cycle
+core/achieved_night.py	dreams
+core/actions.py	hands and world
+core/activity_memory.py	memory
+core/activity_sighting.py	senses
+core/affect_divergence.py	affect
+core/affect_labeling.py	affect
+core/affections.py	affect
+core/affordances.py	hands and world
+core/ambiguity_window.py	infrastructure and cycle
+core/answer_kind.py	infrastructure and cycle
+core/arousal.py	affect
+core/arrival_hook.py	infrastructure and cycle
+core/assessment_events.py	infrastructure and cycle
+core/assoc_cache_sig.py	memory
+core/associative_recall.py	memory
+core/asyncio_quiet.py	infrastructure and cycle
+core/attention_no_pass.py	senses
+core/attention_schema_loop.py	self-model
+core/audio_features.py	senses
+core/axiom_layers.py	self-model
+core/balance.py	affect
+core/becoming_nodes.py	self-model
+core/belief_ledger.py	reflection
+core/book_feelings.py	school
+core/book_residue.py	school
+core/book_selection.py	school
+core/book_splitter.py	school
+core/boredom.py	affect
+core/broadcast.py	infrastructure and cycle
+core/broadcast_tap_shadow.py	infrastructure and cycle
+core/buses.py	infrastructure and cycle
+core/care_package.py	social
+core/cargo_types.py	infrastructure and cycle
+core/cat.py	social
+core/cat_call.py	social
+core/cat_content.py	social
+core/cat_ears.py	social
+core/cat_harm.py	social
+core/cat_hole.py	social
+core/cat_loop.py	social
+core/cat_mind_shadow.py	social
+core/cat_referent.py	social
+core/cat_sounds.py	social
+core/cat_tom.py	social
+core/challenge_return.py	social
+core/channel_arbitration.py	infrastructure and cycle
+core/chapter_descent_shadow.py	memory
+core/chapters.py	memory
+core/climate_engine.py	hands and world
+core/closure.py	goals and pursuits
+core/closure_gate.py	goals and pursuits
+core/code_hand.py	hands and world
+core/commitment_ledger.py	goals and pursuits
+core/commitment_trials.py	goals and pursuits
+core/common_ground_shadow.py	social
+core/companion.py	social
+core/companion_body.py	social
+core/companion_map.py	social
+core/competence.py	self-model
+core/composition.py	reflection
+core/concerns.py	goals and pursuits
+core/condensed_thought.py	reflection
+core/conflict_trace.py	reflection
+core/content_risk.py	infrastructure and cycle
+core/contradiction_gate.py	reflection
+core/conversation_records.py	social
+core/conversational_action.py	social
+core/count_limits.py	infrastructure and cycle
+core/coupling_rides.py	infrastructure and cycle
+core/couriers.py	infrastructure and cycle
+core/creation_facts.py	hands and world
+core/creation_facts_detail.py	hands and world
+core/critic_internal_shadow.py	reflection
+core/critic_reply_log.py	social
+core/curator.py	memory
+core/curiosity_flow.py	goals and pursuits
+core/curiosity_habituation.py	goals and pursuits
+core/curiosity_prefire.py	goals and pursuits
+core/curiosity_progress.py	goals and pursuits
+core/curiosity_queue.py	goals and pursuits
+core/curiosity_worth.py	goals and pursuits
+core/curiosity_worth_d.py	goals and pursuits
+core/curiosity_writeahead.py	goals and pursuits
+core/cycle_fragment.py	memory
+core/cycle_serialise.py	infrastructure and cycle
+core/cycle_shape.py	infrastructure and cycle
+core/decomposed_critic.py	reflection
+core/deed_claims.py	hands and world
+core/deed_kind.py	hands and world
+core/deed_vote.py	hands and world
+core/deferred_deed.py	hands and world
+core/deliberation.py	reflection
+core/deliberative_judge.py	reflection
+core/deterministic_checker.py	infrastructure and cycle
+core/dispatch.py	infrastructure and cycle
+core/done_when.py	goals and pursuits
+core/doubt_seed.py	reflection
+core/drawing_grade.py	school
+core/drawing_hand.py	hands and world
+core/dream_met.py	dreams
+core/dream_probe.py	dreams
+core/dream_rest.py	dreams
+core/dreamer_engine.py	dreams
+core/drill_self_rating.py	school
+core/drowsy.py	dreams
+core/du_lens_gauge.py	infrastructure and cycle
+core/dux1n_door.py	infrastructure and cycle
+core/emissary.py	reflection
+core/emissary_tension.py	reflection
+core/emotion_construction.py	affect
+core/emotion_curiosity.py	affect
+core/emotion_prior_clean.py	affect
+core/enactments_offloop.py	hands and world
+core/encyclopedia_object.py	school
+core/episodic_buffer_judge.py	memory
+core/epistemic_affordance_advisor.py	reflection
+core/epistemic_state.py	reflection
+core/epoch_split.py	memory
+core/errand_hand.py	hands and world
+core/error_pathway.py	reflection
+core/essay_chapters.py	school
+core/essay_grade_groups.py	school
+core/essay_lesson.py	school
+core/essay_sections.py	school
+core/essay_sources.py	school
+core/euclidean_recall.py	memory
+core/evidence_recall.py	memory
+core/exogenous.py	hands and world
+core/experienced_tuple.py	memory
+core/expression.py	social
+core/farewell_echo.py	social
+core/felt_recall.py	memory
+core/fieldcraft.py	hands and world
+core/flow_switch.py	infrastructure and cycle
+core/follow_grounds_filter.py	goals and pursuits
+core/follow_line.py	goals and pursuits
+core/follow_line_flags.py	goals and pursuits
+core/follow_line_settled_raw.py	goals and pursuits
+core/follow_own_material.py	goals and pursuits
+core/follow_source.py	goals and pursuits
+core/follows_judge_seat.py	goals and pursuits
+core/frontier.py	goals and pursuits
+core/garden.py	hands and world
+core/garden_clearing.py	hands and world
+core/garden_earthworks.py	hands and world
+core/garden_insects.py	hands and world
+core/garden_knowledge.py	hands and world
+core/garden_life.py	hands and world
+core/garden_net_peek.py	hands and world
+core/garden_soil.py	hands and world
+core/gauge_lines.py	infrastructure and cycle
+core/gauge_tension.py	reflection
+core/geometry_census.py	infrastructure and cycle
+core/ghost_tuples.py	memory
+core/gist_claims_verifier.py	memory
+core/goal_change.py	goals and pursuits
+core/goal_conflict.py	goals and pursuits
+core/goal_model.py	goals and pursuits
+core/goal_offer.py	goals and pursuits
+core/goal_origin.py	goals and pursuits
+core/goals.py	goals and pursuits
+core/goals_hysteresis.py	goals and pursuits
+core/goals_source_guard.py	goals and pursuits
+core/ground_grade.py	school
+core/grounded_learning.py	school
+core/grounding_injection.py	infrastructure and cycle
+core/guidance_behavior_control.py	school
+core/guidance_behavior_judge.py	school
+core/guidance_learning.py	school
+core/guidance_meaning_match.py	school
+core/hands.py	hands and world
+core/heard.py	senses
+core/heavens.py	hands and world
+core/hedge_agreement_log.py	reflection
+core/hedge_candidate_log.py	reflection
+core/homeostasis.py	affect
+core/homeostasis_causal.py	affect
+core/hot_lane_engine.py	infrastructure and cycle
+core/identity_copyflag_shadow.py	self-model
+core/identity_cost.py	self-model
+core/identity_estate.py	self-model
+core/identity_estate_ask.py	self-model
+core/identity_projection.py	self-model
+core/identity_vault.py	self-model
+core/idle_allocator.py	reflection
+core/idle_offloop.py	reflection
+core/idle_prompt_capture.py	reflection
+core/ignition_promotion.py	infrastructure and cycle
+core/image_engine.py	senses
+core/image_eye.py	senses
+core/ingress_boilerplate.py	senses
+core/ingress_filters.py	senses
+core/ingress_narrative.py	senses
+core/intentions.py	goals and pursuits
+core/interests_view.py	goals and pursuits
+core/internal_context_gate.py	infrastructure and cycle
+core/internal_cycle_habituation.py	infrastructure and cycle
+core/inventory.py	hands and world
+core/investigation_deepening_shadow.py	infrastructure and cycle
+core/item_recall.py	memory
+core/journal.py	memory
+core/journal_cap_links.py	memory
+core/journal_grounding_shadow.py	memory
+core/journal_observation_shadow.py	senses
+core/journal_rollup.py	memory
+core/judge_panel.py	reflection
+core/judge_panel_causes.py	reflection
+core/keepsakes.py	memory
+core/lane2.py	reflection
+core/lane2_break_habituation.py	reflection
+core/lane2_notice_check.py	reflection
+core/lane2_notice_unsupported.py	reflection
+core/lane2_self_sound_shadow.py	self-model
+core/lane2_surprisal_prior.py	reflection
+core/lane2_wonder_reask.py	reflection
+core/lane_scheduler.py	infrastructure and cycle
+core/lane_server_slots.py	infrastructure and cycle
+core/left_lane.py	reflection
+core/letter_store.py	social
+core/letter_voice.py	social
+core/letters.py	social
+core/librarian.py	memory
+core/library_hand.py	school
+core/life.py	hands and world
+core/life_birds.py	hands and world
+core/life_mammals.py	hands and world
+core/life_shore.py	hands and world
+core/life_shore_cast.py	hands and world
+core/life_traces.py	hands and world
+core/life_wood.py	hands and world
+core/life_wood_cast.py	hands and world
+core/light.py	senses
+core/light_event_gate.py	senses
+core/light_sidecar.py	senses
+core/like_scan.py	senses
+core/list_whole.py	infrastructure and cycle
+core/listening.py	senses
+core/literal_will.py	goals and pursuits
+core/literal_will_deed.py	goals and pursuits
+core/live_clock.py	infrastructure and cycle
+core/llm_parse.py	infrastructure and cycle
+core/locomotion.py	hands and world
+core/look_find_verbs.py	senses
+core/look_graduation_shadow.py	senses
+core/look_render_ledger.py	senses
+core/look_verb_shadow.py	senses
+core/lookup_attach.py	infrastructure and cycle
+core/loop_metabolism.py	affect
+core/loop_probe.py	infrastructure and cycle
+core/m2_candidate_profile.py	infrastructure and cycle
+core/m2_shadow_fields.py	infrastructure and cycle
+core/mapping_census.py	infrastructure and cycle
+core/marked_work.py	school
+core/math_drill.py	school
+core/math_ladder.py	school
+core/math_waydown.py	school
+core/memory/__init__.py	memory
+core/memory/closure_marks.py	goals and pursuits
+core/memory/content_hash.py	memory
+core/memory/dict_repr_notes.py	memory
+core/memory/edit_log.py	memory
+core/memory/gc_probe.py	memory
+core/memory/key_shadow.py	memory
+core/memory/keyword_shadow.py	memory
+core/memory/pool_tier_index.py	memory
+core/memory/shock_notes.py	memory
+core/memory/store.py	memory
+core/memory/tier_index_shadow.py	memory
+core/memory_dynamics.py	memory
+core/memory_edges.py	memory
+core/memory_levels.py	memory
+core/memory_service.py	memory
+core/mineness.py	self-model
+core/mineness_voice.py	self-model
+core/missing_object_flags.py	hands and world
+core/model_client.py	infrastructure and cycle
+core/model_terms.py	infrastructure and cycle
+core/modulation_field.py	affect
+core/moment.py	infrastructure and cycle
+core/monoculture.py	reflection
+core/mood.py	affect
+core/move_attempt.py	hands and world
+core/music_drill.py	school
+core/name_resolver_shadow.py	infrastructure and cycle
+core/narrative_quality.py	reflection
+core/nature_study.py	school
+core/need_readers_shadow.py	infrastructure and cycle
+core/needle_triage.py	infrastructure and cycle
+core/nest_gate_shadow.py	hands and world
+core/night.py	dreams
+core/night_arrivals.py	dreams
+core/night_dormant.py	dreams
+core/night_likelihood.py	dreams
+core/night_mind.py	dreams
+core/night_pair_read.py	dreams
+core/night_queue.py	dreams
+core/night_wake.py	dreams
+core/node_base.py	infrastructure and cycle
+core/node_failure_log.py	infrastructure and cycle
+core/noted_insights.py	memory
+core/object_graph.py	hands and world
+core/object_hypothesis.py	hands and world
+core/object_places.py	hands and world
+core/objection_answer.py	social
+core/observation.py	senses
+core/observer_sink.py	infrastructure and cycle
+core/offloop_writer.py	infrastructure and cycle
+core/opponent_process.py	affect
+core/orchestrator.py	infrastructure and cycle
+core/pattern_label.py	infrastructure and cycle
+core/peer_letter_notes.py	social
+core/peer_letter_outcome.py	social
+core/peer_metrics.py	social
+core/peer_model.py	social
+core/peers.py	social
+core/percept_ledger.py	senses
+core/perceptual_identity.py	self-model
+core/phrasing.py	social
+core/pipeline_stage_shadow.py	infrastructure and cycle
+core/plain_prose.py	infrastructure and cycle
+core/plant_cause_shadow.py	hands and world
+core/practical_lesson.py	school
+core/pre_affect_offload.py	affect
+core/prediction_error.py	reflection
+core/prefire_parts.py	infrastructure and cycle
+core/present_act.py	hands and world
+core/procedures.py	hands and world
+core/profile.py	self-model
+core/promised_deed_shadow.py	goals and pursuits
+core/prompt_budget.py	infrastructure and cycle
+core/prompt_call_provenance.py	memory
+core/prompt_lines.py	infrastructure and cycle
+core/prompt_split.py	infrastructure and cycle
+core/provenance.py	memory
+core/provisional_identity.py	self-model
+core/provisions.py	hands and world
+core/psyche_graph.py	self-model
+core/pulse_manager.py	infrastructure and cycle
+core/pulse_shadow.py	infrastructure and cycle
+core/pursuit_close_shadow.py	goals and pursuits
+core/pursuit_originals.py	goals and pursuits
+core/pursuits.py	goals and pursuits
+core/r_shadow.py	infrastructure and cycle
+core/reading.py	school
+core/reading_history.py	school
+core/real_ear.py	senses
+core/real_sight.py	senses
+core/real_vad.py	senses
+core/real_voice.py	social
+core/recall_arm_e.py	memory
+core/recall_check.py	memory
+core/recall_demand.py	memory
+core/recall_prompt_frag_log.py	memory
+core/recall_provenance.py	memory
+core/recall_self_model.py	self-model
+core/recall_served_log.py	memory
+core/recall_shadow_bg.py	memory
+core/recall_wager.py	goals and pursuits
+core/recall_world_check.py	memory
+core/refinery.py	memory
+core/refinery_batches.py	memory
+core/refinery_partition.py	memory
+core/reflection_freight_record.py	reflection
+core/relational_select.py	infrastructure and cycle
+core/reply_commitment_scan.py	social
+core/reply_discharge_shadow.py	social
+core/retraction_ledger.py	reflection
+core/retrieval_probe.py	memory
+core/rewarm_shadow.py	dreams
+core/role_phrase_capture.py	infrastructure and cycle
+core/room_screen.py	senses
+core/satisfaction.py	affect
+core/scene_extra_ledger.py	infrastructure and cycle
+core/schema.py	infrastructure and cycle
+core/scholar.py	school
+core/school.py	school
+core/seat_shadow.py	infrastructure and cycle
+core/seat_table.py	infrastructure and cycle
+core/second_look.py	senses
+core/self_ask.py	self-model
+core/self_claim_broadcast.py	self-model
+core/self_claims.py	self-model
+core/self_efficacy.py	self-model
+core/self_implication.py	self-model
+core/self_interrogation.py	self-model
+core/self_mirror.py	self-model
+core/self_other_delta.py	self-model
+core/self_surprise.py	self-model
+core/sensorium.py	senses
+core/sentence_reader_live.py	school
+core/sentence_reader_worker.py	school
+core/sentence_veto.py	school
+core/shadow_log.py	infrastructure and cycle
+core/shore_dig.py	hands and world
+core/shore_life.py	hands and world
+core/shore_nest_look_ledger.py	senses
+core/shore_tideline_term.py	hands and world
+core/sitting.py	hands and world
+core/skill_musings.py	memory
+core/skill_recipes_shadow.py	memory
+core/sky.py	hands and world
+core/sky_shadow.py	hands and world
+core/sleep_dream_probe.py	dreams
+core/sleep_offloop.py	dreams
+core/sleep_phase0.py	dreams
+core/sleep_pressure.py	dreams
+core/sleep_task_probe.py	dreams
+core/smell.py	senses
+core/social_cognition_shadow.py	social
+core/social_model.py	social
+core/social_moves.py	social
+core/somatic.py	senses
+core/somatic_note.py	senses
+core/sound_knowledge.py	senses
+core/sound_string_shadow.py	senses
+core/soundscape.py	senses
+core/source_model.py	memory
+core/source_record.py	memory
+core/source_sight.py	senses
+core/spatial.py	hands and world
+core/spatial_sketch.py	hands and world
+core/spatial_tideline.py	hands and world
+core/speech_function_gauge.py	social
+core/speech_timing_shadow.py	social
+core/spring_ledger.py	infrastructure and cycle
+core/stale_patch_cue.py	infrastructure and cycle
+core/stamp_rows.py	infrastructure and cycle
+core/stand_aside.py	goals and pursuits
+core/stand_deed_link.py	goals and pursuits
+core/stand_judge_batches.py	goals and pursuits
+core/stand_not_done.py	goals and pursuits
+core/stand_scan_batches.py	goals and pursuits
+core/stand_view.py	goals and pursuits
+core/state_validate.py	infrastructure and cycle
+core/steer_edge.py	infrastructure and cycle
+core/stick_test.py	school
+core/store_persist.py	infrastructure and cycle
+core/stream_drive.py	affect
+core/stream_topic_habituation.py	infrastructure and cycle
+core/study.py	school
+core/study_life.py	infrastructure and cycle
+core/study_note.py	school
+core/supply.py	hands and world
+core/symbol_evolution.py	memory
+core/symbol_tier2_wouldinject.py	memory
+core/symbol_tracker.py	memory
+core/symbol_window_judge.py	memory
+core/symbol_window_shadow.py	memory
+core/symbolic_reading.py	school
+core/t4_arc_prose.py	self-model
+core/t4_hearing_evidence.py	self-model
+core/t4_pe_series.py	self-model
+core/tag_capture_shadow.py	infrastructure and cycle
+core/take_du_knows.py	self-model
+core/take_reads_state.py	self-model
+core/task_constraints.py	goals and pursuits
+core/task_recall.py	goals and pursuits
+core/teacher.py	school
+core/teacher_challenge.py	school
+core/telemetry.py	infrastructure and cycle
+core/tension_ledger.py	reflection
+core/tension_reopen.py	reflection
+core/test_fence.py	infrastructure and cycle
+core/tested_competence.py	school
+core/text_clip.py	infrastructure and cycle
+core/theme_dose.py	memory
+core/theme_recurrence.py	memory
+core/thermal.py	senses
+core/thermal_relationship.py	senses
+core/theta_shadow.py	infrastructure and cycle
+core/tick_machine.py	infrastructure and cycle
+core/tide_lunitidal.py	hands and world
+core/told.py	social
+core/topic_perseveration.py	reflection
+core/train_metrics.py	infrastructure and cycle
+core/training_log.py	infrastructure and cycle
+core/trains.py	infrastructure and cycle
+core/transport_cause_shadow.py	infrastructure and cycle
+core/transport_habituation.py	infrastructure and cycle
+core/transport_livetime_shadow.py	infrastructure and cycle
+core/transport_manager.py	infrastructure and cycle
+core/transport_nudge_shadow.py	infrastructure and cycle
+core/unified_inference.py	reflection
+core/unread_judges.py	reflection
+core/urgency_deterministic.py	goals and pursuits
+core/urgency_shadow.py	goals and pursuits
+core/valence_rank_shadow.py	affect
+core/visitor_shadow.py	social
+core/voice_fidelity.py	self-model
+core/wager_curiosity.py	goals and pursuits
+core/wake_stall_probe.py	dreams
+core/wandering.py	hands and world
+core/watershed.py	reflection
+core/watershed_promote.py	reflection
+core/weakness_prior.py	self-model
+core/weather_climatology.py	hands and world
+core/weather_conditions.py	hands and world
+core/web_hand.py	hands and world
+core/web_research.py	infrastructure and cycle
+core/wood_dig.py	hands and world
+core/wood_life.py	hands and world
+core/work_grade_shadow.py	school
+core/world_clock.py	hands and world
+core/world_consolidation.py	memory
+core/world_content_garden.py	hands and world
+core/world_content_shore.py	hands and world
+core/world_content_study.py	hands and world
+core/world_content_wood.py	hands and world
+core/world_detail.py	hands and world
+core/world_displacement.py	hands and world
+core/world_ledger_ask.py	hands and world
+core/world_ledger_rollup_gate.py	hands and world
+core/world_manifest.py	hands and world
+core/world_model.py	hands and world
+core/world_objects.py	hands and world
+core/world_place.py	hands and world
+core/world_state_gate.py	hands and world
+core/world_substrate.py	hands and world
+core/world_traces.py	hands and world
+core/wrist_device.py	social
+core/wrist_interview.py	social
+core/wrist_misheard.py	social
+core/wrist_nag_cap.py	social
+core/wrist_notices.py	social
+core/wrist_talk_cap.py	social
+core/wrist_talk_choice.py	social
+core/wrist_wake.py	social
+core/xlock.py	infrastructure and cycle
+nodes/__init__.py	infrastructure and cycle
+nodes/consolidation_node.py	memory
+nodes/critic_node.py	reflection
+nodes/curiosity_node.py	goals and pursuits
+nodes/dream_episode/__init__.py	dreams
+nodes/dream_episode/after_dream_extract.py	dreams
+nodes/dream_episode/after_dream_flow.py	dreams
+nodes/dream_episode/after_dream_record.py	dreams
+nodes/dream_episode/after_scene_guard.py	dreams
+nodes/dream_episode/attempt_collision_scene.py	dreams
+nodes/dream_episode/seed_part_loose_thoughts.py	dreams
+nodes/dream_episode/seed_part_scene_prompt.py	dreams
+nodes/dream_episode/seed_part_tensions.py	dreams
+nodes/dream_node.py	dreams
+nodes/emotion_node.py	affect
+nodes/episodic_buffer_node.py	memory
+nodes/executive_node.py	infrastructure and cycle
+nodes/idle_thought/__init__.py	reflection
+nodes/idle_thought/after_thought_ask_back.py	social
+nodes/idle_thought/after_thought_ask_what_record.py	reflection
+nodes/idle_thought/after_thought_bind.py	reflection
+nodes/idle_thought/after_thought_capture_system_text.py	reflection
+nodes/idle_thought/after_thought_lesson_record.py	school
+nodes/idle_thought/after_thought_look_graduation.py	senses
+nodes/idle_thought/after_thought_marked_work.py	school
+nodes/idle_thought/after_thought_moon_rollup.py	hands and world
+nodes/idle_thought/after_thought_object_places.py	hands and world
+nodes/idle_thought/after_thought_own_act_link.py	self-model
+nodes/idle_thought/after_thought_solstice_rollup.py	hands and world
+nodes/idle_thought/after_thought_sources.py	reflection
+nodes/idle_thought/after_thought_stand_check.py	goals and pursuits
+nodes/idle_thought/after_thought_teacher_answer.py	school
+nodes/idle_thought/after_thought_train_fork_shadow.py	reflection
+nodes/idle_thought/attempt_author_ready.py	goals and pursuits
+nodes/idle_thought/attempt_deep_memory_question.py	goals and pursuits
+nodes/idle_thought/attempt_give_back.py	social
+nodes/idle_thought/attempt_journal_thought.py	memory
+nodes/idle_thought/attempt_letter_context.py	social
+nodes/idle_thought/attempt_letter_in_parts.py	social
+nodes/idle_thought/attempt_math_waydown.py	school
+nodes/idle_thought/attempt_why_lesson.py	school
+nodes/idle_thought/climate_cup.py	affect
+nodes/idle_thought/closing_ask.py	reflection
+nodes/idle_thought/first_person.py	self-model
+nodes/idle_thought/noticing.py	senses
+nodes/idle_thought/opener_diversity.py	reflection
+nodes/idle_thought/seed_part_ask_history.py	reflection
+nodes/idle_thought/seed_part_deep_memory.py	memory
+nodes/idle_thought/seed_part_doing.py	hands and world
+nodes/idle_thought/seed_part_follow_sittings.py	goals and pursuits
+nodes/idle_thought/seed_part_gate.py	reflection
+nodes/idle_thought/seed_part_item_recall.py	memory
+nodes/idle_thought/seed_part_lingering_question.py	goals and pursuits
+nodes/idle_thought/seed_part_noted_insight.py	memory
+nodes/idle_thought/seed_part_own_musing.py	self-model
+nodes/idle_thought/seed_part_second_look.py	senses
+nodes/idle_thought/seed_part_symbol_readback_mark.py	memory
+nodes/idle_thought/seed_part_travis_said.py	social
+nodes/idle_thought/seed_part_voice.py	reflection
+nodes/inner_monologue_node.py	reflection
+nodes/memory_router_node.py	memory
+nodes/meta_awareness_node.py	reflection
+nodes/perception_node.py	senses
+nodes/recall_node.py	memory
+nodes/reflection_node.py	reflection
+nodes/salience_node.py	senses
+nodes/subconscious_node.py	reflection
+nodes/voice_node.py	social

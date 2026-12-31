@@ -9,7 +9,7 @@ Status: STAGED. Source: Travis, chat, 2026-12-18 (answer to D-1570).
 ```plan-state
 stage: designed
 phase: draft; nothing built
-verified: 2026-12-18
+verified: 2026-12-26
 next: S0 read-only census of places where I am stopped or unsure; sow refusals first (J-6301)
 ```
 
@@ -69,5 +69,8 @@ about whether the answer can carry through to a fetch.
 - What counts as low confidence at each place.
 - D-1575 (does a refusal leave a longer trace) may be answered by S1 and S2; left open.
 
-## Current State — verified 2026-12-18
+## Current State — verified 2026-12-26
+- **2026-12-26**: J-6660: look_find_verbs switched ON per D-1688 (12-26, Du down, no live row yet). Offline check: oil tin (find path) and teapot looks answer with the wrong thing; successor job holds the fix and the live-row read.
+
+- **2026-12-24** (F-7682): J-6329 built D-1584: find/check/search/retrieve/get on a present thing reach the look hand only (core/look_find_verbs.py, flow switch look_find_verbs, off, shadow rows). J-6457 reads the rows and flips or holds. Uncommitted.
 Draft only. Nothing built or switched on.

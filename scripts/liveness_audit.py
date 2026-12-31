@@ -169,7 +169,6 @@ STREAMS = [
     ("guidance INJECTION",      lambda: _jsonl_last(DATA / "guidance_injection_log.jsonl"),     ("event", "fires on reflective conscious cycles; NEVER after read-back flip = suspicious")),
     ("epistemic preassess",     lambda: _jsonl_last(DATA / "provenance_preassess.jsonl"),       ("event", "fires on factual drafts")),
     ("commitment ledger scan",  lambda: _jsonl_last(DATA / "commitment_ledger.jsonl"),          ("hours", 6)),
-    ("self-implication shadow", lambda: _jsonl_last(DATA / "self_implication_shadow.jsonl"),    ("hours", 12)),
     ("critic alongside",        lambda: _jsonl_last(DATA / "logs" / "critic_shadow_alongside.jsonl"), ("event", "human cycles only")),
     ("dreams",                  lambda: _jsonl_last(DATA / "dream_log.jsonl"),                  ("sleeps", 1)),
     ("memory-levels distiller", lambda: _jsonl_last(DATA / "memory_levels_shadow.jsonl"),          ("sleeps", 2)),

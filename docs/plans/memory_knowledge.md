@@ -8,7 +8,7 @@
 ```plan-state
 stage: partial
 phase: Stage A live; Stage B held off. D-1503 (12-12): knowledge plan owns improvements 1, 3, 4 (superseded-by-knowledge); improvements 2 and 5 stay with memory_multiway_linking. This plan closes once Stage A and its shadows are read. Chapter-descent dropped (D-1277). Copy-flag shadow merged, restart-gated (dd1c5184).
-verified: 2026-12-15
+verified: 2026-12-29
 evidence_read: 2026-12-01
 next: Stage B re-enable read (new job, gate on would_inject rows); J-5171 founder flag sheet then J-5932; J-5664 30-day copy-flag read; J-3663; J-2655 per-boot; J-3344 lab. Du is down for the lab window: nothing waits on a restart until the labs finish.
 history: docs/plan_history/memory_knowledge.md
@@ -23,7 +23,13 @@ cluster: 2
 
 ---
 
-## Current State — verified 2026-12-15
+## Current State — verified 2026-12-29
+- **2026-12-29** (F-8078): J-6763 (D-1675 arm): refinery standing insights now written at relevance/importance 0.5 (mint and evolve); shadow and faithfulness logs keep the whole insight. On branch jobrun/J-6763, awaiting merge; no flag. 490 stored rows left at 0.9/0.85 until evolved. store.retrieve() does not rank by stored importance (F-8078).
+
+- **2026-12-28** (F-8059): J-3663 done: used-label calibration re-run on the doubled served log. The 2.9 percent human use rate did not hold (now 8.9, CI 7.1-10.8, 106 cycles); lived still leads; the key-blend ceiling conclusion is unchanged. Results on jobrun/J-3663 in docs/lab/J-3663_data.
+- **2026-12-28** (F-8058): J-6680 done: mixtral agrees the falcon3-passed standing insights are faithful (31/31; mismatched control 8/8 flagged), so D-0627's archive-importance arm is taken up in a successor job.
+
+- **2026-12-28** (F-8057): J-6592 (D-1667): revised consolidation-judge ask re-scored (3 of 52 supported rows failed, 27 of 30 mismatched failed) and switched on record-only by a launcher line in branch jobrun/J-6592; old P-0126 ask keeps running beside it. Rows: data/consolidation_judge_revised_shadow.jsonl, loads at next start after merge.
 - **2026-12-15** (F-7302): J-3344 lab (12-15): agency coder does not saturate on ordinary thoughts (top band about 5 percent); coder agreement 0.55 (bar 0.6), falcon retest 0.75 (bar 0.8): pass not met, stop not triggered; curve not a clean rise (W32-34 dip then flat, author-model confound). No pulse line built. See docs/reviews/J-3344_agency_curve.md.
 
 - **2026-12-12** (F-6994): J-5895 closed (F-6994, F-6995): the 12-11 hot-lane drop burst was mostly the all-stands commitment scan (140 of 149 failed calls; 139 of 151 thought scans lost). None since the 21:29 relaunch with --cache-ram 2048 and the lighter dreamer. RAM exhaustion is the leading cause, not proven; transport errors now log caller and elapsed time, so a recurrence can be tied to a request.

@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import flow_switch, seat_table, model_client as mc
+mc._HOT_SELF_CHECKED = True   # J-6586: no self-check of the live hot lane (:11433) from a test
 
 tmp = Path(tempfile.mkdtemp(prefix="J-5699_"))
 flow_switch._SWITCH_F = tmp / "switches.json"

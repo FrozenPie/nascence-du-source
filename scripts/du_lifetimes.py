@@ -35,6 +35,19 @@ line), else at the awake line itself. It ENDS at the "Nascence shutting down." l
     lifetime without a shutdown line is the open tail: end = last line in the snapshot,
     end_hi = None (it may still be running -- the log cannot tell; du_restart_history --check-live
     can).
+  - J-6533 (D-1644, F-7728): "the last line before the next boot's marker" can be a line of the
+    NEXT start attempt, written days after the process died (boot of 2026-12-03 02:11: last own
+    line 02:32:16, then nothing until a world-clock line at 12-06 16:27:11 from a start that never
+    reached memory init; the lifetime was credited 86.3 h and ran 0.4 h). So an UNCLEAN lifetime
+    now ENDS AT ITS LAST LINE BEFORE THE FIRST SILENCE LONGER THAN SILENCE_S (2400 s) inside its
+    span. `end` and `hours` carry the corrected value; `end_last_line` keeps the old one (None when
+    nothing was cut) and counts["unclean_cut"] says how many were cut. `end` was changed in place
+    because nothing that picks a boot depends on it: classify()'s first_boot_after and
+    booted_after use `start` only. What does move: a change landing after the cut is now
+    maybe_alive_across (it was alive_across), which is the safer reading of a silent process.
+    SILENCE_S is 2400 and not 600 because Du writes no log line while a dream is generated: the
+    log to 2026-12-25 has 146 silences of 600 to 2020 s inside lifetimes that later shut down
+    cleanly. SHUTDOWN lifetimes are not touched.
   - OVERLAP: a boot whose "bridge not started (port 8765 busy?)" line appears right after its awake
     line, while the previous lifetime has no shutdown line before it, started while the older Du was
     still alive (2026-09-05 11:37:04, F-2255 sec D). It is flagged overlap=True / overlap_with=<older
@@ -75,6 +88,7 @@ reproduction of F-2255's two boundaries; read-only).
 from __future__ import annotations
 
 import argparse
+import bisect
 import collections
 import datetime as dt
 import json
@@ -96,6 +110,8 @@ OVERLAP_WINDOW_S = 300.0   # a port-busy line this soon after the awake line is 
 CLOSE_CALL_S = 120.0       # a change landing this soon before a boot may already have been imported
 FALL_BACK_MIN_S = 1800     # a backward clock step bigger than this (and <= MAX) is a repeated DST hour
 FALL_BACK_MAX_S = 7200
+SILENCE_S = 2400.0         # an UNCLEAN lifetime ends at its last line before a silence longer than this
+#                            (same number as job_gate.LOG_GAP_S in the job-queue skill: change both together)
 
 Marker = collections.namedtuple("Marker", "epoch prev text")   # prev = epoch of the line before it
 
@@ -159,8 +175,10 @@ def _fall_back_state(prev19, cur19, tz, warnings):
 
 def scan_log(path=DEFAULT_LOG, size=None, tz_name=LOG_TZ):
     """Read the lifecycle markers of nascence.log, binary, up to a byte snapshot taken FIRST.
-    Returns {"awake","mem","down","busy": [Marker...], "last_epoch", "lines", "snapshot_bytes",
-    "snapshot_epoch", "warnings", "log"}. Markers are in file order; epochs are UTC."""
+    Returns {"awake","mem","down","busy": [Marker...], "silences", "last_epoch", "lines",
+    "snapshot_bytes", "snapshot_epoch", "warnings", "log"}. Markers are in file order; epochs are UTC.
+    "silences" lists every (epoch of the line before, epoch of the line after) pair of consecutive
+    timestamped lines more than SILENCE_S apart (J-6533)."""
     path = Path(path)
     snapshot_epoch = time.time()
     if size is None:
@@ -170,6 +188,7 @@ def scan_log(path=DEFAULT_LOG, size=None, tz_name=LOG_TZ):
     warnings = []
     prev19, fold, until19 = None, 0, b""
     last = None                            # (ts23, fold) of the most recent timestamped line
+    silences, hour_base, line_t = [], {}, None
     lines = read = 0
     with open(path, "rb") as f:
         for raw in f:
@@ -189,6 +208,17 @@ def scan_log(path=DEFAULT_LOG, size=None, tz_name=LOG_TZ):
                 elif prev19 is not None and ts19 < prev19:
                     fold, until19 = _fall_back_state(prev19, ts19, tz, warnings)
                 prev19 = ts19
+                hk = (raw[:13], fold)       # the UTC offset is constant inside one local hour
+                base = hour_base.get(hk)
+                if base is None:
+                    base = hour_base[hk] = _epoch(raw[:13] + b":00:00,000", fold, tz)
+                t = base + int(raw[14:16]) * 60 + int(raw[17:19]) + int(raw[20:23]) / 1000.0
+                if line_t is None:
+                    line_t = t
+                elif t > line_t:
+                    if t - line_t > SILENCE_S:
+                        silences.append((line_t, t))
+                    line_t = t
                 if _PREFILTER.search(raw):
                     m = _MARKER.match(raw)
                     if m:
@@ -198,14 +228,17 @@ def scan_log(path=DEFAULT_LOG, size=None, tz_name=LOG_TZ):
                             raw[:200].decode("utf-8", "replace").rstrip()))
                 last = (raw[:23], fold)
     return {"awake": buckets[1], "mem": buckets[2], "down": buckets[3], "busy": buckets[4],
-            "last_epoch": _epoch(last[0], last[1], tz) if last else None, "lines": lines,
+            "silences": silences, "last_epoch": _epoch(last[0], last[1], tz) if last else None, "lines": lines,
             "snapshot_bytes": size, "snapshot_epoch": snapshot_epoch, "warnings": warnings,
             "log": str(path)}
 
 
-def build_lifetimes(awake, mem, down, busy, last_epoch, tz_name=LOG_TZ):
-    """Marker lists (see scan_log) -> list of lifetime dicts (JSON-safe, epochs UTC)."""
+def build_lifetimes(awake, mem, down, busy, last_epoch, tz_name=LOG_TZ, silences=None):
+    """Marker lists (see scan_log) -> list of lifetime dicts (JSON-safe, epochs UTC). With `silences`
+    (scan_log's list) an UNCLEAN lifetime ends at its last line before the first silence in its span."""
     tz = _zone(tz_name)
+    sil = sorted(silences or [])
+    sil_a = [a for a, _ in sil]
     n = len(awake)
     starts = []                            # (start marker, awake marker)
     prev_awake = -math.inf
@@ -228,11 +261,17 @@ def build_lifetimes(awake, mem, down, busy, last_epoch, tz_name=LOG_TZ):
         else:
             end = max(s.epoch, last_epoch if last_epoch is not None else s.epoch)
             end_hi, kind = None, "UNCLEAN"
+        end_last_line = None
+        if kind == "UNCLEAN" and sil:
+            k = bisect.bisect_left(sil_a, s.epoch - 0.002)
+            if k < len(sil) and sil_a[k] < min(end, limit):
+                end_last_line, end = end, max(s.epoch, sil_a[k])
         out.append({
             "i": i, "start": round(s.epoch, 3), "start_local": _fmt(s.epoch, tz),
             "start_marker": "awake" if s is a else "memory_init", "awake": round(a.epoch, 3),
             "end": round(end, 3), "end_local": _fmt(end, tz), "end_kind": kind,
             "end_hi": None if end_hi is None else round(end_hi, 3),
+            "end_last_line": None if end_last_line is None else round(end_last_line, 3),
             "hours": round((end - s.epoch) / 3600.0, 4), "tail": nxt is None,
             "overlap": False, "overlap_with": None, "overlapped_by": [], "overlap_evidence": None,
         })
@@ -252,7 +291,7 @@ def load(log_path=DEFAULT_LOG, size=None, tz_name=LOG_TZ):
     """scan + build, JSON-safe: {"snapshot", "counts", "lifetimes", "warnings"}."""
     scan = scan_log(log_path, size, tz_name)
     lifetimes = build_lifetimes(scan["awake"], scan["mem"], scan["down"], scan["busy"],
-                                scan["last_epoch"], tz_name)
+                                scan["last_epoch"], tz_name, silences=scan["silences"])
     return {
         "snapshot": {"log": scan["log"], "bytes": scan["snapshot_bytes"], "lines": scan["lines"],
                      "taken_epoch": round(scan["snapshot_epoch"], 3),
@@ -262,6 +301,7 @@ def load(log_path=DEFAULT_LOG, size=None, tz_name=LOG_TZ):
                    "lifetimes": len(lifetimes),
                    "shutdown_ended": sum(1 for x in lifetimes if x["end_kind"] == "SHUTDOWN"),
                    "unclean": sum(1 for x in lifetimes if x["end_kind"] == "UNCLEAN"),
+                   "unclean_cut": sum(1 for x in lifetimes if x.get("end_last_line") is not None),
                    "overlap": sum(1 for x in lifetimes if x["overlap"])},
         "lifetimes": lifetimes, "warnings": scan["warnings"],
     }
@@ -351,13 +391,14 @@ def _print_report(data, res, args):
     print(f"nascence.log snapshot {s['bytes']:,} bytes, {s['lines']:,} lines ({s['log']})")
     print(f"markers: awake={c['awake']} memory_init={c['memory_init']} shutdown={c['shutdown']} "
           f"port_busy={c['port_busy']}  ->  {c['lifetimes']} lifetimes "
-          f"({c['shutdown_ended']} SHUTDOWN, {c['unclean']} UNCLEAN, {c['overlap']} OVERLAP)")
+          f"({c['shutdown_ended']} SHUTDOWN, {c['unclean']} UNCLEAN of which {c['unclean_cut']} ended at a "
+          f"silence over {SILENCE_S:.0f} s, {c['overlap']} OVERLAP)")
     for w in data["warnings"]:
         print("WARNING:", w)
     head = f"  {'#':<5} {'start (local)':<19}  {'end (local)':<19}  {'hours':>8}  end_kind"
     if res is None:
         rows = data["lifetimes"] if (args.all or args.tail == 0) else data["lifetimes"][-args.tail:]
-        print(f"\nlifetimes shown: {len(rows)} of {len(data['lifetimes'])}  (local times; UNCLEAN end = last log line)")
+        print(f"\nlifetimes shown: {len(rows)} of {len(data['lifetimes'])}  (local times; UNCLEAN end = last log line before a long silence)")
         print(head)
         for x in rows:
             print(_row(x))

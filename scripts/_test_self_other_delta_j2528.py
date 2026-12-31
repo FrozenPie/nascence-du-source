@@ -156,7 +156,7 @@ j = src.find("_sod.observe_human_turn(")
 check(0 < i < j < i + 900 and "if _sod.SELF_OTHER_DELTA_SHADOW:" in src[i:j], "[6] hook right after apply_correction, flag-gated")
 importers = [p.relative_to(ROOT).as_posix() for d in ("core", "nodes") for p in (ROOT / d).rglob("*.py")
              if "self_other_delta" in p.read_text(encoding="utf-8", errors="ignore") and p.name != "self_other_delta.py"]
-check(importers == ["core/orchestrator.py"], f"[6] only the orchestrator references the module: {importers}")
+check(importers == ["core/guidance_learning.py", "core/orchestrator.py"], f"[6] only the two live hooks reference the module: {importers}")
 check(not [n for n in dir(sod) if any(w in n.lower() for w in ("prompt", "inject", "render", "block", "readout"))],
       "[6] nothing prompt-shaped exported")
 

@@ -242,6 +242,12 @@ def _log_history(row: dict) -> None:
     except Exception:
         pass
 
+# J-6763 (D-1675, D-0627 over-95-percent arm): a standing insight is written at ordinary importance
+# (core.memory.store.store_fragment's defaults), not 0.9 / 0.85. Minted and evolved rows alike; rows already
+# stored are not rewritten.
+INSIGHT_RELEVANCE = 0.5
+INSIGHT_IMPORTANCE = 0.5
+
 _FAITH_SYSTEM = (
     "You are a strict checker for a memory system. You are given a SHORT TEXT, written in the first person, "
     "and the numbered NOTES it was written from. Decide whether the TEXT is faithful to the NOTES: each main "
@@ -285,7 +291,7 @@ def _log_faithfulness(faith: dict, fragment_id, insight: str, rec: dict, live: b
     try:
         row = {"ts": rec["ts"], "fragment_id": fragment_id, "live": live, "mode": "log_only",
                "evolving": rec["evolving"], "prior_insight": rec["prior_insight"], "fidelity": rec["fidelity"],
-               "insight": insight[:300], **faith}
+               "insight": insight, **faith}
         _FAITH_LOG.parent.mkdir(parents=True, exist_ok=True)
         with open(_FAITH_LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -461,7 +467,7 @@ async def refine(call_json, base_urls) -> dict:
                    "fidelity_shown": fid_shown, "would_accept_shown": (fid_shown is not None and fid_shown >= FIDELITY_MIN),
                    "fidelity_shown_prior": fid_shown_prior, "members_shown": len(shown),
                    "faithful": (faith or {}).get("supported"),
-                   "insight": insight[:300],
+                   "insight": insight,
                    "member_ids": [r["fragment_id"] for r in rows][:40],
                    "prior_insight": (match[0] if match else None)}
             try:
@@ -510,15 +516,16 @@ async def refine(call_json, base_urls) -> dict:
                     if _has_hash_column(conn):
                         conn.execute(
                             "UPDATE memory_fragments SET content=?, embedding=?, timestamp=?, "
-                            "derived_from=?, content_hash=? WHERE fragment_id=?",
+                            "derived_from=?, relevance=?, importance=?, content_hash=? WHERE fragment_id=?",
                             (insight, _vec_to_blob(ivec) if ivec is not None else None,
-                             time.time(), json.dumps(lineage), _content_hash(insight), match[0]))
+                             time.time(), json.dumps(lineage), INSIGHT_RELEVANCE, INSIGHT_IMPORTANCE,
+                             _content_hash(insight), match[0]))
                     else:
                         conn.execute(
                             "UPDATE memory_fragments SET content=?, embedding=?, timestamp=?, "
-                            "derived_from=? WHERE fragment_id=?",
+                            "derived_from=?, relevance=?, importance=? WHERE fragment_id=?",
                             (insight, _vec_to_blob(ivec) if ivec is not None else None,
-                             time.time(), json.dumps(lineage), match[0]))
+                             time.time(), json.dumps(lineage), INSIGHT_RELEVANCE, INSIGHT_IMPORTANCE, match[0]))
                     parent_id = match[0]
                     stats["evolved"] += 1
                 else:
@@ -528,18 +535,20 @@ async def refine(call_json, base_urls) -> dict:
                         conn.execute(
                             "INSERT INTO memory_fragments (fragment_id, content, layer, relevance, "
                             "importance, timestamp, keywords, embedding, origin, derived_from, "
-                            "abstraction_level, content_hash) VALUES (?, ?, 'archive', 0.85, 0.9, ?, ?, ?, "
+                            "abstraction_level, content_hash) VALUES (?, ?, 'archive', ?, ?, ?, ?, ?, "
                             "'standing_insight', ?, 2, ?)",
-                            (parent_id, insight, time.time(), "standing insight self_model",
+                            (parent_id, insight, INSIGHT_RELEVANCE, INSIGHT_IMPORTANCE, time.time(),
+                             "standing insight self_model",
                              _vec_to_blob(ivec) if ivec is not None else None,
                              json.dumps(member_ids), _content_hash(insight)))
                     else:
                         conn.execute(
                             "INSERT INTO memory_fragments (fragment_id, content, layer, relevance, "
                             "importance, timestamp, keywords, embedding, origin, derived_from, "
-                            "abstraction_level) VALUES (?, ?, 'archive', 0.85, 0.9, ?, ?, ?, "
+                            "abstraction_level) VALUES (?, ?, 'archive', ?, ?, ?, ?, ?, "
                             "'standing_insight', ?, 2)",
-                            (parent_id, insight, time.time(), "standing insight self_model",
+                            (parent_id, insight, INSIGHT_RELEVANCE, INSIGHT_IMPORTANCE, time.time(),
+                             "standing insight self_model",
                              _vec_to_blob(ivec) if ivec is not None else None,
                              json.dumps(member_ids)))
                     stats["minted"] += 1
@@ -568,6 +577,12 @@ async def refine(call_json, base_urls) -> dict:
             from core import source_record as _srec
             _srec.fragment(parent_id, member_ids, writer="core.refinery.refine", source_kind="retelling",
                            confidence=_srec.SURE_GIVEN, text=insight)
+            if not match:   # J-6479: the raw INSERT of a minted insight skipped store_fragment's creation_facts row
+                try:
+                    from core import creation_facts as _cf
+                    _cf.stamp_fragment(parent_id)
+                except Exception:
+                    pass
             stats["cooled"] += len(member_ids)
             if faith:
                 _log_faithfulness(faith, parent_id, insight, rec, True)

@@ -68,6 +68,11 @@ def row(ts, P, awake_min, dark=False, fire=False, reason=None, energy=None, cycl
     return r
 
 with isolate(db="empty", also=[(ho, ["_STATE", "_LOG"]), (sp, ["_LOG_FILE"])]) as lab:
+    # J-6587 (F-7837): homeostasis hands its data dir to relational_select, whose shadow row the test fence refused.
+    # An absolute LOG_NAME wins the path join, so the row lands in the lab dir and no read path changes.
+    from core import relational_select as _rs
+    _rs.LOG_NAME = str(Path(lab) / "relational_select_shadow.jsonl")
+    _rs.STATE_NAME = str(Path(lab) / "relational_select_state.json")
     check("state, shadow log and sp log redirected into the lab dir",
           all(Path(p).is_relative_to(lab) for p in (ho._STATE, ho._LOG, sp._LOG_FILE)))
     try:

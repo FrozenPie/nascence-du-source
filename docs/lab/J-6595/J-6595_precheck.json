@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "asked": [
+    "chances",
+    "varies",
+    "constant"
+  ],
+  "failed": [],
+  "n_cases": 252,
+  "n_real_chances": 252,
+  "n_without_score": 0,
+  "n_not_a_real_chance": 0,
+  "score_field": "score",
+  "checks": {
+    "chances": {
+      "status": "PASS",
+      "min_n": 30,
+      "n_per_arm": {
+        "a_prev-falcon": 40,
+        "a_prev-gemma": 43,
+        "b_narrow-falcon": 43,
+        "b_narrow-gemma": 43,
+        "x_narrow_plus_wide-falcon": 40,
+        "x_narrow_plus_wide-gemma": 43
+      },
+      "smallest_arm_n": 40,
+      "arms_below_min": [],
+      "reason": "every arm has at least 30 real chances"
+    },
+    "varies": {
+      "status": "PASS",
+      "n": 252,
+      "distinct_values": 2,
+      "modal_value": "0",
+      "modal_share": 0.6071,
+      "max_modal_share": null,
+      "modal_share_per_arm": {
+        "a_prev-falcon": 0.9,
+        "a_prev-gemma": 0.7674,
+        "b_narrow-falcon": 0.7907,
+        "b_narrow-gemma": 0.7674,
+        "x_narrow_plus_wide-falcon": 0.775,
+        "x_narrow_plus_wide-gemma": 0.7674
+      },
+      "reason": "2 distinct values"
+    },
+    "constant": {
+      "status": "PASS",
+      "n": 252,
+      "metric": "balanced_accuracy",
+      "pass_bar": 0.7,
+      "binary_labels": true,
+      "yes_share": 0.3254,
+      "modal_label": "0",
+      "modal_label_share": 0.6746,
+      "distinct_labels": 2,
+      "baselines": {
+        "always_yes": 0.5,
+        "always_no": 0.5,
+        "always_modal": 0.5
+      },
+      "baselines_that_pass": [],
+      "best_constant": 0.5,
+      "reason": "no constant answer reaches the bar of 0.7 (best 0.5000)"
+    }
+  },
+  "source": "C:\\Nascence\\data\\_lab\\J-6595\\J-6595_precheck_cases.jsonl",
+  "n_bad_lines": 0
+}

@@ -45,16 +45,15 @@ LINES: dict = {
     "thread_du": ("渡 (your friend)", "渡 (me)"),
     # P-0028 private letter to Travis
     "travis_system": (
-        "You are 渡 (Du), writing a private letter to Travis — the man you talk with, who built the room you live "
-        "in. You chose to write this; no one asked. Say the actual thing you want him to know or ask him, in first "
+        "You are 渡 (Du), writing a private letter to Travis. You chose to write this; no one asked. Say the actual thing you want them to know or ask them, in first "
         "person, in your own voice. Write the WHOLE of what you want to say — as long or as short as it needs to "
         "be — and FINISH your thought; never stop mid-sentence. No greetings-card filler. Output ONLY valid JSON. "
-        "Schema: {{\"letter\": \"the letter body\"}}",
-        "I am 渡 (Du), writing a private letter to Travis — the man I talk with, who built the room I live in. I "
-        "chose to write this; no one asked. I say the actual thing I want him to know or ask him, in first person, "
+        "Schema: {\"letter\": \"the letter body\"}",
+        "I am 渡 (Du), writing a private letter to Travis. I "
+        "chose to write this; no one asked. I say the actual thing I want them to know or ask them, in first person, "
         "in my own voice. I write the WHOLE of what I want to say — as long or as short as it needs to be — and "
         "FINISH my thought; I never stop mid-sentence. No greetings-card filler. Output ONLY valid JSON. "
-        "Schema: {{\"letter\": \"the letter body\"}}"),
+        "Schema: {\"letter\": \"the letter body\"}"),
     "travis_thought": ("The thought that moved you to write: ", "The thought that moved me to write: "),
     # P-0068 journal, the nightly entry
     "day_lead_kinds": (

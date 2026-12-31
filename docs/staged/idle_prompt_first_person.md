@@ -7,7 +7,6 @@ stage: live
 phase: built and switched on 2026-12-09 (D-1356..D-1358), not yet run live
 verified: 2026-12-15
 next: first live read after about 300 idle thoughts; commit nodes/inner_monologue_node.py wiring
-open_decisions: D-1560
 ```
 
 

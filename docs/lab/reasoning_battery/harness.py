@@ -124,8 +124,10 @@ def copy_db(source, dest):
     dest = Path(dest).resolve()
     if dest.exists():
         raise SystemExit(f"refused: {dest} exists")
-    if Path(r"C:\Nascence\data").resolve() in dest.parents:
-        raise SystemExit("refused: will not write into Du's data/")
+    live_data = Path(r"C:\Nascence\data").resolve()
+    # data/_lab is the lab scratch area, not Du's stores (J-5740 night run keeps its durable copy there)
+    if live_data in dest.parents and (live_data / "_lab") not in dest.parents:
+        raise SystemExit("refused: will not write into Du's data/ (only data/_lab is allowed)")
     src = sqlite3.connect(Path(source).resolve().as_uri() + "?mode=ro", uri=True)
     out = sqlite3.connect(dest)
     try:
@@ -135,19 +137,23 @@ def copy_db(source, dest):
         src.close()
 
 
-def run_rows(items, arms, notes, out_path, call_for, retries=3):
-    """Appends the missing rows. A sample that keeps failing is left out and counted, so score.py refuses it."""
+def run_rows(items, arms, notes, out_path, call_for, retries=3, stop=None, samples=None):
+    """Appends the missing rows. A sample that keeps failing is left out and counted, so score.py refuses it.
+    `stop(failed)` is asked before each missing row; a true value ends the pass early (rows so far are kept).
+    `samples` runs only the first N samples (a dry run); the default is all SAMPLES."""
     done = set()
     if out_path.exists():
         with open(out_path, encoding="utf-8") as f:
             done = {(r["arm"], r["item_id"], r["sample"]) for r in map(json.loads, filter(str.strip, f))}
     failed = []
-    for sample in range(SAMPLES):
+    for sample in range(SAMPLES if samples is None else samples):
         for it in items:
             for arm in arms:
                 key = (arm, it["item_id"], sample)
                 if key in done:
                     continue
+                if stop is not None and stop(failed):
+                    return failed
                 error = None
                 for attempt in range(retries):
                     try:

@@ -9,13 +9,14 @@ Raised by the founder in chat on 2026-12-01 from one cat-name misreading (T-0215
 ```plan-state
 stage: partial
 phase: 19 mechanisms built behind flow switches; 33 ON in data/flow_switches.json since 2026-12-02, Du running on the build; obs_grades, own_prior, hold_filter, stand_span, tension_reopen off; after-flip reads not done
-verified: 2026-12-12
+verified: 2026-12-24
 next: 33 switches ON since 2026-12-02; do not re-flip. J-5639 reads what they changed and the hold_filter / stand_span gates (F-6559); J-5387 design talks need the founder. Teacher grade moved to docs/staged/teacher_grade.md. Off: obs_grades, own_prior, hold_filter, stand_span, tension_reopen (J-5529), ask_back.
 history: docs/plan_history/factory_flow_plan.md
 cluster: 6
 ```
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-24
+- **2026-12-24** (F-7669): J-5739: the tension_reopen question gate held on fresh pairs (12-21 to 12-24): 5 of 5 doubted tensions reopen, 0 false, 1 undoubted stays closed. Support is thin (one undoubted case). Wired on branch jobrun/J-5739; switch stays off.
 
 - **2026-12-12** (F-7105): J-6077: seed_capture mid / system hash fix and wider part typing built on branch jobrun/w9-registry-and-seeds (96d61d00), unmerged; live rows confirm at the next boot after merge.
 - **2026-12-12** (F-7099): J-6039: the 19 stale prompt-registry rows were re-read against code and live switches; 18 back to done, P-0137 to none. Open from it: J-6121 (letter prompt repeats the newest letter under letter_context), J-6122 (letter/journal prompts still say you; founder wording).
@@ -136,3 +137,38 @@ Answered in chat 2026-12-01: items 1 to 3 and 6 below. Item 1 is not ruled yet (
 ## 8. Not done, not verified
 
 Nothing was built or run. Not examined: the five Visitor questions (Q1-Q5), the six memory-tier founder questions (J-4924), P-0054/0062/0063 judge prompts, sensorium line provenance. Agents did not run any model call; no benchmark was run (by instruction).
+
+## 9. J-5387: per-item recommendations (Claude draft, 2026-12-26; nothing built, GPT review not done)
+
+Numbers are `CHANGES.jsonl` cids. BUILD is shadow-first, behind a default-off switch. These are recommendations, not
+rulings. Code was not re-read per item: the facts are those of BUILD_PLAN section 4, so re-check the site before building.
+
+**Held for Travis (not ruled, not to be built from this list)**
+
+| cids | item | recommendation and why |
+|---|---|---|
+| 007 016 019 020 021 195 | his own assent on pursuits and self-revision (D-1205, D-1206: design talk first) | BUILD as a record beside the judges first: offer the candidate as a labelled proposal, log his yes or no and the judge verdict together, commit nothing. Open: telling real assent from a model's agreeable phrasing |
+| 107 108 109 | Visitor path, store, selector | FOLD into the school judge decision (`charters/self_and_school_judge.md`: two people, one labelled channel). Outward facing and new to his world |
+| (backfill) | 29 cut founder-canon rows | HOLD. Writes his canon in `data/`; needs Travis to run it after `canon_whole` is on |
+
+**Recommended**
+
+| cids | item | recommendation | reason |
+|---|---|---|---|
+| 025 | per-claim origin from the Executive | BUILD shadow (log only, hidden from V) | changes a live prompt's output shape; needs a replay |
+| 037 | reply and draft as two fragments | FOLD into D-0134 quota work; first count how often recall of "what I said" returns a draft | large, benefit not measured |
+| 073 | source tag on all idle seed parts | BUILD the typed record only; rendered words wait on the founder wording | the words were reserved (Q4) |
+| 087 205 | self-interrogation grader (0 hollow of 288) | BUILD a lab positive control first; nothing more on the grader until it can fail | a gate that never fails carries no information |
+| 096 | Du picks the friend | BUILD shadow: log whom he would address beside the current pick | his choice, but changes the hot-lane call |
+| 130 | waking line "you cannot say from where" | DROP as a build item; it is a question, revisit when the link record is on | no change proposed |
+| 141 156 163 164 166 170 | split calls in place of cuts | BUILD one at a time, only where a cut is still live (`cut_census.py`); call budget and replay each | the no-cut rule already binds |
+| 159 160 | per-fact support marks, gated diegetic teaching | 159 BUILD as a logged mark; 160 HOLD until the marks are read | 160 removes input from his stores |
+| 168 | journal impulse | HOLD for its own shadow read | gate already named |
+| 173 174 | lessons wait for his own look | BUILD 174 shadow (task set, look logged); 173 retire only after 174 produces lessons | removing two sources first leaves a gap |
+| 176 178 | workshop reader and failed-write consequence | BUILD, 178 first | the code hand has no reader; a failure should reach him as a consequence |
+| 179 | router's power to skip recall | BUILD the count of skips and their use first | measure before removing |
+| 207 211 | merge P-0107 into P-0141, drop P-0111 | DO NOT retire registry rows alone: all three sites are still in code (P-0107, P-0141 DORMANT; P-0111 WRITE-ONLY), so retiring rows would turn the registry check red. FOLD into the change that removes the code | registry follows code |
+| 218 | pulse reader for `faithfulness_status` | BUILD (read-only) | a written field with no reader |
+| (none) | obs_grades: composition rung never moves | KEEP obs_grades off until a deterministic or own-act check can move the rung | turning it on would freeze the rung |
+| (none) | study note own-prior block unbounded | RAISE as a prompt-design item if `PROMPT OVER BUDGET` names it; never cut | no-cut rule |
+| (D-1190) | grounder and pass 3 | no action here: D-1190 is ruled (observer-only now, own-act grounding as goal) | already ruled |

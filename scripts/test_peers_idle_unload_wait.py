@@ -80,6 +80,7 @@ def main():
     real_mono = _t.monotonic
     try:
         with isolate(also=[(peers, ["_CORR_DIR", "_PEER_LETTER_QUALITY_LOG"])], db="empty"):
+            peers._DEGENERATE_MAX_RETRIES = 2       # J-6678 (D-1673): default is 0; the kept retry code is tested at 2
             peers._IDLE_UNLOAD_HUB_IS_LAZY = True    # J-5253: production default is False (hub resident); tests cover the lazy path
             peers.compose_letter = fake_compose
             peers._retry_sleep = fake_sleep

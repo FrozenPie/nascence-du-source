@@ -208,8 +208,9 @@ def _row_field(row, key, default=None):
 def _sync_and_fill(index: KeywordIndex, seen: set, pool_rows, connect) -> dict:
     """Bring the index's active set in line with this call's pool and index up to INDEX_FETCH_CAP new rows."""
     t0 = time.perf_counter()
-    by_id = {}
-    for r in pool_rows:
+    view = getattr(pool_rows, "by_fid_view", None)   # J-6447: IndexPool builds a row only on lookup
+    by_id = view() if view is not None else {}
+    for r in (pool_rows if view is None else ()):
         try:
             by_id[_row_fid(r)] = r
         except Exception:

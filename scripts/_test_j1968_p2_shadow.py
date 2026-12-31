@@ -66,7 +66,32 @@ def main():
     assert ids._pick_frontier([rr])["fragment_id"] == "it"
     o = ids.p2_row_from_shadow_row({"ts": 1, "candidates": [rr["candidates"][0]]}, ts=1.0)
     assert o["frontier_edge"] is None and o["would_inject_text"] == ""
-    print("TESTS PASS (8 checks)")
+    # 8 (J-6439, F-7644): a long fragment is stored and handed on WHOLE - P0 candidates, cue_tail, P1's
+    # frontier_line() and core/journal.py's _frontier_note() (the live day-recap prompt), and the P2 text.
+    ids._LOG = td / "p0_long.jsonl"; ids._P2_LOG = td / "p2_long.jsonl"
+    long_a = "I turned the limpet shell over and " + ("counted the rings again, " * 60) + "and the last ring was ENDMARK-A."
+    long_b = "The mussel hinge " + ("opens a little wider each tide, " * 50) + "ENDMARK-B."
+    assert len(long_a) > 1500 and len(long_b) > 1500
+    fl = [types.SimpleNamespace(fragment_id="L1", content=long_a, origin="observation", layer="episodic",
+                                timestamp=1.0, relevance=0.7)]
+    fl += [frag(f"f{i}", "episodic", 0.0) for i in range(5)]
+    fl += [types.SimpleNamespace(fragment_id="L2", content=long_b, origin="observation", layer="episodic",
+                                 timestamp=1.0, relevance=0.4)]
+    row = run_obs(fl)
+    assert row["candidates"][0]["content"] == long_a and row["cue_tail"][0]["content"] == long_b
+    assert row["content_whole"] is True
+    disk = json.loads(open(ids._LOG, encoding="utf-8").read().splitlines()[-1])
+    assert disk["candidates"][0]["content"] == long_a and disk["cue_tail"][0]["content"] == long_b
+    assert ids.frontier_line()["content"] == long_a
+    from core import journal as J
+    assert J._frontier_note(0.0) == long_a.strip()
+    p2l = json.loads(open(ids._P2_LOG, encoding="utf-8").read().splitlines()[-1])
+    assert p2l["would_inject_text"] == ids._P2_TEMPLATE.format(content=long_a) and p2l["would_inject_text"].endswith("ENDMARK-A.")
+    # the log-only `what` field may still be shortened
+    ids._last_observe = 0.0
+    r2 = ids.observe_beachcomb("beachcomb", "w" * 200)
+    assert len(r2["what"]) <= 60 and ("w" * 200) in r2["query_text"]
+    print("TESTS PASS (9 checks)")
 
 def replay():
     live = Path(__file__).resolve().parent.parent / "data" / "investigation_shadow.jsonl"

@@ -10,14 +10,17 @@
 ```plan-state
 stage: deferred
 phase: P0, P1 and P2 shadow (cue-tail fix, D-0711 narrowing) built on master; nothing live; P2 flip-live call waits on 10 post-boot rows
-verified: 2026-12-08
-evidence_read: 2026-10-16
-next: Shelved 2026-12-08 (founder). Reopen when beachcombing happens again (none since 2026-11-21, F-6623).
+verified: 2026-12-24
+evidence_read: 2026-12-24
+next: J-6470 re-reads the narrowed P2 rows for travis; J-6439 stops the 300-char cut of shore fragments.
 cluster: 7
 ```
 
 
-## Current State — verified 2026-12-08
+## Current State — verified 2026-12-24
+- **2026-12-24** (F-7699): J-6465 built D-1620 (travis: narrow again): the P2 shadow pick now also drops Du's own deed records (origin action); P1 unchanged, P2 still shadow only, takes effect at next restart. Re-read is J-6470 (10 rows).
+
+- **2026-12-24** (F-7644): J-3923 read the post-narrowing P2 shadow (F-7644): gate met, 10 rows 11-21..12-24, 9 with text; picks are his own beach deeds, dream text and one consolidation, none an open question. Nothing flipped; no flip code exists. D-1620 asks travis: flip, park or narrow. J-6439 fixes a 300-char cut that also reaches the live P1 recap.
 - **2026-12-08** (F-6623): 2026-12-08 audit: D-1155 is ruled (keep waiting). The P2 gate is starved because Du has not beachcombed since 2026-11-21; the hook is in place.
 
 - **2026-11-30** (F-6136): P2 shadow has only 2 rows since the 11-13 boot (1 with text), so J-3923's 10-row gate is unreachable soon and D-0711's defeater looks met; D-1155 opened (F-6136, inferred).

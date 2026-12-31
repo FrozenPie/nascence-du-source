@@ -62,7 +62,8 @@ try:
         judge_panel.JUDGE_1, judge_panel.JUDGE_2 = "http://127.0.0.1:11442", "http://127.0.0.1:11440"
         outp = Path(td) / "panel.json"
         res, _ = asyncio.run(aud.run_items([item, u], outp, aud.SYSMSG, "http://127.0.0.1:11439"))
-        assert set(res) == {"1", "2"} and res["1"]["how"] == "tiebreak" and res["1"]["v1"] is True
+        # D-1530 (J-6216): a split with an unreferenced tiebreak seat gives no verdict
+        assert set(res) == {"1", "2"} and res["1"]["how"] == "split_no_tiebreak" and res["1"]["v1"] is True
         n1 = len(calls)
         res2, _ = asyncio.run(aud.run_items([item, u], outp, aud.SYSMSG, "http://127.0.0.1:11439"))
         assert len(calls) == n1, "resume must skip finished ids"

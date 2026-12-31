@@ -313,7 +313,7 @@ try:
           and pe._SHADOW == ROOT / "data" / "logs" / "shadow_integrity.jsonl",
           "_STATE / _RAW / _SHADOW keep their names and defaults (scripts/*_invitro.py and du_pulse read them)")
     _p = inspect.signature(pe.observe).parameters
-    check(list(_p) == ["domain", "predicted", "measured", "event"] and _p["event"].default == "",
+    check(list(_p) == ["domain", "predicted", "measured", "event", "gap_threshold"] and _p["gap_threshold"].default is None and _p["event"].default == "",
           f"observe()'s signature is unchanged: {inspect.signature(pe.observe)}")
     check(pe.FEED_LEDGER is True and pe.GAP_THRESHOLD == 0.40 and pe.REC_WINDOW_S == 14 * 86400,
           "FEED_LEDGER / GAP_THRESHOLD / REC_WINDOW_S unchanged (True / 0.40 / 14 days)")
@@ -564,7 +564,7 @@ try:
     s0, h0, r0 = _snap(st), _snap(sh), _snap(rw)
     CALLS.clear()
     comp._BELIEFS_FILE = TMP / "beliefs_control.json"
-    pe.observe = ref.observe
+    pe.observe = lambda *a, gap_threshold=None, **k: ref.observe(*a, **k)   # pre-fix observe() predates gap_threshold
     try:
         for _ in range(4):
             comp.record_drill_accuracy("fieldcraft", 0.0)

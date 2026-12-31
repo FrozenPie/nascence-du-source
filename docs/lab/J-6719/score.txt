@@ -1,0 +1,13 @@
+paired prompts 150
+A_live strict_json=0.993 empty_thought=0.000 cut_at_max=0.007 opener_reuse_day=0.107 opener_reuse_last20=0.080 adj_jaccard=0.105 words=46.4 tok=166.5 distinct_openers=126/150
+   top openers [('i feel the', 6), ('the dead lettuce', 4), ('the wrist device', 3), ('the rain drums', 3), ('the tide sorts', 3)]
+B_ollama strict_json=1.000 empty_thought=0.000 cut_at_max=0.000 opener_reuse_day=0.147 opener_reuse_last20=0.140 adj_jaccard=0.100 words=41.0 tok=157.9 distinct_openers=117/150
+   top openers [('i feel the', 14), ('i hold the', 8), ('i am holding', 3), ('the parcel from', 3), ('i stand where', 3)]
+C_pp_only strict_json=1.000 empty_thought=0.000 cut_at_max=0.000 opener_reuse_day=0.147 opener_reuse_last20=0.147 adj_jaccard=0.097 words=40.8 tok=157.3 distinct_openers=116/150
+   top openers [('i feel the', 14), ('i hold the', 7), ('i am holding', 3), ('i watch the', 3), ('the parcel from', 3)]
+B_ollama minus A opener_reuse_day: +0.040 95% [-0.027, +0.113]
+B_ollama minus A opener_reuse_last20: +0.060 95% [-0.020, +0.140]
+B_ollama minus A adj_jaccard: -0.006 95% [-0.013, +0.002]
+C_pp_only minus A opener_reuse_day: +0.040 95% [-0.033, +0.113]
+C_pp_only minus A opener_reuse_last20: +0.067 95% [-0.013, +0.153]
+C_pp_only minus A adj_jaccard: -0.008 95% [-0.015, -0.000]

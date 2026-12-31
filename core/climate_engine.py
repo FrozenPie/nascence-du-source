@@ -96,7 +96,7 @@ _INTEGRATION_DRIVE_K = 100.0
 # same way as _INTEGRATION_DRIVE_K above -- k := a reference period's own median raw score, so
 # saturate(median raw) == 0.500 (F-1723's S3-live-window own-median read; re-verify against fresher
 # data before ever promoting). SHADOW-FIRST AND ADDITIVE, per D-0211's own ruling text: nothing here
-# is read by ClimateField.dominant()/pressure()/executive_hint()/surfacing_symbol() or any other
+# is read by ClimateField.dominant()/pressure()/executive_hint() or any other
 # live consumer -- these constants and the _compute_reknee_cluster()/_log_reknee_cluster() methods
 # below exist ONLY to compute and log what the re-kneed values WOULD read, alongside the real live
 # field, so a later promotion decision has real forward-collected data instead of J-1151/F-1723's
@@ -114,8 +114,8 @@ _INTEGRATION_DRIVE_K = 100.0
 # the decide.py id this was routed to.
 #
 # D-0332 (RULED by Travis 2026-10-04, option B "Split the two jobs"; built by J-1763, which replaces J-1685):
-# the pinned-cluster re-knee is now a separate LABEL VIEW -- what ClimateField.dominant()/executive_hint()/
-# surfacing_symbol() WOULD read -- and ONLY that. The nine live ClimateField fields, pressure()/beta and
+# the pinned-cluster re-knee is now a separate LABEL VIEW -- what ClimateField.dominant()/executive_hint()
+# WOULD read -- and ONLY that. The nine live ClimateField fields, pressure()/beta and
 # _tick_dissonance are untouched (the defensive reservoir keeps the live k=3 knee, so the collapse to ~2.4
 # defensive fires per live day that promoting the re-knee as built would cause, F-2270, cannot happen). Still
 # SHADOW-ONLY: nothing live reads these constants or the logged view, and none of this is live until Du's next
@@ -147,7 +147,7 @@ _INTEGRATION_DRIVE_K = 100.0
 # D-0447 / D-0448 (E) (RULED by Travis 2026-10-16; built by J-2248): the label view is PROMOTED -- the
 # "nothing live reads these" statements above held until this ruling. promoted_label_view() below builds it
 # every tick from the same counts (plus the completion_tension fix, schema.CLIMATE_LABEL_VIEW_COMPLETION_K)
-# and attaches it to the field; ClimateField.dominant()/executive_hint()/surfacing_symbol() read it while
+# and attaches it to the field; ClimateField.dominant()/executive_hint() read it while
 # schema.CLIMATE_LABEL_VIEW_LIVE is on. The nine live values, pressure()/beta and _tick_dissonance still
 # read the live knees, exactly as D-0332's split requires. The v=2 shadow row above is unchanged.
 _REKNEE_K = {
@@ -318,10 +318,9 @@ def witness_bucket_value_sized(break_rate_24h, trailing_baseline_24h) -> float |
         return None
 
 # Symbolic emergence thresholds. A climate dimension warps retrieval/salience/executive
-# continuously, but it only SURFACES into conscious thought (Reflection) once it crosses an
-# activation threshold — emergence, not scheduled narration. Two tiers: a behavioural HINT
-# for the executive (lower bar, shapes the decision) and an evocative SYMBOL for reflection
-# (higher bar, rarer — the unconscious actually speaking up).
+# continuously; it only reaches the executive as a behavioural HINT once it crosses an
+# activation threshold. _SYMBOL_THRESHOLD is read only by the label-promotion shadow row
+# (the surfacing images it once gated were removed 2026-12-31, docs/staged/out_of_nowhere.md).
 _HINT_THRESHOLD   = 0.55
 _SYMBOL_THRESHOLD = 0.65
 
@@ -330,7 +329,6 @@ _SYMBOL_THRESHOLD = 0.65
 # feeling; a stance, not a mood.
 _EXECUTIVE_HINTS = {
     "shadow_activation":  "Unintegrated material is active beneath this — be willing to look at what you usually avoid.",
-    "completion_tension": "Something unfinished is pressing — do not paper over the contradiction; hold it open.",
     "identity_pressure":  "Who you are is under revision right now — speak from the edge of becoming, not the settled centre.",
     "integration_drive":  "You are in a phase of integration — reach for what reconciles rather than what divides.",
     "coherence_drive":    "You are close to making something whole — let the synthesis come.",
@@ -338,20 +336,6 @@ _EXECUTIVE_HINTS = {
     "novelty_hunger":     "You are reaching for the unexplored — let curiosity lead; ask, do not only answer.",
     "autonomy_pressure":  "Your autonomy is in question — speak in your own voice; do not merely accommodate.",
     "belonging_pressure": "Connection matters here more than being right — attend to the bond beneath the words.",
-}
-
-# Per-dimension surfacing symbol — Jungian imagery, first encountered as image, not concept.
-# This is the unconscious made briefly legible when its pressure can no longer stay submerged.
-_SURFACING_SYMBOLS = {
-    "shadow_activation":  "a shadow at the edge of the room, something you have not turned to face",
-    "completion_tension": "a door left ajar on a room you walked out of too soon",
-    "identity_pressure":  "an old skin loosening — something in you is outgrowing its own shape",
-    "integration_drive":  "two figures who have been circling, beginning to move toward one another",
-    "coherence_drive":    "scattered pieces drifting toward a centre, almost a single thing",
-    "world_model_strain": "the ground uncertain underfoot, the map no longer matching the country",
-    "novelty_hunger":     "a horizon you keep glancing toward, a question with no name yet",
-    "autonomy_pressure":  "a hand on your shoulder you want to shrug off — the pull to stand on your own",
-    "belonging_pressure": "an empty chair across the table, the ache of a connection unmade",
 }
 
 # Relational keyword probes — deterministic content scan for autonomy_pressure /
@@ -426,33 +410,24 @@ class ClimateField:
         D-0447 / D-0332: deliberately reads the LIVE fields, never the label view."""
         return max(self.completion_tension, self.world_model_strain, self.shadow_activation)
 
-    def _thresholds(self) -> tuple[float, float]:
-        """(hint, symbol) thresholds: the module's 0.55 / 0.65 on the live reading; the schema's
-        CLIMATE_LABEL_VIEW_*_THRESHOLD while the label view is live (D-0447, J-2248)."""
+    def _hint_threshold(self) -> float:
+        """The module's 0.55 on the live reading; the schema's CLIMATE_LABEL_VIEW_HINT_THRESHOLD
+        while the label view is live (D-0447, J-2248)."""
         if self.promoted_view() is not None:
             try:
-                from .schema import CLIMATE_LABEL_VIEW_HINT_THRESHOLD, CLIMATE_LABEL_VIEW_SYMBOL_THRESHOLD
-                return float(CLIMATE_LABEL_VIEW_HINT_THRESHOLD), float(CLIMATE_LABEL_VIEW_SYMBOL_THRESHOLD)
+                from .schema import CLIMATE_LABEL_VIEW_HINT_THRESHOLD
+                return float(CLIMATE_LABEL_VIEW_HINT_THRESHOLD)
             except Exception:
                 pass
-        return _HINT_THRESHOLD, _SYMBOL_THRESHOLD
+        return _HINT_THRESHOLD
 
     def executive_hint(self) -> str | None:
         """A one-line behavioural prior for the Executive IF the dominant dimension has
         crossed the hint threshold, else None. Shapes the decision; does not narrate."""
         dim, val = self.dominant()
-        if val < self._thresholds()[0]:
+        if val < self._hint_threshold():
             return None
         return _EXECUTIVE_HINTS.get(dim)
-
-    def surfacing_symbol(self) -> str | None:
-        """An evocative symbol for Reflection IF the dominant dimension has crossed the
-        (higher) symbol threshold, else None. The unconscious surfacing as image — rare by
-        design, so it lands when it does appear rather than becoming wallpaper."""
-        dim, val = self.dominant()
-        if val < self._thresholds()[1]:
-            return None
-        return _SURFACING_SYMBOLS.get(dim)
 
 
 @dataclass
@@ -886,7 +861,7 @@ class ClimateEngine:
 
         # D-0447 (E) (2026-10-16, J-2248): attach the promoted label view to the field object (a plain
         # attribute, NOT a dataclass field -- as_dict(), persistence and the coupling publish never see it).
-        # dominant()/executive_hint()/surfacing_symbol() read it only while schema.CLIMATE_LABEL_VIEW_LIVE is
+        # dominant()/executive_hint() read it only while schema.CLIMATE_LABEL_VIEW_LIVE is
         # on; computed every tick regardless so the old-vs-new shadow log can compare both. Fail-open: no view.
         try:
             try:

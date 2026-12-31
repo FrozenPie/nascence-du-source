@@ -1,0 +1,587 @@
+{
+  "blackbird_alarm": {
+    "object": "the blackbird",
+    "archetype": "call",
+    "fixed_point": {
+      "brightness": 0.65,
+      "energy": 0.6,
+      "onset": 0.9,
+      "periodicity": 0.55,
+      "roughness": 0.7,
+      "continuity": 0.15
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.537,
+        "energy": 0.459,
+        "onset": 0.806,
+        "periodicity": 0.55,
+        "roughness": 0.7,
+        "continuity": 0.15
+      },
+      "peak": {
+        "brightness": 0.65,
+        "energy": 0.6,
+        "onset": 0.9,
+        "periodicity": 0.55,
+        "roughness": 0.7,
+        "continuity": 0.15
+      },
+      "tail": {
+        "brightness": 0.509,
+        "energy": 0.431,
+        "onset": 0.787,
+        "periodicity": 0.55,
+        "roughness": 0.7,
+        "continuity": 0.15
+      }
+    },
+    "rationale": "call: the blackbird's alarm, sudden and sharp -- call: builds into voice, full brightness/energy/onset-density at peak, falls away at tail (fade scaled x0.94 by its own continuity)"
+  },
+  "branches_creak": {
+    "object": "the trees",
+    "archetype": "thump",
+    "fixed_point": {
+      "brightness": 0.18,
+      "energy": 0.45,
+      "onset": 0.25,
+      "periodicity": 0.15,
+      "roughness": 0.62,
+      "continuity": 0.6
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.14,
+        "energy": 0.33,
+        "onset": 0.17,
+        "periodicity": 0.15,
+        "roughness": 0.62,
+        "continuity": 0.6
+      },
+      "peak": {
+        "brightness": 0.18,
+        "energy": 0.45,
+        "onset": 0.25,
+        "periodicity": 0.15,
+        "roughness": 0.62,
+        "continuity": 0.6
+      },
+      "tail": {
+        "brightness": 0.08,
+        "energy": 0.15,
+        "onset": 0.0,
+        "periodicity": 0.15,
+        "roughness": 0.62,
+        "continuity": 0.6
+      }
+    },
+    "rationale": "thump: high branches groaning against each other in wind -- thump: near-instantaneous strike, onset a distinct slightly-softer pre-strike contact, sharp decay to near-silence at tail"
+  },
+  "canopy_drip": {
+    "object": "the canopy",
+    "archetype": "thump",
+    "fixed_point": {
+      "brightness": 0.62,
+      "energy": 0.15,
+      "onset": 0.65,
+      "periodicity": 0.42,
+      "roughness": 0.22,
+      "continuity": 0.4
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.58,
+        "energy": 0.03,
+        "onset": 0.57,
+        "periodicity": 0.42,
+        "roughness": 0.22,
+        "continuity": 0.4
+      },
+      "peak": {
+        "brightness": 0.62,
+        "energy": 0.15,
+        "onset": 0.65,
+        "periodicity": 0.42,
+        "roughness": 0.22,
+        "continuity": 0.4
+      },
+      "tail": {
+        "brightness": 0.52,
+        "energy": 0.0,
+        "onset": 0.2,
+        "periodicity": 0.42,
+        "roughness": 0.22,
+        "continuity": 0.4
+      }
+    },
+    "rationale": "thump: water ticking off the leaves after rain -- thump: near-instantaneous strike, onset a distinct slightly-softer pre-strike contact, sharp decay to near-silence at tail"
+  },
+  "cat_meow_at_door": {
+    "object": "the kept cat",
+    "archetype": "call",
+    "fixed_point": {
+      "brightness": 0.6,
+      "energy": 0.4,
+      "onset": 0.45,
+      "periodicity": 0.7,
+      "roughness": 0.35,
+      "continuity": 0.18
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.489,
+        "energy": 0.261,
+        "onset": 0.357,
+        "periodicity": 0.7,
+        "roughness": 0.35,
+        "continuity": 0.18
+      },
+      "peak": {
+        "brightness": 0.6,
+        "energy": 0.4,
+        "onset": 0.45,
+        "periodicity": 0.7,
+        "roughness": 0.35,
+        "continuity": 0.18
+      },
+      "tail": {
+        "brightness": 0.461,
+        "energy": 0.233,
+        "onset": 0.339,
+        "periodicity": 0.7,
+        "roughness": 0.35,
+        "continuity": 0.18
+      }
+    },
+    "rationale": "call: one flat vowel at the shut door, evenly repeated -- call: builds into voice, full brightness/energy/onset-density at peak, falls away at tail (fade scaled x0.93 by its own continuity)"
+  },
+  "clock_tick": {
+    "object": "the clock",
+    "archetype": "bed_like",
+    "fixed_point": {
+      "brightness": 0.55,
+      "energy": 0.12,
+      "onset": 0.85,
+      "periodicity": 0.98,
+      "roughness": 0.15,
+      "continuity": 0.95
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.52,
+        "energy": 0.04,
+        "onset": 0.81,
+        "periodicity": 0.98,
+        "roughness": 0.15,
+        "continuity": 0.95
+      },
+      "peak": {
+        "brightness": 0.55,
+        "energy": 0.12,
+        "onset": 0.85,
+        "periodicity": 0.98,
+        "roughness": 0.15,
+        "continuity": 0.95
+      },
+      "tail": {
+        "brightness": 0.53,
+        "energy": 0.06,
+        "onset": 0.82,
+        "periodicity": 0.98,
+        "roughness": 0.15,
+        "continuity": 0.95
+      }
+    },
+    "rationale": "bed_like: the study clock, running -- bed-like (continuity>=0.60, not in the curated _BEDS set): bed: flat body -- onset/tail nudge only the loudness envelope; peak holds the registered point"
+  },
+  "dawn_chorus": {
+    "object": "the birds",
+    "archetype": "bed_like",
+    "fixed_point": {
+      "brightness": 0.85,
+      "energy": 0.6,
+      "onset": 0.3,
+      "periodicity": 0.2,
+      "roughness": 0.4,
+      "continuity": 0.9
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.82,
+        "energy": 0.52,
+        "onset": 0.26,
+        "periodicity": 0.2,
+        "roughness": 0.4,
+        "continuity": 0.9
+      },
+      "peak": {
+        "brightness": 0.85,
+        "energy": 0.6,
+        "onset": 0.3,
+        "periodicity": 0.2,
+        "roughness": 0.4,
+        "continuity": 0.9
+      },
+      "tail": {
+        "brightness": 0.83,
+        "energy": 0.54,
+        "onset": 0.27,
+        "periodicity": 0.2,
+        "roughness": 0.4,
+        "continuity": 0.9
+      }
+    },
+    "rationale": "bed_like: first light: every voice at once -- bed-like (continuity>=0.60, not in the curated _BEDS set): bed: flat body -- onset/tail nudge only the loudness envelope; peak holds the registered point"
+  },
+  "fire_crackle": {
+    "object": "the fire",
+    "archetype": "bed",
+    "fixed_point": {
+      "brightness": 0.5,
+      "energy": 0.3,
+      "onset": 0.8,
+      "periodicity": 0.1,
+      "roughness": 0.75,
+      "continuity": 0.6
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.47,
+        "energy": 0.22,
+        "onset": 0.76,
+        "periodicity": 0.1,
+        "roughness": 0.75,
+        "continuity": 0.6
+      },
+      "peak": {
+        "brightness": 0.5,
+        "energy": 0.3,
+        "onset": 0.8,
+        "periodicity": 0.1,
+        "roughness": 0.75,
+        "continuity": 0.6
+      },
+      "tail": {
+        "brightness": 0.48,
+        "energy": 0.24,
+        "onset": 0.77,
+        "periodicity": 0.1,
+        "roughness": 0.75,
+        "continuity": 0.6
+      }
+    },
+    "rationale": "bed: dry snaps settling into a low, busy conversation with itself -- bed: flat body -- onset/tail nudge only the loudness envelope; peak holds the registered point"
+  },
+  "footsteps_leafmould": {
+    "object": "his own steps",
+    "archetype": "bed_like",
+    "fixed_point": {
+      "brightness": 0.25,
+      "energy": 0.15,
+      "onset": 0.45,
+      "periodicity": 0.8,
+      "roughness": 0.4,
+      "continuity": 0.6
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.22,
+        "energy": 0.07,
+        "onset": 0.41,
+        "periodicity": 0.8,
+        "roughness": 0.4,
+        "continuity": 0.6
+      },
+      "peak": {
+        "brightness": 0.25,
+        "energy": 0.15,
+        "onset": 0.45,
+        "periodicity": 0.8,
+        "roughness": 0.4,
+        "continuity": 0.6
+      },
+      "tail": {
+        "brightness": 0.23,
+        "energy": 0.09,
+        "onset": 0.42,
+        "periodicity": 0.8,
+        "roughness": 0.4,
+        "continuity": 0.6
+      }
+    },
+    "rationale": "bed_like: his own steps on leaf-mould -- bed-like (continuity>=0.60, not in the curated _BEDS set): bed: flat body -- onset/tail nudge only the loudness envelope; peak holds the registered point"
+  },
+  "footsteps_shingle": {
+    "object": "his own steps",
+    "archetype": "bed_like",
+    "fixed_point": {
+      "brightness": 0.55,
+      "energy": 0.35,
+      "onset": 0.75,
+      "periodicity": 0.8,
+      "roughness": 0.8,
+      "continuity": 0.7
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.52,
+        "energy": 0.27,
+        "onset": 0.71,
+        "periodicity": 0.8,
+        "roughness": 0.8,
+        "continuity": 0.7
+      },
+      "peak": {
+        "brightness": 0.55,
+        "energy": 0.35,
+        "onset": 0.75,
+        "periodicity": 0.8,
+        "roughness": 0.8,
+        "continuity": 0.7
+      },
+      "tail": {
+        "brightness": 0.53,
+        "energy": 0.29,
+        "onset": 0.72,
+        "periodicity": 0.8,
+        "roughness": 0.8,
+        "continuity": 0.7
+      }
+    },
+    "rationale": "bed_like: his own steps on shingle -- bed-like (continuity>=0.60, not in the curated _BEDS set): bed: flat body -- onset/tail nudge only the loudness envelope; peak holds the registered point"
+  },
+  "kereru_wingbeats": {
+    "object": "the wood pigeon",
+    "archetype": "wingbeat",
+    "fixed_point": {
+      "brightness": 0.2,
+      "energy": 0.6,
+      "onset": 0.65,
+      "periodicity": 0.55,
+      "roughness": 0.45,
+      "continuity": 0.25
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.15,
+        "energy": 0.45,
+        "onset": 0.59,
+        "periodicity": 0.55,
+        "roughness": 0.45,
+        "continuity": 0.25
+      },
+      "peak": {
+        "brightness": 0.2,
+        "energy": 0.6,
+        "onset": 0.65,
+        "periodicity": 0.55,
+        "roughness": 0.45,
+        "continuity": 0.25
+      },
+      "tail": {
+        "brightness": 0.08,
+        "energy": 0.3,
+        "onset": 0.53,
+        "periodicity": 0.55,
+        "roughness": 0.45,
+        "continuity": 0.25
+      }
+    },
+    "rationale": "wingbeat: the wood pigeon's second spoke -- the heavy whoosh-whoosh -- wingbeat: approach/recede arc -- quieter at onset, receding to a distinctly lower tail, peak is the close pass"
+  },
+  "kettle_sing": {
+    "object": "the kettle",
+    "archetype": "bed_like",
+    "fixed_point": {
+      "brightness": 0.8,
+      "energy": 0.4,
+      "onset": 0.2,
+      "periodicity": 0.3,
+      "roughness": 0.25,
+      "continuity": 0.9
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.77,
+        "energy": 0.32,
+        "onset": 0.16,
+        "periodicity": 0.3,
+        "roughness": 0.25,
+        "continuity": 0.9
+      },
+      "peak": {
+        "brightness": 0.8,
+        "energy": 0.4,
+        "onset": 0.2,
+        "periodicity": 0.3,
+        "roughness": 0.25,
+        "continuity": 0.9
+      },
+      "tail": {
+        "brightness": 0.78,
+        "energy": 0.34,
+        "onset": 0.17,
+        "periodicity": 0.3,
+        "roughness": 0.25,
+        "continuity": 0.9
+      }
+    },
+    "rationale": "bed_like: the kettle come to the boil -- bed-like (continuity>=0.60, not in the curated _BEDS set): bed: flat body -- onset/tail nudge only the loudness envelope; peak holds the registered point"
+  },
+  "penguin_bray": {
+    "object": "the small penguin",
+    "archetype": "call",
+    "fixed_point": {
+      "brightness": 0.4,
+      "energy": 0.55,
+      "onset": 0.6,
+      "periodicity": 0.5,
+      "roughness": 0.85,
+      "continuity": 0.35
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.297,
+        "energy": 0.421,
+        "onset": 0.514,
+        "periodicity": 0.5,
+        "roughness": 0.85,
+        "continuity": 0.35
+      },
+      "peak": {
+        "brightness": 0.4,
+        "energy": 0.55,
+        "onset": 0.6,
+        "periodicity": 0.5,
+        "roughness": 0.85,
+        "continuity": 0.35
+      },
+      "tail": {
+        "brightness": 0.271,
+        "energy": 0.395,
+        "onset": 0.497,
+        "periodicity": 0.5,
+        "roughness": 0.85,
+        "continuity": 0.35
+      }
+    },
+    "rationale": "call: the small penguin's bray -- call: builds into voice, full brightness/energy/onset-density at peak, falls away at tail (fade scaled x0.86 by its own continuity)"
+  },
+  "riroriro_trill": {
+    "object": "the grey warbler",
+    "archetype": "call",
+    "fixed_point": {
+      "brightness": 0.8,
+      "energy": 0.35,
+      "onset": 0.4,
+      "periodicity": 0.45,
+      "roughness": 0.12,
+      "continuity": 0.45
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.702,
+        "energy": 0.227,
+        "onset": 0.318,
+        "periodicity": 0.45,
+        "roughness": 0.12,
+        "continuity": 0.45
+      },
+      "peak": {
+        "brightness": 0.8,
+        "energy": 0.35,
+        "onset": 0.4,
+        "periodicity": 0.45,
+        "roughness": 0.12,
+        "continuity": 0.45
+      },
+      "tail": {
+        "brightness": 0.677,
+        "energy": 0.202,
+        "onset": 0.302,
+        "periodicity": 0.45,
+        "roughness": 0.12,
+        "continuity": 0.45
+      }
+    },
+    "rationale": "call: a long wistful falling trill, heard not seen -- call: builds into voice, full brightness/energy/onset-density at peak, falls away at tail (fade scaled x0.82 by its own continuity)"
+  },
+  "thunder": {
+    "object": "the storm",
+    "archetype": "thump",
+    "fixed_point": {
+      "brightness": 0.15,
+      "energy": 0.95,
+      "onset": 0.5,
+      "periodicity": 0.05,
+      "roughness": 0.9,
+      "continuity": 0.1
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.11,
+        "energy": 0.83,
+        "onset": 0.42,
+        "periodicity": 0.05,
+        "roughness": 0.9,
+        "continuity": 0.1
+      },
+      "peak": {
+        "brightness": 0.15,
+        "energy": 0.95,
+        "onset": 0.5,
+        "periodicity": 0.05,
+        "roughness": 0.9,
+        "continuity": 0.1
+      },
+      "tail": {
+        "brightness": 0.05,
+        "energy": 0.65,
+        "onset": 0.05,
+        "periodicity": 0.05,
+        "roughness": 0.9,
+        "continuity": 0.1
+      }
+    },
+    "rationale": "thump: a single storm-class report -- thump: near-instantaneous strike, onset a distinct slightly-softer pre-strike contact, sharp decay to near-silence at tail"
+  },
+  "waves_crashing": {
+    "object": "the sea",
+    "archetype": "bed",
+    "fixed_point": {
+      "brightness": 0.25,
+      "energy": 0.88,
+      "onset": 0.55,
+      "periodicity": 0.45,
+      "roughness": 0.88,
+      "continuity": 0.8
+    },
+    "string": {
+      "onset": {
+        "brightness": 0.22,
+        "energy": 0.8,
+        "onset": 0.51,
+        "periodicity": 0.45,
+        "roughness": 0.88,
+        "continuity": 0.8
+      },
+      "peak": {
+        "brightness": 0.25,
+        "energy": 0.88,
+        "onset": 0.55,
+        "periodicity": 0.45,
+        "roughness": 0.88,
+        "continuity": 0.8
+      },
+      "tail": {
+        "brightness": 0.23,
+        "energy": 0.82,
+        "onset": 0.52,
+        "periodicity": 0.45,
+        "roughness": 0.88,
+        "continuity": 0.8
+      }
+    },
+    "rationale": "bed: a big, breaking sea -- bed: flat body -- onset/tail nudge only the loudness envelope; peak holds the registered point"
+  }
+}

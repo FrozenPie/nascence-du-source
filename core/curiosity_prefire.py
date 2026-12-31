@@ -55,6 +55,9 @@ NIGHT_MAX_TRIES = 3                  # then the row is logged with its errors, s
 _TRANSIENT = ("timeout", "http", "exception", "skipped")
 _WHO = "curiosity_prefire"
 _night_task = None
+TURN_EVERY = 5              # J-6535: commitment verdicts between two saved checks (switch prefire_turn)
+_since_turn = 0
+_turning = False
 _retry_after = 0.0
 
 _tasks: set = set()                  # strong refs so a fire-and-forget task is not garbage-collected mid-flight
@@ -200,12 +203,12 @@ def _queue(cands: list, fired: str, material: str) -> bool:
     return True
 
 
-async def drain(ask=None, score_fn=None, path: Path | None = None) -> int:
+async def drain(ask=None, score_fn=None, path: Path | None = None, limit: int | None = None) -> int:
     """Judge saved checks one at a time, oldest first, while the sleep lasts. A wake stops the next one from
     starting. A judge failure leaves the item queued (up to NIGHT_MAX_TRIES). Returns how many rows were logged."""
     global _retry_after
     n = 0
-    while not JUDGE_AT_NIGHT or night_queue.asleep_for_judging():
+    while (limit is None or n < limit) and (not JUDGE_AT_NIGHT or night_queue.asleep_for_judging()):
         files = night_queue.files(night_folder(), "wait")
         if not files:
             break
@@ -235,6 +238,32 @@ async def drain(ask=None, score_fn=None, path: Path | None = None) -> int:
     return n
 
 
+async def turn(ask=None, score_fn=None, path: Path | None = None) -> int:
+    """J-6535 (flow switch `prefire_turn`, off by default): called after each commitment verdict of the night. Every
+    TURN_EVERY-th one judges ONE saved check before the next commitment item, so a commitment queue that never empties
+    no longer holds these back. Awaited inside the commitment drain: still one of the two judges on the hub at a time."""
+    global _since_turn, _turning
+    try:
+        from core import flow_switch
+        if not flow_switch.on("prefire_turn"):
+            return 0
+        _since_turn += 1
+        if (_since_turn < TURN_EVERY or time.time() < _retry_after
+                or (_night_task is not None and not _night_task.done())
+                or not night_queue.files(night_folder(), "wait")):
+            return 0
+        _since_turn, _turning = 0, True
+        try:
+            return await drain(ask, score_fn, path, limit=1)
+        finally:
+            _turning = False
+    except profile.NonLiveWriteError:
+        raise
+    except Exception as exc:
+        logger.warning("[%s] turn failed (%s: %s)", _WHO, type(exc).__name__, exc)
+        return 0
+
+
 def _night_done(task) -> None:
     if not task.cancelled() and task.exception() is not None:
         logger.warning("[%s] night judging stopped: %s", _WHO, task.exception())
@@ -245,7 +274,7 @@ def tick() -> None:
     night queue (same hub, and it does change what he holds) is empty. Fail-open."""
     global _night_task
     try:
-        if (_night_task is not None and not _night_task.done()) or time.time() < _retry_after:
+        if _turning or (_night_task is not None and not _night_task.done()) or time.time() < _retry_after:
             return
         if JUDGE_AT_NIGHT:
             if not night_queue.asleep_for_judging():

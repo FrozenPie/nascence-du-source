@@ -5,7 +5,7 @@
 ```plan-state
 stage: partial
 phase: Phases 0-1 done; Phase 2 inventory plus runner done; Phase 3 needs Du down (J-5275); Phase 4 levels 1 and 2 (delivery half) done (F-6687, F-6719)
-verified: 2026-12-08
+verified: 2026-12-29
 gate: D-0952 ruled (Phases 1-6 approved); lab benchmarks only while Du is down (D-0954)
 next: J-5275 Phase 3 with Du down; Phase 4 level 3 stays out
 cluster: 0
@@ -84,7 +84,9 @@ Anything about Du's inner life. A rewrite. Adding modules.
 - Is publishing a result (a paper or write-up) a goal, or is this only a positioning check?
 - Where may lab benchmarks run while Du is up (contention is untested, F-5118)?
 
-## Current State — verified 2026-12-08
+## Current State — verified 2026-12-29
+
+- **2026-12-29** (F-8072): J-5275 2026-12-29: Phase 3 retrieval half run (F-8072): plain cosine top-n at the same line count beats native retrieve() on LoCoMo and LongMemEval oracle gold evidence, on fresh per-case stores. Answer arm (about 5 h), MAB and cold arms not run.
 - **2026-12-08** (F-6719): J-5747: Phase 4 level 2 delivery half done. The residual gate's delivery sets are a small subset of novelty-only and largely differ from count-matched fixed-rate and token-bucket; no benefit of any delivery is shown or tested.
 
 - **2026-12-08** (F-6687): J-5694: Phase 4 level 1 done (F-6687). Log reconstructed read-only; residual and spike gates pick largely different moments (pooled Jaccard 0.142); no outcome field is filled, so no benefit is shown and F-3305's null stands. Level 2 is supported for delivery sets only, not decision quality: J-5747.

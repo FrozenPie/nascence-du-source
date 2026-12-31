@@ -39,6 +39,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.append(str(ROOT))
+import core  # noqa: E402,F401  J-6471: installs core.test_fence (supervisor._log wrote data/logs/supervisor_events.log)
 import retention  # noqa: E402
 import lab_sweep  # noqa: E402
 

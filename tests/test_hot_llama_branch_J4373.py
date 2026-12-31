@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import core
 from core import model_client as mc
 assert os.path.dirname(os.path.abspath(core.__file__)).startswith(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+mc._HOT_SELF_CHECKED = True   # J-6586: no self-check of the live hot lane (:11433) from a test
 
 
 def _engine_file(monkeypatch, tmp_path, text):

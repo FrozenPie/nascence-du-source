@@ -609,6 +609,15 @@ def set_line(qid: str, **fields) -> bool:
         return False
 
 
+def _pursuit(event: str, qid, via: str) -> None:
+    """J-6708: one row in the per-item pursuit shadow log (flag-gated there). Never raises."""
+    try:
+        from core import satisfaction as _sat
+        _sat.pursuit_note(event, qid, via=via)
+    except Exception:
+        pass
+
+
 def _mark_resolved_lingering(question) -> None:
     """J-6273 (F-7360): a resolved question must stop being the idle seed's lingering question. Marks it cycled; the
     read-side flag NASCENCE_LINGER_SKIP_CYCLED decides whether the mark is honoured. Own try/except, never raises."""
@@ -634,6 +643,7 @@ def resolve(qid: str, how: str = "line") -> bool:
                 q["resolved_ts"] = time.time()
                 q["resolved_how"] = how
                 _save(data)
+                _pursuit("question_resolved", qid, how)
                 logger.info("[frontier] question RESOLVED by his own settling (%s): %s", how, (q.get("q") or ""))
                 _mark_resolved_lingering(q.get("q"))
                 try:
@@ -718,14 +728,17 @@ def open_questions(k: int = 1) -> list[str]:
         avail = [q for q in data["questions"]
                  if q["status"] == "open" and now - q.get("last_offered", 0) > OFFER_GAP_S]
         avail.sort(key=lambda q: q.get("last_offered", 0))
-        out = []
+        out, offered = [], []
         for q in avail[:k]:
             q["last_offered"] = now
             q["offers"] = int(q.get("offers", 0)) + 1
             out.append(q["q"])
+            offered.append(q.get("id"))
             changed = True
         if changed:
             _save(data)
+        for qid in offered:
+            _pursuit("question_return", qid, "open_questions")
         return out
     except profile.NonLiveWriteError:
         raise                                          # J-0846
@@ -808,11 +821,14 @@ def attach_finding(qid: str, title: str, text: str) -> bool:
         data = _load()
         for q in data["questions"]:
             if q.get("id") == qid and q.get("status") == "open":
+                fresh = q.get("finding") != (text or "")
                 q["finding"]       = (text or "") # J-4961: whole units, never a cut
                 q["finding_title"] = (title or "")
                 q["finding_ts"]    = time.time()
                 q["last_seen"]     = time.time()
                 _save(data)
+                if fresh:
+                    _pursuit("question_progress", qid, "finding")
                 from core import source_record as _srec   # where the finding's text came from is added by its caller
                 _srec.record("finding", f"{qid}@{q['finding_ts']}", [("question", qid)], writer="core.frontier.attach_finding",
                              partial=True, text=q["finding"])
@@ -1210,6 +1226,7 @@ def resolve_gated(qid: str, how: str, gate: dict) -> bool:
         return True
     if not _edit(qid, _f):
         return False
+    _pursuit("question_resolved", qid, how)
     logger.info("[frontier] question ANSWERED (%s, gate yes): %s", how, ok["q"])
     try:
         from core import satisfaction as _sat
@@ -1239,6 +1256,8 @@ def record_pursuit(qid: str, progressed: bool) -> None:
                     _maybe_park(q, time.time())            # closure_producer P4: no-op when PARK_MODE is "off" or under the bound
                 q["last_pursued_ts"] = time.time()
                 _save(data)
+                if progressed:
+                    _pursuit("question_progress", qid, "pursuit")
                 return
     except profile.NonLiveWriteError:
         raise                                          # J-0846
@@ -1268,6 +1287,7 @@ def open_question_for_seed() -> dict | None:
         q["last_offered"] = now
         q["offers"] = int(q.get("offers", 0)) + 1
         _save(data)
+        _pursuit("question_return", q.get("id"), "seed")
         if _label:   # factory flow C-149: where the question and the finding came from, for the seed line's words
             return {"q": q["q"], "finding": q.get("finding", ""), "finding_title": q.get("finding_title", ""),
                     "source": q.get("source", ""), "finding_via": q.get("finding_via", ""),
@@ -1418,6 +1438,7 @@ def closeable_seed() -> dict | None:
         q["last_offered"] = now
         q["offers"] = int(q.get("offers", 0)) + 1
         _save(data)
+        _pursuit("question_return", q.get("id"), "closeable_seed")
         return {"q": q["q"], "finding": q.get("finding", ""),
                 "finding_title": q.get("finding_title", "")}
     except profile.NonLiveWriteError:
@@ -1488,6 +1509,7 @@ def resolve_if_addressed(text: str) -> str | None:
                 q["resolved_ts"] = time.time()
                 q["resolved_how"] = "lexical"   # closure_producer P0 (D-0791): label only; it closes exactly as before
                 _save(data)
+                _pursuit("question_resolved", q.get("id"), "lexical")
                 logger.info("[frontier] question RESOLVED by his own naming: %s",
                             q["q"])
                 from core import answer_kind as _ak; _ak.record_settled(q.get("id"), q["q"], text, "lexical", True)   # J-6282: record-only, flag off

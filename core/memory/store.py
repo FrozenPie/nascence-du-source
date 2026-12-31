@@ -33,6 +33,8 @@ from ..schema import MemoryFragment, AffectivePrior
 from core import profile
 from .content_hash import content_hash as _content_hash, has_hash_column as _has_hash_column   # J-3266 / D-0657; J-3395
 from . import tier_index_shadow as _tier_index_shadow   # J-5234 (stdlib + numpy only)
+from . import tier_index_serve as _tier_index_serve     # J-6447 (stdlib + numpy only)
+from .. import recall_variant   # J-6799 (stdlib only)
 from . import gc_probe as _gc_probe   # J-5666: GC pause totals for the latency probe row (stdlib only)
 from . import edit_log as _edit_log   # J-4410 M1: shadow before/after log of sleep importance edits (stdlib only)
 
@@ -913,7 +915,9 @@ def init_db() -> None:
         # `cold` is still the sole thing prune_episodic/refinery/memory_levels write live, so `temp` must
         # catch up on restart rather than drift stale. Never touches a 'hidden' row (a future write path,
         # not read here, that a plain cold-sync must not clobber).
-        conn.execute("UPDATE memory_fragments SET temp='cold' WHERE cold=1 AND temp != 'hidden'")
+        # J-6454: `temp != 'cold'` -- without it every boot rewrote every already-cold row (~89,800), each firing
+        # trg_pool_chg_upd, so the boot prune of the change log dropped the real changes made before it.
+        conn.execute("UPDATE memory_fragments SET temp='cold' WHERE cold=1 AND temp NOT IN ('hidden', 'cold')")
         conn.execute("UPDATE memory_fragments SET temp='warm' WHERE cold=0 AND temp='cold'")
         # Legacy gist backfill (pre-Phase-2 gists predate memory_levels._commit_gist passing kind= explicitly):
         # inherit the kind of the majority of the gist's own linked (distilled_from) children, since a gist's
@@ -1138,7 +1142,7 @@ _ORIGIN_KIND = {
     "action": "procedural", "activity": "procedural",
     "system_note": "episodic",   # J-1955: system-written log sentence; excluded from recall via NON_THOUGHT_ORIGINS
     # bodily/felt channel — the affective axis (feelings, not relationships)
-    "thermal": "affective", "affection": "affective",
+    "thermal": "affective", "touch": "affective", "affection": "affective",
     # relational — the social axis (Travis & other figures), §3.7
     "peer": "social", "peer_reflection": "social", "letter": "social",
     # already-gists produced live by Phase 1's own distiller (memory_levels._commit_gist) — that call
@@ -2102,7 +2106,12 @@ def _load_pool_delta(conn, query_vec, all_keys: list[str]) -> list:
             # J-4065 (F-4807): observation-only timers for the formerly untimed residual, extra keys on the probe row.
             _t1 = time.perf_counter()
             slots_a = np.asarray(st.slots, dtype=np.int64)
-            sims = np.where(slots_a >= 0, sims_all[np.maximum(slots_a, 0)], np.nan).astype(np.float64).tolist()
+            sims_a = np.where(slots_a >= 0, sims_all[np.maximum(slots_a, 0)], np.nan).astype(np.float64)
+            if _tier_index_serve.enabled():   # J-6447 (D-1624): rows for the winners only; None = build them all
+                served = _tier_index_serve.build_pool(conn, st, sims_a, all_keys)
+                if served is not None:
+                    return served
+            sims = sims_a.tolist()
             _t2 = time.perf_counter()
             _gc2 = _gc_probe.total_ms()
             out = [_PoolRow(t, sim) for t, sim in zip(st.tups, sims)]
@@ -2431,9 +2440,18 @@ def retrieve(
     query_text: str = "",
     bias_vec=None,
     bias_weight: float = 0.0,
+    input_type: str = "",
+    query_source: str = "",
+    sim_slots: bool = False,
 ) -> list[MemoryFragment]:
     """
     Return up to `limit` fragments using tier-mixed slot allocation.
+
+    input_type / query_source (J-6487): labels for the retrieval probe log only (the cycle kind, and whether the
+    query is the turn's own input or a follow-up search). They are passed to retrieval_probe.observe() and read
+    nowhere else; they change nothing about what is scored or returned.
+
+    sim_slots (J-6799): the recall variant of core/recall_variant.py. The caller decides; False = unchanged.
 
     Tier allocation (from TIER_SLOTS — the authoritative constant; this list corrected 2026-07-02):
       archive  — 2 slots, no recency bias (permanent identity, always present)
@@ -2551,6 +2569,15 @@ def retrieve(
     if _path == "fast" and _POOL_DELTA_MODE == "shadow":
         _pool_shadow_check(query_vec, all_keys)   # J-2612: after the probe bracket, so the latency record stays honest
 
+    rank_bias, tier_slots = recall_variant.plan(sim_slots, time_bias, TIER_SLOTS)   # J-6799
+    _sel = None   # J-6447: the tier-index selection; None = the loop below over every row
+    if isinstance(all_rows, _tier_index_serve.IndexPool):
+        _t_sel = time.perf_counter()
+        _sel = _tier_index_serve.select(all_rows, rank_bias, _fw_ids if _fw_skip_on else None, tier_slots)
+        _sel_ms = (time.perf_counter() - _t_sel) * 1000.0
+        if _sel is None:
+            all_rows = list(all_rows)
+
     if not all_rows:
         _log_retrieve_latency(0, 0, _elapsed_ms_sql, 0.0, path=_path_label, pool_stats=_pool_stats)
         return []
@@ -2559,7 +2586,9 @@ def retrieve(
     # for them in ordinary recall; the originals are pristine and reachable only by
     # intentional recollection (2026-06-13, founder: "recalled intentionally").
     by_tier: dict[str, list] = {"archive": [], "semantic": [], "episodic": [], "working": []}
-    for row in all_rows:
+    if _sel is not None:
+        _fw_skipped = _sel.skipped
+    for row in (all_rows if _sel is None else ()):
         try:
             if _fw_skip_on and (row["fragment_id"] in _fw_ids if _fw_ids is not None
                                 else _fe.fragment_answers_farewell(row["content"])):
@@ -2594,11 +2623,14 @@ def retrieve(
     _episodic_tier_n = len(by_tier.get("episodic", []))  # latency probe (J-0652): the pool F-0925/D-0173 are about
     _elapsed_ms_score = 0.0
 
-    for tier, n_slots in TIER_SLOTS.items():
+    if _sel is not None:
+        result_rows, _probe_pool, _episodic_tier_n = _sel.result_rows, _sel.probe_pool, _sel.episodic_tier_n
+        _elapsed_ms_score = _sel_ms
+    for tier, n_slots in (tier_slots.items() if _sel is None else ()):
         n_slots += spare_slots
         spare_slots = 0
 
-        tier_time_bias = "all" if tier == "archive" else time_bias
+        tier_time_bias = "all" if tier == "archive" else rank_bias
         _t_score0 = time.perf_counter()  # latency probe (J-0652)
         if _path == "fast":
             scored = _score_tier_vec(by_tier[tier], time_bias=tier_time_bias,
@@ -2644,6 +2676,8 @@ def retrieve(
         key=lambda r: r["timestamp"],
         reverse=True,
     )[:5]
+    if _sel is not None:
+        recent_episodic = _sel.recent_episodic
 
     if recent_episodic:
         # Insert after the first item so the top similarity hit isn't displaced,
@@ -2652,7 +2686,7 @@ def retrieve(
         for i, recent_row in enumerate(recent_episodic):
             unique.insert(insert_at + i, (0.0, recent_row))
 
-    _tier_index_shadow.observe(_path_label, all_rows, unique, time_bias)   # J-5234: env flag default OFF; cannot raise
+    _tier_index_shadow.observe(_path_label, all_rows, unique, rank_bias, tier_slots)   # J-5234: env flag default OFF; cannot raise
 
     # J-2275: on the fast path the pool rows carry no content yet -- fetch it by id for the rows that are
     # actually returned (and, below, for the probe's recent world rows). Best-effort: a failure here falls
@@ -2673,14 +2707,18 @@ def retrieve(
     try:
         from core import retrieval_probe as _rp
         _selected_ids = {row["fragment_id"] for _, row in unique}
-        _recent_world = sorted(
-            [r for r in all_rows
-             if (r["origin"] if "origin" in r.keys() else "lived") in _rp.WORLD_ORIGINS],
-            key=lambda r: r["timestamp"], reverse=True)[:5]
+        if _sel is not None:
+            _recent_world = _tier_index_serve.recent_world(all_rows, _rp.WORLD_ORIGINS)
+        else:
+            _recent_world = sorted(
+                [r for r in all_rows
+                 if (r["origin"] if "origin" in r.keys() else "lived") in _rp.WORLD_ORIGINS],
+                key=lambda r: r["timestamp"], reverse=True)[:5]
         if _path == "fast":
             with _connect() as conn:
                 _hydrate_rows(conn, _recent_world)
-        _rp.observe(query_text, _probe_pool, _selected_ids, _recent_world)
+        _rp.observe(query_text, _probe_pool, _selected_ids, _recent_world,
+                    input_type=input_type, query_source=query_source)   # J-6487: labels, log only
     except Exception as _rpexc:
         logger.debug("retrieval probe skipped (non-fatal): %s", _rpexc)
 
@@ -3178,6 +3216,23 @@ _SELF_ECHO_QV_CACHE_MAX = 4096
 _SELF_ECHO_LOCK = threading.Lock()
 SELF_ECHO_MODES = ("idle", "farewell")
 
+# J-6797 (F-8106, 2026-12-31): the idle stream stores a thought (origin 'inner_thought' / 'resolution' fragment,
+# 'unresolved_thought' shadow event) seconds before that same thought is promoted to a cycle, so the pre-affect
+# scan matched the thought against itself (sim 1.00 in all 32 promoted cycles read). On "idle" cycles only, a
+# candidate whose stored text IS the current input (normalised equality, never similarity) and that was written
+# in the last OWN_COPY_SECS is left out. Older copies, rephrasings, Recall and every prompt text are untouched.
+# Also gated by PRE_AFFECT_SELF_ECHO_EXCLUDE_ON (the orchestrator passes no self_echo when that is off).
+PRE_AFFECT_OWN_COPY_EXCLUDE_ON = True
+OWN_COPY_SECS = 300.0
+
+
+def _own_copy(text: str | None, ts, query_norm: str, now: float) -> bool:
+    """True when `text` is the current input itself, stored within the last OWN_COPY_SECS."""
+    try:
+        return bool(query_norm) and now - float(ts) <= OWN_COPY_SECS and _norm_q(text) == query_norm
+    except (TypeError, ValueError):
+        return False
+
 
 def _q_line(content: str | None) -> str | None:
     """The question of a cycle-summary fragment ("Q: <raw_input>\\nA: ..."), or None if `content` is not one."""
@@ -3290,7 +3345,8 @@ def emotional_prior_best(query_text: str, *, self_echo: dict | None = None
     set, and the dict is filled in place with what happened: "excluded" (list of {fragment_id, sim, reason, qsim},
     every candidate that was dropped because it would otherwise have become the running best, strongest first),
     "raw_best_sim" (the best-of-N sim with NOTHING excluded), "embeds" and "cap_hit". Omitted / None (the default,
-    and every caller before J-2250) -> the scan is exactly the pre-J-2250 one. Shadow events are never excluded.
+    and every caller before J-2250) -> the scan is exactly the pre-J-2250 one. Shadow events are excluded only as the
+    cycle's own just-written copy (J-6797, _own_copy above).
     """
     qv = _embed(query_text)
     if qv is None:
@@ -3310,28 +3366,35 @@ def emotional_prior_best(query_text: str, *, self_echo: dict | None = None
 
     best: tuple[float, float, float, str, str, str] | None = None  # (sim,val,arou,primary,source,cue)
 
+    own_copy_on = echo_mode == "idle" and PRE_AFFECT_OWN_COPY_EXCLUDE_ON   # J-6797
+    now = time.time()
+
     with _connect() as conn:
         # Shadow events — the charged/suppressed material. Match against the stored draft
         # embedding (what the entity felt but suppressed); lean negative by primary label.
         for r in conn.execute(
-            "SELECT raw_input, rejected_draft, emotion_primary, embedding FROM shadow_events"
+            "SELECT event_id, timestamp, raw_input, rejected_draft, emotion_primary, embedding FROM shadow_events"
         ):
             blob = r["embedding"]
             if not blob:
                 continue
             sim = _cosine(qv, _blob_to_vec(blob))
+            if echo_mode is not None and (raw_best_sim is None or sim > raw_best_sim):
+                raw_best_sim = sim
             if best is None or sim > best[0]:
+                if own_copy_on and _own_copy(r["rejected_draft"], r["timestamp"], query_norm, now):
+                    self_echo["excluded"].append({
+                        "fragment_id": r["event_id"], "sim": round(sim, 3), "reason": "idle_own_copy", "qsim": None,
+                    })
+                    continue
                 primary = _prior_primary(r["emotion_primary"], "fear")
                 val = _VALENCE_HINT.get(primary, -0.3)
                 cue = (r["raw_input"] or r["rejected_draft"] or "")
                 best = (sim, val, 0.7, primary, "shadow", _prior_cue(cue))
 
-        if echo_mode is not None and best is not None:
-            raw_best_sim = best[0]
-
         # High-importance episodic — emotionally charged lived memory (both valence signs).
         for r in conn.execute(
-            ("SELECT fragment_id, content, importance, embedding FROM memory_fragments "
+            ("SELECT fragment_id, timestamp, content, importance, embedding FROM memory_fragments "
              "WHERE layer='episodic' AND importance >= ?") if echo_mode is not None else
             ("SELECT content, importance, embedding FROM memory_fragments "
              "WHERE layer='episodic' AND importance >= ?"),
@@ -3346,7 +3409,10 @@ def emotional_prior_best(query_text: str, *, self_echo: dict | None = None
                 if raw_best_sim is None or sim > raw_best_sim:
                     raw_best_sim = sim
                 if best is None or sim > best[0]:
-                    hit = _self_echo_check(r["content"], qv, query_norm, echo_mode, self_echo)
+                    if own_copy_on and _own_copy(r["content"], r["timestamp"], query_norm, now):
+                        hit = ("idle_own_copy", None)
+                    else:
+                        hit = _self_echo_check(r["content"], qv, query_norm, echo_mode, self_echo)
                     if hit is not None:
                         self_echo["excluded"].append({
                             "fragment_id": r["fragment_id"], "sim": round(sim, 3), "reason": hit[0],
@@ -4658,6 +4724,8 @@ def downscale_episodic(factor: float = 0.96, center: float = 0.1, since_ts: floa
 # this computes and LOGS what an additive read-count bonus would do to each fragment's importance,
 # but never writes to `memory_fragments.importance` itself. `replay_strengthen`/`downscale_episodic`
 # are UNCHANGED — this is a new, silent, additional read, not a replacement.
+# STOPPED 2026-12-26 (D-1702, J-6663): no longer called from the sleep path. Offline replay over the whole
+# episodic table: scripts/_lab_J-6663_read_count_replay.py.
 # ---------------------------------------------------------------------------
 
 READ_BONUS_SCALE = 0.05   # additive importance per log(1+read_count) — 1 read ~= +0.035, 5 reads ~= +0.09

@@ -438,6 +438,7 @@ def after_reply(reply_text: str, cycle_id: str = "") -> Optional[list[tuple[str,
         row["asleep"] = _asleep()
         try:
             from core import dispatch as _disp
+            from core import result_row as _rr; _rr.note_reply(cycle_id, pinned)   # J-6531 (D-1670): record only, never raises
             out = _disp.dispatch(pinned, "", "none", "", cycle_id)
         except Exception as exc:
             row["dispatch_error"] = repr(exc)[:160]

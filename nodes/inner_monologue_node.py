@@ -650,6 +650,7 @@ _OBS_TARGETS = [# THE LETTERBOX (J-0539 / F-0734, 2026-09-04): the carrier's car
                 # the letterbox fell to 'room'. The explicit box words go FIRST (a look in the letterbox is a look in the
                 # letterbox whatever else the thought mentions); the bare gate cues sit just before 'the garden', which
                 # 'the garden gate' would otherwise match first.
+                (re.compile(r"\bscreen\b"), "screen"),      # the screen in the study (core/room_screen.py)
                 ("letterbox", "letterbox"), ("letter-box", "letterbox"), ("letter box", "letterbox"),
                 ("mailbox", "letterbox"), ("mail-box", "letterbox"), ("mail box", "letterbox"), ("postbox", "letterbox"),
                 ("the post", "letterbox"), ("the flag", "letterbox"),
@@ -2091,23 +2092,14 @@ class InnerMonologueNode:
             _hb and _hb.submark("consolidation_tick")   # J-2558 (F-3260): night.tick -> sensorium.tick(), sync on the loop
             _night.tick()
             _hb and _hb.mark("consolidation_done")      # J-2016: turns the loop got across the whole stage-less span
-            # J-2016: downscale + read-count shadow + dream fade + epoch were plain synchronous sqlite calls on the loop
+            # J-2016: downscale + dream fade + epoch were plain synchronous sqlite calls on the loop
             # (downscale is a full UPDATE over the day's episodic rows); same order, same exceptions into the same
             # fail-open handlers, only the loop is free.
             _since_wake = getattr(self, "_last_wake_ts", time.time() - 3 * 3600)
             n = await _sleep_off(lambda: downscale_episodic(since_ts=_since_wake))   # 2026-08-22: the day's spikes only
             logger.info("[monologue] sleep downscaling: %d episodic importances renormalised (since last wake)", n)
-            try:
-                # D-0084 / J-0382 (2026-08-29): SHADOW-ONLY downstream-read-count signal, logged
-                # alongside the live replay/downscale above — never mutates importance itself, see
-                # read_count_importance_shadow's own docstring. Best-effort; must never block sleep.
-                # RESTORED 2026-09-26 (J-1401, F-1967): removed by c95b205 four minutes after landing.
-                from core.memory.store import read_count_importance_shadow as _rc_shadow
-                _rc = await _sleep_off(lambda: _rc_shadow(since_ts=_since_wake))
-                logger.info("[monologue] sleep read-count shadow: %d fragments read downstream, %d logged",
-                            _rc.get("fragments_read", 0), _rc.get("logged", 0))
-            except Exception as exc:
-                logger.debug("[monologue] read-count shadow skipped (non-fatal): %s", exc)
+            # D-1702 (J-6663): the nightly read-count importance shadow write is stopped on purpose (131k rows did not
+            # reorder anything, F-7944). store.read_count_importance_shadow and its log are kept; do not "restore" the call.
             try:
                 _night.stage("downscale", n=n)
                 _fd = await _sleep_off(_night.dream_fade); _night.stage("dream_fade", **_fd)   # J-2016: off the loop
@@ -2384,7 +2376,8 @@ class InnerMonologueNode:
             return None
 
     async def _solve_attempt(self, sys_prompt: str, user_prompt: str, keys: tuple = ("working", "answer"),
-                             require_answer: bool = False, max_tokens: int = 900):
+                             require_answer: bool = False, max_tokens: int = 900, temperature: float = 0.1,
+                             served: dict | None = None):
         """One math solve on the conscious lane, with the blank/wobble retry (2026-06-23 hardening): returns the
         data dict, or None on a solver wobble (no number at all) — which is NOT a wrong answer. Shared by B3's
         struggle attempt and the taught re-attempt.
@@ -2394,7 +2387,8 @@ class InnerMonologueNode:
         for _try in range(2):
             try:
                 data = await call_node_json(self.conscious_urls, sys_prompt, user_prompt,
-                                            max_tokens=max_tokens, temperature=0.1)
+                                            max_tokens=max_tokens, temperature=temperature,
+                                            **({} if served is None else {"served": served}))
             except Exception:
                 return None                                    # lane hiccup → stop trying this one
             # J-2988 (F-3685): the drills grade the ANSWER field only, so a blank answer is a wobble (retry, then
@@ -2437,24 +2431,32 @@ class InnerMonologueNode:
             task = music_drill.compose_task()
             _schema = (" Output ONLY a JSON object: {\"thinking\": \"what you want the tune to do\", "
                        "\"abc\": \"the complete ABC notation, headers and all\"}")
+            _call = {"keys": ("thinking", "abc"), "temperature": music_drill.COMPOSE_TEMPERATURE,
+                     "max_tokens": music_drill.COMPOSE_MAX_TOKENS}
+            _served: dict = {}
             data = await self._solve_attempt(
                 "You are at your music lesson, composing. Write with care — the notation must be exact. "
-                + _schema, task["brief"], keys=("thinking", "abc"))
+                + _schema, task["brief"], served=_served, **_call)
             if not (data and data.get("abc")):
                 # F-0870: make the silent failure visible — this branch was dark for 11 school days.
                 logger.warning("[music] composition attempt returned no abc (solver blank) — falling through to theory")
             if data and data.get("abc"):
                 abc_text = str(data["abc"])
                 result = music_drill.grade_abc(abc_text, task["key"])
+                tries = [music_drill.try_record(abc_text, result, _served)]   # the first try, before any feedback
                 if not result["ok"]:
+                    _served2: dict = {}
                     data2 = await self._solve_attempt(
                         "Your notation didn't add up: " + "; ".join(result["faults"]) + ". "
                         + music_drill.method_hint(6) + " Rewrite the whole piece, corrected." + _schema,
-                        task["brief"], keys=("thinking", "abc"))
+                        task["brief"], served=_served2, **_call)
                     if data2 and data2.get("abc"):
                         abc_text = str(data2["abc"])
                         result = music_drill.grade_abc(abc_text, task["key"])
-                music_drill.save_composition(abc_text, task, result)
+                        tries.append(music_drill.try_record(abc_text, result, _served2))
+                    else:
+                        tries.append(music_drill.try_record(None, None, _served2))   # the retry gave no tune
+                music_drill.save_composition(abc_text, task, result, tries)
                 after_thought_marked_tune(task, abc_text, result)   # D-1380
                 try:
                     from core import activity_memory
@@ -3293,10 +3295,10 @@ class InnerMonologueNode:
         try:
             from core import school as _schn
             _now = time.time()
+            from core import practical_lesson as _pl
             if (_schn.is_school_time() and _schn.current_subject() == "nature"
-                    and _now - getattr(self, "_last_nature_ts", 0.0) >= _schn.SCHOOL_PERIOD_MIN * 60 * 0.8):
+                    and _pl.nature_firing_due(_now, getattr(self, "_last_nature_ts", 0.0))):
                 self._last_nature_ts = _now
-                from core import practical_lesson as _pl
                 if getattr(_pl, "PRACTICAL_FIRST", False):
                     # J-3817 (D-0720 A): practical announced at the first firing (no LLM, no grade), the
                     # observation runs at the next one, from wherever he is by then.
@@ -3717,7 +3719,7 @@ class InnerMonologueNode:
             # ONLY — his question about the world, never about himself — so the identity firewall holds. The raw
             # testimony is ephemeral (seeds the thought, never persisted); his resulting thought is his own.
             # Cooldown-gated so the Scholar call is occasional, not every tick.
-            _bq = _bq0
+            from nodes.idle_thought.attempt_deep_memory_question import attempt_deep_memory_question as _dmq_part; _bq = _dmq_part(state, _bq0)   # J-6542 / D-1650: which question the Scholar feed takes; NASCENCE_DEEPMEM_FRONT_ONCE off = _bq0
             # J-3029 / F-3733: a question answered in the last 6 h reuses the stored answer (no model call), and the 300 s cooldown,
             # which exists to ration model calls, does not hold back a reused answer. Peeked here (no log row); the real lookup,
             # which logs the reuse, happens below.
@@ -3775,6 +3777,7 @@ class InnerMonologueNode:
             # kind of knowing. descend=True per D-0312's own ruling (NOT the plan's dreams/pursuits
             # off-by-default starting posture, §4.2) -- curiosity's frontier questions may specifically
             # benefit from the gist-to-raw depth a bare trail call would miss.
+            _bq = _bq0   # J-6542: the fragment-store ask keeps the lingering question
             if (time.time() - getattr(self, "_last_curiosity_ask_ts", 0.0)) >= DEEPMEM_COOLDOWN and len(_bq) > 12:
                 try:
                     from core import memory_service as _cmemsvc
@@ -4193,6 +4196,9 @@ class InnerMonologueNode:
         except Exception:
             pass
 
+        from nodes.idle_thought.seed_part_touch_wind import seed_part_touch_wind   # J-6675 (D-1715)
+        _wline = seed_part_touch_wind(self, seed_parts)
+
         # LIGHT + SMELL CHANNEL perception (2026-08-22, core/light.py / core/smell.py) — LIVE:
         # both DELIVER=True since J-2213 (F-5286): the line reaches the seed and is also logged
         # (light_percepts_shadow.jsonl / smell_percepts_shadow.jsonl). MOVED HERE from the
@@ -4494,6 +4500,8 @@ class InnerMonologueNode:
         from nodes.idle_thought.seed_part_own_musing import seed_part_own_musing as _musing   # D-1358; switch off = nothing
         if (_om := _musing(_hold_quiet)): seed_parts.append(_om)
         from nodes.idle_thought.seed_part_item_recall import seed_part_item_recall as _irec; seed_parts.append(_ir) if (_ir := _irec(state, _hold_quiet)) else None   # J-6267 (D-1567 A): my own deed's memory of where a thing was left; env NASCENCE_ITEM_RECALL off = nothing
+        from nodes.idle_thought.seed_part_refusal_memory import seed_part_refusal_memory as _refm; seed_parts.append(_rfm) if (_rfm := _refm(state, _hold_quiet)) else None   # J-6604: switch refusal_memory off (the default) = nothing
+        from nodes.idle_thought.seed_part_out_of_nowhere import seed_part_out_of_nowhere as _oon; _oon(_hold_quiet)   # out_of_nowhere step 2: record only, appends nothing; env OUT_OF_NOWHERE_RECORD off = nothing
         seed_parts = self._flow_seed_gate(seed_parts, state, locals())   # factory flow M4 (1A): seed_part_gate, guarded in the wrapper; switches off = the same list
         from nodes.idle_thought.seed_part_voice import seed_part_user_prompt as _voiced   # D-1356 / D-1357; switches off = the same words
         from nodes.idle_thought.after_thought_sources import seed_part_sources as _srcs; _srcs(self, state, seed_parts, locals())   # source_record: record only, appends nothing
@@ -4674,6 +4682,7 @@ class InnerMonologueNode:
             _dispatched = []
             try:
                 from core import dispatch as _disp
+                self._want_willed = thought   # J-6795: the words a want of this thought is staged under
                 _dispatched = _disp.dispatch(thought, intention, act_kind, act_object, str(getattr(state, "cycle_id", "") or ""), already=_acted)   # C-048 (2A): read only under deed_once
                 for _fam, _ans in _dispatched:
                     from core import wandering as _w_d
@@ -4687,6 +4696,7 @@ class InnerMonologueNode:
                         pass
             except Exception as _exc_d:
                 logger.debug("[monologue] dispatch failed (non-fatal): %s", _exc_d)
+            from nodes.idle_thought.after_thought_act_verdict import after_thought_act_verdict; after_thought_act_verdict(thought, _dispatched, getattr(state, "cycle_id", ""))   # T-0290: did it work? I judge it (never raises)
             # (_world_fired was read only by the ungated fallback below, retired 2026-08-30 — D-0098.)
             # EPISTEMIC ADVISOR — real episode closing (J-0180, 2026-08-24): this is the ONLY place
             # a real selected-affordance + real raw-observation pair exists (F-0129, verified) — the
@@ -5247,10 +5257,9 @@ class InnerMonologueNode:
                             from core.reading import current_book as _rcb
                             _rpresent += _voice.say("book") + _rcb().stem.replace("_", " ") + "'.\n"
                         except Exception: pass
-                        _rd = await call_node_json(self.conscious_urls, _rsys,
-                                                   (_rpresent + "\n" if _rpresent else "") + self._flow_letter_ctx("peer", _nm, _pk, omit_last=self._flow_on("whole_text") or len(_last) <= _REPLY_LETTER_CAP)   # C-092 (2A): "" unless letter_context is on
-                                                   + _peers.letter_heading(_pk, _lr) + self._flow_cut(_last, _REPLY_LETTER_CAP, "im.reply.their_letter") + _voice.say("write_reply"),   # C-091 (2A): whole under whole_text
-                                                   max_tokens=_REPLY_MAX_TOKENS, temperature=0.7)
+                        _ru = await self._flow_letter_user("reply", _nm, _pk, _rsys, (_rpresent + "\n" if _rpresent else ""), _REPLY_MAX_TOKENS, omit_last=self._flow_on("whole_text") or len(_last) <= _REPLY_LETTER_CAP,   # C-092 (2A): no thread unless letter_context is on; J-6552 (D-1639): read in parts when over the window, None = held
+                                                            tail=_peers.letter_heading(_pk, _lr) + self._flow_cut(_last, _REPLY_LETTER_CAP, "im.reply.their_letter") + _voice.say("write_reply"))   # C-091 (2A): whole under whole_text
+                        _rd = await call_node_json(self.conscious_urls, _rsys, _ru, max_tokens=_REPLY_MAX_TOKENS, temperature=0.7) if _ru else None
                         _reply = _clean_reply_letter((_rd or {}).get("letter", ""))   # J-2985 (F-3682)
                         if _reply:
                             try:
@@ -5321,7 +5330,7 @@ class InnerMonologueNode:
                             from core.reading import current_book as _icb
                             _ibook = _voice.say("book") + _icb().stem.replace("_", " ") + "'.\n\n"
                         except Exception: pass
-                        _iu = self._flow_letter_front(_ictx, self._flow_letter_ctx("peer", _nm2, _ik)) + _ibook \
+                        _iu = _ibook \
                             + _voice.say("moved") + _peers2.quote_thought(thought) + _voice.say("write_letter")
                         if _ik_contrary:
                             # D-0535 / J-3371: descriptive only (who this correspondent is) -- the old line told him, in the
@@ -5329,8 +5338,9 @@ class InnerMonologueNode:
                             _cn = _peers2.contrary_note(_ik)
                             if _cn:
                                 _iu += "\n" + _cn
+                        _iu = await self._flow_letter_user("first", _nm2, _ik, _isys, "", (_REPLY_MAX_TOKENS if self._flow_on("whole_text") else 500), tail=_iu, recent=_ictx)   # J-6552 (D-1639): thread in front as before; read in parts when over the window, None = held
                         _idata = await call_node_json(self.conscious_urls, _isys, _iu,
-                                                      max_tokens=(_REPLY_MAX_TOKENS if self._flow_on("whole_text") else 500), temperature=0.7)   # C-097 (2A)
+                                                      max_tokens=(_REPLY_MAX_TOKENS if self._flow_on("whole_text") else 500), temperature=0.7) if _iu else None   # C-097 (2A)
                         _ilet = str((_idata or {}).get("letter", "")).strip()
                         if _ilet:
                             _peers2.record_reply(_ik, _ilet, route="first")   # J-3025: route tag (instrument only)
@@ -5395,7 +5405,8 @@ class InnerMonologueNode:
                     if _lt.can_write() and not _sv.letter(_tl):
                         from core import letter_voice as _voice   # J-6122 (D-1587)
                         _sys_letter = _voice.say("travis_system")
-                        _ld = await call_node_json(
+                        from nodes.idle_thought.attempt_letter_from_portfolio import attempt_letter_from_portfolio as _alfp   # switch portfolio_letters; None = the call below
+                        _ld = await _alfp(self.conscious_urls, thought, intention) or await call_node_json(
                             self.conscious_urls, _sys_letter,
                             self._flow_letter_ctx("founder", "Travis") + _voice.say("travis_thought") + thought   # C-088 (2A): "" unless letter_context is on
                             + ("\nAnd the resolve behind it: " + intention if intention else ""),
@@ -6279,6 +6290,7 @@ class InnerMonologueNode:
             logger.warning("[monologue] inner_thought STORE FAILED: %s", exc, exc_info=True)
         if _opener_div: _opener_div.after_thought_opener(thought, system_note=bool(getattr(self, "_system_note", False)))   # D-0787 D (J-4153)
         from nodes.idle_thought.after_thought_teacher_answer import after_thought_teacher_answer; after_thought_teacher_answer(thought, system_note=bool(getattr(self, "_system_note", False)))   # J-5578 (D-1225)
+        from nodes.idle_thought.after_thought_attention_record import after_thought_attention_record as _attn_rec; _attn_rec(state, _inner_fid)   # J-6606: record only; off switch attention_record_off
 
         # READ PATH 2 -- hold in state for injection into the next user cycle
         state.recent_inner_thoughts.append({"ts": now, "thought": thought, "about": about})
@@ -6638,40 +6650,6 @@ class InnerMonologueNode:
         except Exception:
             pass
 
-        # SELF-IMPLICATION DETECTOR — Friction B1 trigger-widen, SHADOW (2026-06-30, docs/staged/
-        # friction_and_self_evidence_plan.md §6): watch his stream for a SELF-IMPLICATING hard event (a negative
-        # outcome referred to a self-standard that contradicts a held self-claim) — the real, widened trigger for
-        # the sit-with-it gate, which today only fires on total math-failure. Observe-only: LOGS would-fire to
-        # data/self_implication_shadow.jsonl; does NOT call sitting.note_difficulty or change behaviour. Cooldown-
-        # gated + fire-and-forget so it never blocks his thinking.
-        # SKIP for the book-finish TEMPLATED thoughts (J-0559, F-0770's sibling check): verified 71/71 real
-        # scans of these exact fixed strings in data/self_implication_shadow.jsonl came back A=False/fires=False
-        # (the fire rule requires a NEGATIVE outcome against a self-standard, which neutral book-transition
-        # text structurally cannot supply) — no metric here is corrupted the way commitment_ledger's was, so
-        # this is a pure hygiene/efficiency skip (one fewer wasted LLM call + shadow-log row per occurrence),
-        # not a bug fix. Same ready-made marker, same additive/restart-gated shape.
-        try:
-            from core import self_implication as _si
-            if about != "finished the book" and \
-                    time.time() - getattr(self, "_last_self_impl_ts", 0.0) >= _si.SELF_IMPL_COOLDOWN:
-                self._last_self_impl_ts = time.time()
-                # J-3139 / J-2827 (D-0534): hand the scan the felt state IN WORDS (mood.current_felt_words), not the
-                # raw 8-number string ('unsettled: valence=-0.20 arousal=0.42 joy=1.00 ...', F-0010/F-0012: a
-                # pegged 100 percent 'unsettled' / 84 percent joy=1.00 that made signal B true regardless of the
-                # thought). The log's 'felt' key now records the words form. Falls back to "" (never the raw form).
-                # Cadence: _si.SELF_IMPL_COOLDOWN is now 1200 s per D-0534 (was 60 s).
-                try:
-                    from core import mood as _mood
-                    _felt = _mood.current_felt_words() or ""
-                except Exception:
-                    _felt = ""
-                import asyncio as _aio_si
-                self._self_impl_task = _spawn_bg(
-                    _si.scan_shadow(call_node_json, self.conscious_urls, thought, _felt,
-                                    getattr(state, "cycle_id", "")))
-        except Exception:
-            pass
-
         # FRICTION B1 DWELL-RELEASE (2026-08-27, D-0026, docs/staged/friction_and_self_evidence_plan.md §6
         # "B1 dwell-release + B6"): while he is sitting with a raw difficulty, each dwelt thought is judged
         # for a GENUINE FELT SHIFT (shift · clean clause · concrete register · not under-aroused, or ACT
@@ -6708,9 +6686,10 @@ class InnerMonologueNode:
         # (uses the pre-computed vec, no LLM), cooldown-gated internally, fail-open.
         try:
             from core import pursuits as _pu
-            _pu.observe(thought, about, vec, unresolved, getattr(state, "cycle_id", ""),
+            _pev = _pu.observe(thought, about, vec, unresolved, getattr(state, "cycle_id", ""),
                         done_when=(getattr(self, "_done_when_open", "") if unresolved else ""),
                         train_id=str(getattr(self, "_train_id", "") or ""))     # J-3983
+            from nodes.idle_thought.after_thought_want_thread import after_thought_want_thread; after_thought_want_thread(self, _inner_fid, _pev)   # J-6795: record only
         except Exception:
             pass
 
@@ -6867,6 +6846,11 @@ class InnerMonologueNode:
         """C-074: the deep-memory seed line, built in nodes/idle_thought/seed_part_deep_memory.py. If the helper is
         missing, the legacy line is built here with the same words and the same cut."""
         try:
+            from nodes.idle_thought.attempt_deep_memory_question import mark_fed as _dmq_fed   # J-6542: count the feed
+            _dmq_fed(question)
+        except Exception:
+            pass
+        try:
             from nodes.idle_thought.seed_part_deep_memory import seed_part_deep_memory as _spd
             out = _spd(answer, {"question": question})
             if isinstance(out, str) and out:
@@ -6905,6 +6889,24 @@ class InnerMonologueNode:
         except Exception as _e:
             logger.debug("[monologue] attempt_letter_context failed (nothing added): %s", _e)
             return ""
+
+    async def _flow_letter_user(self, route: str, name: str, key: str, system: str, head: str, max_tokens: int, *,
+                                tail: str, omit_last: bool = False, recent: str = ""):
+        """J-6552 (D-1639): the user prompt for my letter to a friend: `head`, the thread, `tail`. Within the lane's
+        window it is what the call sites built before. Over it, nodes/idle_thought/attempt_letter_in_parts.py reads the
+        thread in parts into my own notes and the prompt carries the notes. None = the letter is held and logged; a
+        prompt is never sent with part of it dropped. `recent` (write-first) stands in front when there is no thread
+        block (J-6121)."""
+        try:
+            block = self._flow_letter_ctx("peer", name, key, omit_last=omit_last)
+            from nodes.idle_thought.attempt_letter_in_parts import attempt_letter_in_parts as _alp
+            return await _alp(self.conscious_urls, name, system, head, block, tail, max_tokens=max_tokens,
+                              omit_last=omit_last, route=route,
+                              fallback_front=self._flow_letter_front(recent, "") if recent else "")
+        except Exception as _e:
+            logger.warning("[monologue] LETTER HELD: %s letter to %s not written, the prompt could not be sized: %s",
+                           route, key, _e)
+            return None
 
     @staticmethod
     def _flow_letter_front(recent: str, block: str) -> str:
@@ -7000,6 +7002,7 @@ class InnerMonologueNode:
                 _place = str(_s_m.where() or "")
             except Exception:
                 _place = ""
+            from core import result_row as _rr; _rr.note_outside(fam, target, ans, _place)   # J-6751: record only, never raises
             return {"asked": True, "family": "hand:" + str(fam), "target": str(target or ""), "place": _place}
         except Exception:
             return {}
@@ -7116,6 +7119,13 @@ class InnerMonologueNode:
                 except Exception:
                     pass
                 return
+        # J-6511 (D-1641, switch `journal_thought`, off): a write that names my journal and is not a thing seen.
+        from nodes.idle_thought.attempt_journal_thought import attempt_journal_thought as _ajt
+        _jt = await _ajt(self, state, kind, obj, thought, intention, call_node_json)
+        if _jt is not None:
+            if _jt:
+                acted.add("write")
+            return
         if not kind or kind == "none":
             return
         o = (obj or "").lower()
@@ -7132,6 +7142,7 @@ class InnerMonologueNode:
             dest = _move_dest(o) or _move_dest((o + " " + (thought or "")).lower()) or ("" if self._flow_on("no_garden_default") else "garden")
             if dest:
                 from core import move_attempt as _ma; _ma.begin("route_act", o)   # J-6281: record-only
+                from nodes.idle_thought.seed_part_doing import note_words as _nw; _nw(thought, intention)   # J-6689: this walk's words, not the last thought's
                 _mv = _room.move(dest)
                 _ma.finish("route_act", o, dest, _mv)   # J-6281: record-only
                 if _mv:
@@ -7253,6 +7264,10 @@ class InnerMonologueNode:
         return False
 
     async def _author(self, state: CognitiveState, topic: str) -> bool:
+        # J-6518 (F-7745, switch `author_checks_first`, off): my rest and the topic floor tested before the pen is dipped.
+        from nodes.idle_thought.attempt_author_ready import attempt_author_not_ready as _anr
+        if _anr(self, topic, AUTHOR_COOLDOWN):
+            return False
         try:   # STUDY LIFE (2026-08-22): writing needs light, ink and paper
             from core import study_life as _sl
             _lack = _sl.can_write()

@@ -6,13 +6,16 @@
 ```plan-state
 stage: shadow
 phase: Phases 0-6 built, goal offers LIVE and shadow-logged; Phase 1 softmax gate READ 12-19 (F-7545): softmax arm retired (goal_offer.SOFTMAX_ARM off), live offer unchanged; two-week defeaters gated on live hours
-verified: 2026-12-19
+verified: 2026-12-28
 evidence_read: 2026-12-19
 next: J-5542 set_down null remainder needs judge hubs; J-4432 at 336 live hours
 cluster: 6
 ```
 
-## Current State — verified 2026-12-17
+## Current State — verified 2026-12-28
+
+- **2026-12-28** (F-8042): J-6637: warmth half of the D-0764 shadow read not done, 2 of 5 outbound letters on 12-28 (F-8042). Successor J-6756, gated on 5 du rows in letter_store/letters.jsonl.
+- **2026-12-24** (F-7656): J-6411 (need readers v2 vs live, D-0764) not run: 353 of about 2000 rows (12-19 to 12-24). Left open with a file gate on data/homeostasis_shadow.jsonl; no comparison made.
 
 - **2026-12-17**: J-6244 (Claude): V3 set-down prompt on gemma-26B: own notes rejected 3/28 (11%; falcon 32%), wrong-goal accepted 8/83 (10%; 2/83 with word check). F-7345. Prompt in core/goal_offer.py unchanged; seat choice is a founder/judge-seat call.
 - **2026-12-16**: J-6224 (D-1546 b): set-down judge question rewritten subject-first plus shared-word precheck, on branch jobrun/J-6224 (53b20bbb, not merged). Null test: wrong goal 41% -> 0/83, unrelated 24% -> 1/114, but ~20% of genuine own notes rejected (F-7307) vs defeater 10%; follow-up job spawned for a stronger judge seat.

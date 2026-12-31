@@ -5,9 +5,9 @@ Status: BUILT, live since the first boot after D-0494 (3). This doc exists becau
 ```plan-state
 stage: built
 phase: live (FOLLOW_LINE=live); grouped whole grounds (J-5450) and stop-4 repeat fix (J-5591) committed; multi-sitting return (J-5597) built behind switch return_sittings, off
-verified: 2026-12-17
-next: D-1563 rules the follows judge seat; J-5715/D-1435 held; J-5604 reads return_sittings after flip
-open_decisions: D-1563
+verified: 2026-12-28
+evidence_read: 2026-12-26
+next: D-1563 ruled 12-18 (v3 on falcon3), defeater not met on 12-12 runs (71 pct, F-7908); J-6644 re-reads on post-boot runs once J-6630 drains the night queue; return_sittings is on; J-5715/D-1435 held
 ```
 
 ## Where things are
@@ -16,6 +16,8 @@ open_decisions: D-1563
 - Ledger view of every job and finding on this line: `plan_ledger.py follow_line`.
 
 ## Current State
+
+- **2026-12-28** (F-8045): J-6644: gate 0 of 150; night queue is oldest first with about 1152 pre-12-19 files ahead, so the post-boot follows read moved to J-6757.
 - **2026-12-17** (F-7341): J-6186 (F-7341): three rewordings of the follows judge replayed on falcon3; best (v3) cuts echo yes 47 to 5 pct, swap 2 pct, hand_checkable 12/12, but paraphrase restatements still pass 9/10 and real yes falls 76 to 62 pct. Bar not met; nothing shipped, live prompt unchanged. Seat question opened as D-1563 (gemma :11442 for this key, or ship v3, or leave).
 
 - **2026-12-14** (F-7239): J-3568 closed (F-7239): follows judge b on falcon3 tells topic apart (other-row consequences yes 3/150) but accepts the claim itself as a consequence 71/150; gemma 0/150. The third-consequence fix (J-2969) did not move the yes-rate; the fall to about 80 pct tracks the 11-25 seat change. Prompt rewording is J-6186; live prompt and seats unchanged.

@@ -10,7 +10,7 @@ stage: shadow
 phase: P0 instruments live; P2s first sound-perception delivery (fire_crackle/cat_purr) live since 2026-07-05; the cross-space edge-layer hypothesis (P1/P2 investment) failed 3 realness tests but passed a 4th (co-evocation, F-0651) -- D-0123 keeps it open indefinitely rather than retired
 verified: 2026-12-08
 evidence_read: 2026-11-20
-next: J-5106 (weather arm and two-family panel rerun, needs judge hubs free), J-2658 (gated read), J-5755 (founder yes/no: run the swap detector from Start-REPL), J-4614 (swap-continuity lab, waits on a real swap row; baseline exists since 2026-12-08). D-0123 keeps the edge-layer hypothesis open.
+next: J-5106 (weather arm and two-family panel rerun, needs judge hubs free), J-2658 (gated read), J-4614 (swap-continuity lab, waits on a real swap row; baseline exists since 2026-12-08; J-5755 done, detector runs from Start-REPL). D-0123 keeps the edge-layer hypothesis open.
 cluster: 0
 ```
 

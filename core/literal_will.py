@@ -216,6 +216,27 @@ def _world_anchor(family: str, location: str) -> bool:
 _NOT_NOUN = (r"(?<!the )(?<!a )(?<!an )(?<!that )(?<!this )(?<!its )(?<!my )(?<!his )(?<!her )(?<!their )"
              r"(?<!our )(?<!your )(?<!of )(?<!no )(?<!every )(?<!each )")
 
+# LOOK NEEDS A LOOK VERB (J-6453 / F-7677; ruling FQ-2): "I will go out to the garden" is not a look. The look family's
+# volition + object path counts only when the thought also holds a look verb after a volition opener in the same
+# sentence (any object; "see if/how/what/whether" is not a look). It is asked of the whole thought, as the shadow that
+# was judged measured it (core/look_verb_shadow.py kept_willed): the sentence with the look verb often names a thing the
+# look table does not list ("I want to observe the bird"), while a neighbouring sentence names the one it does.
+_WILLED_LOOK = re.compile(_NOT_NOUN + r"(?<![\w-])(look|watch|observe|see(?!\s+(?:if|how|what|whether)\b)|"
+                          r"study|gaze|glance|examine|inspect|peer)(?![\w-])")
+# check/open are look verbs for the letterbox only, as they are in the hand ("I will check the letterbox").
+_WILLED_BOX = re.compile(_NOT_NOUN + r"(?<![\w-])(check|open)(?![\w-])[^.!?]{0,50}(?<![\w-])(letterbox|mailbox)(?![\w-])")
+
+
+def kept_willed(text: str) -> bool:
+    openers = _volition_openers()
+    for sentence in _sentences(text):
+        cl = " " + " ".join(sentence.lower().split()) + " "
+        at = [cl.find(o) for o in openers if o in cl]
+        if at and (_WILLED_LOOK.search(cl[min(at):]) or _WILLED_BOX.search(cl[min(at):])):
+            return True
+    return False
+
+
 # BARE OBJECTS (2026-10-04, J-1755 / D-0271, ruled by Travis 2026-10-03 "Restore guarded noun"): a family's
 # Action.bare_objects are read ONLY as the DIRECT object of one of that family's own verbs -- the verb, an optional
 # determiner/quantifier, up to two modifier words, then the noun ("fetch the candles", "bring a spare candle"), or for a
@@ -349,6 +370,7 @@ def classify(thought: str, intention: str = "", *, location: str = "study",
     # regex-split over the WHOLE text and does not depend on family/spec at all, so it was pure
     # waste to recompute it ~30 times (once per _FAMILIES entry) below.
     sentences = _sentences(text)
+    willed_look = kept_willed(text)   # J-6453: asked of the whole thought, once
     readings = []
     for family, spec in _FAMILIES.items():
         # HYPHEN BOUNDARY (2026-09-08, J-0800/F-1149): act_object is a short structured phrase, not
@@ -396,6 +418,7 @@ def classify(thought: str, intention: str = "", *, location: str = "study",
             # text): untouched by this fix — it is not a clause-selection question at all.
             cand_pairs = [(text, "")]
         best = None
+        unwilled = False
         for clause, obj_hit in cand_pairs:
             obj = obj_hit or (act_object or "").lower()
             # features are judged locally to the clause, not across the whole thought
@@ -476,7 +499,8 @@ def classify(thought: str, intention: str = "", *, location: str = "study",
                 intent = deed_grammar
                 weak_vol = bool(volition and obj_hit)
             else:
-                intent = deed_grammar or (volition and obj_vol)
+                # J-6453: for the look family the bare volition + object path also needs a willed look verb.
+                intent = deed_grammar or (volition and obj_vol and (family != "look" or willed_look))
                 weak_vol = False
             # WEAK intent (never DEED, may reach GRAY): felt want, or explicit will in ANOTHER sentence
             # of the same thought (retro lw002: "I need away... the sea offers" — will and object one
@@ -539,11 +563,14 @@ def classify(thought: str, intention: str = "", *, location: str = "study",
                                     "confidence": round(confidence, 2)}}
             if agent_fail:
                 reading["features"]["agent_subject_fail"] = agent_fail
+            unwilled = unwilled or bool(family == "look" and volition and obj_vol and not (deed_grammar or willed_look))
             # keep the strongest verdict across every candidate clause; ties keep the FIRST
             # (earliest-in-text) clause to reach that rank, so single-candidate thoughts (the
             # large majority) are byte-for-byte unchanged from the pre-J-0654 single-clause pick.
             if best is None or _VERDICT_RANK[verdict] > _VERDICT_RANK[best["verdict"]]:
                 best = reading
+        if unwilled and best["verdict"] != "DEED":
+            best["features"]["no_willed_look"] = True   # J-6453: counted in the observe() log, read by nothing
         readings.append(best)
     return readings
 

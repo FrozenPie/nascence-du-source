@@ -45,7 +45,7 @@ print("PASS", want)
 
 fails = 0
 for engine in ("gemma", "yi"):
-    env = {**os.environ, "NASCENCE_DREAMER_ENGINE": engine}
+    env = {**os.environ, "NASCENCE_DREAMER_ENGINE": engine, "NASCENCE_TEST_FENCE": "1"}   # J-6471: the child may not write live data/
     r = subprocess.run([sys.executable, "-X", "utf8", "-c", CHILD, str(ROOT), engine], env=env, cwd=str(ROOT),
                        capture_output=True, text=True, timeout=240)
     print(r.stdout.strip() or r.stderr.strip()[-1500:])

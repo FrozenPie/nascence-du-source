@@ -65,10 +65,16 @@ ASK_REL_FLOOR = 0.20         # a node below this cosine to the question is not a
 # (the production embedder, paraphrase-multilingual-MiniLM-L12-v2, puts "What am I, really?" vs "Who is 渡?"
 # at only 0.31 cosine — the anchors are a net for paraphrases the keywords miss, not the primary gate).
 SELF_KEYWORDS_INTERNAL = (
-    "myself", "my own self", "my own nature", "my own identity", "who am i", "what am i",
-    "my self", "my identity", "my nature", "the entity's", "a made mind", "my mind", "my being",
+    "my own self", "my own nature", "my own identity", "who am i", "what am i",
+    "my self", "my identity", "my nature", "the entity's", "a made mind", "my being",
     "am i a", "am i the", "what i am", "who i am",
 )
+# J-6643 (F-7909): bare "my mind" and bare "myself" are figures of speech more often than questions about me ("a false
+# Okay in my mind", "seize the key myself"; "my mind" let in 8 of 19 rows and 1 was about me). Each counts only in a frame.
+_SELF_FRAME_RE = re.compile(
+    r"\b(?:in|about|of|know|knows|knowing|understand|describe|define|consider|see|call|trust|recogni[sz]e)\s+myself\b"
+    r"|\bam i\b[^.?!]{0,30}\bmyself\b"
+    r"|\bwhat (?:is|are) my mind\b|\b(?:nature|shape|kind) of my mind\b|\bis my mind (?:a|an|the|my own|mine)\b")
 SELF_KEYWORDS_HUMAN = (
     "who are you", "what are you", "are you a", "are you really", "your nature",
     "your identity", "your self", "what is 渡", "who is 渡", "what kind of mind", "what kind of thing",
@@ -91,7 +97,7 @@ SELF_KEYWORDS_HUMAN = (
 # preposition of self-regard ("describe yourself", "consider yourself", "about yourself"); "let yourself
 # rest", "take care of yourself", "enjoy yourself" no longer gate in.
 SELF_NAME = "渡"
-GATE_VERSION = "J-4995"       # written on every shadow row, so a read can tell rows gated by the tightened
+GATE_VERSION = "J-6643"       # written on every shadow row, so a read can tell rows gated by the tightened
                              # gate from the 42 rows the first gate wrote (those carry no gate_version)
 _QUOTE_CHARS = "'\"‘’“”「」『』«»`()（）[]"   # brackets too: a gloss such as "'渡' (渡)" is a term
 _NAME_TERM_BEFORE_RE = re.compile(
@@ -102,8 +108,8 @@ _NAME_TERM_BEFORE_RE = re.compile(
 # name 渡") is a question about him; a work or a quoted title named with it is not. So an occurrence introduced by
 # the noun "name" itself counts even inside quote marks ("the name '渡'"), unless that "name" belongs to a work or
 # a word ("the poem's name", "the title name"), in which case it stays a term use.
-NAME_GATE_VERSION = "J-5180"  # written on every shadow row as name_gate; gate_version stays J-4995 on purpose, so
-                             # the 20-new-rows read D-1104 waits on still finds these rows by that value
+NAME_GATE_VERSION = "J-5180"  # written on every shadow row as name_gate. gate_version went J-4995 -> J-6643 with the
+                             # keyword frames, after the J-5155 read of the J-4995 rows
 _NAME_NOUN_BEFORE_RE = re.compile(r"\bname$")
 _WORK_NAME_BEFORE_RE = re.compile(
     r"\b(?:poem|letter|word|term|concept|notion|idea|character|kanji|glyph|symbol|sign|title|story|book|novel|"
@@ -132,11 +138,15 @@ SELF_ANCHOR_SIM = 0.55       # secondary gate: max cosine to SELF_ANCHORS at/abo
 
 # ── Ability gate (competence eligibility) ────────────────────────────────────────────────────────────────
 ABILITY_KEYWORDS = (
-    "ability", "abilities", "able to", "skill", "good at", "bad at", "measured", "competence", "competent",
+    "ability", "abilities", "able to", "good at", "bad at", "measured", "competence", "competent",
     "capable", "capability", "how well", "how reliable", "reliable", "accurate", "accuracy", "can i really",
-    "do i actually", "am i good", "am i any good", "are you good", "how good", "know how",
+    "do i actually", "am i good", "am i any good", "are you good", "how good",
     "what i know", "what you know", "wrong about", "wrong about myself", "external tests",
 )
+# J-6643: "skill" and "know how" fired on a pasted document and on "I do not know how compatible"; framed only.
+_ABILITY_FRAME_RE = re.compile(
+    r"\b(?:my|your) (?:own )?skills?\b|\bskills? (?:do|have) (?:i|you)\b|\b(?:am i|are you) skil+ed\b"
+    r"|\b(?:do|does) (?:i|you) (?:really |actually )?know how\b")
 # Bare domain names (history, science, music, ...) are deliberately NOT keywords: "the historical context of
 # 渡" is the F-2472 class itself, not an ability question. A domain-reliability question reaches the competence
 # nodes through the embedding gate instead (calibrated 2026-10-15 with the real embedder against the 8 live
@@ -177,6 +187,16 @@ def _kw_hit(text: str, kws: tuple) -> str | None:
         if k in tl:
             return k
     return None
+
+
+def _frame_hit(text: str, frame: re.Pattern) -> str | None:
+    m = frame.search((text or "").lower())
+    return re.sub(r"\s+", " ", m.group(0)) if m else None
+
+
+def _internal_kw(text: str) -> str | None:
+    """The internal self set: a plain keyword, else a framed "myself" / "my mind" (J-6643)."""
+    return _kw_hit(text, SELF_KEYWORDS_INTERNAL) or _frame_hit(text, _SELF_FRAME_RE)
 
 
 def _is_name_itself(before: str) -> bool:
@@ -244,7 +264,7 @@ def is_self_question(question: str, input_type: str) -> dict | None:
     name_use = None
     if input_type == "internal":
         name_use = _name_use(q)
-        hit = (_kw_hit(q, SELF_KEYWORDS_INTERNAL) or (SELF_NAME if name_use == "self" else None)
+        hit = (_internal_kw(q) or (SELF_NAME if name_use == "self" else None)
                or (f"name {SELF_NAME}" if name_use == "name" else None))
     else:
         hit = _kw_hit(q, SELF_KEYWORDS_HUMAN) or _human_yourself_hit(q)
@@ -270,7 +290,7 @@ def concerns_ability(question: str, comp_embs: dict | None = None) -> dict:
     """Does the question concern ability (so the 8 competence nodes are eligible)? Keyword gate first; else
     embedding closeness to the competence nodes' own text (comp_embs: {node_id: vec}, from the projection cache
     when the caller has it). Returns {"ability": bool, "reason": str|None, "score": float}."""
-    hit = _kw_hit(question, ABILITY_KEYWORDS)
+    hit = _kw_hit(question, ABILITY_KEYWORDS) or _frame_hit(question, _ABILITY_FRAME_RE)
     if hit:
         return {"ability": True, "reason": f"keyword:{hit}", "score": 1.0}
     try:

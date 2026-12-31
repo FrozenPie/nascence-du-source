@@ -1,14 +1,17 @@
 # Stand Kinds and Accumulation — stands that hold, and heaps of them (staged 2026-11-18)
 
-**Status:** ⚪ PARTIAL (P0 kind/relation shadow fields and the P1 gates built 2026-11-18, restart-gated; P2-P4 and the deed-link not built). Parent: [identity_estate](../completed/identity_estate.md) (node type "value (earned)").
+> **RETIRED 2026-12-19 (Travis). Superseded by [commitment_and_values](commitment_and_values.md).** Kept as the record
+> of what was built and why; open work and the rulings that still bind are carried in the new plan.
+
+**Status:** ⛔ RETIRED 2026-12-19. Was: PARTIAL (P0 kind/relation shadow fields and the P1 gates built 2026-11-18, restart-gated; P2-P4 and the deed-link not built). Parent: [identity_estate](../completed/identity_estate.md) (node type "value (earned)").
 Related: [sleep_as_a_mode](sleep_as_a_mode.md), [dream_overhaul](dream_overhaul.md), [layered_goals](layered_goals.md).
 Founder idea 2026-11-18; idea I-0163; findings F-5039, F-5040; jobs J-4190, J-4191, J-4192.
 
 ```plan-state
-stage: partial
+stage: superseded
 phase: P0 and P1 built; deed-link shadow on; P2 slice 1 (stand_view, switches off) built J-5700
 verified: 2026-12-18
-next: J-6240 reads gemma deed-link rows; J-4450 founder spot check; J-6346 graded integrity shadow; stand_scan_batches built, off (J-5777); P3-P4 not built
+next: RETIRED 2026-12-19 (Travis): superseded by commitment_and_values (docs/staged/commitment_and_values.md), which carries the open work (J-4450, J-6411) and the rulings that still bind (D-0810, D-0767, D-1318, D-1536). This file is kept as the record of what was built and why. Built and unchanged: P0, P1, deed-link shadow, stand_view (off), stand_scan_batches (off).
 ```
 
 ## 1. The problem, in numbers (all read 2026-11-18)

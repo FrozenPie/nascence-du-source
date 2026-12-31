@@ -1,6 +1,6 @@
 ---
 name: project-nascence-sentence-meaning
-description: "Sentence meaning (12-18, Travis): judge by what a sentence means, not by words; parser + embedder reader drives Du's hands behind switch sentence_reader_live, from his next start"
+description: "Sentence meaning (12-18, Travis): judge by what a sentence means, not by words; parser + embedder reader drives Du's hands behind switch sentence_reader_live, LIVE since his 12-19 start"
 metadata:
   node_type: memory
   type: project

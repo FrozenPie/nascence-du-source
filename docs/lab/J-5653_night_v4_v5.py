@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -51,16 +52,21 @@ def measures(thoughts: list[str]) -> dict:
     return out
 
 
-def load_seeds(n: int, log: Path, db: Path) -> tuple[list[dict], list[str], int]:
-    """The last n logged night thoughts' seeds, the thoughts that preceded them, and how many were dropped."""
-    rows = []
+def _logged(log: Path) -> list[dict]:
+    out = []
     for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
             r = json.loads(line)
         except Exception:
             continue
         if r.get("kind") == "night_thought" and r.get("generated") and r.get("seed_snippet"):
-            rows.append(r)
+            out.append(r)
+    return out
+
+
+def load_seeds(n: int, log: Path, db: Path) -> tuple[list[dict], list[str], int]:
+    """The last n logged night thoughts' seeds, the thoughts that preceded them, and how many were dropped."""
+    rows = _logged(log)
     prior = [r["thought"] for r in rows[:-n]][-nm.AVOID_RECENT_THOUGHTS:]
     con = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
     seeds, dropped = [], 0
@@ -102,15 +108,24 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=84)
     ap.add_argument("--url", default="http://127.0.0.1:11433")
     ap.add_argument("--out", default=str(ROOT / "docs" / "lab" / "J-5653_data" / "runs.jsonl"))
+    ap.add_argument("--seeds-from", default="", help="earlier runs.jsonl: keep only its (sleep_ts, slot) seeds")
     a = ap.parse_args()
-    seeds, prior, dropped = load_seeds(a.n, LIVE_ROOT / "data" / "night_mind_shadow.jsonl",
+    seeds, prior, dropped = load_seeds(10**6 if a.seeds_from else a.n, LIVE_ROOT / "data" / "night_mind_shadow.jsonl",
                                        LIVE_ROOT / "data" / "memory" / "nascence.db")
+    if a.seeds_from:
+        rows = [json.loads(x) for x in Path(a.seeds_from).read_text(encoding="utf-8").splitlines() if x.strip()]
+        want = {(r["sleep_ts"], r["slot"]) for r in rows}
+        every = [s for s in seeds]
+        seeds = [s for s in every if (s["sleep_ts"], s["slot"]) in want]
+        first = next((i for i, s in enumerate(every) if (s["sleep_ts"], s["slot"]) in want), 0)
+        prior = [r["thought"] for r in _logged(LIVE_ROOT / "data" / "night_mind_shadow.jsonl")
+                 if r["sleep_ts"] < every[first]["sleep_ts"]][-nm.AVOID_RECENT_THOUGHTS:]
     print(f"seeds {len(seeds)}  dropped {dropped}")
     if not a.run:
         return 0
     sys.path.append(str(SKILLS))
     import claims
-    why = claims.lab_conflict(("cpu", "gpu"))
+    why = claims.lab_conflict(("cpu", "gpu"), session=os.environ.get("LAB_SESSION"))
     if why:
         print(f"REFUSED: {why}")
         return 2

@@ -88,6 +88,32 @@ def _gap():
 out, calls, rows, f = run({nl.ENV_SWITCH: "on"}, lane_free_fn=_gap, poll_s=0.001)
 assert calls and out["scored"] > 0 and out.get("lane_waited_s") > 0, out
 
+# J-6579: the free test reads the scored server, not every server
+from core import lane_server_slots as ss  # noqa: E402
+_st = {"active": 1, "waiting": 0, "max": 3}
+_real_st, ls.status = ls.status, lambda: dict(_st)
+ss._inflight.clear(); ss._last_end.clear()
+assert nl._lane_free(nl.HOT_URL), "a call held on another server does not block"
+tk = ss._Ticket("11433"); ss.admitted(tk)
+assert not nl._lane_free(nl.HOT_URL), "hot call in flight"
+ss.leave(tk)
+assert not nl._lane_free(nl.HOT_URL), "just ended"
+ss._last_end["11433"] -= 11
+assert nl._lane_free(nl.HOT_URL)
+os.environ[nl.ENV_QUIET] = "30"
+assert not nl._lane_free(nl.HOT_URL)
+del os.environ[nl.ENV_QUIET]
+_st["active"] = 3
+assert not nl._lane_free(nl.HOT_URL), "no lane slot to spare"
+_st.update(active=1, waiting=1)
+assert not nl._lane_free(nl.HOT_URL), "somebody waiting"
+_st.update(active=1, waiting=0)
+_q, ss.server_quiet = ss.server_quiet, None          # cannot be read: the old test
+assert not nl._lane_free(nl.HOT_URL)
+_st["active"] = 0
+assert nl._lane_free(nl.HOT_URL)
+ss.server_quiet, ls.status = _q, _real_st
+
 # only one background thread at a time; the lock is freed when it ends
 _gate, _done = threading.Event(), threading.Event()
 _real = nl.after_night_arrivals_likelihood

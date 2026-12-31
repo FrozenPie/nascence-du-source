@@ -58,6 +58,8 @@ import logging
 import time
 from pathlib import Path
 
+from core.text_clip import clip_field
+
 logger = logging.getLogger("nascence.investigation_deepening_shadow")
 
 _DATA = Path(__file__).parent.parent / "data"
@@ -73,7 +75,9 @@ P2_USE_CUE_TAIL = True
 # J-3810 (D-0711): P2 SHADOW only - narrow the pick: Du's own inner_thought is never an "open thread" handed
 # back to him (nonzero relevance is already required by _scored_pool, D-0390 B). P1's frontier_line() (live)
 # keeps the unnarrowed rule. Empty frozenset = pre-J-3810 P2.
-P2_EXCLUDE_ORIGINS = frozenset({"inner_thought"})
+# J-6465 (D-1620, F-7644): narrowed again - his own deed records (origin 'action': "I did this: ... I had been
+# thinking: ...") are dropped too; they handed his own words back. P2 stays SHADOW only; P1 is unchanged.
+P2_EXCLUDE_ORIGINS = frozenset({"inner_thought", "action"})
 
 # The place/activity cue itself — this is the thing that doesn't exist anywhere else in the codebase
 # (07-07 finding): a query built from WHERE he is and WHAT he's doing, not from his current words.
@@ -140,17 +144,22 @@ def observe_beachcomb(action: str = "", what: str = "", cycle_id: str = "") -> d
         tail = tail[:CUE_TAIL_LIMIT]
         frags = frags[:RETRIEVE_LIMIT]
 
+        # J-6439 (F-7644): content is stored WHOLE. frontier_line() hands it to core/journal.py's
+        # _frontier_note(), which puts it in the live day-recap prompt, and the P2 would-inject text is
+        # built from it: text a model reads is never cut. (It was (f.content or "")[:300] until 12-25:
+        # 295 of 828 logged candidates and 83 of 132 cue_tail entries sat at exactly 300 chars.)
         def _cand(f) -> dict:
-            return {"fragment_id": f.fragment_id, "content": (f.content or "")[:300],
+            return {"fragment_id": f.fragment_id, "content": (f.content or ""),
                     "origin": f.origin, "layer": f.layer, "timestamp": f.timestamp,
                     "relevance": round(f.relevance, 4)}
 
         row = {
-            "ts": round(now, 1), "cycle_id": cycle_id, "action": action, "what": (what or "")[:60],
+            "ts": round(now, 1), "cycle_id": cycle_id, "action": action, "what": clip_field(what or "", 60),   # log-only field
             "query_text": query_text,
             "n_retrieved": len(frags),
             "candidates": [_cand(f) for f in frags],
             "cue_tail": [_cand(f) for f in tail],
+            "content_whole": True,   # J-6439: rows without this key hold content cut at 300 chars
         }
         _DATA.mkdir(parents=True, exist_ok=True)
         with open(_LOG, "a", encoding="utf-8") as fh:

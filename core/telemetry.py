@@ -145,6 +145,27 @@ def take_items() -> dict | None:
     return got
 
 
+def _row_cycle_and_server(row: dict, raw_http: bool = False) -> None:
+    """J-6493: add `cy` (the cycle I am inside, 12 characters of its id) and the per-server note (`sa`, `sw`) to a
+    latency row. Record only; each key is written only when it is known. Never raises."""
+    try:
+        from core import creation_facts as _cf
+        _cid, _basis = _cf.cycle_now()
+        if _cid and _basis == "thread":          # only a call made inside a cycle that is still open
+            row["cy"] = str(_cid)[:12]
+    except Exception:
+        pass
+    if raw_http:                                 # a raw post takes no lane slot, so it has no server note of its own
+        return
+    try:
+        from core import lane_server_slots as _lss
+        _note = _lss.take_note()
+        if _note:
+            row.update(_note)
+    except Exception:
+        pass
+
+
 def log_llm_latency(model: str, node: str, caller: str, secs: float, ok: bool,
                     grammar: int | None = None, think: bool = False, pe: int | None = None,
                     pe_s: float | None = None, ec: int | None = None, ec_s: float | None = None,
@@ -161,6 +182,9 @@ def log_llm_latency(model: str, node: str, caller: str, secs: float, ok: bool,
     tokens), `ec_s` = eval_duration in seconds. Each key is written ONLY when the reply carried it (missing =
     unknown, never 0); no existing key changes. Read by scripts/prefill_share_report.py and
     prefill_share_status().
+    J-6493: `cy` = first 12 characters of the id of the cycle this call was made inside (absent outside a cycle, and on a
+    call made by a task that outlived its cycle); `sa` = calls already in flight on the same server when this one left
+    the lane; `sw` = seconds waited for a per-server slot (only with NASCENCE_LANE_PER_SERVER=1).
     J-5816: `wq` = seconds waited for the lane slot (part of `s`), `pc`/`sc` = user/system prompt characters (a raw-HTTP
     row carries the total as `pc`), `it` = {site: [items shown, items held]} noted by the prompt builder. Read by
     scripts/prompt_timing_report.py. Fail-open; never raises into a call."""
@@ -185,6 +209,7 @@ def log_llm_latency(model: str, node: str, caller: str, secs: float, ok: bool,
                 row[_k] = int(_v) if _nd is None else round(float(_v), _nd)
         if items:
             row["it"] = items
+        _row_cycle_and_server(row, raw_http)
         with open(_LAT, "a", encoding="utf-8") as f:
             f.write(json.dumps(row) + "\n")
     except Exception:

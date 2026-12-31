@@ -5,7 +5,7 @@
 ```plan-state
 stage: shipped
 phase: P2 live since 08-15; 669 nodes on 12-08 (value_earned 283, stand 196, history 139, symbol 2); estate-ask still shadow (ESTATE_ASK_LIVE False); P3/P4 not built
-verified: 2026-12-08
+verified: 2026-12-28
 evidence_read: 2026-09-10
 next: Closed 2026-12-08 (founder). Check jobs still open: none. P3 and P4 are parked, not done.
 cluster: 1
@@ -33,7 +33,10 @@ cluster: 1
 
 ---
 
-## Current State — verified 2026-11-30
+## Current State — verified 2026-12-28
+
+- **2026-12-28** (F-8053): J-6738 (D-1690): the estate-ask keyword fix was already in (J-6643, shadow only, live flip off); re-read waits in J-6718 for 20 J-6643 rows (2 so far).
+- **2026-12-26** (F-8001): J-6643: estate-ask shadow gate_version J-6643 frames 'my mind', 'myself', 'skill', 'know how'; still shadow; re-read at 20 rows (J-6718).
 
 - **2026-11-30** (F-6034): J-5180 (D-1105 C): estate-ask gate now counts questions about the name itself, shadow only, restart-gated; replay adds 25 unique (49 cycles) of 4,088, none removed (F-6034).
 - **2026-11-29** (F-5982): J-4995 (F-5982): the estate-ask self-question gate is tightened in shadow code and waits on a restart. The name no longer counts on internal cycles when it is a quoted title or a word under discussion, the bare word yourself no longer counts on human cycles, and a name-as-term question is compared only with the name-free anchor questions. Replayed on the 42 old shadow rows it drops 39; on the log it cuts internal self-question cycles from 371 to 32 of 3,988 and human hits from 23 to 12 of 159 turns. ESTATE_ASK_LIVE stays False. Two founder questions are open: D-1104 (competence surfacing, option B) and D-1105 (whether questions about the meaning of his name are self-questions, since the ruled D-0424 class was exactly those). A re-read job is gated on 20 new shadow rows that carry gate_version J-4995.

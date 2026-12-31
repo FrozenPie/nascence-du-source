@@ -64,12 +64,12 @@ for pk, per in peers.PERSONAS.items():
 check("[2] cap constant", imn._REPLY_LETTER_CAP, 3600)
 check("[2] cap holds the longest letter seen (3189)", imn._REPLY_LETTER_CAP >= 3189, True)
 check("[2] max tokens constant", imn._REPLY_MAX_TOKENS, 700)
-call = src[src.index("_rd = await call_node_json(self.conscious_urls, _rsys,"):]
+call = src[src.index('_ru = await self._flow_letter_user("reply"'):]
 call = call[:call.index("_reply = ")]
 # Re-pin: the slice became _flow_cut (factory flow C-091), which hands the letter back whole under `whole_text`.
 check("[2] call uses the cap", 'self._flow_cut(_last, _REPLY_LETTER_CAP, "im.reply.their_letter")' in call and "[:1200]" not in call, True)
 check("[2] call uses max tokens const", "max_tokens=_REPLY_MAX_TOKENS" in call, True)
-check("[2] user prompt names the friend", "+ _peers.letter_heading(_pk, _lr)" in call and "His letter" not in call, True)
+check("[2] user prompt names the friend", "tail=_peers.letter_heading(_pk, _lr)" in call and "His letter" not in call, True)
 
 # [3]
 c = imn._clean_reply_letter

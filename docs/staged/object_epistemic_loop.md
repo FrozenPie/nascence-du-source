@@ -5,14 +5,14 @@
 ```plan-state
 stage: partial
 phase: Phases 1 to 3 built and booted; NASCENCE_GENERIC_OBJECT_TESTS on by default, LEDGER_HYPOTHESIS_READBACK off (reach-limited, F-5358; J-2382 done); Phase 4 stays shadow-only (D-0465)
-verified: 2026-12-15
-evidence_read: 2026-11-20
+verified: 2026-12-26
+evidence_read: 2026-12-26
 next: J-3439 intervention-test read from 12-10; J-4451 hand-label needs 20 post-gate inferences (2 on 12-08), then J-4452
-open_decisions: D-1558
 cluster: 7
 ```
 
-## Current State — verified 2026-12-15
+## Current State — verified 2026-12-26
+- **2026-12-26** (F-7990): J-4451 read (F-7990): the J-4174 precision gate yields almost no hits offline or live (2 of 4 distinct real); claim words not widened (J-4452 folded in). Read-back stays off.
 
 - **2026-12-15** (F-7291): J-6212 (D-1526 widen), F-7291: two more places built on jobrun/J-6212 (not merged): any looked-at thing named by its head noun, and "X ... because ..." explanations. Replay and Claude's hand read: 6 real of 36, 22 musings, so shadow only (NASCENCE_OBJHYP_PLACES default shadow, log data/objhyp_places_shadow.jsonl, no object-store write). D-1558 open (keep shadow / live / shelve); J-6239 reads the shadow rows. J-4451 and J-4452 stay open.
 - **2026-12-12** (F-7082): J-6062: hand read, 2 of 11 inferences real (1 of 2 since the gate); rare because thoughts seldom state a claim about the thing. Recommend shelve with read-back off (D-1526 open).

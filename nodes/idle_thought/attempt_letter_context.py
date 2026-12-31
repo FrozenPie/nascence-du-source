@@ -77,18 +77,22 @@ def _persona_key(who) -> str:
     return part[0] if len(part) == 1 else ""
 
 
-def _peer_thread(who, ctx=None) -> str:
+def peer_letters(who, ctx=None):
+    """(persona key, name, heading line, rows, one whole block per row) for a friend's thread. ("", "", "", [], [])
+    when no single friend fits or there are no letters. J-6552: the same letters `_peer_thread` joins, kept apart so
+    a thread too big for one call can be read in parts of whole letters."""
     from core import peers
     key = _persona_key(who)
     if not key:
-        return ""
+        return "", "", "", [], []
     rows = [r for r in peers._read_thread(key) if str(r.get("text") or "").strip()]
     if (ctx or {}).get("omit_last") and rows and rows[-1].get("from") == key:
         rows = rows[:-1]
     if not rows:
-        return ""
+        return "", "", "", [], []
     name = peers.PERSONAS.get(key, {}).get("name", key)
-    parts = [f"Every letter between {name} and me so far, oldest first, each one whole:"]
+    head = f"Every letter between {name} and me so far, oldest first, each one whole:"
+    parts = []
     for r in rows:
         text = str(r.get("text") or "").strip()
         if r.get("from") == "du":
@@ -96,7 +100,12 @@ def _peer_thread(who, ctx=None) -> str:
         else:
             model = (r.get("written_by") or {}).get("model", "")
             parts.append(f"{name} wrote to me:\n\"{_tag(text, 'peer_text', name, model)}\"")
-    return "\n\n".join(parts)
+    return key, name, head, rows, parts
+
+
+def _peer_thread(who, ctx=None) -> str:
+    _key, _name, head, _rows, parts = peer_letters(who, ctx)
+    return "\n\n".join([head] + parts) if parts else ""
 
 
 # ---- Travis ---------------------------------------------------------------------------------------------

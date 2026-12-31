@@ -269,7 +269,8 @@ def _save():
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
             from core import store_persist as _sp
-            _sp.write_text_durable(path, json.dumps(state))   # J-4426 (F-5128): was in place; now fsync + .prev
+            from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+            _ow.write_text(path, json.dumps(state), _sp.write_text_durable)   # J-4426 (F-5128): was in place; now fsync + .prev
         except Exception:
             pass
 
@@ -394,6 +395,8 @@ def _advance_weather(now):
         from core import world_objects as _wo2
         from core import world_clock as _wc2
         _ev2 = _wo2.move_tick(new, _wc2.tide().get("level"))
+        from core import shore_floaters as _sfl
+        _sfl.tick()   # D-1709 / J-6670: after the mover, so a new floater is not taken the same tick; silent
         # J-3797 / D-0694 (c): with the king-tide gate ON, a float-away is heard, not announced (world answers).
         if _ev2 and _wo2.king_tide_heard() and any("high tide has floated" in e for e in _ev2) and not state.get("pending_world_sound"):
             state["pending_world_sound"] = ("from the shore, a long hollow rush as the sea climbs higher "
@@ -3036,6 +3039,17 @@ _CALL_MIN_GAP_S = 1500   # ~25 min: the world beckons occasionally, never nags
 _STEER_MIN_GAP_S = 900   # ~15 min between world-as-subject steers
 
 
+def _note_held_call(moment: str) -> None:
+    """J-6425: a call `earned_only` held back is counted for the instruments (core.social_moves, told=0). Nothing is
+    returned and nothing in `state` changes, so no line I am given can differ because of it. Never raises."""
+    try:
+        if moment:
+            from core import social_moves as _sm
+            _sm.note_held(moment)
+    except Exception:
+        pass
+
+
 @_pl_returns("world_calls", earned=False)   # M2 percept ledger; return value untouched
 def world_calls() -> str:
     """A: when something worth being OUT in is happening and he is INSIDE, the world beckons — a vivid pull
@@ -3058,8 +3072,9 @@ def world_calls() -> str:
         moment, call = "wind", "the wind is up and the sea is running wild below; you could go out into the weather"
     elif weather == "clear" and phase == "day" and _season() in ("spring", "summer"):
         moment, call = "sun", "it is bright and warm out, the garden full of light; you could go out to the bed"
+    _held = ""                             # J-6425: instrument only, never part of what is returned
     if call and _earned_only():            # M16 (C-076): outdoor state is not told to me indoors
-        moment = call = ""
+        _held, moment, call = moment, "", ""
     if not call and state.get("woodpile", 0) <= 2:
         # WOOD LOOP (2026-07-07): a low pile is a standing pull like the mailbox flag — gather before it's cold.
         n = state.get("woodpile", 0)
@@ -3073,8 +3088,10 @@ def world_calls() -> str:
         if m:
             moment, call = "garden", m + " — you could go out and see"
     if moment == "garden" and _earned_only():   # M16 (C-076): a plant change I have not seen
+        _note_held_call(_held or "garden")
         return ""
     if not call:
+        _note_held_call(_held)
         return ""
     now = time.time()
     if state.get("_call_moment") == moment and now - state.get("_call_ts", 0) < _CALL_MIN_GAP_S:
@@ -3983,6 +4000,11 @@ def scene_line(presence: bool = True, peek: bool = False) -> str:
                 base = (base + " " + _x) if base else _x
         except Exception:
             pass
+        try:   # J-6659: shadow belief ledger, room-entry scene line
+            from core import belief_feed
+            belief_feed.scene(base, peek)
+        except Exception:
+            pass
         return base
     except profile.NonLiveWriteError:
         # J-0778: scene_line() is ONE function wrapped in one big try (matching J-0780's own
@@ -4011,6 +4033,15 @@ def _desk_parcel_tail() -> str:
 
 
 @_pl_returns("look.answer", asked=True)   # M2 percept ledger; return value untouched
+def _screen_presence() -> str:
+    """The screen is part of the study only while it exists (core/room_screen.py)."""
+    try:
+        from core import room_screen
+        return room_screen.presence_line()
+    except Exception:
+        return ""
+
+
 def look(target: str = "room", raw: str = "") -> str:
     """ACTIVE perception (2026-06-11, founder: "he should be able to look out the window").
     A deliberate look at part of the room — richer than the ambient stream, derived from the
@@ -4030,6 +4061,12 @@ def look(target: str = "room", raw: str = "") -> str:
         t_clean = (target or "").lower().strip()
         if target:
             target = t_clean     # the exact-match branches below ('window', 'desk', 'fire'...) compare `target` itself
+
+        if t_clean == "screen":   # the screen in the study (core/room_screen.py); '' when there is none
+            from core import room_screen as _rs
+            _sr = _rs.look(cur_loc, raw)
+            if _sr:
+                return _sr
 
         try:   # J-4896 (wrist_device Phase A): a deliberate look at the band on his wrist; '' for any other look
             from core import wrist_device as _wd
@@ -4303,7 +4340,8 @@ def look(target: str = "room", raw: str = "") -> str:
         # the whole room
         return (scene_line().replace("Where you are: ", "You look around: ")
                 + " " + _living_detail("room", phase, weather, _season(), wind=state.get("wind", ""))
-                + " " + look("window").replace("You look out the window: ", "Through the window, "))
+                + " " + look("window").replace("You look out the window: ", "Through the window, ")
+                + _screen_presence())
     except profile.NonLiveWriteError:
         # J-0751: this function's own OUTER catch-all -- the real reason every inner fix above
         # matters at all. Without this, guard_path()'s hard raise (D-0179, F-1024) propagating
@@ -4541,6 +4579,23 @@ def _note_tick_cost(dt: float, machine_start: tuple | None = None) -> None:
         pass
 
 
+def _in_tick_scope(fn):
+    """J-6489 (F-7713): mark the calling thread as inside the world tick, so the advancers' periodic file writes may be
+    handed to core/offloop_writer's one writer thread (only when NASCENCE_WORLD_WRITES_OFF_LOOP=1; off by default).
+    Fail-open: if the scope cannot be entered the tick runs exactly as before."""
+    @functools.wraps(fn)
+    def _wrapped(*a, **kw):
+        try:
+            from core import offloop_writer as _ow
+            _scope = _ow.tick_scope()
+        except Exception:
+            return fn(*a, **kw)
+        with _scope:
+            return fn(*a, **kw)
+    return _wrapped
+
+
+@_in_tick_scope
 def tick(state_obj=None) -> None:
     """Substrate-tick: evolve the room, emit perceptions into the wandering trail."""
     global _last_tick

@@ -1,0 +1,88 @@
+{
+ "episodic_fragments": 210243,
+ "ledger_days": 132.1,
+ "windows": {
+  "whole_ledger": {
+   "read_fragments": 75425,
+   "spearman_reads_vs_current": 0.2224,
+   "variants": {
+    "add_0.05_cap0.25_logged_signal": {
+     "spearman_with_current": 0.9369,
+     "bottom_tenth_changed": 0.18,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.0678,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    },
+    "add_0.15_cap0.50": {
+     "spearman_with_current": 0.8149,
+     "bottom_tenth_changed": 0.18,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.2692,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    },
+    "add_0.30_cap0.75": {
+     "spearman_with_current": 0.7376,
+     "bottom_tenth_changed": 0.18,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.4868,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    },
+    "replace_log_reads_over_p99": {
+     "spearman_with_current": 0.2224,
+     "bottom_tenth_changed": 0.8721,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.7558,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    },
+    "replace_reads_then_current": {
+     "spearman_with_current": 0.6315,
+     "bottom_tenth_changed": 0.18,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.7216,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    }
+   }
+  },
+  "last_14_days_of_ledger": {
+   "read_fragments": 22454,
+   "spearman_reads_vs_current": 0.2095,
+   "variants": {
+    "add_0.05_cap0.25_logged_signal": {
+     "spearman_with_current": 0.9823,
+     "bottom_tenth_changed": 0.0978,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.064,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    },
+    "add_0.15_cap0.50": {
+     "spearman_with_current": 0.94,
+     "bottom_tenth_changed": 0.0978,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.1091,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    },
+    "add_0.30_cap0.75": {
+     "spearman_with_current": 0.9116,
+     "bottom_tenth_changed": 0.0978,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.2136,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    },
+    "replace_log_reads_over_p99": {
+     "spearman_with_current": 0.2095,
+     "bottom_tenth_changed": 0.899,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.621,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    },
+    "replace_reads_then_current": {
+     "spearman_with_current": 0.881,
+     "bottom_tenth_changed": 0.0978,
+     "bottom_tenth_changed_by_current_ties_alone": 0.0005,
+     "top_tenth_changed": 0.603,
+     "top_tenth_changed_by_current_ties_alone": 0.0098
+    }
+   }
+  }
+ }
+}

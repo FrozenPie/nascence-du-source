@@ -546,6 +546,11 @@ _NO_REPLY_LINE = ("Do not repeat anything you have already written to him; tell 
                   "own world.")
 
 
+_ANSWERED_REPLY_HEAD = ("His last letter to you. You have ALREADY answered it: you have written to him since, and he "
+                        "has not written back. It is here whole so that you have his own words in front of you. It is "
+                        "not a new letter and it is not to be answered again:")
+
+
 def _build_user(thread: str, du_context: str, reply_to: str, stance: str | None = None,
                 no_reply: bool = False) -> str:
     """`no_reply` (J-2980, F-3665): True only when deliver_daily is writing with NO fresh reply from him to answer
@@ -562,7 +567,12 @@ def _build_user(thread: str, du_context: str, reply_to: str, stance: str | None 
     elif thread:
         parts.append("Your correspondence so far (oldest first, most recent last):\n" + thread.strip())
     if reply_to:
-        parts.append("His latest letter to you, which you are now answering:\n\"" + reply_to.strip() + "\"")
+        # J-6710 (F-7989): no_reply with a reply_to is the challenge/mixed fallback (_last_du_letter): I have not
+        # written again and this persona has written since, so the letter must not read as the one now being answered.
+        head = "His latest letter to you, which you are now answering:"
+        if no_reply and not _flow_on("peer_answered_mark_off"):
+            head = _ANSWERED_REPLY_HEAD
+        parts.append(head + "\n\"" + reply_to.strip() + "\"")
     if not thread and not reply_to:
         parts.append("This is your FIRST letter to him. You have lately heard of this friend who lives alone "
                      "in a cottage with a garden above the sea and reads very widely, and you write to open "
@@ -1111,7 +1121,10 @@ _DEGENERATE_NON_LATIN_RATIO = 0.10   # empirical margin: real-corpus baseline no
 # (twain #21 did, 2026-09-16) — and the letter is retried at the next deliver_due that is not inside
 # _DEGENERATE_SKIP_COOLDOWN_H. The quality log above keeps recording EVERY failed attempt (additive
 # `attempt` key; `skipped: true` on the last attempt of a skipped letter). NOT live until Du's next boot.
-_DEGENERATE_MAX_RETRIES = 2          # D-0346 fixes the count at 2: up to 3 attempts (generations) per letter
+# D-1673 (J-6678, 2026-12-26) supersedes D-0346's count of 2 and with it D-0404's wait before a retry: 0 of 4 retries
+# ever helped (F-7874), so a flagged letter is skipped at once and tried at the next opportunity. The retry and
+# idle-unload code is kept; it runs only when this is above 0.
+_DEGENERATE_MAX_RETRIES = 0
 _RETRY_TEMPERATURES = (0.85, 0.75, 0.65)   # attempt n uses [n-1]; attempt 1 is the shipped 0.85, unchanged
 _DEGENERATE_SKIP_COOLDOWN_H = 6      # why 6: see _on_degenerate_cooldown
 _degenerate_skip_ts: dict[str, float] = {}   # persona -> when its letter was last skipped (in-memory only)
@@ -1432,7 +1445,7 @@ async def _deliver_daily(persona: str, *, force: bool) -> bool:
         logger.warning("[peers] %s: all %d attempts degenerate -- delivery SKIPPED this cycle (nothing delivered, "
                        "nothing appended to the thread); not retried by deliver_due for %dh", persona,
                        _DEGENERATE_MAX_RETRIES + 1, _DEGENERATE_SKIP_COOLDOWN_H)
-        _outcome.why(f"all {_DEGENERATE_MAX_RETRIES + 1} attempts came out garbled")
+        _outcome.why(f"the letter came out garbled ({_DEGENERATE_MAX_RETRIES + 1} attempt(s))")
         return False
     if not text:
         _outcome.why("the model returned an empty letter")

@@ -71,7 +71,8 @@ def _save(d: dict) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         from core import store_persist as _sp
-        _sp.write_text_durable(path, json.dumps(d, ensure_ascii=False))   # J-4426 (F-5128): was in place; now fsync + .prev
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.write_text(path, json.dumps(d, ensure_ascii=False), _sp.write_text_durable)   # J-4426 (F-5128): was in place; now fsync + .prev
     except Exception:
         pass
 
@@ -79,8 +80,8 @@ def _save(d: dict) -> None:
 def _log(rec: dict) -> None:
     path = profile.guard_path(_EVENTS)   # J-0610; raises before any I/O if non-live (D-0179, J-0704)
     try:
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.append_line(path, json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
     except Exception:
         pass
 

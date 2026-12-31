@@ -2,8 +2,9 @@
 
 ```plan-state
 stage: shadow
-verified: 2026-12-09
-next: Writer built and running (300 rows on 12-08); J-5305 done, F-6440: no row yet falls inside a tom visit, so identity is untested. J-5457 re-reads once cat rows overlap a visit, then asks founder about promotion
+verified: 2026-12-24
+evidence_read: 2026-12-24
+next: After the next start, read the first written sightings (shadow rows carry subject and sighting_fragment_id); a wrong cat named reopens D-1626
 ```
 
 
@@ -39,6 +40,9 @@ Test with temp-path stores, never the live DB. Restart-gated.
 - Which world fact is the subject id for grey (no visit window; n=3 look rows, F-6100)?
 - Does a sighting also need the thought that prompted it? (the deed ledgers carry `text`.)
 
-## Current State — verified 2026-12-09
+## Current State — verified 2026-12-24
+
+- **2026-12-24** (F-7701) [SUPERSEDES the earlier note 'D-1626' - where they disagree, this bullet wins]: J-6467 (D-1626): per-sighting writer built in core/activity_sighting.py and flag activity_sighting_write ON (data/life_flags.json; off: scripts/life_flags.py cat_sighting off). Smoke-Root named only when she is where Du is and the tom is away. Restart-gated; no live sighting read yet.
+- **2026-12-24** (F-7671): J-6075: 24 cat rows since ce827cb9; Smoke-Root same place as Du in 19, tom present 0, neither 5 (F-7671). Tom-vs-Smoke-Root still untested. Promotion put to Travis as D-1626; nothing built, no flag changed.
 
 - **2026-12-09** (F-6750): Alarm was the stray tom vs Smoke-Root; do not promote the writer until the row can tell them apart.

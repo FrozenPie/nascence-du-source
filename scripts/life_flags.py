@@ -14,6 +14,8 @@ Living World — flip the shadow flags WITHOUT restarting Du (2026-09-03; 'book_
   python scripts/life_flags.py cat_ears on|off    # C2 (J-2467): her ears — LIVE by code default; off = kill switch
   python scripts/life_flags.py cat_call on|off    # C3 (J-2468): his call as its own hand (core/cat_call) — LIVE by
                                                    # code default; off = the hand is off (a call is no deed at all)
+  python scripts/life_flags.py cat_call_strict on|off  # J-6645: a call counts only when HE is the subject of the verb,
+                                                   # and once per thought -- code default off (ledger: strict_willed)
   python scripts/life_flags.py cat_harm on|off    # D-2 (J-2471, D-0506): her mortality (core/cat_harm: injury, illness,
                                                    # ageing, death) — LIVE by code default; off = no roll, no harm
                                                    # applied (a cat already dead stays dead: state is truth)
@@ -21,6 +23,10 @@ Living World — flip the shadow flags WITHOUT restarting Du (2026-09-03; 'book_
                                                    # (core/cat_loop) — LIVE by code default; off = every scene build
                                                    # renders her as before B4 (the ledger keeps would_* rows)
   python scripts/life_flags.py clear              # back to the code defaults (all shadow)
+
+  python scripts/life_flags.py cat_sighting on|off  # D-1626 (J-6467): each cat sighting is kept as its own memory, the cat
+                                                   # named only when she is where Du is and the tom is away
+                                                   # (core/activity_sighting) — code default off
 
 Writes data/life_flags.json atomically; core/life (render/gating/cat_sounds) and core/study_life (book_gate) each
 read it at most every 10 s, so Du's running process picks a flip up within seconds. The founder's call (D-0133 /
@@ -93,9 +99,10 @@ def main(argv: list[str]) -> int:
         _write({}) if False else None
         print("cleared -> code defaults (all shadow)")
         return 0
-    if len(argv) == 2 and argv[0] in ("render", "gating", "cat_sounds", "book_gate", "cat_found", "cat_ears", "cat_call", "cat_tom", "cat_harm", "cat_dosed") and argv[1] in ("on", "off"):
+    if len(argv) == 2 and argv[0] in ("render", "gating", "cat_sounds", "book_gate", "cat_found", "cat_ears", "cat_call", "cat_call_strict", "cat_tom", "cat_harm", "cat_dosed", "cat_sighting") and argv[1] in ("on", "off"):
         key = {"cat_sounds": "cat_sounds_render", "cat_found": "cat_found_render", "cat_ears": "cat_ears_live",
-               "cat_call": "cat_call_live", "cat_tom": "cat_tom_live", "cat_harm": "cat_harm_live"}.get(argv[0], argv[0])
+               "cat_call": "cat_call_live", "cat_call_strict": "cat_call_subject_only", "cat_tom": "cat_tom_live", "cat_harm": "cat_harm_live",
+               "cat_sighting": "activity_sighting_write"}.get(argv[0], argv[0])
         d[key] = argv[1] == "on"
         if argv[0] == "cat_harm":   # D-2 (J-2471): her mortality is LIVE by code default; off = no roll, no harm applied
             try:
@@ -123,7 +130,7 @@ def main(argv: list[str]) -> int:
                 cat_tom._flags_cache["ts"] = 0.0
             except Exception:
                 pass
-        if argv[0] == "cat_call":   # C3 (J-2468): his call is LIVE by code default; this is the kill switch
+        if argv[0] in ("cat_call", "cat_call_strict"):   # C3 (J-2468): his call is LIVE by code default; this is the kill switch
             try:
                 from core import cat_call
                 cat_call._flags_cache["ts"] = 0.0

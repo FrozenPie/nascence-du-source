@@ -103,6 +103,8 @@ def main():
     ap.add_argument("--data-dir", default=str(ROOT / "data"))
     ap.add_argument("--now", type=float, default=None)
     ap.add_argument("--seed", type=int, default=6318)
+    ap.add_argument("--top-up", action="store_true", help="fill a class to 24 from its other age bands")
+    ap.add_argument("--name", default="key_draft", help="file stem under --out")
     a = ap.parse_args()
     data, now = Path(a.data_dir), a.now or time.time()
     rng = random.Random(a.seed)
@@ -111,34 +113,52 @@ def main():
     for evs in pools.values():
         for e in evs:
             df.update(ab.stems(" ".join(str(e.get(k, "")) for k in ("thought", "text", "title"))))
-    items, short, used = [], [], set()
+    items, short, used, topped = [], [], set(), []
+
+    def take(cls, band, cell, want, got=0):
+        """Up to `want` more items from this cell's shuffled events (consumed from the front), numbered after `got`."""
+        while cell and got < want:
+            e = cell.pop(0)
+            q = question(cls, e, df)
+            if q is None or q["question"] in used:
+                continue
+            used.add(q["question"])
+            gold = e.get("text") or e.get("thought") or f"{e.get('title')} ({e.get('subject')})"
+            got += 1
+            items.append({"id": f"{cls}-{band}-{got}", "class": cls, "band": band, "ts": e["ts"],
+                          "date": str(ab.to_date(e["ts"])), "question": q["question"], "details": q["details"],
+                          "gold_record": gold, "source": e["source"], "locator": e["locator"],
+                          "second_reader": ""})
+        return got
+
     for cls, evs in pools.items():
+        cells, got = {}, {}
         for band, lo, hi in BANDS:
-            cell = [e for e in evs if now - hi * 86400 <= e["ts"] < now - lo * 86400]
-            rng.shuffle(cell)
-            got = 0
-            for e in cell:
-                if got == PER_CELL:
-                    break
-                q = question(cls, e, df)
-                if q is None or q["question"] in used:
-                    continue
-                used.add(q["question"])
-                gold = e.get("text") or e.get("thought") or f"{e.get('title')} ({e.get('subject')})"
-                items.append({"id": f"{cls}-{band}-{got + 1}", "class": cls, "band": band, "ts": e["ts"],
-                              "date": str(ab.to_date(e["ts"])), "question": q["question"], "details": q["details"],
-                              "gold_record": gold, "source": e["source"], "locator": e["locator"],
-                              "second_reader": ""})
-                got += 1
-            if got < PER_CELL:
-                short.append(f"{cls}/{band}: {got} of {PER_CELL} (pool {len(cell)})")
+            cells[band] = [e for e in evs if now - hi * 86400 <= e["ts"] < now - lo * 86400]
+            rng.shuffle(cells[band])
+            pool_n = len(cells[band])
+            got[band] = take(cls, band, cells[band], PER_CELL)
+            if got[band] < PER_CELL:
+                short.append(f"{cls}/{band}: {got[band]} of {PER_CELL} (pool {pool_n})")
+        # --top-up: a class short of 24 takes one more at a time from its other bands, so each class still has 24
+        while a.top_up and sum(got.values()) < PER_CELL * len(BANDS):
+            before = sum(got.values())
+            for band, _, _ in BANDS:
+                if sum(got.values()) < PER_CELL * len(BANDS):
+                    n = take(cls, band, cells[band], got[band] + 1, got[band])
+                    if n > got[band]:
+                        topped.append(f"{cls}-{band}-{n}")
+                    got[band] = n
+            if sum(got.values()) == before:
+                break
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     body = "".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items).encode("utf-8")
-    (out / "key_draft.jsonl").write_bytes(body)
+    (out / f"{a.name}.jsonl").write_bytes(body)
     meta = {"items": len(items), "sha256": hashlib.sha256(body).hexdigest(), "now": now, "seed": a.seed,
-            "pools": {c: len(v) for c, v in pools.items()}, "short_cells": short}
-    (out / "key_draft.meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+            "pools": {c: len(v) for c, v in pools.items()}, "short_cells": short, "topped_up": topped,
+            "by_class": dict(collections.Counter(i["class"] for i in items))}
+    (out / f"{a.name}.meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(json.dumps(meta, indent=1))
 
 

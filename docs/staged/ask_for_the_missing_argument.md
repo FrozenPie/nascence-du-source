@@ -11,8 +11,8 @@ F-6899 and `docs/reviews/silent_refusals_missing_argument_2026-12-11.md`. One fa
 ```plan-state
 stage: designed
 phase: draft; nothing built
-verified: 2026-12-19
-next: M0 record-only rows for refusals with a named missing slot; then read the count before any question is shown
+verified: 2026-12-24
+next: Read data/ask_slot.jsonl refused rows after 30 days of running, then Travis decides flow_switch on ask_slot
 ```
 
 ## 1. What already exists (searched 2026-12-19)
@@ -68,3 +68,7 @@ New behaviour goes in a helper module; a new prompt site is registered; text is 
 ## 8. Choices made in drafting (Claude, 2026-12-19; Travis may change)
 Narrow trigger; fixed wording, no model call; my next thought answers; record first. A letter whose friend I name is
 written by the normal reply hand, not at once by the asker.
+
+## Current State — verified 2026-12-24
+
+- **2026-12-24** (F-7667): J-6424: the who slot is built (branch jobrun/J-6424, commit 909d238f, not yet merged). nodes/idle_thought/after_thought_ask_slot.py: refused rows always on in data/ask_slot.jsonl (M0 for the two letter hands); asking, seed line and answer behind switch ask_slot, off, flip owner Travis. This goes ahead of the M1 30-day read: the switch stays off until that read. Where, what and which slots are not built. function_size_ratchet accept (_think +11) is still to run after merge.

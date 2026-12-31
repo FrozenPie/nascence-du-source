@@ -16,16 +16,28 @@ USAGE
   python scripts/humanity_scorecard.py            print the table
   python scripts/humanity_scorecard.py --write    print, append a snapshot, rewrite the markdown report
   python scripts/humanity_scorecard.py --weeks    also print the last 8 ISO weeks
+  python scripts/humanity_scorecard.py --data DIR  read the logs from DIR instead of <repo>/data (still read-only)
+  python scripts/humanity_scorecard.py --write --no-snapshot   rewrite the markdown report only
 """
 import sys, os, json, re, argparse, statistics as st, collections, datetime as dt
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-SCORECARD_VERSION = 3
+SCORECARD_VERSION = 4
 CHANGES = ["v1 2026-11-16: first version (T-0140).",
            "v2 2026-12-08: soc_attrib is context only, its number being retired (D-1278, F-6452; J-5662).",
            "v3 2026-12-18: calibration_r and pred_gap are computed within each domain; a domain whose measured side "
-           "has no variance in a period is left out, and a period with none left reads 'cannot say' (J-6311, J-6291)."]
+           "has no variance in a period is left out, and a period with none left reads 'cannot say' (J-6311, J-6291).",
+           "v4 2026-12-25: frontier_resolved counts the questions in data/frontier_archive.json too. Since the faded rows "
+           "began moving there (J-5147, D-0849) the live file kept every resolved question of an old month and lost most "
+           "of its faded ones, so old months read far more resolved than they were and the row read as a fall (F-7706, "
+           "J-6473). The old live-file figure stays as a context row, and three context rows are added: questions born, "
+           "hand dispatch other than look, and how many world queries the grounding row rests on. The wording of the "
+           "real_hand and grounding_deficit definitions now says what the rows count; their numbers are computed as before.",
+           "v4 addition 2026-12-25, before any v4 snapshot was taken: two rows for human-turn world queries only "
+           "(grounding_deficit_human, world_queries_human). They read the input_type and query_source labels the probe "
+           "writes from the first restart after J-6487; every earlier row has a blank input_type, so the rows are empty "
+           "for all earlier months. No existing row changed (F-7714, J-6487)."]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
@@ -47,7 +59,11 @@ MEASURES = [
     ('dream_resolved', 'closure', 'Dreams judged resolved', +1, 0.03, 20,
      'share of rows in data/logs/dream_resolution_shadow.jsonl with a truthy judge_verdict (rows with a verdict only)'),
     ('frontier_resolved', 'closure', 'Questions resolved (by birth month)', +1, 0.03, 50,
-     'share of data/frontier.json questions born in the period whose status is resolved/answered/closed, as of the run; recent months can still mature'),
+     'share of questions born in the period, in data/frontier.json plus data/frontier_archive.json (the faded rows moved out of the live file), whose status is resolved/answered/closed, as of the run; recent months can still mature. A resolved status is mostly a word-overlap or judge close, not a checked answer'),
+    ('frontier_resolved_live', 'closure', 'Questions resolved, live file only (old v3 figure)', 0, 0, 50,
+     'the same share over data/frontier.json alone; context only: it rises for old months as their faded questions are moved to the archive, so it is not a trend'),
+    ('frontier_born', 'context', 'Questions born', 0, 0, 1,
+     'count of questions born in the period, live file plus archive'),
     ('pursuit_would_resolve', 'closure', 'Pursuit close-asks that would resolve', +1, 0.05, 10,
      'share of rows in data/logs/pursuit_close_shadow.jsonl with would_resolve true'),
     ('pursuit_advance', 'closure', 'Pursuit steps that advance', +1, 0.05, 50,
@@ -76,7 +92,9 @@ MEASURES = [
     ('topic_share', 'attention', 'Modal-topic share per day', -1, 0.10, 3,
      'median over days (n>=8 cycles) of the last modal_share row per day in data/topic_perseveration.jsonl (J-2152 gauge, from 2026-09-17)'),
     ('real_hand', 'deeds', 'Thoughts with a real hand dispatch', +1, 0.02, 200,
-     'share of rows in data/hands_trace.jsonl with a non-empty hands list'),
+     'share of rows in data/hands_trace.jsonl with a non-empty hands list. A row is one thought; a hand is any world answer, and looking around counts the same as planting or building, so this row moves mostly with how often he looks'),
+    ('real_hand_not_look', 'deeds', 'Thoughts with a hand other than look', 0, 0, 200,
+     'share of rows in data/hands_trace.jsonl whose hands list has at least one hand that is not look; context only, added so the row above can be read against it'),
     ('soc_intent', 'social', 'Reply tracks the human intent', +1, 0.08, 20,
      'share true of tracks_intent in data/social_cognition_shadow.jsonl, dated by human_ts'),
     ('soc_attrib', 'social', 'Claims about the human supported (retired)', 0, 0, 20,
@@ -86,10 +104,18 @@ MEASURES = [
     ('gist_faithful', 'memory', 'Gist faithfulness', +1, 0.04, 50,
      'mean faithful over rows of data/memory_levels_shadow.jsonl'),
     ('grounding_deficit', 'memory', 'World queries with a grounding deficit', -1, 0.06, 30,
-     'share of world_query rows in data/retrieval_probe_log.jsonl with grounding_deficit true'),
+     'share of world_query rows in data/retrieval_probe_log.jsonl with grounding_deficit true. world_query is a keyword match on the retrieval query (core/retrieval_probe.py: book, read, study, what is, how do, how does, which and the like), and most matching queries are his own thoughts, not questions put to him; grounding_deficit means no reading, study or research memory was among those returned. So the row says how often a query holding one of those words came back with no book memory, not how often a question about the world went unanswered'),
+    ('world_queries', 'context', 'Retrievals counted as world queries', 0, 0, 1,
+     'count of world_query rows in data/retrieval_probe_log.jsonl, the denominator of the grounding row'),
+    ('grounding_deficit_human', 'memory', 'Human-turn world queries with a grounding deficit', -1, 0.06, 20,
+     'the grounding row above over only the rows of data/retrieval_probe_log.jsonl with input_type human and query_source turn: the retrieval a human turn itself ran, not a follow-up search and not his own thought. The query text is what was said to him plus his own one-line reading of it, so a keyword can still come from that reading. Rows before the first restart after J-6487 carry no input_type and are not counted, so the row is empty until then'),
+    ('world_queries_human', 'context', 'Human-turn retrievals counted as world queries', 0, 0, 1,
+     'count of world_query rows with input_type human and query_source turn, the denominator of the row above'),
 ]
 WALLS = ['closure', 'confidence', 'affect', 'attention', 'deeds', 'social', 'learning', 'memory', 'context']
 
+COUNTS = ('active_hours', 'human_turns', 'internal_cycles', 'integration', 'frontier_born', 'world_queries',
+          'world_queries_human')
 VALS = collections.defaultdict(lambda: collections.defaultdict(list))   # key -> period -> values
 
 
@@ -161,13 +187,22 @@ def collect():
     for o in rows('logs/dream_resolution_shadow.jsonl'):
         if o.get('judge_verdict') is not None:
             add('dream_resolved', o.get('ts'), 1.0 if o['judge_verdict'] else 0.0)
-    try:
-        fr = json.load(open(os.path.join(DATA, 'frontier.json'), encoding='utf-8')).get('questions', [])
-    except Exception:
-        fr = []
-    for q in fr:
-        if isinstance(q, dict):
-            add('frontier_resolved', q.get('born'), 1.0 if q.get('status') in ('resolved', 'answered', 'closed') else 0.0)
+    seen = set()
+    for name in ('frontier.json', 'frontier_archive.json'):
+        try:
+            with open(os.path.join(DATA, name), encoding='utf-8') as f:
+                fr = json.load(f).get('questions', [])
+        except Exception:
+            fr = []
+        for q in fr:
+            if not isinstance(q, dict) or (q.get('id') is not None and q.get('id') in seen):
+                continue   # a question is counted once, from the live file first
+            seen.add(q.get('id'))
+            got = 1.0 if q.get('status') in ('resolved', 'answered', 'closed') else 0.0
+            add('frontier_resolved', q.get('born'), got)
+            add('frontier_born', q.get('born'), 1)
+            if name == 'frontier.json':
+                add('frontier_resolved_live', q.get('born'), got)
     for o in rows('logs/pursuit_close_shadow.jsonl'):
         if o.get('would_resolve') is not None:
             add('pursuit_would_resolve', o.get('ts'), 1.0 if o['would_resolve'] else 0.0)
@@ -212,6 +247,8 @@ def collect():
             add('topic_share', o.get('ts'), o['modal_share'])
     for o in rows('hands_trace.jsonl'):
         add('real_hand', o.get('ts'), 1.0 if o.get('hands') else 0.0)
+        names = [(h.get('hand') if isinstance(h, dict) else h) for h in (o.get('hands') or [])]
+        add('real_hand_not_look', o.get('ts'), 1.0 if any(n != 'look' for n in names) else 0.0)
     for o in rows('social_cognition_shadow.jsonl'):
         t = o.get('human_ts') or o.get('ts')
         if isinstance(o.get('tracks_intent'), bool):
@@ -225,7 +262,11 @@ def collect():
             add('gist_faithful', o.get('ts'), float(o['faithful']))
     for o in rows('retrieval_probe_log.jsonl'):
         if o.get('world_query'):
+            add('world_queries', o.get('ts'), 1)
             add('grounding_deficit', o.get('ts'), 1.0 if o.get('grounding_deficit') else 0.0)
+            if o.get('input_type') == 'human' and o.get('query_source') == 'turn':
+                add('world_queries_human', o.get('ts'), 1)
+                add('grounding_deficit_human', o.get('ts'), 1.0 if o.get('grounding_deficit') else 0.0)
 
 
 def pearson(pairs):
@@ -270,7 +311,7 @@ def value(key, v):
     v = usable(key, v)
     if not v:
         return None
-    if key in ('active_hours', 'human_turns', 'internal_cycles', 'integration'):
+    if key in COUNTS:
         return float(sum(v))
     if key in ('confidence_sd', 'valence_sd'):
         return st.pstdev(v)
@@ -316,7 +357,7 @@ def verdict(key, tab, cols):
 def fmt(cell, key):
     if cell['v'] is None:
         return 'cannot say' if cell.get('cannot_say') else '-'
-    if key in ('active_hours', 'human_turns', 'internal_cycles', 'integration'):
+    if key in COUNTS:
         return '%d' % cell['v']
     min_n = {m[0]: m[5] for m in MEASURES}[key]
     s = ('%.3f' % cell['v']) if abs(cell['v']) < 1 else ('%.2f' % cell['v'])
@@ -389,7 +430,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--weeks', action='store_true')
+    ap.add_argument('--data', help='read the logs from this directory instead of <repo>/data')
+    ap.add_argument('--no-snapshot', action='store_true', help='with --write: rewrite the report, append no snapshot')
     args = ap.parse_args()
+    if args.data:
+        global DATA
+        DATA = os.path.abspath(args.data)
     collect()
     now = dt.datetime.now()
     months, d = [], dt.date(2026, 6, 1)
@@ -442,11 +488,13 @@ def main():
     if args.write:
         snap = {'run': now.strftime('%Y-%m-%d %H:%M'), 'run_month': now.strftime('%Y-%m'), 'version': SCORECARD_VERSION,
                 'months': mt, 'weeks': wt}
-        with open(SNAP, 'a', encoding='utf-8') as f:
-            f.write(json.dumps(snap, ensure_ascii=False) + '\n')
+        if not args.no_snapshot:
+            with open(SNAP, 'a', encoding='utf-8') as f:
+                f.write(json.dumps(snap, ensure_ascii=False) + '\n')
         with open(REPORT, 'w', encoding='utf-8') as f:
             f.write(text)
-        print('\nwrote', os.path.relpath(REPORT, ROOT), 'and appended a snapshot to', os.path.relpath(SNAP, ROOT))
+        print('\nwrote', os.path.relpath(REPORT, ROOT),
+              '(no snapshot appended)' if args.no_snapshot else 'and appended a snapshot to ' + os.path.relpath(SNAP, ROOT))
 
 
 if __name__ == '__main__':

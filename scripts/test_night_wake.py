@@ -123,10 +123,33 @@ try:
     node = (ROOT / "nodes" / "inner_monologue_node.py").read_text(encoding="utf-8")
     tree = ast.parse(node)
     gated = []
+
+    def _is_submark(st):
+        # J-6534: a heartbeat sub-mark line, `_hb and _hb.submark("...")` (J-2558, F-3260), may sit ahead of the gate
+        if not isinstance(st, ast.Expr):
+            return False
+        v = st.value
+        if isinstance(v, ast.BoolOp) and isinstance(v.op, ast.And):
+            v = v.values[-1]
+        return (isinstance(v, ast.Call) and isinstance(v.func, ast.Attribute) and v.func.attr == "submark"
+                and getattr(v.func.value, "id", "") == "_hb")
+
+    def _gate_name(try_node):
+        # the gate must be the first statement of the try body that is not a heartbeat sub-mark, so it still
+        # comes before the stage's own import and call
+        for st in try_node.body:
+            if _is_submark(st):
+                continue
+            if isinstance(st, ast.Expr) and isinstance(st.value, ast.Call) \
+                    and getattr(st.value.func, "id", "") == "_wake_gate" and st.value.args:
+                return st.value.args[0].value
+            return None
+        return None
+
     for n in ast.walk(tree):
-        if isinstance(n, ast.Try) and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Call) \
-                and getattr(n.body[0].value.func, "id", "") == "_wake_gate":
-            gated.append(n.body[0].value.args[0].value)
+        _gn = _gate_name(n) if isinstance(n, ast.Try) else None
+        if _gn is not None:
+            gated.append(_gn)
             check(f"  gate {gated[-1]!r}: its try has an except Exception handler",
                   any(isinstance(h.type, ast.Name) and h.type.id == "Exception" for h in n.handlers))
     check("5 optional stages gated", sorted(gated) == sorted(["chapter", "journal", "week_rollup", "peers", "consolidation"]))

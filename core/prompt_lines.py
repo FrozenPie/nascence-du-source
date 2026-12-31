@@ -331,6 +331,8 @@ _add("idle.follow.origin.wondered", "STATIC", "T1", "P-0032", "wondered earlier"
 _add("idle.follow.origin.wondered_about", "TEMPLATE", "T1", "P-0032", "wondered earlier, about {about}")
 _add("idle.follow.head", "TEMPLATE", "T1", "P-0032",
      "Something you {origin}: \"{q}\". You went looking in what you have lived and read.")
+_add("idle.follow.one_sided", "STATIC", "T1", "P-0032",
+     "Everything I found on this comes from the same book that says it, so I have only heard that side.")
 _add("idle.follow.ground", "TEMPLATE", "T1", "P-0032", "In {origin}, {age}: {text}")
 _add("idle.follow.ground.origin_none", "STATIC", "T1", "P-0032", "something you read")
 _add("idle.follow.ground.age_none", "STATIC", "T1", "P-0032", "some time ago")

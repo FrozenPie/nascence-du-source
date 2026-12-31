@@ -170,7 +170,7 @@ with isolate(also=[]) as lab_dir:
     _PROF.guard_path = lambda _p: lab_dir / Path(_p).name
     print(f"isolated lab dir: {lab_dir}\n")
 
-    T_NIGHT_A = at(12, 23, day=1)     # illum 0.569 (>0.5, "gibbous") -- same date _test_j1212 uses
+    T_NIGHT_A = at(12, 23, day=22)    # near the 2026-12-24 full moon (>0.5, up at 23:00); day=1 is a 0.48 quarter under the current ephemeris
     T_NIGHT_B = at(12, 23, day=16)    # illum 0.456 (<=0.5, "thin")   -- same date _test_j1212 uses, ~15d apart
     T_DAY = at(12, 13)                # full daylight -- same date _test_j1212/_test_j1228 use for "day"
 

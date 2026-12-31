@@ -8,6 +8,9 @@ Switch `peer_notes` (core/flow_switch.py), default OFF.
   * The last section stays open: while its letters and the new ones fit one part, it is noted again from the originals,
     so a letter a day does not add a section a day.
   * A failed, empty, garbled or cut-off part raises NotesFailed: no letter, never a letter from half the thread.
+  * J-6437 (F-7639): when the persona writes with no fresh letter from me to answer, my last letter is still shown
+    whole, under lines that say it was already answered, how many letters went back since and on which days. ON by
+    default; switch `peer_answered_mark_off` puts the plain "latest exchange" heading back.
 
 D-1539 (Travis, J-6221): before either size refusal below, the lane's tokenizer is asked for the real count; 3 characters
 a token stays as the first test and as the answer when the lane has no tokenizer to ask. Window and prompt unchanged.
@@ -21,6 +24,7 @@ import hashlib
 import json
 import logging
 import os
+import time
 
 logger = logging.getLogger("nascence.peers")
 
@@ -28,6 +32,9 @@ SWITCH = "peer_notes"
 WHOLE_HEAD = "Your whole correspondence with him so far (oldest first):"
 NOTES_HEAD = "Your own working notes on your correspondence with him so far (you wrote these on reading it back):"
 LATEST_HEAD = "The latest exchange, as it was written:"
+ANSWERED_OFF = "peer_answered_mark_off"   # J-6437: the OFF switch for _answered_block
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+           "November", "December")
 _NOTES_VERSION = 2            # J-6097: a file without sections holds lossy rolling notes; it is read afresh
 _LETTER_TOKENS = 1600         # compose_letter's max_tokens
 _NOTES_TOKENS = 1800          # J-5913: 900 was hit; the prompt still asks for 350 words, this is room to finish
@@ -117,7 +124,8 @@ async def _real_tokens(url: str, system: str, user: str, timeout: float) -> int 
     """llama-server's own count for this text, or None when the lane cannot say (another server, or the call failed)."""
     try:
         from core import dreamer_engine
-        if not dreamer_engine.serves_llama(url):
+        from core.model_client import _hot_llama_on
+        if not (dreamer_engine.serves_llama(url) or _hot_llama_on(url)):     # J-6727: the hot lane counts too
             return None
         import aiohttp
         async with aiohttp.ClientSession() as session:
@@ -215,6 +223,51 @@ async def _read_in_parts(persona: str, name: str, rows: list) -> str:
     return _join(sections)
 
 
+def _day(ts) -> str:
+    """'1 November' for a thread row's time, or '' when the row has no usable time."""
+    try:
+        t = time.localtime(float(ts))
+        return f"{t.tm_mday} {_MONTHS[t.tm_mon - 1]}" if t.tm_year >= 2000 else ""
+    except Exception:
+        return ""
+
+
+def _answered_block(persona: str, name: str, rows: list, latest: list, no_reply: bool) -> str:
+    """J-6437 (F-7639): the latest-exchange block when his last letter has ALREADY been answered, or "" when the
+    plain block is the true one (he has just written, he has never written, or switch `peer_answered_mark_off`).
+
+    Darwin's 12-18 and 12-21 letters each answered 渡's 11-01 letter as if it had just come, because it stood under
+    'The latest exchange' with nothing to say nine letters had gone back since. Both letters stay whole here; only
+    the lines above them change."""
+    try:
+        if not no_reply:
+            return ""
+        from core import flow_switch
+        if flow_switch.on(ANSWERED_OFF):
+            return ""
+        du_i = next((i for i in latest if rows[i].get("from") == "du"), None)
+        mine = [i for i in range(len(rows)) if rows[i].get("from") == persona and du_i is not None and i > du_i]
+        if du_i is None or not mine:
+            return ""
+        his, first, last = _day(rows[du_i].get("ts")), _day(rows[mine[0]].get("ts")), _day(rows[mine[-1]].get("ts"))
+        dated = bool(his and first and last)
+        if len(mine) == 1:
+            since = "you have written to him once since" + (f", on {last}" if dated else "")
+        else:
+            since = f"you have written to him {len(mine)} times since" + (
+                f", first on {first} and most recently on {last}" if dated else "")
+        head = ("His last letter to you" + (f", written on {his}" if dated else "") + ". You have ALREADY answered it: "
+                + since + ", and he has not written back. It is here whole so that you have his own words in front of "
+                "you. It is not a new letter and it is not to be answered again:")
+        own_head = "Your latest letter to him" + (f", written on {last}" if dated else "") + ", as it was written:"
+        return (head + "\n" + _line(persona, name, rows[du_i]) + "\n\n"
+                + own_head + "\n" + _line(persona, name, rows[mine[-1]]))
+    except Exception as exc:                          # the plain block is still whole and still sent
+        logger.warning("[peers] %s: could not mark his last letter as answered (%s: %s); plain block used", persona,
+                       type(exc).__name__, exc)
+        return ""
+
+
 async def thread_for_letter(persona: str, rows: list, du_context: str, reply_to: str,
                             stance: str | None, no_reply: bool) -> str:
     """The thread block for compose_letter. Raises NotesFailed when there should be no letter."""
@@ -241,7 +294,8 @@ async def thread_for_letter(persona: str, rows: list, du_context: str, reply_to:
             latest.append(i)
     block = NOTES_HEAD + "\n" + notes
     if latest:
-        block += "\n\n" + LATEST_HEAD + "\n" + "\n\n".join(_line(persona, name, rows[i]) for i in sorted(latest))
+        block += "\n\n" + (_answered_block(persona, name, rows, latest, no_reply) or
+                           LATEST_HEAD + "\n" + "\n\n".join(_line(persona, name, rows[i]) for i in sorted(latest)))
     if over(block) and not await _fits_by_count(persona, p["system"], letter_user(block), _LETTER_TOKENS):
         logger.warning("[peers] PROMPT OVER BUDGET: %s's letter prompt does not fit even from notes; not sent", persona)
         raise NotesFailed("letter prompt bigger than the window")

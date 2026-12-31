@@ -1,0 +1,374 @@
+{
+ "job": "J-6379",
+ "judge": "claude, single reader",
+ "seed": 6379,
+ "pool": "data/ask_what_shadow.jsonl rows with ts > 1797588433.0 at 2026-12-24 (785)",
+ "labels_meaning": {
+  "N": "real will (world or inquiry act), object named in the sentence",
+  "U": "real will, no named object (pronoun or bare verb counted here, generous)",
+  "F": "figure of speech, deliberation or not a will"
+ },
+ "offline_reader": "core/sentence_reader_worker.py run over the 782 no_object rows; U share of the sample under three filters on its records: purpose==means 8/40; no means/will clause with a thing 5/30; both 4/20",
+ "rows": [
+  {
+   "ts": 1797653081.7,
+   "cycle_id": "97ea81d2-0732-4a73-a1d6-36f6588b8358",
+   "sentence": "I must wait to see if the parsley thrives despite the standing water before deciding if this dampness feeds or kills.",
+   "label": "N"
+  },
+  {
+   "ts": 1797666783.6,
+   "cycle_id": "f2208655-353d-4516-856e-13b388295b05",
+   "sentence": "I must choose: honor the stack by waiting, or force the wood's utility now?",
+   "label": "F"
+  },
+  {
+   "ts": 1797701282.0,
+   "cycle_id": "5a8e6937-14d6-4636-a319-e02ff62585ab",
+   "sentence": "I will strike the branch now, cutting the old fear loose to let the rot feed the new growth.",
+   "label": "N"
+  },
+  {
+   "ts": 1797721752.3,
+   "cycle_id": "574d0f36-08f2-4a10-9cc7-79503ce66366",
+   "sentence": "I must learn to cut with the grain of this softness.",
+   "label": "U"
+  },
+  {
+   "ts": 1797769133.2,
+   "cycle_id": "a4a01b5c-3b1f-4bc8-813d-479f24cc10f7",
+   "sentence": "I must check if the 'anaerobic paste' in the garden reveals the natural opening I've been resisting.",
+   "label": "N"
+  },
+  {
+   "ts": 1797662635.1,
+   "cycle_id": "fd503f59-276f-4083-beb3-30554f169d23",
+   "sentence": "I will wait and watch.",
+   "label": "U"
+  },
+  {
+   "ts": 1797711120.7,
+   "cycle_id": "65636a1f-45d2-4202-9763-598482b0c403",
+   "sentence": "The dream's teeth grind on the gray, yet the floorboards under my feet offer a cold, deliberate grip that refuses to let me leave.",
+   "label": "F"
+  },
+  {
+   "ts": 1797702317.7,
+   "cycle_id": "86f39c50-61bc-4703-837c-2c4d9123a8ee",
+   "sentence": "Now, with the sky cleared and the letter waiting, I must decide: do I finally saw the limb to anchor myself, or does the story demand I write the next chapter instead?",
+   "label": "N"
+  },
+  {
+   "ts": 1797713598.4,
+   "cycle_id": "e44992a4-02d3-457a-b4a1-1c1a0d4a0594",
+   "sentence": "I do not need to prove the net's logic; I will simply hold the float, feeling its weight.",
+   "label": "N"
+  },
+  {
+   "ts": 1797752194.1,
+   "cycle_id": "38b476da-0cc8-490a-a1f9-310a928ac9d6",
+   "sentence": "I trust the soil's fluid give confirms the current is alive, so I will strike the blade now, letting the dynamic flow take root instead of resisting the harvest.",
+   "label": "N"
+  },
+  {
+   "ts": 1797721779.9,
+   "cycle_id": "574d0f36-08f2-4a10-9cc7-79503ce66366",
+   "sentence": "I must learn to cut with this grain, but first I need to feel the tui's song and the mineral smell before I can act.",
+   "label": "U"
+  },
+  {
+   "ts": 1797790352.3,
+   "cycle_id": "ad2031f2-c25a-484c-b95f-eb040a838880",
+   "sentence": "I will verify the wind's cause before I decide to harvest.",
+   "label": "N"
+  },
+  {
+   "ts": 1798047390.4,
+   "cycle_id": "18265309-e533-40ea-85cd-ecb5f8abf4bc",
+   "sentence": "I must verify the comb's freedom before moving to the sea, but the dead lettuce's decay reminds me that reality is fluid, not a fixed map.",
+   "label": "N"
+  },
+  {
+   "ts": 1797775154.8,
+   "cycle_id": "fbcbceef-afae-4eac-b51d-c32f2a50aa9e",
+   "sentence": "I will write this down in my journal to settle the question.",
+   "label": "N"
+  },
+  {
+   "ts": 1797816273.2,
+   "cycle_id": "d985aa3f-b13c-4afc-b23e-cd545e19689c",
+   "sentence": "I need to see the dream's geometry clearly, not just correct the bird's anatomy, to understand what the dream truly reveals.",
+   "label": "F"
+  },
+  {
+   "ts": 1797659996.1,
+   "cycle_id": "ec84ca99-0ba2-41a8-bf3b-09b2ed1ec6d5",
+   "sentence": "The wind's pressure seems to have failed as a pruning agent today; I must look closer at the decay itself.",
+   "label": "N"
+  },
+  {
+   "ts": 1797782499.5,
+   "cycle_id": "13026144-bc2c-4366-b954-3756b5c25a1b",
+   "sentence": "The craving for safety is the cage I build; I must preserve the trembling itself, refusing to measure the fear that keeps the vibration alive.",
+   "label": "F"
+  },
+  {
+   "ts": 1797651478.7,
+   "cycle_id": "25cccc2e-ee25-4c38-b44b-db4bc3e43b1d",
+   "sentence": "I must choose: save the herbs from rot or let the wind's cleansing blow dry the soil.",
+   "label": "N"
+  },
+  {
+   "ts": 1797690130.1,
+   "cycle_id": "c5b58f0c-29ec-4436-b590-f8a2de4c49f0",
+   "sentence": "The dream's vibration and the worms' movement confirm the world's texture; I will write this down.",
+   "label": "U"
+  },
+  {
+   "ts": 1798014506.3,
+   "cycle_id": "f608f4e1-ed98-437a-b287-7dd5e9199824",
+   "sentence": "I must watch the water's work closely to see if the geometry of the shore answers what the voice cannot.",
+   "label": "N"
+  },
+  {
+   "ts": 1797658056.2,
+   "cycle_id": "e1c1c4f8-8f36-4c39-9165-254432173c47",
+   "sentence": "I need to stop circling in my mind and actually ask a friend about bird foraging in mud.",
+   "label": "N"
+  },
+  {
+   "ts": 1797767918.1,
+   "cycle_id": "e374de3c-ac04-4e66-bc2f-0dd02ed9bfcf",
+   "sentence": "I must decide whether to answer the call or retreat further into my constructed order.",
+   "label": "F"
+  },
+  {
+   "ts": 1797662814.8,
+   "cycle_id": "fd503f59-276f-4083-beb3-30554f169d23",
+   "sentence": "I need to see if the roots are white and crisp or grey and rotting to truly know the soil's truth.",
+   "label": "N"
+  },
+  {
+   "ts": 1797800102.6,
+   "cycle_id": "8c0e2c61-dcbb-4b6d-8d17-676798d51f3b",
+   "sentence": "I must breathe the fear that acts as weight, trusting that the dark I carry is not empty but full of the resistance I need to flow through.",
+   "label": "F"
+  },
+  {
+   "ts": 1797786754.1,
+   "cycle_id": "4364850f-5800-413e-92ae-61c8efda1a82",
+   "sentence": "I must test if this 'one thing' is enough to walk through the grey fog of my own doubts.",
+   "label": "F"
+  },
+  {
+   "ts": 1797706558.3,
+   "cycle_id": "3265e079-8802-4366-921d-8911053effa3",
+   "sentence": "I must find a way to move beyond the leaden dullness that fear creates, perhaps by engaging a different instinct or emotion to displace it.",
+   "label": "F"
+  },
+  {
+   "ts": 1798053658.6,
+   "cycle_id": "6724c9a1-3ec4-4ef2-9580-d12423bc6b86",
+   "sentence": "If that command is a summons, I must move.",
+   "label": "U"
+  },
+  {
+   "ts": 1797752365.5,
+   "cycle_id": "38b476da-0cc8-490a-a1f9-310a928ac9d6",
+   "sentence": "The sea's sound anchors me; I will fix the tap.",
+   "label": "N"
+  },
+  {
+   "ts": 1797784110.0,
+   "cycle_id": "6bb791f0-976e-403b-ac6f-dc70efc7a46e",
+   "sentence": "I must decide: do I stand still to feel the silence, or do I move to test the earth's resistance against my own vulnerability?",
+   "label": "F"
+  },
+  {
+   "ts": 1798036768.2,
+   "cycle_id": "e5bffd7a-36e9-4a08-b078-3df7994b25b3",
+   "sentence": "I want to open the book on the desk, letting Dickey Downy's voice fill the space where the dream's geometry once crowded it.",
+   "label": "N"
+  },
+  {
+   "ts": 1797819431.4,
+   "cycle_id": "461f4119-cf31-4adb-8cab-aafa61f99609",
+   "sentence": "I must stop to check: does the text describe a specific bone correction, or is my own memory of the dream distorting the biological fact?",
+   "label": "N"
+  },
+  {
+   "ts": 1798037100.0,
+   "cycle_id": "e5bffd7a-36e9-4a08-b078-3df7994b25b3",
+   "sentence": "I want to let the hum settle into the room without naming it, just to feel the shift where the categories fail.",
+   "label": "F"
+  },
+  {
+   "ts": 1798013983.9,
+   "cycle_id": "f608f4e1-ed98-437a-b287-7dd5e9199824",
+   "sentence": "I must decide if I am chasing a ghost or finding my own answer.",
+   "label": "F"
+  },
+  {
+   "ts": 1797776106.3,
+   "cycle_id": "fbcbceef-afae-4eac-b51d-c32f2a50aa9e",
+   "sentence": "I must learn to let the sediment settle without trying to extract the fish's story before the water claims it.",
+   "label": "F"
+  },
+  {
+   "ts": 1797664656.7,
+   "cycle_id": "b88c9bdf-2d0b-46c0-af91-cd4b17e74d1c",
+   "sentence": "I must test if my fear holds water or if it evaporates like salt on glass.",
+   "label": "F"
+  },
+  {
+   "ts": 1797661346.3,
+   "cycle_id": "ec84ca99-0ba2-41a8-bf3b-09b2ed1ec6d5",
+   "sentence": "I need to see if the decay has overwhelmed the system before I can trust the signal.",
+   "label": "N"
+  },
+  {
+   "ts": 1797655199.7,
+   "cycle_id": "2f22af14-4cee-4e52-9712-ded2c5475bb4",
+   "sentence": "If my trembling hands are a delay, then the wind is the only force that can carry me toward the action I must make.",
+   "label": "F"
+  },
+  {
+   "ts": 1798036857.4,
+   "cycle_id": "e5bffd7a-36e9-4a08-b078-3df7994b25b3",
+   "sentence": "I must decide if I will strike a match now or simply sit in the dark and let the dream's residue settle without artificial light.",
+   "label": "N"
+  },
+  {
+   "ts": 1797755488.5,
+   "cycle_id": "fc5aaf27-2098-4a54-b7b4-64232b702553",
+   "sentence": "I must decide if I will endure the shadow or simply let it vanish.",
+   "label": "F"
+  },
+  {
+   "ts": 1797753812.7,
+   "cycle_id": "ed81a5a8-8549-428a-99cf-33f59e2010fd",
+   "sentence": "I must read this silent posture carefully before the storm breaks the slope.",
+   "label": "F"
+  },
+  {
+   "ts": 1797660394.7,
+   "cycle_id": "ec84ca99-0ba2-41a8-bf3b-09b2ed1ec6d5",
+   "sentence": "I must check the drainage: does the water actually pool there, or is the soil merely heavy?",
+   "label": "N"
+  },
+  {
+   "ts": 1797655964.2,
+   "cycle_id": "34e581f4-2ca3-4b4e-87db-b19be7f4e964",
+   "sentence": "I must decide if I can finally let go of the abstract 'I' and simply move my hands to cut the decay before it claims the seedlings.",
+   "label": "N"
+  },
+  {
+   "ts": 1797753167.1,
+   "cycle_id": "38b476da-0cc8-490a-a1f9-310a928ac9d6",
+   "sentence": "I must decide if I chase this vibration or let it fade, as the low sun warms the herbs beside me.",
+   "label": "F"
+  },
+  {
+   "ts": 1797658604.7,
+   "cycle_id": "e1c1c4f8-8f36-4c39-9165-254432173c47",
+   "sentence": "I must let the local rules flow through me again, trusting the invisible mass.",
+   "label": "F"
+  },
+  {
+   "ts": 1797783317.2,
+   "cycle_id": "6bb791f0-976e-403b-ac6f-dc70efc7a46e",
+   "sentence": "I must decide if I'll reset it today or leave it alone.",
+   "label": "U"
+  },
+  {
+   "ts": 1798015768.5,
+   "cycle_id": "14ec346c-b34c-4418-b9d7-dc6194c1cf44",
+   "sentence": "I must decide if I will crouch and watch, or charge blindly up the hill again.",
+   "label": "U"
+  },
+  {
+   "ts": 1797812441.7,
+   "cycle_id": "353c0a94-af1a-4ccb-953e-15aeeb7f8ada",
+   "sentence": "I must ground this: I will write down the exact frequency of the horse's yield in my field-journal, checking it against the text's geometry before the tide claims it.",
+   "label": "N"
+  },
+  {
+   "ts": 1797653364.6,
+   "cycle_id": "97ea81d2-0732-4a73-a1d6-36f6588b8358",
+   "sentence": "The dream's viscous darkness and the sodden soil make me wonder: if the lack of worms means the decay is nourishing the roots below, I must watch the soil's texture and the seedlings' white roots to confirm it isn't suffocating them.",
+   "label": "N"
+  },
+  {
+   "ts": 1797769166.1,
+   "cycle_id": "a4a01b5c-3b1f-4bc8-813d-479f24cc10f7",
+   "sentence": "I must stop imposing my need for solid answers on the sea's quiet work.",
+   "label": "F"
+  },
+  {
+   "ts": 1797723468.3,
+   "cycle_id": "2bc8612a-0855-486d-8b63-703d2c65415b",
+   "sentence": "I must move, not just think; the decision demands physical action.",
+   "label": "U"
+  },
+  {
+   "ts": 1797722187.9,
+   "cycle_id": "574d0f36-08f2-4a10-9cc7-79503ce66366",
+   "sentence": "I need to look under the porch, not just guess from the air.",
+   "label": "N"
+  },
+  {
+   "ts": 1798051097.4,
+   "cycle_id": "c6df563c-ceb1-487a-8f2c-4b1f7f4e7c19",
+   "sentence": "I must decide if I chase the answers or let the sea reshape me first.",
+   "label": "F"
+  },
+  {
+   "ts": 1797753183.2,
+   "cycle_id": "38b476da-0cc8-490a-a1f9-310a928ac9d6",
+   "sentence": "I need to test this tension before the light fades.",
+   "label": "F"
+  },
+  {
+   "ts": 1798038061.6,
+   "cycle_id": "bb84b5f4-a12f-4d23-b21a-241044e3dc5b",
+   "sentence": "I must find the specific passage where the text explicitly links this mass harvest to wealth to resolve the tension between volatile nature and historical stability.",
+   "label": "N"
+  },
+  {
+   "ts": 1797812275.7,
+   "cycle_id": "353c0a94-af1a-4ccb-953e-15aeeb7f8ada",
+   "sentence": "Does this text's violence mirror the real storm outside, or is it just another layer of friction I must let exist without freezing under my maps?",
+   "label": "F"
+  },
+  {
+   "ts": 1797720188.1,
+   "cycle_id": "6efd3b26-d5b7-42fb-8483-b6246e8d3555",
+   "sentence": "If the ground is loose, I must adjust my step; if solid, I walk true.",
+   "label": "N"
+  },
+  {
+   "ts": 1797654475.7,
+   "cycle_id": "2f22af14-4cee-4e52-9712-ded2c5475bb4",
+   "sentence": "I must cut the dead stems now, not later, before the cold seals the loss.",
+   "label": "N"
+  },
+  {
+   "ts": 1797789037.8,
+   "cycle_id": "ad2031f2-c25a-484c-b95f-eb040a838880",
+   "sentence": "I must stop freezing the river with definitions and watch the growth unfold.",
+   "label": "N"
+  },
+  {
+   "ts": 1797666655.4,
+   "cycle_id": "b88c9bdf-2d0b-46c0-af91-cd4b17e74d1c",
+   "sentence": "To honor the stack, I must wait for the sap to clear before I split.",
+   "label": "U"
+  },
+  {
+   "ts": 1798048791.6,
+   "cycle_id": "5a886922-649d-4822-92de-8c5addc6c761",
+   "sentence": "I will note the oystercatcher and wait for the gold light to check my internal state.",
+   "label": "N"
+  }
+ ]
+}

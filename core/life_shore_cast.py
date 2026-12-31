@@ -89,7 +89,7 @@ def rows() -> list[dict]:
         ob(0.6, 0.8, "six_legged", "black", None, "plain", "glossy", "smooth", "run_stop", "tideline_litter", "flees"),
         "A", "SUM", "BUG", ease=0.2, count=("a few", "several", "a swarm of them"), life=1))
     a(R("seashore_earwig", "seashore earwig", ("earwig", "seashore earwig"), ("pincers", "tideline", "crevice", "scavenges"), "tideline",
-        ob(1.5, 1.5, "six_legged_pincers", "dark_brown", "tan", "banded", "glossy", "smooth", "run_stop", "tideline_litter", "flees"),
+        ob(3.5, 3.5, "six_legged_pincers", "dark_brown", "tan", "banded", "glossy", "smooth", "run_stop", "tideline_litter", "flees"),
         "N", "SUM", "BUG", ease=0.25, count=C3, life=1))
     a(R("sandfly", "sandfly", ("sandfly", "sandflies", "namu"), ("bite", "blood", "stream", "swarm", "itch"), "dune",
         ob(0.3, 0.5, "winged_small", "dark_grey", None, "plain", "matt", "hairy", "hover_dart", "in_air", "flees"),
@@ -184,7 +184,7 @@ def rows() -> list[dict]:
         ob(12, 12, "ear_shell", "dark_grey", "olive_green", "mottled", "matt", "rough", "clamped", "crevice", "clamps_tight"),
         "N", "RES", "SEA", ease=0.35, count=("one", "a few", "several"), life=30, days=0.6, tide="low"))
     a(R("cats_eye", "cat's eye", ("cat's eye", "cats eye", "pupu", "pūpū", "turban shell"), ("shell", "operculum", "door", "rock pool", "snail"), "pool",
-        ob(2.5, 2.5, "spiral_cone", "dark_brown", "cream", "spotted", "matt", "smooth", "glide_slow", "on_rock_flat", "retracts"),
+        ob(5.0, 5.0, "spiral_cone", "dark_brown", "cream", "spotted", "matt", "smooth", "glide_slow", "on_rock_flat", "retracts"),
         "A", "RES", "SEA", ease=0.5, count=("a few", "several", "dozens of them"), life=5, tide="low"))
     a(R("radiate_limpet", "radiate limpet", ("radiate limpet", "limpet", "ngaiore", "ngāiore"), ("limpet", "cone", "rock", "grazes", "clamped"), "pool",
         ob(3, 3, "clamped_cone", "grey", "brown", "rayed", "matt", "ridged", "clamped", "on_rock_flat", "clamps_tight"),
@@ -312,7 +312,7 @@ def rows() -> list[dict]:
         ob(25, 25, "fan_crown", "brown", "cream", "banded", "wet_gloss", "leathery", "sway", "standing_upright", "retracts"),
         "A", "RES", "SEA", ease=0.5, count=("one", "a few", "a thicket of them"), life=3, tide="low", note="invasive"))
     a(R("bootlace_worm", "bootlace worm", ("bootlace worm", "ribbon worm", "nemertean"), ("worm", "long", "thread", "stones", "predator"), "rock_shelf",
-        ob(150, 150, "soft_worm", "dark_brown", None, "plain", "wet_gloss", "slimy", "undulate", "under_stone", "retracts"),
+        ob(30, 30, "soft_worm", "dark_brown", None, "plain", "wet_gloss", "slimy", "undulate", "under_stone", "retracts"),
         "N", "RES", "SEA", ease=0.2, count=("one", "one", "two"), life=5, days=0.4, tide="low"))
 
     # ── fish ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -348,7 +348,7 @@ def rows() -> list[dict]:
         "D", "SUM", "SEA", ease=0.35, count=("a few", "a shoal", "a swarm of them"), life=2, note="invasive"))
     a(R("sea_run_brown_trout", "sea-run brown trout", ("brown trout", "sea-run trout", "trout"), ("trout", "spots", "river", "angler", "migrates"), "stream_mouth",
         ob(45, 45, "fusiform", "silver", "black", "spotted", "wet_gloss", "scaled", "swim_dart", "in_water", "jets_away"),
-        "C", "AUTWIN", "SEA", ease=0.35, count=("one", "one", "two"), life=6, days=0.3, note="invasive"))
+        "C", "SPRSUM", "SEA", ease=0.35, count=("one", "one", "two"), life=6, days=0.3, note="invasive"))
     a(R("chinook_salmon", "Chinook salmon", ("chinook", "quinnat", "chinook salmon", "king salmon", "salmon"), ("salmon", "spawn", "run", "river", "introduced"), "stream_mouth",
         ob(70, 70, "fusiform", "silver", "dark_grey", "spotted", "wet_gloss", "scaled", "swim_dart", "in_water", "jets_away"),
         "C", "SALMON", "SEA", ease=0.45, count=("one", "a few", "a run of them"), life=5, days=0.2, note="invasive; seasonal run"))

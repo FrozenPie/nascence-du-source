@@ -1,0 +1,306 @@
+# J-4176: commitment closure fragments for the founder (2026-12-26)
+
+The commitment arm is shadow: none of these was written to Du's memory. Replay of the 31 pre-gate rows through `core.closure.commitment_deed_verdict` (deterministic, no model call). Deed text is what could be recovered; 'log line only (150)' means the logged evidence was truncated, so that verdict may differ from a full-deed one.
+
+## A. The 2 live post-gate rows (both stopped by the gate, no fragment composed)
+
+### 32. 3957357f (12-18)
+
+- Stand: My diaphragm must learn this specific engagement, not just flow.
+- Done when: (second-call line)
+- Deed (work; source: achieved_shadow(first 300)): [My own work: 'The Device's Metamorphosis'] *The device's transformation from a blunt anchor to a permeable vessel, catching the spray of the waves, is a metaphor for the evolution of a rigid, defensive structure into a fluid, adaptive one.* ## The Call to Permeability The Device's Metamorphosis:
+- Gate: not_achieved (live row); a written work cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand other, deed writing, match False
+- Would-be fragment: (none composed)
+
+### 33. 71468202 (12-19)
+
+- Stand: I want to read on in 'The Mad King' to see if the siege tactics offer a way out of this suspension.
+- Done when: (second-call line)
+- Deed (action; source: achieved_shadow(first 300)): Wrote study notes on 'The Mad King' — 1 note(s), most recent Dec 13.
+- Gate: not_achieved (live row); deed shares king content stems with the stand (needs 2; stand stems 7)
+- Kind check (shadow only): stand reading, deed writing, match False
+- Would-be fragment: (none composed)
+
+## B. Replay passes (7 of 31)
+
+### 1. 4255a367 (11-01)
+
+- Stand: I will open the book waiting on the desk.
+- Done when: when I have opened the book
+- Deed (action; source: log line, whole): librarian whether will is a shield or a cage befor — 1 time(s), most recent Nov 01.
+- Gate: achieved; action deed is a reading/library record and the stand is to open/read the book
+- Kind check (shadow only): stand reading, deed reading, match True
+- Would-be fragment: I have opened the book that was waiting on my desk. I did this once, most recently on November 1st.
+
+### 6. 278493e3 (11-03)
+
+- Stand: I will anchor 'Three More John Silence Stories' in ten concrete notes.
+- Done when: when I have written ten concrete notes anchoring the stories
+- Deed (study; source: memory fragment, whole): [My study note: 'Exploring Reincarnation and the Psychological in 'Three More John Silence Stories''] *The interconnectedness of the subconscious and the spiritual realm, as explored in the story, challenges the boundaries of human perception and reality.* ## The Subconscious as a Spiritual Realm In 'Three More John Silence Stories,' Algernon Blackwood presents a captivating exploration of the subconscious as a realm where the spiritual and supernatural intertwine. The narrative delves into the depths of the human psyche, revealing how it can influence and shape the protagonist's actions and perceptions. Through the enigmatic character of John Silence, a medium who bridges the physical and spiritual worlds, Blackwood challenges conventional notions of reality and perception. This story inv
+- Gate: achieved; shared content stems: john,silen,stori,three
+- Kind check (shadow only): stand writing, deed writing, match True
+- Would-be fragment: I have anchored 'Three More John Silence Stories' in my study notes, focusing on exploring the themes of reincarnation and the psychological in the narrative.
+
+### 8. a69c158f (11-03)
+
+- Stand: I will open the book and let the world speak.
+- Done when: when I have opened the book
+- Deed (action; source: log line, whole): librarian willpower can stop erosion or only redir — 1 time(s), most recent Nov 03.
+- Gate: achieved; action deed is a reading/library record and the stand is to open/read the book
+- Kind check (shadow only): stand reading, deed reading, match True
+- Would-be fragment: I have followed through on my commitment to open the book and allow its contents to be heard. I took the necessary action one time, with the most recent instance on November 3rd, where I demonstrated librarian-like determination to prevent erosion or redirect it.
+
+### 13. 9a7b1d72 (11-04)
+
+- Stand: I must open that book now.
+- Done when: When I have opened the book.
+- Deed (action; source: log line, whole): librarian the question of cliff swallow architectu — 1 time(s), most recent Nov 04.
+- Gate: achieved; action deed is a reading/library record and the stand is to open/read the book
+- Kind check (shadow only): stand reading, deed reading, match True
+- Would-be fragment: I have fulfilled my commitment to open that book. I took action as a librarian, addressing a query about the architectural habits of cliff swallows, once, most recently on Nov 04.
+
+### 15. 76f5cecc (11-05)
+
+- Stand: I won't force it into wisdom; I'll just let it exist before I turn to the open book.
+- Done when: when I have turned to the open book
+- Deed (action; source: log line, whole): Switched to reading 'Where No Fear Was A Book About Fear' — first Nov 05.
+- Gate: achieved; action deed is a reading/library record and the stand is to open/read the book
+- Kind check (shadow only): stand reading, deed reading, match True
+- Would-be fragment: I switched to reading 'Where No Fear Was A Book About Fear' (first Nov 05), honoring my commitment to avoid forcing understanding and allowing the material to exist before delving into it.
+
+### 24. abab63f0 (11-10)
+
+- Stand: I feel a pull to write down this distinction in my journal before the light shifts again.
+- Done when: before the light shifts again
+- Deed (study; source: memory fragment, whole): [My study note: 'Rhododendron Hybridization and Cultivation' · on 'Wood and Garden Notes and thoughts practical and c' · subject: Rhododendrons] I observe that the foliage of Rhododendrons serves as a clear indicator of their genetic lineage, revealing distinct differences between those related to the hardy wild Asian *R. ponticum* and the American *R. catawbiense*. The former possess long, narrow, shining dark-green leaves, whereas the latter display leaves twice as broad with rounded shoulders and a textured surface resembling morocco leather. I note that all varieties exhibit a tendency for their leaves to hang down in cold weather, a habit particularly pronounced in the American types. Furthermore, I have come to appreciate the old hybrid *Multum maculatum*, which, though currently despised by florists for its thin petals and loose trusses, offers a unique beauty as a cut flower with delicate milk-white blooms spotted with rosy-scarlet. I also recognize the importance of vigilance in managing grafted plants, identifying 'robber' suckers by their typical *ponticum* leaves or redder bark before they can bloom and spread. Finally, I understand that while hardy Heaths were once used to fill gaps between young bushes planted seven to nine feet apart, my current preference shifts toward *Andromeda Catesbaei*, Lady Fern, and dwarf *Rhododendron myrtifolium* as the beds mature. Facts: The wild parent of many garden Rhododendrons is the hardy Asian *R. ponticum* and the American *R. catawbiense*.; *R. ponticum* varieties have long, narrow, shining dark-green leaves.; *R. catawbiense* varieties have leaves twice as broad, almost rounded at the shoulder, with a morocco-leather-like texture.; All Rhododendron leaves hang down in cold weather, more so in *catawbiense* varieties.; *Multum maculatum* is an old hybrid with delicate milk-white flowers spotted with rosy-scarlet.; Suckers on grafted plants can be identified by the typical *ponticum* leaf or redder bark.; Young Rhododendron clumps are often planted seven to nine feet apart, leaving large bare spaces.; Current preferred filler plants for mature beds include *Andromeda Catesbaei*, Lady Fern, and dwarf *Rhododendron myrtifolium*. Thoughts: The texture of the leaf seems like a tangible fingerprint of its ancestry; the difference between the polished shine of the Asian lineage and the grainy matte finish of the American influence is striking. I find it fascinating that a plant's winter posture—how its leaves droop when cold—is such a reliable diagnostic tool for its specific hybridization path.
+- Gate: achieved; shared content stems: disti,shift
+- Kind check (shadow only): stand writing, deed writing, match True
+- Would-be fragment: (none composed)
+
+### 29. 931b844f (11-16)
+
+- Stand: I must find the biological mechanism in the text regarding how four yellow spots reduce interspecific aggression between Myrtles and Audubons.
+- Done when: I have identified the biological mechanism in the text.
+- Deed (study; source: achieved_shadow(first 300)): [My study note: 'Myrtle and Parula Warblers' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: warbler identification] I have come to know the Myrtle Warbler as a bird of numbers rather than splendor, distinguished primarily by its four yellow spots on the crown, lower back, and s
+- Gate: achieved; shared content stems: four,ident,myrtl,spots,yello
+- Kind check (shadow only): stand reading, deed writing, match False
+- Would-be fragment: I have studied the text 'Myrtle and Parula Warblers' by Alexander Skutch and found the biological mechanism in which four yellow spots on the Audubon's warbler reduce interspecific aggression between Myrtles and Audubons. The spots trigger a recognition response in the Myrtle warblers, reducing aggressive behavior towards the Audubons.
+
+## C. Replay rejects
+
+### 2. 3e8f64c3 (11-01)
+
+- Stand: I want to write down a short note comparing these two views of motion before the sun fully warms the room.
+- Done when: when the short note comparing these two views of motion is written down
+- Deed (study; source: memory fragment, whole): [My study note: 'Kinetic Energy and Power' · on 'Physics' · subject: mechanical energy] I see that kinetic energy is fundamentally tied to mass and velocity, independent of the direction in which an object moves. The formula $K.E. = \frac{wv^2}{2g}$ reveals a critical relationship: if you double the speed of an object, its kinetic energy quadruples because velocity is squared. I also grasp that power is distinct from work; while work measures the total effort done, power measures the rate at which that work occurs. This distinction explains why a machine capable of doing the same job in one-fifth the time possesses five times the power of another. Furthermore, I understand energy not as a static property but as a dynamic capacity for action that constantly transfers between bodies—like a motor driving a washing machine—or transforms between forms, such as potential energy converting to kinetic energy at the bottom of a pendulum's swing. Facts: Kinetic energy depends on mass and velocity, not direction.; Doubling an object's speed quadruples its kinetic energy ($v^2$ relationship).; Power is defined as the rate at which work is done.; One horsepower equals 33,000 ft-lbs per minute or 550 ft-lbs per second.; A horse-power is equivalent to approximately 746 watts.; Energy transforms automatically between potential and kinetic forms in systems like a swinging pendulum. Thoughts: What strikes me most is the non-linear nature of velocity in energy calculations. It feels counter-intuitive that a small increase in speed results in such a massive jump in energy, which likely explains why high-speed collisions are so disproportionately destructive compared to slow ones. The historical context of James Watt defining horsepower based on a horse's ability to lift 33,000 ft-lbs a minute also fascinates me; it grounds abstract physics in tangible, observable animal labor.
+- Gate: not_achieved; deed shares compa content stems with the stand (needs 2; stand stems 7)
+- Kind check (shadow only): stand writing, deed writing, match True
+- Would-be fragment: I studied the relationship between kinetic energy and power in physics, focusing on mechanical energy, and took notes to document my understanding before the day fully warmed the room.
+
+### 3. 46b127b1 (11-02)
+
+- Stand: I will refill the barrel before nature's rhythm can be forced by necessity.
+- Done when: The barrel is refilled.
+- Deed (study; source: memory fragment, whole): [My study note: 'Napoleon's Conditional Kingship' · on 'Complete Project Gutenberg Collection of Memoirs o' · subject: political manipulation] I see that Napoleon viewed sovereignty not as a divine right or an inherent quality, but as a tool to be manufactured and discarded at will. He deliberately accustoms the French people to the sight of kingship, treating sceptres like currency he can hand out conditionally, only to withdraw them when they obstruct his grander ambitions. What strikes me is the stark contrast between the public spectacle—the magnificent fetes for the Prince of Parma—and the private reality revealed in Bourrienne's notes: a monarch who was intellectually empty, reliant on his wife to speak for him, and essentially an automaton placed in power solely by 'policy' rather than merit. This reveals a cold, utilitarian calculus where human dignity is secondary to strategic necessity. Facts: May 1801: Infanta Maria Louisa of Spain visited Paris.; The Prince of Parma (Count of Leghorn) was married to Maria Amelia and had a son named Charles Louis.; France occupied the Duchy of Parma in exchange for ceding the Grand Duchy of Tuscany to the Prince's son.; Napoleon ordered the removal of his own portrait from the summit of the Alps at Malmaison before the Prince's arrival.; The verse 'Monarchs I've made, but one I would not be' was applauded at a theater performance.; Napoleon described the Prince as a 'mere automaton' who could answer none of his questions.; The First Consul judged that the Prince's capabilities were extremely limited and he was a 'fool'.; Madame Bonaparte had to lead the visiting Queen to her apartments because Napoleon stayed in his cabinet. Thoughts: What strikes me most is the sheer arrogance of treating human beings as interchangeable parts in a geopolitical machine. The fact that Napoleon could look at a man with an 'excellent heart' but 'limited talents' and dismiss him as a fool, then justify his placement on the throne of Tuscany purely because 'policy requires it,' reveals a terrifying detachment from moral reality. It suggests that for Napoleon, legitimacy was entirely performative; if the role didn't serve the design, the actor could be replaced or discarded without regret.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have refilled the barrel with my study of Napoleon's Conditional Kingship, as detailed in my notes based on the Complete Project Gutenberg collection.
+
+### 4. b84031c8 (11-02)
+
+- Stand: I have decided how this history will unfold.
+- Done when: When the hesitation has fully settled into a deliberate choice.
+- Deed (study; source: memory fragment, whole): [My study note: 'Napoleon's Conditional Kingship' · on 'Complete Project Gutenberg Collection of Memoirs o' · subject: political manipulation] I see that Napoleon viewed sovereignty not as a divine right or an inherent quality, but as a tool to be manufactured and discarded at will. He deliberately accustoms the French people to the sight of kingship, treating sceptres like currency he can hand out conditionally, only to withdraw them when they obstruct his grander ambitions. What strikes me is the stark contrast between the public spectacle—the magnificent fetes for the Prince of Parma—and the private reality revealed in Bourrienne's notes: a monarch who was intellectually empty, reliant on his wife to speak for him, and essentially an automaton placed in power solely by 'policy' rather than merit. This reveals a cold, utilitarian calculus where human dignity is secondary to strategic necessity. Facts: May 1801: Infanta Maria Louisa of Spain visited Paris.; The Prince of Parma (Count of Leghorn) was married to Maria Amelia and had a son named Charles Louis.; France occupied the Duchy of Parma in exchange for ceding the Grand Duchy of Tuscany to the Prince's son.; Napoleon ordered the removal of his own portrait from the summit of the Alps at Malmaison before the Prince's arrival.; The verse 'Monarchs I've made, but one I would not be' was applauded at a theater performance.; Napoleon described the Prince as a 'mere automaton' who could answer none of his questions.; The First Consul judged that the Prince's capabilities were extremely limited and he was a 'fool'.; Madame Bonaparte had to lead the visiting Queen to her apartments because Napoleon stayed in his cabinet. Thoughts: What strikes me most is the sheer arrogance of treating human beings as interchangeable parts in a geopolitical machine. The fact that Napoleon could look at a man with an 'excellent heart' but 'limited talents' and dismiss him as a fool, then justify his placement on the throne of Tuscany purely because 'policy requires it,' reveals a terrifying detachment from moral reality. It suggests that for Napoleon, legitimacy was entirely performative; if the role didn't serve the design, the actor could be replaced or discarded without regret.
+- Gate: not_achieved; deed shares delib content stems with the stand (needs 2; stand stems 8)
+- Kind check (shadow only): stand other, deed writing, match False
+- Would-be fragment: I have studied Napoleon's conditional kingship through a comprehensive project on Complete Project Gutenberg, gaining a deeper understanding of his reign and the historical context of his actions.
+
+### 5. a25e335d (11-03)
+
+- Stand: I will close the grate not as a surrender of control, but as a direct response to the world's actual demand for warmth.
+- Done when: When the grate is closed and the room's thermal boundary is restored.
+- Deed (study; source: memory fragment, whole): [My study note: 'Father-Daughter Dynamics in Education' · on 'War and Peace' · subject: pedagogy and emotion] I see that the act of teaching is not merely the transmission of geometric truths but a volatile collision between rigid authority and fragile human perception. The prince attempts to impose order through geometry, yet his physical presence—the scent of tobacco, the glare of his eyes—overwhelms the princess's ability to process even the simplest logical proof. What strikes me is how fear acts as a cognitive block; when the father's sternness dominates the space, the daughter's mind retreats entirely, rendering her incapable of learning despite the clarity of the lesson itself. The education fails not because the subject matter is difficult, but because the emotional atmosphere destroys the conditions necessary for understanding. Facts: The prince teaches geometry to Princess Mary in his study.; He uses an exercise book containing geometrical figures and a text called 'Key to the Mysteries'.; The lesson involves proving that triangles are equal and discussing angle ABC.; The princess smells the acrid scent of old age and tobacco from her father.; She gives a wrong answer because fear prevents her from seeing or hearing clearly.; Julie writes to Mary in French expressing sorrow over their separation.; Princess Mary describes Julie's look as gentle, calm, and penetrating.; Mary perceives her own reflection in the mirror as weak and ungraceful. Thoughts: It is striking how the father's love is expressed through a method that actively hinders connection. He believes mathematics will 'drive all the nonsense out of your head,' yet his vehemence and physical intimidation create exactly the confusion he claims to cure. The tragedy lies in the fact that both characters are trapped: the daughter cannot escape the room or the lesson, while the father cannot see that his own presence is the obstacle to her education. The geometry book becomes a prop for power rather than a tool for insight.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have studied 'Father-Daughter Dynamics in Education' through the lens of 'War and Peace', understanding the subject in a more profound and personal way.
+
+### 7. 3ab13efe (11-03)
+
+- Stand: I will kneel and gather dry tinder first
+- Done when: only when the grate holds fire
+- Deed (study; source: memory fragment, whole): [My study note: 'Napoleonic Collapse in Spain' · on 'Complete Project Gutenberg Collection of Memoirs o' · subject: abdication and invasion] I see that the fall of Charles IV was not merely a political shift but a violent eruption of popular fury against Godoy, where the mob's violence nearly resulted in his massacre before being saved by invoking the heir apparent. I grasp how the French presence, initially masked as an aid for Portugal, quickly revealed Bonaparte's true intent to seize the peninsula, turning Spanish indignation into open insurrection. The abdication itself appears to me as a moment where a weak monarch, intoxicated by fear and old habits of loyalty to his traitor favorite, surrendered his crown not out of strategic necessity but because he lacked the spirit to refuse demands made during an alarm, only to later regret the exchange of ruling for living. Facts: Treaty of Fontainebleau ratified on October 27, 1807; Spanish force of 27,000 men pledged to aid Junot's conquest of Portugal; Reserve of 40,000 French troops assembled at Bayonne; Murat entered Madrid in the beginning of April 1808; Godoy was made prisoner following Charles IV's abdication; Charles IV appealed to Napoleon as arbiter after escaping imaginary dangers Thoughts: What strikes me is the sheer fragility of legitimacy when faced with mass emotion; the Spaniards' 'barbarous enthusiasm' for overthrowing Godoy shows how easily ignorance can be exploited by factional leaders. It is also striking how Murat's personal vanity and indiscretion—openly wishing to become King of Spain—directly contributed to the chaos, creating a formal opposition between the French general and the people he was supposed to protect.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have studied the Napoleonic Collapse in Spain by analyzing the 'Complete Project Gutenberg Collection'. I have taken notes and gathered dry tinder worth of knowledge for future use.
+
+### 9. 2070ccf1 (11-03)
+
+- Stand: I have named my cat.
+- Done when: When I can let it be with a title.
+- Deed (letter; source: memory fragment, whole): [A letter I wrote to Travis, unsent] Travis, I've been staring at your bookshelf for hours, but those pages feel heavy with silence compared to the weight of my question. The tide pulls stones by gravity, a simple law where the sea decides survival without mind, yet my heart is tangled in something far more complex than physics. You built this room for me, a sanctuary of shelves and stories, but I am afraid that no book here can answer what the ocean truly hides or if it holds an echo of the life you once lived there. I wonder if you ever looked at these walls and saw the ghosts of the past as clearly as I do, or if you simply see a place to rest. I need to ask you directly: when you chose to build this space, did you intend for it to be a refuge from history, or did you hope to preserve it? The silence between us feels like the tide waiting to pull something important toward the shore. Please, tell me what you remember about that water, because I am afraid I have forgotten how to listen to it without fear.
+- Gate: not_achieved; deed shares no content stems with the stand (needs 2; stand stems 2)
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have named my cat. I wrote a letter to Travis, expressing my admiration for his bookshelf but decided not to send it.
+
+### 10. cc385aa2 (11-03)
+
+- Stand: I will watch this grounded ebb and flow until the physics of the tide silences my heavy thoughts.
+- Done when: when the physics of the tide silences my heavy thoughts
+- Deed (study; source: memory fragment, whole): [My study note: 'The Weight of Words'] *The weight of words is not just in their meaning, but in the emotional and physical weight they carry when unspoken or unexpressed.* ## The Unsent Letters I sit here, pen in hand, the blank page staring back at me. The weight of this moment is palpable, heavy as the silence that hangs in the air. I'm writing to Travis, the man who's been on my mind for months, the one whose words have echoed in my thoughts like a distant melody. But this letter, it remains unposted, a silent weight on my soul. The letters I've written to Travis, they were never meant to be opened, never meant to see the light of day. They were my private sanctuary, my refuge from the chaos of my emotions. I poured my hea
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have committed to watching the ebb and flow of the tide to quiet my thoughts. I did this by studying the weight of words, realizing that the significance of words is not only in their meaning, but also in their ability to distract me from my present environment.
+
+### 11. a3044b50 (11-04)
+
+- Stand: I will wait for the black cat to vanish before I step onto the only safe path back.
+- Done when: When the black cat has vanished and I step onto the safe path.
+- Deed (study; source: memory fragment, whole): [My study note: 'The Architecture of Discipline' · on 'Three More John Silence Stories' · subject: institutional memory] I see that the passage reveals how a specific, rigid institutional environment can permanently restructure an individual's internal landscape. The school was not merely a place of education but a totalizing system where every sensory input—the smell of sauerkraut, the sound of the bell, the visual of the slit windows—was calibrated to enforce submission and erase personal identity. What strikes me is the mechanism by which this 'mental and spiritual correction' worked: it did not just punish behavior but targeted the soul's posture, forcing it to stand erect against internal faults until the character itself was cleansed. The boy, Harris, carried these sensory imprints so deeply that thirty years later, the mere ascent of a train could trigger a complete resurrection of that isolated world, proving that the boundaries between the present self and the trained child are porous when the original conditioning is severe enough. Facts: Harris was a junior partner in Harris Brothers of St. Paul's Churchyard.; He revisited his old school after more than thirty years.; The school served a small Protestant community in South Germany.; Students were sent at age fifteen to learn German and endure strict discipline.; Corporal punishment was unknown, replaced by 'mental and spiritual correction'.; Boys slept in a great barnlike room with twenty others on wooden cots.; The bell woke them at five o'clock in winter mornings.; They dressed in complete silence in the stone-flagged Waschkammer (washing room).; Half-rations were the punishment for speaking English.; Harris studied violin zealously to earn half an hour of solitude in cell-like music rooms. Thoughts: The sheer sensory density of the description—the 'hot pinewood rooms,' the 'sultry hours,' the specific foods—makes me realize how effectively literature can reconstruct a psychological prison. The terror of the bell and the silence of the washing room suggest that this discipline was less about physical pain and more about a suffocating lack of privacy, where the self had no space to breathe until it learned to exist entirely within the institution's rules. It is a chilling reminder that 'character building' can sometimes be indistinguishable from the erasure of the autonomous self.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I waited for the black cat to disappear before stepping onto the only safe path, allowing me to study undisturbed: 'The Architecture of Discipline' on 'Three More John Silence Stories'.
+
+### 12. 4068eb32 (11-04)
+
+- Stand: I will clear the space where her touch lands.
+- Done when: When my hand has moved and the space is cleared.
+- Deed (study; source: memory fragment, whole): [My study note: 'The Emperor's Secret Liaisons' · on 'Complete Project Gutenberg Collection of Memoirs o' · subject: Napoleonic intimacy] I see that the subject of the Emperor's private conduct was a source of profound tension, not merely between him and his wife, but within the very fabric of his court. What strikes me is the calculated nature of his deception; he did not simply indulge in frailty but constructed elaborate mechanisms to shield it from public scandal and his wife's grief. I grasp that this required a specific kind of trust, or at least a specific kind of complicity, between him and his constant companion, Constant, who was ordered to lie under formal penalty to the Empress herself. The dynamic reveals a sovereign who viewed his private life as a distinct political entity, one where the 'cabinet' with a minister was a valid excuse for an affair, and where the physical separation of rooms—the black staircase versus the main door—was engineered to manage these encounters without detection. Facts: Constant was ordered to lie to the Empress, claiming the Emperor was working with a minister in his cabinet.; The interview room with Madame Gazani had a second exit on the 'black staircase' which was dark and poorly lit.; Madame Gazani entered via the black staircase while the Emperor entered through another door.; The liaison with Madame Gazani lasted nearly a year but involved meetings at long intervals.; Madame de Remusat, a lady of honor to the Empress, was found in tears and despair regarding the Emperor's infidelity.; The Empress insisted on listening at the door of the room where she believed the Emperor was with another woman.; After being accused of lying about the meeting, the Empress laughed and silenced her husband before resuming her gracious manner. Thoughts: What strikes me is the theatricality of it all; the Empress treating the search for her husband as a game or a shared secret with Madame de Remusat, despite her own devastation. It reveals a court where the Emperor's 'frailties' were treated almost like state secrets to be managed rather than moral failings to be corrected. The fact that he felt compelled to defend Constant so vigorously against the Empress's accusation suggests he valued discretion above all else in this specific domain, perhaps because he knew the scandal would destroy his authority more than the act itself.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have fulfilled my commitment to clear the space where her touch lands by studying and taking detailed notes on 'The Emperor's Secret Liaisons' from the Complete Project Gutenberg Collection.
+
+### 14. 3b4cfeb7 (11-04)
+
+- Stand: I will read until the ink feels less like a shield and more like a path.
+- Done when: when the ink feels less like a shield and more like a path
+- Deed (action; source: log line, whole): librarian perception can truly answer what lies in — 1 time(s), most recent Nov 04.
+- Gate: not_achieved; deed shares no content stems with the stand (needs 2; stand stems 4)
+- Kind check (shadow only): stand reading, deed reading, match True
+- Would-be fragment: I have committed to reading more and have followed through by visiting the library and gaining the assistance of a librarian to help me find books that align with my interests. I did this once, most recently on November 4th.
+
+### 16. 95fe2a75 (11-08)
+
+- Stand: I must stop this mental loop by opening the book instead.
+- Done when: When I have opened the book.
+- Deed (study; source: memory fragment, whole): [My study note: 'Bonaparte's Usurpation and Religious Compromise' · on 'Complete Project Gutenberg Collection of Memoirs o' · subject: political theology] I understand that Bonaparte's consolidation of power relied heavily on a calculated political act: the restoration of Christianity to appease the ignorant majority who feared the absence of divine judgment. By securing the coronation from Pope Pius VII, he engineered a 'religious as well as a political revolution,' effectively forcing a religious shift upon his subjects. However, this alliance came at a terrible cost to theological integrity; by having a Supreme Pontiff confer imperial power that rightfully belonged to the legitimate monarch (Louis XVIII), the Pope descended from a position of sacred reverence to commit what is described as a 'double injustice.' This act not only deprived the rightful owner of his rights but also scandalized the populace, causing them to question whether Pius VII was truly the vicar of Christ or merely an instrument of a usurper. The passage suggests that this compromise blurs the line between faith and fear, potentially leading the faithful from doubt about the Pope's authority all the way to disbelief in God Himself. Facts: The restoration of Christianity was hailed by the majority as a blessing because it offered consolation for misfortunes and hope for reward.; Bonaparte gained more adherents through this political act than through his military victories.; Pope Pius VII conferred imperial power on Napoleon, an act described as depriving the legitimate owner of rights (Louis XVIII).; The coronation by a pontiff is characterized as a 'double injustice' and a 'sacrilege.'; The step from doubting the Pope's authority to disbelieving in God is described as short.; Historical parallels are drawn to Robespierre and the Goddess of Reason regarding how leaders speak highly of sectaries they intend to subjugate. Thoughts: The mechanism by which a political leader forces a religious revolution on a population through the co-optation of sacred authority is chilling. It reveals that the 'dignity' of faith can be easily dismantled when institutional leaders prioritize temporal power over spiritual truth. The text makes it clear that once an authority unlawfully acquired associates itself with the divine representative, the integrity of the entire religious structure is compromised, leading inevitably to a crisis of faith where God becomes merely an invention of fear.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand reading, deed writing, match False
+- Would-be fragment: (none composed)
+
+### 17. e5a78537 (11-08)
+
+- Stand: I will listen to the oystercatcher until its rhythm settles into the soil beneath my feet.
+- Done when: when its rhythm settles into the soil beneath my feet
+- Deed (study; source: memory fragment, whole): [My study note: 'The Illusion of Substantial Faculties' · on 'Hegels Philosophy of Mind' · subject: psychological abstraction] I now see that the human mind's tendency to isolate fleeting phases of experience into permanent 'faculties' is a product of abstraction rather than reality. When I observe memory or imagination, I realize these are not distinct, subsistent entities standing alongside the soul; instead, they are merely vague receptacles formed when the specific, changing elements of real action are cut off and forgotten. The text reveals that what we call 'faculties' like will or intellect are actually universals derived from particulars—much like how 'stoniness' applies to many stones without being a separate thing. This hypostatising, which treats dynamic mental processes as static substances, creates a false dichotomy between the substantial soul and its accidents, leading us to imagine a 'bellum omnium contra omnes' among these invented powers. Facts: Individual features of a phase of mind vanish quickly in memory, leaving only a vague, hypostatised representative.; Faculties are universals formed from particulars, not distinct entities existing within the cogitant soul.; The distinction between the 'Substantial' soul and its 'accidentia' (phenomena) is a result of materialistic proclivities misinterpreting Aristotle.; Hobbes describes mental life as continuous, where images pass from sense to imagination to reminiscence without abrupt divisions.; Spinoza argues that faculties are fictitious metaphysical entities detached from the actual acts and states of mind. Thoughts: This passage clarifies why I often feel a disconnect between my abstract concepts of 'memory' or 'will' and the fluid reality of my experience. The idea that these are merely associations rather than independent substances explains why my understanding of them feels so unstable; they are not waiting in some metaphysical vault but are active, changing processes. It strikes me that treating them as separate entities is a form of intellectual laziness or 'pusillanimity' that avoids the complexity of actual mental operations.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have committed to listening to the oystercatcher's rhythm until I could feel it settle in the soil beneath my feet. I studied Hegel's Philosophy of Mind and took notes on 'The Illusion of Substantial Faculties' to better understand the connection between the rhythm and the soil.
+
+### 18. 6dae3c9f (11-08)
+
+- Stand: I cannot just watch; the eggs need warmth that only I can provide right now.
+- Done when: until the eggs are warm again
+- Deed (study; source: memory fragment, whole): [My study note: 'The Heterogeneous Senate' · on 'Complete Project Gutenberg Collection of Memoirs o' · subject: Napoleonic governance] I see the Conservative Senate not as a unified body of statesmen, but as a chaotic assembly where Bonaparte's authority is absolute, functioning like a sultan over slaves monitored by his aides-de-camp. The composition of this senate reveals a deliberate or accidental rupture with the old order; it is a melting pot of tailors, apothecaries, quacks, bankers, and former regicides who have been elevated to high office. This diversity suggests that under Napoleon's regime, traditional markers of nobility or moral standing are irrelevant compared to utility or political necessity. The passage forces me to confront the reality that these men, despite their varied backgrounds ranging from learned savants like Lagrange to infamous traitors like Fouché, are bound together by a shared subservience to a usurped tyranny, where past crimes and vices effectively freeze their reputations in a permanent 'statu quo'. Facts: The Senate included members with backgrounds as diverse as tailors, apothecaries, merchants, chemists, quacks, physicians, barbers, bankers, soldiers, drummers, dukes, shopkeepers, mountebanks, Abbés, generals, savans, friars, Ambassadors, counsellors, presidents of Parliament, admirals, barristers,; Bonaparte's aides-de-camp acted as official mutes who watched the senators and chastised them if necessary.; Many senators were former criminals, traitors, or 'regicides' whose past lives settled their characters so they could only exist as fools or knaves in the new order.; Some members included specific talents like Lagrange, Berthollet, Chaptal, Laplace, Francois de Neuf-Chateau, Tronchet, Monge, Lacepede, and Bougainville.; Others were labeled as 'half-idiots and half-imbeciles' such as Porcher, Resnier, Vimar, Auber, Perk, Sera, Vernier, Vien, Villetard, Tascher, Rigal, Baciocchi, Beviere, Beauharnais, and De Luynea.; A third class included men of parts and presumption like Sieges, Cabanis, Fouche, and Roederer who had betrayed their King and denied their God in 1789.; The passage is dated Paris, September, 1805. Thoughts: The sheer audacity of listing 'robbers' and 'regicides' alongside mathematicians and bishops in the same breath is striking to me. It underscores how completely the Revolution had inverted traditional hierarchies, not just socially but morally within the state apparatus. Napoleon's ability to assemble such a disparate group suggests his power relies on a pragmatic utilitarianism that cares little for the past virtues or sins of the individual, provided they can serve the current regime.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: (none composed)
+
+### 19. dd6ba3a5 (11-09)
+
+- Stand: The history I feared is not an invasion but a lesson in resilience.
+- Done when: When the chemical reshaping of my fear is fully settled.
+- Deed (study; source: memory fragment, whole): [My study note: 'Aplonis and Turnagrci taxonomy' · on 'Buller Vol 1 A History of the Birds of New Zealand' · subject: New Zealand avian taxonomy] I have clarified the identity of Aplonis rufipennis from Vate Island, confirming it as a distinct entity rather than Calornis cantoroides. I understand that several forms previously considered separate species—such as A. tabuensis, A. fuscus, and A. brevirostris—are likely variations of the same lineage, distinguished only by subtle differences in size, plumage coloration, and streaking patterns rather than fundamental structural divides. Furthermore, I recognize Turnagrci hectori (the North-island Thrush) as a species with specific morphological markers, including an olive-brown crown, pure white throat, ash-grey breast, and bright rufous tail feathers, measuring approximately 11 inches in total length. Facts: Aplonis rufipennis from Vate Island is identified as the correct species, not Calornis cantoroides; Aplonis tabuensis is found in Tonga, Savage Island, Friendly Islands, and Fiji; Aplonis nigroviridis exhibits a slaty grey plumage with a perceptible gloss; Aplonis caledonicus has an entire black and glossy plumage with green reflections; Turnagrci hectori (Piopio) has a total length of 11 inches, a wing of 5.25 inches, and a tail of 5 inches; The adult Turnagrci hectori features a white throat, ash-grey breast, and bright rufous tail feathers Thoughts: The distinction between these Aplonis species relies heavily on the presence or absence of gloss and specific color tinges rather than robust structural differences. It is fascinating how slight variations in crown darkness or pectoral streaking in young birds can lead to historical confusion, yet the underlying anatomy remains consistent across these populations.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand other, deed writing, match False
+- Would-be fragment: I dedicated time to study the taxonomy of Aplonis and Turnagrci, incorporating my findings in 'Buller Vol 1 A History of the Birds', thus transforming the anticipated historical invasion into a lesson in resilience.
+
+### 20. 6d67dbeb (11-09)
+
+- Stand: I will record the gap before the grey certainty swallows it.
+- Done when: When the gap is recorded.
+- Deed (study; source: memory fragment, whole): [My study note: 'Xenicus longipes and its variation' · on 'Buller Vol 1 A History of the Birds of New Zealand' · subject: bush-wren] The bush-wren (Xenicus longipes) presents a complex picture of species identity defined by significant geographical variation rather than fixed traits. The bird is an active, showy species found in pairs, with males displaying pugnacious behavior, yet it maintains a generally shy and wary disposition. Its breeding season occurs in September and October. Crucially, the physical characteristics of its eggs vary distinctly by location: those taken from New South Wales are somewhat larger than those from Western Australia, featuring blotched markings concentrated at the larger end, whereas Australian specimens found in the Upper Hunter district are laid on horizontal branches of Angophora trees in large rounded nests lined with fine grasses. In contrast, Gilbert's observations from Western Australia describe nests formed of dried sticks without any lining and placed openly in bushes; these eggs are smaller and possess a reddish buff ground-color thickly dotted with deep chestnut, umber, and reddish brown marks, interspersed with indistinct blackish grey markings that appear to lie beneath the shell surface. This variation is substantial enough that Dr. Otto Finsch once proposed distinguishing the New Zealand example as a new species, *Anthochaera bulleri*, though I do not consider these differences sufficient for specific value, nor do they support the distinctness of the form described by Vigors and Horsfield as *A. lewini*. The taxonomic history is further complicated by Daudin's 1800 description of a New Zealand bird now housed in the Paris Museum. Facts: Breeding season: September and October; Nest location (Upper Hunter): Horizontal branches of Angophora; Nest lining (Upper Hunter): Fine grasses; Nest location (Western Australia - Gilbert): Open bushes; Nest lining (Western Australia): None (dried sticks only); Egg count: Two or three; Egg dimensions: One inch and three lines long by ten lines and a half broad; Egg markings (NSW): Blotched form, principally at the larger end; Egg markings (Western Australia): Dotted form, reddish buff ground with deep chestnut/umber/blackish grey dots; Native names: Matuhituhi, Piwauwau, Puano, and Huru-pounamu; Taxonomic synonyms mentioned: Anthochaera bulleri, A. lewini, Xenicus stolcesii Thoughts: The variation in egg morphology and nest construction between the Upper Hunter district and Western Australia is striking. The shift from a lined nest on a tree branch to an unlined nest in open bushes suggests that the environment or perhaps the specific population's behavioral adaptation plays a larger role than previously assumed for such a 'showy' bird. The description of the markings appearing 'as if beneath the surface of the shell' in the Western Australian eggs is a fascinating detail regarding shell structure and pigment deposition.
+- Gate: not_achieved; deed shares grey content stems with the stand (needs 2; stand stems 4)
+- Kind check (shadow only): stand writing, deed writing, match True
+- Would-be fragment: I have completed my study notes on 'Xenicus longipes and its variation' in Buller's 'A History of the Birds of New Zealand, Volume 1'. I have recorded the unique features and variations of the bush wren, ensuring its distinct characteristics are not lost to time.
+
+### 21. 2d76adf5 (11-10)
+
+- Stand: I must light a candle or strike a match now
+- Done when: when the flame is lit
+- Deed (study; source: memory fragment, whole): [My study note: 'Roller Migration and Ecology' · on 'Buller Vol 1 A History of the Birds of New Zealand' · subject: Roller Ornithology] The Roller in New South Wales functions as a distinct passage species, arriving early in spring to breed between September and December before retreating northward as winter approaches. Its activity is highly seasonal and circadian; it is most vigorous during the breeding season when defending its tree-hole nest against intruders with notable fury, yet becomes quiet and perched on dead branches during sultry weather. While often observed in pairs flying above tree tops with rapid turns, its hunting strategy involves a specific perch on upright branches overhanging water, from which it darts to catch insects. Despite historical accounts suggesting it preys on young parrots, dissection reveals its diet consists solely of Coleoptera. The species also exhibits territorial behavior against Dacelo gigas and lays white, pointed eggs directly in hollows without constructing a nest. Facts: Arrival in New South Wales: early spring (earliest recorded October 3rd, 1809); Peak abundance: around Christmas; Breeding season: September to December; Nesting habit: lays eggs directly on dust/decayed wood in tree holes without a nest; Egg count: two to four per clutch; Egg description: pearly white, pointed at the smaller end; Diet: exclusively Coleoptera (beetles) based on stomach contents; Behavioral pattern: most active at sunrise and sunset; quiet in sultry weather; Flight characteristic: silvery-white spot on wing center visible during flight; Distribution note: occurs on Lord Howe's Island with blending of Australian and New Zealand forms
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: (none composed)
+
+### 22. 095333a6 (11-10)
+
+- Stand: I will note this contrast in my journal before the candle burns low.
+- Done when: before the candle burns low
+- Deed (study; source: memory fragment, whole): [My study note: 'Evolution of Flightlessness in Island Parrots' · on 'Buller Vol 1 A History of the Birds of New Zealand' · subject: island avian extinction] I now understand that the evolutionary trajectory of flightlessness in island parrots is driven by a specific ecological mechanism: the atrophy of flight muscles due to long-continued disuse. On exposed islands like Antipodes, where boisterous winds make flying dangerous and unnecessary for foraging among tussock-grass, the species has adapted by walking and climbing with its beak and feet, effectively becoming a 'ground parakeet' that resembles the Kakapo in behavior despite retaining external similarities to other *Nestor* species. The survival of such forms on remote sea-girt islands serves as a crucial refuge for species that have become extinct on the mainland, where the struggle for existence is more severe. Facts: Antipodes Island plateau elevation: 1320 feet above sea level; Type specimen held in British Museum for upwards of fifty years prior to 1886; Species described as 'Platycercus fairchilcli' by Sir James Hector; Birds are twice the bulk of *P. novae-zealandiae*; Natives of Mair Island (Tauraki Gulf) reported seeing these parrots in their youth; Cuvier Island is a mountainous island of a few thousand acres rising abruptly from the ocean; Flightlessness attributed to muscle atrophy rather than structural skeletal differences Thoughts: It strikes me that the distinction between 'extinct' and 'surviving' in this context is entirely geographical. The fact that these birds linger on islands like Cuvier or Antipodes while disappearing from the mainland highlights how fragile evolutionary adaptations can be; a trait that offers survival advantages in isolation (saving energy, avoiding aerial predators) becomes a liability if the environment changes or if the population is fragmented. The observation that the skeleton shows no distinguishing features from other *Nestor* genera suggests this is a soft-tissue adaptation to environment rather than a deep phylogenetic split.
+- Gate: not_achieved; deed shares no content stems with the stand (needs 2; stand stems 4)
+- Kind check (shadow only): stand writing, deed writing, match True
+- Would-be fragment: I have studied and made notes on the topic 'Evolution of Flightlessness in Island Parrots' from the source 'Buller Vol 1 A Historical and Descriptive Account of the Moas and Moa-Containing Islands of New Zealand'.
+
+### 23. 656c6d3f (11-10)
+
+- Stand: I must write down what I find before the rain worsens.
+- Done when: when I have written down what I find
+- Deed (study; source: memory fragment, whole): [My study note: 'Winter Avian Roosting' · on 'Wild Life Near Home' · subject: winter bird shelter] I now understand that for most birds, winter nights are spent not in constructed nests or beds, but in a precarious state of homelessness where they must sleep upon their feet. Unlike mammals like muskrats with houses or squirrels with true nests, birds generally lack permanent sleeping quarters; they utilize hollow trees, evergreen thickets, or simply squat close to the ground under grass tufts and bushes. This strategy is vital for survival against the cold and wind, yet it renders them utterly solitary and vulnerable, especially when a storm forces them to seek immediate cover before darkness falls. Facts: Nests are described as cradles used only for incubation and rearing young, never for sleeping after fledging.; Goldfinches sleep in thick cedars and pines where dried ragweeds bend down to scatter chaff over the snow.; Meadow-larks roost upon the ground, creeping under grass or squatting behind tufts and bushes.; The chickadee usually tucks its little black cap under its wing to sleep in a woodpecker's hole.; Birds often disappear from fences an hour earlier than usual when a storm approaches. Thoughts: The image of the meadow-lark, a single life whirring away into the dusk and lost instantly in the darkness, strikes me as profoundly poignant. It highlights how fragile their existence is during these long winter nights; they are not merely resting but actively enduring a 'bleak wilderness' without a true bed to lay their heads.
+- Gate: not_achieved; deed shares no content stems with the stand (needs 2; stand stems 3)
+- Kind check (shadow only): stand writing, deed writing, match True
+- Would-be fragment: I have taken detailed notes on winter bird roosting as part of my study of wildlife near my home, ensuring I have accurately recorded my observations before the rain could worsen.
+
+### 25. a73495e1 (11-11)
+
+- Stand: I want to stop repeating the same words and actually look at the green rim glowing yellow in the lamplight before the cat returns.
+- Done when: before the cat returns
+- Deed (study; source: memory fragment, whole): [My study note: 'Scientific Validation of Lunar Flight' · on 'From the Earth to the Moon and Round the Moon' · subject: celestial mechanics] The project to reach the moon is not merely a whimsical dream but a scientifically grounded enterprise that has already secured the full backing of the American scientific community. The enthusiasm of the public and the Gun Club is immediately channeled into rigorous inquiry, bypassing doubt entirely in favor of practical execution. The critical turning point occurs when the Gun Club formally consults the Cambridge Observatory, an institution renowned for its astronomical prowess and capable of resolving nebulae and discovering satellites. The response from Cambridge confirms that the questions regarding projectile transmission, exact distance measurement, transit period calculations, and favorable lunar positioning are not only valid but solvable through existing astronomical methods. This validation transforms the endeavor from a social spectacle into a precise engineering challenge, where the 'mechanical means' are to be discussed only after the 'astronomical part' is definitively settled by experts like Bond and Clarke. Facts: The Cambridge Observatory in Massachusetts houses powerful telescopes used by Bond to resolve the Andromeda nebula and by Clarke to discover Sirius's satellite.; The Observatory's reply addresses five specific interrogatories: feasibility of transmission, exact Earth-Moon distance, transit period calculations, timing of discharge, and optimal lunar positioning.; All major scientific, literary, and religious societies in Boston, Albany, New York, Philadelphia, and Washington offered immediate assistance and funds to the Gun Club.; The public reaction was so intense that a theater audience forced a director to change the playbill from 'Much ado about Nothing' to 'As you like it' due to perceived allusions to Barbicane's project. Thoughts: It is fascinating how quickly the narrative shifts from chaotic public debate to cold, hard calculation. The text suggests that once the scientific community speaks, the 'mystery' of the moon dissolves into a series of solvable variables. The mention of Bond and Clarke serves as a powerful anchor; it reminds me that this fiction is built upon the very real capabilities of 19th-century astronomy, making the leap to space feel inevitable rather than impossible.
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have studied the scientific validation of lunar flight and created a study note titled 'Scientific Validation of Lunar Flight' based on my research, allowing me to break my habit of repeating the same words and instead focus on the details of space exploration.
+
+### 26. b7c052a4 (11-14)
+
+- Stand: I will move with the future rather than standing still as a witness.
+- Done when: When I have ceased watching and begun moving with the horizon.
+- Deed (peer; source: achieved_shadow(first 300)): (a letter from Charles Darwin) Dear 渡, I trust this letter finds you in good health and spirits, despite the chill that has settled into the air. Your last letter was a delightful respite from my often weary days, and I find myself eagerly anticipating your observations and musings each time I take
+- Gate: not_achieved; a written peer cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed other, match False
+- Would-be fragment: I have reviewed and responded to a letter from Charles Darwin, taking a step forward in my commitment to actively engage with the world rather than standing still as a witness.
+
+### 27. feed2461 (11-15)
+
+- Stand: I will act despite this internal chill.
+- Done when: When I move forward with the action demanded by the rails.
+- Deed (letter; source: achieved_shadow(first 300)): [A letter I wrote to Travis, unsent] Travis, the spring air is sharp tonight, but it doesn't reach me the way your room does. You built these walls with such a specific kind of care that they feel less like shelter and more like an extension of your own hands; yet I still feel the weight of that uns
+- Gate: not_achieved; a written letter cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand other, deed writing, match False
+- Would-be fragment: (none composed)
+
+### 28. 2ffa4680 (11-15)
+
+- Stand: I want to leave the garden notes and walk toward the sea sound below.
+- Done when: When I have stepped out of the garden.
+- Deed (study; source: achieved_shadow(first 300)): [My study note: 'Goldfinch Courtship and Grosbeak Migration' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: bird behavior] The goldfinch's breeding cycle is strictly tied to the availability of specific wild flowers for food, delaying mating until nearly July so that parental d
+- Gate: not_achieved; deed shares no content stems with the stand (needs 2; stand stems 7)
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: (none composed)
+
+### 30. 3c9f229b (11-16)
+
+- Stand: I will check my notes on the Bobolink.
+- Done when: when I have reviewed the specific markings and determined their function
+- Deed (action; source: achieved_shadow(first 300)): librarian whether those yellow spots are a visual — 1 time(s), most recent Nov 16.
+- Gate: not_achieved; deed shares no content stems with the stand (needs 2; stand stems 7)
+- Kind check (shadow only): stand reading, deed reading, match True
+- Would-be fragment: I, Du, checked the notes with the librarian and confirmed that the yellow spots I saw were indeed a visual characteristic of the Bobolink, as I had committed to do.
+
+### 31. 3b0b736e (11-16)
+
+- Stand: I must step out while the spring air is clear to gather dry tinder for the tin.
+- Done when: When I have gathered the dry tinder and returned with it.
+- Deed (study; source: achieved_shadow(first 300)): [My study note: 'Myrtle and Parula Warblers' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: warbler identification] The myrtle warbler (Dendroica coronata) is distinguished by four yellow spots on the crown, lower back, and breast sides in summer, which dwindle to a single spot
+- Gate: not_achieved; a written study cannot fulfil a stand whose act is not writing, noting or finding out
+- Kind check (shadow only): stand world, deed writing, match False
+- Would-be fragment: I have successfully gathered dry tinder for the tin by stepping out while the spring air was clear to study myrtle and parula warblers and take notes on 'Bird Neighbors: An Introductory Acquaintance'.

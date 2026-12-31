@@ -1,18 +1,17 @@
-# plan-maintain run — 2026-12-18 09:38 UTC
+# plan-maintain run — 2026-12-31 07:11 UTC
 
 ## 0. Lint conventions
 ```
 {
-  "no_status_line": [
-    "du_capability_assessment"
-  ],
+  "no_status_line": [],
   "no_current_state_section": [
     "closure_producer",
     "web_hand",
     "bossyboots_hand",
-    "common_ground",
+    "commitment_and_values",
+    "composition_learning_loop",
+    "core_affect_and_appraisal",
     "curiosity_ignition_question",
-    "du_capability_assessment",
     "dux1_edge_writer",
     "dux1_entities_beyond_cat",
     "follow_line",
@@ -20,8 +19,7 @@
     "knowledge",
     "memory_review_adoption",
     "nature_observation_outside_the_study_design_J-3483",
-    "sentence_meaning",
-    "sentence_reader_rollout",
+    "self_direction_program",
     "sound_likeness",
     "stand_kinds_and_accumulation",
     "study_note_purpose",
@@ -64,6 +62,7 @@
     "project_nascence_memory_correctness_check.md",
     "project_nascence_memory_levels.md",
     "project_nascence_memory_levels_plan.md",
+    "project_nascence_motor_system.md",
     "project_nascence_multilens_notes.md",
     "project_nascence_october_restart_batch_2026_10_28.md",
     "project_nascence_place_upgrades.md",
@@ -119,6 +118,10 @@
     "project_nascence_session_handoff_20261201_060700_cat-named-conversation-actions-bridge.md",
     "project_nascence_session_handoff_20261201_060833_deed-reading-plan-research-t8-t11-dux1.md",
     "project_nascence_session_handoff_20261211_205045_job-run-travis-body-map-gists.md",
+    "project_nascence_session_handoff_20261219_201140_job-run-garden-water-motor-system.md",
+    "project_nascence_session_handoff_20261220_214143_plan-audit-research-live-faults.md",
+    "project_nascence_session_handoff_20261230_225853_du-letters-portfolios-step1.md",
+    "project_nascence_session_handoff_20261231_002519_portfolios-built-on-prompts-any-name.md",
     "project_nascence_sleep_as_a_mode.md",
     "project_nascence_symbol_evolution.md",
     "project_nascence_t2_consolidation.md",
@@ -165,23 +168,38 @@
     "J-4687_wisdom_export_2026-11-21.md",
     "J-4714_experienced_tuple_prediction.md",
     "J-4714_experienced_tuple_prediction_prereg.md",
+    "J-5087_expressed_valence_second_blind_read_2026-12-25.md",
     "J-5120_founder_read_20.md",
+    "J-5167_idle_ask_blind_read_20_2026-12-25.md",
     "J-5682_hot_llama_capability.md",
     "J-5719_visitor_shadow_letters_hand_read.md",
+    "J-5740_battery_launch_2026-12-25.md",
+    "J-6027_rail_c_calls_claude_2026-12-19.md",
     "J-6027_rail_c_sheet_for_travis.md",
+    "J-6088_repeat_record_blind_reread_2026-12-25.md",
+    "J-6318_stage0_retrieval_2026-12-25.md",
+    "J-6456_night_likelihood_lane_wait_2026-12-25.md",
+    "J-6555_idle_ask_controlled_blind_read_2026-12-25.md",
+    "J-6558_repeat_record_share_per_day_2026-12-25.md",
+    "J-6566_persona_proxy_and_arith_met_read_2026-12-25.md",
+    "J-6602_idle_ask_replay_ab_2026-12-26.md",
     "J-NOVELTY_du_novelty_hand_read.md",
     "Scripts_Orphan_Ownership_J0258.md",
     "_benchmark_report_generated.md",
     "_report_footer.md",
     "_report_header.md",
     "actions_system_2026-08-22.md",
+    "address_check_labels_claude_2026-12-19.md",
+    "address_check_second_blind_read_J-6162_2026-12-25.md",
     "address_check_sheet_J-4688.md",
     "affect_chain_2026-11-14.md",
     "arc_entry_review_J-3215.md",
     "arxiv_2610_07130_applicability_2026-12-09.md",
     "ask_back_replay_2026-12-09.md",
     "ask_back_replay_v2_2026-12-09.md",
+    "ask_history_opener_read_2026-12-25.md",
     "audit_2026-08-20.md",
+    "awaiting_evidence_read_2026-12-26.md",
     "axiom_deep_dive_2026-10-30.md",
     "b1s_bandwidth_arm_readout_spec.md",
     "b6_felt_discipline_design_2026-12-12.md",
@@ -198,18 +216,32 @@
     "butlin_long_mapping_2026-11-19.md",
     "capability_ladder_vs_scorecard_2026-11-30.md",
     "cat_hole_replay_read_2026-12-08.md",
+    "cat_litter_hands_questionnaire_J-2498.md",
+    "cat_litter_questionnaire.md",
     "celestial_holography_applicability_J-5501_2026-12-12.md",
     "chain_walk_findings.md",
+    "challenge_comes_back_read_J-6529_2026-12-25.md",
     "closes_and_stands_sample_grade_2026-12-18.md",
     "closes_and_stands_sample_grade_2026-12-18_table.md",
     "closure_gate_evidence_J-6287_2026-12-18.md",
+    "closure_grading_labels_claude_2026-12-19.md",
     "closure_grading_sheet_2026-12-08.md",
     "cognitive_state_integrity_audit.md",
+    "commitment_and_values_crossover_2026-12-19.md",
+    "commitment_and_values_human_research_2026-12-19.md",
+    "commitment_closure_fragments_2026-12-26.md",
     "completed_passes_hand_check_J-4526.md",
     "consciousness_theories_vs_du_2026-10-31.md",
+    "consolidation_flags_blind_read_J-5171_2026-12-25.md",
     "consolidation_flags_sheet_J-5171_2026-12-11.md",
+    "consolidation_judge_revised_ask_J-6560_2026-12-25.md",
+    "contradiction_read_J-6354_2026-12-19.md",
+    "core_affect_and_appraisal_crossover_2026-12-19.md",
+    "core_affect_and_appraisal_human_research_2026-12-19.md",
     "cpu_lane_load_2026-12-11.md",
     "creation_facts_census_2026-12-12.md",
+    "critic_live_form_blind_sheet_2026-12-19.md",
+    "critic_live_form_labels_claude_2026-12-19.md",
     "crosslink_audit_2026-08-22.md",
     "curator_repurposing_review_J-3143.md",
     "curiosity_end_to_end_J-3988_2026-11-14.md",
@@ -228,7 +260,9 @@
     "day_timeline_2026-08-20.md",
     "day_timeline_2026-08-21.md",
     "day_timeline_2026-08-23.md",
+    "deed_link_spotcheck_second_read_J-4450_2026-12-25.md",
     "deed_link_spotcheck_sheet_2026-12-11.md",
+    "degraded_epochs.md",
     "depth_defeater_judge_2026-12-10.md",
     "depth_evidence_bears_and_imagination_judges_2026-12-09.md",
     "depth_fulfilment_judge_2026-12-10.md",
@@ -241,9 +275,12 @@
     "du_clinical_read_2026-11-16.md",
     "du_dreams_evolution_2026-08-21.md",
     "du_dreams_new_system_2026-11-27.md",
+    "du_evidence_pack_for_gpt_2026-12-25.md",
     "du_humanity_check_2026-11-16.md",
+    "du_lens_stats_J-6365_2026-12-19.md",
     "du_prompt_inventory_2026-10-31.md",
     "du_prompt_inventory_appendix_a_rejoined_2026-11-07.md",
+    "du_roadblocks_research_2026-12-25.md",
     "du_smoke_root_for_gpt_2026-12-18.md",
     "du_telemetry_claims_triage_2026-08-27.md",
     "du_up_needs.md",
@@ -258,15 +295,29 @@
     "embedding_threshold_recalibration_J-6260_2026-12-17.md",
     "embedding_threshold_set_J-6263_2026-12-17.md",
     "ember_provenance_2026-12-02.md",
+    "epistemics_path2_design_2026-12-28.md",
     "estate_docket_founder_list_2026-11-27.md",
+    "evidence_reads_2026-12-26_A.md",
+    "evidence_reads_2026-12-26_C.md",
+    "evidence_reads_2026-12-26_D.md",
+    "evidence_reads_2026-12-26_E.md",
+    "evidence_reads_2026-12-26_F.md",
+    "evidence_reads_2026-12-26_GH.md",
+    "evidence_reads_2026-12-26_IB.md",
+    "evidence_reads_2026-12-26_J.md",
+    "evidence_reads_2026-12-26_K1.md",
+    "evidence_reads_2026-12-26_K2.md",
     "executive_speaker_boundary_options_J-4527.md",
     "factory_census.md",
+    "faculty_read_matrix_J-6608_2026-12-26.md",
     "findings_wipe_2026-10-31.md",
     "first_n_design_questions_J-5304_2026-12-08.md",
     "flags_before_startup_2026-12-09.md",
     "flags_built_not_on_2026-12-01.md",
+    "flags_running_2026-12-31.md",
     "flags_unaudited_60_2026-12-02.md",
     "flip_watch_2026-12-16.md",
+    "follow_line_objection_judge_J-6304_2026-12-18.md",
     "follow_line_review_J-5132_2026-11-28.md",
     "follow_line_top4_cut_J-5539.md",
     "followline_and_letters_2026-12-09.md",
@@ -279,6 +330,8 @@
     "founder_waiting_sheet_2026-11-28_claude_answers.md",
     "frontier_disciplines_2026-10-30.md",
     "frontier_semantic_merge_replay_2026-10-19.md",
+    "gate_arrival_rates_2026-12-25.md",
+    "gate_triage_J-6500_2026-12-25.md",
     "gauge_made_self_concepts_2026-12-09.md",
     "gemini_geometry_lab2_2026-11-21.md",
     "gemini_geometry_lab_2026-11-21.md",
@@ -288,19 +341,30 @@
     "goal_system_research_comparison_2026-11-14.md",
     "god_function_bug_count_2026-11-20.md",
     "gpt_brief_matching_2026-12-16.md",
+    "gpt_human_research_values_affect_2026-12-19.md",
     "gpt_math_review_response_2026-11-20.md",
+    "gpt_motivation_wiring_audit_2026-12-19.md",
+    "gpt_rdoc_depth_map_2026-12-19.md",
     "gpt_reply_to_evidence_brief_2026-11-30.md",
+    "gpt_report_vs_plans_2026-12-25.md",
     "gpt_review_of_dream_report_2026-11-27.md",
     "gpt_review_of_dream_report_assessment_2026-11-27.md",
     "gpt_technical_review_corrections_2026-11-20.md",
+    "guidance_capture_fidelity_J-6442_2026-12-25.md",
     "guidance_note_dead_since_1122_2026-12-09.md",
+    "hand_doubt_clause_replay_2026-12-25.md",
     "hand_grading_batch_2026-12-11.md",
     "hot_llama_flip_2026-12-09.md",
+    "hot_server_stall_probe_J-6532_2026-12-25.md",
+    "human_contact_by_meaning_2026-12-19.md",
     "human_contact_effects_2026-12-18.md",
     "human_thinking_vs_du_channels_2026-10-17.md",
+    "human_turn_wait_2026-12-25.md",
     "humanity_scorecard.md",
     "hygiene_dead_function_triage_2026-11-07.md",
+    "idea_trace_J-6353_2026-12-19.md",
     "identity_adapter_step0_2026-10-18.md",
+    "idle_prompt_over_budget_2026-12-25.md",
     "idle_system_text_diff_2026-12-02.md",
     "index_coverage.md",
     "index_skills_audit_2026-08-23.md",
@@ -319,7 +383,9 @@
     "judge_charter_audit_2026-12-09.md",
     "judge_charter_supplement_J-5382_2026-12-12.md",
     "judge_fallback_to_hot_audit_2026-12-11.md",
+    "judge_independence_J-6357_2026-12-19.md",
     "judge_model_work_inventory_2026-12-11.md",
+    "judge_shuffle_control_J-6369_2026-12-19.md",
     "judges_deep_dive_2026-12-09.md",
     "jung_naming_audit_2026-10-30.md",
     "knowledge_census_2026-12-11.md",
@@ -334,26 +400,38 @@
     "letters_since_1104_2026-12-09.md",
     "letters_to_travis_2026-10-16.md",
     "literal_will_real_exemplar_candidates.md",
+    "live_time_cap_J-6533_2026-12-25.md",
+    "live_time_measure_J-6501_2026-12-25.md",
     "long_labs_purpose_2026-12-10.md",
     "loop_measure_2026-12-09.md",
+    "m2_edge_weight_dead_entries_J-6544_2026-12-25.md",
+    "master_results.md",
     "measures_that_cannot_say_no_J-6291_2026-12-18.md",
     "memory_recall_changes_behaviour_J-6292_2026-12-18.md",
     "memory_router_keys_shadow_design_J-3163.md",
+    "met_gates_read_2026-12-25.md",
+    "minidump_read_2026-12-25.md",
     "model_matrix_2026-12-11.md",
     "morning_pack_2026-12-10.md",
+    "motor_system_research_2026-12-20.md",
     "nascence_evidence_brief_for_gpt_2026-11-30.md",
     "nascence_writeup_for_gpt_2026-11-16.md",
     "near_duplicate_text_tests_J-3308.md",
     "needs_input_reads_2026-11-18.md",
     "no_cut_followup_J-4962_2026-11-29.md",
+    "obs_evidence_gold_J-6309_2026-12-19.md",
     "obs_evidence_trade_J-6288_2026-12-18.md",
     "observables_gap_2026-09-03.md",
     "observe_inventory_2026-09-02.md",
     "old_geometry_revisit_2026-12-02.md",
     "orphaned_flags_2026-12-08.md",
+    "out_of_nowhere_preview_2026-12-31.md",
     "outside_knowledge_review_J-3243_2026-11-05.md",
     "outside_survey_J-5490_2026-12-12.md",
+    "overnight_job_run_2026-12-20.md",
     "overnight_plan_review_2026-12-12.md",
+    "overnight_run_2026-12-27.md",
+    "own_act_link_match_rule_2026-12-25.md",
     "p0042_rewrite_candidates.md",
     "pending_restart.md",
     "plan_audit_2026-12-09.md",
@@ -374,6 +452,9 @@
     "plan_standing_2026-12-09.md",
     "plan_truth_check_2026-12-08.md",
     "plans_in_dux1_view_2026-12-09.md",
+    "portfolio_prompts_2026-12-31.md",
+    "prefire_night_queue_J-6528_2026-12-25.md",
+    "project_boxes_open_scan.md",
     "prompt_composition_census_J-5744.md",
     "prompt_flow_audit.md",
     "prompt_manager_audit_round1_2026-11-14.md",
@@ -386,31 +467,51 @@
     "prompt_purpose_study_world_2026-12-09.md",
     "prompt_timing_baseline_2026-12-09.md",
     "prompt_vs_history_design_J-5527.md",
+    "prospective_memory_reads_J-6404_2026-12-19.md",
+    "prospective_memory_research_2026-12-19.md",
     "public_domain_maths_texts_2026-12-09.md",
+    "r2_control_pool_prereg_J-6436.md",
     "ramses_stall_plan_2026-11-03.md",
     "reading_as_development_2026-12-18.md",
+    "ready_jobs_sorted_2026-12-31.md",
+    "reasoning_battery_results_2026-12-26.md",
     "recall_temporal_terms_2026-09-28.md",
     "recall_used_label_calibration_J-3311.md",
+    "record_only_act_on_lines_J-6359_2026-12-19.md",
     "refinery_big_clusters_2026-12-09.md",
+    "refusal_hand_routing_2026-12-25.md",
+    "refusal_kind_table_2026-12-25.md",
+    "refusal_pairs_read_2026-12-25.md",
+    "refusal_replay_baseline_2026-12-25.md",
     "refusal_retry_review_J-6286_2026-12-18.md",
     "regulatory_loop_candidates.md",
     "regulatory_loop_inventory.md",
+    "repeat_record_quote_age_J-6600_2026-12-26.md",
+    "repetition_J-6352_2026-12-19.md",
     "restart_checklist_2026-12-08.md",
     "restart_flip_queue_2026-12-07.md",
     "restart_readiness_2026-12-11.md",
     "restart_tonight_2026-12-10.md",
+    "result_record_reader_2026-12-25.md",
+    "retrieve_gc_tuning_proposal_2026-12-26.md",
     "rows_per_unit_census.md",
+    "second_look_blind_read_J-6422_2026-12-25.md",
+    "second_look_rewrite_replay_J-6559_2026-12-25.md",
     "self_ask_loop_test_2026-12-18.md",
     "self_ask_offline_test_2026-12-18.md",
     "self_asking_census_2026-12-18.md",
     "sentence_meaning_s1_2026-12-18.md",
     "sentence_meaning_s2_labels_2026-12-18.md",
+    "sentence_reader_w1_prep_2026-12-18.md",
     "shadow_judges_who_reads_them_2026-12-11.md",
     "shelved_tuple_inventory_J-4708_2026-11-21.md",
     "silent_refusals_missing_argument_2026-12-11.md",
     "silent_writers_2026-12-12.md",
     "sleep_dream_2026-08-22.md",
+    "smoke_root_model_J-6358_2026-12-19.md",
     "soft_live_hard_shadow_pattern_2026-08-23.md",
+    "speech_function_offline_J-6368.md",
+    "spring_hint_check_J-6625_2026-12-26.md",
     "ssd_usage_2026-10-18.md",
     "stalled_plans_sweep_2026-12-08.md",
     "stand_endings_2026-12-08.md",
@@ -419,11 +520,14 @@
     "startup_flips_2026-12-09.md",
     "startup_flips_2026-12-12.md",
     "stash0_audit_2026-09-04.md",
+    "stopping_grade_J-6356_2026-12-19.md",
+    "strings_phase2_cause_silence_read_2026-12-25.md",
     "strings_sheets_by_ear_2026-10-19.md",
     "strings_sheets_repick_candidates.md",
     "sumner_sky_tide_weather_design_J-3264.md",
     "system_overview_antigravity_review_2026-10-18.md",
     "t4_estate_node_design_J-3835.md",
+    "t4_judge_view_J-6308_2026-12-19.md",
     "t4_probation_reverts_J-6290_2026-12-18.md",
     "t4_tension_lifecycle_J-3302.md",
     "t4_whole_picture_review_J-3252.md",
@@ -431,6 +535,7 @@
     "t5_procedural_skills_2026-08-22.md",
     "take_and_assoc_verify_2026-12-11.md",
     "take_integration_baseline_J-3323.md",
+    "take_reads_state_drift_read_2026-12-25.md",
     "talkthrough_essays_and_new_self_2026-12-09.md",
     "technical_positioning_feasibility_2026-12-09.md",
     "theme_test_2026-12-09.md",
@@ -443,14 +548,20 @@
     "think_equivalence_coverage.md",
     "think_hazards_2_3_2026-12-02.md",
     "thought_channels_plan_coverage_2026-10-17.md",
+    "transfer_reuse_test_spec_J-6355_2026-12-19.md",
     "transport_reader_design_2026-11-18.md",
     "triple_lens_review_2026-07-02.md",
     "tuple_substrate_reply_to_gpt_2026-10-30.md",
+    "typed_recall_research_2026-12-19.md",
     "udms_internal_space_inventory_J-4732.md",
     "udms_mcp_wishlist_2026-11-19.md",
     "uncommitted_review_2026-12-02.md",
     "unscripted_problems_options_J-6294_2026-12-18.md",
+    "visitor_letters_blind_read_J-5850_2026-12-25.md",
+    "visitor_shadow_pair_rule_blind_read_J-6567_2026-12-25.md",
+    "visitor_tension_test_J-6370_2026-12-19.md",
     "vitality_scale_replay_J3967.md",
+    "vocab_rates_recount_J-6299_2026-12-18.md",
     "wave_b_merge_plan_2026-11-05.md",
     "word_pattern_judgments_census_2026-12-18.md",
     "wrist_startup_audit_2026-11-25.md"
@@ -460,16 +571,16 @@
 
 
 ## 7b. plan_state.py lint --all
-163 plans linted · 35 with problems · 0 regrowing · 21 over the 40,000-byte cap · 4 without a state block
+182 plans linted · 32 with problems · 0 regrowing · 21 over the 40,000-byte cap · 0 without a state block
 
 
 ## 7c. garden netting event gate
-[garden-netting-gate] already fired: {"ts": 1797586830.5, "event": {"kind": "shoot", "ts": 1795639324.7290897, "plant_id": "garden_plant_parsley_efe4", "species": "parsley", "stage": "shoot", "slot": 6, "netted": false}, "fired_before": true, "filed": "J-4972 ADDED [ready, urgency 3] D-0278 netting-
+[garden-netting-gate] already fired: {"ts": 1798701249.5, "event": {"kind": "shoot", "ts": 1795639324.7290897, "plant_id": "garden_plant_parsley_efe4", "species": "parsley", "stage": "shoot", "slot": 6, "netted": false}, "fired_before": true, "filed": "J-4972 ADDED [ready, urgency 3] D-0278 netting-
 
 
 ## 7d. prompt registry check
 ```
-prompt-registry check: 176 prompt sites in code · 174 live registry rows (14 fragment rows) · idle seed parts 51 · code root C:\Nascence (via cwd)
+prompt-registry check: 184 prompt sites in code · 183 live registry rows (15 fragment rows) · idle seed parts 53 · code root C:\Nascence (via cwd)
   TABLE  OK: the Prompt Table and the code agree.
   CALLERS 4 LIVE/SHADOW row(s) with no resolved caller [warning only; callback tables/getattr/instance methods are invisible, read the code, then: prompt_registry.py set <id> --status DEAD|DORMANT --note "..."]:
     P-0040 SHADOW: Stability loop: re-ask a knowledge question K times
@@ -482,8 +593,8 @@ prompt-registry check: 176 prompt sites in code · 174 live registry rows (14 fr
 
 ## 7e. function size ratchet
 ```
-ok       core/orchestrator.py::Orchestrator._run_cycle_impl: 1463 lines.
-ok       nodes/inner_monologue_node.py::InnerMonologueNode._think: 3557 lines.
+ok       core/orchestrator.py::Orchestrator._run_cycle_impl: 1444 lines.
+ok       nodes/inner_monologue_node.py::InnerMonologueNode._think: 3520 lines.
 ratchet: green.
 ```
 
@@ -502,20 +613,20 @@ exit 0
 
 
 ## Summary
-- Decisions resynced: 1576
+- Decisions resynced: 1758
 - Open decisions: 2
-- Plans missing a Status line: 1
+- Plans missing a Status line: 0
 - Plans missing a Current State section: 19
-- Unharvested docs/reviews/*.md: 319 (see docs/reviews/index_coverage.md)
-- Open jobs: 303 (237 ready, 58 needs-input, 40 lab, 6 backfill)
+- Unharvested docs/reviews/*.md: 427 (see docs/reviews/index_coverage.md)
+- Open jobs: 133 (103 ready, 22 needs-input, 24 lab, 0 backfill)
 
 ## Step timings
 ```
-# step timings (total 270.3s)
-#     125.6s  7g. regression run (J-6076; scripts/run_regression.py, data/ guarded; 
-#      53.0s  5. plan_liveness
-#      32.9s  4. Resync decision edges from docs/decisions.jsonl
-#      31.2s  2. plan_files_audit
-#      14.6s  7d. prompt registry check (every LLM prompt site in Du's code must be 
-#       2.7s  7. plan_schema_audit (sweep all plans, file backfill jobs for required
+# step timings (total 389.4s)
+#     177.2s  7g. regression run (J-6076; scripts/run_regression.py, data/ guarded; 
+#      76.4s  5. plan_liveness
+#      48.9s  4. Resync decision edges from docs/decisions.jsonl
+#      37.2s  2. plan_files_audit
+#      23.1s  7d. prompt registry check (every LLM prompt site in Du's code must be 
+#       7.6s  0. Lint conventions
 ```

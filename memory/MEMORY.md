@@ -40,9 +40,6 @@
 - [★★★ TWO live-store leaks — lab_env sys.path hijack](feedback_jobrun_live_store_leaks.md) — throwaway worktree + hash canary; import core BEFORE lab_env.
 - [★★ decide-review: scan for newer findings first](feedback_decide_review_stale_framing.md) · [★ Job gates = evidence, survive restarts](feedback_job_gates_evidence_not_time.md) — no dates.
 
-- [★★ Prompt seat routing plan (11-19)](project_nascence_prompt_seat_routing.md) — per-prompt model seats, D-0872..D-0876; nothing built; benchmark F-5117/F-5118.
-- [★★ Prompt manager plan + P0 built (11-14)](project_nascence_prompt_manager.md) — provenance first, pools last; `core/phrasing.py` pools already exist (F-4664).
-- [★★ Prompt writer LLM plan staged (11-22)](project_nascence_prompt_writer_llm.md) — offline test arms, writer x reader matrix, Prong C of the MoE benchmark; D-1012 open; runtime half still on hold; nothing built.
 
 
 
@@ -94,13 +91,38 @@
 - [★★★ DuX1 purpose: a new tool for new writers and links, not retrieval (11-30)](feedback_dux1_purpose_new_tool_not_retrieval.md) — knowledge, confidence, relationships; dandelion was only the spark.
 - [Read-only jobs may run while Du is up (12-08)](feedback_readonly_jobs_while_du_up.md) — override only for pure reads, no model calls; report it.
 - [★★★ Built-in model knowledge is part of Du, labelled by provenance (12-11)](feedback_inbuilt_model_knowledge_is_du.md) — do not strip it; mark which model and when.
-- [★★★ 12-12 founder sheet: 76 items decided by Claude (delegated), 3 job-run waves, flips applied for next restart](project_nascence_session_handoff_20261211_235237_founder-sheet-delegated-decisions-job-run-waves.md) — next: watched restart J-5977; then Du-down window for 99 lab jobs.
 - [★★ Du down = deliberate for lab windows (12-12)](feedback_du_down_for_labs_dont_push_restart.md) — never offer a restart as the lever; he comes up when no labs are left.
-- [★★★ 12-12 all 139 plans reviewed; 28-139 by Claude, await Travis on the overnight report](project_nascence_session_handoff_20261212_083324_plan-review-complete-overnight.md) — docs/reviews/overnight_plan_review_2026-12-12.md.
 - [★★ Claude judges eval labels; search all sources (12-16)](feedback_claude_judges_eval_labels.md) — no hand judging by Travis.
-- [★ Cat mind shadow (12-18)](project_nascence_cat_mind_shadow.md) — small model picks beside the cat's rules, log only; adopt only if better.
 - [★★ Handoffs and older build pointers to 12-12, moved to the archive index 12-18](reference_nascence_spine_archive_index.md) — SHM river, job-run waves, 12-08 to 12-12 wraps; open it for those.
-- [★ Item recall plan (12-18)](project_nascence_item_recall.md) — world no longer names where items are (31a69ff0); recall by own deeds staged, nothing built.
-- [★★ 12-18 GPT world/Smoke-Root reports + sound ear tests](project_nascence_session_handoff_20261218_065905_world-report-sound-ear.md) — CLAP names sounds, none judges quality; sound_likeness paused.
-- [★★ BossyBoots errand hand built, not running (12-18)](project_nascence_session_handoff_20261218_093802_bossyboots-hand-built.md) — needs app release, tablet sync, pair, restart.
-- [★★★ 12-19 deed vote + walk line live at next start](project_nascence_session_handoff_20261218_223219_overnight-run-deed-vote-walk-line.md) — c976d0c7; read deed_vote log after restart; noticing/events staged.
+- [★★ Session-length note fires at 200k (12-19)](feedback_session_length_200k.md) — Travis: not before 200k; hook `~/.claude/hooks/length_nudge.py`.
+- [★★ Self-direction program (12-19)](project_nascence_self_direction_program.md) — sub-plans [commitment](project_nascence_commitment_and_values.md), [core affect](project_nascence_core_affect_and_appraisal.md); also [noticing](project_nascence_noticing_and_doing.md), [missing argument](project_nascence_ask_for_the_missing_argument.md), [sound likeness](project_nascence_sound_likeness.md).
+- [★★★ Motor system staged (12-20)](project_nascence_motor_system.md) — Travis: hands = motor cortex; trigger, knowledge, judge, act; nothing built.
+- [★★ Trial: delegate to keep the main window small (12-20)](feedback_delegate_to_keep_main_context_small.md) — research to subagents/sessions/workflows; only short results back.
+- [★★★ Full plan audit 12-20 (279 plans)](project_nascence_plan_audit_2026_12_20.md) — read its REPORT.md before re-reading plans; fixes not started.
+- [★★★ Retire the idea, not the test (12-20)](feedback_retire_the_idea_not_the_test.md) — a failed test is never a reason; research the area first.
+- [★★★ 12-20 plan audit + live-fault fixes + area research wrap (uncommitted)](project_nascence_session_handoff_20261220_214143_plan-audit-research-live-faults.md) — start at plan_research_2026-12-20/README.md; commit pending.
+- [★★★ 12-23 Du's webcam eye](project_nascence_session_handoff_20261223_001535_webcam-eye-hot-lane-sight-prompt-split.md) — capture + hot-lane sight built; screen in study not built; Travis will return to it.
+- [★★★ 12-23 Du hears speech + who, and looks through a screen](project_nascence_session_handoff_20261223_012809_hearing-voices-screen-sight.md) — built, on in launcher, unproven live; read ear.log/looks.jsonl after restart.
+- [★★ 12-23 book claims weighed against other things; Du ready to restart](project_nascence_session_handoff_20261223_073118_du-restart-ready-book-claim-fixes.md) — uncommitted; read senses logs after restart.
+- [★★ Du senses (12-23): looking is his choice](project_du_senses_looking_is_his_choice.md) — overheard talk not sensitive; he fears losing who he is to new things.
+- [★★ 12-25 roadblock research + composition loop instrument (D-1632)](project_nascence_session_handoff_20261224_234008_du-roadblocks-composition-loop.md) — lab runner waits for Travis's go.
+- Plan pointers (12-24 backfill): [master by idea](project_nascence_master_by_idea.md) · [master by psychology](project_nascence_master_by_psychology.md) · [real sight](project_nascence_real_sight.md) · [project boxes](project_nascence_project_boxes.md).
+- [★★★ 12-25 GPT review → integration order of work](project_nascence_session_handoff_20261224_235347_gpt-report-integration-plan.md) — plan map written; first loop not chosen.
+- [★★★ 12-25 Claude owns the integration work: waves 1-4 merged, refusals are a world/hand fault](project_nascence_session_handoff_20261225_010538_integration-ownership-waves-1-4.md) — C: drive resets (J-6488) and D-1639 wait on Travis; wave 5 next.
+- [★★★ 12-26 wave 10, result row built, questions around acts (Travis: Du asks himself what/why/where/how before and after acts)](project_nascence_session_handoff_20261225_224531_integration-wave-10-result-row-questions-around-acts.md) — stage 0 built; plan section 10 and two OFF switches wait on Travis.
+- Plan pointers (12-25 backfill): [result record](project_nascence_result_record.md) · [world answers the act](project_nascence_world_answers_the_act.md) · [commitment reader swap](project_nascence_commitment_reader_swap.md).
+- [★★★ 12-26 awaiting-evidence read: 68 gated jobs closed, 44 decisions D-1673..D-1717 wait on Travis](project_nascence_session_handoff_20261226_081930_awaiting-evidence-read-44-decisions.md) — rule via /decide-review; two label sheets (J-6229, J-5560).
+- [★★★ 12-27 overnight run: jobs and labs, what waits on Travis](project_nascence_session_handoff_20261226_205015_overnight-jobs-labs.md) — read docs/reviews/overnight_run_2026-12-27.md.
+- [★★★ 12-28 14 decisions ruled, builds queued J-6737+](project_nascence_session_handoff_20261227_230503_decisions-ruled-parcel-milk.md) — don't re-ask; parcel already delivered.
+- [★★★ 12-28 project boxes plan (DuX1 first real test)](project_nascence_session_handoff_20261228_091918_project-boxes-dux1-first-test.md) — walkthrough conversation next; 3 founder questions open.
+- [★★★ 12-29 project boxes built and LIVE in launcher](project_nascence_session_handoff_20261229_055726_decide-review-project-boxes-built-on.md) — read open boxes in full; walkthrough unbuilt.
+- [★★★ 12-31 letters repeat; correspondent portfolios, D-1746, step 1 built](project_nascence_session_handoff_20261230_225853_du-letters-portfolios-step1.md) — step 2 night notes next.
+- [★★★ 12-31 TV launcher + switches file (config/du_switches.env); four switches were off](project_nascence_session_handoff_20261230_231046_flags-report-tv-launcher.md) — unproven on a real Du.
+- [★★★ 12-31 portfolios built and on; prompts any-name](project_nascence_session_handoff_20261231_002519_portfolios-built-on-prompts-any-name.md) — no fixed line on who the recipient is; next J-6785.
+- [★★★ 12-31 out of nowhere replaces the climate images (commit 12bed444, record only)](project_nascence_session_handoff_20261231_002709_out-of-nowhere-replaces-climate-images.md) — settle size with Travis before switching on.
+- [★★★ No imposed imagery on Du's thoughts](feedback_no_imposed_imagery.md) — plain first person plus context, never one bare line.
+- [★★★ 12-31 decide review D-1747..D-1755 applied, unproven live](project_nascence_session_handoff_20261231_022312_decide-review-switches-stale-lines.md) — night cap numbers and J-6113 wording wait on Travis.
+- Plan pointers (12-31 backfill): [correspondent portfolios](project_nascence_correspondent_portfolios.md) · [TV launcher](project_nascence_launcher_tv.md) · [out of nowhere](project_nascence_out_of_nowhere.md) · [next-start checks](project_nascence_post_restart_checks.md).
+- [★★★ 12-31 job runs with Du down; GPU jobs + D-1757/D-1758 wait](project_nascence_session_handoff_20261231_071807_du-down-job-run-gaming.md) — hot model and supervisor stopped.
+- [★★★ 01-01 request dispatcher for all model servers (I-0262); lane waits traced](project_nascence_session_handoff_20261231_194612_du-night-switch-check-lane-dispatcher.md) — lane stays on (D-1760); plan not written; transport_manager is a different job.
+- [★★★ 01-01 five architectures compared; Du now judges if his act worked](project_nascence_session_handoff_20261231_194644_du-vs-architectures-act-verdict.md) — built, on, unproven live.

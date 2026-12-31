@@ -67,4 +67,4 @@ Related: `own_act_grounding` section 8, D-1417, D-1251, F-6840, F-6755, `docs/re
 
 ## Current State — verified 2026-12-12
 
-Draft only, ask_back switch off, nodes/ not edited. Waits on the founder's answers to section 8.
+2026-12-31: Travis agreed the trial (D-1753). J-6079 swapped in the reworded ASK_SYSTEM and set NASCENCE_FLOW_ASK_BACK=1 in config/du_switches.env; takes effect at Du's next normal start. Section 8 got no separate answers, so the drafted values stand (14 days, 1800 s gap, kill on any fabrication). Readout script not written yet.

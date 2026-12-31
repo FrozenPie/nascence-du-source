@@ -113,7 +113,7 @@ class SymbolTracker:
         p = getattr(state, "perception", None)
         if p and getattr(p, "summary", None):
             parts.append(p.summary)
-        for attr in ("climate_symbol", "climate_hint", "axiom", "epoch_context", "theme_context",
+        for attr in ("climate_hint", "axiom", "epoch_context", "theme_context",
                      "symbol_readback"):   # the Tier-1 read-back injection — counts as PRIMED so it
                                            # never self-feeds drift (the maladaptive self-priming loop)
             v = getattr(state, attr, None)

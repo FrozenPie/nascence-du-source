@@ -11,6 +11,7 @@ Proven contract (mirrors FreshStart facade swarm path):
 """
 
 from core import gauge_lines as _gauge
+from core import hot_lane_hold as _hot_hold
 import asyncio
 import contextlib
 import contextvars
@@ -346,8 +347,8 @@ try:
     from core import lane_scheduler as _lane
     _LANE_DEFAULT_TIER = _lane.TIER_IDLE
 
-    def _lane_slot(tier):
-        return _lane.slot(_LANE_DEFAULT_TIER if tier is None else tier)
+    def _lane_slot(tier, server=None):
+        return _lane.slot(_LANE_DEFAULT_TIER if tier is None else tier, server)   # J-6493: server = base url
 except Exception:                                  # import failure → no-op CM, exact prior dispatch
     _LANE_DEFAULT_TIER = 2
 
@@ -356,7 +357,7 @@ except Exception:                                  # import failure → no-op CM
         async def __aenter__(self): return self
         async def __aexit__(self, *e): return False
 
-    def _lane_slot(tier):
+    def _lane_slot(tier, server=None):
         return _NoLaneSlot()
 
 
@@ -508,19 +509,25 @@ def _heard(base_url: str, data, content: str, system_prompt: str, capped: str, m
 
 async def _call_hot_llama(base_url: str, system_prompt: str, capped: str, temperature: float,
                           max_tokens: int, timeout: float, *, think: bool, json_mode: bool, grammar, tier,
-                          size: dict | None = None) -> str:
+                          size: dict | None = None, image: bytes | None = None) -> str:
     """Hot-lane call through llama-server /v1/chat/completions (prefix-reusing, one slot). Same lane slot,
     speech-timing shadow and latency telemetry as the ollama branch; reasoning_content is never returned."""
     import time as _time
     payload = _hot_llama_payload(system_prompt, capped, temperature, max_tokens, think, json_mode, grammar,
                                  _model_for(base_url))
+    if image is not None:     # a picture goes before the words of the user turn; needs the server's vision projector
+        import base64 as _b64
+        url = "data:image/jpeg;base64," + _b64.b64encode(image).decode("ascii")
+        turn = payload["messages"][-1]
+        turn["content"] = [{"type": "image_url", "image_url": {"url": url}},
+                           {"type": "text", "text": turn["content"]}]
     _t0 = _time.monotonic()
     _w_req = _time.time()
     _w_start = None
     _ok = False
     _tok: dict = {}
     try:
-        async with _lane_slot(tier):
+        async with _lane_slot(tier, base_url):
             _w_start = _time.time()
             async with aiohttp.ClientSession() as session:
                 async with session.post(f"{base_url}/v1/chat/completions", json=payload,
@@ -561,6 +568,7 @@ async def call_node(
     num_gpu: int | None = None,
     tier: int | None = None,
     grammar: bool | None = None,
+    image: bytes | None = None,
 ) -> str:
     """Send a chat completion to an inference lane and return the raw text.
 
@@ -579,11 +587,14 @@ async def call_node(
     ollama-native lanes (the prompt still asks for JSON; the caller must parse leniently and have a
     retry -- call_node_json does). True = force the grammar. The arm actually used is recorded as `g`
     (1/0) on each data/llm_latency.jsonl row of a json_mode call.
+
+    `image` (a JPEG): only the hot llama-server lane can see it; any other lane raises.
     """
     # J-5699: a direct caller is resolved here; call_node_json / call_node_prose resolve their whole chain first.
-    if sys._getframe(1).f_globals.get("__name__") != __name__:
+    if image is None and sys._getframe(1).f_globals.get("__name__") != __name__:
         base_url = _resolve_seats(base_url, model_override, num_gpu)
     system_prompt, user_prompt = _gauge.hide(system_prompt), _gauge.hide(user_prompt)   # D-1364
+    await _hot_hold.wait_turn(base_url)   # J-6674: deferrable background calls wait for Voice (switch, off)
     capped = _cap_prompt(user_prompt, base_url)
     try:                                              # J-5816: item counts the builder noted for this call
         from core import telemetry as _tel0
@@ -591,7 +602,10 @@ async def call_node(
     except Exception:
         _items = None
     _size = {"pc": len(capped), "sc": len(system_prompt or ""), "items": _items}
-    _seat_shadow.arm(system_prompt, capped, base_url, pinned=bool(model_override) or num_gpu is not None,   # J-5853
+    if image is not None and not _hot_llama_on(base_url):
+        raise RuntimeError(f"no lane that can see at {base_url}")
+    _seat_shadow.arm(system_prompt, capped, base_url,
+                     pinned=bool(model_override) or num_gpu is not None or image is not None,   # J-5853
                      max_tokens=max_tokens, temperature=temperature, timeout=timeout, json_mode=json_mode,
                      think=think, grammar=grammar)
 
@@ -646,7 +660,7 @@ async def call_node(
         if _hot_llama_on(base_url) or _dreamer.serves_llama(base_url):
             return await _call_hot_llama(base_url, system_prompt, capped, temperature, max_tokens, timeout,
                                          think=bool(think), json_mode=json_mode, grammar=grammar, tier=tier,
-                                         size=_size)
+                                         size=_size, image=image)
         _opts = {"temperature": temperature, "num_predict": max_tokens,
                  "num_ctx": _num_ctx_for(base_url)}
         if num_gpu is not None:
@@ -683,7 +697,7 @@ async def call_node(
         _w_req = _time.time()          # J-1971 speech-timing shadow: wall-clock call entry
         _w_start = None
         try:
-            async with _lane_slot(tier):
+            async with _lane_slot(tier, base_url):
                 _w_start = _time.time()  # lane slot acquired
                 async with aiohttp.ClientSession() as session:
                     async with session.post(
@@ -727,7 +741,7 @@ async def call_node(
         payload["response_format"] = {"type": "json_object"}
 
     url = f"{base_url}/v1/chat/completions"
-    async with _lane_slot(tier):
+    async with _lane_slot(tier, base_url):
         async with aiohttp.ClientSession() as session:
             async with session.post(
                 url, json=payload, timeout=aiohttp.ClientTimeout(total=timeout)

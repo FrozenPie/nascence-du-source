@@ -1,0 +1,13 @@
+{
+ "model": "qwen3.5:9b",
+ "api": "openai",
+ "base_url": "http://127.0.0.1:11433",
+ "temperature": 0.7,
+ "num_ctx": 24576,
+ "max_tokens": 4096,
+ "think": false,
+ "snapshot": "C:\\Nascence\\data\\memory\\nascence.db",
+ "system": "I answer the question in front of me. I think it through carefully, then give my answer.",
+ "think_user": "Notes recalled from memory:\n{notes}\n\nQuestion:\n{item}\n\nI work through it step by step.",
+ "answer_user": "Notes recalled from memory:\n{notes}\n\nQuestion:\n{item}\n\nMy first pass:\n{draft}\n\nI check my first pass and give my final reply."
+}

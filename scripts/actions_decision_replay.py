@@ -135,8 +135,21 @@ def _claims(cands: list) -> dict:
         return {}
 
 
+DEFERRED: bool | None = None   # J-6509: None follows core.deferred_deed.on() (the live switch); True / False forces it
+
+
+def _deferred_on() -> bool:
+    if DEFERRED is not None:
+        return bool(DEFERRED)
+    try:
+        from core import deferred_deed
+        return deferred_deed.on()
+    except Exception:
+        return False
+
+
 def _decide_fate(fam: str, c: dict, here: str, world_done: str | None, by_family: dict,
-                 claimed: dict | None = None) -> tuple[dict, str | None]:
+                 claimed: dict | None = None, obj: str = "", intention: str = "") -> tuple[dict, str | None]:
     """One DEED candidate's fate — mirrors dispatch.py:204-222 minus the actual hand.fn() call
     (and minus staging/resolving side effects, which decide_one never performs either)."""
     verdict = c.get("verdict", "DEED")
@@ -148,6 +161,11 @@ def _decide_fate(fam: str, c: dict, here: str, world_done: str | None, by_family
     clause = (c.get("clause") or "").lower()
     if _WEAK.search(clause):
         return {"family": fam, "verdict": verdict, "action": "DROP-weak-intent"}, world_done
+    if _deferred_on():   # J-6509: mirrors dispatch.py's deferred-deed drop (core/deferred_deed.py), same place, same name
+        from core import deferred_deed
+        _why = deferred_deed.deferred_reason(clause, obj or c.get("object") or "", intention)
+        if _why:
+            return {"family": fam, "verdict": verdict, "action": f"DROP-deferred:{_why}"}, world_done
     if "any" not in hand.where and here not in hand.where:
         return {"family": fam, "verdict": verdict, "action": "STAGE-place"}, world_done
     if hand.world and world_done:
@@ -186,7 +204,7 @@ def decide_one(thought: str, intention: str, here: str, act_kind: str = "", act_
             if c.get("verdict") != "DEED":
                 continue                      # dispatch.py:194 — a non-DEED synthetic verdict is never looked at
             fam = c.get("family", "")
-            row, world_done = _decide_fate(fam, c, here, world_done, by_family, _cl_synth)
+            row, world_done = _decide_fate(fam, c, here, world_done, by_family, _cl_synth, obj=act_object, intention=intention)
             out.append(row)
             claimed.add(fam)
 
@@ -208,7 +226,7 @@ def decide_one(thought: str, intention: str, here: str, act_kind: str = "", act_
         if fam in claimed:
             continue                          # dispatch.py:197 — already decided (by the synthetic candidate, or earlier here)
         claimed.add(fam)
-        row, world_done = _decide_fate(fam, c, here, world_done, by_family, _cl_thought)
+        row, world_done = _decide_fate(fam, c, here, world_done, by_family, _cl_thought, obj=c.get("object") or "", intention=intention)
         out.append(row)
     return out
 

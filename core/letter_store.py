@@ -218,7 +218,28 @@ def sync(now: float | None = None) -> dict:
             _append(_EVENTS, {"letter_id": o["id"], "status": o["status"], "ts": o["status_ts"],
                               "basis": o["basis"], "logged": now})
             new_events += 1
+    _pursuit_rows(objs, have)
     return {"enabled": True, "new_letters": new_letters, "new_events": new_events, "letters": len(objs)}
+
+
+def _pursuit_rows(objs: list[dict], have: set[str]) -> None:
+    """J-6708 (D-1704 b): one pursuit-shadow row for each newly indexed letter of mine (letter_sent), and one
+    letter_answered per letter of mine that a newly indexed reply answers (the item id is MY letter's). Never raises."""
+    try:
+        from core import satisfaction as sat
+        waiting: dict[str, list[str]] = {}        # peer -> my letters with no letter from them since
+        for o in objs:                            # derive() keeps thread order within a peer
+            new = o["id"] not in have
+            if o["from"] == "du":
+                waiting.setdefault(o["peer"], []).append(o["id"])
+                if new:
+                    sat.pursuit_note("letter_sent", o["id"], ts=o["ts"], via=o["peer"])
+                continue
+            for lid in waiting.pop(o["peer"], []):
+                if new:
+                    sat.pursuit_note("letter_answered", lid, ts=o["ts"], via=o["peer"])
+    except Exception:
+        pass
 
 
 def record_read(sender: str, text: str) -> None:
@@ -272,6 +293,22 @@ def _travis_view_ts() -> list[float]:
     return sorted(out)
 
 
+def _travis_shown() -> dict[str, tuple[float, str]]:
+    """J-6737 (D-1693): {letter name: (first ts, via)} for letters put in front of him outside the HUD card
+    (core/letters.mark_shown). A row covers only the letters it names, never the backlog."""
+    from core import letters as _letters
+    out: dict[str, tuple[float, str]] = {}
+    for r in _read_jsonl(_letters.shown_log()):
+        try:
+            t = float(r.get("ts", 0) or 0)
+            for n in r.get("names") or []:
+                if n not in out or t < out[n][0]:
+                    out[n] = (t, str(r.get("via", "")))
+        except Exception:
+            pass
+    return out
+
+
 def derive_travis(now: float | None = None) -> list[dict]:
     """Every letter he wrote to Travis (data/letters/Letter_*.md), oldest first, with the steps it has REACHED
     and its current (highest) status. Pure over the letters dir, letters_state.json and the HUD view log."""
@@ -282,6 +319,7 @@ def derive_travis(now: float | None = None) -> list[dict]:
         names = []
     done = _letters._delivered()
     views = _travis_view_ts()
+    shown = _travis_shown()
     out = []
     for n in names:
         ts = _travis_letter_ts(n)
@@ -289,10 +327,14 @@ def derive_travis(now: float | None = None) -> list[dict]:
         steps = {"kept": ts}
         if n in done:
             steps["handed_over"] = None            # the delivered list carries no time; the events log does
+        basis = "hud_card_opened"
+        if n in shown and (first_view is None or shown[n][0] < first_view):
+            first_view, basis = shown[n][0], f"shown_{shown[n][1]}"
         if first_view is not None:
             steps["read"] = first_view
         status = [s for s in _TRAVIS_STEPS if s in steps][-1]
-        out.append({"id": f"travis-{n}", "name": n, "ts": ts, "steps": steps, "status": status})
+        out.append({"id": f"travis-{n}", "name": n, "ts": ts, "steps": steps, "status": status,
+                    "read_basis": basis})
     return out
 
 
@@ -320,7 +362,7 @@ def sync_travis(now: float | None = None, basis: str = "delivered_state") -> dic
                 continue
             t = o["steps"][step]
             rec = {"letter_id": o["id"], "status": step, "ts": t if t is not None else now}
-            rec["basis"] = {"kept": "written", "handed_over": basis, "read": "hud_card_opened"}[step]
+            rec["basis"] = {"kept": "written", "handed_over": basis, "read": o["read_basis"]}[step]
             if t is None:
                 rec["logged"] = now
             _append(_TRAVIS_EVENTS, rec)

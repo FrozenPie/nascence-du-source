@@ -40,7 +40,7 @@
 ```plan-state
 stage: live
 phase: Structural PERCEIVE/RECALL tiering and override rule LIVE since 2026-09-02 (J-0462); D-0068 own defeater still not meaningfully tested, only 2 thin PERCEIVE-bearing cases seen as of 2026-09-03
-verified: 2026-12-08
+verified: 2026-12-29
 evidence_read: 2026-08-29
 next: J-4307 re-runs the D-0068 defeater read when data/training/executive.jsonl reaches 5500 rows (5214 on 12-08)
 cluster: 2
@@ -65,7 +65,10 @@ cluster: 2
 > are. The section below is rewritten to match. The original mistaken section is kept, struck
 > through, at the bottom, as the record of the correction (nothing here gets quietly erased).
 
-## Current State — verified 2026-11-18
+## Current State — verified 2026-12-29
+- **2026-12-29** (F-8084): J-6734 reran the planted PERCEIVE-vs-RECALL replay with place-asking messages: INCONCLUSIVE by the pre-registered rule (PERCEIVE 6, RECALL 1, not clean 1 of 8 cases; F-8084, docs/lab/J-6734).
+
+- **2026-12-24** (F-7629): J-4307 read: 7 new PERCEIVE prompts since F-5080, 0 clean location conflicts; D-0068 defeater still untested. Offline replay with planted conflicts queued; J-4307 stays open for live rows after line 5557.
 - **2026-11-18** (F-5080): J-4243 read of D-0068 defeater (F-5080): 37 post-J-0462 PERCEIVE rows; only 4 clean location conflicts, all the same 'bank the fire' prompt; PERCEIVE won 2, RECALL won 1 (line 3077), mixed 1 (3132). Fire-state conflicts are confounded by the human instruction. Defeater inconclusive (n=4), directionally better than pre-fix 1/4. Stale J-0528 reference corrected.
 
 ### What we have

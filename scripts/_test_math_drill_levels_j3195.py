@@ -180,6 +180,9 @@ def _rec_core(text):
     src = ast.get_source_segment(text, node)
     src = src.replace("def record(level: int, correct: bool, persistent: bool | None = None) -> dict:", "def record(level: int, correct: bool) -> dict:")
     src = src.replace(" and not _waydown().holds(d, level + 1)", "")
+    # J-6661 (D-1689): the flag-gated fast path is taken out too (scripts/_test_J6661_math_fast_path.py covers it)
+    src = "\n".join(l for l in src.splitlines() if "D-1689 (J-6661)" not in l)
+    src = re.sub(r"_steady = (.*)\n(\s*)if \(\(_steady or _fast_path\(d\[\"window\"\]\)\)", lambda m: "if (" + m[1].replace(" and sum", "\n            and sum"), src)
     src = "\n".join(l for l in src.splitlines() if "_advanced" not in l and "_waydown()" not in l)
     return hashlib.sha256(src.encode()).hexdigest()
 

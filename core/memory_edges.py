@@ -972,6 +972,8 @@ def downstream_read_counts(since_ts: float | None = None, days: float = 14.0) ->
 #   it would need its own small case, or a shadow_event-aware second query, deliberately left undone
 #   here since J-0263's brief scoped this table to fragment-reachability and shadow_event nodes aren't
 #   walkable further from here anyway). Left as an explicit, checked non-doing rather than scope creep.
+#   STILL TRUE 2026-12-25 (J-6550, F-7790): that widening was never made, so `resolves` has NO READ PATH in
+#   edge_aware_neighbors. Its weights in all three profiles (1.0 in task) are unused.
 # EXPLICITLY NOT MATERIALISABLE TODAY (checked, not assumed — do not silently build past this):
 #   `answers` is written 1-fragment-per-question by backfill_answers's own `LIMIT 1` (verified: 0 of
 #   505 questions have >1 answering fragment today), so its projection hop is wired and correct but
@@ -1001,14 +1003,56 @@ def downstream_read_counts(since_ts: float | None = None, days: float = 14.0) ->
 #   0.25 mean / reflective 0.28 mean. See docs/plans/memory_multiway_linking.md's Current State for the
 #   live read.
 
+# WHAT EACH ENTRY DOES TODAY (J-6550, D-1651; measured by J-6544 / F-7789 / F-7790 on the 631 rows of
+#   data/associative_recall_shadow.jsonl that carry seeds and trail_ids, 2026-12-01 to 2026-12-25; full tables in
+#   docs/reviews/m2_edge_weight_dead_entries_J-6544_2026-12-25.md section 3). The numbers in the table below are
+#   UNCHANGED by this note: it documents, it does not tune. Relational is live recall (D-0287); a raise needs the
+#   shadow candidate profile (J-6551) read first, then a founder ruling.
+#   The rule in associative_recall.recall_trail_edge_aware: activation = trail peak x weight x HOP_DECAY (0.6),
+#   against a floor of 0.13 (ACT_THRESHOLD) for an active fragment and 0.22 (COLD_THRESHOLD) for a walled one.
+#   The trail peak had median 0.605, p95 0.740, max 0.998. So a weight needs this peak to clear the 0.13 floor:
+#     0.2 -> 1.083 (0% of rows: cannot pass)      0.25 -> 0.867 (1.4%)      0.3 -> 0.722 (7.8%)
+#     0.4 -> 0.542 (80.0%)      0.5 -> 0.433 (98.9%)      0.6 -> 0.361 (100%)      1.0 -> 0.217 (100%)
+#   The table reads as a graded scale and works as an on/off switch between 0.3 and 0.4. Passing the floor is not
+#   surfacing: the trail was already full in 77.7% of rows, so a candidate must also outrank a trail item, and
+#   at most 6 per origin are kept. Verdict words used beside each entry below:
+#     works / needs a trail peak over X / cannot pass the 0.13 floor / no read path / no rows.
 MODE_EDGE_WEIGHTS = {
-    # task: "answers/resolves high" (plan §5-2) — resolves now also reaches a fragment endpoint via
-    # backfill_resolves_fragment() (F-0500 gap #1, 2026-08-29); answers remains 0-yield (see the
-    # note in edge_aware_neighbors' own section header above).
+    # task: "answers/resolves high" (plan §5-2). CORRECTED 2026-12-25 (J-6550, F-7790): an earlier comment here
+    # said resolves "now also reaches a fragment endpoint via backfill_resolves_fragment()". The rows exist
+    # (fragment -> shadow_event), but edge_aware_neighbors never queries resolves: it is in neither
+    # _DIRECT_FRAGMENT_TYPES nor _PROJECT_THROUGH, and no fragment-to-fragment resolves row is stored. The weight
+    # is unused in every mode.
+    # task (SHADOW only), 21 new ids in 8 rows:
+    #   answers 1.0                works, rarely offered (1 row offered, 1 id surfaced)
+    #   resolves 1.0               no read path
+    #   transformed_into 0.6       works (effective 0.48-0.6; passed in 80 of 88 rows offered, 19 ids surfaced)
+    #   kept_from 0.3              needs a trail peak over 0.722 (0 of 5 rows passed)
+    #   dreamt_from 0.3            needs a trail peak over 0.722 (4 of 68 rows passed, 0 surfaced)
+    #   part_of 0.3                needs a trail peak over 0.722 (effective 0.285-0.3; 0 of 57 rows passed)
+    #   correspondence_with 0.2    cannot pass the 0.13 floor
+    #   co_recalled_developing 0.3 cannot pass the 0.13 floor in practice: x stored row weight = median 0.11
+    #                              (1 of 28 rows passed, 0 surfaced)
+    #   contradicts 0.3            no rows (D-0114)
+    #   unnamed types (wrote_to, received_from, about) take _DEFAULT_EDGE_WEIGHT 0.25: need a trail peak over
+    #                              0.867 (wrote_to surfaced 1 id in 1 row)
     "task": {"answers": 1.0, "resolves": 1.0, "transformed_into": 0.6,
               "kept_from": 0.3, "dreamt_from": 0.3, "part_of": 0.3,
               "correspondence_with": 0.2, "co_recalled_developing": 0.3, "contradicts": 0.3},
-    # reflective: "co_recalled_developing/contradicts high" (plan §5-2) — both 0-yield today (F-0110).
+    # reflective: "co_recalled_developing/contradicts high" (plan §5-2). CORRECTED 2026-12-25 (J-6550): the
+    # earlier "both 0-yield today (F-0110)" is out of date for co_recalled_developing (rows since D-0215);
+    # contradicts still has no rows.
+    # reflective (SHADOW only), 50 new ids in 21 rows:
+    #   co_recalled_developing 1.0 works at about a third of its table weight: x stored row weight (0.30-1.0)
+    #                              = median 0.36 (11 of 28 rows passed, 11 ids surfaced)
+    #   contradicts 1.0            no rows (D-0114)
+    #   transformed_into 0.5       works (effective 0.4-0.5; 71 of 88 rows passed, 6 ids surfaced)
+    #   dreamt_from 0.5            works (65 of 68 rows passed, 29 ids surfaced)
+    #   part_of 0.5                passes the floor (32 of 57 rows) but never won a trail slot (0 surfaced)
+    #   answers 0.2                cannot pass the 0.13 floor
+    #   resolves 0.2               no read path
+    #   kept_from 0.3              needs a trail peak over 0.722 (0 of 5 rows passed)
+    #   correspondence_with 0.3    needs a trail peak over 0.722 (3 of 20 rows passed, 3 ids surfaced)
     "reflective": {"co_recalled_developing": 1.0, "contradicts": 1.0, "transformed_into": 0.5,
                     "dreamt_from": 0.5, "part_of": 0.5, "answers": 0.2, "resolves": 0.2,
                     "kept_from": 0.3, "correspondence_with": 0.3},
@@ -1016,6 +1060,23 @@ MODE_EDGE_WEIGHTS = {
     # were declared here since M2 shipped but 0-yield until backfill_directed_correspondence()
     # (F-0500 gap #2, 2026-08-29); correspondence_with (undirected) already had real data (8 person
     # hubs, all multi-fragment) and still does.
+    # relational (LIVE, D-0287), 106 new ids in 20 of 631 rows (3.2%), every one of them by correspondence_with:
+    #   correspondence_with 1.0    works: the whole profile (20 of 20 rows offered passed, 106 ids surfaced)
+    #   wrote_to 1.0               clears the floor but is cut by the limit before the floor is applied (offered
+    #                              2,712 times in 15 rows, 0 survived; 99% the same fragments as
+    #                              correspondence_with, which sorts first at the same weight)
+    #   received_from 1.0          passes the floor (5 of 5 rows) but never won a trail slot (0 surfaced)
+    #   kept_from 0.4              needs a trail peak over 0.542 (2 of 5 rows passed, 0 surfaced: loses to a
+    #                              full trail)
+    #   dreamt_from 0.3            needs a trail peak over 0.722 (2 of 68 rows passed, 0 surfaced)
+    #   transformed_into 0.3       needs a trail peak over 0.722 (effective 0.24-0.3; 2 of 88 rows passed, 0 surfaced)
+    #   answers 0.2                cannot pass the 0.13 floor
+    #   resolves 0.2               no read path
+    #   part_of 0.2                cannot pass the 0.13 floor (effective 0.19-0.2; 0 of 57 rows)
+    #   co_recalled_developing 0.2 cannot pass the 0.13 floor, twice over: x stored row weight = median 0.07
+    #                              (0 of 28 rows)
+    #   contradicts 0.2            no rows (D-0114)
+    #   unnamed type about takes _DEFAULT_EDGE_WEIGHT 0.25: needs a trail peak over 0.867 (0 of 24 rows passed)
     "relational": {"correspondence_with": 1.0, "wrote_to": 1.0, "received_from": 1.0,
                     "kept_from": 0.4, "dreamt_from": 0.3, "transformed_into": 0.3,
                     "answers": 0.2, "resolves": 0.2, "part_of": 0.2,
@@ -1093,6 +1154,10 @@ def edge_aware_neighbors(fragment_ids: list[str], mode: str = "task", limit: int
                 continue
             if other in ids_set:
                 continue
+            # J-6550 / F-7790: for a direct edge the STORED row weight multiplies the table weight.
+            # co_recalled_developing rows are stored at 0.30 to 1.0 (mean 0.42), so its table weight of 1.0
+            # (reflective) is really a median 0.36, 0.3 (task) is 0.11 and 0.2 (relational) is 0.07. The projected
+            # types below use the table weight alone.
             w = weights.get(r["edge_type"], _DEFAULT_EDGE_WEIGHT) * float(r["weight"] or 1.0)
             out.append({"fragment_id": other, "edge_type": r["edge_type"], "weight": w, "via": ""})
         for et, (frag_col, hub_kind) in _PROJECT_THROUGH.items():
@@ -1115,6 +1180,10 @@ def edge_aware_neighbors(fragment_ids: list[str], mode: str = "task", limit: int
         logger.debug("[memory_edges] edge_aware_neighbors failed (non-fatal): %s", exc)
         return []
     out.sort(key=lambda d: -d["weight"])
+    # J-6550 / F-7790: the caller (associative_recall.recall_trail_edge_aware) passes limit = 8 x trail length
+    # (NEIGHBORS_PER x seeds), so candidates are cut HERE, by weight, BEFORE the caller applies the 0.13 / 0.22
+    # floor. The sort is stable, so among equal weights the type listed first wins the cut: in relational,
+    # correspondence_with filled the limit and no wrote_to candidate survived (2,712 offered in 15 rows).
     return out[:limit]
 
 

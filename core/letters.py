@@ -112,9 +112,57 @@ def write_letter(body: str, spark: str = "") -> Path | None:
         except Exception:
             pass
         logger.info("[letters] he WROTE TO TRAVIS: %s (%d chars)", name, len(body))
+        print_for_founder(name, body)
         return path
     except Exception:
         return None
+
+
+# J-6737 (D-1693): the letter reaches Travis where he already looks. Founder-side only -- nothing here is told to
+# Du; the one thing he can see is the existing D-0572 read state, which follows these rows.
+_printed: list[str] = []      # printed in this process's console, Travis not yet seen typing there
+
+
+def shown_log() -> Path:
+    """data/letters_shown.jsonl: which letters were put in front of Travis outside the HUD card. Beside LETTERS, so a
+    test that redirects LETTERS redirects this too."""
+    return LETTERS.parent / "letters_shown.jsonl"
+
+
+def print_for_founder(name: str, body: str) -> None:
+    """Print a new letter, whole, in the console Du runs in (the Control Panel window). A print alone is NOT a read."""
+    try:
+        print(f"\n----- A letter to Travis ({name}) -----\n{body}\n----- end of letter -----", flush=True)
+        _printed.append(name)
+    except Exception as exc:
+        logger.warning("[letters] could not print %s to the console: %s", name, exc)
+
+
+def mark_shown(names: list[str], via: str) -> list[str]:
+    """Record that Travis was shown these letters ('console': he typed there after the print; 'digest': Claude read
+    them out). Only names of letters that exist are recorded. Returns what was recorded."""
+    try:
+        have = [n for n in names if (LETTERS / n).is_file()]
+        if have:
+            with open(shown_log(), "a", encoding="utf-8") as f:
+                f.write(json.dumps({"ts": time.time(), "via": via, "names": have}) + "\n")
+        return have
+    except Exception as exc:
+        logger.warning("[letters] could not record letters shown (%s): %s", via, exc)
+        return []
+
+
+def mark_console_seen() -> None:
+    """Travis typed a line in Du's console, so the letters printed there have been shown to him."""
+    if not _printed:
+        return
+    if mark_shown(list(_printed), "console"):
+        _printed.clear()
+        try:
+            from core import letter_store as _ls
+            _ls.sync_travis()
+        except Exception:
+            pass
 
 
 def _delivered() -> set[str]:

@@ -131,7 +131,7 @@
    "finish": "stop",
    "reasoning_chars": 4289,
    "reply_chars": 0,
-   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_sz2hp6yl\\sol.py\", line 4, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','alice+x@mail.co.uk'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^\nNameError: name 'extract_emails' is not defined\n",
+   "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\AppData\\Local\\Temp\\codebench_sz2hp6yl\\sol.py\", line 4, in <module>\n    assert extract_emails(s)==['bob.smith@example.com','EMAIL'] and extract_emails('none')==[]\n           ^^^^^^^^^^^^^^\nNameError: name 'extract_emails' is not defined\n",
    "code": "",
    "reply_head": ""
   },

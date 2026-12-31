@@ -4,11 +4,11 @@
 
 ```plan-state
 stage: partial
-phase: Keystones B1(conv path)+B2 live; B1 idle scan slimmed and shadow (D-0534); sit gate live (D-0547, read J-3430 done); B4 wired, no-op until an organic caretaking claim (D-0050); B3 struggle-first exists for the arithmetic drill only
-verified: 2026-12-16
+phase: Keystones B1(conv path)+B2 live; B1 idle scan retired 2026-12-24 (D-0534), idle-path idea waits for a better detector; sit gate live (D-0547, read J-3430 done); B4 wired, no-op until an organic caretaking claim (D-0050); B3 struggle-first exists for the arithmetic drill only
+verified: 2026-12-24
 evidence_read: 2026-09-02
 gate: data/capability_beliefs.json / commitment_active.json -- first organic caretaking-type self-claim (D-0050, unmet as of J-0469)
-next: J-5743 build the B3 why lesson (off); J-3433 idle-scan read gated on live hours; J-1983 B4 re-check gated on a sown plant; J-5115 low priority (D-1092 deferred)
+next: J-5743 why lesson (built, off); B1 idle path needs a new detector design; J-1983 B4 re-check gated on a sown plant
 history: docs/plan_history/friction_and_self_evidence_plan.md
 cluster: 3
 ```
@@ -22,7 +22,10 @@ cluster: 3
 
 > **History folded** — the legacy "▶ STATUS — as-built" section (24,686 bytes) moved to `docs/plan_history/friction_and_self_evidence_plan.md` on 2026-09-27 by hand-fold (J-1499; plan-compact-style — plan_compact.py's own CS_HEAD regex does not match this heading text). Derived timeline: `plan_ledger.py friction_and_self_evidence_plan`.
 
-## Current State — verified 2026-12-16
+## Current State — verified 2026-12-24
+
+- **2026-12-24** (F-7702): J-6468 (D-0534): idle self-implication scan retired (call, function, prompt; registry P-0036). The conversation-turn scan stays. The B1 idea (sit with what touches on him, idle thought included) is KEPT for a better detector; the old log data/self_implication_shadow.jsonl is left in place. Older text here calling the idle trigger 'shadow' is superseded.
+- **2026-12-24** (F-7630): J-3433 read (2026-12-24): slimmed idle self-implication scan gave 0 would-fires in 1,028 post-restart scans (Nov 7 to Dec 24, 47 of 60 calendar days); B still true 51.7% with words-only felt. D-0534 reopened on its own defeater; the scan is unchanged and still running.
 
 - **2026-12-16**: J-6237 (Claude): resting-items look test now places the tin itself in its temp copy, 0 fails; branch jobrun/J-6237 ba6d5acd awaits merge.
 - **2026-12-15** (F-7288): J-6204 built D-1510 (b): the sow hand matches plain seed names and refuses a named seed the tin lacks (branch jobrun/J-6204, cae76b54, awaiting merge; no flag, live at Du's next start after merge). F-7288. D-1510 defeater counts from that start.

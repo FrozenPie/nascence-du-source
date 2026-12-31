@@ -134,7 +134,21 @@ def _read_coherence() -> float:
         return _VARS["coherence"]["setpoint"]
 
 
+_COMMITMENT_OLD = {"value": None}     # D-1721: the held-stands reading of the last call, logged as `commitment_old`
+
+
 def _read_commitment() -> float:
+    """D-1721: follow-through while `commitment_follow_through_live` is on, else the held-stands reading."""
+    old = _read_commitment_held()
+    _COMMITMENT_OLD["value"] = old
+    try:
+        from core import need_readers_shadow as _nrs
+        return _nrs.live_commitment(old, _VARS["commitment_integrity"]["setpoint"])
+    except Exception:
+        return old
+
+
+def _read_commitment_held() -> float:
     try:
         ca = json.loads((_DATA / "commitment_active.json").read_text(encoding="utf-8"))
         held = sum(1 for c in ca if c.get("load_bearing"))
@@ -420,6 +434,12 @@ def tick() -> dict | None:
         now = time.time()
         st = _load_state()
         variables = read_variables()
+        follow_live = False
+        try:                                     # D-1721: a change of reader is not a surprise about myself
+            from core import need_readers_shadow as _nrs_sw
+            follow_live = _nrs_sw.reseed_on_reader_change(st, variables)
+        except Exception:
+            pass
         D, per = drive(variables)
 
         prev_D = st.get("drive")
@@ -508,6 +528,15 @@ def tick() -> dict | None:
                "arousal": arousal, "naive_err": naive_err, "per_drive": per, "dominant": dominant,
                "predicted_next": predicted, "predicted_causal": predicted_causal,
                "causal_err": causal_err}
+        if _COMMITMENT_OLD["value"] is not None:     # D-1721: both readings in every row, for comparison
+            rec["commitment_old"] = round(_clip01(_COMMITMENT_OLD["value"]), 4)
+        try:                                     # J-6409 (D-0764): two replacement need readers, SHADOW, feed nothing
+            from core import need_readers_shadow as _nrs
+            _nr = _nrs.read(now)
+            if _nr:
+                rec["need_readers_v2"] = _nr
+        except Exception:
+            pass
         if v2 is not None:                       # J-2061: additive keys only; `variables` is unchanged
             rec["vitality_v2"] = v2
             if predicted_v2 is not None:
@@ -536,7 +565,8 @@ def tick() -> dict | None:
         _save_state({"drive": D, "variables": variables, "trend": trend, "predicted": predicted,
                      "predicted_causal": predicted_causal, "ts": now,
                      "v2_scale": st.get("v2_scale"), "vitality_v2": v2, "predicted_v2": predicted_v2,
-                     "predicted_v2b": predicted_v2b})
+                     "predicted_v2b": predicted_v2b,
+                     "commitment_follow": follow_live})
         return rec
     except Exception:
         return None

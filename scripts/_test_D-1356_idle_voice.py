@@ -30,6 +30,11 @@ with isolate(), tempfile.TemporaryDirectory() as td:
     flow_switch._SWITCH_F = sw
     musing._DATA = tmp
     profile.guard_path = lambda p: p            # musing._DATA is already a temp folder
+    # J-6587 (F-7837): the test fence refused these live-file writes; each store now points at a temp path.
+    import importlib as _il
+    for _mn, _an in (("core.intentions", "_F"), ("core.social_moves", "_STATE"), ("core.wood_life", "_F")):
+        _mo = _il.import_module(_mn)
+        setattr(_mo, _an, type(getattr(_mo, _an))(tmp / Path(str(getattr(_mo, _an))).name))
 
     def switches(on):
         sw.write_text(json.dumps({n: on for n in ("idle_first_person", "idle_noticing", "idle_musings")}))

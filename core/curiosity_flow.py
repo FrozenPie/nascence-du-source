@@ -64,7 +64,7 @@ _LIVED_LABELS = {"Q": "The question I was thinking through", "A": "What I said",
                  "Dissonance": "What did not fit", "Perception": "What I took the question to be",
                  "Emotion": "How I felt", "Reflection": "Where my reflection ended"}
 
-_SENSE = ("sound", "smell", "light", "thermal")
+_SENSE = ("sound", "smell", "light", "thermal", "touch")
 _SINCE_ORIGINS = ("inner_thought", "action", *_SENSE, "reading", "study", "research")
 
 

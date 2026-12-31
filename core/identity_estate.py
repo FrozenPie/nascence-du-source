@@ -632,12 +632,23 @@ def sync_offloop():
     try:
         if not _bg_lock.acquire(blocking=False):
             return None
+        from core import identity_projection as _ip
         def _run():
             try:
-                sync()
+                if sync() is not None:
+                    _ip.warm()                             # J-6721: embed off the loop, after a re-seed
+            except Exception as exc:
+                logger.debug("[estate] projection warm failed (non-fatal): %s", exc)
             finally:
+                _ip._hold["on"] = False
                 _bg_lock.release()
-        threading.Thread(target=_run, name="estate-sync", daemon=True).start()
+        _ip._hold["on"] = True                             # set before start: the caller projects next
+        try:
+            threading.Thread(target=_run, name="estate-sync", daemon=True).start()
+        except Exception:
+            _ip._hold["on"] = False
+            _bg_lock.release()
+            raise
     except Exception as exc:
         logger.debug("[estate] sync_offloop failed (non-fatal): %s", exc)
     return None

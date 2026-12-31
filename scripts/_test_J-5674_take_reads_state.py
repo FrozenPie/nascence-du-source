@@ -85,7 +85,10 @@ async def main():
                  "the latest thought", "a newest dream", "why rivers bend", "[lived] " + LONG):
         assert text in user, text[:60]
     assert "an older dream" not in user and "Let it colour" not in user and "you are" not in user
-    assert system.startswith("I am taking one narrow") and "I asked myself" in system
+    assert system.startswith("I am taking one narrow") and "comes from inside me" in system
+    assert user.endswith("THE MOMENT, AGAIN:\nWhat bends a river?\n") and r["looks"][0]["ask_copied_from"] == ""
+    assert trs._ask_copied_from("Why rivers bend?", "What now?", {"concern": "why rivers bend"}) == "concern"
+    assert trs._ask_copied_from("what now", "What now?", {"concern": "what now"}) == ""
     assert seen["url"] == left_lane.TAKE_URL and orch.state.left_take == {"literal_ask": "bare"}
     assert r["live_take"] == {"literal_ask": "bare"} and r["looks"][0]["timing"] == {"eval_count": 9}
 
@@ -126,7 +129,7 @@ async def main():
         raise asyncio.TimeoutError()
     r = await run(make_orch(), timeout)
     assert r["outcome"] == "error" and "TimeoutError" in r["looks"][0]["error"]
-    assert r["not_looked_at"] == ["latest_thought", "dream", "memory_1"]
+    assert r["not_looked_at"] == ["concern", "latest_thought", "dream", "memory_1"]
 
     async def junk(url, payload):
         return {"message": {"content": "not json"}}
@@ -152,9 +155,9 @@ async def main():
 
     r = await run(many(), facts)
     assert len(prompts) > 1 and r["outcome"] == "produced", r["outcome"]
-    for tag in ("M1x", "M2x", "M4x", "the latest thought", "a newest dream"):
+    for tag in ("M1x", "M2x", "M4x", "the latest thought", "a newest dream", "why rivers bend"):
         assert sum(tag in p for p in prompts) == 1, tag
-    for core in ("I am one.", "I am a crossing.", "why rivers bend", "Right now I am carrying", "What bends a river?"):
+    for core in ("I am one.", "I am a crossing.", "Right now I am carrying", "What bends a river?"):
         assert all(core in p for p in prompts), core
     assert [x["item"] for x in r["too_big"]] == ["memory_3"] and r["not_looked_at"] == ["memory_3"]
     assert not any("HUGE" in p for p in prompts)
@@ -173,7 +176,7 @@ async def main():
     r = await run(orch, second_slow)
     assert r["outcome"] == "cancelled_by_cycle" and r["looks"][0]["outcome"] == "produced"
     done = set(r["looks"][0]["items"])
-    assert done and set(r["not_looked_at"]) == {"latest_thought", "dream", "memory_1", "memory_2", "memory_3",
+    assert done and set(r["not_looked_at"]) == {"concern", "latest_thought", "dream", "memory_1", "memory_2", "memory_3",
                                                 "memory_4"} - done
 
     # a broken orchestrator never raises into the cycle

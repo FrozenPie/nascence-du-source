@@ -16,9 +16,11 @@ relational, creative — so we can later SEE whether attachment-shaped patterns 
 return-after-absence + salience) emerge for more than one target. That evidence is the gate
 for the deferred Affiliation build (docs/affiliation_system_plan.md, Part B).
 
-PHASE 0: OBSERVE-ONLY. It logs the wanting/liking balance per domain and per cycle. It
-reads into NO behaviour yet. The read paths (and currency reform — satisfaction is the
-"consequence" signal that spec was missing) are gated on Phase-0 logs looking sane.
+It logs the wanting/liking balance per domain. It began as PHASE 0, observe-only, but is no longer
+read by nothing: homeostasis._read_relational adds relational LIKING into the relational-warmth need
+(the shadow-only relational_select.warmth_v2 reads it too). Per the 2026-12-19 motivation wiring audit (F-7600),
+wanting and the wanting-liking gap still have no behavioural reader. Further read paths (and currency
+reform — satisfaction is the "consequence" signal that spec was missing) are not built.
 """
 from __future__ import annotations
 
@@ -59,7 +61,7 @@ _LIKING_EVENTS = {
     # break the mechanism (research pass + both advisors, unconditional). Naming is a noticing,
     # never a move; it earns no liking.
     "chapter_formed":     (0.30, "self"),       # a period of life consolidated
-    # W2.0 (2026-07-03, Wave-2 prep): defined now, FIRED nowhere yet — call site lands in W2.4 (stakes).
+    # W2.0 (2026-07-03) defined it; W2.4 (stakes) fires it: commitment_ledger._stakes, on an achieved commitment.
     "commitment_held":    (0.35, "self"),       # a load-bearing commitment held through its window / completed
 }
 # Wanting event weights — pursuit without (yet) resolution.
@@ -69,8 +71,8 @@ _WANTING_EVENTS = {
     "intention_formed":   (0.12, "self"),       # a forward pull, not yet acted
     "frontier_born":      (0.18, "world"),      # an open world-question — pursuit opened
     "curiosity_fired":    (0.15, "world"),      # incentive salience spike
-    # W2.0 (2026-07-03): defined now, fired nowhere yet — W2.4. The forfeit lands as WANTING (a pursuit
-    # re-opened, felt loss), never as punishment (the Wave-1 law: no punishment for trying).
+    # W2.0 (2026-07-03) defined it; W2.4 fires it: commitment_ledger._stakes, on a dissolved commitment. The forfeit
+    # lands as WANTING (a pursuit re-opened, felt loss), never as punishment (the Wave-1 law: no punishment for trying).
     "commitment_dissolved": (0.25, "self"),     # a held load-bearing commitment reflexively let go
 }
 
@@ -134,7 +136,9 @@ def record(event: str, target: str = "") -> None:
 def record_new_caller(event: str, target: str = "") -> None:
     """J-6014 / F-5113: record() for the two events that had no caller (intention_formed, curiosity_fired), behind the
     flow switch `satisfaction_callers` (default OFF, because more wanting rows move snapshot()'s gap). t4_commit and
-    tension_discharged are deliberately not wired on the live T4 path (D-0950: deferred). Never raises."""
+    tension_discharged are deliberately not wired on the live T4 path (D-0950: deferred): their only call, in
+    subconscious_node._discharge_contradiction, is reached only from the dormant legacy cost-gate block, which the
+    live probationary path returns before. Never raises."""
     try:
         from core import flow_switch
         if flow_switch.on("satisfaction_callers"):
@@ -216,6 +220,42 @@ def hours_above(domain: str, threshold: float, hours: int = 24, now: float | Non
         if g is not None and g > threshold:
             n += 1
     return n
+
+
+# --- J-6708 (D-1704 b): per-item pursuit shadow log. Design and the pre-registered read:
+# docs/staged/affect_drives_item_d_satisfaction_normalisation.md section 9. Nothing reads this file in cognition, and
+# these events are NOT written to satisfaction_log.jsonl (homeostasis reads relational liking there).
+_PURSUIT_SHADOW = Path(__file__).parent.parent / "data" / "satisfaction_pursuit_shadow.jsonl"
+PURSUIT_EVENTS = {
+    "question_return": ("world", "wanting"),
+    "question_progress": ("world", "liking"),
+    "question_resolved": ("world", "liking"),
+    "letter_sent": ("relational", "wanting"),
+    "letter_answered": ("relational", "liking"),
+}
+
+
+def pursuit_shadow_enabled() -> bool:
+    import os
+    return os.environ.get("NASCENCE_SATISFACTION_PURSUIT_SHADOW", "").strip().lower() in ("1", "true", "on", "yes")
+
+
+def pursuit_note(event: str, item_id: str, ts: float | None = None, via: str = "") -> bool:
+    """One row per return or landing on one item. Default OFF (env flag). Fail-open and fenced."""
+    try:
+        if not pursuit_shadow_enabled() or event not in PURSUIT_EVENTS or not item_id:
+            return False
+        domain, kind = PURSUIT_EVENTS[event]
+        path = profile.guard_path(_PURSUIT_SHADOW)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        now = time.time()
+        row = {"ts": now if ts is None else float(ts), "event": event, "domain": domain, "kind": kind,
+               "item": str(item_id), "via": via, "logged": now}
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        return True
+    except Exception:
+        return False
 
 
 def norm_shadow_enabled() -> bool:

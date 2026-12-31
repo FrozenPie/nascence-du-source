@@ -53,6 +53,16 @@ def _sighting_shadow(action_type, target, fid, now) -> None:
         pass
 
 
+def _stamp_creation(fid) -> None:
+    """J-6479: a NEW general-event row gets the same creation-time facts row store_fragment writes (switch
+    creation_facts, record only). Own try/except; never affects the record. Not called on a recurrence."""
+    try:
+        from core import creation_facts as _cf
+        _cf.note("fragment", fid, site="core.activity_memory.record")
+    except Exception:
+        pass
+
+
 def _date(ts: float) -> str:
     return datetime.fromtimestamp(ts).strftime("%b %d")
 
@@ -213,6 +223,7 @@ def record(action_type: str, target: str, affect: dict | None = None) -> str | N
             conn.commit()
             logger.info("[activity] NEW general-event: %s '%s'", action_type, target)
             _record_event_source(fid, _ev)
+            _stamp_creation(fid)   # J-6479: this raw INSERT skipped store_fragment's creation_facts row
             _sighting_shadow(action_type, target, fid, now)   # J-5226 (D-1149): log-only world context, flag off by default
             return fid
     except Exception as exc:

@@ -99,6 +99,7 @@ def seed():
 
 
 def reset_db():
+    _store.init_db()   # db="empty" is a bare file: create the schema in the sandbox first
     with _store._connect() as conn:
         conn.execute("DELETE FROM memory_links")
         conn.execute("DELETE FROM memory_fragments")

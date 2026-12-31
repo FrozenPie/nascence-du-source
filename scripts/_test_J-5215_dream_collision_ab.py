@@ -17,6 +17,8 @@ sys.path.insert(0, str(_TREE / "scripts"))
 sys.stdout.reconfigure(encoding="utf-8")
 
 import core.memory.store as store   # core first, before the script pulls in lab_env
+from core import test_fence   # J-6471
+test_fence.allow_worktree_data()   # this test seeds its own worktree data/; the live C:\Nascence\data stays fenced
 import dream_collision_ab as ab
 
 assert str(_TREE).lower() in store.__file__.lower()

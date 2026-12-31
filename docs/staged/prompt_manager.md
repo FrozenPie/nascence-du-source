@@ -9,9 +9,9 @@
 ```plan-state
 stage: partial
 phase: P0 provenance telemetry committed (44be657b), live since 2026-11-14, idle_thought source only (11,355 rows on 12-08). P1 not started (NO-GO until post-fix twin rows are judged, J-4296)
-verified: 2026-12-17
+verified: 2026-12-28
 evidence_read: 2026-11-18
-next: Merge jobrun/J-6219. After restart, J-6241 scores the arm E clash rows at 17 human turns (D-1537). J-6197: post-boot provenance coverage read. Next Table batch: scene frames, then seed_part wording.
+next: J-6669 closed (F-8066): arm E clash extraction failed its bar, nothing promoted; P1 still waits on judged post-fix twin rows (J-4296).
 cluster: 6
 ```
 
@@ -420,7 +420,10 @@ Also new (P0/P1): `scripts/_test_prompt_table_orphans.py` (consistency between T
 - 2026-11-14 (later): audit round 1 (Gemini, GPT; see section 10 and the review doc). Outside reviews are inputs, not rulings.
 - 2026-11-14 (P0): built and measured; see 10b. Corrected the earlier claim that no pools exist (F-4664).
 
-## Current State — verified 2026-12-17
+## Current State — verified 2026-12-28
+- **2026-12-28** (F-8066): J-6669 done 2026-12-28: arm E clash extraction failed its frozen bar (named the clash in 0/24 clear calls, at most 4 leniently; bar 16). Nothing promoted, launcher line 429 unchanged. The NEEDS-LAB step is closed.
+
+- **2026-12-26**: J-6669 (D-1708): fresh replay set and labels frozen in docs/lab/J-6669_data/ (branch jobrun/J-6663). No model calls yet.
 - **2026-12-17** (F-7337): J-6255: follow-line return wording and sitting notes moved into the Prompt Table, byte-identical (worktree jobrun/J-6255 commit cb082e96, not merged; F-7337). Pure code move, no flag.
 
 - **2026-12-17** (F-7336): J-6256 (Claude): three F-7327 tests triaged in jobrun/J-6256 (dce842f6, unmerged): golden retired to opt-in, J2480 outdoor flag held off in scope check, j1694 passes on HEAD. F-7336. J2480 section 9 not run (lab contention); rerun when lease free.

@@ -7,7 +7,7 @@
 stage: designed
 phase: Atlas v1 with all first reads run 2026-11-14; M1 is the one unwritten match; side results: affect chain, judge agreement
 verified: 2026-12-08
-next: J-4025 runs the pre-registered fit from 2027-01-02 on the amended window (2026-12-02 13:11 UTC onward, section 6.4 amendment)
+next: J-4025 runs only the old window, exploratory, from 2027-01-02; the confirmatory window starts at the next Du boot (6.4 amendment 12-26)
 cluster: 6
 ```
 
@@ -369,6 +369,33 @@ code is the function that makes `without_ids`, and what can be cooled or served 
 - **Commands:** `python scripts/lab_m1_memory_reuse.py prereg 2026-12-02T13:11:00 2027-01-01 1000 docs/lab/j3993_data/cold_snapshot_2026-12-01.csv.gz`,
   again with `heavy`; the use-dependence ratio on the first and second half of the window actually used.
 - Limit: a boot runs the working tree, which can hold edits not yet committed; HEAD at boot time is the record used here.
+
+**Amendment 2026-12-26 (J-6673, D-1713, F-7941; written before any outcome data of the new window exists; replaces the 2026-12-08 window for the confirmatory run).**
+
+The 12-08 window broke under its floor (embedder change at the 12-17 11:42 UTC boot, 2,065 events). Triggers checked: the 12-11
+model moves (J-5936 a4afab11, J-5940 13747727), `NASCENCE_ASSOC_VERIFY=1` (12564b56, 12-11 05:14 UTC), the embedder change
+(22436f67, e01a230f), the 12-23 senses builds (dc947269), and everything merged up to this overnight run (12-26). All are
+before the next boot. **That boot has not happened**: the last one was 12-24 09:03 UTC and Du has been down since 12-25.
+
+- **Window:** starts at the first Du boot after 2026-12-26 09:00 UTC (call it B, from the `boot_id` in
+  `data/logs/du_uptime_samples.jsonl`) and ends at B + 30 days. Under 3,000 events: extend once to B + 45 days, no further.
+- **Unchanged:** statistic, population, ages, the four predictions, the failure rule, the 3,000 floor, the recency-off arm.
+  The log needs `ASK_RECENCY_SHADOW = True` (`core/memory_service.py`); it is on today.
+- **Snapshot:** `docs/lab/j3993_data/cold_snapshot_2026-12-26.csv.gz` (225,135 fragments, read-only on the db, Du down).
+  If anything rewrites cold flags or vectors in bulk before B, take a new one before B and name it here.
+- **Commands** (B and E as UTC ISO times): `python scripts/lab_m1_memory_reuse.py prereg B E 1000 docs/lab/j3993_data/cold_snapshot_2026-12-26.csv.gz`,
+  again with `heavy`; `python scripts/lab_m1_mech.py match` on the two halves of the window used.
+- **Ends the window** (as on 12-08), at the first boot or live switch flip that changes: the ranking, the candidate filter, the
+  activation thresholds, the embedder or how a memory's text becomes its vector, the model that writes his thoughts, which rows
+  are made cold, dormant or chaptered, or adds a new origin that `retrieve()` can serve.
+- **Does not end the window:** code behind a switch that stays off; record-only and shadow code (log rows, side tables, columns
+  `retrieve()` does not read); tests, lab scripts, docs and ledgers; prompt wording; the same model weights served by another
+  engine or server setting; speed changes (cache, prewarm, threads, lane slots) shown to return the same ids; world, hand,
+  sense and body work that writes only origins already present at B, or origins `retrieve()` never serves.
+- **The old window** (12-02 13:11 to 12-17 11:42 UTC) stays with J-4025, exploratory and under the floor. By this same rule the
+  12-11 changes would already have ended it at the 12-11 08:30 UTC boot (894 events, counted without reading what was served),
+  so its write-up says it straddles them.
+- Limit: HEAD at boot time is the record; a boot can run uncommitted edits.
 
 ## 7. Risks
 

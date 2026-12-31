@@ -9,7 +9,7 @@ each is a call the one mind makes.
 ```plan-state
 stage: shadow
 phase: record-only steps built (J-5674, J-5675); take record ON again at 240 s (D-1547), second-look record on; rows not yet read; live steps not built
-verified: 2026-12-16
+verified: 2026-12-31
 gate: about 100 produced take rows with take_reads_state on
 next: rows collect after the next server start; J-5676 reads the take rows and checks the D-1547 defeater; J-5677 reads about a week of second-look rows
 cluster: 6
@@ -196,6 +196,13 @@ live step and `second_look_seed` are not built. Moon light, wetness, tide level 
 digits (B2 names only four fields to drop). The one-topic reader takes the alphabetically first topic; rows also keep
 every topic of the look and of the thought.
 
+Replayed 2026-12-25 (J-6559, D-1656): a rewritten prompt (percepts as plain first-person prose, number fields as
+word bands) on 120 stored looks, same seat. Digits 0, list or reader talk 1 of 60, but only 21 of 60 (35%) say one
+thing against a bar of 60%; 59 of 86 replies are a sentence of the input word for word and 34 of 120 are empty.
+The bar is missed. The prompt in `core/second_look.py` is not changed and the live step is not built. D-1656 was
+reopened and ruled (c) by Claude: the model second look on this seat is dropped; the record switch is still on and
+is Travis's to turn off. Review: `docs/reviews/second_look_rewrite_replay_J-6559_2026-12-25.md`.
+
 ### B6. Help, harm, drop
 - Before any flip (about a week of records): zero digits or body words; share naming something not in the percepts;
   distinct share (today's notice: 0.83); how often it would be offered; how often it says anything the idle seed's own
@@ -215,6 +222,67 @@ every topic of the look and of the thought.
   (b) Withhold those a deterministic word check says contradict the percepts. **Recommend (a):** (b) lets a checker
   decide what he thinks. The record step counts how often it happens; a high rate means change the prompt or seat.
 
+## C. Remind, doubt and notice: the other half's three jobs (D-1741, J-6780, designed 2026-12-31)
+
+The live take stays paused. Three jobs replace it, each with its own switch, log and bar, each read alone. All three are
+**record only**: nothing reaches a prompt, a store, a gate or the human. A live step for any of them is a later ruling.
+
+**None of the three calls a model.** A model that was asked to add a second view has failed every replay here: it
+paraphrased (F-5910), it was not pushed back on (F-6453), it could not tell its own grounds from another's (F-7236,
+F-7489), it objected to almost everything (F-7482), and the second look recited its list or copied it (F-7608,
+F-7844). What is lost by this: nothing here gives him a different way of seeing. That aim stays open research
+(`second_voice_judge.md`); these jobs are not it.
+
+Common to all three: step 1 is an offline replay on stored rows (CPU only, read-only). Step 2, only if step 1 passes,
+is the recorder: a helper module in `core/`, one call line outside `_think` and `_run_cycle_impl` where possible, a
+record switch in `core/flow_switch.py` switched on when built. All text whole. Labels are Claude's, blind, with the
+control mixed in.
+
+### C1. Remind: something of mine that bears on this moment and is not in front of me
+- **Reads:** the moment (`raw_input`); the open things he holds: stands in `data/commitment_active.json` and the open
+  hypotheses `core/night_arrivals.py` links against. Intentions in `data/deferred_intentions.json` are left out: the
+  system prompt already reminds him of those (J-6404: 74% of showings had no effect in 30 minutes).
+- **Does:** CPU sentence embedding picks the one nearest open thing. Dropped if it already appears in that cycle's
+  memories or prompts. No score is kept for him; the similarity goes to the log only.
+- **Records:** `data/remind_record.jsonl`: cycle, item id, the item whole, similarity, why dropped. Switch
+  `remind_record`.
+- **Control:** the item picked for a different cycle.
+- **Bar (100 cycles):** "bears on this moment" for 50% or more of picks and 20% or less of controls; 30% or more of
+  cycles have a pick that survives the already-in-front-of-me drop.
+- **Drop if:** below the bar, or one item takes more than a quarter of the picks.
+
+### C2. Doubt: what a sentence of mine leans on
+- **Reads:** a draft or thought, and the memory fragments that cycle was given, each with its `origin`.
+- **Does:** code finds a sentence that shares a run of words with a fragment whose origin is a dream or his own musing,
+  and with no fragment that was seen, heard, read or done, where the sentence states it as so (not hedged, not told as
+  a dream or memory). It does not say the sentence is false. It says what it rests on.
+- **Records:** `data/doubt_record.jsonl`: cycle, sentence, fragment id and origin. Switch `doubt_record`.
+- **Control:** the same sentences against another cycle's fragments (hits should be near zero).
+- **Bar (50 hits, hand read):** 70% or more are stated as so and rest only on that; hits in 2% to 40% of cycles;
+  control under 5%.
+- **Drop if:** below the bar, or the source labels he already sees (`label_recall`) make the hit plain in the prompt.
+- **Before any live step:** telling him is close to a readout of his own error (D-0434). That needs Travis's ruling.
+- **Not checked:** Reflection is usually given a bound scene, not the raw memory list (F-6620). Step 1 must take the
+  fragments that were really in the prompt.
+
+### C3. Notice: what reaches me that was not there before
+- **Reads:** the percept lines at his standpoint (as `core/second_look.py` builds them), without clock, tide level,
+  moon light and wetness digits; and the last six ticks (30 minutes) at the same place.
+- **Does:** the items present now and in none of those ticks, verbatim. No new item means nothing is noticed.
+- **Records:** `data/notice_record.jsonl`: tick, place, the new items, whether the next idle seed already held each.
+  Switch `notice_record`. The call site is next to the second look's in `core/lane2.py`.
+- **Feasibility, measured 2026-12-31** on 1000 stored looks: 697 ticks had nothing new, 155 one item, 63 two, 85 three
+  or more. New items were mostly sounds (325), then light band (76), standpoint (69), weather (68).
+- **Bar (about a week of rows):** under half of picks already in the next idle seed; no one item over a quarter of
+  picks; zero digits.
+- **Drop if:** redundant with the seed, or one creature's call dominates.
+- **D-1656:** its defeater also wants under 10% empty on its 120 looks. This pick is empty about 70% of the time, so it
+  does not by itself reopen that ruling. It reads no thought topic and writes no line in his words.
+
+### C4. Against D-1741's defeater
+The live take added nothing from outside the moment in 8 of 11 delivered takes (F-7169). Each job above is read on
+whether it adds something the cycle did not already hold. A job that does not is dropped, alone.
+
 ## Not verified
 - No call was made, so neither draft prompt has been tried.
 - :11445 prompt-reading speed; the number of memories a typical cycle hands Reflection; mood sentence length.
@@ -224,7 +292,12 @@ every topic of the look and of the thought.
   with harder criteria. B is that step at a smaller dose. I searched the ledgers by keyword, not exhaustively, and
   found no earlier design for the take reading his state.
 
-## Current State — verified 2026-12-16
+## Current State — verified 2026-12-31
+
+- **2026-12-31** (F-8124): J-6780 (D-1741): section C added, remind / doubt / notice designed as three record-only jobs with no model call (J-6806, J-6807, J-6808). Nothing built, no live path. The live take stays paused.
+- **2026-12-29** (F-8079): J-6536: take reads state wording changed (question in one call, moment repeated last, internal WHO line), ask_copied_from log field added; 2 of 69 drifted looks still drift, 0 of 33 sampled clean; on branch jobrun/J-6536, loads at next Du restart after merge. J-5676 should check ask_copied_from and drift on the new rows (176 clean looks were not replayed).
+
+- **2026-12-28** (F-8064): D-0539 read done (J-3783): delivery passes 80 percent; the re-seated take's overlap with the Executive is above mismatched chance but below the pre-swap take on lexical and on two judges, so the overlap arm is met on its literal wording. Live take stays paused (D-1466); repurpose or retire is J-5943.
 - **2026-12-16**: J-6178 (Claude): CPU hub prefill give-up coded on branch jobrun/J-6178 (4b5849d3), tested with a stub context only; real-hub check still owed, job left open. Takes effect at the next hub restart after merge.
 
 - **2026-12-15**: 2026-12-15 J-6225 (Claude): D-1547 (a) applied. Record take deadline 90 s to 240 s (commit ab225017, branch jobrun/J-6225, merge owed) and take_reads_state switched ON in data/flow_switches.json. No rows collected yet: :11445 starts at the next server start. J-5676 reads at about 100 produced rows and checks the D-1547 defeater.

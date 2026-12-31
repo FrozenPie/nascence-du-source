@@ -97,7 +97,8 @@ CPU_HUB    = Path(__file__).parent / "nascence_cpu_server.py"
 RESOLVE_BLOB = Path(__file__).parent / "resolve_blob.py"
 
 CHECK_INTERVAL = 15   # seconds between health sweeps
-BOOT_GRACE     = 90   # seconds to allow a freshly launched server to load
+BOOT_GRACE     = 240  # seconds to allow a freshly launched server to load (was 90: a good hot load takes 84-86 s,
+                      # so 2026-12-20 it was killed mid-load 8 times; an exited child still returns at once, J-5834)
 HEALTH_TIMEOUT = 3.0  # per-check HTTP timeout, the value every lane used until 2026-09-11 (hot_ollama keeps it)
 # CPU_HEALTH_TIMEOUT (2026-09-11, J-0836 / D-0194): a per-spec override for the three CPU hubs. D-0194's
 # defeater is a false-positive kill of a hub that is merely slow (mid yi:34b load, mid 90s+ chat). The
@@ -155,6 +156,18 @@ SLOW_SNAPSHOT_LINES_PER_WINDOW = 5
 # normally again so a genuinely wedged lane on a permanently starved box still gets restarted.
 HOST_STARVED_RAM_GB = 2.0
 HOST_STARVED_MAX_SKIPS = 8
+
+# J-6573 / F-7823: two 12-23 kill faults on the :11442 llama-server. (1) A llama-server answering /health 503 is
+# loading its model: not counted, for at most LOADING_MAX_SWEEPS sweeps (15 s apart), then counted again so a server
+# stuck loading is still restarted. (2) A READ-phase timeout while the server process is burning CPU is a long call
+# in flight, not a wedge: not counted, for at most the lane's "busy_max_s" seconds. Only the Gemma dreamer lane sets
+# busy_max_s (the hot lane is unchanged). CPU time, not GET /slots: /slots is asked of the server that is not answering.
+LOADING_MAX_SWEEPS = 40
+BUSY_MAX_S = 25 * 60              # longer than the longest call seen on :11442 (Smith's notes read, up to 20 min)
+BUSY_MIN_CORES = 0.5
+BUSY_SAMPLE_S = 1.0
+_loading_skips: dict[str, int] = {}
+_busy_since: dict[str, float] = {}
 
 _last_probe: dict[int, dict] = {}    # port -> {timeout, elapsed, err, exc} of the most recent is_healthy() call
 _boot_secs: dict[str, float] = {}    # lane -> seconds from wait_healthy() start to its first healthy probe
@@ -685,12 +698,18 @@ HOT_LLAMA_CTX = 24576          # = core/model_client.py _NUM_CTX_BY_BASE for the
 _OLLAMA_LIB = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Ollama" / "lib" / "ollama"
 
 
+HOT_MMPROJ = Path("C:/llama_models/qwen35_9b_mmproj/mmproj-BF16.gguf")
+
+
 def _hot_llama_spec() -> dict | None:
     blob = _resolve_blob("qwen3.5", "9b")
     if blob is None:
         _log("[supervisor] ERROR: no blob for qwen3.5:9b - cannot build the hot llama-server spec")
         return None
     cuda = _OLLAMA_LIB / "cuda_v12"
+    # Du's eye (docs/staged/real_sight.md): with the projector on disk the hot lane also reads images. It stays on the CPU so it takes no VRAM. Remove the file
+    # (and restart) to go back. Keep in lockstep with scripts/launch_servers.ps1.
+    sight = ["--mmproj", str(HOT_MMPROJ), "--no-mmproj-offload"] if HOT_MMPROJ.exists() else []
     return {
         "port": 11433,
         "bin": str(_OLLAMA_LIB / "llama-server.exe"),
@@ -699,6 +718,7 @@ def _hot_llama_spec() -> dict | None:
         "args": ["-m", blob, "-ngl", "99", "-c", str(HOT_LLAMA_CTX), "-np", "1", "--jinja", "--flash-attn", "auto",
                  "--no-webui", "--port", "11433", "--host", "127.0.0.1",
                  "--cache-ram", "2048",   # J-5895 / F-6889: host prompt cache default 8 GiB while the box has ~1 GB free; 2 GiB
+                 *sight,
                  *os.environ.get("HOT_LLAMA_EXTRA", "").split()],
         "log": "server_hot_llama",
         "env": {"GGML_BACKEND_PATH": str(cuda / "ggml-cuda.dll")},
@@ -805,6 +825,7 @@ def _apply_dreamer_engine() -> None:
             "health_path": "/health",
             "health_timeout": CPU_HEALTH_TIMEOUT,
             "proc_match": "llama-server",
+            "busy_max_s": BUSY_MAX_S,        # J-6573: a long call in flight is not a wedge
         }
         _log("[supervisor] dreamer hub engine = llama-server Gemma-4-26B-A4B (core/dreamer_engine.py)")
     except Exception as exc:
@@ -821,6 +842,27 @@ def _apply_moved_seats() -> None:
                 _log(f"[supervisor] {key} not started: :{de.PORT} serves it (core/dreamer_engine.py)")
     except Exception as exc:
         _log(f"[supervisor] ERROR: seat switch read failed ({exc}); keeping judge1_hub and eye_ollama")
+
+
+_TAKE_HUB_SPEC = SERVERS.get("take_hub")    # kept so a switch turned on later can put the lane back
+_REAL_SERVERS = SERVERS                      # a test that swaps in fake lanes must never get the real hub added
+
+
+def _sync_take_hub(fail_count: dict[str, int]) -> None:
+    """Re-read the take switches each watch pass (2026-12-20): the switch went on two days after this process had
+    dropped the hub at its own start, so nothing listened on :11445 from 12-15. On: watch and start it. Off: stop
+    watching it (a running hub is left alone). Any read error changes nothing."""
+    if SERVERS is not _REAL_SERVERS:
+        return
+    from core import flow_switch
+    needed = flow_switch.take_hub_needed()
+    if needed and "take_hub" not in SERVERS and _TAKE_HUB_SPEC is not None:
+        SERVERS["take_hub"] = _TAKE_HUB_SPEC
+        fail_count["take_hub"] = 0
+        _log("[supervisor] take switch is on: starting and watching take_hub (:11445)")
+        ensure("take_hub")
+    elif not needed and SERVERS.pop("take_hub", None) is not None:
+        _log("[supervisor] take switch is off: take_hub (:11445) no longer watched")
 
 
 def _apply_take_pause() -> None:
@@ -1097,6 +1139,7 @@ def main() -> None:
     try:
         while True:
             time.sleep(CHECK_INTERVAL)
+            _obs(_sync_take_hub, fail_count)
             sweep(fail_count)
     except KeyboardInterrupt:
         _log("\n[supervisor] stopped watching (servers left running).")
@@ -1185,6 +1228,60 @@ def _host_starved(port: int) -> str:
         return ""
 
 
+def _server_cores(port: int, proc_match: str) -> float:
+    """CPU cores used over BUSY_SAMPLE_S by the proc_match process listening on `port`. 0.0 on any doubt."""
+    try:
+        if psutil is None:
+            return 0.0
+        for p in psutil.process_iter(["pid", "name"]):
+            try:
+                if proc_match not in (p.info["name"] or "").lower():
+                    continue
+                if not any(c.laddr and c.laddr.port == port and c.status == psutil.CONN_LISTEN
+                           for c in p.net_connections(kind="inet")):
+                    continue
+                t0, a = time.perf_counter(), p.cpu_times()
+                time.sleep(BUSY_SAMPLE_S)
+                b = p.cpu_times()
+                return (b.user + b.system - a.user - a.system) / (time.perf_counter() - t0)
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                continue
+    except Exception:
+        pass
+    return 0.0
+
+
+def _not_a_wedge(name: str, spec: dict) -> str:
+    """J-6573: '' if the lane's latest failed probe counts toward a restart, else why it does not."""
+    try:
+        if spec.get("proc_match") != "llama-server":
+            return ""
+        info = _last_probe.get(spec["port"]) or {}
+        if info.get("err") == "http_503":
+            n = _loading_skips.get(name, 0)
+            if n >= LOADING_MAX_SWEEPS:
+                return ""
+            _loading_skips[name] = n + 1
+            return f"is still loading its model (503), sweep {n + 1}/{LOADING_MAX_SWEEPS}"
+        limit = spec.get("busy_max_s")
+        if not limit or info.get("err") != "timeout" or info.get("phase") != "read":
+            return ""
+        cores = _server_cores(spec["port"], spec["proc_match"])
+        if cores < BUSY_MIN_CORES:
+            return ""
+        held = time.monotonic() - _busy_since.setdefault(name, time.monotonic())
+        if held >= limit:
+            return ""
+        return f"timed out but is working ({cores:.1f} cores), busy {held:.0f}s of {limit:.0f}s"
+    except Exception:
+        return ""
+
+
+def _clear_excuses(name: str) -> None:
+    _loading_skips.pop(name, None)
+    _busy_since.pop(name, None)
+
+
 def sweep(fail_count: dict[str, int]) -> list[str]:
     """One health pass over every lane in SERVERS: a healthy lane resets its counter, an unhealthy one
     increments it, and a lane at 2 consecutive failures is restarted (counter reset). Returns the names
@@ -1197,6 +1294,7 @@ def sweep(fail_count: dict[str, int]) -> list[str]:
         if lane_healthy(name):
             fail_count[name] = 0
             _starved_skips[name] = 0
+            _clear_excuses(name)
             _obs(_record_probe, name, spec, True)
             if _failed_restarts.get(name):
                 _obs(_note_restart_result, name, True)
@@ -1211,6 +1309,13 @@ def sweep(fail_count: dict[str, int]) -> list[str]:
                      f"(fail_count stays {fail_count[name]}/2, starved skip {_starved_skips[name]}/{HOST_STARVED_MAX_SKIPS})"
                      + _probe_detail(spec))
                 continue
+            excuse = _not_a_wedge(name, spec)
+            if excuse:
+                fail_count[name] = 0
+                _obs(_record_probe, name, spec, False)
+                _log(f"[supervisor] {name} on port {spec['port']} {excuse}: not counted toward restart"
+                     + _probe_detail(spec))
+                continue
             fail_count[name] += 1
             _obs(_record_probe, name, spec, False)
             # J-1688 (F-2280): the old text, unchanged, then the probe's budget / measured elapsed / exception class.
@@ -1222,6 +1327,7 @@ def sweep(fail_count: dict[str, int]) -> list[str]:
                 restart(name)
                 fail_count[name] = 0
                 _starved_skips[name] = 0
+                _clear_excuses(name)
                 restarted.append(name)
     _obs(_stats.maybe_emit_summary)
     _obs(_du_uptime_sample)   # J-4477: hourly uptime/RSS/period row -> data/logs/du_uptime_samples.jsonl

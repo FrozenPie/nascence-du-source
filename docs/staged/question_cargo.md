@@ -32,7 +32,6 @@ phase: Follow Line live (FOLLOW_LINE=live in core/follow_line.py) and closure wr
 verified: 2026-12-15
 evidence_read: 2026-12-13
 next: Flip FOLLOW_LINE to shadow at the next planned restart (FQ-01 Q11, restart_flip_queue_2026-12-07); J-5595 reads the grounds shadow (not before 12-16); J-5132 holds the unanswered review questions for the founder
-open_decisions: D-1561
 cluster: 7
 ```
 

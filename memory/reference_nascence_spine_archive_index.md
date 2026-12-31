@@ -200,3 +200,21 @@ Pointers moved verbatim from the "current spine" section of MEMORY.md on 2026-11
 - [★★ 12-12 wrap: Travis's body slices A-C merged, flag in launcher (restart owed), gists D unmerged](project_nascence_session_handoff_20261211_205045_job-run-travis-body-map-gists.md) — plan travis_in_the_world; next merge D on founder go.
 - [★★ 12-12 plan review oldest first: 1-12 of 139 checked, resume row 13](project_nascence_session_handoff_20261212_004748_plan-review-oldest-first-1-12.md) — checklist docs/reviews/plan_review_checklist_2026-12-12.md.
 - [★★ 12-12 plan review 13-16 + gates count across ALL boots](project_nascence_session_handoff_20261212_025500_plan-review-13-16-gate-reanchor-du-up-needs.md) — never use --since-boot (Du booted 438x); `job_queue.py set-gate`; row 17 merge ruling pending.
+
+## Moved from MEMORY.md on 2026-12-25 (index size)
+- [★★ Prompt seat routing plan (11-19)](project_nascence_prompt_seat_routing.md) — per-prompt model seats, D-0872..D-0876; nothing built; benchmark F-5117/F-5118.
+- [★★ Prompt manager plan + P0 built (11-14)](project_nascence_prompt_manager.md) — provenance first, pools last; `core/phrasing.py` pools already exist (F-4664).
+- [★★ Prompt writer LLM plan staged (11-22)](project_nascence_prompt_writer_llm.md) — offline test arms, writer x reader matrix, Prong C of the MoE benchmark; D-1012 open; runtime half still on hold; nothing built.
+- [★★★ 12-12 founder sheet: 76 items decided by Claude (delegated), 3 job-run waves, flips applied for next restart](project_nascence_session_handoff_20261211_235237_founder-sheet-delegated-decisions-job-run-waves.md) — next: watched restart J-5977; then Du-down window for 99 lab jobs.
+- [★★★ 12-12 all 139 plans reviewed; 28-139 by Claude, await Travis on the overnight report](project_nascence_session_handoff_20261212_083324_plan-review-complete-overnight.md) — docs/reviews/overnight_plan_review_2026-12-12.md.
+- [★ Cat mind shadow (12-18)](project_nascence_cat_mind_shadow.md) — small model picks beside the cat's rules, log only; adopt only if better.
+- [★ Item recall plan (12-18)](project_nascence_item_recall.md) — world no longer names where items are (31a69ff0); recall by own deeds staged, nothing built.
+- [★★ 12-18 GPT world/Smoke-Root reports + sound ear tests](project_nascence_session_handoff_20261218_065905_world-report-sound-ear.md) — CLAP names sounds, none judges quality; sound_likeness paused.
+- [★★ 12-19 GPT RDoC review mapped to code; prospective memory researched + measured](project_nascence_session_handoff_20261218_230423_gpt-rdoc-depth-map-prospective-memory.md) — research frame for goal/memory/knowledge types; nothing built; next area is Travis's call.
+- [★★ BossyBoots errand hand built, not running (12-18)](project_nascence_session_handoff_20261218_093802_bossyboots-hand-built.md) — needs app release, tablet sync, pair, restart.
+- [★★★ 12-19 deed vote + walk line live at next start](project_nascence_session_handoff_20261218_223219_overnight-run-deed-vote-walk-line.md) — c976d0c7; read deed_vote log after restart; noticing/events staged.
+- [★★★ 12-19 GPT motivation reviews audited; two plans retired; self_direction_program index](project_nascence_session_handoff_20261219_012956_motivation-audit-plans-retired-self-direction.md) — needs and goals unconnected (F-7600); D-1608 evidence is followed; calls left with Travis.
+- [Self-direction is the master plan (12-20)](project_nascence_session_handoff_20261219_200909_self-direction-index-have-want-how.md) — motor_system sits under it; not moved elsewhere.
+- [★ 12-20 motor system research handoff](project_nascence_session_handoff_20261219_201050_motor-system-research.md) — review done, moving under a master plan.
+- [★★ 12-20 job run + garden water + motor system wrap](project_nascence_session_handoff_20261219_201140_job-run-garden-water-motor-system.md) — 3 calls open for Travis.
+- [★★★ Married master plans + plan matrix (12-20)](project_nascence_session_handoff_20261219_213415_married-master-plans-matrix-side-loop.md) — by idea and by psychology; next: correct psychology expectations.

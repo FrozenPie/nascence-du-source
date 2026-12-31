@@ -9,6 +9,7 @@ from core.node_base import NodeBase
 from core.schema import CognitiveState, ConsolidationOutput
 from core.memory.store import store_fragment
 from core.model_client import _num_ctx_for
+from nodes import consolidation_judge_revised
 
 _log = logging.getLogger("nascence.node.consolidation")
 
@@ -356,6 +357,8 @@ class ConsolidationNode(NodeBase):
             self._batch_corrected = False
 
     async def run(self, state: CognitiveState) -> bool:
+        # J-6592: collect which hub answered the mint call, only while the revised judge is on (else no `served` kwarg).
+        self._served_sink = {} if consolidation_judge_revised.enabled() else None
         if CONSOLIDATE_BY_SIZE_ON:
             return await self._run_by_size(state)
         # ACCUMULATE-UNTIL-BATCH (2026-06-21): only distil when a real batch (CONSOLIDATE_MIN_CYCLES+) has
@@ -469,6 +472,9 @@ class ConsolidationNode(NodeBase):
                     t.add_done_callback(_judge_tasks.discard)
                 except Exception:
                     pass      # no running loop / any error: fail open and quiet
+            # J-6592 / D-1667: the revised ask beside it, record-only, OFF unless its env flag is set.
+            consolidation_judge_revised.schedule(wisdom, _judge_source_block(taken_cycles), taken_cycles, minted_id,
+                                                 taken_ids, getattr(self, "_served_sink", None), _judge_tasks)
 
         state.last_consolidation = time.time()
         n_cycles = len(taken_cycles)   # J-2828: the code's own count, not a model-reported "memories_processed"

@@ -27,14 +27,15 @@ J-2159 (closed → J-2161, arm 4 shadow, ready) · J-2162 (arm 6 shadow, ready) 
 ```plan-state
 stage: partial
 phase: LIVE: arm 2 recall wager (RECALL_CONFIDENCE_WAGER True), arm 3 closure writes for line+lookup arms (CLOSURE_WRITE_LIVE True), arm 5 theme dose (SELF_THEME_DOSE=1). SHADOW: arm 4 doubt seed (back off per D-0613), pursuit/commitment closes, arm 6 (WEAKNESS_PRIOR=0.0), wager curiosity (off), REAL_OUTCOME off (D-1262). Arm 1 dropped (D-0434)
-verified: 2026-12-09
+verified: 2026-12-24
 evidence_read: 2026-12-08
 gate: data/weakness_prior_shadow.jsonl >= 60 book rows (J-2189)
 next: J-5448 hand read of wager-curiosity questions runnable now; J-2189 gated (7/60 book rows); J-5569 gated on live hours. J-4187 and J-5447 done: memcheck_store does not test correctness (F-6578), so the wager's measured side stays constant until a new outcome source is ruled
 cluster: 6
 ```
 
-## Current State — verified 2026-12-09
+## Current State — verified 2026-12-24
+- **2026-12-24** (F-7643): J-4091 read (F-7643): recall wager shadow has 118 scorable rows of 729, all scored 1.0; memcheck proxy degenerate, REAL_OUTCOME stays off (D-1262). Gate passed but variety condition not met.
 
 - **2026-12-09**: J-5532: memcheck_store cannot score wrong in practice (word-ever-seen test over 164k words). D-1262 defeater met; recommend option b, retire this outcome source. Switch stays off.
 - **2026-12-08** (F-6671): J-5448 (F-6671): hand read 20 of 84 would-be wager-curiosity questions: 0/20 grammatical, 13/20 clipped at 100 chars, 4/20 a pause notice, all assert a disagreement taken from the grade. FAIL_GAP stays 0.40: at 0.30 every wager qualifies (measured side constant 0.5). WAGER_CURIOSITY stays off (D-1266).

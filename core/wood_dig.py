@@ -32,7 +32,7 @@ logger = logging.getLogger("nascence.wood_dig")
 SITES = ("stone", "bark", "stream")
 
 # Rows (life_wood_cast.py keys) that are North-Island-only per the list; never turned up on the South Island.
-NORTH_ONLY = frozenset({"giraffe_weevil", "emperor_gum_moth", "common_katydid", "tunnelweb_spider", "freshwater_limpet", "hochstetters_frog",
+NORTH_ONLY = frozenset({"giraffe_weevil", "emperor_gum_moth", "common_katydid", "freshwater_limpet", "hochstetters_frog",
                         "whitehead", "indian_myna", "eastern_rosella", "spotted_dove", "barn_owl"})
 
 # site -> {row key: chance per turn when the row is present, scaled by its activity}. Rarer or deeper = lower. Keys not registered (flag

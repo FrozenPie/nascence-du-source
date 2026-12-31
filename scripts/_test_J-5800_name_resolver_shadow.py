@@ -3,7 +3,7 @@ import json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from core import flow_switch, name_resolver_shadow as n  # import core BEFORE lab_env
-assert "wt_J-5800" in n.__file__, n.__file__
+assert Path(n.__file__).resolve().is_relative_to(Path(__file__).resolve().parent.parent), n.__file__
 tmp = Path(tempfile.mkdtemp())
 n._LEDGER = tmp / "l.jsonl"; n._CAT_STATE = tmp / "c.json"; n._LOG = tmp / "log.jsonl"
 n._LEDGER.write_text("\n".join(json.dumps(r) for r in [

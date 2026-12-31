@@ -13,6 +13,7 @@ next: J-4457 re-warm shadow read; J-4598 gist judge arm waits (D-0985); J-5742 s
 
 
 ## Current State (2026-11-19)
+- **2026-12-27** (J-6450): BM25 re-rank replay, 977 fresh cycles, `docs/lab/bm25_rerank_J-6450_2026-12-27.md`. BM25 improves the logged relevance order (echo-free AUC +0.082) but adds no more on shown rows than on never-shown ones, so resemblance to the query is not excluded. No served trial proposed; nothing changed live.
 - **2026-12-09** (F-6789): J-4598 judge arm run (F-6789): verifier fails the bar (recall 75%, false reject 23%); pause stays; blind sample of 60 not drawn.
 
 - **2026-12-08** (F-6683): J-5697 read both shadow logs (F-6683). B1s bandwidth arm: 5 of about 25 human turns since 11-22, narrowing only, and no change to any discrete reply-prompt output on those 5. AST_CONTROL stays False; no flip opened. S1: 6 rows, too thin; re-read is J-5742 (gate: 30 rows).

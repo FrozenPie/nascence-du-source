@@ -11,9 +11,9 @@
 ```plan-state
 stage: live
 phase: Six-module pathway LIVE; refusal-kind docking (D-0804) and served-id logs built; reply-discharge shadow on, D-1162 fix committed (J-5353, 77abe413)
-verified: 2026-12-08
-evidence_read: 2026-10-03
-next: J-5692 reads reply_discharge_shadow at 15 non-stale rows (D-1162; about 4 on 12-08). J-2577's 40-row gate is superseded.
+verified: 2026-12-26
+evidence_read: 2026-12-24
+next: J-6444: second read of reply_discharge_shadow at 30 non-stale rows with blind correction labels.
 cluster: 5
 ```
 
@@ -55,7 +55,10 @@ Core Engine Register") with the descriptions above, confirmed by direct grep 202
 System_Overview.html doc itself was never the missing piece; it already knew these files existed.
 What was missing was `docs/plans/` / ROADMAP coverage, which this doc now provides.
 
-## Current State — verified 2026-11-30
+## Current State — verified 2026-12-26
+
+- **2026-12-26** (F-7962): J-6655 (2026-12-26, F-7962): the reply_discharge cue label is blind to corrections (0 of 6; no verdict cue anywhere in them; a negation+shared-word rule also fails, 4 true / 5 false in sample). Proposed label: offline, blind, by a reader outside Du's models at read time (scripts/reply_discharge_label_sheet.py, branch jobrun/J-6655, which also keeps reply and next_turn whole). No judge call per turn, nothing wired. Not verified: the new label itself (the hand labels are one Claude read, so agreement needs the two-reader read, J-6687).
+- **2026-12-24** (F-7658): J-5692 (2026-12-24): reply_discharge shadow first read at 15 non-stale rows. p_correction variance 0.0102 but near two-valued with the epistemic grade; 0 corrections in 24 rows so AUC is undefined; brier3 0.391 vs base 0.320. No cost wired, no founder decision. The correction/land labels look weak (F-7660, inferred). J-6444 re-reads at 30 rows with blind hand labels. J-2577 already done as superseded.
 
 - **2026-11-30**: J-5263: reply_discharge 40-row gate unreachable (F-6178, about 4 months at 2 human turns/day); gate change asked in D-1162.
 - **2026-11-23**: 2026-11-23: restart check done. data/logs/reply_discharge_shadow.jsonl now exists (written 2026-11-22 09:44, pred_ts to resolve gap 16 h so the one row is stale=True). 1 of the 40 rows J-2577 needs; Du has been shut down since 2026-11-22 18:34, so the read is waiting on live time, not on code.

@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT))
 import core  # noqa: E402  -- import core BEFORE anything else, then prove which tree it resolved to
 assert Path(core.__file__).resolve().is_relative_to(ROOT), (core.__file__, ROOT)
 from core import model_client as mc  # noqa: E402
+mc._HOT_SELF_CHECKED = True   # J-6586: no self-check of the live hot lane (:11433) from a test
+os.environ["NASCENCE_HOT_LLAMA"] = "0"   # the fake session below answers ollama-shaped
 from core import telemetry as tel    # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="j1840_"))

@@ -6,8 +6,8 @@
 ```plan-state
 stage: partial
 phase: Phase 1 first slice live since the post-12-01 boot (ask history, back-off, feed cap, memo-only in the launcher); first-ask built but off (J-5567); Phase 0 probes and Q2-Q4 open
-verified: 2026-12-14
-next: J-5687 flips NASCENCE_DEEPMEM_FIRST_ASK; J-5376 reads the repeat rate at 168 live hours (34 so far); Phase 0 probes and Q3/Q4 wait on the founder (section 7)
+verified: 2026-12-26
+next: J-6546 reads data/deepmem_front_feed.jsonl after the next restart, then Travis rules the NASCENCE_DEEPMEM_FRONT_ONCE flip (launcher line 390); J-5687 flips NASCENCE_DEEPMEM_FIRST_ASK; J-5376 reads the repeat rate at 168 live hours; Phase 0 probes and Q3/Q4 wait on the founder (section 7)
 ```
 
 **Update 2026-12-01 (same day).** Q1 ruled yes (D-1188, travis). Finding while building: the answers were never lost. Every ok answer is on disk in `data/deep_memory_log.jsonl`; nothing read them back. And three fixes already existed in `core/scholar.py` but were never switched on: the retry back-off (J-4569, 11-21), the hourly feed cap (D-1075 ruled 11-26, J-5062), and memoise-only (D-0893 ruled 11-20, J-4504; NOT switched on here, see below). Built now: `nodes/idle_thought/seed_part_ask_history.py` reads the log back (no new store), says "I have been here before" in first person with the count, ages and any different earlier answer whole; env flags `NASCENCE_ASK_HISTORY`, `NASCENCE_DEEPMEM_BACKOFF` (new env route in scholar.py) and `NASCENCE_DEEPMEM_FEED_CAP` set in `Nascence_Control_Panel.ps1`. Test: `scripts/_test_d1188_ask_history.py` (16 pass). Not done: the follow-up-question generator (Q2 option a needs a new model call); settling a question that has been asked N times (the existing `NASCENCE_LINGER_SKIP_CYCLED` flag does part of this and is still off); memoise-only (D-0893) conflicts with "build on the last ask" if it stops fresh answers for new questions, so it stays a founder call.
@@ -90,7 +90,12 @@ The founder's instinct is the only route to a model whose own weights learn. Hon
 - If P2 shows he does recall taught facts after 7 days, the "he does not learn" premise weakens and Phase 3 stays parked.
 - If Phase 1 lowers repeats but the thoughts get thinner or more templated, stop and bring it to the founder as a design question.
 
-## Current State — verified 2026-12-14
+## Current State — verified 2026-12-26
+
+- **2026-12-26**: J-6677 built (looked-up rows bypass the reading boilerplate filter, drops logged whole, D-1717) and J-6688 built (launcher switches the stored epoch sampler to stratified, D-1692), both on branch jobrun/J-6677, not yet seen live. J-6546 gated on 500 front-feed rows; the file is still absent.
+- **2026-12-25** (F-7784): Section 4 step 3(b), "let the front of the curiosity list move on", is built and OFF (J-6542, D-1650, F-7784; commit d94874de on jobrun/J-6542). Helper nodes/idle_thought/attempt_deep_memory_question.py picks the question for the idle deep-memory feed; one line in _think. Record only, on at the next restart: data/deepmem_front_feed.jsonl, one row per feed tick (front question, feeds this stay, other unfed questions, what the switch would take). Switch NASCENCE_DEEPMEM_FRONT_ONCE, default off: a front question fed once gives way to another unfed question in the list, then to nothing. Travis holds the flip: Nascence_Control_Panel.ps1 line 390 is a commented line. J-6546 reads the record first (D-1650 defeater: a second unfed question on under a third of ticks means use the feed-cap dial instead).
+
+- **2026-12-24** (F-7670): J-6043 (2026-12-24): KEYWORD_SHADOW read, F-7670. No keyword channel flip; live shadow to be unset (J-6449); BM25 as re-rank over vector candidates stays open (J-6450). D-1258 hold on the follow-up ask is untouched.
 - **2026-12-14** (F-7183): J-5861: Judge2 :11440 re-read done. Failed share 2.2% since 12-09 19:33 NZ with compose_line 0, consistent with F-6720 (attribution inferred: load and seats also changed). Most remaining failures were two long-prompt callers whose waits have since been raised (F-7183). The 12-08 hub outage was the F-6745 duplicate --lazy, fixed (F-7184). No code change, no new job.
 
 - **2026-12-12** (F-7021): J-6045 built (44b0a6f3, unmerged): ingress-filter drops and lane2 broke_guard demotions are now recorded, so the D-1255/D-1256 defeaters can be read after a restart.

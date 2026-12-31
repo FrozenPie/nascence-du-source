@@ -15,7 +15,7 @@ assert s["window_after"] == {"asked": 2, "repeats": 1, "share": 0.5}, s
 assert rd.summarise(wonders, [])["reask"] == "no re-ask rows yet"
 
 # end to end with the flag on, a stubbed hub and a temp log: the task survives a gc and writes one row
-w.WONDER_REASK = False  # shipped ON since 2026-12-10 (J-5292); restored below
+w.WONDER_REASK = False  # shipped OFF since 2026-12-25 (J-6451); set True below for the stubbed run only
 tmp = Path(tempfile.mkdtemp(prefix="J-5292_"))
 w._LOG = tmp / "reask.jsonl"
 l2._LOG_WONDER = tmp / "would_ask.jsonl"

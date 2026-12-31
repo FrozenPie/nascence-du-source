@@ -198,7 +198,7 @@ with isolate(also=[(scn, ["_STATE_FILE", "_LIGHT_FILE"])], db="empty") as lab:
     finally: os.replace = real_replace
     dt = time.perf_counter() - t0
     check("replace blocked for good: previous file intact, no .tmp, light sidecar untouched, logged, bounded wait (< 5 s)",
-          STATE.read_bytes() == before and not list(lab.glob("*.tmp")) and sha(LIGHT) == lb
+          STATE.read_bytes() == before and not [p for p in lab.glob("*.tmp") if not p.name.endswith(".prev.tmp")] and sha(LIGHT) == lb   # F-5638: a blocked .prev link is cleared by the next save
           and any("state save failed" in r.getMessage() for r in CAP.loud()) and dt < 5.0, f"{dt:.2f}s")
     node._save_state()
     clear_tmp(); mutate(node)

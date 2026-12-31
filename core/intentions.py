@@ -26,6 +26,8 @@ import re
 import time
 from pathlib import Path
 
+from core import profile
+
 _DATA = Path(__file__).parent.parent / "data"
 _F = _DATA / "intentions.json"
 _LOG = _DATA / "intentions_log.jsonl"
@@ -44,17 +46,20 @@ def _load() -> dict:
 
 
 def _save(d: dict) -> None:
+    # J-6390: only live Du (profile.mark_live()) writes the default data/ files; a test or lab is refused and logged.
     try:
-        _DATA.mkdir(parents=True, exist_ok=True)
-        _F.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        path = profile.guard_path(_F)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     except Exception:
         pass
 
 
 def _log(rec: dict) -> None:
     try:
-        _DATA.mkdir(parents=True, exist_ok=True)
-        with open(_LOG, "a", encoding="utf-8") as f:
+        path = profile.guard_path(_LOG)   # J-6390: same fence as _save()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
     except Exception:
         pass
@@ -86,6 +91,30 @@ def stage(family: str, obj: str, thought: str, reason: str, location: str = "", 
         pass
 
 
+def stamp_thread(willed: str, fragment_id: str = "", pursuit_id: str = "", pursuit_event: str = "") -> int:
+    """J-6795, record only: the open wants staged under exactly the words `willed` get the id of that tick's stored
+    thought and of the pursuit it was counted into. A row already stamped keeps its first ids. Returns rows stamped."""
+    try:
+        if not willed or not (fragment_id or pursuit_id):
+            return 0
+        d = _load(); keys = []
+        for it in d["open"]:
+            if it.get("thought") != willed or it.get("thread_fragment_id") or it.get("thread_pursuit_id"):
+                continue
+            it["thread_fragment_id"] = fragment_id
+            it["thread_pursuit_id"] = pursuit_id
+            it["thread_pursuit_event"] = pursuit_event
+            keys.append(it["key"])
+        if keys:
+            _save(d)
+            for k in keys:
+                _log({"event": "thread", "key": k, "fragment_id": fragment_id, "pursuit_id": pursuit_id,
+                      "pursuit_event": pursuit_event})
+        return len(keys)
+    except Exception:
+        return 0
+
+
 def _note_cap_drop(open_rows: list, now: float) -> None:
     """Factory flow C-055 (switch `deed_record`, default off): the open list keeps 12. Until now a row that fell off
     the front left no trace anywhere. This writes one `cap_dropped` log row per row about to fall off. It changes
@@ -111,6 +140,7 @@ def resolve_from_latch(family: str, obj: str = "") -> bool:
         from core import flow_switch
         if not flow_switch.on("deed_once"):
             return False
+        from core import result_row as _rr; _rr.note_resolving(family, obj)   # J-6751: record only, never raises; before resolve
         return resolve(family, obj)
     except Exception:
         return False
@@ -157,9 +187,20 @@ def _lapse(d: dict) -> None:
     for it in d["open"]:
         if now - float(it.get("renewed_ts", it["ts"])) > LAPSE_S:
             it["lapsed_ts"] = now; d["lapsed"].append(it); d["lapsed"] = d["lapsed"][-100:]; _log({"event": "lapsed", "key": it["key"]})
+            _note_lapse_shadow(it)   # J-6605: record only, which open pursuit this want belonged to
         else:
             keep.append(it)
     d["open"] = keep
+
+
+def _note_lapse_shadow(it: dict) -> None:
+    """J-6605 (OFF switch `lapsed_want_shadow_off`, ships on): hand the lapsed want to core/intention_goal_shadow.py,
+    which writes one row to data/intention_goal_shadow.jsonl on its own thread. Nothing reads it. Never raises."""
+    try:
+        from core import intention_goal_shadow
+        intention_goal_shadow.note_lapse(it)
+    except Exception:
+        pass
 
 
 def _why(reason: str) -> str:

@@ -243,6 +243,11 @@ def fired(hand: str, answer: str = "", cycle_id: str = "") -> None:
         self_ask.after_hand(hand, answer, cycle_id)
     except Exception:
         pass
+    try:   # J-6659 / D-1683: shadow belief ledger, what this answer let him perceive (flag NASCENCE_BELIEF_LEDGER)
+        from core import belief_feed
+        belief_feed.after_hand(hand, answer)
+    except Exception:
+        pass
 
 
 def decided(family: str, decision: str, cycle_id: str = "", obj: str = "", reason: str = "", clause: str = "") -> None:

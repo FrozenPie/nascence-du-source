@@ -10,6 +10,7 @@ Record only.
 _WHOLE = (("_scene", "room_scene"), ("_pline", "presence"), ("_zh", "zone_h"), ("_fpl", "felt_preamble"),
           ("_an", "arrival_note"), ("_ah_txt", "ask_history"), ("_trail", "wandering_trail"),
           ("_lline", "listening"), ("_sline", "sound"), ("_fline", "sound_felt"), ("_tline", "thermal"),
+          ("_wline", "touch"),
           ("_lgt", "light"), ("_sml", "smell"), ("_tex", "moment_texture"), ("_kn", "learned"),
           ("_sm", "evolved_meaning"), ("_od", "opener_diversity"), ("_ab", "ask_back"), ("_ni", "noted_insight"),
           ("_ts", "travis_said"), ("_om", "own_musing"), ("_cv", "conversation"), ("_cc", "climate_cup"))

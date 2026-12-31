@@ -271,6 +271,17 @@ def _llm_user_prompt(human: str, reply: str, claims: list) -> str:
             f"Numbered claims the human made:{nl}{lines}{nl}{nl}Label every claim.")
 
 
+def llm_claims(human: str) -> list:
+    """J-6445 (F-7662): the claims the llm_v1 model reads, built from Travis's WHOLE turn, each one whole. build_row
+    cuts the turn at MAX_TEXT and each stored claim at 300 chars for the lexical ledger; text a model reads is never cut.
+    A claim keeps the lexical row's id (c1, c2, ...) when it is that row's claim, whole or completed past the cut;
+    a claim the lexical row never saw (it lies past MAX_TEXT) gets w<n>. Pure."""
+    whole = _split(str(human or ""))[0]
+    lex = _split(str(human or "")[:MAX_TEXT])[0]
+    return [{"id": (f"c{i + 1}" if i < len(lex) and s.startswith(lex[i]) else f"w{i + 1}"), "by": "travis", "text": s}
+            for i, s in enumerate(whole)]
+
+
 def _llm_rate_ok(now: float) -> bool:
     """Rate + single-flight gate. Returns True and takes the slot, or False. Pure bookkeeping."""
     with _llm_lock:
@@ -285,29 +296,36 @@ def _llm_rate_ok(now: float) -> bool:
         return True
 
 
-def build_llm_row(row: dict, data: dict, *, latency_ms: int = 0) -> dict:
-    """Join the model's labels onto the lexical row's Travis claims. Unknown ids/statuses are dropped (never invented)."""
+def build_llm_row(row: dict, data: dict, *, latency_ms: int = 0, claims: list | None = None) -> dict:
+    """Join the model's labels onto the lexical row's Travis claims. Unknown ids/statuses are dropped (never invented).
+    `claims` (J-6445) are the whole claims the model was shown (llm_claims); None = the lexical row's own claims.
+    A w<n> claim has no lexical status; a lexical claim the model was not shown is kept with sent=False."""
     got = {}
     for x in (data or {}).get("claims") or []:
         if isinstance(x, dict) and x.get("status") in LLM_STATUSES:
             got[str(x.get("id"))] = x
+    lex = {c["id"]: c for c in row["claims"] if c["by"] == "travis"}
+    shown = list(lex.values()) if claims is None else claims
     out = []
-    for c in row["claims"]:
-        if c["by"] != "travis":
-            continue
+    for c in shown:
         x = got.get(c["id"])
-        out.append({"id": c["id"], "text": c["text"], "lexical_status": c["status"],
+        out.append({"id": c["id"], "text": c["text"], "lexical_status": (lex.get(c["id"]) or {}).get("status"),
                     "llm_status": x["status"] if x else None, "why": str(x.get("why", "")) if x else ""})
+    seen = {c["id"] for c in shown}
+    for cid, c in lex.items():
+        if cid not in seen:
+            out.append({"id": cid, "text": c["text"], "lexical_status": c["status"], "llm_status": None, "why": "",
+                        "sent": False})
     return {"ts": row["ts"], "row_id": row["row_id"], "cycle_id": row["cycle_id"], "origin": "common_ground_shadow",
             "method": LLM_METHOD, "witness_only": True, "claims": out, "latency_ms": int(latency_ms),
-            "agree_with_lexical": sum(1 for c in out if c["llm_status"] == c["lexical_status"]),
+            "agree_with_lexical": sum(1 for c in out if c["llm_status"] and c["llm_status"] == c["lexical_status"]),
             "labelled": sum(1 for c in out if c["llm_status"])}
 
 
 def _llm_extract(row: dict, human: str, reply: str) -> None:
     """Background worker: one model call, one append to LLM_LEDGER. Fail-open; always frees the slot."""
     try:
-        claims = [c for c in row["claims"] if c["by"] == "travis"]
+        claims = llm_claims(human)   # J-6445: from the whole turn, each claim whole (not the row's 300-char texts)
         if not claims:
             return
         import asyncio
@@ -316,7 +334,8 @@ def _llm_extract(row: dict, human: str, reply: str) -> None:
         t0 = time.monotonic()
         data = asyncio.run(call_node_json(LLM_URLS, LLM_SYSTEM, _llm_user_prompt(human, reply, claims),
                                           max_tokens=LLM_MAX_TOKENS, temperature=0.0, timeout=LLM_TIMEOUT_S, retries=0))
-        shadow_log.append(LLM_LEDGER, build_llm_row(row, data, latency_ms=int((time.monotonic() - t0) * 1000)))
+        shadow_log.append(LLM_LEDGER, build_llm_row(row, data, latency_ms=int((time.monotonic() - t0) * 1000),
+                                                    claims=claims))
     except Exception as exc:   # noqa: BLE001 -- fail-open
         logger.warning("[common_ground] llm extractor FAILED, no row written (fail-open): %r", exc)
     finally:

@@ -5,9 +5,9 @@
 ```plan-state
 stage: shipped
 phase: Shipped: D-0913 approved the draft; hints for levels 10-17 live in core/math_drill.py with HINT_AUTHORED_MAX_LEVEL = 17 (J-4630, commit c6fcbd68); J-4521 closed
-verified: 2026-12-08
+verified: 2026-12-26
 gate: data/math_drill_log.jsonl: first wrong answer at level 10 or above
-next: Closed 2026-12-08 (founder). Check jobs still open: J-5148.
+next: Nothing open; J-5148 closed on the offline check.
 ```
 
 
@@ -93,3 +93,7 @@ Method (equation form): open the bracket by multiplying EVERY term inside by the
 2. Tone and wording are mine, matched to the levels 3-9 text. Rewrite freely.
 3. Level 15 uses the cancel-then-multiply route, not the factorial formula. Level 15 problems reach C(14, 6) = 3003 and the product 14 × 13 × 12 × 11 × 10 × 9 = 2162160 is large for him to hold, so cancelling matters. Say if you want a different route taught.
 4. D-0583 reasoning stands: nothing is wired until you approve. The decide entry opened for this draft is for that approval.
+
+## Current State — verified 2026-12-26
+
+- **2026-12-26**: J-5148 (2026-12-26): offline check, method_hint() returns the authored text for levels 10-17. The live wrong-answer proof never happened: 149 of 149 correct at levels 10-13. Plan is already in docs/completed.

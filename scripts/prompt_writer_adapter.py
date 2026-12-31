@@ -14,12 +14,16 @@ What it adds on top of scripts/prompt_writer_lab.py (Phase 0, stub-only)
     one-part ablation, selector only (model selector and the embedding baseline), writer x reader matrix.
   - the fidelity checker on every written prompt (D-1012 defeater: over 10 percent drops the writer arms).
   - a blind, order-randomised pairwise judge from a THIRD family; an unparseable verdict is a tie, never a win.
+  - resume: every successful call is appended to a journal; a stopped run started again with the same --journal replays
+    those calls and only pays for the rest (failed calls are not journaled, so they are tried again).
+  - degenerate arms are not run: a one-part fixture has no ablation or selector arm, and the selector picks fewer parts
+    than the fixture has (both are listed in `skipped_arms` / `picked_k`).
   - between-sample variance beside every win-rate, wall seconds and tokens per proposal, failed calls counted and
     excluded (never scored as a loss).
 
 Usage (real run only by the later lab job, Du stopped)
   python scripts/prompt_writer_adapter.py status
-  python scripts/prompt_writer_adapter.py run --models models.json --confirm-du-down [--cpu-spare-port] [--n 5] [--out PATH]
+  python scripts/prompt_writer_adapter.py run --models models.json --confirm-du-down [--cpu-spare-port] [--n 5] [--out PATH] [--journal PATH]
   models.json: [{"family": "qwen", "model": "qwen3.5:9b", "base_url": "http://127.0.0.1:11455", "backend": "ollama"}, ...]
 """
 from __future__ import annotations
@@ -74,6 +78,39 @@ def assert_adapter_permitted(specs: list[dict], confirmed_du_down: bool, cpu_spa
                 raise SystemExit(f"BLOCKED: {url} is in Du's port range (:11433..:11442); use a spare port.")
     for s in specs:
         suite.assert_execution_permitted(confirmed_du_down, cpu_spare_port, s["base_url"])
+
+
+# ---------------------------------------------------------------- resume
+class JournaledCaller:
+    """Wraps a caller. The n samples of one input are separate calls, so the key carries the occurrence number."""
+
+    def __init__(self, path: Path, caller=None):
+        self.path, self.caller = Path(path), caller or suite.call_endpoint
+        self.seen: dict[str, int] = {}
+        self.done: dict[str, dict] = {}
+        self.replayed = 0
+        if self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").split("\n"):
+                try:
+                    row = json.loads(line)
+                    self.done[row["key"]] = row["result"]
+                except Exception:   # a line half-written when the run stopped: that call is simply made again
+                    continue
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+    def __call__(self, base_url, model, backend, system, user, **kw):
+        # base_url is not part of the key: a resumed run may serve the same model on another spare port.
+        h = hashlib.sha1(json.dumps([model, backend, system, user, kw], sort_keys=True).encode("utf-8")).hexdigest()
+        self.seen[h] = self.seen.get(h, 0) + 1
+        key = f"{h}:{self.seen[h]}"
+        if key in self.done:
+            self.replayed += 1
+            return self.done[key]
+        r = self.caller(base_url, model, backend, system, user, **kw)
+        if r.get("ok"):
+            with self.path.open("a", encoding="utf-8") as f:
+                f.write("\n" + json.dumps({"key": key, "result": r}) + "\n")
+        return r
 
 
 # ---------------------------------------------------------------- model wrapper
@@ -176,6 +213,8 @@ def control_for(fx: dict, reader: AdapterModel, cache: dict) -> tuple[str | None
 def ablation_rows(fx: dict, parts: list[str], reader: AdapterModel) -> list[dict]:
     rows = []
     sysp = fx.get("system_prompt") or ""
+    if len(parts) < 2:      # dropping the only part would read an empty prompt
+        return rows
     for i in range(len(parts)):
         kept = parts[:i] + parts[i + 1:]
         out = reader.read("\n\n".join(kept), sysp)
@@ -187,10 +226,13 @@ def ablation_rows(fx: dict, parts: list[str], reader: AdapterModel) -> list[dict
 def selector_rows(fx: dict, parts: list[str], selector: AdapterModel, reader: AdapterModel, n: int) -> list[dict]:
     task = lab.TASK_SPECS.get(fx["prompt_id"], "")
     sysp = fx.get("system_prompt") or ""
-    rel = sorted(sorted(range(len(parts)), key=lambda i: -lab.cosine(lab._hvec(task), lab._hvec(parts[i])))[:lab.SELECT_K])
     rows = []
+    k = min(lab.SELECT_K, len(parts) - 1)   # picking every part would only re-run the control
+    if k < 1:
+        return rows
+    rel = sorted(sorted(range(len(parts)), key=lambda i: -lab.cosine(lab._hvec(task), lab._hvec(parts[i])))[:k])
     for s in range(n):
-        picks = {"selector_model": selector.select(task, parts, lab.SELECT_K), "selector_embed": rel}
+        picks = {"selector_model": selector.select(task, parts, k), "selector_embed": rel}
         for arm, idx in picks.items():
             if not idx:
                 rows.append({"arm": arm, "selector": selector.family, "reader": reader.family, "fixture": fx["fixture_id"],
@@ -198,7 +240,7 @@ def selector_rows(fx: dict, parts: list[str], selector: AdapterModel, reader: Ad
                 continue
             out = reader.read("\n\n".join(parts[i] for i in idx), sysp)  # parts passed whole, text unchanged
             rows.append({"arm": arm, "selector": selector.family, "reader": reader.family, "fixture": fx["fixture_id"],
-                         "sample": s, "picked": idx, "n_parts_text_changed": 0, "call_failed": out is None, "output": out})
+                         "sample": s, "picked": idx, "picked_k": k, "n_parts_text_changed": 0, "call_failed": out is None, "output": out})
     return rows
 
 
@@ -269,6 +311,8 @@ def run_prong_c(specs: list[dict], fixtures: list[dict], samples: dict, *, n: in
            "models": [m.family for m in models], "fixtures": [f["fixture_id"] for f in fx_list],
            "missing_targets": [p for p in TARGETS if p not in {f["prompt_id"] for f in fx_list}],
            "control": lab.control_scores([f for f in fx_list if f.get("baseline_output") is not None]), "ablation": [], "selector": [], "matrix": [], "skipped_cells": []}
+    res["skipped_arms"] = [{"fixture": f["fixture_id"], "arms": ["ablation", "selector"], "why": "fewer than 2 parts"}
+                           for f in fx_list if len(lab.fixture_parts(f, samples)) < 2]
     for m in models:
         for fx in fx_list:
             res["ablation"] += ablation_rows(fx, lab.fixture_parts(fx, samples), m)
@@ -296,6 +340,7 @@ def main() -> None:
     r.add_argument("--cpu-spare-port", action="store_true")
     r.add_argument("--n", type=int, default=lab.DEFAULT_N)
     r.add_argument("--out")
+    r.add_argument("--journal", help="resume file; default: one per set of models and n under data/lab/prompt_writer")
     a = ap.parse_args()
     if a.cmd == "status":
         print(json.dumps({"targets": TARGETS, "meta_prompt_hash": lab.META_PROMPT_HASH, "selector_hash": SELECTOR_HASH,
@@ -303,8 +348,11 @@ def main() -> None:
         return
     specs = json.loads(Path(a.models).read_text(encoding="utf-8"))
     fixtures = json.loads(lab.FIXTURES_PATH.read_text(encoding="utf-8"))["fixtures"]
-    res = run_prong_c(specs, fixtures, lab.load_samples(), n=a.n, confirmed_du_down=a.confirm_du_down,
-                      cpu_spare_port=a.cpu_spare_port)
+    run_id = hashlib.sha1(json.dumps([sorted(str(s.get("model")) for s in specs), a.n]).encode("utf-8")).hexdigest()[:12]
+    journal = JournaledCaller(Path(a.journal) if a.journal else OUT_DIR / f"journal_{run_id}.jsonl")
+    res = run_prong_c(specs, fixtures, lab.load_samples(), n=a.n, caller=journal,
+                      confirmed_du_down=a.confirm_du_down, cpu_spare_port=a.cpu_spare_port)
+    res["journal"], res["replayed_calls"] = str(journal.path), journal.replayed
     out = Path(a.out) if a.out else OUT_DIR / f"prong_c_{time.strftime('%Y%m%d_%H%M%S')}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")

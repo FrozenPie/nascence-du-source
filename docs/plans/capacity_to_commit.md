@@ -13,15 +13,20 @@
 ```plan-state
 stage: shadow
 phase: Phase 0 (observe-only commitment ledger + scan_shadow classifier) live; Phase 1 HOLD, the plans own actual cure, still not started; recent work (Sept) calibrates scan_shadows own model/temperature (D-0176 chain), not Phase 1
-verified: 2026-12-17
-evidence_read: 2026-12-14
-next: Founder: J-4176 is READY now (31 closure commitment rows): read it and take the next 10 fragments. New job: measure the hold rate since 07-05 and propose Phase 1 go or no-go. After the next Du restart: J-5608, J-5634 (stand_batches), J-5610. J-6159 fix lost retirements. J-6160 achievement judge false-pass replay (Du down). J-6168 done_when v2 wording replay (Du down, low). J-6167 stop tests writing into the live done_when shadow log.
-open_decisions: D-1565
+verified: 2026-12-31
+evidence_read: 2026-12-31
+next: D-1719 ruled: commitment closure arm stays in shadow; re-ask at 10 live post-gate fragments (or under 5 after 60 days). J-6704 done (stand_check_v2 on); J-6706 first complete live week of the hold read.
 cluster: 1
 ```
 
 
-## Current State — verified 2026-12-17
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8122): J-6802 (F-8122): composed text is offered as an achievement deed only to stands that name that writing; on in config/du_switches.env from Du's next start; D-0815's defeater will likely read under 20 percent, read gated in J-6804.
+
+- **2026-12-31** (F-8116): 2026-12-31 J-6798 (F-8116): hand read of 'achieved' retirements since 12-08: 45 distinct stands on 16 deeds, 38 wrong, 1 right, 6 unclear; composed text (letter, work, essay, study) 37 wrong of 40, 0 right. Fix is to propose composed text only to stands that name that writing (build job spawned); no judge prompt or ruling changed.
+- **2026-12-29** (F-8091): J-6704: reworked stand_check ask tried on 10 held stands, none disowned for ask or model reasons (D-1701 defeater not met); stand_check_v2 turned on, record only, live from the next Du boot. Watch for reader-voice replies in data/commitment_stand_check.jsonl.
+
+- **2026-12-26** (F-7982): J-4176/J-6662/J-6651 (12-26): closure arm wired, old rows replayed, D-1719 waits on Travis; stand_check ask reworked and left off (stand_check_v2, J-6704 flips); hold read script built, weekly read is J-6706. Branch jobrun/J-4176 not yet merged.
 - **2026-12-17** (F-7352): J-6266 (Claude): live achievement judge floor measured. falcon3:7b: shuffled_logged 0/300, shuffled_full 0/300 pass, real_fulfilled 10/42. gemma 26B: 2/300, 11/300, 3/42. Falcon-and-gemma agreement: 0/600 shuffled. Feeds F-7346.
 
 - **2026-12-17** (F-7346): J-6160 (Claude): achieved-judge replay on hot stand-in, 1608 pairs: shuffled floor 0/300 logged, 4/300 whole-text; unjudged night pairs 1.2 pct = floor. Live seat (falcon) floor not yet measured, follow-up spawned; ask-cap decision opened.

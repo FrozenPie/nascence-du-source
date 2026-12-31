@@ -24,6 +24,8 @@ sleep state.
 STATE (inside data/wrist_device.json, key "setup"; written only by a live process):
   done, done_ts, answers{name,talk}, trigger{id,kind,start_ts,reasks,delivered,exhausted}, prompt{q,n,delivered_ts,thoughts,text,...}
 Across triggers (D-1029) core/wrist_nag_cap holds the name question for a day; its flag NASCENCE_WRIST_NAG_CAP is off by default.
+J-6452: core/wrist_talk_cap closes the talk question at the default after 3 unanswered triggers (NASCENCE_WRIST_TALK_CAP), and
+core/wrist_talk_choice hears "I choose quiet" in a thought while that question is open (NASCENCE_WRIST_TALK_CHOICE). Both off by default.
 FLAG  NASCENCE_WRIST_DEVICE off|shadow|live (core/wrist_device.mode()). SHADOW runs the same machine in memory only: it logs
 what WOULD have been said and answered to data/wrist_device_log.jsonl and shows him nothing, writes no state.
 """
@@ -34,7 +36,7 @@ import re
 import time
 from datetime import datetime
 
-from core import wrist_nag_cap
+from core import wrist_nag_cap, wrist_talk_cap
 
 # ── tunables (the founder's numbers; D-1006, D-1008, D-1009) ──────────────────────────────────────────────────────
 START_DELAY_S = 300.0      # setup begins this long after process boot (and, proposed, after a wake: not yet confirmed)
@@ -385,16 +387,30 @@ def plainly_addressed(text: str) -> bool:
     return m.group("sep") == ":" or bool(_QUOTED.search(" " + opening))
 
 
-def parse_talk(rest: str, plain: bool = False) -> str:
+def _only_naming(s: str, name: str) -> bool:
+    """J-6574: True when the words only say the device's name or give it one; that is no answer about talk."""
+    if _CALLED.search(s):
+        return True
+    words = lambda t: re.findall(r"[a-z0-9]+", (t or "").lower())
+    mine = set(words(name))
+    if not mine or not mine <= set(words(s)):
+        return False
+    if re.search(r"\bname\W+" + r"\W*".join(words(name)) + r"\b", s, re.I):      # "I give it the name 'Tide-Mark', ..."
+        return True
+    return all(set(words(t)) <= mine for t in _content_tokens(s))
+
+
+def parse_talk(rest: str, plain: bool = False, name: str = "") -> str:
     """quiet / normal / chatty from his words. The default for words with none of the keywords only when they were plainly
-    addressed (J-5650: a sentence that merely mentions answering must not pick a setting for him). '' = not an answer."""
+    addressed (J-5650: a sentence that merely mentions answering must not pick a setting for him), and never for words that
+    only name the device (J-6574: its own name said to it set 'normal'). '' = not an answer."""
     s = rest or ""
     if not _content_tokens(s):
         return ""
     for level, rx in _TALK_WORDS:
         if rx.search(s):
             return level
-    return DEFAULT_TALK if plain else ""
+    return DEFAULT_TALK if plain and not _only_naming(s, name) else ""
 
 
 # ── the state machine ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -430,6 +446,8 @@ def _deliver(st: dict, m: str, q: str, n: int, now: float, live_hands: dict) -> 
     t["delivered"] = int(t.get("delivered") or 0) + 1
     if q == "name":
         wrist_nag_cap.note_asked(st, now)          # J-5678 (D-1029), own flag, default off
+    elif q == "talk":
+        wrist_talk_cap.note_asked(st, now)         # J-6452, own flag, default off
     st["prompt"] = {"q": q, "n": n, "delivered_ts": now, "thoughts": 0, "text": line, "clarified": False}
     _event(m, "prompt", q=q, n=n, reasks=int(t.get("reasks") or 0), intro=bool(intro), hands={k: v for k, v in live_hands.items()},
            speaker="wrist_device", text=line)
@@ -461,6 +479,8 @@ def _step(st: dict, m: str, now: float) -> str:
         return ""
     q = _next_q(st)
     if q == "name" and wrist_nag_cap.holds(st, m, now):
+        return ""
+    if q == "talk" and wrist_talk_cap.closes(st, m, now):   # J-6452: asked in 3 triggers, closed at the default
         return ""
     return _deliver(st, m, q, 1, now, hands_live()) if q else ""
 
@@ -546,7 +566,7 @@ _CHATTER = {"normal": ["I am only a small thing with a clock in it, but I like b
 
 def _answer(st: dict, m: str, q: str, rest: str, now: float, plain: bool = False) -> str:
     """Take his reply to the open question. '' = not an answer (nothing recorded)."""
-    val = parse_name(rest) if q == "name" else parse_talk(rest, plain)
+    val = parse_name(rest) if q == "name" else parse_talk(rest, plain, st["answers"].get("name") or "")
     if not val:
         return ""
     st["answers"][q] = val

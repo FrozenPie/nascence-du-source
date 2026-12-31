@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "asked": [
+    "chances",
+    "varies",
+    "constant"
+  ],
+  "failed": [],
+  "n_cases": 83,
+  "n_real_chances": 83,
+  "n_without_score": 0,
+  "n_not_a_real_chance": 0,
+  "score_field": "score",
+  "checks": {
+    "chances": {
+      "status": "PASS",
+      "min_n": 30,
+      "n_per_arm": {
+        "falcon": 40,
+        "gemma": 43
+      },
+      "smallest_arm_n": 40,
+      "arms_below_min": [],
+      "reason": "every arm has at least 30 real chances"
+    },
+    "varies": {
+      "status": "PASS",
+      "n": 83,
+      "distinct_values": 2,
+      "modal_value": "0",
+      "modal_share": 0.8072,
+      "max_modal_share": null,
+      "modal_share_per_arm": {
+        "falcon": 0.9,
+        "gemma": 0.7209
+      },
+      "reason": "2 distinct values"
+    },
+    "constant": {
+      "status": "PASS",
+      "n": 83,
+      "metric": "balanced_accuracy",
+      "pass_bar": 0.7,
+      "binary_labels": true,
+      "yes_share": 0.3253,
+      "modal_label": "0",
+      "modal_label_share": 0.6747,
+      "distinct_labels": 2,
+      "baselines": {
+        "always_yes": 0.5,
+        "always_no": 0.5,
+        "always_modal": 0.5
+      },
+      "baselines_that_pass": [],
+      "best_constant": 0.5,
+      "reason": "no constant answer reaches the bar of 0.7 (best 0.5000)"
+    }
+  },
+  "source": "docs\\lab\\J-6442\\J-6442_precheck_cases.jsonl",
+  "n_bad_lines": 0
+}

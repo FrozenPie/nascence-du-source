@@ -86,6 +86,7 @@ def _snap(p: Path):
 
 _before = {p: _snap(p) for p in _WATCH}
 
+import os as _os; _os.environ.setdefault("HF_HUB_OFFLINE", "1")   # J-6597: load the embedder from the local cache, never the network
 from core import profile as P            # noqa: E402
 from core import satisfaction as sat     # noqa: E402
 from core import frontier as fr          # noqa: E402

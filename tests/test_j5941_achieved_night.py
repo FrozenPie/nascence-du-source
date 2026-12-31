@@ -17,7 +17,7 @@ DEED = "wrote the letter about garden river stones " + "and more " * 80
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     state = {"asleep": False, "verdict": "fulfilled", "calls": [], "ens": [{"origin": "x", "content": DEED, "ts": 1}]}
-    for name, value in (("_DIR", tmp_path), ("_LEDGER", tmp_path / "l.jsonl"), ("_ACHIEVED_SHADOW_LOG", tmp_path / "s.jsonl"),
+    for name, value in (("_DIR", tmp_path), ("_LEDGER", tmp_path / "l.jsonl"), ("_ACHIEVED_SHADOW_LOG", tmp_path / "s.jsonl"), ("_ACTIVE", tmp_path / "active.json"),
                         ("STAND_KIND_GATES_ACHIEVEMENT", False), ("_log_event", lambda *a, **k: None),
                         ("_stakes", lambda *a, **k: None), ("_dw_text", lambda cid: ""), ("_achieved_sem", None),
                         ("_recent_enactments", lambda since: state["ens"]), ("_flow_on", lambda n: n == "whole_text")):
@@ -78,3 +78,25 @@ def test_judge_failure_stays_queued(env, monkeypatch):
     for _ in range(3):
         assert asyncio.run(an.drain()) == 0
         assert len(cl._check_achievements(stand(), "c", 9999.0)) == 1 and len(waiting()) == 1
+
+
+def test_gone_stand_is_set_aside_without_a_call_and_asked_again(env, tmp_path, monkeypatch):
+    from core import achieved_ask_cap as cap
+    monkeypatch.setenv("NASCENCE_ACHIEVED_ASK_CAP", "1")
+    monkeypatch.setattr(cap, "STATE_PATH", tmp_path / "cap.json")
+    monkeypatch.setattr(cap, "CAP_DEEDS", 1)
+    env["asleep"] = True
+    cl._check_achievements(stand(), "c", 1.0)
+    for unreadable in (None, "{", "[]"):                        # no set, a torn file, nothing held: skip nothing
+        if unreadable is not None:
+            (tmp_path / "active.json").write_text(unreadable, encoding="utf-8")
+        monkeypatch.setattr(an, "_retry_after", 0.0)
+        env["verdict"] = None
+        assert asyncio.run(an.drain()) == 0 and len(waiting()) == 1
+    env["calls"].clear()
+    (tmp_path / "active.json").write_text(json.dumps([{"id": "other"}]), encoding="utf-8")
+    assert asyncio.run(an.drain()) == 0 and not env["calls"] and not waiting()
+    assert len(list(an.folder().glob("*.gone.json"))) == 1 and an.known("S1", DEED[:160]) is None
+    cl._judge_verdicts.clear()                                  # restart
+    cl._check_achievements(stand(), "c", 2.0)                   # the stand returns: the cap does not block it
+    assert len(waiting()) == 1

@@ -40,3 +40,36 @@ scripts/lab_J-6318_world.py (dry run by default): 8,675 files, 1.66 GB, plus the
 ## Left
 
 Second reader on the key and top-up of the short cells; arm hooks (A, S, R, P, O); state restore per item; grader; stage 0 (needs the lab lease for the CPU embedder; it was held by window NIGHT-LB).
+
+## Second pass, 2026-12-25 (Claude, J-6318)
+
+Built and tested (15 tests, `python scripts/_test_J-6318_paired_replay.py`, temp paths, fake nodes):
+
+- `scripts/paired_replay.py`: the general paired replay any later test can use. Arms `in`, `in2` (unchanged, twice, for
+  the noise floor), `out`, `swap` (another item of the same stratum), `neutral`, plus arms a test names itself. One row
+  per item and arm, written one at a time, so a stopped run keeps its rows and a second call goes on from there. Time
+  limit, folder restore before every case (`DirRestore`), and the two files `scripts/test_precheck.py` wants for check 4.
+- `scripts/lab_J-6318_arms.py`: the test 2 arm hooks. `install(orch, ctx)` wraps Recall, Episodic buffer, Reflection,
+  Executive and Voice and sets the history channels per arm; channel list and what is held the same: D-1664.
+- `scripts/lab_J-6318_key.py --top-up`: 120 items, 24 per class, sha256 74437edc...7f90 (`--now 1798167280.2495315`).
+  Still a draft: no second reader yet (J-6583).
+- `scripts/lab_J-6318_stage0.py`: stage 0, run 12-25. Result: `docs/reviews/J-6318_stage0_retrieval_2026-12-25.md`.
+
+Not done: the arm hooks have not been driven through the real Orchestrator, and there is no test 2 runner (J-6584).
+Section 1's "not checked" list (Perception, Emotion, Salience, the Voice node's own recent replies) still stands.
+Found while building: a trail call made on the event loop with no matrix built waits 10 s and then answers empty, so a
+harness must call recall off the loop (as Du does) and must mark the trail matrix stale, not empty, between cases.
+
+## Second reader and freeze, 2026-12-27 (Claude, J-6583)
+
+All 120 drafted items were read: 79 ok, 41 replaced from the same class (read/1-7d had no spare, so three came from
+over30d). Frozen key: `data/lab/J-6318/key_frozen.jsonl`, sha256
+`61a6752385a63f72539123fcb62d24208b1d6ef968c344b442233bfd03528f41`. Verdicts, picks and the refusing loader:
+`scripts/lab_J-6583_freeze.py` (`load_key()`); a runner reads that file, not `key.jsonl`. The replacements were read
+as candidates by the same reader who picked them.
+
+For the grader (J-6584), limits the freeze does not remove:
+- In "did", the tool word ("observe", "move") and often the place can be guessed from the cue. Score the object word
+  apart, or a no-memory arm will score on the other two.
+- Many scored words are the rarest words of the record, not its point. Count per arm, do not read one item's miss.
+- Some gold records are templated world or notice text, so the model can know the usual wording without that memory.

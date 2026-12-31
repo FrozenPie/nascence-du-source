@@ -11,6 +11,7 @@
 
 Everything here is visibility `lab`. Nothing is invented: a field the source does not state is not written.
 """
+import glob
 import hashlib
 import json
 import os
@@ -314,12 +315,30 @@ def world_event_records(located, world_ids):
 
 # ------------------------------------------------------------------ one call for the build
 
+def _first_line_sha(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.readline()).hexdigest()
+
+
+def strings_file(rng):
+    """The file a pinned byte range points into. The shadow log rotates past its size cap (core/sound_string_shadow._rotate),
+    so a pin made before a rotation belongs to a renamed sibling: matched by first line, else (older pins) the oldest
+    rotated file long enough."""
+    stem, ext = os.path.splitext(STRINGS_SRC)
+    old = sorted(glob.glob(glob.escape(stem) + ".*" + ext))
+    want = rng.get("first_line_sha256")
+    for p in old + [STRINGS_SRC]:
+        if os.path.exists(p) and os.path.getsize(p) >= rng["byte_end"] and want in (None, _first_line_sha(p)):
+            return p
+    return STRINGS_SRC
+
+
 def pin_extras(pin):
     """Add the byte ranges this tier reads to the pin, once."""
     changed = False
     if "sound_strings" not in pin and os.path.exists(STRINGS_SRC):
         _, start, end = C.read_tail_lines(STRINGS_SRC, 4000)
-        pin["sound_strings"] = {"byte_start": start, "byte_end": end}
+        pin["sound_strings"] = {"byte_start": start, "byte_end": end, "first_line_sha256": _first_line_sha(STRINGS_SRC)}
         changed = True
     if "world_events" not in pin and os.path.exists(EVENTS_SRC):
         lines, start, end = C.read_tail_lines(EVENTS_SRC, 100000)
@@ -338,11 +357,12 @@ def gather(conn, pin, world_ids):
     parsed = {"concept_tables": tables}
     if "sound_strings" in pin:
         rng = pin["sound_strings"]
-        located = read_lines(STRINGS_SRC, rng["byte_start"], rng["byte_end"])
+        src = strings_file(rng)
+        located = read_lines(src, rng["byte_start"], rng["byte_end"])
         results += sound_string_records(located, rng["byte_start"], rng["byte_end"])
         sources["sound_strings"] = {"store": STRINGS_STORE, "rows": len(located), "write_mode": "appended",
                                     "byte_start": rng["byte_start"], "byte_end": rng["byte_end"],
-                                    "sha256": hashlib.sha256(C.read_range(STRINGS_SRC, rng["byte_start"],
+                                    "sha256": hashlib.sha256(C.read_range(src, rng["byte_start"],
                                                                           rng["byte_end"])).hexdigest()}
     else:
         skipped.append("sound strings: data/sound_strings_shadow.jsonl not found")

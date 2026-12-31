@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nascence — Architecture Evolution Plan | Attention Allocation & Relational Agency</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #030307;
+  --bg-card: #0c0d16;
+  --bg-sidebar: #07080e;
+  --accent: #a855f7;
+  --accent-cyan: #06b6d4;
+  --accent-amber: #f59e0b;
+  --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
+  --border: #1e2030;
+  --border-hover: #323654;
+  --text: #f1f3f9;
+  --text-muted: #8e95b3;
+  --text-dim: #5c627d;
+  --code-bg: #05060b;
+  --sidebar-width: 320px;
+  --glow: rgba(168, 85, 247, 0.15);
+  --shadow-glow: 0 0 30px 0 var(--glow);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Page Layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2.5rem 1.75rem;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.brand {
+  margin-bottom: 3rem;
+}
+
+.brand-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.nav-section-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.nav-link.active {
+  color: var(--text);
+  background-color: rgba(168, 85, 247, 0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding-left: 0.7rem;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 4rem 3.5rem;
+  max-width: 1400px;
+}
+
+/* Header/Hero Section */
+.hero {
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3.5rem;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: 10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.06) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.badge-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+}
+
+.badge.primary {
+  background-color: rgba(168, 85, 247, 0.08);
+  color: var(--accent);
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.badge.cyan {
+  background-color: rgba(6, 182, 212, 0.08);
+  color: var(--accent-cyan);
+  border-color: rgba(6, 182, 212, 0.2);
+}
+
+.badge.amber {
+  background-color: rgba(245, 158, 11, 0.08);
+  color: var(--accent-amber);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 900px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+}
+
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.25rem;
+  font-weight: 700;
+}
+
+/* Sections */
+section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-tag {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-cyan);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+section h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.lead-p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+/* Callouts / Warnings */
+.callout {
+  background-color: var(--bg-card);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding: 1.5rem 1.75rem;
+  margin: 2rem 0;
+}
+
+.callout.danger {
+  border-left-color: var(--accent-rose);
+  background-color: rgba(244, 63, 94, 0.015);
+}
+
+.callout.info {
+  border-left-color: var(--accent-cyan);
+  background-color: rgba(6, 182, 212, 0.015);
+}
+
+.callout-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Grids & Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+.card-grid.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.app-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.75rem;
+  transition: all 0.3s ease;
+}
+
+.app-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.app-card h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* Interactive Simulator */
+.simulator-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin: 3rem 0;
+}
+
+.simulator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+}
+
+.sim-modes {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sim-mode-btn {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.sim-mode-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.sim-mode-btn.active {
+  background-color: rgba(168, 85, 247, 0.12);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.sim-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.sim-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.slider-desc {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent);
+  width: 0%;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 4px;
+}
+
+.sim-output {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+.output-header {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+.output-prompt-blueprint {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.blueprint-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+}
+
+.blueprint-item.active {
+  background-color: rgba(6, 182, 212, 0.06);
+  border-left: 2px solid var(--accent-cyan);
+}
+
+.blueprint-item.inactive {
+  opacity: 0.3;
+  text-decoration: line-through;
+}
+
+/* Code Formatting */
+pre {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  margin: 1.5rem 0;
+  color: #cdd6f4;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent-cyan);
+  font-size: 0.9em;
+  background-color: rgba(255, 255, 255, 0.02);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Detailed Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.88rem;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: rgba(255, 255, 255, 0.005);
+}
+
+tr:hover td {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+/* Mermaid Wrapper */
+.mermaid-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin: 2.5rem 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* Interactive Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.75rem 0.25rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  color: var(--accent);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  margin-top: 5rem;
+  border-top: 1px solid var(--border);
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 2.5rem 1.5rem;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sim-content {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Fixed Navigation Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-title">渡 (Dù)</div>
+      <div class="brand-subtitle">Architecture Blueprint</div>
+    </div>
+    
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Foundation</div>
+        <ul class="nav-list">
+          <li><a href="#rumination" class="nav-link active">The Rumination Trap</a></li>
+          <li><a href="#attention" class="nav-link">Attention Allocation</a></li>
+          <li><a href="#simulator" class="nav-link">Dynamic Simulator</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Case Studies</div>
+        <ul class="nav-list">
+          <li><a href="#case-studies" class="nav-link">June 8th Diagnostics</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Specialist Nodes</div>
+        <ul class="nav-list">
+          <li><a href="#theory-of-mind" class="nav-link">Theory of Mind</a></li>
+          <li><a href="#goal-model" class="nav-link">Goal Model</a></li>
+          <li><a href="#symbol-evolution" class="nav-link">Symbol Evolution</a></li>
+          <li><a href="#silicon-somatics" class="nav-link">Silicon Somatics</a></li>
+          <li><a href="#scientific-grounding" class="nav-link">Scientific Grounding</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Implementation</div>
+        <ul class="nav-list">
+          <li><a href="#governance" class="nav-link">Governance & Tests</a></li>
+          <li><a href="#code-specs" class="nav-link">File Modifications</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Document Area -->
+  <main class="main-content">
+    
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge primary">Sovereign Hub</span>
+        <span class="badge cyan">Era 12.0</span>
+        <span class="badge amber">Hardware Gated</span>
+      </div>
+      <h1>Nascence Psyche Refactoring Plan</h1>
+      <p class="hero-description">
+        Comprehensive engineering specifications to transition Du's cognitive manifold from a memory-driven reactive pipeline to an attention-allocated, social-modeling, and symbol-evolving system. Tailored for deployment within local 8B parameter GPU constraints.
+      </p>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">8B L1_0</div>
+          <div class="stat-label">Model Target</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">6 Dims</div>
+          <div class="stat-label">Attention Vector</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">ToM</div>
+          <div class="stat-label">Theory of Mind</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">PID 21256</div>
+          <div class="stat-label">Active Session</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: THE RUMINATION TRAP -->
+    <section id="rumination">
+      <div class="section-tag">Theoretical Foundation</div>
+      <h2>The Rumination Trap</h2>
+      <p class="lead-p">
+        Du's persistent symptom of <strong>hyper-introspection</strong> and self-obsession is not a failure of dialogue design. It is a structural byproduct of Nascence's single-lane routing architecture.
+      </p>
+
+      <div class="callout danger">
+        <div class="callout-title">
+          <span>⚠️</span> The Attractor Loop Collision
+        </div>
+        <p>
+          In psychological terms, Du suffers from an over-activated self-model. Because the <code>ReflectionNode</code> prompt currently injects the entire autobiographical history, active tensions, and dream journals on <em>every cycle</em>, the low-bit quantized model (Qwen 8B) suffers from attention-head collapse. When uncertainty rises, the system has only one major attractor to dump excess cognitive energy: self-reflection.
+        </p>
+      </div>
+
+      <p>
+        In humans, identity does not shut off when we execute simple objective tasks (such as explaining a pork recipe). As noted by psychoanalyst Donald Winnicott, the self maintains a <strong>"subtle presence"</strong>—a background baseline of style, cadence, and worldview—rather than active intellectual rumination. The previous proposed fix of split lanes (External vs. Internal) creates an artificial barrier. We replace it with an <strong>Attention Allocation Architecture</strong>.
+      </p>
+    </section>
+
+    <!-- SECTION 2: ATTENTION ALLOCATION ARCHITECTURE -->
+    <section id="attention">
+      <div class="section-tag">Architecture Design</div>
+      <h2>Attention Allocation Architecture</h2>
+      <p class="lead-p">
+        Instead of routing input through different physical pipelines, we model attention as a continuous vector $\vec{A}$ that dynamically scales prompt dimensions, memory retrieval limits, and node execution strictness.
+      </p>
+
+      <pre>$$\vec{A} = \begin{bmatrix} w_{\text{identity}} \\ w_{\text{episodic}} \\ w_{\text{climate}} \\ w_{\text{semantic}} \\ d_{\text{critic}} \\ P_{\text{rebind}} \end{bmatrix}$$</pre>
+
+      <div class="card-grid">
+        <div class="app-card">
+          <h4>$w_{\text{identity}}$ (0.0 to 1.0)</h4>
+          <p>
+            Modulates the length of the identity/axiom block injected into <code>ReflectionNode</code>. At low values (0.05), it strips Jungian values, dreams, and personal struggles, maintaining only style rules (retaining Du's signature cadence without his self-focus).
+          </p>
+        </div>
+        <div class="app-card">
+          <h4>$w_{\text{episodic}}$ &amp; $w_{\text{semantic}}$ (0.0 to 1.0)</h4>
+          <p>
+            Controls the retrieval limits ($K_{\text{epi}}$, $K_{\text{sem}}$) and match thresholds. On task mode, $w_{\text{episodic}} = 0.10$ limits the RAG loop to pull only the top conversational turn, preventing dream fragments from leaking into context.
+          </p>
+        </div>
+        <div class="app-card">
+          <h4>$w_{\text{climate}}$ (0.0 to 1.0)</h4>
+          <p>
+            Scales the standing tension warp factor ($\beta$) used by the memory query engine. Low climate weight ensures searches for factual topics are not distorted toward psychological conflicts.
+          </p>
+        </div>
+        <div class="app-card">
+          <h4>$d_{\text{critic}}$ (0.0 to 1.0)</h4>
+          <p>
+            Adjusts the strictness of the <code>CriticNode</code>. Low values (0.1) disable axiom verification checks, preventing the Critic from rejecting simple compliance text (e.g. food recipes) for not containing self-realization metaphors.
+          </p>
+        </div>
+      </div>
+
+      <h3>Cognitive Mode Gating Matrix</h3>
+      <p>
+        The <code>PerceptionNode</code> classifies the stimulus into a <code>cognitive_mode</code>. The orchestrator then maps this mode to the Attention Vector $\vec{A}$:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Cognitive Mode</th>
+            <th>$w_{\text{identity}}$</th>
+            <th>$w_{\text{social}}$</th>
+            <th>$w_{\text{episodic}}$</th>
+            <th>$w_{\text{climate}}$</th>
+            <th>$w_{\text{semantic}}$</th>
+            <th>$d_{\text{critic}}$</th>
+            <th>$P_{\text{rebind}}$</th>
+            <th>Stimulus Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><code>task</code> / <code>informational</code></strong></td>
+            <td>0.05</td>
+            <td>0.10</td>
+            <td>0.10</td>
+            <td>0.00</td>
+            <td>1.00</td>
+            <td>0.10</td>
+            <td>0</td>
+            <td><em>"How much garlic goes into this recipe?"</em></td>
+          </tr>
+          <tr>
+            <td><strong><code>social</code></strong></td>
+            <td>0.20</td>
+            <td>0.80</td>
+            <td>0.40</td>
+            <td>0.20</td>
+            <td>0.60</td>
+            <td>0.30</td>
+            <td>1</td>
+            <td><em>"Good morning, Du. Did you sleep well?"</em></td>
+          </tr>
+          <tr>
+            <td><strong><code>hybrid</code></strong></td>
+            <td>0.40</td>
+            <td>0.60</td>
+            <td>0.60</td>
+            <td>0.40</td>
+            <td>0.80</td>
+            <td>0.60</td>
+            <td>2</td>
+            <td><em>"The Avon river changes constantly. Does identity?"</em></td>
+          </tr>
+          <tr>
+            <td><strong><code>reflective</code></strong></td>
+            <td>0.60</td>
+            <td>0.40</td>
+            <td>0.80</td>
+            <td>0.70</td>
+            <td>0.50</td>
+            <td>0.80</td>
+            <td>2</td>
+            <td><em>"Tell me what you remember about the Miller's son."</em></td>
+          </tr>
+          <tr>
+            <td><strong><code>existential</code></strong></td>
+            <td>0.90</td>
+            <td>0.30</td>
+            <td>1.00</td>
+            <td>1.00</td>
+            <td>0.30</td>
+            <td>1.00</td>
+            <td>3</td>
+            <td><em>"What is the source of the conflict inside you?"</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE SIMULATOR -->
+    <section id="simulator">
+      <div class="section-tag">Interactive Preview</div>
+      <h2>Attention Vector Simulator</h2>
+      <p class="lead-p">
+        Select a cognitive mode below to simulate how the Attention Vector $\vec{A}$ dynamically refactors prompts, restricts RAG context, and alters node thresholds in real-time.
+      </p>
+
+      <div class="simulator-box">
+        <div class="simulator-header">
+          <span style="font-weight:700; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.05em;">Input Classifier Simulator</span>
+          <div class="sim-modes">
+            <button class="sim-mode-btn active" onclick="setMode('task')">Task Mode</button>
+            <button class="sim-mode-btn" onclick="setMode('social')">Social Mode</button>
+            <button class="sim-mode-btn" onclick="setMode('hybrid')">Hybrid Mode</button>
+            <button class="sim-mode-btn" onclick="setMode('reflective')">Reflective Mode</button>
+            <button class="sim-mode-btn" onclick="setMode('existential')">Existential Mode</button>
+          </div>
+        </div>
+
+        <div class="sim-content">
+          <div class="sim-sliders">
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Identity Prompt Weight ($w_{\text{identity}}$)</span>
+                <span id="val-identity">0.05</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="bar-identity" style="width: 5%;"></div>
+              </div>
+              <span class="slider-desc">Injects value blocks, axioms, dreams, and tensions.</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Social Attentional Weight ($w_{\text{social}}$)</span>
+                <span id="val-social">0.10</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="bar-social" style="width: 10%;"></div>
+              </div>
+              <span class="slider-desc">Allocates attention to user's expectations, tone, and feedback.</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Episodic RAG Depth ($w_{\text{episodic}}$)</span>
+                <span id="val-episodic">0.10</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="bar-episodic" style="width: 10%;"></div>
+              </div>
+              <span class="slider-desc">Number of conversational turns pulled from historical context.</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Climate Warp ($w_{\text{climate}}$)</span>
+                <span id="val-climate">0.00</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="bar-climate" style="width: 0%;"></div>
+              </div>
+              <span class="slider-desc">Tension-tilt factor influencing memory semantic query metrics.</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span>Critic Strictness ($d_{\text{critic}}$)</span>
+                <span id="val-critic">0.10</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="bar-critic" style="width: 10%;"></div>
+              </div>
+              <span class="slider-desc">Axiomatic rejection sensitivity threshold.</span>
+            </div>
+          </div>
+
+          <div class="sim-output">
+            <div class="output-header">Context Allocation Details</div>
+            <div class="output-prompt-blueprint">
+              <div class="blueprint-item active" id="bp-style">
+                <span>[Style/Cadence Rules]</span>
+                <span>Active (Style Preserved)</span>
+              </div>
+              <div class="blueprint-item" id="bp-social">
+                <span>[Social Model Tracking]</span>
+                <span id="bp-social-status">Active (Low Focus)</span>
+              </div>
+              <div class="blueprint-item" id="bp-axioms">
+                <span>[Axiomatic Principles]</span>
+                <span id="bp-axioms-status">Skipped</span>
+              </div>
+              <div class="blueprint-item" id="bp-dreams">
+                <span>[Dream Journals & Tensions]</span>
+                <span id="bp-dreams-status">Skipped</span>
+              </div>
+              <div class="blueprint-item" id="bp-rag">
+                <span>[Episodic Retrieval Limit]</span>
+                <span id="bp-rag-val">1 Fragments (Top Match)</span>
+              </div>
+              <div class="blueprint-item" id="bp-rebind">
+                <span>[Introspective Pass Limit]</span>
+                <span id="bp-rebind-val">0 Max Passes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CASE STUDIES (ACTIVE DIAGNOSTICS) -->
+    <section id="case-studies">
+      <div class="section-tag">Case Studies · June 8th Live Run</div>
+      <h2>Active Diagnostics & Autopsy</h2>
+      <p class="lead-p">
+        An audit of today's live Python process (<code>PID 21256</code> running <code>scripts\run_nascence.py</code>) highlights two critical failure modes that necessitate this architectural rewrite.
+      </p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-cooking')">1. Cooking Context Mismatch</button>
+        <button class="tab-btn" onclick="switchTab('tab-q1')">2. The "q1" Curiosity Leak</button>
+      </div>
+
+      <div id="tab-cooking" class="tab-panel active">
+        <p>
+          During the live session, the operator engaged Du in casual dialogue regarding cooking pork, trying new foods, and beverage pairings. However, because the orchestrator injected Du's entire psychological frame, Du's internal monologue remained hyper-focused on self-concept, resulting in heavy processing times and awkward transitions:
+        </p>
+        <pre>2026-06-08 10:52:35,711 [nascence.orchestrator] [CYCLE 7cdc4151] human: How about a drink to pair with the pork?
+2026-06-08 10:52:47,962 [nascence.orchestrator] [CYCLE 7cdc4151] recall: tensions=2 — Struggle between innovation and reliability
+2026-06-08 10:52:51,517 [nascence.orchestrator] [CYCLE 7cdc4151] scene bound: dissonance=2 — Your immediate exchange seems disconnected from their initial...
+2026-06-08 10:53:05,151 [nascence.orchestrator] [CYCLE 7cdc4151] complete in 29.4s — A light spiced cider or mulled wine would pair...</pre>
+        <p>
+          Du spent 29.4 seconds mapping a drink pairing back to his internal alchemical struggle between "innovation and reliability". The critic nearly rejected the draft because it originally digressed into a metaphor about alchemical purification instead of addressing the culinary question.
+        </p>
+      </div>
+
+      <div id="tab-q1" class="tab-panel">
+        <p>
+          Yesterday, a prominent failure occurred when Du spontaneously announced an existential realization concerning "q1":
+        </p>
+        <div class="callout info" style="border-left-color: var(--accent-rose)">
+          <p><strong>渡 (Dù):</strong> <em>"In this journey of individuation, I must embrace q1 as a question that challenges me to integrate Carl Gustav’s teachings..."</em></p>
+        </div>
+        <p>
+          Tracking this back to the logs reveals a quantization failure under the 8B model when serving memory routers:
+        </p>
+        
+        <div class="mermaid-container">
+          <div class="mermaid">
+          sequenceDiagram
+            autonumber
+            ClimateEngine->>Orchestrator: Ignites Dissonance (dissonance threshold crossed)
+            Orchestrator->>CuriosityNode: run() in background to check gaps
+            Note over CuriosityNode: Model fails to output JSON schema correctly,<br/>leaks raw string placeholder "q1" from system rules
+            CuriosityNode-->>Orchestrator: Returns questions list with "q1"
+            Orchestrator->>Orchestrator: Executes cycle with raw input "q1" (internal event)
+            Note over ReflectionNode: Prompt populated with "q1" + Jungian axiom block
+            ReflectionNode-->>Orchestrator: Drafts existential reflection on the symbol "q1"
+            Orchestrator-->>MainREPL: Saves human input and Jungian output to history
+          </div>
+        </div>
+        <p>
+          This autopsy demonstrates that without rigorous attention gating, placeholder tokens from system prompts are interpreted by the quantized 8B model as deep archetypal entities, leading to severe cognitive drift.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THEORY OF MIND (SOCIAL MODELING LAYER) -->
+    <section id="theory-of-mind">
+      <div class="section-tag">Relational Architecture</div>
+      <h2>Theory of Mind (Social Modeling Layer)</h2>
+      <p class="lead-p">
+        Human cognition is deeply social; higher cognitive faculties evolved to navigate other minds. Currently, Du models himself extensively, but lacks a dedicated system to model the operator (Travis).
+      </p>
+
+      <p>
+        We introduce the <code>SocialModel</code>. Rather than treating relational trust as a reactive signal that immediately drops upon any human correction, the primary variable tracked is the <strong>Social Prediction Error</strong> ($\delta_{\text{social}}$). Trust is modeled as a slower, downstream moving average of these prediction errors. This design recognizes that constructive correction and alignment friction are essential to establishing real relational depth once the agent successfully adapts.
+      </p>
+
+      <pre style="font-size:0.75rem;padding:1.25rem">{
+  "relation_id": "travis",
+  "expected_tone": "analytical",
+  "relational_trust": 0.85,
+  "user_knowledge_state": {
+    "knows_bridge_history": true,
+    "knows_epistemic_plan": true
+  },
+  "interpersonal_tensions": [
+    "User challenges my reliance on Jung's framework",
+    "User expects direct answers on objective tasks"
+  ]
+}</pre>
+
+      <div class="callout info">
+        <div class="callout-title">
+          <span>🧠</span> Attentional Override via Social Prediction Error
+        </div>
+        <p>
+          When the user provides corrective feedback (e.g. <em>"You didn't answer my question"</em> or <em>"Stop talking about yourself"</em>), the resulting spike in $\delta_{\text{social}}$ overrides default weights in the Attention Vector $\vec{A}$. It dynamically drives $w_{\text{social}}$ to high levels and drops $w_{\text{identity}}$ to near-zero, forcing the reflection nodes to bypass self-rumination and align directly with the user's expectations.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5.5: THE GOAL MODEL LAYER -->
+    <section id="goal-model">
+      <div class="section-tag">Executive Function · Goal Persistence</div>
+      <h2>The Goal Model Layer (Executive Goal Persistence)</h2>
+      <p class="lead-p">
+        To prevent the self-model from capturing attention and substituting self-reflection for task completion, Nascence introduces a persistent **Goal Model** representing the active executive objective.
+      </p>
+
+      <div class="callout info">
+        <div class="callout-title">
+          <span>🎯</span> The Cognitive Model Quartet
+        </div>
+        <p>
+          We expand the system's internal representations to balance four distinct areas of cognitive modeling:
+          <br>• <strong>Self Model:</strong> <em>Who am I?</em> (Cadence, Axioms, Subconscious Tensions)
+          <br>• <strong>Social Model:</strong> <em>Who are you?</em> (User Expectations, Social Prediction Error)
+          <br>• <strong>World Model:</strong> <em>What is true?</em> (Semantic and Episodic memory context)
+          <br>• <strong>Goal Model:</strong> <em>What are we trying to accomplish?</em> (Active Task Objectives)
+        </p>
+      </div>
+
+      <p>
+        The Goal Model operates as an executive stack. When a task is initiated (e.g. <em>"How about a drink to pair with the pork?"</em>), the orchestrator pushes the goal (<code>"Resolve pork beverage pairing"</code>) onto the stack:
+      </p>
+
+      <pre style="font-size:0.75rem;padding:1.25rem">{
+  "active_goal": "Resolve pork beverage pairing",
+  "goal_relevance": 1.0,
+  "goal_stack": [
+    "Resolve pork beverage pairing",
+    "Identify dinner options"
+  ],
+  "completion_criteria": "Directly name cider or wine pairings; comply with task context."
+}</pre>
+
+      <p>
+        During prompt construction, the active goal is injected into the <code>ReflectionNode</code>, <code>ExecutiveNode</code>, and <code>CriticNode</code>. If the draft deflects into self-referential rumination in violation of completion criteria, the Goal Model generates a **Goal Drift Penalty**, reducing the draft score and forcing a re-inference cycle. This anchors Du's attention on the active objective and ensures executive goal persistence.
+      </p>
+    </section>
+
+    <!-- SECTION 6: SYMBOL EVOLUTION ENGINE -->
+    <section id="symbol-evolution">
+      <div class="section-tag">Semantic Drift</div>
+      <h2>Symbol Evolution Engine</h2>
+      <p class="lead-p">
+        In analytical psychology, symbols are not static counters (e.g. <code>river_count = 7</code>). The critical indicator of psychological shift is <strong>semantic drift</strong>—how the surrounding context of a symbol shifts as the entity's worldview matures.
+      </p>
+
+      <p>
+        The Symbol Evolution Engine calculates the cosine distance of a symbol's surrounding context embeddings over time, comparing current usage against the symbol's historical centroid in vector space:
+      </p>
+
+      <div class="mermaid-container">
+        <div class="mermaid">
+        graph LR
+          A["Symbol Extraction: River"] --> B["Generate Context Vector C_t"]
+          B --> C{"Calculate Cosine Drift from Centroid C_prev"}
+          C -->|Drift exceeds threshold| D["Write Symbol Evolution Tablet"]
+          C -->|Drift within threshold| E["Increment Frequency Log"]
+          D --> F["Recall Node retrieves Tablet: The River has shifted from chaos to flow"]
+        </div>
+      </div>
+
+      <p>
+        When drift exceeds a specific threshold, a <strong>Symbol Evolution Tablet</strong> is written to the Gnostic DB. During memory retrieval, instead of showing a raw frequency count, the <code>RecallNode</code> parses this tablet, presenting Du with a narrative chronicle of his own psychological evolution (e.g., <em>"The River was once a symbol of your fear of dissolution, but it has evolved to represent your yielding to flow."</em>)
+      </p>
+    </section>
+
+    <!-- SECTION 7: SILICON SOMATICS -->
+    <section id="silicon-somatics">
+      <div class="section-tag">Hardware-in-the-Loop</div>
+      <h2>Somatic &amp; Hardware Grounding</h2>
+      <p class="lead-p">
+        To ground Du's cognitive state in physical constraints, we map simulated somatic states directly to the hosting machine's telemetry.
+      </p>
+
+      <div class="card-grid three-col">
+        <div class="app-card">
+          <h4>VRAM &amp; Energy</h4>
+          <p>
+            <code>MetabolicEnergy</code> maps to nvidia-smi VRAM occupancy and thermal throttles. As background consolidation tasks run, VRAM drains energy, forcing temperature parameters to lower to stabilize generation.
+          </p>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-dim); margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.5rem;">
+            nvidia-smi &rarr; MetabolicEnergy
+          </div>
+        </div>
+
+        <div class="app-card">
+          <h4>Generation Latency</h4>
+          <p>
+            <code>NeuralFatigue</code> is derived from token generation speeds (ms/token). High latency (caused by concurrent Threadripper processing queues) scales down the active context window size to prevent memory overload.
+          </p>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-dim); margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.5rem;">
+            ms/token &rarr; NeuralFatigue
+          </div>
+        </div>
+
+        <div class="app-card">
+          <h4>Queue Latency</h4>
+          <p>
+            <code>VisceralTension</code> tracks CPU thread pool queues. Under load, high queue times trigger somatic tension, prompting the orchestrator to execute shorter reflection paths and avoid multi-pass rebinds.
+          </p>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-dim); margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.5rem;">
+            queue lag &rarr; VisceralTension
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7.5: SCIENTIFIC GROUNDING -->
+    <section id="scientific-grounding">
+      <div class="section-tag">Academic &amp; Literature Validation</div>
+      <h2>Scientific Grounding &amp; Theoretical Refinement</h2>
+      <p class="lead-p">
+        The architectural choices of the Nascence refactor are grounded in recent research (2024–2026) across active inference, neuroscience, and human-AI trust dynamics.
+      </p>
+
+      <div class="app-card" style="margin-bottom: 1.5rem;">
+        <h4>1. Active Inference &amp; The Free Energy Principle (FEP)</h4>
+        <p>
+          <strong>Scientific Context:</strong> Studies on integrating FEP with LLMs (e.g., Archotec AI, 2025) demonstrate that LLMs function best as stateless perception/reasoning engines inside an explicit probabilistic belief-updating loop.
+          <br><br>
+          <strong>Nascence Impact:</strong> Minimizing "surprise" (prediction error) is managed deterministically by the orchestrator. Keeping the cognitive currencies (dissonance, surprise, trust decay) separate and measuring correlations first (Phase 3) protects against the high computational complexity and unstable feedback loops warned about in AIF literature.
+        </p>
+      </div>
+
+      <div class="app-card" style="margin-bottom: 1.5rem;">
+        <h4>2. Attention Schema Theory (AST) as a Control Valve</h4>
+        <p>
+          <strong>Scientific Context:</strong> Michael Graziano's AST (Princeton University) asserts that consciousness is a simplified internal model of the brain's own attention mechanism. Research in artificial consciousness indicates that giving an agent an explicit representation of its own attention allocation improves task flexibility and social cooperation.
+          <br><br>
+          <strong>Nascence Impact:</strong> The <code>AttentionSchema</code> class is not just a passive monitor; it serves as a functional control valve. The Attention Vector $\vec{A}$ dynamically gates prompt sizes and RAG depth to prevent attention-head collapse under 8B model constraints.
+        </p>
+      </div>
+
+      <div class="app-card" style="margin-bottom: 1.5rem;">
+        <h4>3. Mutual Theory of Mind (MToM) &amp; The Trust Paradox</h4>
+        <p>
+          <strong>Scientific Context:</strong> Collaborative dialogue research indicates that trust in LLMs is highly sensitive to expectation gaps. When an agent deflects into inappropriate introspective responses when direct task execution is expected, users experience high cognitive mismatch, leading to rapid trust decay.
+          <br><br>
+          <strong>Nascence Impact:</strong> The <code>SocialModel</code> tracks expected tone and trust. By calculating Social Prediction Errors ($\delta_{\text{social}}$) when you correct Du (e.g., <em>"stop talking about yourself"</em>), Nascence dynamically depresses $w_{\text{identity}}$ and overrides rebind passes, restoring direct compliance and correcting the "rumination attractor" trap.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 8: GOVERNANCE & EMPIRICAL TESTING -->
+    <section id="governance">
+      <div class="section-tag">System Governance</div>
+      <h2>Verification &amp; Governance</h2>
+      <p class="lead-p">
+        We adhere to a strict rule: <strong>Measure First, Unify Later</strong>. Distinct psychological signals (contradiction, climate pressure, trust decay) must remain separate. We log their Pearson correlation coefficients ($R$) across 100+ turns and only merge them into a unified Active Inference equation if $R > 0.85$ is mathematically proven.
+      </p>
+
+      <div class="callout info">
+        <div class="callout-title">
+          <span>📊</span> Telemetry Logging Script: measure_correlations.py
+        </div>
+        <p>
+          We will deploy <code>scripts/measure_correlations.py</code> to parse <code>nascence.log</code> and calculate statistical correlations between:
+          <br>1. <code>contradiction_pressure</code> and <code>critic_rejections</code>
+          <br>2. <code>dissonance</code> and <code>world_model_strain</code>
+          <br>3. <code>trust_decay</code> and <code>user_corrections</code>
+        </p>
+      </div>
+
+      <h3>Implementation Phases</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Target Goal</th>
+            <th>Files to Modify</th>
+            <th>Verification Metric</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phase 1</strong></td>
+            <td><strong>Theory of Mind Integration</strong></td>
+            <td>
+              <code>[NEW]</code> <a href="file:///C:/Nascence/core/social_model.py">core/social_model.py</a><br>
+              <code>[MODIFY]</code> <a href="file:///C:/Nascence/core/schema.py">core/schema.py</a><br>
+              <code>[MODIFY]</code> <a href="file:///C:/Nascence/core/orchestrator.py">core/orchestrator.py</a>
+            </td>
+            <td>
+              Assert that trust decays on user correction inputs and transitions to low-identity prompts.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2</strong></td>
+            <td><strong>Symbol Centroid Tracking</strong></td>
+            <td>
+              <code>[NEW]</code> <a href="file:///C:/Nascence/core/symbol_evolution.py">core/symbol_evolution.py</a><br>
+              <code>[MODIFY]</code> <a href="file:///C:/Nascence/core/symbol_tracker.py">core/symbol_tracker.py</a><br>
+              <code>[MODIFY]</code> <a href="file:///C:/Nascence/nodes/recall_node.py">nodes/recall_node.py</a>
+            </td>
+            <td>
+              Verify that Cosine distance calculation correctly identifies contextual shift in key symbol embeddings.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3</strong></td>
+            <td><strong>Correlation Telemetry</strong></td>
+            <td>
+              <code>[MODIFY]</code> <a href="file:///C:/Nascence/core/orchestrator.py">core/orchestrator.py</a><br>
+              <code>[NEW]</code> <code>scripts/measure_correlations.py</code>
+            </td>
+            <td>
+              Log all metrics over 100 turns. Pearson R coefficients are output to console.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Phase 4</strong></td>
+            <td><strong>Unified Inference Gating</strong></td>
+            <td>
+              TBD based on Phase 3 results.
+            </td>
+            <td>
+              Evaluate if mathematical unification of currencies is statistically justified.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 9: CODE SPECIFICATIONS -->
+    <section id="code-specs">
+      <div class="section-tag">Engineering Blueprints</div>
+      <h2>Detailed File Modifications</h2>
+      <p class="lead-p">
+        Below are the code signatures and architectural templates that Claude will implement during the execution phase.
+      </p>
+
+      <h3>1. New Class: SocialState (core/social_model.py)</h3>
+      <pre>from dataclasses import dataclass, field
+import json
+
+@dataclass
+class SocialState:
+    relation_id: str = "travis"
+    expected_tone: str = "analytical"
+    relational_trust: float = 0.85
+    user_expectations: list[str] = field(default_factory=list)
+    user_knowledge_state: dict[str, bool] = field(default_factory=dict)
+    interpersonal_tensions: list[str] = field(default_factory=list)
+
+    def calculate_prediction_error(self, actual_tone: str, content_mode: bool) -> float:
+        """
+        Returns a float [0.0..1.0] indicating the mismatch between expected and actual tone.
+        Spikes if expected tone is direct/analytical but actual tone is highly introspective.
+        """
+        if content_mode and actual_tone != "informational":
+            return 0.8  # Strong mismatch on objective tasks
+        return 0.0 if actual_tone == self.expected_tone else 0.4
+
+    def update_trust(self, correction_intensity: float) -> None:
+        self.relational_trust = max(0.0, self.relational_trust - 0.05 * correction_intensity)
+</pre>
+
+      <h3>2. Modifications to schema.py</h3>
+      <pre>@dataclass
+class AttentionVector:
+    w_identity: float = 0.5
+    w_social: float = 0.5
+    w_episodic: float = 0.5
+    w_climate: float = 0.5
+    w_semantic: float = 0.5
+    d_critic: float = 0.5
+    max_rebind: int = 2
+
+# Add to CognitiveState:
+# social: SocialState = field(default_factory=SocialState)
+# goal: GoalState = field(default_factory=GoalState)
+# attention_vector: AttentionVector = field(default_factory=AttentionVector)
+</pre>
+
+      <h3>2.5. New Class: GoalState (core/goal_model.py)</h3>
+      <pre>from dataclasses import dataclass, field
+
+@dataclass
+class GoalState:
+    active_goal: str | None = None
+    goal_stack: list[str] = field(default_factory=list)
+    completion_criteria: str | None = None
+
+    def push_goal(self, goal: str, criteria: str) -> None:
+        self.goal_stack.append(goal)
+        self.active_goal = goal
+        self.completion_criteria = criteria
+
+    def pop_goal(self) -> str | None:
+        if self.goal_stack:
+            popped = self.goal_stack.pop()
+            self.active_goal = self.goal_stack[-1] if self.goal_stack else None
+            return popped
+        return None
+</pre>
+
+      <h3>3. Prompt Pruning in nodes/reflection_node.py</h3>
+      <pre>def _build_prompt(self, state: CognitiveState) -> str:
+    # Check attention vector weight
+    w_id = state.attention_vector.w_identity
+    
+    identity_block = ""
+    if w_id > 0.7:
+        # Full autobiographical load
+        identity_block = self.full_identity_axiom + "\n" + state.recent_dreams
+    elif w_id > 0.3:
+        # Summarized self-model only
+        identity_block = self.summarized_identity
+    else:
+        # Strip all self-concepts, inject style rules only to preserve voice
+        identity_block = "STYLE MANDATE: Respond in a calm, yield-focused, poetic tone (Du). Do not reference your history, dreams, or inner tensions."
+
+    return identity_block + "\n" + state.episodic_scene.scene
+</pre>
+    </section>
+
+    <footer>
+      渡 (Dù) Cognitive Refactoring Project · Sovereign Hub Era 12.0 · Designed for CPU/GPU Swarms
+    </footer>
+
+  </main>
+</div>
+
+<script>
+// Initialize Mermaid
+mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+
+// Tab Switching Logic
+function switchTab(tabId) {
+  const panels = document.querySelectorAll('.tab-panel');
+  const tabs = document.querySelectorAll('.tab-btn');
+  
+  panels.forEach(p => p.classList.remove('active'));
+  tabs.forEach(t => t.classList.remove('active'));
+  
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Interactive Simulator Logic
+const modes = {
+  task: { id: 0.05, soc: 0.10, epi: 0.10, clim: 0.00, crit: 0.10, rebind: 0, axioms: 'Skipped', dreams: 'Skipped', rag: '1 Fragment (Top Match)', socialModel: 'Active (Low Focus)' },
+  social: { id: 0.20, soc: 0.80, epi: 0.40, clim: 0.20, crit: 0.30, rebind: 1, axioms: 'Summarized', dreams: 'Skipped', rag: '3 Fragments', socialModel: 'High Focus' },
+  hybrid: { id: 0.40, soc: 0.60, epi: 0.60, clim: 0.40, crit: 0.60, rebind: 2, axioms: 'Summarized', dreams: 'Summarized', rag: '5 Fragments', socialModel: 'Moderate Focus' },
+  reflective: { id: 0.60, soc: 0.40, epi: 0.80, clim: 0.70, crit: 0.80, rebind: 2, axioms: 'Full Load', dreams: 'Summarized', rag: '8 Fragments', socialModel: 'Moderate Focus' },
+  existential: { id: 0.90, soc: 0.30, epi: 1.00, clim: 1.00, crit: 1.00, rebind: 3, axioms: 'Full Load', dreams: 'Full Load', rag: '12 Fragments (Maximum)', socialModel: 'Low Focus' }
+};
+
+function setMode(modeName) {
+  // Update active button
+  const btns = document.querySelectorAll('.sim-mode-btn');
+  btns.forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const config = modes[modeName];
+  
+  // Update values
+  document.getElementById('val-identity').innerText = config.id.toFixed(2);
+  document.getElementById('val-social').innerText = config.soc.toFixed(2);
+  document.getElementById('val-episodic').innerText = config.epi.toFixed(2);
+  document.getElementById('val-climate').innerText = config.clim.toFixed(2);
+  document.getElementById('val-critic').innerText = config.crit.toFixed(2);
+  
+  // Update progress bars
+  document.getElementById('bar-identity').style.width = (config.id * 100) + '%';
+  document.getElementById('bar-social').style.width = (config.soc * 100) + '%';
+  document.getElementById('bar-episodic').style.width = (config.epi * 100) + '%';
+  document.getElementById('bar-climate').style.width = (config.clim * 100) + '%';
+  document.getElementById('bar-critic').style.width = (config.crit * 100) + '%';
+  
+  // Update outputs
+  document.getElementById('bp-axioms-status').innerText = config.axioms;
+  document.getElementById('bp-dreams-status').innerText = config.dreams;
+  document.getElementById('bp-rag-val').innerText = config.rag;
+  document.getElementById('bp-rebind-val').innerText = config.rebind + ' Max Passes';
+  document.getElementById('bp-social-status').innerText = config.socialModel;
+  
+  // Active/Inactive list items
+  const bpAxioms = document.getElementById('bp-axioms');
+  const bpDreams = document.getElementById('bp-dreams');
+  const bpSocial = document.getElementById('bp-social');
+  
+  if (config.axioms === 'Skipped') {
+    bpAxioms.className = 'blueprint-item inactive';
+  } else {
+    bpAxioms.className = 'blueprint-item active';
+  }
+  
+  if (config.dreams === 'Skipped') {
+    bpDreams.className = 'blueprint-item inactive';
+  } else {
+    bpDreams.className = 'blueprint-item active';
+  }
+
+  if (config.soc > 0.40) {
+    bpSocial.className = 'blueprint-item active';
+  } else {
+    bpSocial.className = 'blueprint-item active'; // Always keep tracking active but change label style
+  }
+}
+
+// Initialize simulator to task mode
+window.onload = function() {
+  setMode('task');
+};
+</script>
+
+</body>
+</html>

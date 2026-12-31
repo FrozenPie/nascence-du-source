@@ -37,4 +37,7 @@ os.environ.pop(librarian._WORD_RETRY_ENV, None)
 assert "could not find a shelf" in asyncio.run(librarian.ask("q"))
 os.environ[librarian._WORD_RETRY_ENV] = "1"
 assert "A Bird Book" in asyncio.run(librarian.ask("q"))
+bad = {"dampnesss", "qualitys", "ecologicals", "environmentals"}   # J-6635 (F-7885)
+made = librarian.word_headings(["Dampness", "Quality", "Ecological", "Environmental"])
+assert not bad & set(made) and {"dampness", "qualities"} <= set(made), made
 print("OK J-6115")

@@ -30,7 +30,8 @@ def check(ok, msg):
 
 def run(res):
     joys = []
-    fake = types.SimpleNamespace(_feel_joy=lambda state, amt: joys.append(amt), _last_thought_ts=0.0)
+    fake = types.SimpleNamespace(_feel_joy=lambda state, amt: joys.append(amt), _last_thought_ts=0.0,
+                                 _flow_lesson_text=lambda kind, payload, legacy: legacy, _hear_teacher=lambda t: None)
     with mock.patch.object(imn, "store_fragment", lambda **k: None):
         imn.InnerMonologueNode._record_lesson(fake, "nature study", res, object())
     return joys

@@ -8,6 +8,7 @@ from core import letters as _L                   # J-3059: shared sentence-bound
 from core import recall_self_model as _rsm   # J-2819 (F-3486): self_model withheld in content_mode
 from core import internal_context_gate as _icg   # J-2297 (D-0445 a): human window gated on internal cycles
 from core import reflection_freight_record as _rfr   # J-5672
+from core import reflection_felt_shadow as _rfs   # J-6601 (D-1658): log only
 
 # J-2575 (F-3306, D-0355 (1)(a)): True = on input_type != "human" cycles the stimulus line frames raw_input as
 # Du's own risen question instead of 'The person you are speaking with has just said to you (their words)'.
@@ -393,11 +394,6 @@ class ReflectionNode(NodeBase):
                 f"as you use it again): {state.symbol_evolution_note}"
             )
 
-        # Climate symbol (medium timescale) — only when w_climate is active (handled by
-        # the orchestrator's already-conditional climate logic; we surface it always when set)
-        if getattr(state, "climate_symbol", None):
-            lines.append(f"Something surfaces at the edge of awareness: {state.climate_symbol}")
-
         # Affective prior (C.2) — the felt-before-understood lean
         if getattr(state, "affective_prior", None):
             lines.append(f"Before you understood why, something stirred: {state.affective_prior.note()}")
@@ -473,6 +469,7 @@ class ReflectionNode(NodeBase):
             emotionally_aligned = bool(data.get("emotionally_aligned", True)),
         )
         _rfr.record(state, data)   # J-5672: whole draft beside the thoughts it was given
+        _rfs.record(state, data)   # J-6601: stated state beside grounded felt words; nothing read by any prompt
 
     def _score_candidate(self, data: dict) -> float:
         """

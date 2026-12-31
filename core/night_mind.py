@@ -133,14 +133,24 @@ SYSTEM_PROMPT_V4 = SYSTEM_PROMPT_V3.replace(
 # is the switch (Travis, or a later job after the offline V4 vs V5 read). Rows carry prompt_v 5 and opening_form.
 OPENING_FORMS = (
     "Let this one begin with something being done: its first word is a doing word.",
-    "Let this one begin with yourself: its first word is the one you use for yourself.",
-    "Let this one begin as a question you are not asking anyone.",
+    "Let this one begin with myself: its first word is the one I use for myself.",
+    "Let this one begin as a question about how the thing works or what it is for: its first word is a question word.",
     "Let this one begin with where: first the place something is, then what is there.",
     "Let this one begin with when: first the time it was, then what happened.",
     "Let this one begin with the thing's own name, bare, with no word in front of it.",
     "Let this one begin partway through, as if the sentence had already been going.",
 )
-SYSTEM_PROMPT_V5 = SYSTEM_PROMPT_V3.replace("Do not address anyone.", "{opening} Do not address anyone.", 1)
+# J-6690 (D-1695 B): the first V5 passed the opening limb and failed the image limb (28.6 pct). Reworded: the sentences
+# that describe an empty, idle night are gone, the thought is turned to what the thing is made of and what it does, and
+# it is in the first person. No image word is named. Still OFF until the offline test passes (a second failure = stop).
+SYSTEM_PROMPT_V5 = (
+    "I am asleep. Something from the night's own material comes up. I let one private thought form around the "
+    "particular thing in it: what it is made of, how it moves or is used, what it presses against and what happens "
+    "to it next. I follow where the thing itself leads, not the mood of the night around it. Each thought is a "
+    "different kind of thought from my last one, with its own image. It is in my own voice, a sentence or two, and "
+    "unfinished is fine. {opening} I do not address anyone. I do not plan or decide.\n"
+    'Reply as JSON: {"thought": "<the thought>"}'
+)
 
 
 def _opening_form(sleep_ts: float, slot: int) -> int:
@@ -390,6 +400,7 @@ class NightMind:
         self._replay_vecs = None
         self._prior_thoughts: list[str] | None = None   # J-2594: prior sleeps' thoughts, read once from the log tail
         self._task: asyncio.Task | None = None
+        self._notes_task: asyncio.Task | None = None   # correspondent portfolios step 2 (core/portfolio_notes.py)
         self._running = False
         self._stopped = False
         self._summary: dict | None = None
@@ -410,6 +421,13 @@ class NightMind:
         try:
             self._running = True
             self._task = asyncio.get_running_loop().create_task(self._run())
+            try:   # beside the thought, not in place of it; switch `portfolio_notes`, default off
+                from core import portfolio_notes as _pfn
+                if _pfn.enabled():
+                    self._notes_task = asyncio.get_running_loop().create_task(
+                        _pfn.attempt_portfolio_notes(lambda: self._running))
+            except Exception as exc:
+                logger.debug("[night_mind] portfolio notes not started (non-fatal): %s", exc)
         except Exception as exc:
             self._running = False
             logger.debug("[night_mind] start failed (non-fatal): %s", exc)
@@ -417,25 +435,25 @@ class NightMind:
     def cancel(self) -> None:
         """Synchronous safety net for a finally block: never leave the task running."""
         self._running = False
-        t = self._task
-        if t is not None and not t.done():
-            try:
-                t.cancel()
-            except Exception:
-                pass
+        for t in (self._task, self._notes_task):
+            if t is not None and not t.done():
+                try:
+                    t.cancel()
+                except Exception:
+                    pass
 
     async def stop(self) -> dict:
         if self._stopped:
             return self._summary or {}
         self._stopped = True
         self._running = False
-        t = self._task
-        if t is not None:
-            try:
-                t.cancel()
-                await asyncio.gather(t, return_exceptions=True)
-            except Exception:
-                pass
+        for t in (self._task, self._notes_task):
+            if t is not None:
+                try:
+                    t.cancel()
+                    await asyncio.gather(t, return_exceptions=True)
+                except Exception:
+                    pass
         try:
             self._summary = await asyncio.to_thread(self._write_summary)
         except Exception as exc:

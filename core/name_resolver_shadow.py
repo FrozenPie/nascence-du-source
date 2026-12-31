@@ -9,7 +9,8 @@ Never a judge, grounder, model call or world feed. Confidence is never 1.0 (noth
 0.7, two independent own records that agree 0.85.
 
 SHADOW ONLY: `observe(site, text)` is called with the text a helper tool is about to read (left-lane grounder input,
-deliberation integrate input). For each known name found it appends what the resolver WOULD have said, with source and
+deliberation integrate input, and the judge panel input,
+which is the live one (J-6686: the grounder path is stopped by D-1217 and the live take is paused). For each known name found it appends what the resolver WOULD have said, with source and
 confidence, to data/name_resolver_shadow.jsonl. Nothing here changes any prompt; the return value is ignored by the
 callers. Off unless flow switch `name_resolver_shadow` is on; every path is fail-open and returns None/[].
 Read it offline: does the helper input mention a known name, and would a lookup have said what it names.

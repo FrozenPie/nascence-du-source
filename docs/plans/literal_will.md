@@ -13,17 +13,22 @@
 ```plan-state
 stage: shadow
 phase: Phase 0 shadow live; multi-clause verdict fix ported+verified (J-0654); Phase 0->1 gate NO-GO on judge accuracy
-verified: 2026-12-08
-evidence_read: 2026-08-24
+verified: 2026-12-31
+evidence_read: 2026-12-26
 gate: literal_will_retro_report.md judge correctness >= 80pct AND no stratum < 60pct (currently 66pct, several strata below 60)
-next: J-5294 retro judge on the 48-row corpus and J-5091 judge-batch remainder (both lab, Du down), then re-read the gate; D-0021 Phase 0 hold untouched
+next: Flip stopped (F-8061). J-6764: pre-registered rules-first cascade test on new rows, no flip (D-0021).
 cluster: 1
 ```
 
 
 ---
 
-## Current State — verified 2026-11-30
+## Current State — verified 2026-12-31
+
+- **2026-12-31** (F-8132): J-6453: the look family's volition + object path now needs a willed look verb somewhere in the thought (live code, no flag; merge 983d6dc6). Replayed over 1680 thoughts: 7 fired looks dropped, none a clear real look; non-look readings unchanged. Not the per-clause form, which lost real looks.
+- **2026-12-28** (F-8061): J-6664 rerun done (D-1703): STOP per kill criterion, hold Phase 0. Judge 79% old (bar 80), metaphor-with-object 71%; fresh 82% but past tense 1/6. The idea is not retired: rules-first with judge on GRAY scored well post hoc; a pre-registered test is queued. Reports on branch jobrun/J-6664.
+
+- **2026-12-26**: J-6664 (D-1703): labels lw033-lw047 agree 15/15, fresh rows frozen, one judge prompt revision made in scripts/literal_will_retro.py (branch jobrun/J-6663). Rerun not yet run.
 - **2026-11-30** (F-6181): J-5267: 32 candidates second-read by Claude (model-labelled, D-0838); 15 high-confidence rows added to corpus (now 48). Regex strata were mostly mis-fit (other_person only 2 true members). F-6181.
 
 - **2026-11-30**: PA-0 audit 2026-11-30: stale-check clean; the 32-candidate labelling had no job, now queued (D-0838 allows model second reader).

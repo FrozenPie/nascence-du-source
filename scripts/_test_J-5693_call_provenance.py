@@ -18,6 +18,11 @@ def check(name, cond):
 
 tmp = Path(tempfile.mkdtemp(prefix="J-5693_"))
 pcp._FILE = tmp / "prompt_call_provenance.jsonl"
+# J-6587 (F-7837): the test fence refused these live-file writes; each store now points at a temp path.
+import importlib as _il
+for _mn, _an in (("core.telemetry", "_CALLS"), ("core.telemetry", "_STATIONS")):
+    _mo = _il.import_module(_mn)
+    setattr(_mo, _an, type(getattr(_mo, _an))(tmp / Path(str(getattr(_mo, _an))).name))
 flow_switch._SWITCH_F = tmp / "flow_switches.json"
 flow_switch._cache.update({"ts": 0.0, "v": {}, "path": None})
 check("switch registered", "prompt_call_provenance" in flow_switch.SWITCHES)

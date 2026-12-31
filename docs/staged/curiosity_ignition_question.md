@@ -16,7 +16,7 @@
 ```plan-state
 stage: live
 phase: flow prompt live (325 flow rows by 12-08); write-ahead built, WRITE_AHEAD_LIVE False; interests not agreed
-verified: 2026-12-13
+verified: 2026-12-24
 next: J-5712 interests view and grouping replay (lab); J-5713 standing aim out of the book bag behind a switch; J-5020 founder blind labels; J-5128 flip WRITE_AHEAD_LIVE at next restart, then read after 20 rows.
 cluster: 6
 ```
@@ -348,6 +348,8 @@ Known risks to check in replay: the 7B seat returns dict-shaped items intermitte
 with only the last cycle shown, a thread left open one cycle earlier can be dropped.
 
 ## Current state (2026-11-26, session 163dd175)
+
+- **2026-12-24** (F-7668): J-5773: book would-pick log read (31 reread rows, 14 differ, all via the aim word 'garden'; explore shift 0.0083). D-1625 (claude): book_bag_no_aim turned ON, live at next start; undo with scripts/flow_switch.py off book_bag_no_aim.
 - **2026-12-13**: J-5712 done 12-13: embedder grouping replay gives pair F1 0.46 at cosine 0.35 (lexical 0); 3 interests held on 30 days, subjects shift with threshold. Interests stay unwired.
 
 - **2026-12-08** (F-6731): J-5713 built and merged (76114f49): switch book_bag_no_aim, OFF, drops the standing aim from the book bag; would-pick log data/book_aim_shadow.jsonl starts at the next Du boot; J-5773 reads it and decides the flip (D-1323).

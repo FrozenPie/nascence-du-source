@@ -17,8 +17,8 @@
 ```plan-state
 stage: deferred
 phase: Tier 1 read-back PAUSED (D-0615, 11-02); Tier 2 Phase A observe-only logging; lens paused (D-1037); Phase B not authorized
-verified: 2026-12-12
-evidence_read: 2026-12-08
+verified: 2026-12-26
+evidence_read: 2026-12-26
 next: Shelved 2026-12-08 (founder). Reopen when the D-1168 defeater fires (DuX1 relational tests), or J-2220 finds 3 beliefs with 5+ cycles.
 cluster: 7
 ```
@@ -173,7 +173,9 @@ amplification / inflation, semantic-memory conceptual change). Plan is for revie
 
 ---
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-26
+
+- **2026-12-26** (F-7968): J-2220 closed (D-1642 smaller read): 47 belief-tagged cycles, one belief holds 26, no other more than 6; the F-2127 cross-belief question is unanswerable on held data and the tag has not been written since 11-22.
 - **2026-12-12** (F-6999): J-2220 2026-12-12: gate unmet (47 tagged cycles, only 2 beliefs with 5+; two more at 4). No belief-tagged cycle since 11-22 because orchestrator guidance injections stopped (F-6718, F-6850; J-5765). Reopen condition cannot move until that matcher changes.
 
 - **2026-12-08**: Read 12-08 (F-6535): 753 would-inject rows, 0 verbatim hits. D-1168 ruled (b): read-back off, lens paused, instruments keep writing. J-3327 closed as not needed.

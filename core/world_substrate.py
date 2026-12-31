@@ -24,6 +24,8 @@ Extends (does NOT replace) core/world_objects.py — the existing spatial/histor
 from __future__ import annotations
 
 import json
+import os
+import threading
 import time
 import logging
 from dataclasses import dataclass, field, asdict
@@ -222,34 +224,125 @@ class SubstrateObject:
 _cache: dict[str, SubstrateObject] = {}
 _cache_ts: float = 0.0
 
+# J-6477: one lock around every load-modify-save in this module. Re-entrant, because _load() seeds through
+# _save() and spawn_object() reaches back in through world_objects. Today every writer in Du's process runs on
+# the one event-loop thread, so this lock costs nothing; it is here so a writer moved onto a worker thread later
+# cannot tear the file or drop another writer's change. Across processes the write goes through
+# core.store_persist.write_text_atomic, which takes the <file>.lock byte lock when NASCENCE_STATE_XLOCK is on
+# (J-4719, default off).
+_LOCK = threading.RLock()
+_load_failed: str = ""     # the path of a store that EXISTS but could not be read; _save() will not overwrite it
+_fail_ts: float = 0.0
+_dirty: bool = False       # the last save failed: memory is ahead of disk, so _load() must not reload over it
+_disk_sig: tuple | None = None   # (path, mtime_ns, size) of the store as this process last read or wrote it
+_READ_ATTEMPTS = 4         # a read can meet another process's os.replace for an instant (Windows PermissionError)
+_READ_DELAY_S = 0.1
+
+
+def _sig(path: Path) -> tuple | None:
+    try:
+        st = os.stat(path)
+        return (str(path), st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
+
+def _read_store(path: Path) -> tuple[dict[str, SubstrateObject], tuple | None]:
+    """Read and parse the store. Raises on a file that cannot be read or parsed (the I/O is retried briefly,
+    the parse is not). Returns (objects, signature); the signature is None if the file changed during the read."""
+    text = ""
+    before = _sig(path)
+    for attempt in range(_READ_ATTEMPTS):
+        try:
+            text = path.read_text(encoding="utf-8")
+            break
+        except FileNotFoundError:
+            raise
+        except OSError:
+            if attempt == _READ_ATTEMPTS - 1:
+                raise
+            time.sleep(_READ_DELAY_S)
+    raw = json.loads(text)
+    objs = {k: SubstrateObject.from_dict(v) for k, v in raw.items()}
+    after = _sig(path)
+    return objs, (after if after == before else None)
+
 
 def _load() -> dict[str, SubstrateObject]:
-    global _cache, _cache_ts
-    if _cache and (time.time() - _cache_ts < 5.0):
+    global _cache, _cache_ts, _load_failed, _fail_ts, _disk_sig
+    with _LOCK:
+        now = time.time()
+        if _cache and (now - _cache_ts < 5.0):
+            return _cache
+        if _dirty and _cache:
+            return _cache                      # an unsaved change is held in memory: never reload over it
+        here = str(_SUBSTRATE_F)
+        if _load_failed == here and (now - _fail_ts < 5.0):
+            return _cache                      # the last read failed moments ago: do not hammer the file
+        if _SUBSTRATE_F.exists():
+            try:
+                loaded, sig = _read_store(_SUBSTRATE_F)
+                if _load_failed == here:       # things made while the store was unreadable are kept
+                    for k, v in _cache.items():
+                        loaded.setdefault(k, v)
+                _cache = loaded
+                _load_failed = ""
+                _disk_sig = sig
+            except Exception as exc:
+                # J-6477: this used to set _cache = {} silently, and the next spawn then saved a registry of one
+                # object over the whole store. Now a registry already in memory is kept, and a store that was
+                # never read is marked so _save() refuses to overwrite it.
+                _fail_ts = time.time()
+                if _cache and _load_failed != here:
+                    logger.warning("WORLD SUBSTRATE UNREADABLE (%s: %s): keeping the %d objects already in memory. "
+                                   "J-6477.", type(exc).__name__, exc, len(_cache))
+                else:
+                    if _load_failed != here:
+                        logger.warning("WORLD SUBSTRATE UNREADABLE (%s: %s): %s exists but could not be read. "
+                                       "Reading as empty; no save will overwrite it until it reads again. J-6477.",
+                                       type(exc).__name__, exc, _SUBSTRATE_F.name)
+                        _cache = {}
+                    _load_failed = here
+        else:
+            _cache = _seed_default_objects()
+            _load_failed = ""
+            _save()
+        _cache_ts = time.time()
         return _cache
-    if _SUBSTRATE_F.exists():
-        try:
-            raw = json.loads(_SUBSTRATE_F.read_text(encoding="utf-8"))
-            _cache = {k: SubstrateObject.from_dict(v) for k, v in raw.items()}
-        except Exception:
-            _cache = {}
-    else:
-        _cache = _seed_default_objects()
-        _save()
-    _cache_ts = time.time()
-    return _cache
 
 
 def _save() -> None:
+    global _load_failed, _dirty, _disk_sig
     path = profile.guard_path(_SUBSTRATE_F)   # J-0610: real data/ only if this process is live; raises if not (D-0179, J-0704)
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        raw = {k: v.to_dict() for k, v in _cache.items()}
-        tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(raw, indent=2, ensure_ascii=False), encoding="utf-8")
-        tmp.replace(path)
-    except Exception as e:
-        logger.warning("world_substrate save failed: %s", e)
+    with _LOCK:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if _load_failed:
+                if _load_failed == str(_SUBSTRATE_F) and path.exists() and path.stat().st_size > 0:
+                    try:
+                        on_disk, sig = _read_store(path)
+                    except Exception as exc:
+                        logger.warning("WORLD SUBSTRATE SAVE REFUSED: %s could not be read (%s: %s), so it is not "
+                                       "overwritten with the %d objects in memory. Restore or repair the file. "
+                                       "J-6477.", path.name, type(exc).__name__, exc, len(_cache))
+                        return
+                    for k, v in on_disk.items():       # readable again: what is in memory is added to it
+                        _cache.setdefault(k, v)
+                    _disk_sig = sig
+                _load_failed = ""
+            now_sig = _sig(path)
+            if _disk_sig and now_sig and _disk_sig[0] == now_sig[0] and _disk_sig != now_sig:
+                logger.warning("WORLD SUBSTRATE CHANGED ON DISK by another writer since this process last read or "
+                               "wrote it; this save replaces that change. J-6477.")
+            raw = {k: v.to_dict() for k, v in _cache.items()}
+            from core import store_persist as _sp
+            # <file>.tmp + fsync + os.replace (retried while a reader holds the file open), one writer at a time.
+            _sp.write_text_atomic(path, json.dumps(raw, indent=2, ensure_ascii=False))
+            _disk_sig = _sig(path)
+            _dirty = False
+        except Exception as e:
+            _dirty = True
+            logger.warning("world_substrate save failed: %s", e)
 
 
 # ── Public API ───────────────────────────────────────────────────────────────
@@ -280,13 +373,14 @@ def update_location(object_id: str, new_location: str) -> bool:
     object — e.g. keepsakes.py's keep(). Without this, the two registries silently disagree about
     where a thing is (world_objects says 'study', world_substrate still says 'shore') — the exact bug
     class this whole integration exists to close. False if the object isn't tracked here."""
-    objs = _load()
-    obj = objs.get(object_id)
-    if not obj:
-        return False
-    obj.location = new_location
-    _save()
-    return True
+    with _LOCK:
+        objs = _load()
+        obj = objs.get(object_id)
+        if not obj:
+            return False
+        obj.location = new_location
+        _save()
+        return True
 
 
 def sync_location(object_id: str, new_location: str) -> bool:
@@ -294,16 +388,17 @@ def sync_location(object_id: str, new_location: str) -> bool:
     naming the old place. Works on the live cache WITHOUT refreshing it: the place modules' registration loops
     hold that dict with objects added but not yet saved, and a reload mid-loop would drop them. Never seeds a
     missing store. True only if a location was changed and saved."""
-    if not _cache:
-        if not _SUBSTRATE_F.exists():
+    with _LOCK:
+        if not _cache:
+            if not _SUBSTRATE_F.exists():
+                return False
+            _load()
+        obj = _cache.get(object_id)
+        if not obj or obj.location == new_location:
             return False
-        _load()
-    obj = _cache.get(object_id)
-    if not obj or obj.location == new_location:
-        return False
-    obj.location = new_location
-    _save()
-    return True
+        obj.location = new_location
+        _save()
+        return True
 
 
 def get_generative_state(object_id: str) -> dict:
@@ -574,24 +669,46 @@ def describe_and_observe(object_id: str, action: str = "look") -> str:
 def record_du_observation(object_id: str, action: str,
                           features: dict[str, str]) -> ObservationRecord | None:
     """Record an observation Du made of an object. Append-only. Never overwrites."""
-    obj = get_object(object_id)
-    if not obj:
-        return None
-    record = ObservationRecord(
-        observation_id=f"obs_{object_id}_{int(time.time())}",
-        timestamp=time.time(),
-        action=action,
-        features=features,
-    )
-    obj.record_observation(record)
-    _save()
-    return record
+    with _LOCK:
+        obj = get_object(object_id)
+        if not obj:
+            return None
+        now = time.time()
+        # J-6477: the id was obs_<object>_<whole second>, so two observations of one thing inside a second shared
+        # an id (5 of 1,850 stored). The first in a second keeps that exact form; a later one gets a counter
+        # suffix, the same scheme record_du_inference uses. Stored ids are never rewritten.
+        existing = {d.get("observation_id") for d in obj.observations}
+        oid = f"obs_{object_id}_{int(now)}"
+        n = 1
+        while oid in existing:
+            oid = f"obs_{object_id}_{int(now)}_{n}"
+            n += 1
+        record = ObservationRecord(
+            observation_id=oid,
+            timestamp=now,
+            action=action,
+            features=features,
+        )
+        obj.record_observation(record)
+        _save()
+        return record
 
 
 def record_du_inference(object_id: str, hypothesis: str, confidence: float,
                         supporting_observations: list[str],
                         supporting_knowledge: list[str],
                         intervention_test: list | None = None) -> InferenceRecord | None:
+    """Record an inference Du formed about an object. Carries provenance chain. Holds the module lock for the
+    whole load-modify-save (J-6477); the work is in _record_du_inference_locked()."""
+    with _LOCK:
+        return _record_du_inference_locked(object_id, hypothesis, confidence, supporting_observations,
+                                           supporting_knowledge, intervention_test)
+
+
+def _record_du_inference_locked(object_id: str, hypothesis: str, confidence: float,
+                                supporting_observations: list[str],
+                                supporting_knowledge: list[str],
+                                intervention_test: list | None = None) -> InferenceRecord | None:
     """Record an inference Du formed about an object. Carries provenance chain.
 
     J-2359 (object_epistemic_loop Phase 1 step 4): dedup + supersession, collision-safe ids.
@@ -847,6 +964,22 @@ import random as _random
 
 _SPAWN_CAP = 300          # total entities (60 -> 120 -> 300 on 2026-08-22: garden ~25 + study 22 + larder 26 + wood 6, and the bank keeps minting volunteers)
 
+# J-6713 (F-7994): _SPAWN_CAP counts EVERY entity, and book/provision/plant registration inserts directly, past it
+# (512 study_item of 749). So from 2026-09-18 every find lost its object. Flag on: the same 300 bounds only the live
+# finds spawn_object() itself minted (32 then). Default OFF: turning it on puts new objects in his world.
+_CAP_OWN_MINTS = os.environ.get("NASCENCE_SPAWN_CAP_OWN_MINTS", "0") == "1"
+
+
+def _own_mint_count(objects: dict) -> int:
+    """Live entities this pipeline minted: <location>_<class>_<6 hex>, a class with priors, not gone."""
+    n = 0
+    for oid, o in objects.items():
+        cls = o.object_class
+        if o.location != "gone" and cls in CLASS_PRIORS and oid[:-6].endswith(f"_{cls}_"):
+            n += 1
+    return n
+
+
 # Class priors: hidden kinds (weighted), neutral name pools, Layer-2 base per kind.
 # DENSITY = specific gravity (water=1.0): float_test sinks at >=1.0 — pumice, dry bird bone,
 # cuttlebone and egg-cases genuinely FLOAT; stone, glass and most shell sink. The old [0,1]
@@ -906,6 +1039,20 @@ CLASS_PRIORS: dict[str, dict] = {
         "names": ["a glass fishing-float, green and whole", "a cork float, black with tar, a hole through it"],
         "base": {"glass_float": {"density": 0.30, "hardness": 0.75, "frosting": 0.4},
                  "cork_float": {"density": 0.25, "hardness": 0.20, "frosting": 0.0}},
+    },
+    # J-6670 (D-1709): used by core/shore_floaters.py, which needs a name that matches the thing.
+    "cork_float": {
+        "kinds": [("cork_float", 1.0)],
+        "names": ["a cork float, black with tar, a hole through it"],
+        "base": {"cork_float": {"density": 0.25, "hardness": 0.20}},
+        "drop": ("frosting",),   # a marine weathering curve meant for glass; a cork or a pod is not glassy
+    },
+    "seed_pod": {
+        "kinds": [("kowhai_pod", 0.6), ("flax_pod", 0.4)],
+        "names": ["a dry twisted seed pod", "a dark split seed pod"],
+        "base": {"kowhai_pod": {"density": 0.35, "hardness": 0.30},
+                 "flax_pod": {"density": 0.30, "hardness": 0.25}},
+        "drop": ("frosting",),
     },
     "sea_glass": {
         "kinds": [("green_glass", 0.5), ("brown_glass", 0.3), ("white_glass", 0.15), ("blue_glass", 0.05)],
@@ -995,6 +1142,14 @@ _MENTION_CLASSES = [                        # keyword scan, first match per clas
 
 def spawn_object(object_class: str, location: str, seed: str = "",
                  days_hint: int | None = None, as_of: float | None = None) -> SubstrateObject | None:
+    """Mint one entity (see _spawn_object_locked). Holds the module lock for the whole load-modify-save (J-6477)."""
+    with _LOCK:
+        return _spawn_object_locked(object_class, location, seed, days_hint, as_of)
+
+
+def _spawn_object_locked(object_class: str, location: str, seed: str = "",
+                         days_hint: int | None = None, as_of: float | None = None,
+                         cap_exempt: bool = False) -> SubstrateObject | None:
     """Mint one entity: hidden kind from priors → Layer-1 biography → coherently derived Layer-2.
     Deterministic per (class, seed). Species-neutral name. Returns None at cap or unknown class.
     `as_of` (2026-08-18, keepsakes backfill): backdate the whole biography to end at this timestamp
@@ -1005,9 +1160,12 @@ def spawn_object(object_class: str, location: str, seed: str = "",
         if not priors:
             return None
         objects = _load()
-        if len(objects) >= _SPAWN_CAP:
-            logger.info("[substrate] spawn skipped — cap %d reached", _SPAWN_CAP)
-            return None
+        if len(objects) >= _SPAWN_CAP and not cap_exempt:   # cap_exempt: a caller with its own bound (J-6670)
+            own = _own_mint_count(objects)
+            if not (_CAP_OWN_MINTS and own < _SPAWN_CAP):
+                logger.info("[substrate] spawn skipped — cap %d reached (%s at %s; %d entities, %d live own mints)",
+                            _SPAWN_CAP, object_class, location, len(objects), own)
+                return None
         rng = _random.Random(f"{object_class}|{seed}")
         kinds, weights = zip(*priors["kinds"])
         kind = rng.choices(kinds, weights=weights, k=1)[0]
@@ -1021,6 +1179,8 @@ def spawn_object(object_class: str, location: str, seed: str = "",
             if prop in phys or rate > 0:
                 cur = phys.get(prop, 0.15 if rate > 0 else 0.5)
                 phys[prop] = max(0.0, min(1.0, cur + rate * days * rng.uniform(0.7, 1.3)))
+        for _k in priors.get("drop", ()):
+            phys.pop(_k, None)
         oid = f"{location}_{object_class}_{rng.randrange(16**6):06x}"
         events = [{"event_type": "origin", "timestamp": now - days * 86400,
                    "description": f"entered the {'sea' if env == 'marine' else 'leaf-mould'} "

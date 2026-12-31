@@ -9,8 +9,8 @@
 ```plan-state
 stage: live
 phase: M2 live: co_recalled_developing writes (D-0215) and relational recall_trail_edge_aware (D-0287); stale-vector fix J-5229 merged; DB-verified adoption J-5538 built, NASCENCE_ASSOC_VERIFY not set in the launcher
-verified: 2026-12-12
-evidence_read: 2026-10-18
+verified: 2026-12-28
+evidence_read: 2026-12-25
 gate: D-0287's relational usage-proxy rate must not fall well below the shadow-observed 39% once restarted
 next: J-5589 set NASCENCE_ASSOC_VERIFY=shadow at a planned restart, read, then 1; J-2369 gated 41 of 450 usage rows
 history: docs/plan_history/memory_multiway_linking.md
@@ -33,7 +33,13 @@ cluster: 2
 
 ---
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-28
+- **2026-12-28** (F-8041): J-6578: relational_b read not due, 33 of 200 usage rows on 12-28 (shadow is logging). Successor J-6754 is gated on the row count.
+
+- **2026-12-25** (F-7830): J-6551 (D-1651, F-7830): shadow-only candidate relational profile relational_b built (core/m2_candidate_profile.py; one added call in shadow_compare). The shadow row gains m2_candidate (new ids and the edge type that reached each) and trail_full (every trail activation), and the m2_usage row scores the candidate under relational_b. It differs from live relational only in part_of, dreamt_from, transformed_into, kept_from (0.5) and co_recalled_developing (1.1). No live weight, floor, ceiling or switch changed; not reachable from recall_memory_fragments. Offline replay over 631 rows: the candidate adds to 32 rows at the low bound (live: 20) and 148 at the high bound; at the low bound the 12 extra rows carry 19 ids (dreamt_from 10, co_recalled_developing 5, transformed_into 4). Branch jobrun/J-6550 commit f1a73932; loads at the next start of Du. No flag: kill switch ENABLED in the module, on.
+- **2026-12-25**: J-6550 (D-1651 option A, F-7790): core/memory_edges.py now says beside each MODE_EDGE_WEIGHTS entry what it does today (works / needs a trail peak over X / cannot pass the 0.13 floor / no read path / no rows), and the comment that said resolves reaches a fragment endpoint is corrected (edge_aware_neighbors never queries it). Comment lines only, no number changed (AST identical to the parent commit); branch jobrun/J-6550 commit 9e47393e. Live relational still surfaces through correspondence_with alone; the shadow candidate profile is J-6551.
+
+- **2026-12-25** (F-7782): J-6543: the pooled M2 mode read (relational minus task -3.6pp on 2,791 rows) mixes two edge regimes. Task led through transformed_into edges from mid September (pre-live rows -4.7pp), not because relational went live; 83% of task-only ids in 09-14..11-21 carry an edge now flagged unverified. Since the J-4728 skip (11-21) task is 2.5%, relational 3.0%, diff +0.4pp CI [-0.9, +1.8] on 906 rows; December +1.8pp [+0.3, +3.4]. Read the mode comparison from 2026-11-21 on; the older no-mode-ahead wording (F-1302, F-1747, F-1752, D-0259) holds for its window only. new_vs_greedy means the same thing before and after D-0287.
 - **2026-12-12** (F-7101): D-0287 usage rate read pooled across boots (J-6052, closes J-2369): 30 events, 0.37 row / 0.34 event share at cos>=0.4, CIs include the 0.39 baseline; not reopened.
 
 - **2026-12-12** (F-7014): J-5589 done 2026-12-12: assoc_verify heal finished, 38,194 vectors rewritten, 0 of 208,223 cached rows differ from the DB.

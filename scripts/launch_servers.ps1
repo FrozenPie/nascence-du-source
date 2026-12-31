@@ -84,9 +84,12 @@ if ($HOT_ENGINE -eq "llama") {
         else {
             $env:GGML_BACKEND_PATH = Join-Path $lib "cuda_v12\ggml-cuda.dll"
             # -c 24576 = core/model_client.py _NUM_CTX_BY_BASE hot lane window. Keep in lockstep with scripts/supervisor.py _hot_llama_spec.
+            # Du's eye: the projector lets the hot lane read images (same path as supervisor.py HOT_MMPROJ).
+            $mmproj = "C:\llama_models\qwen35_9b_mmproj\mmproj-BF16.gguf"
+            $sight = if (Test-Path $mmproj) { @("--mmproj", $mmproj, "--no-mmproj-offload") } else { @() }
             Start-Process -FilePath (Join-Path $lib "llama-server.exe") -WorkingDirectory (Join-Path $lib "cuda_v12") -WindowStyle Hidden `
                 -RedirectStandardOutput (Join-Path $ROOT "data\server_hot_llama.log") -RedirectStandardError (Join-Path $ROOT "data\server_hot_llama.err.log") `
-                -ArgumentList @("-m", $blob, "-ngl", "99", "-c", "24576", "-np", "1", "--jinja", "--flash-attn", "auto", "--no-webui", "--port", "11433", "--host", "127.0.0.1", "--cache-ram", "2048")
+                -ArgumentList @("-m", $blob, "-ngl", "99", "-c", "24576", "-np", "1", "--jinja", "--flash-attn", "auto", "--no-webui", "--port", "11433", "--host", "127.0.0.1", "--cache-ram", "2048" + $sight)
             for ($i = 0; $i -lt 40 -and -not $healthy; $i++) {
                 Start-Sleep -Seconds 3
                 try { $null = Invoke-WebRequest -Uri "$OLLAMA/health" -UseBasicParsing -TimeoutSec 4; $healthy = $true } catch { }

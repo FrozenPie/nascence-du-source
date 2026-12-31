@@ -4,6 +4,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from core import ignition_promotion as ip
+SHIPPED = ip.PROMOTION_LIVE
+ip.PROMOTION_LIVE = False      # the flag-off cases set it themselves; it ships True since D-1619
 assert str(Path(ip.__file__).resolve()).startswith(str(ROOT)), ip.__file__
 FAILS = []
 def check(n, c):
@@ -28,7 +30,7 @@ ip.register(orch)
 with tempfile.TemporaryDirectory() as tmp:
     ip._LOG = Path(tmp) / "shadow.jsonl"
     last = lambda: json.loads(ip._LOG.read_text(encoding="utf-8").splitlines()[-1])
-    check("PROMOTION_LIVE ships False", ip.PROMOTION_LIVE is False)
+    check("PROMOTION_LIVE ships True (D-1619)", SHIPPED is True)
     for saw in (False, None, True):
         asyncio.run(ip.attempt_promotion(SIG, "held", scan_saw=saw))
         r = last()

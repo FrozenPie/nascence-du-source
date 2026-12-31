@@ -30,11 +30,10 @@
 ```plan-state
 stage: live
 phase: Witness runs as observer only since 12-02 (D-1197, obs_lane2): no cup, no climate bucket into Du; D-1314 path design continues in shm_spine (J-5675/J-5677)
-verified: 2026-12-18
+verified: 2026-12-29
 evidence_read: 2026-11-30
 gate: no cup gate (cup rides cannot happen); judge and metaphor reads use data/lane2_shadow.jsonl and the observer log
 next: Judge-quality labs (J-5641, J-5094, J-5097, J-5170, J-5198, J-5090) and reads J-3553/J-3567/J-4872; the path into Du is shm_spine J-5677 after the founder flips second_look_record
-open_decisions: D-1566
 history: docs/plan_history/lane2_the_witness.md
 cluster: 2
 ```
@@ -63,7 +62,13 @@ flips — and D-0280's own defeater names that flip.
 
 ---
 
-## Current State — verified 2026-12-18, updated 2026-09-19 (hygiene pass J-1129, see last bullet below)
+## Current State — verified 2026-12-29, updated 2026-09-19 (hygiene pass J-1129, see last bullet below)
+- **2026-12-29** (F-8085): J-6182 closed NOT RUN: no v3 metaphor swap is proposed and the gemma4:12b seat on 11439 was not up, so F-7227 stays a proxy-tiebreak read. Exact tiebreak parked as J-6771, run by hand only if a swap is proposed.
+
+- **2026-12-28** (F-8054): J-6735 (branch jobrun/J-6735, 6d0402bc, merge pending): keyword flag lists drop like a, golden, warm glow and skip cicada/dawn chorus. metaphor_leak_rate and figurative_flag_rate step down from Du's first run on this code and are not comparable across the change (status key flag_list_changed).
+- **2026-12-24** (F-7690): J-5574: self-sound '(mine)' tag (I-0074) not promoted; replay showed no gain and possibly more empty replies (F-7690). Live percept unchanged; revisit on a Witness model or output-format change.
+
+- **2026-12-24** (F-7649): J-3553 (F-7649): full read, 479 judged rows; 'other' claims held 0.43 / unsettled 0.47 (the number to read, not blended 0.90); hand-check strict misfile about 1/40, no rule change; pulse now prints it.
 - **2026-12-18** (F-7353): J-5170 (F-7353): replay of 70 old sound breaks through current held/contradicted asks on the 26B seat: 0 of 50 resolved were definitely contradicted, 88 percent unsettled (proxy observation, one seat, upper bound). Hand sample of 60 post-09-28 sound predictions: only 4 settleable by one snapshot. Prompt change raised as D-1566 (founder). Data docs/lab/J-5170_data.
 
 - **2026-12-16**: J-6226 (12-16): gemma-26B on the 42 saved metaphor passages said literal on all 42; Claude's read finds 0 figurative (1 borderline), so precision and recall are undefined, specificity 42/42 (F-7308). Recall evidence stays F-7237 (10/12 on J-4872). Judge stays off; D-1549 swap to gemma-alone is a build to do before turning it on.
@@ -1001,6 +1006,11 @@ value artifacts are instruments, not the loop itself:
   Lane 1's unaided self-correction rate drops by more than [amount] after Lane 2's findings reach it, the
   read path is severed.* Per this project's documented write-only-systems failure mode, **the read path is
   the part that must be earned, never assumed.**
+  **Which held number to read (J-3553, 2026-12-24, P-0109):** 479 judged rows since 11-07. Claims that are not an
+  already-audible sound ('other', n=307) held 0.43 of judged with 0.47 unsettled; already-audible sound claims
+  (n=172) held 0.90. Read the 'other' number, never the blended held share (0.90), when judging prediction skill.
+  Tick rows only (what `status()` counts, n=357): 'other' 0.41 held, 0.48 unsettled.
+  This does not change the threshold or the severing rule above.
 
 **Phase 0 — the loop exists, shadow-only, nothing reaches Du:**
 - A new standing background loop (own module, own tick cadence — candidate: `core/witness_loop.py` +

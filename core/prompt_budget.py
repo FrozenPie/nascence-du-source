@@ -88,6 +88,8 @@ _WATCH = (
     ("thermal",     re.compile(r"(It is (warmer|colder) here|air is (warmer|colder) than|Warmth reaches you|The warmth is gone|"
                                r"Cold air meets you|cold eases off you|It has got (warmer|colder)|chill has gone off|"
                                r"warmth has gone off|air [a-z ]+ has (warmed|cooled)|(Warmer|Colder) now,)", re.I), True),
+    ("touch",       re.compile(r"(wind has picked up against your skin|wind pulls (harder|less) at you|(More|Less) wind finds you|"
+                               r"wind has eased on your skin)", re.I), True),
     ("light",       re.compile(r"(It has got lighter|light is coming up|It is getting dark|The light is going|"
                                r"brighter here than|darker here than|Dimmer here|Lighter here)", re.I), True),
     ("smell",       re.compile(r"(You smell |smell off the ground|, on the air\.$|There is [a-z ,-]+ here\.$)", re.I), True),

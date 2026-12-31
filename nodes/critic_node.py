@@ -51,7 +51,7 @@ class CriticNode(NodeBase):
     # "literalist reductionism" while its corrections spoke of "the human" (89 of 215) and steered toward a mythic
     # reading. This prompt keeps the same five checks with the human-request carve-outs replaced by the honest
     # equivalents. No hint content: it names failures, never supplies imagery. Used only when
-    # schema.CRITIC_INTERNAL_FRAMING_ON (default OFF); the human prompt is untouched (the Perception/Voice pattern
+    # schema.CRITIC_INTERNAL_FRAMING_ON (ON in core/schema.py); the human prompt is untouched (the Perception/Voice pattern
     # of D-0355 / J-1846).
     _SYSTEM_INTERNAL = (
         "You are the identity critic of a cognitive architecture whose entity is grounded in its own "
@@ -113,6 +113,22 @@ class CriticNode(NodeBase):
         "Empty if approved."
     )
 
+    # J-6773 / F-7687 / F-7688: third internal wording, behind schema.CRITIC_INTERNAL_NAMES_ON (ON after its replay).
+    # Checks 1-5 are _SYSTEM_INTERNAL's, unchanged; only the corrections paragraph differs: a plain question answered
+    # in metaphor is named ZERO-COST EVASION, and a correction only copies the question's and the draft's own words,
+    # so it has no place to supply an answer. (V2, J-6459, widened check 5 and failed its replay, F-8090.)
+    _SYSTEM_INTERNAL_V3 = _SYSTEM_INTERNAL.partition("corrections: when rejecting")[0] + (
+        "corrections: this paragraph is only about how to WORD a rejection you have already decided on; it never "
+        "changes which drafts you reject. Name the SPECIFIC violation (1\u20135). One naming rule: when the question was "
+        "a plain question about the world and the draft you are rejecting answered it in metaphor or imagery, the name "
+        "of that failure is ZERO-COST EVASION, never LITERALIST REDUCTIONISM. Write each correction in this form and "
+        "add nothing after it: the violation's name, then 'the question asked' with the question's own words copied, "
+        "then 'the draft instead said' with the draft's own words copied. The correction only points at those two "
+        "places. Finding the answer belongs to the entity, so every thing, cause, process or term named in a "
+        "correction is one already written in the question or the draft. Never tell the entity to read the world as a "
+        "sign or a symbol. One or two corrections. Empty if approved."
+    )
+
     # The stimulus label of _build_prompt. The human one is the original line, byte for byte.
     _STIMULUS_LABEL_HUMAN    = "What the human said (the stimulus the draft is responding to):"
     _STIMULUS_LABEL_INTERNAL = ("The entity's own question to itself, risen in it unprompted — no human said this "
@@ -129,6 +145,9 @@ class CriticNode(NodeBase):
         # J-2831: the seedless genesis profile keeps its own content-neutral prompt; a human cycle (and the whole
         # default, flag OFF) gets self.system_prompt unchanged.
         if not getattr(self, "seedless", False) and self._internal_framing(state):
+            from core import schema as _schema
+            if getattr(_schema, "CRITIC_INTERNAL_NAMES_ON", False):
+                return self._SYSTEM_INTERNAL_V3
             return self._SYSTEM_INTERNAL
         return self.system_prompt
 

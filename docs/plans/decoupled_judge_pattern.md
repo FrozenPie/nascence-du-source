@@ -19,9 +19,10 @@
 ```plan-state
 stage: shadow
 phase: all 3 audit-spawned judges (dream resolution J-0375, active-imagination novelty J-0376, episodic-importance read-count J-0382) built and shipped shadow-only; J-0382s wiring was silently lost for 4 weeks and restored 2026-09-26 (J-1401/F-1969)
-verified: 2026-12-13
-evidence_read: 2026-11-07
-next: Order replays: falcon3 arm done (F-5893); J-5103 (gemma4) and J-5104 (hot-lane critic/executive) remain. D-0696 shadow arm is built, JUDGE_ORDER_SHADOW_ON off; making it live needs a separate ruling after those.
+verified: 2026-12-31
+evidence_read: 2026-12-26
+next: D-1758 (Travis): retire the read-count signal, or blind quality read before any wiring.
+open_decisions: D-1758
 cluster: 1
 ```
 
@@ -306,7 +307,11 @@ J-0376 stated for their own shadow logs.
 
 ---
 
-## Current State — verified 2026-12-13
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8127): J-6779 (D-1740) age-controlled replay done: read counts move the emotional-prior floor differently from age-shuffled reads, mostly by less (served prior changes 40-56% real vs 61-79% shuffled on recent snapshots, idle 0); replay picks change the same share as shuffled. Quality of the moved priors not measured. Re-ask is D-1758; nothing wired, nothing stored changed (scripts/_lab_J-6779_consumer_replay.py).
+
+- **2026-12-29** (F-8087): J-6743 (D-1725): age-controlled replay done; prune-side effect of read-count importance is explained by age (within-band 31.5% vs 33.5% placebo). Nothing changed in the store. Re-ask open: D-1740.
+- **2026-12-26** (F-7992): J-6663 (D-1702): nightly read-count shadow write stopped (branch jobrun/J-6663, takes effect once merged and Du restarts). Whole-table replay F-7992: prune-side tenth changes 18 percent additive, 87 percent replace; age not controlled. Nothing promoted.
 
 - **2026-12-13** (F-7116): J-6091 (D-1519): retired judge_panel shadow and adaptive-timeout code removed, commit d20d2a5b on jobrun/w10-judge-cleanup, awaiting merge.
 - **2026-12-12** (F-7034): J-4595/J-5617/J-5492 (2026-12-12 overnight). D-0815's judge seat is under the D-0899 bar over the live gating window (v1 null 14.7 percent, lane timeouts 15.9 percent; all errors on the gate lane 31.7 percent, mostly pre-reroute and 12-09), F-7034. Order-shadow and adaptive-timeout flags retired by D-1519 (code removal queued), F-7036. Listing of rulings on weak judge seats: docs/lab/J-5492_weak_judge_seat_rulings.py, F-7035.

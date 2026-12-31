@@ -281,7 +281,7 @@ nm.NIGHT_VARIETY_ENABLED = True
 # ----------------------------------------------------------------------------------------------------------------
 print("[10] J-5653 / D-1303: V5 rotating opening forms, off by default")
 import re
-check("V5 text: V3 plus one slot for the opening, nothing else", nm.SYSTEM_PROMPT_V5.replace("{opening} ", "") == nm.SYSTEM_PROMPT_V3)
+check("V5 text: one opening slot, and no monoculture word named", nm.SYSTEM_PROMPT_V5.count("{opening}") == 1 and not set(re.findall("[a-z]+", nm.SYSTEM_PROMPT_V5.lower())) & {"quiet", "silence", "dust"})
 check("no form quotes a word or names a monoculture word", not any(chr(34) in f or set(re.findall("[a-z]+", f.lower())) & {"quiet", "silence", "dust", "single"} for f in nm.OPENING_FORMS))
 nm.NIGHT_PROMPT_VERSION = 5
 forms = [nm._opening_form(6000.0, i) for i in range(nm.NIGHT_MAX_THOUGHTS)]

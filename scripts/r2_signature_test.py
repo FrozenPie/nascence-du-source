@@ -146,6 +146,35 @@ def main():
             check("verdict_metric earned_rate", r.get("verdict_metric") == "earned_rate")
             check("all-sources parity read present", r["matched_pairs_all_sources"].get("n_pairs", 0) >= 22)
 
+            # ---- J-6436: risk-set pool, fresh read, separate guards, large-n sign test ----
+            rs = r.get("matched_pairs_risk_set") or {}
+            check("risk-set read present", rs.get("n_pairs", 0) >= 20, rs)
+            check("no ask after the pre-registration in the synthetic store",
+                  r["matched_pairs_fresh"].get("n_pairs") == 0 and r["matched_pairs_risk_set_fresh"].get("n_pairs") == 0)
+            st = {"g": [(1.0, 1, "frost garden"), (3.0, 2, "frost garden")],
+                  "late": [(1.0, 1, "frost garden"), (2.0, 2, "frost garden"), (9.0, 3, "x")],
+                  "early": [(1.0, 1, "frost garden")]}
+            cl = {t: {"ts": 10.0, "length": n} for t, n in (("g", 6), ("late", 6), ("early", 2))}
+            anyask = {"g": 1.5, "late": 9.5, "early": 1.2}
+            a = ev._r2_matched({"g": 1.5}, set(anyask), cl, st, asked_at=anyask)
+            b = ev._r2_matched({"g": 1.5}, set(anyask), cl, st)
+            check("risk set keeps a train that asked after step k, drops one that asked by k",
+                  a["n_pairs"] == 1 and a["mean_length_matched"] == 6 and b["n_pairs"] == 0, (a, b))
+            real = ev._r2_matched
+
+            def broken(*args, **kw):
+                if kw.get("asked_at") is not None:
+                    raise RuntimeError("boom")
+                return real(*args, **kw)
+            ev._r2_matched = broken
+            try:
+                r4 = ev.r2_signature()
+            finally:
+                ev._r2_matched = real
+            check("a failing extra read does not erase matched_pairs",
+                  r4["matched_pairs"].get("n_pairs") == 23 and "error" in r4["matched_pairs_risk_set"])
+            check("sign p large n does not overflow", ev._sign_p(1200, 1100) is not None)
+
             small = build_stores(tmp / "small", n_own=5)
             for k, v in small.items():
                 setattr(ev, k, v)

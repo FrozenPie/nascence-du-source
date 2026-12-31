@@ -68,6 +68,7 @@ def fake_embed(text: str):
 
 
 store._embed = fake_embed   # identity_projection / identity_estate_ask resolve it at call time from here
+store._embed_batch = lambda texts: [fake_embed(t) for t in texts]   # J-6721: the estate cache embeds in batches
 
 ESTATE = {
     "_what_this_is": "synthetic test estate (J-2119)",
@@ -126,7 +127,7 @@ def main() -> int:
         check("hook is observe-only (no block_for_prompt call anywhere outside the module)",
               "block_for_prompt" not in src and "block_for_prompt" not in (ROOT / "nodes" / "executive_node.py").read_text(encoding="utf-8"))
         vsrc = (ROOT / "nodes" / "voice_node.py").read_text(encoding="utf-8")
-        check("voice anti-recitation extraction untouched", "def _voice_identity(axiom: str)" in vsrc and 'if "\\nVOICE STYLE:" in axiom else ""' in vsrc)
+        check("voice anti-recitation extraction untouched", "def _voice_identity(axiom: str)" in vsrc and 'axiom.partition("\\nSPEAKING CONSTRAINTS:")' in vsrc)
 
         print("[2] self-question gate")
         check("internal 渡 question -> self", bool(iea.is_self_question("Who is 渡 when nobody is speaking to him?", "internal")))
@@ -216,7 +217,7 @@ def main() -> int:
         check("human self-question logged with the LIVE projection", row_h is not None and row_h["projection_source"] == "live")
         rec_before = dict(ip._recency)
         row_i = iea.observe(_state("What am I good at — observation or mathematics?", "internal"))
-        check("shadow row carries the gate version", (row_i or {}).get("gate_version") == "J-4995")
+        check("shadow row carries the gate version", (row_i or {}).get("gate_version") == "J-6643")
         check("shadow row carries the name gate version", (row_i or {}).get("name_gate") == "J-5180")
         check("internal self-question logged with a WOULD-BE projection", row_i is not None and row_i["projection_source"] == "would_be")
         check("would-be projection did not advance the rotation memory", ip._recency == rec_before)

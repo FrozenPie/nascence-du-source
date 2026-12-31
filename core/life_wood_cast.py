@@ -43,8 +43,8 @@ def rows() -> list[dict]:
         ob(2.0, 4.0, "beetle_longfeelers", "brown", "tan", "banded", "matt", "hairy", "crawl", "on_bark", "freezes"), "N", SEAS["OCTMAR"], "BUG", ease=0.3, count=C3, life=2))
     a(R("forest_ground_beetle", "forest ground beetle", ("ground beetle", "forest ground beetle", "carabid"), ("predator", "leaf litter", "night", "fast", "black"), "leaf_floor",
         ob(3.0, 3.5, "beetle_round", "black", None, "plain", "glossy", "smooth", "run_stop", "in_litter", "flees"), "N", SEAS["RES"], "BUG", ease=0.35, count=C3, life=2, note="a named species of the grouped ground_beetle row"))
-    a(R("stag_beetle", "native stag beetle", ("stag beetle", "native stag beetle", "lissotes"), ("jaws", "mandibles", "rotting wood", "rare", "native"), "deadfall",
-        ob(2.5, 3.5, "beetle_jaws", "dark_brown", None, "plain", "glossy", "smooth", "crawl", "under_bark", "freezes"), "N", SEAS["RES"], "BUG", ease=0.12, count=("one", "one", "two"), life=3, days=0.3, note="native; rare"))
+    a(R("stag_beetle", "native stag beetle", ("stag beetle", "native stag beetle", "lissotes", "paralissotes"), ("jaws", "mandibles", "rotting wood", "rare", "native"), "deadfall",
+        ob(1.8, 2.2, "beetle_jaws", "dark_brown", None, "plain", "glossy", "smooth", "crawl", "under_bark", "freezes"), "N", SEAS["RES"], "BUG", ease=0.12, count=("one", "one", "two"), life=3, days=0.3, note="native; rare"))
     a(R("click_beetle", "click beetle", ("click beetle", "elaterid"), ("click", "flips", "spring", "larvae", "wireworm"), "undergrowth",
         ob(1.2, 1.4, "beetle_round", "brown", "cream", "mottled", "matt", "scaled", "run_stop", "on_leaf", "freezes"), "D", SEAS["SPRSUM"], "BUG", ease=0.3, count=C3, life=1))
     a(R("pie_dish_beetle", "pie-dish beetle", ("pie-dish beetle", "pie dish beetle", "platisus"), ("flat", "bark", "fungus", "rotting", "native"), "deadfall",
@@ -54,7 +54,7 @@ def rows() -> list[dict]:
     a(R("clover_root_weevil", "clover root weevil", ("clover root weevil", "sitona"), ("clover", "pasture", "introduced", "pest", "roots"), "clearing",
         ob(0.5, 0.6, "beetle_snout", "grey", "tan", "mottled", "matt", "scaled", "run_stop", "on_leaf", "freezes"), "A", SEAS["SPRSUM"], "BUG", ease=0.2, count=SWARM, life=1, note="invasive"))
     a(R("bracket_fungus_beetle", "bracket-fungus beetle", ("bracket-fungus beetle", "fungus beetle", "ciidae"), ("fungus", "bracket", "spores", "tiny", "rotting"), "deadfall",
-        ob(0.4, 0.4, "beetle_round", "red", "black", "spotted", "glossy", "smooth", "crawl", "on_wood", "freezes"), "A", SEAS["RES"], "BUG", ease=0.2, count=C3, life=1))
+        ob(0.4, 0.4, "beetle_round", "black", None, "plain", "glossy", "smooth", "crawl", "on_wood", "freezes"), "A", SEAS["RES"], "BUG", ease=0.2, count=C3, life=1))
     a(R("manuka_beetle", "manuka beetle", ("manuka beetle", "mānuka beetle", "pyronota"), ("flowers", "swarm", "summer", "tea tree", "kanuka"), "kanuka_grove",
         ob(1.2, 1.4, "beetle_round", "olive_green", None, "plain", "iridescent", "smooth", "fly_straight", "on_flower", "flees"), "D", SEAS["SUM"], "FLY", ease=0.4, count=SWARM, life=1, note="seasonal swarms on the white-flowering trees"))
     a(R("grass_grub_beetle", "grass grub beetle", ("grass grub", "grass grub beetle", "costelytra"), ("pasture", "larvae", "lamp", "spring", "roots"), "clearing",
@@ -85,8 +85,8 @@ def rows() -> list[dict]:
         ob(1.0, 2.0, "moth_form", "tan", "brown", "banded", "matt", "scaled", "flutter", "on_leaf", "freezes"), "N", SEAS["SPRSUM"], "FLY", ease=0.2, count=C3, life=1))
     a(R("light_brown_apple_moth", "light-brown apple moth", ("light-brown apple moth", "apple moth", "epiphyas postvittana"), ("apple", "leafroller", "pest", "introduced", "orchard"), "undergrowth",
         ob(1.0, 2.2, "moth_form", "tan", "olive_brown", "mottled", "matt", "scaled", "flutter", "on_leaf", "freezes"), "N", SEAS["SPRSUM"], "FLY", ease=0.2, count=C3, life=1, note="invasive"))
-    a(R("bagworm", "bagworm", ("bagworm", "case moth", "bag moth", "oiketicus"), ("bag", "silk", "twigs", "larva", "hangs"), "undergrowth",
-        ob(2.0, 2.0, "bag_hanging", "tan", None, "plain", "matt", "rough", "still", "hanging", "retracts"), "A", SEAS["RES"], "BUG", ease=0.35, count=C3, life=1))
+    a(R("bagworm", "bagworm", ("bagworm", "case moth", "bag moth", "liothula omnivora"), ("bag", "silk", "twigs", "larva", "hangs"), "undergrowth",
+        ob(6.0, 6.0, "bag_hanging", "tan", None, "plain", "matt", "rough", "still", "hanging", "retracts"), "A", SEAS["RES"], "BUG", ease=0.35, count=C3, life=1))
     a(R("looper_moth", "looper moth", ("looper moth", "geometrid", "geometer"), ("looper", "night", "canopy", "wings", "twig"), "canopy",
         ob(1.2, 3.0, "moth_form", "pale_grey", "dark_grey", "streaked", "matt", "scaled", "flutter", "in_foliage", "flees"), "N", SEAS["SPRSUM"], "FLY", ease=0.2, count=C3, life=1))
     a(R("cutworm", "cutworm caterpillar", ("cutworm", "cutworm caterpillar", "agrotis"), ("caterpillar", "seedlings", "night", "soil", "pest"), "leaf_floor",
@@ -139,10 +139,10 @@ def rows() -> list[dict]:
         ob(2.5, 4.5, "cicada_form", "green", "black", "mottled", "matt", "smooth", "still", "on_branch", "flees"), "S", SEAS["SUM"], "FLY", ease=0.4, count=C3, life=3, note="a named species of the grouped cicada row"))
     a(R("clapping_cicada", "clapping cicada", ("clapping cicada", "amphipsalta cingulata"), ("cicada", "claps", "wings", "summer", "bark"), "oak_trunk",
         ob(3.0, 5.5, "cicada_form", "brown", "tan", "mottled", "matt", "smooth", "still", "on_trunk", "flees"), "S", SEAS["SUM"], "FLY", ease=0.4, count=C3, life=3))
-    a(R("tree_weta", "tree wētā", ("tree weta", "tree wētā", "weta-punga", "wētā-punga", "hemideina"), ("weta", "bore hole", "tree", "night", "antennae"), "oak_trunk",
+    a(R("tree_weta", "tree wētā", ("tree weta", "tree wētā", "hemideina"), ("weta", "bore hole", "tree", "night", "antennae"), "oak_trunk",
         ob(5.0, 12.0, "jumper_long_legs", "brown", "tan", "banded", "matt", "spined", "spring", "in_tree_hole", "freezes"), "N", SEAS["RES"], "BUG", ease=0.25, count=("one", "one", "two"), life=2, note="a named species of the grouped weta row"))
     a(R("ground_weta", "ground wētā", ("ground weta", "ground wētā", "hemiandrus"), ("weta", "burrow", "night", "ground", "spines"), "leaf_floor",
-        ob(4.5, 10.0, "jumper_long_legs", "dark_brown", None, "plain", "matt", "spined", "spring", "in_litter", "freezes"), "N", SEAS["RES"], "BUG", ease=0.2, count=C3, life=2))
+        ob(2.5, 5.5, "jumper_long_legs", "dark_brown", None, "plain", "matt", "spined", "spring", "in_litter", "freezes"), "N", SEAS["RES"], "BUG", ease=0.2, count=C3, life=2))
     a(R("forest_cave_weta", "forest cave wētā", ("cave weta", "forest cave weta", "tokoriro", "rhaphidophoridae"), ("weta", "cave", "dark", "antennae", "damp"), "deadfall",
         ob(4.2, 12.0, "jumper_long_legs", "dark_brown", "tan", "banded", "matt", "spined", "spring", "under_log", "freezes"), "N", SEAS["RES"], "BUG", ease=0.2, count=C3, life=2, note="a different species from the shore's cave weta"))
     a(R("smooth_stick_insect", "smooth stick insect", ("stick insect", "smooth stick insect", "clitarchus"), ("twig", "camouflage", "night", "leaves", "female"), "undergrowth",
@@ -180,12 +180,12 @@ def rows() -> list[dict]:
 
     # ── spiders and harvestmen ───────────────────────────────────────────────────────────────────────────────
     a(R("nursery_web_spider", "nursery web spider", ("nursery web spider", "dolomedes minor"), ("fishing", "water", "egg sac", "nursery", "large"), "stream",
-        ob(1.8, 6.0, "eight_legged", "brown", "tan", "streaked", "matt", "hairy", "run_stop", "on_wet_stone", "flees", counts={"legs": 8}), "D", SEAS["SUM"], "BUG", ease=0.3, count=("one", "one", "two"), life=2))
+        ob(1.8, 6.0, "eight_legged", "brown", "tan", "streaked", "matt", "hairy", "run_stop", "on_wet_stone", "flees", counts={"legs": 8}), "N", SEAS["SUM"], "BUG", ease=0.3, count=("one", "one", "two"), life=2))
     a(R("sheet_web_spider", "sheet-web spider", ("sheet-web spider", "sheet web spider", "cambridgea", "linyphiid"), ("web", "sheet", "hammock", "silk", "dew"), "undergrowth",
         ob(0.8, 2.5, "eight_legged", "dark_grey", "cream", "marbled", "matt", "smooth", "still", "in_web", "freezes"), "A", SEAS["RES"], "BUG", ease=0.3, count=C3, life=2))
     a(R("tunnelweb_spider", "tunnelweb spider", ("tunnelweb spider", "tunnel web spider", "porrhothele antipodiana"), ("tunnel", "silk", "venom", "bite", "nest"), "leaf_floor",
-        ob(2.5, 6.0, "spider_heavy", "black", None, "plain", "glossy", "smooth", "run_stop", "under_log", "bites"), "N", SEAS["RES"], "BUG", ease=0.15, count=("one", "one", "two"), life=8, days=0.4, note="mild venom; North Island only"))
-    a(R("trapdoor_spider", "trapdoor spider", ("trapdoor spider", "migas", "cyclosa"), ("trapdoor", "burrow", "lid", "silk", "ambush"), "leaf_floor",
+        ob(2.5, 6.0, "spider_heavy", "black", None, "plain", "glossy", "smooth", "run_stop", "under_log", "bites"), "N", SEAS["RES"], "BUG", ease=0.15, count=("one", "one", "two"), life=8, days=0.4, note="mild venom; both main islands"))
+    a(R("trapdoor_spider", "trapdoor spider", ("trapdoor spider", "migas", "cantuaria"), ("trapdoor", "burrow", "lid", "silk", "ambush"), "leaf_floor",
         ob(2.5, 6.0, "spider_heavy", "brown", None, "plain", "matt", "hairy", "still", "in_litter", "retracts"), "N", SEAS["RES"], "BUG", ease=0.06, count=("one", "one", "one"), life=10, days=0.2, note="rare; lives in a hidden burrow"))
     a(R("jumping_spider", "jumping spider", ("jumping spider", "salticid", "trite"), ("jumps", "eyes", "stalks", "bark", "hunter"), "oak_trunk",
         ob(0.6, 1.2, "spider_stocky", "black", "white", "banded", "matt", "furred", "run_stop", "on_bark", "flees"), "D", SEAS["SUM"], "BUG", ease=0.3, count=C3, life=1))
@@ -264,9 +264,9 @@ def rows() -> list[dict]:
     a(R("caddisfly_larva", "cased caddisfly larva", ("caddisfly larva", "cased caddisfly", "caddis", "olinga"), ("case", "sand grains", "larva", "stream", "builds"), "stream",
         ob(1.5, 1.5, "case_tube", "tan", None, "plain", "matt", "rough", "crawl", "in_stream", "retracts"), "A", SEAS["RES"], "WATER", ease=0.15, count=("a few", "several", "dozens of them"), life=1))
     a(R("backswimmer", "backswimmer", ("backswimmer", "notonectid", "anisops"), ("swims upside down", "pond", "bite", "oars", "predator"), "stream",
-        ob(1.2, 1.4, "boatman_form", "cream", "brown", "two_tone", "wet_gloss", "smooth", "row_swim", "in_water", "jets_away"), "A", SEAS["SUM"], "WATER", ease=0.2, count=C3, life=1, note="can bite"))
+        ob(0.55, 0.7, "boatman_form", "cream", "brown", "two_tone", "wet_gloss", "smooth", "row_swim", "in_water", "jets_away"), "A", SEAS["SUM"], "WATER", ease=0.2, count=C3, life=1, note="can bite"))
     a(R("pond_skater", "pond skater", ("pond skater", "water strider", "microvelia"), ("surface", "water", "skates", "pond", "legs"), "stream",
-        ob(1.2, 2.5, "skater_form", "dark_brown", None, "plain", "matt", "smooth", "skate_surface", "on_water", "flees"), "D", SEAS["SUM"], "WATER", ease=0.3, count=C3, life=1))
+        ob(0.2, 0.4, "skater_form", "dark_brown", None, "plain", "matt", "smooth", "skate_surface", "on_water", "flees"), "D", SEAS["SUM"], "WATER", ease=0.3, count=C3, life=1))
     a(R("diving_beetle", "diving beetle", ("diving beetle", "water beetle", "rhantus"), ("predator", "pond", "diving", "oars", "air bubble"), "stream",
         ob(1.4, 1.6, "beetle_oval_swim", "black", "yellow", "edged", "glossy", "smooth", "swim_dart", "in_water", "jets_away"), "A", SEAS["RES"], "WATER", ease=0.15, count=C3, life=2))
     a(R("freshwater_amphipod", "freshwater amphipod", ("amphipod", "freshwater amphipod", "paracalliope"), ("sideways", "scud", "stream", "tiny", "leaf litter"), "stream",
@@ -333,8 +333,8 @@ def rows() -> list[dict]:
         ob(30.0, 45.0, "pigeon_small", "tan", "black", "spotted", "matt", "feathered", "peck_walk", "on_track", "flees"), "D", SEAS["RES"], "BIRD", ease=0.55, count=("one", "a pair", "several"), life=8, days=0.2, note="invasive; northern North Island only"))
     a(R("ring_necked_pheasant", "ring-necked pheasant", ("ring-necked pheasant", "pheasant", "phasianus colchicus"), ("pheasant", "game", "long tail", "introduced", "crow"), "clearing",
         ob(60.0, 85.0, "ground_longtail", "orange_brown", "green", "marbled", "glossy", "feathered", "peck_walk", "in_the_open", "flees"), "D", SEAS["RES"], "BIRD", ease=0.55, count=("one", "a pair", "a hen and her brood"), life=5, days=0.15, note="invasive"))
-    a(R("barn_owl", "barn owl", ("barn owl", "tyto alba"), ("owl", "night", "heart-shaped face", "silent", "introduced"), "canopy",
-        ob(36.0, 90.0, "owl_form", "cream", "buff", "mottled", "matt", "feathered", "swoop", "high_in_the_canopy", "flees"), "N", SEAS["RES"], "BIRD", ease=0.2, count=("one", "one", "a pair"), life=8, days=0.1, note="invasive; northern North Island only"))
+    a(R("barn_owl", "barn owl", ("barn owl", "tyto alba"), ("owl", "night", "heart-shaped face", "silent", "australia"), "canopy",
+        ob(36.0, 90.0, "owl_form", "cream", "buff", "mottled", "matt", "feathered", "swoop", "high_in_the_canopy", "flees"), "N", SEAS["RES"], "BIRD", ease=0.2, count=("one", "one", "a pair"), life=8, days=0.1, note="native coloniser from Australia; breeds in Northland"))
 
     # ── mammals (new only) ───────────────────────────────────────────────────────────────────────────────────
     a(R("bush_stoat", "stoat", ("stoat", "hakuturi", "hākuturi", "mustela erminea"), ("stoat", "predator", "birds", "mustelid", "trap"), "undergrowth",

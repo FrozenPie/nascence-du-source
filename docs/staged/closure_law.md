@@ -24,14 +24,16 @@ is not a self-grading artifact), F-2608 (computed met cannot end a carry under C
 ```plan-state
 stage: shadow
 phase: line and lookup arms LIVE (CLOSURE_ARMS={line,lookup}, CLOSURE_WRITE_LIVE=True); dream arm shadow-only (D-0614); pursuit and commitment arms built, shadow (J-2160); interrogation arm still a stub (D-0403 judge not promoted)
-verified: 2026-12-08
-evidence_read: 2026-11-30
-gate: J-5656: 10 commitment-arm rows with kind_match after a boot that includes f80d3fbd (0 so far)
-next: J-5656 owns the COMMITMENT_KIND_MATCH flip; D-1306 composer stop is merged and loads at next restart (F-6595); pursuit arm has no trigger once J-5536 retires the close judge (D-1273); interrogation arm waits on a promoted judge
+verified: 2026-12-31
+evidence_read: 2026-12-31
+gate: J-6798: what retires a commitment (F-8110), read before any new commitment-arm read
+next: Commitment arm stays shadow, kind match off (F-8109); fix which deed retires a stand first (follow-up spawned from J-5656, F-8110) before reading this arm again; pursuit arm has no trigger once J-5536 retires the close judge (D-1273); interrogation arm waits on a promoted judge
 cluster: 6
 ```
 
-## Current State — verified 2026-12-08
+## Current State — verified 2026-12-31
+
+- **2026-12-31** (F-8109): J-5656 done: COMMITMENT_KIND_MATCH stays False (F-8109). 19 rows with kind_match; of the 4 texts deed_v2 would compose, 0 valid, 1 unclear, 3 wrong; with kind match 1 composed, wrong. The 80 percent bar is not met. The fault is in which deed gets matched (F-8110), not in the kind rule.
 - **2026-12-08** (F-6588): J-5654: composer output under obs_closure reaches only the observer log, yet runs about twice per yes on the dreamer hub and delays Du's own closure memory (F-6588). No code changed; D-1306 asks whether to stop the call (recommended).
 
 - **2026-12-08** (F-6583): J-5462: deed-kind match built (core/deed_kind.py, merge f80d3fbd), switch closure.COMMITMENT_KIND_MATCH off: rows only record stand_kind / deed_kind / kind_match after a restart. Offline recount F-6583 (in-sample, Claude's labels): with deed_v2 plus kind match 4 of 5 composed texts are true closes, 1 unclear. J-5656 owns the flip.

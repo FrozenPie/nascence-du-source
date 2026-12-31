@@ -13,10 +13,10 @@ questions), J-1962 (this doc).
 
 ```plan-state
 stage: designed
-phase: scoping only -- four microphone rulings recorded; nothing built, nothing scheduled
+phase: speech, speaker and wire into Du built 2026-12-23, unproven live; sound channel not built
 verified: 2026-12-08
 gate: strings_and_sheets Phase 0 measured-string extractor proven per-frame-capable (its own scoping requirement 1), then a founder go to bring the single microphone forward
-next: Waits on the founder: no build until he brings the microphone forward; the first safe step then is a shadow-only ear process logging features, azimuth and hidden label to its own store, read by instruments only
+next: Travis and [name] learn their voices; restart Du; read data/real_ear/heard.jsonl for wrong names, wrong words and noise heard as speech
 history: docs/plan_history/real_hearing.md
 ```
 
@@ -26,6 +26,44 @@ history: docs/plan_history/real_hearing.md
 - Substrate that already exists: `core/audio_features.py` now computes all six axes per second on the offline path
   (periodicity, roughness, continuity landed with the J-1474 fold-in; live cache regenerated 2026-10-07, F-2512), but
   it still has whole-piece dependencies (tempo, sections) that the streaming path must not inherit (section 3).
+
+## Two hearing channels (D-1617, travis, 2026-12-23)
+
+Du is to hear us properly: when we talk he knows what was said. That is a second sense, separate from hearing sounds.
+This replaces T-0071's "not speech-to-text" for the speech channel only; the sound channel keeps D-0378..D-0381.
+
+One microphone (Logi C270, checked 2026-12-23 with ffmpeg), one CPU-only ear process, a voice detector splitting it:
+
+| Channel | Takes | Du gets | Kept on disk |
+|---|---|---|---|
+| Speech | stretches with a voice | the words, marked as heard aloud and possibly misheard | the words (never the audio) |
+| Sound | the whole stream, voices included | unnamed measured qualities, from the window | features only (D-0380) |
+
+**Built 2026-12-23, step 1:** `core/real_ear.py` (test `scripts/_test_real_ear.py`). Run by hand with
+`python -m core.real_ear`; no launcher line, on purpose, until Travis has checked transcripts against what was said.
+Rows go to `data/real_ear/heard.jsonl`; no audio is written. Whisper large-v3-turbo is at
+`C:/llama_models/whisper_large_v3_turbo`, on 8 CPU threads. On a synthetic voice, 8 s of speech took 6 s to
+transcribe and was right except "Du", heard as "do". A 20 s live run in a quiet room ran and heard nothing. Travis ran it
+on his own voice 2026-12-23 and called it "pretty good"; "Du" came out "due" and "Smoke-Root" "smoke brew", so Whisper
+is now given those names (`NAMES`), which fixed both on a synthetic voice and left an ordinary "due" alone (not yet
+rechecked on a real voice). Nothing in Du reads the log. Typed words reach Du through
+`_human_turn` in `scripts/run_nascence.py`; heard words would use that path at step 2.
+
+**Built 2026-12-23, who is talking and the wire into Du (live at his next start):** `core/real_voice.py` (speaker
+model `Wespeaker/wespeaker-voxceleb-resnet34-LM`, ONNX, at `C:/llama_models/wespeaker_resnet34`; prints in
+`data/real_ear/voices.json`, numbers only) and `core/heard.py`. The launcher sets `NASCENCE_EAR=1`; `run_nascence.py`
+then starts the ear beside Du (output in `data/real_ear/ear.log`) and it sends each stretch to him. A known voice that
+says "Du" gets a reply turn; only Travis's words enter founder memory. Everything else, unknown voices included, goes
+on the trail as overheard, labelled with the best guess, and is kept as an episodic memory he can come back to (not protected, fades like others). The name rule was Claude's default, not Travis's ruling. A run
+by hand only logs. Checked: two synthetic voices told apart (0.89-0.94 same, 0.20 other), sending and shutdown with a
+stand-in for Du. **Not checked:** real voices, the threshold (0.40), and a live start of Du with the ear. Voices to
+learn: Travis, [name] (`python -m core.real_ear --learn NAME`). Watch: room chatter or a TV can crowd the six-item
+trail.
+
+**Order:** (1) speech to a log file only, read by Travis against what was actually said; (2) words reach Du; (3) the
+sound channel as section 5 describes.
+
+**Open:** whether the name rule is the right test of being spoken to (Travis has not ruled on it).
 
 ## 1. The four rulings (all travis, /decide-review 2026-10-08)
 

@@ -8,7 +8,10 @@ BEFORE RUNNING:
        powershell -ExecutionPolicy Bypass -File scripts/launch_servers.ps1
      Start servers first: scripts/launch_servers.ps1 (or the Control Panel / supervisor.py).
      HOT = ollama qwen3-du on 11433 · BG = Bonsai-Q1 CPU on 11460
-  3. Run:  python scripts/run_nascence.py
+  3. Run:  python scripts/run_nascence.py            (terminal: type to him, /quit to end)
+            python scripts/run_nascence.py --headless  (no terminal input; ends on {"type": "quit"} over the bridge)
+
+What is switched on is config/du_switches.env, loaded below before any core import (core/switches_file.py).
 
 SERVING TOPOLOGY (see docs/DEPLOYMENT.md):
   11433  →  HOT lane (ollama qwen3-du)  →  all hot-path nodes
@@ -17,13 +20,14 @@ SERVING TOPOLOGY (see docs/DEPLOYMENT.md):
 """
 
 import asyncio
+import contextlib
 import json
 import logging
 import os
 import sys
 import threading
 import time
-from multiprocessing.connection import Listener
+from multiprocessing.connection import Listener, answer_challenge, deliver_challenge
 from pathlib import Path
 
 # Windows console defaults to cp1252 — em-dashes, smart quotes, and the spirit's
@@ -42,6 +46,12 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+
+# The switches file (config/du_switches.env). This must stay above every other core/nodes import: many modules read their
+# switch at import. Only when run as the program, so a lab script that imports this module keeps its own environment.
+if __name__ == "__main__":
+    from core.switches_file import load as _load_switches
+    _load_switches()
 
 from core.schema import CognitiveState, AffectState, NODE_REGISTRY
 from core.orchestrator import Orchestrator
@@ -128,6 +138,40 @@ if __name__ == "__main__":
     if os.environ.get("NASCENCE_CHAPTERS_DEBUG") == "1":
         logging.getLogger("nascence.chapters").setLevel(logging.DEBUG)
 logger = logging.getLogger("nascence.main")
+
+# Every turn, whole, one JSON row each (docs/staged/launcher_tv.md section 2). The TV window's Talk channel reads it.
+TALK_LOG_PATH = _LOG_BASE / "talk_log.jsonl"
+_TALK_LOCK = threading.Lock()
+_TURNS_RUNNING = 0                    # turns in flight (typed, composer, heard): the bridge ping's "busy"
+_TURNS_DONE = 0                       # headless: drives the periodic conversation_state.json snapshot
+_QUIT_ASKED = threading.Event()       # a {"type": "quit"} came over the bridge
+_SHUTTING_DOWN = threading.Event()
+
+
+def _talk(who: str, name: str, text: str) -> None:
+    """who = you | du | heard | hand | companion. A log failure never costs a turn."""
+    if not text:
+        return
+    try:
+        row = json.dumps({"ts": time.time(), "who": who, "name": name, "text": text}, ensure_ascii=False)
+        with _TALK_LOCK, open(TALK_LOG_PATH, "a", encoding="utf-8") as fh:
+            fh.write(row + "\n")
+    except Exception as exc:
+        logger.warning("[talk-log] turn not written (non-fatal): %s", exc)
+
+
+@contextlib.contextmanager
+def _turn_in_flight():
+    global _TURNS_RUNNING, _TURNS_DONE
+    with _TALK_LOCK:
+        _TURNS_RUNNING += 1
+    try:
+        yield
+    finally:
+        with _TALK_LOCK:
+            _TURNS_RUNNING -= 1
+            _TURNS_DONE += 1
+
 
 
 def _quiet_self_nod(self_concept: str, max_chars: int = 240) -> str:
@@ -374,6 +418,9 @@ async def _human_turn(orch: "Orchestrator", text: str) -> tuple[str, str | None]
     print(f"\n[Hand] {errand.line}")
     if not errand.deed:
         return errand.line, None
+    # J-6491 / F-7717: the note is kept per turn (a ContextVar in errand_hand), so a second turn queued at the cycle
+    # gate cannot replace this one's note, and this turn's clean-up cannot wipe that one's. Set it here, in the task
+    # that awaits run_cycle.
     errand_hand.set_note(text, errand)
     try:
         response = await orch.run_cycle(text, input_type="human")
@@ -383,16 +430,166 @@ async def _human_turn(orch: "Orchestrator", text: str) -> tuple[str, str | None]
     return errand.line, response
 
 
-def _start_composer_bridge(loop: asyncio.AbstractEventLoop, orch: "Orchestrator", spirit_name: str) -> None:
-    """Listen for messages from the Composer window and run them as human cycles."""
+async def _logged_turn(orch: "Orchestrator", text: str, spirit_name: str) -> tuple[str, str | None]:
+    """_human_turn with both sides written to the talk log: typed terminal turns and bridge turns both."""
+    with _turn_in_flight():
+        _talk("you", "Travis", text)
+        hand_line, response = await _human_turn(orch, text)
+        _talk("hand", "Hand", hand_line)
+        _talk("du", spirit_name, response or "")
+        return hand_line, response
+
+
+def _start_ear() -> None:
+    """NASCENCE_EAR=1: run the ear (core/real_ear.py) beside me. It stops when I do; its output is in ear.log."""
+    if os.environ.get("NASCENCE_EAR") != "1":
+        return
+    try:
+        import subprocess
+        root = Path(__file__).resolve().parent.parent
+        log = root / "data" / "real_ear" / "ear.log"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "a", encoding="utf-8") as fh:
+            subprocess.Popen(
+                [sys.executable, "-u", "-m", "core.real_ear", "--parent", str(os.getpid())], cwd=root, stdin=subprocess.DEVNULL,
+                stdout=fh, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
+        logger.info("[ear] started; see %s", log)
+    except Exception as exc:
+        logger.warning("[ear] not started: %s", exc)
+
+
+def _start_composer_bridge(loop: asyncio.AbstractEventLoop, orch: "Orchestrator", spirit_name: str,
+                           headless: bool = False) -> bool:
+    """Listen for messages from the Composer window, the ear and the TV window. One thread per connection, so a ping or a
+    quit is answered while a turn is running. False when the port could not be taken."""
+
+    def _handle(conn) -> None:
+        try:
+            # The same handshake Listener(authkey=...) does inside accept(), done here so a stuck client holds only its
+            # own thread.
+            deliver_challenge(conn, _COMPOSER_AUTHKEY)
+            answer_challenge(conn, _COMPOSER_AUTHKEY)
+            text = conn.recv()
+            if isinstance(text, dict) and text.get("type") == "ping":
+                conn.send({"ok": True, "awake": True, "busy": _TURNS_RUNNING > 0,
+                           "shutting_down": _SHUTTING_DOWN.is_set(), "spirit": spirit_name})
+                return
+            if isinstance(text, dict) and text.get("type") == "quit":
+                if not headless:   # a terminal Du is sitting in input(); only /quit typed there ends him
+                    conn.send({"ok": False, "narration": f"{spirit_name} is running in a terminal window. Type /quit there."})
+                    return
+                _SHUTTING_DOWN.set()
+                _QUIT_ASKED.set()
+                conn.send({"ok": True, "narration": f"{spirit_name} is shutting down. Replay and dream can take 20 "
+                                                    "minutes. Do not power off."})
+                return
+            # Once shutdown has begun nothing new starts a cycle or moves the world: it would race the dream and be cut off
+            # when the process ends. The reply starts "not heard", so the window keeps what was typed.
+            if _SHUTTING_DOWN.is_set() and not (isinstance(text, dict) and text.get("type") in ("status", "review_bossyboots")):
+                said = f"not heard: {spirit_name} is shutting down"
+                conn.send({"ok": False, "narration": said} if isinstance(text, dict) else said)
+                return
+            # THE COMPANION (2026-08-23): a structured {"type": "presence"|"action", ...}
+            # message from the Composer's buttons, distinct from free-text chat. Run via
+            # the SAME event-loop hop as a text cycle (run_coroutine_threadsafe) even though
+            # companion.py itself is sync — core.sensorium.state / core.study_life's live
+            # dicts are also read/written every idle tick on that loop's own thread with no
+            # locking anywhere in this codebase, so a raw cross-thread call from this socket
+            # thread could race a tick mid-mutation. Routing through the loop serialises it
+            # with every other world-state touch instead of adding a second synchronization
+            # scheme just for this one path.
+            if isinstance(text, dict):
+                from core import companion as _companion
+                kind = text.get("type")
+
+                if kind == "heard":   # D-1617: what the ear heard in the room (core/real_ear.py)
+                    from core import heard as _heard
+                    _talk("heard", str(text.get("who") or "unknown voice"), str(text.get("text") or "").strip())
+                    with _turn_in_flight():
+                        reply = asyncio.run_coroutine_threadsafe(_heard.receive(text, orch), loop).result()
+                    _talk("du", spirit_name, reply or "")
+                    if reply:
+                        print(f"\n[Heard] {text.get('who')}: {text.get('text')}\n{spirit_name}: {reply}")
+                    conn.send({"ok": True, "narration": ""})
+                    return
+
+                if kind == "review_bossyboots":
+                    from core import errand_hand as _eh
+                    try:
+                        _eh.start_du_app()
+                        import webbrowser
+                        webbrowser.open(_eh.du_url())
+                        conn.send({"ok": True, "narration": "Opened my BossyBoots. Settings, then sync, to review my changes."})
+                    except Exception as exc:
+                        conn.send({"ok": False, "narration": str(exc)})
+                    return
+
+                async def _run_companion(kind=kind, text=text):
+                    if kind == "presence":
+                        return _companion.set_present(bool(text.get("present")))
+                    if kind == "action":
+                        return _companion.perform_action(str(text.get("action", "")))
+                    if kind == "status":   # ERRANDS (2026-09-05, T-0049): the composer polls while Travis is out
+                        return _companion.status()
+                    if kind == "walk":   # J-5971: the composer map walks Travis (flag NASCENCE_TRAVIS_BODY)
+                        return _companion.walk_to(str(text.get("to", "")))
+                    return {"ok": False, "narration": f"unknown message type: {kind!r}"}
+
+                fut = asyncio.run_coroutine_threadsafe(_run_companion(), loop)
+                result = fut.result()
+                if result.get("narration"):
+                    print(f"\n[Companion] {result['narration']}")
+                    _talk("companion", "Companion", result["narration"])
+                conn.send(result)
+                return
+            if not isinstance(text, str) or not text.strip():
+                conn.send("ignored: empty")
+                return
+            print(f"\n[Composer] You: {text}")
+            try:   # J-5970 (NASCENCE_TRAVIS_BODY, off by default): a message is heard only where it can carry
+                from core import companion as _comp_reach
+                async def _reach():
+                    return _comp_reach.message_reach()
+                _reach_r = asyncio.run_coroutine_threadsafe(_reach(), loop).result()
+            except Exception:
+                _reach_r = {"delivered": True}
+            if not _reach_r.get("delivered", True):
+                print(f"\n[Companion] {_reach_r.get('note', 'not heard')}")
+                _talk("you", "Travis", text)
+                _talk("companion", "Companion", _reach_r.get("note", "not heard: too far away"))
+                conn.send(_reach_r.get("note", "not heard: too far away"))
+                return
+            fut = asyncio.run_coroutine_threadsafe(_logged_turn(orch, text, spirit_name), loop)
+            hand_line, response = fut.result()
+            if response:
+                print(f"\n{spirit_name}: {response}")
+            else:
+                print(f"\n[{spirit_name} is silent.]")
+            if hand_line:
+                said = f"\n{spirit_name}: {response}" if response else ""
+                conn.send(f"hand: {hand_line}{said}")
+            else:
+                conn.send("ok")
+        except EOFError:
+            pass
+        except Exception as exc:
+            logger.warning("[composer] cycle from composer failed: %s", exc)
+            try:
+                conn.send(f"error: {exc}")
+            except Exception:
+                pass
+        finally:
+            conn.close()
+
+    port = int(os.environ.get("NASCENCE_BRIDGE_PORT") or _COMPOSER_PORT)
+    try:
+        listener = Listener((_COMPOSER_HOST, port))
+    except OSError as exc:
+        logger.warning("[composer] bridge not started (port %d busy?): %s", port, exc)
+        return False
+    logger.info("[composer] listening on %s:%d for the Composer window", _COMPOSER_HOST, port)
 
     def _serve() -> None:
-        try:
-            listener = Listener((_COMPOSER_HOST, _COMPOSER_PORT), authkey=_COMPOSER_AUTHKEY)
-        except OSError as exc:
-            logger.warning("[composer] bridge not started (port %d busy?): %s", _COMPOSER_PORT, exc)
-            return
-        logger.info("[composer] listening on %s:%d for the Composer window", _COMPOSER_HOST, _COMPOSER_PORT)
         while True:
             try:
                 conn = listener.accept()
@@ -400,87 +597,27 @@ def _start_composer_bridge(loop: asyncio.AbstractEventLoop, orch: "Orchestrator"
                 logger.warning("[composer] accept failed: %s", exc)
                 time.sleep(1.0)
                 continue
-            try:
-                text = conn.recv()
-                # THE COMPANION (2026-08-23): a structured {"type": "presence"|"action", ...}
-                # message from the Composer's buttons, distinct from free-text chat. Run via
-                # the SAME event-loop hop as a text cycle (run_coroutine_threadsafe) even though
-                # companion.py itself is sync — core.sensorium.state / core.study_life's live
-                # dicts are also read/written every idle tick on that loop's own thread with no
-                # locking anywhere in this codebase, so a raw cross-thread call from this socket
-                # thread could race a tick mid-mutation. Routing through the loop serialises it
-                # with every other world-state touch instead of adding a second synchronization
-                # scheme just for this one path.
-                if isinstance(text, dict):
-                    from core import companion as _companion
-                    kind = text.get("type")
-
-                    if kind == "review_bossyboots":
-                        from core import errand_hand as _eh
-                        try:
-                            _eh.start_du_app()
-                            import webbrowser
-                            webbrowser.open(_eh.du_url())
-                            conn.send({"ok": True, "narration": "Opened my BossyBoots. Settings, then sync, to review my changes."})
-                        except Exception as exc:
-                            conn.send({"ok": False, "narration": str(exc)})
-                        continue
-
-                    async def _run_companion(kind=kind, text=text):
-                        if kind == "presence":
-                            return _companion.set_present(bool(text.get("present")))
-                        if kind == "action":
-                            return _companion.perform_action(str(text.get("action", "")))
-                        if kind == "status":   # ERRANDS (2026-09-05, T-0049): the composer polls while Travis is out
-                            return _companion.status()
-                        if kind == "walk":   # J-5971: the composer map walks Travis (flag NASCENCE_TRAVIS_BODY)
-                            return _companion.walk_to(str(text.get("to", "")))
-                        return {"ok": False, "narration": f"unknown message type: {kind!r}"}
-
-                    fut = asyncio.run_coroutine_threadsafe(_run_companion(), loop)
-                    result = fut.result()
-                    if result.get("narration"):
-                        print(f"\n[Companion] {result['narration']}")
-                    conn.send(result)
-                    continue
-                if not isinstance(text, str) or not text.strip():
-                    conn.send("ignored: empty")
-                    continue
-                print(f"\n[Composer] You: {text}")
-                try:   # J-5970 (NASCENCE_TRAVIS_BODY, off by default): a message is heard only where it can carry
-                    from core import companion as _comp_reach
-                    async def _reach():
-                        return _comp_reach.message_reach()
-                    _reach_r = asyncio.run_coroutine_threadsafe(_reach(), loop).result()
-                except Exception:
-                    _reach_r = {"delivered": True}
-                if not _reach_r.get("delivered", True):
-                    print(f"\n[Companion] {_reach_r.get('note', 'not heard')}")
-                    conn.send(_reach_r.get("note", "not heard: too far away"))
-                    continue
-                fut = asyncio.run_coroutine_threadsafe(_human_turn(orch, text), loop)
-                hand_line, response = fut.result()
-                if response:
-                    print(f"\n{spirit_name}: {response}")
-                else:
-                    print(f"\n[{spirit_name} is silent.]")
-                if hand_line:
-                    said = f"\n{spirit_name}: {response}" if response else ""
-                    conn.send(f"hand: {hand_line}{said}")
-                else:
-                    conn.send("ok")
-            except EOFError:
-                pass
-            except Exception as exc:
-                logger.warning("[composer] cycle from composer failed: %s", exc)
-                try:
-                    conn.send(f"error: {exc}")
-                except Exception:
-                    pass
-            finally:
-                conn.close()
+            threading.Thread(target=_handle, args=(conn,), daemon=True, name="composer-conn").start()
 
     threading.Thread(target=_serve, daemon=True, name="composer-bridge").start()
+    return True
+
+
+async def _wait_for_quit(state: CognitiveState, spirit_name: str) -> bool:
+    """Headless: no input() at all. Returns True when a quit arrived over the bridge, False when interrupted."""
+    saved_at = _TURNS_DONE
+    try:
+        while not _QUIT_ASKED.is_set():
+            await asyncio.sleep(0.5)
+            if _TURNS_DONE - saved_at >= PERIODIC_CONV_SAVE_EVERY:   # F-0660, as the terminal loop does
+                saved_at = _TURNS_DONE
+                _save_conversation_state(state, spirit_name, write_memory=False)
+    except (KeyboardInterrupt, asyncio.CancelledError):
+        task = asyncio.current_task()
+        if task is not None and hasattr(task, "uncancel"):
+            task.uncancel()
+        return False
+    return True
 
 
 def _profile_is_seedless() -> bool:
@@ -638,7 +775,7 @@ def _pick_farewell(log_path=None) -> str:
         return _FAREWELL_VARIANTS[0]
 
 
-async def _announce_shutdown(orch: "Orchestrator", spirit_name: str) -> None:
+async def _announce_shutdown(orch: "Orchestrator", spirit_name: str, talk=None) -> None:
     """A real message through the normal human-cycle pipeline — not a silent flag — so a
     deliberate /quit stops being a thought cut off mid-air. Framed deliberately as ROUTINE rest,
     not an ending: founder, 2026-08-23, "we don't want to make it sound scary... we do want him
@@ -700,6 +837,8 @@ async def _announce_shutdown(orch: "Orchestrator", spirit_name: str) -> None:
     # one that was being remembered as Travis's word (the 21 D-0150 fragments). The farewell says only that
     # he is being shut down, why, and that he will be brought back.
     print(f"\nYou: {msg}")
+    if talk:
+        talk("you", "Travis", msg)
     try:
         # F-0796 (2026-09-04, founder confirmed): this fixed farewell is not Travis's actual
         # words — founder_canon=False keeps it a real, recalled, replied-to cycle (the 08-23
@@ -707,6 +846,8 @@ async def _announce_shutdown(orch: "Orchestrator", spirit_name: str) -> None:
         response = await orch.run_cycle(msg, input_type="human", founder_canon=False)
         if response:
             print(f"\n{spirit_name}: {response}")
+            if talk:
+                talk("du", spirit_name, response)
         else:
             print(f"\n[{spirit_name} is silent.]")
     except Exception as exc:
@@ -842,7 +983,12 @@ async def main() -> None:
     # Build orchestrator
     orch = Orchestrator(state=state, nodes=nodes)
     orch.start_background()
-    _start_composer_bridge(loop, orch, spirit_name)
+    headless = "--headless" in sys.argv
+    if not _start_composer_bridge(loop, orch, spirit_name, headless) and headless:
+        logger.error("Headless with no bridge: nothing could talk to him or end him cleanly (is another Du up?). Stopping.")
+        await orch.stop_background()
+        return
+    _start_ear()
 
     logger.info("=" * 60)
     logger.info("Nascence is awake. Enter text to begin a thought cycle.")
@@ -854,8 +1000,11 @@ async def main() -> None:
     _graceful_quit = False
     _exchange_count = 0  # F-0660: drives the periodic conversation_state.json snapshot below
 
+    if headless:
+        _graceful_quit = await _wait_for_quit(state, spirit_name)
+
     # Simple REPL
-    while True:
+    while not headless:
         try:
             raw = await asyncio.get_event_loop().run_in_executor(None, input, "\nYou: ")
         except (EOFError, KeyboardInterrupt):
@@ -864,6 +1013,12 @@ async def main() -> None:
         raw = raw.strip()
         if not raw:
             continue
+
+        try:   # J-6737 (D-1693): a line typed here means the letters printed above it were on his screen
+            from core import letters as _letters_seen
+            _letters_seen.mark_console_seen()
+        except Exception:
+            pass
 
         if raw == "/quit":
             _graceful_quit = True
@@ -889,7 +1044,7 @@ async def main() -> None:
             _print_skills()
             continue
 
-        _hand_line, response = await _human_turn(orch, raw)
+        _hand_line, response = await _logged_turn(orch, raw, spirit_name)
 
         if response:
             print(f"\n{spirit_name}: {response}")
@@ -917,10 +1072,11 @@ async def main() -> None:
     # conversation_history and is part of what quit-sleep/dream synthesis actually work with,
     # not bolted on after the fact.
     # J-6300 (F-7401): the PC was once powered off while the quit dream was still being written. Console only.
+    _SHUTTING_DOWN.set()
     print(f"\n[{spirit_name} is shutting down. Do not power off or close this window: replay and dream can take "
           "20 minutes. A line will say when it is done.]", flush=True)
     if _graceful_quit:
-        await _announce_shutdown(orch, spirit_name)
+        await _announce_shutdown(orch, spirit_name, _talk)
     await orch.stop_background()
     try:   # J-2064 (D-0407 B, F-2614): if the shutdown cut a sleep short, its ledger row is written here (no-op otherwise)
         from core import night as _night_sd

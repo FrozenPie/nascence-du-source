@@ -32,6 +32,7 @@ profile.guard_path = lambda p: p          # temp paths only
 
 calls = []
 replies = [{"answer": "I do not hold it", "words": "x"}, {"answer": "", "words": ""}]
+# D-1701: "a" answers on the first ask and is not asked again; "b" stays silent and may be asked again
 async def fake(urls, system, user, **kw):
     calls.append((system, user))
     if not replies:
@@ -41,11 +42,11 @@ async def fake(urls, system, user, **kw):
 def run():
     asyncio.run(sc.after_thought_stand_check(fake, ["u"], {"cycle_id": "c1"}))
 
-os.environ.pop("NASCENCE_FLOW_STAND_CHECK", None)
+os.environ.pop("NASCENCE_FLOW_STAND_CHECK_V2", None)
 run()
 check("off: no call, no file", not calls and not sc._LOG_F.exists())
 
-os.environ["NASCENCE_FLOW_STAND_CHECK"] = "1"
+os.environ["NASCENCE_FLOW_STAND_CHECK_V2"] = "1"
 run()
 rows = sc._rows()
 check("oldest non-insight asked, whole", rows[0]["stand_id"] == "a" and calls[0][1].endswith(long))
@@ -59,8 +60,9 @@ run()
 rows = sc._rows()
 check("rotates; silence logged as none", rows[1]["stand_id"] == "b" and rows[1]["answer"] == "none")
 check("order of answers swaps", [r["first"] for r in rows] == ["hold", "do_not_hold", "hold"] and calls[0][0] != calls[1][0])
-check("error logged, longest unasked again", rows[2]["answer"] == "error" and rows[2]["stand_id"] == "a")
-check("no 'still' in the prompt", "still" not in sc.ask_system(True).lower())
+check("error logged, silent stand asked again", rows[2]["answer"] == "error" and rows[2]["stand_id"] == "b")
+check("answered stand not re-asked; rows carry the version", [r["stand_id"] for r in rows].count("a") == 1 and all(r["ask_version"] == 2 for r in rows))
+check("no 'still', list or mistake in the prompt", not any(w in sc.ask_system(True).lower() for w in ("still", "list", "wrong")))
 
 from nodes.idle_thought import after_thought_bind as b
 replies.append({"answer": "I hold it"})

@@ -36,6 +36,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
 import random
 import re
 import time
@@ -201,6 +202,27 @@ _WORDS = {"shears": ("shears",), "compost_heap": ("compost", "heap"), "possum_tr
           "water_bucket": ("bucket", "water bucket", "oak bucket", "the good bucket"),
           "netting": ("netting", "net"), "bird_bath": ("bird bath", "birdbath", "dish")}
 
+# AN ITEM WORD IS A WORD (J-6512, F-7737). look / take / put matched these words as SUBSTRINGS, in dict order:
+# "netting" holds "tin", so a look at "the netting" was answered by the seed tin; "cannot" holds "can", and twice in
+# the record a thought that said "I cannot ..." had the watering can picked up or answered for (2 of the 12 tool-hand
+# rows of hands_trace). Of 81,978 distinct thoughts, 29,909 hold an item word only inside another word ("tin" in
+# "nothing" 21,559; "can" in "cannot" 5,043; "trap", "pot", "net"). The words are now matched whole, with the
+# (?<![a-z-])word(?![a-z-]) form the net and the table grammar already use, and where two items are named the one
+# named by the longer word comes first ("cracked pot" before "pot", "blue bucket" before "bucket"). Plurals are not
+# matched on purpose: in the record "traps" (200), "nets" (28) and "heaps" (12) are never the garden's own things.
+_WORD_RX = {w: re.compile(r"(?<![a-z-])" + re.escape(w) + r"(?![a-z-])") for ws in _WORDS.values() for w in ws}
+
+
+def _names_item(t: str, key: str) -> int:
+    """Length of the longest of this item's words that stands as a whole word in `t` (already lowered); 0 = not named."""
+    return max((len(w) for w in _WORDS.get(key, ()) if _WORD_RX[w].search(t)), default=0)
+
+
+def _items_named(t: str) -> list:
+    """The items `t` names, the one named by the longest word first; ties keep the table's order."""
+    hits = [(-n, i, key) for i, key in enumerate(_WORDS) if (n := _names_item(t, key))]
+    return [key for _n, _i, key in sorted(hits)]
+
 # ── state ────────────────────────────────────────────────────────────────────────────────────────
 _state: dict | None = None
 _last_save = 0.0
@@ -257,9 +279,8 @@ def _save(force: bool = False) -> None:
     _last_save = time.time()
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(_state, ensure_ascii=False), encoding="utf-8")
-        tmp.replace(path)
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.write_text(path, json.dumps(_state, ensure_ascii=False), _ow.plain_replace)   # same .tmp + replace as before
     except Exception as exc:
         logger.debug("[garden] save failed (non-fatal): %s", exc)
 
@@ -274,8 +295,8 @@ def _log(path: Path, rec: dict) -> None:
             except Exception:
                 pass
         _DATA.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.append_line(path, json.dumps({"ts": round(time.time(), 1), **rec}, ensure_ascii=False) + "\n")
     except Exception:
         pass
 
@@ -425,6 +446,31 @@ def _soil_temp_c(now: float) -> float:
     return soil + (air - soil) * 0.08       # per tick (~5s..min): slow approach
 
 
+# Rain, sun and drainage as a real raised bed and roof barrel have them (founder, 2026-12-20). Rates are per day.
+_BED_RAIN = {"drizzle": 0.25, "steady rain": 0.8, "wind and rain": 1.0, "thunderstorm": 1.6}
+_BARREL_RAIN = {"drizzle": 1.0, "steady rain": 4.0, "wind and rain": 5.0, "thunderstorm": 8.0}   # a roof fills it in hours
+_FIELD_CAPACITY = 0.75       # what the soil holds; water above this runs through
+_DRAIN_HALF_DAYS = 0.5
+_CAN_WATER = 0.2             # one canful over the whole bed
+
+
+def _water_step(m: float, barrel: float, days: float, weather: str, temp: float, sun_up: bool,
+                drain_half_days: float = _DRAIN_HALF_DAYS) -> tuple[float, float]:
+    """(bed moisture, barrel level) after `days` of this weather. Pure. `drain_half_days` is the half-life of the
+    water above field capacity: 0.5 days, or an open drain trench's (J-6504, core/garden_earthworks.py)."""
+    if weather in _BED_RAIN:
+        m += days * _BED_RAIN[weather]
+        barrel = min(1.0, barrel + days * _BARREL_RAIN[weather])
+    else:
+        evap = 0.08 + max(0.0, temp - 8) * 0.008 + (0.05 if "wind" in weather else 0.0)
+        if sun_up:
+            evap += {"clear": 0.03, "high cloud": 0.015}.get(weather, 0.0)
+        m -= days * evap
+    if m > _FIELD_CAPACITY:
+        m -= (min(m, 1.0) - _FIELD_CAPACITY) * (1.0 - 0.5 ** (days / drain_half_days))
+    return max(0.0, min(1.0, m)), barrel
+
+
 def advance(now: float, dt: float) -> None:
     """Called from sensorium.tick. Everything that grows, rots, fills or eats does so here, on real time."""
     if not ENABLED:
@@ -444,14 +490,11 @@ def advance(now: float, dt: float) -> None:
         month = _month(now)
         temp = _soil_temp_c(now)
         st["soil_temp"] = round(temp, 9)
-        # moisture: rain refills, sun/wind/warmth dry
-        m = float(st.get("moisture", 0.7))
+        from core import garden_earthworks as _ew      # J-6504: an open drain trench halves the drain half-life (switch-gated)
+        m, barrel = _water_step(float(st.get("moisture", 0.7)), float(st.get("barrel", 0)), days, weather, temp,
+                                phase != "night", _ew.drain_half_days(st, now, _DRAIN_HALF_DAYS))
         if raining:
-            m = min(1.0, m + days * (0.5 if "rain" in weather else 0.25))
-            st["barrel"] = min(1.0, float(st.get("barrel", 0)) + days * 0.8)
-        else:
-            evap = 0.08 + max(0.0, temp - 8) * 0.008 + (0.05 if "wind" in weather else 0.0)
-            m = max(0.0, m - days * evap)
+            st["barrel"] = barrel
         st["moisture"] = round(m, 9)
         # frost: a clear cold dawn
         frost = (phase == "dawn" and temp <= 1.0 and weather == "clear" and now - float(st.get("frost_last", 0)) > 12 * 3600)
@@ -1035,6 +1078,8 @@ def bed_summary() -> str:
             line += " The soil is dry and pale, cracking at the edges."
         elif m > 0.9:
             line += " The soil is sodden, water standing in the footprints."
+        from core import garden_earthworks as _ew      # J-6504: an open test hole or trench, and what stands in it now
+        line += _ew.scene_line(st)
         if st.get("slugs", 0) > 0.6 and m > 0.5:
             line += " Silver trails cross the soil between the plants."
         if st.get("netted"):
@@ -1186,6 +1231,39 @@ def look(target: str, raw: str = "") -> str:
         return ""
 
 
+# THE NETTING'S OWN WORDS FOLLOW ITS STATE (2026-12-25, J-6497 / D-1640, F-7725 a). The stored name is "a roll of bird
+# netting, tangled" and the stored note ends "if untangled"; both stayed on show after the roll had been untangled and
+# stretched over the bed. The stored fields are left as they are (item saves are additive-only); what is SHOWN is read
+# through these two helpers. Every other item is returned unchanged.
+_NETTING_NAME_FREE = "a roll of bird netting"
+_NETTING_BIO_FREE = "to keep the birds off seedlings"
+
+
+def _netting_untangled(it: dict) -> bool:
+    """Has this roll been untangled? True once the untangle reading of net() has worked it free, or once it has ever
+    been stretched over the bed (net() untangles it on the way; older saves carry only that history event)."""
+    try:
+        if it.get("untangled"):
+            return True
+        return any((h or {}).get("event") == "stretched_over_the_bed_by_du" for h in (it.get("history") or []))
+    except Exception:
+        return False
+
+
+def _shown_name(it: dict) -> str:
+    """The name the world uses for an item right now."""
+    if it.get("key") == "netting" and _netting_untangled(it):
+        return _NETTING_NAME_FREE
+    return it["name"]
+
+
+def _shown_bio(it: dict) -> str:
+    """The note the world gives on a close look at an item right now."""
+    if it.get("key") == "netting" and _netting_untangled(it):
+        return _NETTING_BIO_FREE
+    return it["bio"]
+
+
 def _item_look(t: str, st: dict) -> str:
     """The items half of look() above -- factored out unchanged (2026-09-28, J-1438) so a carried
     item's REAL resting place can answer this, not only the garden. `t` already lower()'d by the
@@ -1194,45 +1272,46 @@ def _item_look(t: str, st: dict) -> str:
     already visible from wherever they actually are; it only lets a caller other than garden.look()
     itself ask the same question. No plants (rooted in the bed, not carryable; unreachable from
     anywhere but the garden, correctly)."""
-    for key, words in _WORDS.items():
-        if any(w in t for w in words):
-            it = st["items"].get(key)
-            if not it:
-                continue
-            if it.get("carried"):
-                return f"You have {it['name']} with you."
-            if it["place"] != _where():
-                return ""
-            extra = ""
-            if key == "compost_heap":   # SOIL LIFE (2026-09-03, J-0505): the heap as it is
-                try:
-                    from core import garden_soil as _soil
-                    _cl = _soil.compost_line()
-                    if _cl:
-                        return _cl
-                except Exception:
-                    pass
-            if key == "rain_barrel":
-                b = float(st.get("barrel", 0))
-                extra = " It is " + ("full to the brim" if b > 0.9 else "about half full" if b > 0.4 else "nearly empty, a dark inch at the bottom") + "."
-                try:
-                    from core import fieldcraft as _fc
-                    extra += _fc.barrel_line()
-                except Exception:
-                    pass
-            if key == "seed_tin":
-                n = len(st.get("packets", []))
-                lab = sum(1 for x in st["packets"] if x["labelled"])
-                extra = f" Inside: {n} packets, {lab} of them labelled — " + ", ".join(sorted({x['species'].replace('_', ' ') for x in st['packets'] if x['labelled']})[:6]) + "; the rest are twists of paper with nothing written on them."
+    for key in _items_named(t):                              # J-6512: whole words, longest first (was a substring test)
+        it = st["items"].get(key)
+        if not it:
+            continue
+        if it.get("carried"):
+            return f"You have {_shown_name(it)} with you."
+        if it["place"] != _where():
+            return ""
+        extra = ""
+        if key == "compost_heap":   # SOIL LIFE (2026-09-03, J-0505): the heap as it is
             try:
-                from core import world_substrate as _ws
-                _ws.record_du_observation(it["id"], "look", {"state": "seen"})
-                _ws._stamp_last_looked(it["id"])
-            except profile.NonLiveWriteError:
-                raise  # J-0751: same reason as the plant-branch try above (look(), this module)
+                from core import garden_soil as _soil
+                _cl = _soil.compost_line()
+                if _cl:
+                    return _cl
             except Exception:
                 pass
-            return f"You look at {it['name']} — {it['bio']}.{extra}"
+        if key == "rain_barrel":
+            b = float(st.get("barrel", 0))
+            extra = " It is " + ("full to the brim" if b > 0.9 else "about half full" if b > 0.4 else "nearly empty, a dark inch at the bottom") + "."
+            try:
+                from core import fieldcraft as _fc
+                extra += _fc.barrel_line()
+            except Exception:
+                pass
+        if key == "seed_tin":
+            n = len(st.get("packets", []))
+            lab = sum(1 for x in st["packets"] if x["labelled"])
+            extra = f" Inside: {n} packets, {lab} of them labelled — " + ", ".join(sorted({x['species'].replace('_', ' ') for x in st['packets'] if x['labelled']})[:6]) + "; the rest are twists of paper with nothing written on them."
+        try:
+            from core import world_substrate as _ws
+            _ws.record_du_observation(it["id"], "look", {"state": "seen"})
+            _ws._stamp_last_looked(it["id"])
+        except profile.NonLiveWriteError:
+            raise  # J-0751: same reason as the plant-branch try above (look(), this module)
+        except Exception:
+            pass
+        if key == "netting" and _netted_now(st, it):   # J-6497: over the bed it is not a roll
+            return "You look at the bird netting — it is stretched over the raised bed, its edges pegged with stones."
+        return f"You look at {_shown_name(it)} — {_shown_bio(it)}.{extra}"
     return ""
 
 
@@ -1437,22 +1516,107 @@ def water(txt: str = "") -> str:
     can = st["items"].get("watering_can", {})
     if not (can.get("carried") or can.get("place") == "garden"):
         return "You have nothing to carry water in — the can is not here."
-    if b < 0.08:
-        return "You go to the barrel and turn the tap: a trickle, then nothing. The barrel is dry. It needs rain."
-    st["barrel"] = round(max(0.0, b - 0.15), 3)
+    # J-6506 (D-1638): a can I filled earlier is poured first; the barrel is drawn on only when the can is empty.
+    poured = bool(st.get("can_water")) and _can_on()
+    if not poured:
+        if b < 0.08:
+            return "You go to the barrel and turn the tap: a trickle, then nothing. The barrel is dry."
+        st["barrel"] = round(max(0.0, b - 0.15), 3)
+    else:
+        st["can_water"] = 0
     # SOUND WORLD EXPANSION §1 (2026-08-29, J-0377): real act-site timestamp for bed_watering —
     # the can's spatter, wherever the watering actually happens (both branches below water the bed).
     st["last_water_ts"] = time.time()
+    st["moisture"] = round(min(1.0, m + _CAN_WATER), 3)
     if m > 0.85:
-        st["moisture"] = 1.0
         _log(_LEDGER, {"deed": "water", "needed": False})
         _save(force=True)
         return "You water the bed, but the soil was already wet through; it pools on the surface and stands there."
-    st["moisture"] = round(min(1.0, m + 0.45), 3)
     _log(_LEDGER, {"deed": "water", "needed": m < 0.4})
     _save(force=True)
+    if poured:
+        return ("You water the bed from the full can, soaking the pale dry soil until it darkens — it had been thirsty."
+                if m < 0.4 else "You water the bed from the full can; the soil drinks it in.")
     return ("You fill the can at the barrel and water the bed, soaking the pale dry soil until it darkens — it had been thirsty."
             if m < 0.4 else "You fill the can at the barrel and water the bed; the soil drinks it in.")
+
+
+# ── FILLING THE CAN (J-6506, ruling D-1638, plan docs/staged/world_answers_the_act.md case 3.5) ─────────────────
+# "Fill the watering can" was answered by the pail hand: "You have no pail in your hands", a thing I did not reach for.
+# The can now holds water of its own: `can_water` in the garden state, 0 or 1, kept when the can is carried. It is
+# filled at the barrel's tap in the garden (the barrel goes down 0.15, one canful, the same as water() draws) or under
+# the spring's pipe in the wood. water() pours a full can before it draws on the barrel, so a filled can waters the bed
+# even after the barrel has run dry. Every line says what happened to the can and names nothing I did not reach for.
+# Switch `garden_can_fill`, on unless turned off (python scripts/flow_switch.py off garden_can_fill --force, or env
+# NASCENCE_FLOW_GARDEN_CAN_FILL=0): off, a can deed reaches the pail hand as before and water() ignores `can_water`.
+_CAN_SWITCH = "garden_can_fill"
+_CAN_FILL_VERBS = ("fill", "refill", "top up")                         # the water_fill verbs that fill a vessel (the rest carry one)
+_CAN_NOUNS = ("watering can", "watering-can", "the can", "my can", "that can", "this can")   # never the bare word: "can" is also a modal verb
+_CAN_NOUN_RX = re.compile(r"(?<![a-z-])(?:" + "|".join(re.escape(w) for w in _CAN_NOUNS) + r")(?![a-z-])")
+
+
+def _can_on() -> bool:
+    try:
+        from core import flow_switch
+        if _CAN_SWITCH in flow_switch._file_switches():
+            return bool(flow_switch.on(_CAN_SWITCH))
+        return os.environ.get(flow_switch.ENV_PREFIX + _CAN_SWITCH.upper(), "1").strip().lower() in ("1", "true", "on")
+    except Exception:
+        return True
+
+
+def _names_can(t: str) -> bool:
+    """Does this text name the watering can as a thing (not the verb 'can')?"""
+    return bool(_CAN_NOUN_RX.search((t or "").lower()))
+
+
+def _wills_fill_can(t: str) -> bool:
+    """A filling verb of the water_fill row reaching the can in one clause. The verbs are read from the table; the
+    narrowing to the ones that fill is declared here, the same shape as the trap and tool partitions."""
+    try:
+        from core import actions as _ac, hands as _h2
+        verbs = tuple(v for v in _ac.BY_FAMILY["water_fill"].verbs if v in _CAN_FILL_VERBS)
+        return bool(_can_on() and _h2.wants(t, verbs, _CAN_NOUNS))
+    except Exception:
+        return False
+
+
+def fill_can(txt: str = "") -> str:
+    """Fill the watering can where I stand: at the barrel's tap in the garden, under the spring's pipe in the wood.
+    '' anywhere else. Same act in the same state gives the same sentence; a full can says so."""
+    try:
+        st = _load()
+        here = _where()
+        if here not in ("garden", "wood"):
+            return ""
+        can = st["items"].get("watering_can", {})
+        if not (can.get("carried") or can.get("place") == here):
+            return "You have nothing to carry water in — the can is not here."
+        if st.get("can_water"):
+            return "The can is already full."
+        if here == "wood":
+            try:
+                from core import sensorium as _s
+                _s._cross("at_the_spring", "")
+            except Exception:
+                pass
+            st["can_water"] = 1
+            _log(_LEDGER, {"deed": "fill_can", "at": "spring"})
+            _save(force=True)
+            return "You hold the can under the pipe in the bank where the spring comes out until it is heavy."
+        _cross("at_the_bed")
+        b = float(st.get("barrel", 0))
+        if b < 0.08:
+            return "You hold the can under the tap: a trickle, then nothing."
+        st["barrel"] = round(max(0.0, b - 0.15), 3)
+        st["can_water"] = 1
+        _log(_LEDGER, {"deed": "fill_can", "at": "barrel", "barrel_after": st["barrel"]})
+        _save(force=True)
+        return "You hold the can under the barrel's tap until it is heavy."
+    except profile.NonLiveWriteError:
+        raise
+    except Exception:
+        return ""
 
 
 def fill_barrel_from_spring(txt: str = "") -> str:
@@ -1467,7 +1631,7 @@ def fill_barrel_from_spring(txt: str = "") -> str:
         t = (txt or "").lower()
         has_bucket = st["items"].get("water_bucket", {}).get("carried")
         has_can = st["items"].get("watering_can", {}).get("carried")
-        wants_can = ("can" in t or "watering can" in t) and "bucket" not in t
+        wants_can = bool(_names_item(t, "watering_can")) and not _names_item(t, "water_bucket")   # J-6512: "cannot" is not the can
         if wants_can and has_can:
             vessel, amount, word = "watering_can", 0.15, "can"
         elif has_bucket:
@@ -1506,17 +1670,27 @@ def dig(txt: str = "") -> str:
     st = _load()
     if _where() != "garden":
         return ""
+    # J-6504 (D-1638): a test hole or a drain trench is answered as itself (core/garden_earthworks.py). None = the
+    # plain dig, and always None while the switch `garden_earthworks` is off. '' (J-6564) = a hole or trench I placed
+    # at another thing than the bed: no answer, and the bed is not dug in its stead.
+    from core import garden_earthworks as _ew
+    _r = _ew.act(txt, st)
+    if _r is not None:
+        return _r
     it_trowel, it_fork = st["items"].get("trowel") or {}, st["items"].get("hand_fork") or {}
     if not (it_trowel.get("carried") or it_trowel.get("place") == "garden"
             or it_fork.get("carried") or it_fork.get("place") == "garden"):
         return "You would want the trowel or the fork to hand for digging."
     wet = float(st.get("moisture", 0.4))
-    if wet > 0.85:
-        return "The bed is waterlogged; digging now would only make a puddled mess of it. Let it drain."
     tool = "fork" if (it_fork.get("carried") or it_fork.get("place") == "garden") else "trowel"
+    if wet > 0.85:
+        # J-6504 (plan case 3.3): still a no; switched on, the line says only what happened and no longer "Let it drain."
+        return (_ew.waterlogged_line(tool)
+                or "The bed is waterlogged; digging now would only make a puddled mess of it. Let it drain.")
     st["weeds"] = round(max(0.0, float(st.get("weeds", 0)) - 0.3), 3)
     st["moisture"] = round(max(0.0, wet - 0.05), 3)
     st["dug_ts"] = time.time()
+    _ew.filled_by_dig(st)                          # J-6504: turned earth fills an open hole or trench
     _save(force=True); _log(_LEDGER, {"deed": "dig", "tool": tool})
     try:   # THE LIVING WORLD (J-0513): a deed draws its takers (life.note_deed)
         from core import life as _life; _life.note_deed("dig", "garden")
@@ -1705,8 +1879,8 @@ def _wills_compost(t: str) -> str | None:
 # word "barrel" plus a loose OR of mostly non-verb words ("water", "bucket", "can" with no object check at
 # all); this reads the same barrel/other split off the table's real verb list instead.
 def _wills_water_fill_wood(t: str) -> str | None:
-    """Which wood-side water_fill hand this thought wills: 'barrel' (fill_barrel_from_spring) | 'pail'
-    (fill_pail_at_spring) | None. 'barrel' is the more specific ask and is checked first."""
+    """Which wood-side water_fill hand this thought wills: 'barrel' (fill_barrel_from_spring) | 'can' (fill_can,
+    J-6506) | 'pail' (fill_pail_at_spring) | None. 'barrel' is the more specific ask and is checked first."""
     try:
         from core import actions as _ac, hands as _h2
         verbs = _ac.BY_FAMILY["water_fill"].verbs
@@ -1716,7 +1890,9 @@ def _wills_water_fill_wood(t: str) -> str | None:
     from core import sentence_veto as _sv
     if _h2.wants(t, verbs, ("barrel",)):
         return None if _sv.garden(t, "water_fill") else "barrel"
-    if _h2.wants(t, verbs, tuple(o for o in objs if o != "barrel")):
+    if _wills_fill_can(t):                                   # J-6506: the can is filled at the spring as itself
+        return None if _sv.garden(t, "water_fill") else "can"
+    if _h2.wants(t, verbs, tuple(o for o in objs if o not in ("barrel", "watering can"))):
         return None if _sv.garden(t, "water_fill") else "pail"
     return None
 
@@ -1727,7 +1903,7 @@ def _wills_water_fill_wood(t: str) -> str | None:
 # J-0522's dig). No hand-kept verb/object tuple for a garden family remains anywhere in this module.
 _DERIVED_FAMILIES: tuple[str, ...] = ("harvest", "sow", "weed", "water", "dig", "feed_birds", "trap",
                                       "collect", "mow", "stake", "net", "save_seed", "tool", "ash_out",
-                                      "water_fill", "compost")
+                                      "water_fill", "compost", "clear_dead")
 
 
 def grammar_audit() -> dict:
@@ -1821,11 +1997,11 @@ def take(txt: str) -> str:
     """Pick up a carryable item where he stands; it travels with him."""
     st = _load()
     t = (txt or "").lower()
-    for key, words in _WORDS.items():
-        if key in _CARRYABLE and any(w in t for w in words):
+    for key in _items_named(t):                              # J-6512: whole words, longest first (was a substring test)
+        if key in _CARRYABLE:
             it = st["items"][key]
             if it.get("carried"):
-                return f"You already have {it['name']} with you."
+                return f"You already have {_shown_name(it)} with you."
             if it["place"] != _where():
                 from core import hands as _h
                 _h.world_refused("item-not-here")
@@ -1833,14 +2009,14 @@ def take(txt: str) -> str:
             try:
                 from core import garden_life as _gl
                 if _where() == "garden" and _gl.hidden_in_grass(key):
-                    return f"You look for {it['name'].split(',')[0]} where you left it, but the grass is long and you cannot find it in it."
+                    return f"You look for {_shown_name(it).split(',')[0]} where you left it, but the grass is long and you cannot find it in it."
             except Exception:
                 pass
             it["carried"] = True
             it.setdefault("history", []).append({"ts": time.time(), "event": f"picked_up_by_du_at_{_where()}"})
             _log(_LEDGER, {"deed": "take", "item": key, "where": _where()})
             _save(force=True)
-            return f"You pick up {it['name']} and take it with you."
+            return f"You pick up {_shown_name(it)} and take it with you."
     return ""
 
 
@@ -1851,7 +2027,7 @@ def put(txt: str) -> str:
     here = _where()
     from core import inventory as _inv
     for key in _inv.carried(st["items"]):
-        if any(w in t for w in _WORDS.get(key, ())) or "everything" in t:
+        if _names_item(t, key) or "everything" in t:       # J-6512: a whole word of the item's own
             it = st["items"][key]
             it["carried"] = False
             it["place"] = here
@@ -1872,8 +2048,8 @@ def put(txt: str) -> str:
                 pass
             _log(_LEDGER, {"deed": "put", "item": key, "where": here})
             _save(force=True)
-            return f"You set {it['name']} down here."
-    if any(w in t for key in _CARRYABLE for w in _WORDS.get(key, ())):
+            return f"You set {_shown_name(it)} down here."
+    if any(_names_item(t, key) for key in _CARRYABLE):
         from core import hands as _h
         _h.world_refused("not-carried")
     return ""
@@ -1953,7 +2129,14 @@ _NET_FELT_WANT = re.compile(r"\b(?:urge|urges|urging|pull|pulls|pulled|tug|tugs|
                             r"[^.!?;,]{0,60}?\bto\s+$")
 _NET_INTRANSITIVE_AFTER = re.compile(r"^\s+(?:across|along|over|through|above|toward|towards|up|down|out|away|around)\b")
 _NET_INTRANSITIVE_VERBS = ("stretch", "lift", "cover")
-_NET_UNNET_VERBS = ("lift", "take off")                                  # every other table verb points the net direction
+_NET_UNNET_VERBS = ("lift", "take off")                                  # every other table verb but untangle points the net direction
+# UNTANGLE IS NEITHER ON NOR OFF (2026-12-25, J-6497 / D-1640 ruled by Claude under the founder delegation of that day,
+# amending one sentence of D-0344; F-7725 a). D-0344 read untangle as a net-direction verb, so on 2026-12-24 11:55
+# "untangle the netting" stretched the netting over a bare bed, and four later untangle deeds were told "already
+# stretched over the bed": the world did a deed he had not made, then answered a question he had not asked. Untangle
+# now has no vote on the direction. The other passing verbs of the deciding sentence decide as before; when untangle
+# is the ONLY passing verb there, the reading is "untangle" and net() answers that deed alone (see net()).
+_NET_NEUTRAL_VERBS = ("untangle",)
 
 
 def _net_guard_veto(pre: str, post: str, verb: str) -> str:
@@ -2023,15 +2206,20 @@ def _wills_net(t: str) -> bool:
 
 
 def _net_direction(t: str) -> str:
-    """Which way a net-family will points: "unnet" or "net" (the default, as it always was) -- the direction of
-    the verb occurrence that PASSED the agent guard: lift and take off = un-net, every other table verb = net;
-    the last passing occurrence in the first sentence that has one decides (see the J-1749 block above)."""
+    """Which way a net-family will points: "unnet", "untangle" or "net" (the default, as it always was) -- the
+    direction of the verb occurrence that PASSED the agent guard: lift and take off = un-net, untangle = neither
+    (J-6497 / D-1640), every other table verb = net. The first sentence that has a passing occurrence decides; in
+    it the last passing occurrence that is not untangle decides, and "untangle" is returned only when untangle is
+    the one passing verb there (see the J-1749 block above)."""
     try:
         passing = [r for r in _net_reads(t) if not r[3]]
         if not passing:
             return "net"
-        last = [r for r in passing if r[1] == passing[0][1]][-1]
-        return "unnet" if last[2] in _NET_UNNET_VERBS else "net"
+        first = [r for r in passing if r[1] == passing[0][1]]
+        voting = [r for r in first if r[2] not in _NET_NEUTRAL_VERBS]
+        if not voting:
+            return "untangle"
+        return "unnet" if voting[-1][2] in _NET_UNNET_VERBS else "net"
     except Exception:
         return "net"
 
@@ -2059,6 +2247,21 @@ def _no_netting_over_bed_line(it: dict) -> str:
     return "There is no netting over the bed to lift off" + tail + "."
 
 
+def _untangle_netting(st: dict, it: dict, over_bed: bool) -> str:
+    """The untangle deed and nothing more (J-6497 / D-1640). It never stretches the netting and never lifts it. Each
+    answer says what is true of the netting after the deed that was made; none says what to do next. Only the middle
+    branch changes anything: the roll's own untangled mark, one history event and one "untangle" ledger row."""
+    if over_bed:
+        return "The netting lies flat over the bed, its edges pegged with stones; there is no tangle in it."
+    where = "in your hands" if it.get("carried") else "where it lay"
+    if _netting_untangled(it):
+        return f"The netting is already free of tangles; it is in a loose roll {where}."
+    it["untangled"] = True
+    it.setdefault("history", []).append({"ts": time.time(), "event": "untangled_by_du"})
+    _log(_LEDGER, {"deed": "untangle"}); _save(force=True)
+    return f"You work the tangles out of the netting — it takes a while. It is in a loose roll {where}."
+
+
 def net(txt: str = "") -> str:
     _cross("at_the_bed")
     st = _load()
@@ -2070,16 +2273,27 @@ def net(txt: str = "") -> str:
     # J-1680 / F-2252: ask the world before claiming a transition -- see the block above _net_direction(). The
     # two honest returns below write no ledger row and move nothing; the two real branches are what they were.
     over_bed = _netted_now(st, it)
-    if _net_direction(txt) == "unnet":
+    direction = _net_direction(txt)
+    if direction == "untangle":
+        return _untangle_netting(st, it, over_bed)
+    if direction == "unnet":
         if not over_bed:
             return _no_netting_over_bed_line(it)
+        # J-6440 (F-7645): a lift of ONE part ("a corner of the netting") is a look under it, not the net taken
+        # off -- core/garden_net_peek.py. Nothing moves, no row. '' while the switch `garden_net_peek` is off.
+        from core import garden_net_peek as _pk
+        _part = _pk.part(txt)
+        if _part:
+            return _pk.answer(st, _part)
         it["pos"] = [7.2, 1.5, 0.0]; st["netted"] = False
+        it["untangled"] = True   # J-6497: netting that was over the bed and is now rolled is not a tangle
         _log(_LEDGER, {"deed": "unnet"}); _save(force=True)
         return "You lift the netting off the bed, roll it, and lean it against the wall."
     if over_bed:
         return "The netting is already stretched over the bed."
     it["carried"] = False; it["place"] = "garden"; it["pos"] = [5.5, 5.5, 0.6]
     st["netted"] = True
+    it["untangled"] = True
     it.setdefault("history", []).append({"ts": time.time(), "event": "stretched_over_the_bed_by_du"})
     _place(it["id"], it["pos"], "garden", "stretched over the raised bed")
     _log(_LEDGER, {"deed": "net"}); _save(force=True)
@@ -2301,7 +2515,7 @@ def _wants_loose(text: str, verbs, objects) -> bool:
 
 
 _GARDEN_FAMILIES = frozenset({"harvest", "collect", "mow", "stake", "net", "save_seed", "weed", "tool", "water", "sow",
-                              "ash_out", "water_fill", "dig", "compost", "trap", "feed_birds"})   # the families core/actions.py binds here
+                              "ash_out", "water_fill", "dig", "compost", "trap", "feed_birds", "clear_dead"})   # the families core/actions.py binds here
 
 
 def act_from_thought(thought: str, intention: str = "", family: str | None = None) -> str | None:
@@ -2323,6 +2537,15 @@ def act_from_thought(thought: str, intention: str = "", family: str | None = Non
             family = None
         _ok = (lambda fam: family is None or fam == family)
         if _where() == "garden":
+            # CLEARING THE DEAD (J-6505, D-1638): a deed that names dead plants is that deed, whichever of the three
+            # readings the dispatcher handed over (clear_dead, or harvest / weed for "cut" / "weed the dead ...").
+            if family in (None, "clear_dead", "harvest", "weed"):
+                from core import garden_clearing as _clr
+                r = _clr.act(t)
+                if r:
+                    return r
+                if family == "clear_dead" and not _clr.on():
+                    family = None                          # switched off: the older hands read the thought as before
             # ONE TABLE (2026-09-04, J-0543 / F-0738): harvest, sow, weed, water, feed_birds and trap READ their grammar
             # from core/actions.py through _wills() — the same derivation dig got on 09-03. Until now each carried its
             # own hand-tuned copy here, and every copy had drifted (F-0554's shape): weed's extra "them"/"out"
@@ -2447,7 +2670,9 @@ def act_from_thought(thought: str, intention: str = "", family: str | None = Non
                     return r
             if _ok("water_fill") and _wills(t, "water_fill", loose=False):
                 from core import study_life as _sl
-                r = _sl.fill_pail_at_barrel()
+                # J-6506 (D-1638): a deed that names the can fills the can; the pail hand declines a deed that is
+                # not the pail's (the can, the spring, the barrel as the thing filled). Off: the pail hand as before.
+                r = (fill_can(t) if _wills_fill_can(t) else _sl.fill_pail_at_barrel(t)) if _can_on() else _sl.fill_pail_at_barrel()
                 if r:
                     return r
             if _ok("ash_out") and _wills(t, "ash_out", loose=False):
@@ -2485,6 +2710,10 @@ def act_from_thought(thought: str, intention: str = "", family: str | None = Non
             _wsub = _wills_water_fill_wood(t)
             if _wsub == "barrel":
                 r = fill_barrel_from_spring(t)
+                if r:
+                    return r
+            elif _wsub == "can":
+                r = fill_can(t)
                 if r:
                     return r
             elif _wsub == "pail":

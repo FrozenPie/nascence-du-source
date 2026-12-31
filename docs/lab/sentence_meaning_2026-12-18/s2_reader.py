@@ -38,7 +38,9 @@ PROTO = {
     "tool": ["pick up the tin", "fetch the tool", "pick up the trowel"],
     "candles": ["reach for the match tin", "fetch the candles"],
     "collect": ["check the crate", "open the box at the gate"],
-    "harvest": ["cut the herbs", "cut the rosemary", "trim the rosemary", "tend the herbs"],
+    # J-6448: "tend the herbs" was here and made every tending or standing among the herbs a cut (8 of 25 live acts).
+    "harvest": ["cut the herbs", "cut the rosemary", "trim the rosemary", "harvest the rosemary", "cut a sprig",
+                "cut the rosemary tip", "gather the rosemary", "pick the herbs", "snip the thyme", "harvest the herbs"],
     "water": ["water the plants", "water the raised bed", "water the bed"],
     "water_fill": ["fetch water from the well", "fetch water", "fill the bucket", "refill the barrel"],
     "weed": ["pull the weeds", "pull a seedling", "pull away the seedlings", "prune the dead wood"],
@@ -52,7 +54,10 @@ PROTO = {
              "remember the dream", "weigh the idea in my mind", "listen to the wind", "sit here quietly",
              "I am at peace", "stand at the shore", "stand at the threshold", "hold the driftwood", "breathe the air",
              "read about snails", "weigh the herbs against the sea", "trace the logic", "trust the soil",
-             "yield to the current", "stop fighting the tide", "find the answer", "see the answer"],
+             "yield to the current", "stop fighting the tide", "find the answer", "see the answer",
+             # J-6448: being with the herbs is not cutting them
+             "tend the herbs", "tend the rosemary", "tend these herbs", "stand among the herbs",
+             "stand among the rosemary"],          # "I consider the rosemary's cut": verb rule PONDER, sentence_shadow.py
 }
 
 # ---------------------------------------------------------------- data

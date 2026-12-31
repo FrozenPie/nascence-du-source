@@ -10,7 +10,7 @@
 ```plan-state
 stage: live
 phase: Phase 0+1 live; Phase 2 shadow since 10-08; two Witness reads live (D-0497), first outcome read underpowered (J-4548, F-5299); raised-dose cup built, COUPLING_RAISED_DOSE still False (F-6405)
-verified: 2026-12-13
+verified: 2026-12-24
 evidence_read: 2026-10-31
 next: J-5520 (offline _think test, flag on) in a lab window, then J-5239 flip at a planned restart and re-anchor J-4996/J-4997; D-1541 (spike-window cluster limb) open
 history: docs/plan_history/dosed_coupling.md
@@ -18,7 +18,9 @@ cluster: 0
 ```
 
 
-## Current State — verified 2026-12-13
+## Current State — verified 2026-12-24
+
+- **2026-12-24**: J-4997 gate check (Claude): not met. 19 delivered / 9 held back since the 12-10 22:23 flag boot (need 30 delivered); 123.6 of 168 live h. Outcomes not read. Job gate re-set to count delivered cups from that boot.
 - **2026-12-13** (F-7174): J-4555: D-0906 read after 340 live hours (Claude's read). Rate basis is loaded; dispatch 4.11% of ticks, top line 21.2% of spike fires (24.4% later half), 0 lines unable to fire. The habitual-cluster limb is ambiguous and waits on D-1541; nothing changed.
 
 - **2026-12-08** (F-6664): J-5239: raised dose still off. Cup unit test 43/43 on master; the end-to-end _think test with the flag on (J-5520) is not run (Du live, no lab). Flip waits on it, then a restart step.

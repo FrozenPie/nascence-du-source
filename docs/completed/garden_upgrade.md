@@ -6,9 +6,9 @@
 ```plan-state
 stage: shipped
 phase: P0-P3 and HUD built and live; remaining reads run as jobs J-6004, J-4972 (D-0278), J-5668 (D-1079)
-verified: 2026-12-18
-evidence_read: 2026-11-14
-next: J-6004 reads the metric sheet; J-4972 netting at 168 live hours; J-6345 second plant-cause hand read
+verified: 2026-12-24
+evidence_read: 2026-12-24
+next: J-6440 peek-vs-unnet fix; J-6004 reads the metric sheet; J-6345 second plant-cause hand read
 history: docs/plan_history/garden_upgrade.md
 cluster: 6
 ```
@@ -281,7 +281,10 @@ same day (2026-08-22), already cites this plan by name/convention (`wood_upgrade
 
 ---
 
-## Current State — verified 2026-12-18
+## Current State — verified 2026-12-24
+
+- **2026-12-24** (F-7653): J-6345 second plant-cause hand read (54 thought rows): strict fired 8, 6 state a cause, 4 with the right cause; caught 6 of 16 clear attributions; live_guess 0 of 54. bind() not to be wired to strict as it stands; a design change is Travis's. Shadow only, no code change.
+- **2026-12-24** (F-7645): J-4972 D-0278 netting read at 251.6 live hours since the 11-26 vulnerable shoot: Du netted the bed deliberately once (12-19 18:21), lifted it 45 min later through a 'lift a corner' peek read as un-net (J-6440). Exposure text shown 269 times. Defeater not fired; survival with netting unjudgeable.
 
 - **2026-12-18** (F-7461): J-5668: first hand read of the plant-cause shadow (10 thought rows, strict 2 of 3 right, live_guess 0); bind() unwired; second read J-6345 at 40 rows.
 - **2026-12-08**: J-5668: launcher line NOT added (the run that picked it up barred launcher edits while Du was live). Hand-read tool built: scripts/plant_cause_shadow_read.py (--sheet hides matcher verdicts, --labels gives precision of strict and live_guess).

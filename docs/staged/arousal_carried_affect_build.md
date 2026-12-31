@@ -4,12 +4,11 @@ Status: step 1 BUILT as shadow only (J-5029, branch jobrun/J-5029): core/arousal
 
 ```plan-state
 stage: shadow
-phase: Step 1 shadow value built (J-5029) and writing rows since the 2026-11-27 boot; steps 2-4 not started
-verified: 2026-12-12
-evidence_read: 2026-12-12
+phase: Step 4 done: AFFECT_SOURCE_AROUSAL on with the human-turn value capped at 0.90 (D-1723, J-6742 merged); no 40-turn hold (D-1733)
+verified: 2026-12-31
+evidence_read: 2026-12-31
 gate: data/arousal_carried_shadow.jsonl >= 1 row from a real boot (MET: 112 rows 2026-11-30)
-next: D-1485 founder ruling on step 2; step 4 flip is a separate ruling
-open_decisions: D-1485
+next: Nothing to build; D-1733 stands.
 ```
 
 
@@ -33,7 +32,11 @@ Defeater 2 (correlation near +0.2 without behaviour gain on a larger sample) is 
 ## Constraints
 No arousal number is ever shown to Du (D-0434). Any label here is Claude's, not Travis's.
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8107): J-6759 first live read (F-8107): cap and gate behave as built; the one observed human-turn rise is gone after one internal cycle, as D-1733 (leave it fading) expects. Only 2 human turns since boot.
+
+- **2026-12-28** (F-8050): J-6742 (D-1723): cap 0.90, gate reads real arousal, AFFECT_SOURCE_AROUSAL=True; commit c4fdedac on jobrun/J-6742, live after merge and restart. Follow-up J-6759; open D-1733 (hold vs fade).
+- **2026-12-26**: J-6666 (D-1705 b): replay of 776 shadow rows recommends a 0.90 cap on the human-turn value (no row at 1.0, 95% of the rise kept, gate flips unchanged). Cap not built, flag off. Step-4 decision opened for Travis.
 
 - **2026-12-12** (F-6954): Read at 24 human turns (F-6954): human would-be +0.31 over real; light-event gate pass 199 to 253 of 402 internal rows (54 up, 0 down), mostly holds of 10+ cycles; saturation stopped after first boot (1 of 24 human). Centering by the full 0.31 over-corrects. Step 2 raised as D-1485. No flag flipped.
 - **2026-12-08**: Read 12-08 (F-6536): 16 of 20 human turns; gate pass 144 to 192 of 280 internal rows, none down. No flag flipped.

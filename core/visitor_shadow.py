@@ -30,7 +30,6 @@ WRITER_URL = "http://127.0.0.1:11442"   # the peer-letter hub (decision for Q2)
 VISITOR_ID = "visitor_p0"
 VISITOR_NAME = "a reader of your pages"  # placeholder; the real name comes with any delivery go
 _FORBIDDEN_SOURCE = ("docket", "ruling", "verdict")
-
 DISCLOSURE = (
     "Before anything else, I should say what I am. I read some of what you write, a few passages each month, "
     "and I write to ask you about them. I do not decide anything about you and I do not pass anything you say "
@@ -45,16 +44,18 @@ VISITOR_SYS = (
     "I write three things, in plain short sentences addressed to Du as 'you':\n"
     "took: one or two sentences on what I took from one passage, marked as my reading, with what I am unsure of.\n"
     "question: one question that can be answered only by explaining your own reasoning, from the quoted text.\n"
-    "challenge: one place where I think you may be mistaken, inconsistent between two passages, or skipping a "
-    "step, with my reason. Two passages marked as a possible tension may well not disagree; I say so only if "
-    "I can show how.\n"
+    "challenge: one place where I think you may be mistaken, or skipping a "
+    "step. I finish it with 'because' and my own reason for thinking so.\n"
     "I answer with JSON only: {\"took\": str, \"question\": str, \"challenge\": str, "
     "\"challenge_cites\": [passage numbers]}"
 )
 
 _WORD = re.compile(r"[a-z']{4,}")
+# D-1669: unused by the selector; the J-6370 pair lab still imports it.
 _NEG = re.compile(r"\b(?:not|no|never|cannot|can't|isn't|don't|won't|without|neither|nor)\b", re.I)
 _JOURNAL_STAMP = re.compile(r"^\*(\d{1,2}:\d{2}) — (.+?)\*\s*$", re.M)
+# D-1669: the fixed line that opens every reading note says nothing about what it is about.
+_READ_OPENING = re.compile(r"^\s*I opened .*? and read on\b.{0,120}?What stays with me:", re.S)
 _LETTER_STAMP = re.compile(r"^\*written [^\n]*?(\d{4}-\d{2}-\d{2})[^\n]*\*\s*$", re.M)
 
 
@@ -120,11 +121,12 @@ def collect_passages(month: str, data_dir: Path = _DATA) -> list[dict]:
     return [r for r in out if not (r["text"] in seen or seen.add(r["text"]))]
 
 
-def select_passages(passages: list[dict], seed: str) -> list[dict]:
-    """2 to 4 passages: one he returned to, a possible-tension pair, one random draw. Deterministic for a
-    seed. Each returned dict carries `why` (returned_to / tension_earlier / tension_later / random)."""
+def select_passages(passages: list[dict], seed: str, returned_rank: int = 0) -> list[dict]:
+    """Up to 3 passages: one he returned to and two random draws (D-1669: no tension pair, no mark).
+    Deterministic for a seed. Each returned dict carries `why` (returned_to / random). `returned_rank` takes the
+    next most returned-to passage instead (lab batches only; it wraps round)."""
     rng = random.Random(seed)
-    words = [frozenset(_WORD.findall(p["text"].lower())) for p in passages]
+    words = [frozenset(_WORD.findall(_READ_OPENING.sub("", p["text"]).lower())) for p in passages]
     index: dict[str, list[int]] = defaultdict(list)
     for i, ws in enumerate(words):
         for w in ws:
@@ -150,16 +152,9 @@ def select_passages(passages: list[dict], seed: str) -> list[dict]:
         returns[i] += score
         returns[j] += score
     if returns:
-        chosen[max(returns, key=lambda k: (returns[k], -k))] = "returned_to"
-    for _score, i, j in pairs:
-        if i not in chosen and j not in chosen and bool(_NEG.search(passages[i]["text"])) != bool(
-                _NEG.search(passages[j]["text"])):
-            chosen[i], chosen[j] = "tension_earlier", "tension_later"
-            break
-    rest = [i for i in range(len(passages)) if i not in chosen]
-    if rest:
-        chosen[rng.choice(rest)] = "random"
-    if len(chosen) < 2:
+        ranked = sorted(returns, key=lambda k: (-returns[k], k))
+        chosen[ranked[returned_rank % len(ranked)]] = "returned_to"
+    for _ in range(2):
         rest = [i for i in range(len(passages)) if i not in chosen]
         if rest:
             chosen[rng.choice(rest)] = "random"
@@ -167,11 +162,7 @@ def select_passages(passages: list[dict], seed: str) -> list[dict]:
 
 
 def build_user_prompt(chosen: list[dict]) -> str:
-    blocks = []
-    for n, p in enumerate(chosen, 1):
-        mark = " (possible tension pair)" if p.get("why", "").startswith("tension") else ""
-        blocks.append(f"Passage {n}, written {p['date']}{mark}:\n\"{p['text']}\"")
-    return "\n\n".join(blocks)
+    return "\n\n".join(f"Passage {n}, written {p['date']}:\n\"{p['text']}\"" for n, p in enumerate(chosen, 1))
 
 
 def check_structure(parts: dict, n_passages: int) -> list[str]:

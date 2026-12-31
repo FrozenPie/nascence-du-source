@@ -21,7 +21,7 @@
 ```plan-state
 stage: partial
 phase: Episodic route LIVE+backfilled+verified (D-0134/D-0141, F-1043); semantic Stage-2 judge + self-critique gate still not built
-verified: 2026-12-19
+verified: 2026-12-28
 evidence_read: 2026-11-20
 next: J-6187 (blind check of the gemma two-step aligns judge, Du down) before any wiring; D-1279 live wording stays. Runnable lab work: J-5141 (refs_earlier judge fix). Gated reads waiting on rows: J-3545, J-3549, J-3551, J-4458, J-4471 (pole gate log holds only 2 rows at the last read, so J-3551 and J-4458 will not fill soon); J-3444 deferred to 12-26; J-5111 founder. J-3722 done.
 cluster: 4
@@ -34,7 +34,13 @@ cluster: 4
 > never its content. No mechanism integrates the substance into his understanding/stance. He cannot durably
 > learn from guidance — the purest form of the project's write-only-cognition disease.
 
-## Current State — verified 2026-12-19
+## Current State — verified 2026-12-28
+- **2026-12-28** (F-8055): J-6733: cleared-history arm built and smoke-run; full paired run (about 7 h, Du down) not yet started, no result on memory vs prompt carry-over.
+
+- **2026-12-26**: J-6594: off-by-default one-time supersede of inverted belief g31583040 built (commit a9b94e00, SHADOW; env GUIDANCE_SUPERSEDE_J6594=1 needs Travis yes). Not applied to live store.
+- **2026-12-24** (F-7654): J-6296 not run (F-7654): 24 h x 2 arms x 10 pairs is about 370 GPU-hours (lower bound, busiest lane judge1) and no idle-replay harness exists. It needs (1) a sandboxed idle-loop harness and (2) a multi-day Du-down window, or a narrower pre-registered horizon (1 h per arm, 10 pairs is about 15 GPU-hours), which answers only the early echo, not days-later effects. Full human lines are in memory_fragments (input_type='human', 79 rows).
+
+- **2026-12-24** (F-7650): J-3549 (2026-12-24) live capture read: 33 rows since J-3013, 15 captured (45.5% vs 87.7% before), 17 model negatives, 1 question_only, 0 no_anchor; self domain 47% (was 94%). Hand-read of all 15: 1 inverted (belief g31583040, tentative 0.95), 2 over-generalised; anchoring does not check the principle against the quote. Follow-up J-6442. F-7650, F-7651.
 - **2026-12-19** (F-7573): D-0600 carried out: the behaviour-delta judge (P-0106, step 1 P-0172) is RETIRED in commit 11c99320. No model call, no rate quoted, HUD card removed, old rows kept; takes effect at next start. The plan's internalization-curve read has no instrument now. Defeater: a guidance judge that passes the positive control and something needs its number; restore by reverting that commit.
 
 - **2026-12-17** (F-7344): J-6187 blind check of the gemma two-step: FAIL on scene echo (V2 0.531, built 1.00, bar 0.20); control and enacted pass (F-7344). D-1279 defeater met; D-1564 opened. No wiring.

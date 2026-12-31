@@ -1,6 +1,6 @@
 # The Cat Hole — a gap the cat uses when the study door is shut (staged 2026-11-21)
 
-**Status:** 🟡 SHADOW 2026-11-23 — Phase 0 done (J-4711) and Phase 1 built as a shadow (J-4877, commit e10c9f33), `cat_hole_live` off, offline shut-door replay run and its faults fixed (J-5354, J-5663); arrival delay and section 3d unbuilt. (Originally: STAGED 2026-11-21 (J-4656). Plan only; nothing built.) Source: idea I-0191 (founder, 2026-11-21) plus
+**Status:** 💤 DEFERRED 2026-12-26 (D-1697; revisit when the study door is shut for more than a tenth of live ticks in a week) — Phase 0 done (J-4711) and Phase 1 built as a shadow (J-4877, commit e10c9f33), `cat_hole_live` off, offline shut-door replay run and its faults fixed (J-5354, J-5663); arrival delay and section 3d unbuilt. (Originally: STAGED 2026-11-21 (J-4656). Plan only; nothing built.) Source: idea I-0191 (founder, 2026-11-21) plus
 the Gemini audit item E on `core/cat.py` (the `had_enough` teleport). Parent: [cat_overhaul](cat_overhaul.md) (the cat's
 movement, doors and tiers).
 **Decisions:** D-0991 ruled 2026-11-21 (all five section 9 proposals accepted; PA-8 header fix F-6133).
@@ -8,12 +8,12 @@ movement, doors and tiers).
 Gemini cat.py fixes this follows from).
 
 ```plan-state
-stage: shadow
-phase: Phase 0 and Phase 1 shadow built, cat_hole_live off; shut-door hook, follow and walk faults fixed (J-5663, J-5688, restart-gated); replay read written for the founder (docs/reviews/cat_hole_replay_read_2026-12-08.md)
-verified: 2026-12-08
-evidence_read: 2026-12-08
-gate: founder reads the replay read, then decides the cat_hole_live flip
-next: Founder reads docs/reviews/cat_hole_replay_read_2026-12-08.md; no cat_hole_live flip before the read
+stage: deferred
+phase: Parked (D-1697): Phase 0 and Phase 1 shadow built, cat_hole_live off, nothing removed
+verified: 2026-12-26
+evidence_read: 2026-12-26
+gate: study door shut more than a tenth of live ticks in any week
+next: revisit when the study door is shut for more than a tenth of live ticks in a week (D-1697); cat_hole_live stays off
 cluster: 6
 ```
 
@@ -256,7 +256,8 @@ shadow logs. Hot flag in `life_flags.json`: `cat_hole_live` (default False). Nev
 - Any kind of "learning" by the cat, or by Du; neither is modelled.
 - The garden-door's own prose, the smell channel and the damp law beyond the checks listed in section 4.
 
-## Current State — verified 2026-12-08
+## Current State — verified 2026-12-26
+- **2026-12-26** (F-7907): Parked (D-1697, J-6692). Door-shut share watch: the door changes only through the door_open / door_shut deed rows in data/study_ledger.jsonl (written by core/study_life.py act). Read it by taking each Du uptime sample in data/logs/du_uptime_samples.jsonl, giving it the state of the last door deed at or before its ts, and counting the shut share per ISO week; over 0.10 in any week reopens the plan. Read 2026-12-26: 0.00 in every week W47 to W52; last door deed was an opening.
 
 - **2026-12-08** (F-6726): J-5728 (merge 3cc44e94, restart-gated): thunder storm-hide drops a walk in progress; an outdoor cat with the study door shut and no live gap shelters at lean_to or wood_shed. cat_hole_live unchanged (off).
 - **2026-12-08** (F-6666): J-5688: follow and walk movement against a shut door fixed and merged (ef0de796, restart-gated, no switch); replay re-run and founder read written (docs/reviews/cat_hole_replay_read_2026-12-08.md). Still open: thunder storm-hide ignores the door (J-5728). cat_hole_live stays off.

@@ -275,6 +275,7 @@ def _sequence(which: str) -> dict:
     use(CR, which)
     trains._active.clear()
     CR._REG.clear()
+    CR.COUPLING_RAISED_DOSE = False   # D-0910: the latched climate cup is a separate read path
     counter = iter(range(100))
     trains.new_id = lambda: f"t_{next(counter):06d}"
     time.time = lambda: T0

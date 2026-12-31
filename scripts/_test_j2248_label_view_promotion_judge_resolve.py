@@ -119,7 +119,6 @@ check("3b pressure() reads live values (0.97)", F.pressure() == 0.97)
 oh0, os0 = schema.CLIMATE_LABEL_VIEW_HINT_THRESHOLD, schema.CLIMATE_LABEL_VIEW_SYMBOL_THRESHOLD
 schema.CLIMATE_LABEL_VIEW_HINT_THRESHOLD, schema.CLIMATE_LABEL_VIEW_SYMBOL_THRESHOLD = 0.55, 0.65
 check("4a promoted hint at 0.55: integration hint", F.executive_hint() == ce._EXECUTIVE_HINTS["integration_drive"])
-check("4b promoted symbol at 0.65: none (0.597)", F.surfacing_symbol() is None)
 oh = schema.CLIMATE_LABEL_VIEW_HINT_THRESHOLD
 schema.CLIMATE_LABEL_VIEW_HINT_THRESHOLD = 0.60
 check("4c schema hint threshold is what the promoted hint reads (0.60 -> None)", F.executive_hint() is None)
@@ -149,7 +148,7 @@ check("12e other view dims unchanged by the integration knee; live field not mut
 F._label_view = vi
 check("12f with integration re-centred the promoted dominant is no longer integration (belonging 0.545)",
       F.dominant() == ("belonging_pressure", round(90 / 165, 4)), str(F.dominant()))
-check("12g hint at 0.555: none (0.545); symbol at 0.58: none", F.executive_hint() is None and F.surfacing_symbol() is None)
+check("12g hint at 0.555: none (0.545)", F.executive_hint() is None)
 F._label_view = v
 
 # ---------------------------------------------------------------- stores (isolated)

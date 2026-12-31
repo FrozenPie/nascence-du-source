@@ -93,7 +93,8 @@ def _save(d: dict) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         from core import store_persist as _sp
-        _sp.write_text_durable(path, json.dumps(d))   # J-4442 (F-5157): was in place; now fsync + .prev
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.write_text(path, json.dumps(d), _sp.write_text_durable)   # J-4442 (F-5157): was in place; now fsync + .prev
     except Exception:
         pass
 
@@ -375,8 +376,8 @@ def percept_shadow(cycle_id: str = "") -> str | None:
 def _log(rec: dict) -> None:
     try:
         _DATA.mkdir(parents=True, exist_ok=True)
-        with open(_SHADOW, "a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        from core import offloop_writer as _ow   # J-6489: off the loop when NASCENCE_WORLD_WRITES_OFF_LOOP=1 and inside the tick; flag off = as before
+        _ow.append_line(_SHADOW, json.dumps(rec, ensure_ascii=False) + "\n")
     except Exception:
         pass
 

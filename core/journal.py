@@ -455,6 +455,45 @@ def _log_entry_deeds(now, last, since, shown, all_deeds, n_kinds, entry) -> None
         logger.debug("[journal] entry-deeds log failed (non-fatal): %s", exc)
 
 
+def _keep_entries(p: Path, entries: list) -> None:
+    """Append the day's entry to the day-book; a day written in parts gets one headed entry per part."""
+    _ensure_day_header(p)                          # the day-book; field-observations + this reflection coexist
+    at = datetime.now().strftime('%H:%M')
+    n = len(entries)
+    with open(p, "a", encoding="utf-8") as f:
+        for i, entry in enumerate(entries, 1):
+            part = f" (part {i} of {n})" if n > 1 else ""
+            f.write(f"\n*{at} — the day{part}*\n\n{entry}\n")
+
+
+def _remember_entries(entries: list, since: float) -> None:
+    """A recallable fragment per entry too, so "what did I do on …?" has something to find."""
+    for entry in entries:
+        try:
+            from core.memory.store import store_fragment
+            _fid = store_fragment(content="(my journal) " + entry, layer="episodic", relevance=0.7,
+                                  importance=0.7, keywords=["journal", "my day", "what I did"], origin="journal")
+            _record_day_sources(_fid, since)
+        except Exception:
+            pass
+
+
+def _record_day_likes(replies: list) -> None:
+    """Hand his own STATED likes to the loves-ledger (the only honest, grounded affection signal). A like named by
+    two parts of the same day is recorded once, so one day does not read as a love that recurred."""
+    seen: set = set()
+    for data in replies:
+        try:
+            liked = (data or {}).get("liked", [])
+            fresh = [x for x in (liked or []) if str(x).strip().lower() not in seen]
+            seen.update(str(x).strip().lower() for x in fresh)
+            if fresh:
+                from core import affections as _aff
+                _aff.record_likes(datetime.now().strftime("%Y-%m-%d"), fresh)
+        except Exception:
+            pass
+
+
 async def write_entry(call_node_json, base_urls, state) -> "Path | None":
     """Write his daily journal entry at sleep — at most once per ~day, covering everything since the LAST
     entry (not 'since midnight', which went thin when sleep fell in the small hours). Returns the path, or None."""
@@ -476,41 +515,32 @@ async def write_entry(call_node_json, base_urls, state) -> "Path | None":
         if not deeds:
             return None                       # nothing done in the window — nothing honest to record
         frontier = _frontier_note(since)      # P1 (D-0308/J-1585): the open shore-combing thread, if any
-        user = (lead + "\n  - "
-                + "\n  - ".join(d.strip() for d in deeds)
-                + _products_block(since)           # factory flow M17 (C-169): "" unless `own_prior` is on
-                + (_lv.say("day_frontier") + str(frontier)
-                   if frontier else "")
-                + _felt_line(state, since, now)    # J-4222 (D-0822): the day's trace, not the instant
-                + _lv.say("day_close"))
-        data = await call_node_json(base_urls, JOURNAL_SYS, user, max_tokens=768, temperature=0.6)   # was 320 — his nightly reflection (2026-06-22)
-        e = (data or {}).get("entry", "")
-        entry = (" ".join(str(x) for x in e) if isinstance(e, list) else str(e)).strip()   # phi3 sometimes returns a list
-        _log_entry_deeds(now, last, since, deeds, all_deeds, n_kinds if JOURNAL_SPREAD_ENABLED else None, entry)
-        if not entry:
+        extras = (_products_block(since)           # factory flow M17 (C-169): "" unless `own_prior` is on
+                  + (_lv.say("day_frontier") + str(frontier)
+                     if frontier else "")
+                  + _felt_line(state, since, now))   # J-4222 (D-0822): the day's trace, not the instant
+        close = _lv.say("day_close")
+        user = lead + "\n  - " + "\n  - ".join(d.strip() for d in deeds) + extras + close
+        def ask(u):
+            return call_node_json(base_urls, JOURNAL_SYS, u, max_tokens=768, temperature=0.6)   # was 320 — his nightly reflection (2026-06-22)
+        from core import prompt_split     # J-6430: a day too long for the lane is written in parts, nothing left out
+        replies = await prompt_split.day_entries(ask, user, limit=prompt_split.cap_chars(base_urls),
+                                                 reserve=len(JOURNAL_SYS) + 3 * 768, lead=lead, deeds=deeds,
+                                                 extras=extras, close=close)
+        entries = []
+        for data in replies:
+            e = (data or {}).get("entry", "")
+            entries.append((" ".join(str(x) for x in e) if isinstance(e, list) else str(e)).strip())  # phi3 sometimes returns a list
+        _log_entry_deeds(now, last, since, deeds, all_deeds, n_kinds if JOURNAL_SPREAD_ENABLED else None,
+                         "\n\n".join(entries))
+        if not entries or not all(entries):
             return None
         p = _today_path()
-        _ensure_day_header(p)                          # the day-book; field-observations + this reflection coexist
-        with open(p, "a", encoding="utf-8") as f:
-            f.write(f"\n*{datetime.now().strftime('%H:%M')} — the day*\n\n{entry}\n")
+        _keep_entries(p, entries)                      # D-1630: one entry per part of a long day, never merged
         _mark_day_recap(now)                  # stamp the recap's own clock (decoupled from the observations)
-        # a recallable fragment too, so "what did I do on …?" has something to find
-        try:
-            from core.memory.store import store_fragment
-            _fid = store_fragment(content="(my journal) " + entry, layer="episodic", relevance=0.7,
-                           importance=0.7, keywords=["journal", "my day", "what I did"], origin="journal")
-            _record_day_sources(_fid, since)
-        except Exception:
-            pass
-        # hand his own STATED likes to the loves-ledger (the only honest, grounded affection signal)
-        try:
-            liked = (data or {}).get("liked", [])
-            if liked:
-                from core import affections as _aff
-                _aff.record_likes(datetime.now().strftime("%Y-%m-%d"), liked)
-        except Exception:
-            pass
-        logger.info("[journal] wrote today's entry: %s", entry)
+        _remember_entries(entries, since)
+        _record_day_likes(replies)
+        logger.info("[journal] wrote today's entry (%d part(s)): %s", len(entries), "\n\n".join(entries))
         return p
     except Exception as exc:
         logger.debug("[journal] write failed (non-fatal): %s", exc)

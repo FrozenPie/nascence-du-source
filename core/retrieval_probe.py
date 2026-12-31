@@ -62,11 +62,26 @@ def is_world_query(text: str) -> bool:
 _APPEND_LOCK = threading.Lock()
 
 
+def _note_served_source(selected_ids, query_source, input_type) -> None:
+    """J-6607: tell core/served_source which query source selected these ids. Never raises."""
+    try:
+        from core import served_source
+        served_source.note_retrieval(selected_ids, query_source, input_type)
+    except Exception:
+        pass
+
+
 def observe(query_text: str, pool: list, selected_ids: set, recent_world: list,
-            input_type: str = "") -> None:
+            input_type: str = "", query_source: str = "") -> None:
     """Phase 0 log. `pool` = list of (score, origin, fid) candidates considered;
     `selected_ids` = fragment_ids in the returned set; `recent_world` = the most-recent
-    world-origin rows by tag (what an origin quota would grab). Best-effort, observe-only."""
+    world-origin rows by tag (what an origin quota would grab). Best-effort, observe-only.
+
+    J-6487: `input_type` is the cycle kind of the caller ('human' | 'internal' | 'timer'), written as
+    'other' when the caller does not say. `query_source` says what the query text is: 'turn' = the cycle's
+    own input (on a human cycle, what was said to me), 'epistemic' / 'introspect' = a follow-up search whose
+    query I wrote myself, 'other' = a caller that does not say. Before J-6487 every row had input_type ""."""
+    _note_served_source(selected_ids, query_source, input_type)   # J-6607: memory only, for the served-log column
     try:
         # J-1815 / F-2428 -- write fence: resolve the log target BEFORE any work, INSIDE the existing fail-open try
         # (store.retrieve() also wraps the call). A refusal skips the whole observation (no probe row, no INFO line).
@@ -81,7 +96,8 @@ def observe(query_text: str, pool: list, selected_ids: set, recent_world: list,
         grounding_deficit = bool(wq and not world_selected and not recent_world_selected)
 
         rec = {
-            "ts": time.time(), "input_type": input_type,
+            "ts": time.time(), "input_type": str(input_type or "other"),
+            "query_source": str(query_source or "other"),
             "query_head": (query_text or "")[:120],
             "world_query": wq,
             "pool_size": len(pool),

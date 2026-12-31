@@ -1,4 +1,5 @@
 """J-6281: move_attempt row. Temp paths only; replays the 12-18 07:00 hour offline."""
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import core  # noqa  (before lab_env)
 import json, sys, tempfile
 from pathlib import Path

@@ -41,6 +41,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import os as _os; _os.environ.setdefault("HF_HUB_OFFLINE", "1")   # J-6597: load the embedder from the local cache, never the network
 import core  # noqa: E402  -- BEFORE lab_env (F-2423: lab_env appends the shared tree to sys.path)
 assert Path(core.__file__).resolve().is_relative_to(ROOT), f"core resolved outside this tree: {core.__file__}"
 

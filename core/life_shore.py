@@ -584,6 +584,19 @@ _ABSENT = {"season": "Nothing shows there at this time of year.", "night": "Noth
            "day": "Nothing shows there in daylight.", "weather": "Nothing shows in this weather.", "chance": "Nothing shows there just now."}
 _MISS = "The place gives nothing up."
 
+# THE BENCH (D-0655: the cottage is in Sumner, South Island): rows whose range does not reach there. The row stays registered (names,
+# books, history), but life.activity() gives it nothing, so it is never present, found or described. Sources: each re-read 2026-12-20
+# against docs/reviews/plan_audit_2026-12-20/late_creatures.md; doubtful ones are left off and stay listed there.
+BENCHED = frozenset({
+    "rock_oyster", "speckled_whelk", "gambusia", "asian_paddle_crab",
+    "passionvine_hopper", "green_shield_bug", "clapping_cicada", "australian_paper_wasp", "hunter_ant", "giant_centipede",
+    "brown_skink", "forest_gecko", "barn_owl",
+    # J-6426: not found near Sumner (North Island, or northern/western South Island only). Doubtful rows stay in.
+    "freshwater_limpet", "hochstetters_frog", "whitehead", "indian_myna", "giraffe_weevil", "rainbow_skink",
+    "red_crowned_parakeet",   # mainland birds are vagrants; no current Banks Peninsula population found
+    "pie_dish_beetle",     # the only NZ Platisus is recorded from the Three Kings Islands
+})
+
 
 def place_row(place: str, key: str, *, species: str, book_names: tuple, book_words: tuple, zone: str, obs: dict,
               active_hours: dict, season_curve: list, weather_gate: dict, ease: float, count: tuple,
@@ -606,7 +619,7 @@ def place_row(place: str, key: str, *, species: str, book_names: tuple, book_wor
                days_about=days_about,
                hidden={"species": species, "book_names": tuple(book_names), "book_words": tuple(book_words),
                        "feature": feature, "miss": _MISS, "absent": dict(_ABSENT)},
-               obs=o, zone=zone, note=note)
+               obs=o, zone=zone, note=note, benched=key in BENCHED)
 
 
 def shore_row(key: str, **kw) -> dict:

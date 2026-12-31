@@ -5,10 +5,10 @@ READ-ONLY. One report of everything built but not live until Du's next boot:
   2. gating flags (module-level NAME = True/False, found by AST so docstrings and comments never match):
      currently off, or flipped since the boot and so not live yet, matched to the open jobs/decisions that
      name them (no owner -> ORPHANED). J-5051 (D-0998 filter): a flag whose hot key in data/life_flags.json
-     is true is LIVE, a flag built from an env var takes the value Nascence_Control_Panel.ps1 sets, and
+     is true is LIVE, a flag built from an env var takes the value config/du_switches.env sets, and
      rollback/pause switches, run-time switches (mark_live), declared-only names and flags whose own
      comment says they are off on purpose are set aside in their own table, never counted ORPHANED;
-     2b lists the hot keys and 2c the env flags the Control Panel sets. J-5621: a constant that its own module
+     2b lists the hot keys and 2c the env flags the switches file sets. J-5621: a constant that its own module
      ORs with an env var (`NAME or os.environ.get(...)`) is LIVE when the panel turns that var on, and a flag in
      RULED_OFF whose decision is closed and not superseded prints that id instead of ORPHANED. J-6149: a flag in
      AUDITED_OFF (looked at by an audit, no decision) prints the finding id, marked as not a ruling, while that
@@ -48,8 +48,10 @@ DELIBERATE_OFF = re.compile(r"superseded|switched off|deliberate(?:ly)? off|reti
                             r"|\bOFF \d{4}-\d\d-\d\d", re.I)
 HOT_FILE = "data/life_flags.json"
 HOT_NOTE = re.compile(r"life_flags(?:\.json)?[\s\"'{:]*([a-z][a-z0-9_]+)")
-PANEL = "Nascence_Control_Panel.ps1"
-PANEL_ENV = re.compile(r"^\s*\$env:(NASCENCE_[A-Z0-9_]+)\s*=\s*[\"']([^\"']*)[\"']")
+SWITCHES = "config/du_switches.env"
+PANEL = "Nascence_Control_Panel.ps1"      # where the switches lived before; read from git history only
+# one switch line: `NAME=value` in the switches file, `$env:NAME = "value"` in the old panel
+SWITCH_LINE = re.compile(r"^\s*(?:\$env:)?(NASCENCE_[A-Z0-9_]+)\s*=\s*[\"']?([^\"'#\r\n]*)")
 ENV_GET = re.compile(r"environ\.get\(\s*[\"']([A-Z0-9_]+)[\"']\s*(?:,\s*[\"']([^\"']*)[\"'])?\s*\)(.*)$")
 ENV_OFF = ("", "0", "off", "false", "no", "none")
 # J-5621: flags a closed ruling holds off. Listed by hand: a ruling's polarity cannot be read from its text (D-1266
@@ -167,7 +169,7 @@ def net_flips(commits):
 
 
 def _env_truth(var_default, tail: str, env: dict, var: str):
-    """Value of `os.environ.get(VAR, default)<tail>` under the Control Panel's env. None = not a recognised form."""
+    """Value of `os.environ.get(VAR, default)<tail>` under the switches file's env. None = not a recognised form."""
     v = env.get(var, var_default or "")
     t = tail
     for meth in (".strip()", ".lower()"):
@@ -201,33 +203,36 @@ def _comment_block(lines: list[str], i: int) -> str:
 
 
 def read_panel_env(root: Path) -> dict:
-    """{VAR: (value, line)} for every uncommented `$env:NASCENCE_X = "v"` line of the Control Panel."""
+    """{VAR: (value, line)} for every uncommented `NASCENCE_X=v` line of the switches file."""
     env = {}
     try:
-        for i, ln in enumerate((root / PANEL).read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            m = PANEL_ENV.match(ln)
+        for i, ln in enumerate((root / SWITCHES).read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            m = SWITCH_LINE.match(ln)
             if m:
-                env[m.group(1)] = (m.group(2), i)
+                env[m.group(1)] = (m.group(2).strip(), i)
     except OSError:
         pass
     return env
 
 
 def panel_env_since(root: Path, since) -> set:
-    """Env var names whose Control Panel line was added or changed by a commit after the boot."""
+    """Env var names whose switch line was added or changed by a commit after the boot. A line a commit only moved (out
+    of the panel into the switches file, same value) is not a change."""
     if since is None:
         return set()
     pre = datetime.fromtimestamp(since - 86400).strftime("%Y-%m-%d %H:%M:%S")
-    out = git(root, "log", "--no-color", "-p", "--unified=0", f"--since={pre}", "--format=@@C@@%ct", "--", PANEL)
+    out = git(root, "log", "--no-color", "-p", "--unified=0", f"--since={pre}", "--format=@@C@@%ct", "--", SWITCHES, PANEL)
     names = set()
     for chunk in out.split("@@C@@")[1:]:
         head, _, diff = chunk.partition("\n")
         if not head.strip().isdigit() or int(head) < since:
             continue
+        pairs = {"+": set(), "-": set()}
         for ln in diff.splitlines():
-            m = PANEL_ENV.match(ln[1:]) if ln[:1] == "+" and ln[:3] != "+++" else None
+            m = SWITCH_LINE.match(ln[1:]) if ln[:1] in pairs and ln[:3] not in ("+++", "---") else None
             if m:
-                names.add(m.group(1))
+                pairs[ln[:1]].add((m.group(1), m.group(2).strip()))
+        names.update(name for name, _value in pairs["+"] - pairs["-"])
     return names
 
 
@@ -282,7 +287,7 @@ def scan_flags(root: Path, env: dict | None = None):
 
     Returns (found, info):
       found {(relfile, name): (value, line, note)}   value is the code default, or for a flag built from
-                                                     os.environ.get(...) its value under the Control Panel env
+                                                     os.environ.get(...) its value under the switches file's env
       info  {"bools": every module-level bool/env constant (relfile, name), "hot": {(rel, name): key},
              "runtime": {(rel, name): func}, "block": {(rel, name): comment text}, "reads": {name: count},
              "env_flag": {(rel, name): VAR}, "env_readers": {VAR: [rel:line]}, "key_files": {hot key: [rel]}}
@@ -603,21 +608,21 @@ def build(root: Path, boot_override: float | None = None):
         else:
             shown = "OFF" if low in ENV_OFF else f"ON ({value})"
             state = ("SET since the boot, awaiting boot" if var in changed
-                     else "LIVE at the last boot if Du was started from the Control Panel")
-            own = owners(var, PANEL, jobs, decisions)
+                     else "LIVE at the last boot if that boot loaded the switches file")
+            own = owners(var, SWITCHES, jobs, decisions)
             verdict = "owned: " + ", ".join(own[:3]) if own else ("UNREAD (no open job names it)" if shown != "OFF" else "no open job")
         if var in env_live:
             state += "; turns on " + ", ".join(env_live[var])
-        env_rows.append(f"| `{var}` | {shown} | `{PANEL}:{pline}` | "
+        env_rows.append(f"| `{var}` | {shown} | `{SWITCHES}:{pline}` | "
                         f"{', '.join('`' + r + '`' for r in readers[:2]) or 'no reader found'}"
                         f"{f' (+{len(readers) - 2})' if len(readers) > 2 else ''} | {state} | {verdict} |")
-    L += [f"### 2c. Env flags set by the Control Panel ({len(env_rows)})", ""]
+    L += [f"### 2c. Env flags set by the switches file ({len(env_rows)})", ""]
     if env_rows:
         L += ["These are not module constants, so the table above cannot see them. UNREAD means no open job names the "
               "variable; a job may still read the feature under another name.", "",
               "| variable | value | set at | read at | state | owner |", "|---|---|---|---|---|---|", *env_rows, ""]
     else:
-        L += [f"No `$env:NASCENCE_*` line found in `{PANEL}`.", ""]
+        L += [f"No `NASCENCE_*` line found in `{SWITCHES}`.", ""]
 
     L += ["## 3. Open gated jobs", ""]
     buckets: dict[str, list[str]] = {"READY": [], "WAITING ON BOOT": [], "WAITING ON DATE": [], "ACCRUING": []}

@@ -541,6 +541,7 @@ def observe_repeat_record(thought: str, vec, *, streak, streak_start=None, store
     Logs one row (rendered or not) to the shared log. Applies NOTHING. Raises profile.NonLiveWriteError in a non-live
     process (resolved before any I/O); a read problem returns None (fail-open)."""
     path = profile.guard_path(_LOG)
+    __import__("core.long_return_shadow", fromlist=["x"]).observe_long_return(thought, vec, streak=streak, store_t0=store_t0, about=about, now=now, db_path=db_path)  # J-6618: shadow, log only, never raises
     if not REPEAT_SHADOW or int(streak or 0) < REPEAT_STREAK:
         return None
     thought = thought or ""

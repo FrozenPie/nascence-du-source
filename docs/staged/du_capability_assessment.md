@@ -4,9 +4,9 @@
 
 ```plan-state
 stage: designed
-phase: design draft from GPT's 12-18 critique; nothing built, no test run
-verified: 2026-12-18
-next: founder reads the six tests and rules which to build first; then one job per test, all offline with Du down
+phase: Test 2 harness built (J-6318), arm R made history-free (J-6736); test 2 and the retrieval read both ruled to run (D-1738)
+verified: 2026-12-31
+next: D-1738: run test 2 as written with arm A as the whole retrieval path; separately J-6769 reads why recall finds less than plain search. Offline with Du down.
 cluster: 7
 ```
 
@@ -55,3 +55,14 @@ and fail marks written before the run), graded by something other than the thing
 - Which of the six first? Suggested: 6 (cheap), then 4 and 3 (offline, no new world), then 2, then 1 and 5.
 - Who grades the hidden-rule world: a scripted check (preferred) or a model panel with a different family.
 - Whether test 1 needs a world copy built first (check `lab_env.py` for an isolated world instance).
+
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8125): J-6799 (F-8125): the F-8112 recall variant is built and merged (b32cc626), flag NASCENCE_RECALL_SIM_SLOTS default OFF, line commented in config/du_switches.env. Not scored on stage 0 items with the built code; the follow-up lab job confirms on new items and holds the flip. Test 2 arm A is unchanged while the flag is off.
+
+- **2026-12-31** (F-8112): J-6769 (F-8112): recall loses to plain search on stage 0 through slot use: 9 similarity slots out of about 27.5, 5 newest rows that held gold 0 of 120, and recency weighting that costs 8. Proposed, not built: a flag-gated recall variant for human turns that (a) ranks the similarity slots without the recency multiplier and (b) adds episodic similarity slots beside the newest-5 (kept, since stage 0 has no conversation and cannot measure their continuity value). Offline on the same items: today 48, (a) 56, (a)+(b) with 5 more slots 60, plain search 59. Post hoc; needs a fresh item set before any switch. Data: docs/lab/J-6769_data/.
+- **2026-12-31** (F-8111): J-6317 done: refused retries re-read from 12-21 (F-8111). Wet 5, lamp 3, barrel, mow and weed 0; too few to judge any class, so D-1575 stays as ruled (no new trace). Refusal lines still reach the next seed (8 of 8) and are gone within 2 minutes.
+
+- **2026-12-29** (F-8081): J-6736: test 2 arm R made history-free (affective_prior emptied; history/stand/practice/love identity lines removed) and all seven arms dry-run on 2 items; on branch jobrun/J-6736 until merged. Full run still waits for stage 0 (D-1585); about 87 s a case.
+- **2026-12-29** (F-8080): J-6585: stage 0 over the whole retrieval path: recall 48/120, plain search 59/120 (p=0.108), so still no better than search. D-1738: test 2 runs as written after J-6736 with arm A = full path, pass marks unchanged; ranking diagnosis queued separately.
+
+- **2026-12-24**: J-6318 (part, 2026-12-24): test 2 grader built and dry-run on the draft key with made-up answers: scripts/lab_J-6318_grade.py, branch jobrun/J-6318 commit 920b55c3, not merged. Code hit = every gold detail; misses and 10% of hits go blind to a second grader; pass marks as D-1585. No model or embedder run. Left: second reader and top-up of the key (96 of 120, not frozen), arm hooks, per-item state restore, stage 0.

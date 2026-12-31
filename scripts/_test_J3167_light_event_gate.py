@@ -19,7 +19,12 @@ assert not G.is_complex(0.40, PLAIN, "internal", MIN)       # was True under the
 assert not G.is_complex(0.514, PLAIN, "internal", MIN)
 assert G.is_complex(0.515, PLAIN, "internal", MIN)
 assert G.is_complex(0.60, PLAIN, "internal", MIN)
-assert G.is_complex(0.40, SELF, "internal", MIN)             # self-ref leg unchanged
+assert not G.is_complex(0.40, SELF, "internal", MIN)         # D-1756: no self-ref leg on internal cycles
+assert G.passing_leg(0.60, SELF, "internal", MIN) == "arousal"
+assert G.passing_leg(0.40, SELF, "internal", MIN) is None
+assert G.passing_leg(0.10, SELF, "human", MIN) == "self_ref"
+assert G.passing_leg(0.30, PLAIN, "human", MIN) == "arousal"
+assert G.passing_leg(0.10, SELF, "internal", None) == "self_ref"   # kill-switch keeps both legs
 
 # --- human cycles: byte-for-byte the prior gate (arousal > 0.25 or self-ref)
 def old_gate(a, inp):
@@ -49,4 +54,5 @@ assert "from core import light_event_gate as _leg" in src
 assert "_leg.is_complex(_arousal, self.state.raw_input, _le_type, _le_min)" in src
 assert "self.state.emotion.arousal if self.state.emotion else 0.0" in src   # human path unchanged
 assert "_arousal > 0.25" not in src
+assert "_leg.passing_leg(_arousal, self.state.raw_input, _le_type, _le_min)" in src   # leg is logged
 print("J-3167 light-event gate test OK; synthetic internal pass rate old=%.3f new=%.3f" % (rate_old, rate_new))

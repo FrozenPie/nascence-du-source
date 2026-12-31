@@ -18,6 +18,11 @@ TMP = Path(tempfile.mkdtemp())
 flow_switch._SWITCH_F = TMP / "flow_switches.json"
 unread_judges.PENDING = TMP / "pending.jsonl"
 profile.guard_path = lambda p, *a, **k: Path(p)
+# J-6587 (F-7837): the test fence refused these live-file writes; each store now points at a temp path.
+import importlib as _il
+for _mn, _an in (("core.coupling_rides", "_LOG"), ("core.memory_edges", "_CO_LEDGER"), ("core.memory_service", "_SHADOW_LOG"), ("core.opponent_process", "_STATE"), ("core.opponent_process", "_LOG"), ("core.spring_ledger", "_STATE"), ("core.spring_ledger", "_LOG")):
+    _mo = _il.import_module(_mn)
+    setattr(_mo, _an, type(getattr(_mo, _an))(TMP / Path(str(getattr(_mo, _an))).name))
 fails = []
 NAMES = ("self_interrogation", "active_imagination", "closure_gate", "lane2_metaphor", "lane2_coherence", "evidence")
 
@@ -64,7 +69,7 @@ thought = "I keep returning to the same window. " + long
 res = asyncio.run(si.interrogate(thought, train_origin="origin " + long, cycle_id="cyc12345", _sample=lambda: 0.0))
 r = rows("self_interrogation")
 check(res is None and len(r) == 1 and long.strip() in r[0]["user"] and r[0]["meta"]["thought"] == thought.strip()
-      and set(r[0]["systems"]) == {"reflection", "genuine"}, "self-interrogation saved whole, no model")
+      and set(r[0]["systems"]) == {"reflection", "about", "genuine"}, "self-interrogation saved whole, no model")
 
 sub_self = object()
 asyncio.run(sub.SubconsciousNode._judge_active_imagination_novelty(sub_self, "seed " + long, "tension", "entry " + long, 0.5))
@@ -116,11 +121,11 @@ async def gen(chain, system, user, **k):
 model_client.call_node_json = gen
 si._STATE.unlink(missing_ok=True)
 rec = asyncio.run(si.interrogate(thought, cycle_id="cyc12345", _sample=lambda: 0.0))
-check(rec is not None and rec["genuine"] is True and "generate" in calls and "genuine" in calls, "self-interrogation runs when switch false")
+check(rec is not None and rec["genuine"] is True and "generate" in calls and calls[-2:] == ["about", "genuine"], "self-interrogation runs when switch false")
 import core.shadow_log as _sl  # noqa: E402
 _sl.append = lambda *a, **k: None
 asyncio.run(sub.SubconsciousNode._judge_active_imagination_novelty(sub_self, "s", "tension", "e", 0.5))
-check("genuine" in calls[2:], "active imagination judge runs when switch false")
+check("genuine" in calls[3:], "active imagination judge runs when switch false")
 cg._judge = lambda s, u: panel_yes(s, u, "answers")
 o_cg = asyncio.run(cg.settle_yes("q1234567", {}))
 check("answers" in calls and o_cg["verdict"] == "yes", "closure gate asks the judge when switch false")

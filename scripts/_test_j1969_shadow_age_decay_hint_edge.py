@@ -34,7 +34,7 @@ ages = [i * 240 for i in range(40)]
 raw_new = sum(ce._shadow_age_weight(a, legacy(a)) for a in ages); raw_old = sum(legacy(a) for a in ages)
 check("decayed raw below legacy raw for an aging pool", raw_new < raw_old)
 
-SH = ce._EXECUTIVE_HINTS["shadow_activation"]; OT = ce._EXECUTIVE_HINTS["completion_tension"]
+SH = ce._EXECUTIVE_HINTS["shadow_activation"]; OT = ce._EXECUTIVE_HINTS["identity_pressure"]
 def mk(): return types.SimpleNamespace(state=types.SimpleNamespace(climate_hint=None), _shadow_hint_active=False, _shadow_hint_last_seen_ts=0.0)
 def step(o, hint, now=None):
     o.state.climate_hint = hint

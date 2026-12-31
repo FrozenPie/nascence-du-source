@@ -108,8 +108,8 @@ src = (TREE / "scripts" / "run_nascence.py").read_text(encoding="utf-8")
 body = src[src.index("async def _epoch_synthesise"):src.index("def _save_affect")]  # J-4348: prompt moved into helper
 check("7a _form_epoch uses get_fragments_spread", "get_fragments_spread(session_start, session_end, n=25)" in body)
 check("7b _form_epoch no longer calls get_fragments_in_range", "get_fragments_in_range(" not in body)
-check("7c 150-char cut, JSON contract and fragment_count intact",
-      "r['content'][:150]" in body and '{"mood": "...", "impression": "..."}' in body and "fragment_count  = len(frags)" in body)
+check("7c content passed whole (J-4961), JSON contract and fragment_count intact",
+      "r['content']}" in body and "r['content'][:" not in body and '{"mood": "...", "impression": "..."}' in body and "fragment_count  = len(frags)" in body)
 check("7d import present", "get_fragments_spread" in src.split("def ")[0])
 
 conn.close()

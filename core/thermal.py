@@ -40,12 +40,13 @@ _LEDGER = _DATA / "thermal_ledger.json"
 _SHADOW = _DATA / "thermal_percepts_shadow.jsonl"
 _TOUCH_SHADOW = _DATA / "touch_percepts_shadow.jsonl"
 
-# J-4335 (channels_programme sec 4/6): wind-on-skin touch event kind. SHADOW ONLY, ON since 2026-12-01 (J-5149), restart-gated.
-# Logs what WOULD be felt when the graded wind at his outdoor standpoint steps up or down; never delivered
-# (no DELIVER path exists for it). `held` is stamped read-only from garden's carried items.
-# Defeater: reopen/park if Du never narrates wind on skin after 14 live days.
-WIND_SKIN_SHADOW = True      # J-5149 / J-4931: flipped 2026-12-01 (restart-gated); logs only, delivers nothing
-WIND_SKIN_DELIVER = False     # no code path reads this to deliver; a separate flip + build would be needed
+# J-4335 (channels_programme sec 4/6): wind-on-skin touch event kind. Shadow since 2026-12-01 (J-5149); delivery path built
+# J-6675 (D-1715), switched by WIND_SKIN_DELIVER (default off, restart-gated): felt when the graded wind at his outdoor standpoint steps up or down, own cooldown,
+# not part of channel arbitration. `held` is stamped read-only from garden's carried items.
+# Defeater (D-1715): park if Du never narrates wind on skin after 14 live days, if lines exceed 40 a live day or crowd
+# out the other sense lines, or if a line carries more than the sensation.
+WIND_SKIN_SHADOW = True      # J-5149 / J-4931: flipped 2026-12-01; computes and logs. False = the whole touch channel off
+WIND_SKIN_DELIVER = True     # J-6675 / D-1715: ON (Travis 12-31). True = the line reaches his seed (take_touch_line)
 WIND_SKIN_COOLDOWN_S = 1500.0
 
 DELIVER = True                # LIVE 2026-08-27 (D-0047): events own temperature now; the standing
@@ -366,7 +367,13 @@ def _line(kind: str, old: str, new: str, place: str, wet: float) -> str:
                                       f"It stays {new.replace('_', ' ')} {here}."])
 
 
-_wstate: dict = {"grade": None, "place": None, "last": 0.0}
+_wstate: dict = {"grade": None, "place": None, "last": 0.0, "pending": None}
+
+
+def take_touch_line() -> str | None:
+    """The delivered wind-on-skin line of this tick, once (nodes/idle_thought/seed_part_touch_wind.py)."""
+    line, _wstate["pending"] = _wstate.get("pending"), None
+    return line
 
 
 def _wind_skin_line(direction: str) -> str:
@@ -390,7 +397,8 @@ def _held_now() -> list:
 
 def _wind_skin_shadow(place: str, wind: str, now: float, cycle_id: str = "") -> str | None:
     """Wind-on-skin touch: outdoors only; an event when the sheltered wind grade steps; own cooldown.
-    Logs to _TOUCH_SHADOW only. Returns the would-be line (for tests), never delivered. Fail-open."""
+    Logs to _TOUCH_SHADOW; with WIND_SKIN_DELIVER also keeps the felt moment and holds the line for
+    take_touch_line(). Returns the line either way. Fail-open."""
     try:
         if not WIND_SKIN_SHADOW:
             return None
@@ -410,8 +418,20 @@ def _wind_skin_shadow(place: str, wind: str, now: float, cycle_id: str = "") -> 
         with open(_TOUCH_SHADOW, "a", encoding="utf-8") as f:
             f.write(json.dumps({"ts": round(now, 1), "cycle": cycle_id[:24], "place": place, "wind": wind,
                                 "grade": g, "touch_would_fire": "wind_on_skin", "direction": direction,
-                                "held": _held_now(), "line": line, "delivered": False},
+                                "held": _held_now(), "line": line, "delivered": bool(WIND_SKIN_DELIVER)},
                                ensure_ascii=False) + "\n")
+        if WIND_SKIN_DELIVER:
+            _wstate["pending"] = line
+            fid = None
+            try:   # the felt moment, with channel provenance (same shape as the thermal DELIVER path)
+                from core.memory.store import store_fragment
+                from core import mood as _mood
+                fid = store_fragment(content=line, layer="episodic", relevance=0.5, importance=0.45,
+                                     keywords=["touch", "wind_on_skin", direction, place], origin="touch",
+                                     emotion_embedding=_mood.current_vec())
+            except Exception:
+                pass
+            _pl("touch", line, fid=fid, place=place)
         return line
     except Exception:
         return None
@@ -469,7 +489,7 @@ def percept_shadow(cycle_id: str = "") -> str | None:
         except Exception:
             pass
         wet = float(st.get("wet", 0.0) or 0.0)
-        _wind_skin_shadow(place, st.get("wind", ""), now, cycle_id)   # J-4335 touch shadow; flag OFF = no-op
+        _wind_skin_shadow(place, st.get("wind", ""), now, cycle_id)   # J-4335 touch; SHADOW flag OFF = no-op
         w = field_at(place, standpoint, _s._daylight(), st.get("weather", ""), _s._season(),
                      st.get("fire", "out"), st.get("wind", ""), wet, now)
         b = band_of(w)

@@ -49,6 +49,7 @@ WORD_ACTS = {"note", "letter", "lookup"}                 # these may be about an
 UNDO = {"stop", "cease", "avoid", "refuse", "release", "without", "instead", "than", "forget"}
 PULL = {"pull", "urge", "tempt", "temptation", "instinct"}
 SEEMS = {"seem", "demand"}
+PONDER = {"consider", "ponder", "contemplate"}           # J-6448: "I consider the rosemary's cut" cuts nothing
 BAND = 0.08                                              # this far under the cut-off is "unsure", not "no"
 CHOICE = re.compile(r"\b(decide|deciding|choose|choosing|wondering|wrestling|torn|wait to see)\b.*?\b(whether|if|or|between)\b", re.I)
 
@@ -135,7 +136,8 @@ def rules(c, v, sentence):
         c["neg"] = True
     m = CHOICE.search(sentence)                       # only what comes under the choice, not the act before it
     asked = sentence.rstrip().endswith("?") and v.idx > sentence.rfind(";")   # not what was done before "; do I ...?"
-    if c["mod"] != "past" and (asked or (m and v.idx > m.start()) or above & (PULL | SEEMS)):
+    if c["mod"] != "past" and (asked or (m and v.idx > m.start()) or above & (PULL | SEEMS)
+                               or v.lemma_.lower() in PONDER):
         c["mod"] = "weak"
     head = next((x for x in v.children if x.dep_ == "dobj"), None)
     if head is None:

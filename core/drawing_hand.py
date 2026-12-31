@@ -56,6 +56,41 @@ def enabled() -> bool:
     return _flag("NASCENCE_DRAWING_HAND")
 
 
+def live() -> bool:
+    """The hand can really make a picture: its row is on, rendering is on and a model is named."""
+    if not enabled():
+        return False
+    from core import image_engine as _ie
+    return bool(_ie.render_enabled() and _ie.config()["model_dir"])
+
+
+# D-1755 (travis): "sketch X" that both the older `sketch` family and this hand can read is this hand's while it is live.
+_SKETCH_VERB = re.compile(r"(?<![a-z-])sketch(?![a-z-])", re.I)
+
+
+def take_sketch(candidates: list) -> list:
+    """dispatch()'s DEED candidates, (family, object, reading, text). Not live: the same list. Live: a `sketch` reading is
+    dropped when `draw` already reads the same clause, and becomes `draw` when the clause says "sketch" and names a
+    subject. A sketch with no subject he named, and "draw X" without a picture noun, stay with the older family."""
+    try:
+        if not live():
+            return candidates
+        drawn = {c.get("clause") for f, _o, c, _t in candidates if f == "draw"}
+        out = []
+        for fam, obj, c, text in candidates:
+            if fam == "sketch":
+                clause = c.get("clause") or ""
+                if clause in drawn:
+                    continue
+                if _SKETCH_VERB.search(clause) and parse(clause)[0]:
+                    fam, c = "draw", {**c, "family": "draw"}
+                    drawn.add(clause)
+            out.append((fam, obj, c, text))
+        return out
+    except Exception:
+        return candidates
+
+
 def _clean(s: str) -> str:
     s = (s or "").split(";")[0]
     s = _TAIL_CUT.sub("", s)
@@ -114,8 +149,10 @@ def consult(text: str) -> str | None:
     if a is None:
         return None
     flat = " ".join((text or "").split())
+    old = _actions.BY_FAMILY.get("sketch") if live() else None     # D-1755: "sketch the cat" names no picture noun
     for sent in re.split(r"(?<=[.!?;])\s+", flat):
-        if not _h.wants(sent.lower(), a.verbs, a.objects):
+        if not (_h.wants(sent.lower(), a.verbs, a.objects)
+                or (old is not None and _h.wants(sent.lower(), ("sketch",), old.objects))):
             continue
         subject, tail, src = parse(sent)
         if not subject:

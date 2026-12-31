@@ -6,12 +6,17 @@
 ```plan-state
 stage: built
 phase: Built and merged flag OFF (COUPLING_RAISED_DOSE False); awaiting flip at a restart
-verified: 2026-12-13
-next: J-5239: offline _think test with COUPLING_RAISED_DOSE=True, then (only if clean) flip at the next planned restart (ruled by claude 12-07 under D-0910), re-anchor J-4996 and J-4997 to that boot
-open_decisions: D-1525
+verified: 2026-12-28
+evidence_read: 2026-12-24
+next: After 2 live days from next start: D-1623 read (delivery rate; do revived pursuits advance)
 ```
 
-## Current State — verified 2026-12-13
+## Current State — verified 2026-12-28
+
+- **2026-12-28** (F-8043): J-6647: second-read gate not met 2026-12-28 (delivered 7 of 30, held back 4 of 15 since the D-1623 boot); successor J-6755 gated on delivered rows, P2 amendment D-1724 stands.
+- **2026-12-24** (F-7700): J-6466 (F-7700): D-1623 built. The cup door also reaches pursuits dormant within 24 h and revives the one it delivers; switch cup_reach_dormant is on, live at Du's next start. D-1623 defeater read: after 2 live days, delivery rate and whether 'revived' pursuits (pursuits_shadow.jsonl) get later 'advanced' rows.
+
+- **2026-12-24** (F-7657): J-6423 (F-7657): D-1525 re-read over 48 live h from boot 12-18 00:43: 5 delivered of 47 gate passes (11 percent, 3 held back), under the 60 percent defeater; D-1623 opened. Flag not flipped.
 - **2026-12-13** (F-7171): J-4996 (F-7171, Claude's read): gate not met. From the flag boot (12-10 22:23 NZ) Du has run about 31 to 33 live h of 48; the "116.9 of 48" triage figure used the stale 11-26 anchor. Gate now re-anchored to that boot. Interim yield 3 delivered of 67 gate passes (60 percent defeater); not reachable by 48 h at observed rates, so D-1525 need not wait. J-4997 still carries the stale anchor.
 
 - **2026-12-12** (F-7080): J-6064: 43/43 no-eligible cup passes were pursuits with no judge-confirmed advance (F-7080); yield 3/50; causes are pursuit faults J-6109/J-6110; D-1525 open.

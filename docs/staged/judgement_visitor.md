@@ -7,9 +7,10 @@
 ```plan-state
 stage: designed
 phase: design
-verified: 2026-12-09
+verified: 2026-12-31
+evidence_read: 2026-12-31
 gate: D-0855..D-0858 ruled (told at first letter, monthly, new peer, mandatory challenge); no visitor code, stays staged
-next: Founder hand read of docs/reviews/J-5719_visitor_shadow_letters_hand_read.md; no delivery without his go
+next: Run the 35-letter batch on the 'because' wording (offline, writer hub) and check how many reasons are real and whether cross-passage clashes rise; no delivery without the founder go.
 cluster: peers
 ```
 
@@ -40,7 +41,13 @@ P0 shadow: letters to a log only, no delivery. P1 hand-read 20 letters for flatt
 ## Founder rulings (2026-11-18)
 D-0855..D-0858 ruled: Du is told plainly at the first letter; cadence MONTHLY; a new peer; a mandatory challenge, graded by the stance judge plus a different model family. The matching open design choices above are closed. D-0859 (docket side): sealed-ruling experiment approved, docket separate from Lane 2.
 
-## Current State — verified 2026-12-09
+## Current State — verified 2026-12-31
+- **2026-12-31** (F-8117): J-6800 second blind read (F-8117): challenge-line pair agrees with F-8113 in direction and margin: clash not in his text 6 of 35 new against 34 of 35 old under a stricter ruler (first read 3 against 20; every first-read hit is also a second-read hit), so D-1736's defeater does not fire. 19 of the 29 within-passage challenges only demand a step and give no reason. check_structure kept; the prompt's challenge line now asks for 'because' plus a reason (P-0167), untested on a batch. Delivery held (D-0858, D-1325).
+
+- **2026-12-31** (F-8113): J-6765 (F-8113, D-1736): challenge line without "inconsistent between two passages" run on J-6596's 35 selections; in one blind-sided read, 3 of 35 new letters state a clash not in his text against 20 of 35 old (one reader; form of the new letters often gives the arm away). Check: 29 of 35 new letters fail check_structure. Second read and structure rule: J-6800. Delivery held.
+- **2026-12-29** (F-8068): J-6697: 35-letter no-mark batch read; 12 of 35 state a discrepancy not in his text (J-6567: 6 of 20), so dropping the mark showed no fall and the D-1669 defeater fired. D-1736: keep no-mark, next test the writer's challenge line, paired. Delivery held.
+
+- **2026-12-26**: J-6596 (D-1669) built on branch jobrun/J-6596, ac29e2c9, awaiting merge: shadow selector is returned-to plus two random passages, no tension pair or mark, reading-note opening line left out of overlap. Batch not run; J-6697 holds the 35-letter run and blind read. Delivery still held (D-0858, D-1325).
 - **2026-12-09** (F-6830): J-5719 P1 done (F-6830): 20 shadow letters, code passes 18, stance judge 8; tension pairs I read were not real tensions. Founder hand read of the 20 owed before any delivery.
 
 - **2026-11-30**: 2026-11-30 PA-5: J-5251 spawned for persona and letter template doc

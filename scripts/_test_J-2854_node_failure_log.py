@@ -48,6 +48,7 @@ state.input_type = "human"
 n = N(node_id)
 
 # 1. success writes no row, passes no tier kwarg with the flag off
+node_base.HUMAN_CYCLE_TIER0 = False   # the default became True on 2026-12-25 (D-0685 re-ruled); this step tests the off path
 node_base.call_node_json = fake_ok
 assert asyncio.run(n.run(state)) is True
 assert "tier" not in seen, seen

@@ -16,6 +16,7 @@ What is stored (founder 2026-12-09, J-5829 follow-on): one memory per chapter, w
 """
 from __future__ import annotations
 
+import ast
 import json
 import logging
 import os
@@ -29,6 +30,8 @@ from core.text_clip import clip_field
 logger = logging.getLogger("nascence.essay_chapters")
 
 SWITCH = "essay_chapters"
+BOOKS_SWITCH = "essay_chapter_books"     # J-6446: off = the chapter writer's prompt as it was
+_FROM = re.compile(r"^- \[from (.+?)\] ", re.S)
 HOT = os.environ.get("NASCENCE_ESSAY_CHAPTERS_URL", "http://127.0.0.1:11433")
 _STATE = Path(__file__).resolve().parent.parent / "data" / "essay_chapters_state.json"    # tests monkeypatch this
 _SORT_CHARS = 40000       # notes read in one sorting call
@@ -202,6 +205,71 @@ def _copied_share(text: str, earlier: list[str]) -> float:
     return sum(s in had for s in mine) / len(mine) if mine else 0.0
 
 
+def _books_on() -> bool:
+    try:
+        from core import flow_switch
+        return bool(flow_switch.on(BOOKS_SWITCH))
+    except Exception:
+        return False
+
+
+def chapter_books(notes: list[dict], idx: list[int]) -> tuple[int, list[str], int]:
+    """For one chapter's notes: (how many are from this book, the other books named on the rest in the order they
+    come, how many are from another book whose name was not recorded). Reads the label core/essay_sources wrote."""
+    own, books, unnamed = 0, [], 0
+    for i in idx:
+        note = notes[i]
+        if not note.get("wider"):
+            own += 1
+            continue
+        m = _FROM.match(note["text"])
+        label = m.group(1).strip() if m else ""
+        if not label or label == essay_sources._UNKNOWN:
+            unnamed += 1
+            continue
+        try:
+            book = str(ast.literal_eval(label))
+        except Exception:
+            book = label.strip("'\"")
+        if book not in books:
+            books.append(book)
+    return own, books, unnamed
+
+
+def _chapter_head(title: str, chapters: list[dict], ch: dict, notes: list[dict]) -> str:
+    """The opening of the chapter writer's system prompt. J-6446 (F-7663), switch essay_chapter_books: a chapter that
+    holds notes from other books is told which books, and a chapter with no note from this book is not called a
+    chapter 'on' this book. Off, or a chapter of this book's notes only: the wording as it was."""
+    listing = ("My chapters: " + "; ".join(c["heading"] for c in chapters) + "\n"
+               "This chapter is '" + ch["heading"] + "'.\n")
+    plain = ("/no_think\nI am writing one chapter of my essay on '" + title + "'. It is scholarship about the book's "
+             "subject, never about myself, grounded in what my notes say.\n" + listing)
+    if not _books_on():
+        return plain
+    own, books, unnamed = chapter_books(notes, ch["notes"])
+    if not books and not unnamed:
+        return plain
+    named = "; ".join("'" + b + "'" for b in books)
+    lost = ("" if not unnamed else
+            ("One note is" if unnamed == 1 else "%d notes are" % unnamed) + " from another book whose name I did not "
+            "record: where I use it I say that it is from another book and that I did not record which.\n")
+    logger.info("[essay] chapter '%s': %d notes of this book, other books %s, %d with no book recorded",
+                ch["heading"], own, books, unnamed)
+    if own:
+        return plain + (
+            (("Some of this chapter's notes are not from '" + title + "'. They are from: " + named + ". In the sentence "
+              "where I use one of them I name its book.\n") if books else "") + lost)
+    return (
+        "/no_think\nI am writing one chapter of the essay I began on '" + title + "'. No note for this chapter is "
+        "from '" + title + "'. "
+        + (("Every note here is from another book: " + named + ". " if not unnamed else
+            "The notes here are from other books: " + named + ". ") if books else "")
+        + "So this chapter is about what " + ("that book says" if len(books) + unnamed == 1 else "those books say")
+        + " on its subject. In the sentence where I use a note I name the book it is from. I never write that '" + title
+        + "' says, holds or teaches any of it, and I do not call it a part of '" + title + "'. It is scholarship about "
+        "the subject, never about myself, grounded in what my notes say.\n" + lost + listing)
+
+
 async def _write_chapters(call_json, title: str, st: dict) -> bool:
     chapters, notes = st["chapters"], st["notes"]
     for n, ch in enumerate(chapters):
@@ -209,11 +277,7 @@ async def _write_chapters(call_json, title: str, st: dict) -> bool:
             continue
         before = chapters[n - 1] if n and chapters[n - 1]["subject"] == ch["subject"] else None
         earlier = [c["text"] for c in chapters[:n] if c["subject"] == ch["subject"]]
-        head = (
-            "/no_think\nI am writing one chapter of my essay on '" + title + "'. It is scholarship about the book's "
-            "subject, never about myself, grounded in what my notes say.\n"
-            "My chapters: " + "; ".join(c["heading"] for c in chapters) + "\n"
-            "This chapter is '" + ch["heading"] + "'.\n")
+        head = _chapter_head(title, chapters, ch, notes)
         after = (("The chapter before it, on the same subject:\n" + before["text"] + "\nI go on from it and do not say "
                   "again what it says.\n") if before else "")
         tail = (
@@ -251,6 +315,11 @@ async def _write_chapters(call_json, title: str, st: dict) -> bool:
         if text is None:
             return False
         ch["text"] = text
+        # J-6758 (F-8047): named now, while the reply is still in the recorder's ring; store() may come long after
+        from core import source_record
+        who = source_record.who_wrote(text)
+        if who:
+            ch["written_by"] = who
         _put(title, st)
     return True
 
@@ -316,7 +385,7 @@ def store(essay: str, tag: str, memory: dict) -> str | None:
     found = _find(essay) if on() else None
     if not found:
         return None
-    from core import memory_edges
+    from core import memory_edges, source_record
     from core.memory.store import store_fragment
     title, st = found
     chapters, now = st["chapters"], time.time()
@@ -329,6 +398,8 @@ def store(essay: str, tag: str, memory: dict) -> str | None:
             derived_from=[{"edge_type": "transformed_into", "target_ids": sources}] if sources else [], **memory)
         ids.append(fid)
         ch["fragment_id"] = fid
+        if ch.get("written_by"):   # J-6758: the writer kept at writing time; none kept = nothing named here
+            source_record.fragment(fid, writer="core.essay_chapters.store", by=ch["written_by"])
         by = f"essay_chapters.store: '{clip_field(title, 60)}' ch {n}"
         if ch["subject"] != _REST:
             memory_edges.add_edge("fragment", fid, "subject", " ".join(ch["subject"].lower().split()), "about",
@@ -408,13 +479,16 @@ async def chapter_for_teacher(call_json, task: str, material: str, piece: str) -
     chapters = st["chapters"]
     system = ("/no_think\nI have written my essay on '" + title + "' in chapters. My teacher will read one of them, "
               "and I choose which: the one I most want read.\nOutput ONLY JSON: {\"chapter\": <its number>}")
-    user = "\n\n".join(f"Chapter {n}: {c['heading']}\n{c['text']}" for n, c in enumerate(chapters, 1))
+    blocks = {n: f"Chapter {n}: {c['heading']}\n{c['text']}" for n, c in enumerate(chapters, 1)}
 
-    def usable(data):
-        n = int((data or {}).get("chapter"))
-        return n if 1 <= n <= len(chapters) else None
+    def ask(user, numbers):
+        def usable(data):
+            n = int((data or {}).get("chapter"))
+            return n if n in numbers else None
+        return _ask(call_json, system, user, 80, 0.4, usable)
 
-    n = await _ask(call_json, system, user, 80, 0.4, usable)
+    from core import prompt_split     # J-6430: an essay too long for the lane is chosen from in parts, chapters whole
+    n = await prompt_split.choose(ask, blocks, limit=prompt_split.cap_chars(HOT))
     if n is None:
         logger.info("[essay] I chose no chapter of '%s' for my teacher; no visit", title)
         return None

@@ -25,8 +25,9 @@ from core import profile   # J-0889: NonLiveWriteError carve-out in run() (F-124
 # J-2854 / F-3525 (4): NodeBase has never passed a lane `tier`, so every conversation node queues at TIER_IDLE (2)
 # and TIER_CONVERSATION (0, core/lane_scheduler.py) is used by no caller. Impact today is nil (lane queue wait
 # median 0.00 s, F-3426), so whether human-cycle node calls should be served first is a design-intent call for
-# Travis, not a fix. DEFAULT OFF: nothing changes until the flag is flipped (decide D-entry opened under J-2854).
-HUMAN_CYCLE_TIER0 = False
+# Travis, not a fix. Was DEFAULT OFF (D-0685). ON 2026-12-25 for a live test (founder; F-7719 to F-7721): off again
+# if human-turn latency does not improve or a background call starves.
+HUMAN_CYCLE_TIER0 = True
 _LANE_TIER_CONVERSATION = 0   # == core.lane_scheduler.TIER_CONVERSATION (literal here: no lane import in the node base)
 
 
@@ -99,6 +100,8 @@ class NodeBase(ABC):
             # human cycle; otherwise no `tier` kwarg at all (byte-identical call, default TIER_IDLE as before).
             _tier_kw = {"tier": _LANE_TIER_CONVERSATION} if (
                 HUMAN_CYCLE_TIER0 and getattr(state, "input_type", "") == "human") else {}
+            if getattr(self, "_served_sink", None) is not None:   # J-6592: a node that records which hub answered
+                _tier_kw["served"] = self._served_sink
             data   = await call_node_json(
                 self.base_urls,
                 system,

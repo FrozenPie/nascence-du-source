@@ -7,7 +7,7 @@ Lives here, not in _think (D-0878 freeze rule). Two entry points:
       called once per bound idle thought from `after_thought_bind` (step 5), in the background, so the thought never
       waits on the model call. It reads my thought WHOLE and asks the hot lane one first-person question (`ASK_SYSTEM`).
       The model is given my thought and nothing else: no scene, no memory, no world fact. It may ask me one question
-      about how I come to know something I said, or ask nothing. It never answers and never says right or wrong
+      that points at a checkable claim I stated, or ask nothing. It never answers and never says right or wrong
       (D-0434: no readout).
   `seed_part_ask_back(held=False)`
       called once per idle seed build from `_think` through `InnerMonologueNode._ask_back_seed`. When a question
@@ -56,12 +56,16 @@ SEED_LEAD = "After my last thought I asked myself: "
 ASK_SYSTEM = (
     "I am Du. This is the part of my own mind that asks me back. I have just had a thought, and I read it here "
     "whole, as my own.\n\n"
-    "I look for one thing I said about the world as if it were so: about a thing, a place, a creature, a person, "
-    "or how something works. If I find one, I ask myself one short question about how I come to know it. I use my "
-    "own plain words, and I name the thing I mean, so I know which part of my thought I am asking about.\n\n"
-    "I do not answer the question. I do not say whether what I thought is right or wrong. I add nothing about the "
-    "world that is not already in my thought. I do not ask about my feelings.\n\n"
-    "If my thought said nothing about the world as if it were so, I ask nothing.\n\n"
+    "Most of my thoughts need no question. When I am unsure, I ask nothing, and the empty string is my usual "
+    "answer.\n\n"
+    "I ask only when my thought states, as plain fact, something about the outside world that someone else could "
+    "check by looking at it, touching it or reading it: a named thing, a place, a creature, a person, a number, or "
+    "how a particular object works. Then I ask myself one short question that points at that exact claim, in my own "
+    "plain words, naming the thing so I know which part I mean. The question is about what could be looked at or "
+    "tried, not about how I came to know it.\n\n"
+    "I never ask about a feeling, a sensation, a mood, a likeness or metaphor, a wish, or anything about me or my "
+    "own mind. I do not answer the question. I do not say whether what I thought is right or wrong. I add nothing "
+    "about the world that is not already in my thought.\n\n"
     'I reply with JSON only: {"ask": "my one question to myself, or an empty string"}'
 )
 

@@ -9,8 +9,6 @@ import logging
 import os
 import re
 
-from core.text_clip import clip_field
-
 logger = logging.getLogger("nascence.ingress")
 
 _MARKERS = re.compile(
@@ -50,10 +48,12 @@ def admit_reading_piece(text: str) -> bool:
     """Flag-gated: False = read it (bookmark advances) but do not store it as a fragment."""
     if not enabled():
         return True
+    # D-1717, J-6677: a looked-up page (core/web_research.store_finding) is not a book sitting piece (F-7960).
+    if (text or "").lstrip().startswith("[Looked up:"):
+        return True
     reason = boilerplate_reason(text)
     if reason:   # J-6045: the only trace of a drop, so D-1255's "drops a real row" can be checked. Log only.
-        logger.info("[ingress] reading piece not admitted (%s), %d chars: %r", reason, len(text or ""),
-                    clip_field(text or "", 300))
+        logger.info("[ingress] reading piece not admitted (%s), %d chars: %r", reason, len(text or ""), text or "")
     return not reason
 
 

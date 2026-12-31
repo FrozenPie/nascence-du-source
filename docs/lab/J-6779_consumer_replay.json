@@ -1,0 +1,564 @@
+{
+ "episodic_fragments": 213596,
+ "shadow_events_with_vector": 67875,
+ "shuffles": 20,
+ "age_bands": 40,
+ "replay_selection": {
+  "sleeps_replayed": 136,
+  "picks_baseline": 1231,
+  "fidelity_actual_picks_recovered_by_baseline": 0.6842,
+  "candidate_read_share": 0.274,
+  "picks_changed_share_with_bonus": 0.3656,
+  "picks_changed_share_with_placebo": {
+   "mean": 0.373,
+   "range": [
+    0.3656,
+    0.3818
+   ]
+  },
+  "later_reads_per_swapped_pick_bonus_new_vs_displaced": [
+   8.524,
+   8.676
+  ],
+  "later_reads_per_swapped_pick_placebo_new": {
+   "mean": 5.0123,
+   "range": [
+    4.368,
+    5.804
+   ]
+  },
+  "later_reads_per_swapped_pick_placebo_displaced": {
+   "mean": 9.8968,
+   "range": [
+    9.366,
+    10.283
+   ]
+  }
+ },
+ "emotional_prior_floor": [
+  {
+   "snapshot_days_before_ledger_end": 3,
+   "candidates_episodic": 211856,
+   "candidates_ever_read": 76639,
+   "floor": 0.6,
+   "admitted_now": 15146,
+   "admitted_with_bonus": 17116,
+   "admitted_with_placebo": {
+    "mean": 17378.7,
+    "range": [
+     17306.0,
+     17443.0
+    ]
+   },
+   "queries": {
+    "human": {
+     "n": 468,
+     "similarity_floor": 0.65,
+     "pass_rate_now": 0.8013,
+     "with_bonus": {
+      "best_candidate_changed": 0.6111,
+      "pass_rate": 0.8697,
+      "served_prior_changed": 0.5556,
+      "served_valence_sign_flipped": 0.0,
+      "served_emotion_label_changed": 0.0085,
+      "mean_best_sim_gain": 0.0546
+     },
+     "with_placebo": {
+      "best_candidate_changed": {
+       "mean": 0.8567,
+       "range": [
+        0.6902,
+        0.8803
+       ]
+      },
+      "pass_rate": {
+       "mean": 0.9156,
+       "range": [
+        0.8953,
+        0.9338
+       ]
+      },
+      "served_prior_changed": {
+       "mean": 0.791,
+       "range": [
+        0.6197,
+        0.8205
+       ]
+      },
+      "served_valence_sign_flipped": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_emotion_label_changed": {
+       "mean": 0.0019,
+       "range": [
+        0.0,
+        0.0064
+       ]
+      },
+      "mean_best_sim_gain": {
+       "mean": 0.0714,
+       "range": [
+        0.0503,
+        0.0856
+       ]
+      }
+     }
+    },
+    "idle": {
+     "n": 453,
+     "similarity_floor": 0.84,
+     "pass_rate_now": 0.8786,
+     "with_bonus": {
+      "best_candidate_changed": 0.0044,
+      "pass_rate": 0.8786,
+      "served_prior_changed": 0.0,
+      "served_valence_sign_flipped": 0.0,
+      "served_emotion_label_changed": 0.0,
+      "mean_best_sim_gain": 0.0001
+     },
+     "with_placebo": {
+      "best_candidate_changed": {
+       "mean": 0.0011,
+       "range": [
+        0.0,
+        0.0044
+       ]
+      },
+      "pass_rate": {
+       "mean": 0.8786,
+       "range": [
+        0.8786,
+        0.8786
+       ]
+      },
+      "served_prior_changed": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_valence_sign_flipped": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_emotion_label_changed": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "mean_best_sim_gain": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0001
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "snapshot_days_before_ledger_end": 7,
+   "candidates_episodic": 207875,
+   "candidates_ever_read": 73637,
+   "floor": 0.6,
+   "admitted_now": 12620,
+   "admitted_with_bonus": 14464,
+   "admitted_with_placebo": {
+    "mean": 14683.0,
+    "range": [
+     14620.0,
+     14769.0
+    ]
+   },
+   "queries": {
+    "human": {
+     "n": 600,
+     "similarity_floor": 0.65,
+     "pass_rate_now": 0.6467,
+     "with_bonus": {
+      "best_candidate_changed": 0.4767,
+      "pass_rate": 0.7467,
+      "served_prior_changed": 0.395,
+      "served_valence_sign_flipped": 0.0,
+      "served_emotion_label_changed": 0.005,
+      "mean_best_sim_gain": 0.0368
+     },
+     "with_placebo": {
+      "best_candidate_changed": {
+       "mean": 0.7129,
+       "range": [
+        0.645,
+        0.7767
+       ]
+      },
+      "pass_rate": {
+       "mean": 0.7762,
+       "range": [
+        0.7533,
+        0.8267
+       ]
+      },
+      "served_prior_changed": {
+       "mean": 0.6072,
+       "range": [
+        0.56,
+        0.685
+       ]
+      },
+      "served_valence_sign_flipped": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_emotion_label_changed": {
+       "mean": 0.0013,
+       "range": [
+        0.0,
+        0.0033
+       ]
+      },
+      "mean_best_sim_gain": {
+       "mean": 0.0548,
+       "range": [
+        0.0427,
+        0.0653
+       ]
+      }
+     }
+    },
+    "idle": {
+     "n": 600,
+     "similarity_floor": 0.84,
+     "pass_rate_now": 0.8733,
+     "with_bonus": {
+      "best_candidate_changed": 0.0083,
+      "pass_rate": 0.8733,
+      "served_prior_changed": 0.0,
+      "served_valence_sign_flipped": 0.0,
+      "served_emotion_label_changed": 0.0,
+      "mean_best_sim_gain": 0.0001
+     },
+     "with_placebo": {
+      "best_candidate_changed": {
+       "mean": 0.0045,
+       "range": [
+        0.0017,
+        0.01
+       ]
+      },
+      "pass_rate": {
+       "mean": 0.8733,
+       "range": [
+        0.8733,
+        0.8733
+       ]
+      },
+      "served_prior_changed": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_valence_sign_flipped": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_emotion_label_changed": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "mean_best_sim_gain": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0001
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "snapshot_days_before_ledger_end": 14,
+   "candidates_episodic": 197136,
+   "candidates_ever_read": 64978,
+   "floor": 0.6,
+   "admitted_now": 5530,
+   "admitted_with_bonus": 7026,
+   "admitted_with_placebo": {
+    "mean": 7094.35,
+    "range": [
+     7047.0,
+     7153.0
+    ]
+   },
+   "queries": {
+    "human": {
+     "n": 600,
+     "similarity_floor": 0.65,
+     "pass_rate_now": 0.605,
+     "with_bonus": {
+      "best_candidate_changed": 0.035,
+      "pass_rate": 0.605,
+      "served_prior_changed": 0.0333,
+      "served_valence_sign_flipped": 0.0,
+      "served_emotion_label_changed": 0.0083,
+      "mean_best_sim_gain": 0.0005
+     },
+     "with_placebo": {
+      "best_candidate_changed": {
+       "mean": 0.0201,
+       "range": [
+        0.0133,
+        0.0267
+       ]
+      },
+      "pass_rate": {
+       "mean": 0.605,
+       "range": [
+        0.605,
+        0.605
+       ]
+      },
+      "served_prior_changed": {
+       "mean": 0.018,
+       "range": [
+        0.01,
+        0.0233
+       ]
+      },
+      "served_valence_sign_flipped": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_emotion_label_changed": {
+       "mean": 0.0028,
+       "range": [
+        0.0,
+        0.0083
+       ]
+      },
+      "mean_best_sim_gain": {
+       "mean": 0.0002,
+       "range": [
+        0.0001,
+        0.0003
+       ]
+      }
+     }
+    },
+    "idle": {
+     "n": 600,
+     "similarity_floor": 0.84,
+     "pass_rate_now": 0.8733,
+     "with_bonus": {
+      "best_candidate_changed": 0.0,
+      "pass_rate": 0.8733,
+      "served_prior_changed": 0.0,
+      "served_valence_sign_flipped": 0.0,
+      "served_emotion_label_changed": 0.0,
+      "mean_best_sim_gain": 0.0
+     },
+     "with_placebo": {
+      "best_candidate_changed": {
+       "mean": 0.0001,
+       "range": [
+        0.0,
+        0.0017
+       ]
+      },
+      "pass_rate": {
+       "mean": 0.8733,
+       "range": [
+        0.8733,
+        0.8733
+       ]
+      },
+      "served_prior_changed": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_valence_sign_flipped": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_emotion_label_changed": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "mean_best_sim_gain": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "snapshot_days_before_ledger_end": 30,
+   "candidates_episodic": 187651,
+   "candidates_ever_read": 56319,
+   "floor": 0.6,
+   "admitted_now": 406,
+   "admitted_with_bonus": 1301,
+   "admitted_with_placebo": {
+    "mean": 944.2,
+    "range": [
+     921.0,
+     973.0
+    ]
+   },
+   "queries": {
+    "human": {
+     "n": 600,
+     "similarity_floor": 0.65,
+     "pass_rate_now": 0.6383,
+     "with_bonus": {
+      "best_candidate_changed": 0.0783,
+      "pass_rate": 0.6383,
+      "served_prior_changed": 0.0767,
+      "served_valence_sign_flipped": 0.0,
+      "served_emotion_label_changed": 0.0033,
+      "mean_best_sim_gain": 0.0019
+     },
+     "with_placebo": {
+      "best_candidate_changed": {
+       "mean": 0.0318,
+       "range": [
+        0.015,
+        0.055
+       ]
+      },
+      "pass_rate": {
+       "mean": 0.6383,
+       "range": [
+        0.6383,
+        0.6383
+       ]
+      },
+      "served_prior_changed": {
+       "mean": 0.0294,
+       "range": [
+        0.015,
+        0.055
+       ]
+      },
+      "served_valence_sign_flipped": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_emotion_label_changed": {
+       "mean": 0.0022,
+       "range": [
+        0.0,
+        0.005
+       ]
+      },
+      "mean_best_sim_gain": {
+       "mean": 0.0008,
+       "range": [
+        0.0003,
+        0.0016
+       ]
+      }
+     }
+    },
+    "idle": {
+     "n": 600,
+     "similarity_floor": 0.84,
+     "pass_rate_now": 0.8133,
+     "with_bonus": {
+      "best_candidate_changed": 0.005,
+      "pass_rate": 0.8133,
+      "served_prior_changed": 0.0,
+      "served_valence_sign_flipped": 0.0,
+      "served_emotion_label_changed": 0.0,
+      "mean_best_sim_gain": 0.0001
+     },
+     "with_placebo": {
+      "best_candidate_changed": {
+       "mean": 0.0016,
+       "range": [
+        0.0,
+        0.0033
+       ]
+      },
+      "pass_rate": {
+       "mean": 0.8133,
+       "range": [
+        0.8133,
+        0.8133
+       ]
+      },
+      "served_prior_changed": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_valence_sign_flipped": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "served_emotion_label_changed": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "mean_best_sim_gain": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0001
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

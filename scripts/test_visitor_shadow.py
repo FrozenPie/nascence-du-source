@@ -56,6 +56,19 @@ def main():
         assert 2 <= len(chosen) <= 4
         whys = [p["why"] for p in chosen]
         assert "random" in whys, whys
+        # D-1669: one returned-to passage, two random ones, no pair slot and no mark.
+        assert sorted(whys) == ["random", "random", "returned_to"], whys
+        assert "possible tension" not in vs.build_user_prompt(chosen) + vs.VISITOR_SYS
+        # D-1669: two reading notes that share only the fixed opening line do not overlap.
+        opening = "I opened 'The Long Book' and read on \u2014 3 sittings, all in one stretch of my own time. What stays with me: "
+        notes = [vs._passage("thought", "2026-11-01", opening + "herons wading."),
+                 vs._passage("thought", "2026-11-02", opening + "copper kettles."),
+                 vs._passage("thought", "2026-11-03", "Kettle steam curls beside the window.")]
+        assert [p["why"] for p in vs.select_passages(notes, "s")].count("returned_to") == 0
+        # returned_rank walks down the returned-to list.
+        top = [p["id"] for p in vs.select_passages(passages, "s") if p["why"] == "returned_to"]
+        nxt = [p["id"] for p in vs.select_passages(passages, "s", returned_rank=1) if p["why"] == "returned_to"]
+        assert top and nxt and top != nxt, (top, nxt)
 
         seen = []
 
@@ -66,7 +79,7 @@ def main():
 
         row = asyncio.run(vs.write_shadow_letter("2026-11", d, generate=fake))
         assert row["problems"] == [] and row["delivered"] is False and row["letter_no"] == 1
-        for p in chosen:
+        for p in vs.select_passages(passages, f"{vs.VISITOR_ID}:2026-11"):   # the seed the writer uses
             assert p["text"] in row["letter"] and p["text"] in seen[1], "a passage was cut"
         # Ruling canary: zero hits in anything the visitor saw or produced.
         everything = "".join(seen) + (d / vs.LOG_NAME).read_text(encoding="utf-8")

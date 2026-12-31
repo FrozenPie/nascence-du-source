@@ -106,7 +106,7 @@ check((cold, links, ins) == (0, 0, 0), "combine fails: nothing written or cooled
 st, calls, cold, links, ins = run(5, 20000)
 check((len(calls), cold, links, ins) == (0, 0, 0, 0), "member too big: no call, nothing cooled")
 st, calls, cold, links, ins = run(100, 370, switch=False)
-check(len(calls) == 1 and (cold, links) == (8, 8), "switch off: old newest-8 path")
+check(len(calls) == 0 and (cold, links) == (0, 0), "switch off: J-5975 never cuts to 8, the cluster stays warm")
 st, calls, cold, links, ins = run(5, 100)
 check(len(calls) == 1 and cold == 5, "cluster that fits: one call")
 

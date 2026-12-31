@@ -9,10 +9,10 @@ schedules, Du only asks), [[sound_world_expansion]] (PARTIAL), [[transport_manag
 ```plan-state
 stage: live
 phase: Live since the 2026-09-09 flip D-0166; defect tail mostly closed; carrier-box matches leg of J-0573 still unexercised (F-2710); tideline scene clause on (SPATIAL_TIDELINE_CLAUSE True) and hands_trace logs the standpoint
-verified: 2026-12-12
+verified: 2026-12-24
 evidence_read: 2026-11-30
 gate: J-1192 gate MET 2026-10-03 at 7.80 live days on fbf6423 (F-2295); read reported in F-2308
-next: J-2087 at 168 live hours (66 on 12-08); J-4599 waits for 40 logged tideline arrivals (4 on 12-08); J-5702 on the next carrier matches box
+next: J-4599 waits for 40 logged tideline arrivals (4 on 12-08); J-5702 on the next carrier matches box
 cluster: 6
 ```
 
@@ -207,7 +207,8 @@ L1 first: the garden chapter's insect factories (J-0504) should be rows in this 
 
 > **History folded** — 48 dated Current State section(s) (2026-09-02 … 2026-09-24) moved to `docs/plan_history/living_world_upgrade.md` on 2026-09-27 by plan-compact. Derived timeline: `plan_ledger.py living_world_upgrade`.
 
-## Current State — verified 2026-12-12
+## Current State — verified 2026-12-24
+- **2026-12-24** (F-7636): J-2087 closing read done (12-24): J-1698 recognition-line-by-place holds live; 0 recognition lines away from home since the 10-09 boot; fantail graduated at the garden, sighted at the wood 11-22 with the plain line (live positive case). F-2351 closed.
 
 - **2026-12-12** (F-7086): J-6059: the carrier matches-box path (note, box left, collected) holds in a hermetic test: shelf 278 -> 328, study count equal to shelf on collection and after a later read, no emptied or sync_reconciled row for matches. No defect. The live event (box_collected in data/supply_log.jsonl) has still not been observed.
 - **2026-11-30**: PA-3 audit 11-30: J-2246 read leg already done (J-2260); open reads are J-2087, J-2644 (live-hour gated), J-4599 (needs input).

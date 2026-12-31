@@ -167,7 +167,9 @@ for scene in (True, False):
           and ("The moment you are in" in p if scene else "I read that the code unified private law." in p))
 p = buf._build_prompt(mk(True, scene=True))
 check("3d. Episodic Buffer leaves self_model out, keeps reconstruction/tensions",
-      SELF not in p and "Where I currently am" not in p and "unity against local custom" in p
+      SELF not in p and "Where I currently am" not in p
+      # F-5641: tensions reach the buffer only when EPISODIC_TENSIONS_STREAM is on
+      and ("unity against local custom" in p) == sys.modules["nodes.episodic_buffer_node"].EPISODIC_TENSIONS_STREAM
       and "I read that the code unified private law." in p)
 # content_mode on an internal cycle is the live case (189 of 288 internal prompts)
 check("3e. internal content_mode cycle is withheld too",

@@ -5,6 +5,7 @@ import json, sys, threading, time
 from pathlib import Path
 WT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WT))
+import os as _os; _os.environ.setdefault("HF_HUB_OFFLINE", "1")   # J-6597: load the embedder from the local cache, never the network
 import core                                                            # BEFORE lab_env (F-2423)
 assert str(Path(core.__file__).resolve()).startswith(str(WT)), core.__file__
 sys.path.insert(0, r"C:\Users\USER\.claude\skills\job-queue")

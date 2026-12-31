@@ -49,8 +49,8 @@ logger = logging.getLogger("nascence.ignition_promotion")
 _DATA = Path(__file__).parent.parent / "data"
 _LOG = _DATA / "ignition_promotion_shadow.jsonl"
 
-# ONE constant gates the live path. Ships False: nothing is promoted until a founder flip.
-PROMOTION_LIVE = False
+# ONE constant gates the live path. ON by founder go, 2026-12-24 (chat). Stop conditions: ignition_promotion_build.md Phase 3.
+PROMOTION_LIVE = True
 # Candidate threshold grid for the SHADOW row (ignition_level in [0,1]); no value is chosen live here.
 THRESHOLD_GRID = (0.6, 0.7, 0.8)
 # Used ONLY when PROMOTION_LIVE is True. 0.8 per D-1043 (founder, 2026-11-25; from F-5662: raw promotion about 7/hr

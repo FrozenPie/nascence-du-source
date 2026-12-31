@@ -450,7 +450,16 @@ def shadow_compare(query_text: str, current_fragment_ids: list[str]) -> None:
         # SEPARATE `m2_usage` row (this row's own shape above is completely untouched, written exactly
         # as before). Keyed on this row's own `ts` so a future reader can join the two.
         global _pending_m2_usage
-        _pending_m2_usage = {"shadow_id": rec["ts"], "modes": {m: list(by_mode[m]["new_ids"]) for m in _M2_MODES}}
+        _cand_usage: dict = {}
+        try:   # J-6551 / D-1651: SHADOW candidate relational profile + every trail activation. Log fields only.
+            from core.m2_candidate_profile import candidate_fields
+            _cand_row, _cand_usage = candidate_fields(trail, mode_trails)
+            rec.update(_cand_row)
+        except Exception as exc:
+            logger.debug("[assoc] m2 candidate fields skipped: %s", exc)
+            _cand_usage = {}
+        _pending_m2_usage = {"shadow_id": rec["ts"],
+                             "modes": {**{m: list(by_mode[m]["new_ids"]) for m in _M2_MODES}, **_cand_usage}}
         with open(_LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     except Exception as exc:

@@ -17,6 +17,7 @@ import numpy as np
 
 from core import pipeline_stage_shadow as _pssm   # J-5134: sub-stage timing, log only
 from core import profile
+from core import recall_variant   # J-6799 (stdlib only)
 from core import urgency_deterministic as _urgd   # J-6203 (D-1509)
 from core.text_clip import clip_sentence   # J-4947: prompt/memory text is clipped at a sentence end, never mid-word
 from .schema import CognitiveState, CRITIC_MAX_RETRIES, INTERRUPT_THRESHOLD, REFLECTION_HEDGE, interrupt_warranted
@@ -352,12 +353,8 @@ class Orchestrator:
         self.nodes  = nodes   # node_id (str) -> NodeBase instance
         self._background_tasks: list[asyncio.Task] = []
         self._cycle_active = False   # single-flight guard for run_cycle (see wrapper)
-        # Attractor-thinning experiment: cooldown state so a saturated climate dimension does not
-        # inject the same surfacing symbol every cycle (the "wallpaper"). See schema.THIN_ATTRACTOR.
-        self._last_climate_symbol: str | None = None
         self._shadow_hint_active: bool = False        # D-0363: shadow hint already fired this episode
         self._shadow_hint_last_seen_ts: float = 0.0
-        self._last_climate_symbol_ts: float = 0.0
 
         # Injection cooldowns (2026-07-02 solidity review — the same wallpaper lesson): the guidance-note
         # read-back is spaced, not constant. Spaced exposure internalizes; constant
@@ -467,15 +464,21 @@ class Orchestrator:
         event loop, two concurrent run_cycle calls would interleave at await points and
         clobber the shared CognitiveState. A human cycle always wins; an autonomous cycle
         that arrives mid-conversation is dropped (Carl does not interject while being
-        spoken to — the dissonance simply rebuilds).
+        spoken to — the dissonance simply rebuilds). A human turn that arrives while any
+        cycle runs waits for it and then runs (J-6472, core/cycle_serialise.py).
 
         founder_canon (F-0796, 2026-09-04): set False for a human-shaped cycle that is NOT
         actually Travis speaking (e.g. the fixed /quit farewell) — it still runs, is recalled,
         and gets a real reply, it just doesn't get written into the "[Travis said to me]"
         founder-memory canon. Irrelevant when input_type != "human".
         """
-        if self._cycle_active and input_type != "human":
-            logger.debug("[CYCLE] %s cycle skipped — a cycle is already active", input_type)
+        # J-6472 / F-7705: one cycle at a time. A non-human cycle is refused, as before, while a cycle runs or a human
+        # turn waits. A human turn is never dropped: it waits for the running cycle, then runs (core/cycle_serialise.py;
+        # NASCENCE_CYCLE_SERIALISE=0 gives the old overlap).
+        from core import cycle_serialise as _cs
+        _turn = _cs.enter_nonhuman(self) if input_type != "human" else await _cs.enter_human(self, input_type)
+        if _turn is None:
+            logger.debug("[CYCLE] %s cycle skipped — a cycle is already active or a human turn is waiting", input_type)
             # Release the interrupt claim (2026-06-11 deadlock fix): the dropped cycle's flag
             # otherwise stays True forever — freezing the DMN and stability engine, which are
             # the very processes whose cycles would have cleared it. Observed live: 6h stall,
@@ -491,6 +494,8 @@ class Orchestrator:
         except Exception:
             pass
         _hold = None
+        from core import hot_lane_hold as _hlh
+        _bg_hold = _hlh.begin(input_type, founder_canon)   # J-6674 / D-1714: released at Voice start or below
         try:
             # J-2064 (D-0407 B, travis 2026-10-15; F-2614): the founder's message during a sleep WAKES him and is answered
             # awake, the waking percept first. hold_for_wake() returns at once unless a sleep ledger is actually open;
@@ -504,31 +509,37 @@ class Orchestrator:
                     _hold = None
             return await self._run_cycle_impl(raw_input, input_type, founder_canon)
         finally:
-            self._cycle_active = False
-            try:   # J-6156 / F-7179: the cycle is over, so later writes are not stamped as inside it (record only)
-                from core import creation_facts as _cf; _cf.close_cycle()
-            except Exception:
-                pass
-            # J-2849 / F-3521: an interrupt means "pre-empt background processing for THIS cycle" (salience_node's own
-            # prompt text). It was only reset by the NEXT cycle's new_cycle() or the 300 s substrate sweeper, so a
-            # finished cycle's flag froze idle thought and the stability tick (skip=interrupt) for ~5 min. Clear it
-            # when the last in-flight cycle ends (human cycles may overlap an internal one; the flag is shared state,
-            # so an earlier finisher must not clear a still-running cycle's). The 300 s sweeper stays as the backstop.
-            self._cycles_in_flight = max(0, getattr(self, "_cycles_in_flight", 1) - 1)
+            _hlh.release(_bg_hold)
             try:
-                self.state.cycle_in_flight = self._cycles_in_flight > 0
-            except Exception:
-                pass
-            if self._cycles_in_flight == 0:
-                self.state.interrupt_requested = False
-                self.state.interrupt_urgency = 0.0
-                self.state.interrupt_source = ""
-            if _hold is not None:
-                try:
-                    from core import night_wake as _nw_a
-                    _nw_a.answered(_hold)
+                # J-6472: count first, so the guard stays up while another cycle is still running (only possible now
+                # through the wait backstop or the kill switch). It used to be cleared by whichever cycle ended first.
+                self._cycles_in_flight = max(0, getattr(self, "_cycles_in_flight", 1) - 1)
+                self._cycle_active = self._cycles_in_flight > 0
+                try:   # J-6156 / F-7179: the cycle is over, so later writes are not stamped as inside it (record only)
+                    from core import creation_facts as _cf; _cf.close_cycle()
                 except Exception:
                     pass
+                # J-2849 / F-3521: an interrupt means "pre-empt background processing for THIS cycle" (salience_node's own
+                # prompt text). It was only reset by the NEXT cycle's new_cycle() or the 300 s substrate sweeper, so a
+                # finished cycle's flag froze idle thought and the stability tick (skip=interrupt) for ~5 min. Clear it
+                # when the last in-flight cycle ends (the flag is shared state, so an earlier finisher must not clear a
+                # still-running cycle's). The 300 s sweeper stays as the backstop.
+                try:
+                    self.state.cycle_in_flight = self._cycles_in_flight > 0
+                except Exception:
+                    pass
+                if self._cycles_in_flight == 0:
+                    self.state.interrupt_requested = False
+                    self.state.interrupt_urgency = 0.0
+                    self.state.interrupt_source = ""
+                if _hold is not None:
+                    try:
+                        from core import night_wake as _nw_a
+                        _nw_a.answered(_hold)
+                    except Exception:
+                        pass
+            finally:
+                _cs.leave(_turn)   # last: the next waiting human turn starts only after this cycle has cleaned up
 
     async def _run_cycle_impl(
         self,
@@ -895,8 +906,8 @@ class Orchestrator:
                 _homeo.apply_to(self.state.affect)
         except Exception as exc:
             logger.debug("[affect] AFFECT_SOURCE_PROTOSELF apply failed (non-fatal): %s", exc)
-        # EMOTION RETHINK Phase 1b (D-0274 ruled 2026-09-24: proceed, regime-gated; J-1306 built SHADOW
-        # ONLY same day -- AFFECT_SOURCE_AROUSAL stays False this job): re-source carried AROUSAL from the
+        # EMOTION RETHINK Phase 1b (D-0274 ruled 2026-09-24: proceed, regime-gated; J-1306 built shadow;
+        # AFFECT_SOURCE_AROUSAL on since D-1723, J-6742): re-source carried AROUSAL from the
         # global activation organ (arousal.level()) ONLY on human-turn cycles -- F-1841's only content-
         # linked term of level() (the phasic alert()) fires exclusively there and correlates POSITIVELY
         # with felt arousal (r=+0.207); every other cycle (in practice input_type=="internal", 86% of the
@@ -1180,6 +1191,7 @@ class Orchestrator:
                 len(self.state.episodic_scene.dissonance), added,
             )
 
+        from core.task_recall import attempt_recall_without_pass; await attempt_recall_without_pass(self, max_passes, _pss, cycle_short)  # F-7623
         from core.attention_no_pass import attempt_attention_without_pass; attempt_attention_without_pass(self, max_passes)  # J-6033, switch OFF
         # P-0006 DECOUPLED SHADOW JUDGE (J-2808, F-3453, SHADOW-ONLY). The buffer's scene, dissonance list and self-rated
         # coherence were judged by nothing. For a sample of cycles (1 in SAMPLE_EVERY, one judgement in flight) a different-family
@@ -1228,33 +1240,11 @@ class Orchestrator:
         self.state.recurring_subconscious_patterns = (
             [] if THIN_ATTRACTOR else self._load_recurring_patterns())
 
-        # --- Climate symbolic emergence: surface the weather into conscious thought, but only
-        #     when a dimension has crossed its activation threshold. The executive hint shapes
-        #     the decision (lower bar); the symbol surfaces as image in Reflection (higher bar,
-        #     rarer). Below threshold both stay None and the climate works silently. ---
+        # --- Climate symbolic emergence: the executive hint shapes the decision only when a
+        #     dimension has crossed its activation threshold; below it the climate works silently. ---
         if self.state.climate is not None:
-            self.state.climate_hint   = self.state.climate.executive_hint()
-            self.state.climate_symbol = self.state.climate.surfacing_symbol()
+            self.state.climate_hint = self.state.climate.executive_hint()
             self._edge_trigger_shadow_hint()   # D-0363: shadow hint fires on the edge only
-            # Attractor-thinning: suppress re-surfacing the SAME symbol within the cooldown so a
-            # pinned dimension stops jamming "two figures circling" into every cycle.
-            from core.schema import THIN_ATTRACTOR, CLIMATE_SYMBOL_COOLDOWN
-            try:
-                from core.schema import CLIMATE_SYMBOL_COOLDOWN_ON   # D-0358 (D): the cooldown's own switch
-            except ImportError:
-                CLIMATE_SYMBOL_COOLDOWN_ON = False
-            if (THIN_ATTRACTOR or CLIMATE_SYMBOL_COOLDOWN_ON) and self.state.climate_symbol:
-                same = self.state.climate_symbol == self._last_climate_symbol
-                cooling = (time.time() - self._last_climate_symbol_ts) < CLIMATE_SYMBOL_COOLDOWN
-                if same and cooling:
-                    self.state.climate_symbol = None   # still on cooldown — do not re-surface
-                else:
-                    self._last_climate_symbol = self.state.climate_symbol
-                    self._last_climate_symbol_ts = time.time()
-            if self.state.climate_symbol:
-                dim, val = self.state.climate.dominant()
-                logger.info("[climate] symbol surfaced (%s=%.2f): %s",
-                            dim, val, self.state.climate_symbol)
 
         # --- Reflection (hedged best-of-N) → Critic (with one retry) ---
         # WAVE-1 S2 LICENSE (2026-07-02): if the previous cycle's conversational scan found a HELD
@@ -1345,20 +1335,20 @@ class Orchestrator:
             try:
                 # D-0556 / J-3167: on INTERNAL cycles the LLM emotion arousal cleared 0.25 on 98.6% (carried
                 # affect arousal on 99.9%), so the gate selected nothing. Internal cycles now compare the
-                # carried state.affect.arousal to schema.LIGHT_EVENT_INTERNAL_AROUSAL_MIN; human turns keep
+                # carried state.affect.real_arousal() to schema.LIGHT_EVENT_INTERNAL_AROUSAL_MIN; human turns keep
                 # the LLM-emotion > 0.25 reading exactly. See core/light_event_gate.py.
                 from core import schema as _sch_le
                 from core import light_event_gate as _leg
                 _le_min = getattr(_sch_le, "LIGHT_EVENT_INTERNAL_AROUSAL_MIN", None)
                 _le_type = getattr(self.state, "input_type", "human")
                 if _le_type == "internal" and _le_min is not None:
-                    _arousal = (self.state.affect.arousal if getattr(self.state, "affect", None) else 0.0) or 0.0
+                    _arousal = (self.state.affect.real_arousal() if getattr(self.state, "affect", None) else 0.0) or 0.0  # D-1723
                 else:
                     _arousal = (self.state.emotion.arousal if self.state.emotion else 0.0) or 0.0
                 _is_complex = _leg.is_complex(_arousal, self.state.raw_input, _le_type, _le_min)
                 if _le_type == "internal":
-                    logger.info("[light] gate internal arousal=%.3f min=%s pass=%s",
-                                _arousal, _le_min, _is_complex)
+                    logger.info("[light] gate internal arousal=%.3f min=%s pass=%s leg=%s",
+                                _arousal, _le_min, _is_complex, _leg.passing_leg(_arousal, self.state.raw_input, _le_type, _le_min))
                 if _is_complex:
                     memory_store.store_light_event(
                         cycle_id           = self.state.cycle_id,
@@ -1579,6 +1569,7 @@ class Orchestrator:
         # --- Voice ---
         _pss.note(critic_retried=_critic_retried,
                   introspective_passes=int(getattr(self.state, "introspective_passes", 0) or 0))
+        from core import hot_lane_hold as _hlv; _hlv.voice_start()   # J-6674: held background calls may start
         async with _pss.stage("voice"):
             await self.nodes["voice"].run(self.state)
 
@@ -1646,6 +1637,7 @@ class Orchestrator:
                                         self.state.cycle_id or "", note=_constraint["check"])
                         logger.info("[constraint] after retry: %s",
                                     "SATISFIED" if _constraint["satisfied_final"] else "still unmet")
+                    from core.task_constraint_verdict import attempt_strict_verdict; attempt_strict_verdict(self.state.cycle_id, _c, _constraint, output, self.state.raw_input)  # J-6576, log only
             except Exception as exc:
                 logger.debug("[constraint] effector failed open (non-fatal): %s", exc)
 
@@ -2079,6 +2071,9 @@ class Orchestrator:
                     query_text    = query_text,
                     bias_vec      = bias_vec,
                     bias_weight   = beta,
+                    input_type    = self.state.input_type or "",   # J-6487: probe-log label only
+                    query_source  = "turn",
+                    sim_slots     = recall_variant.for_turn(self.state.input_type),   # J-6799, flag default OFF
                 )
             self.state.memory_fragments = fragments
             self._deep_recall_balance(fragments)   # bring the OLD detail behind the central gist into recall
@@ -2339,6 +2334,8 @@ class Orchestrator:
                 semantic_keys = [],
                 time_bias     = "all",
                 query_text    = query,
+                input_type    = self.state.input_type or "",   # J-6487: probe-log label only
+                query_source  = "epistemic",
             )
             new = [f for f in found if f.fragment_id not in existing]
             self.state.memory_fragments = self.state.memory_fragments + new
@@ -2355,8 +2352,9 @@ class Orchestrator:
         How many Recall→Buffer passes this cycle is allowed.
 
         Primary source: the AttentionVector's max_rebind, set by the cognitive mode classifier.
-        Task mode sets max_rebind=0 (skip Recall+Buffer entirely — Du does not re-examine his
-        personal history to answer a drink-pairing question). Existential mode sets 3 (maximum).
+        Task mode sets max_rebind=0 (no Recall+Buffer loop: Du does not re-examine his personal history
+        to answer a drink-pairing question; core/task_recall still runs Recall once on human cycles so the
+        Executive does not get the memories raw). Existential mode sets 3 (maximum).
 
         Fallback (internal/timer cycles or when no vector computed): scales with climate
         world_model_strain so a worldview under strain keeps thinking longer.
@@ -2433,6 +2431,8 @@ class Orchestrator:
                     query_text    = q,
                     bias_vec      = bias_vec,
                     bias_weight   = beta,
+                    input_type    = self.state.input_type or "",   # J-6487: probe-log label only
+                    query_source  = "introspect",
                 )
             except Exception as exc:
                 logger.debug("[introspection] retrieval failed (non-fatal): %s", exc)
@@ -2727,6 +2727,10 @@ class Orchestrator:
         try:
             from core import attention_schema_loop as _astl
             _astl.control(self.state.attention_vector)
+        except Exception:
+            pass
+        try:   # J-6606: keep a copy of this vector so the next idle thought can be laid beside it (record only)
+            from nodes.idle_thought.after_thought_attention_record import note_vector as _note_av; _note_av(self.state.attention_vector, self.state.cycle_id)
         except Exception:
             pass
 
@@ -3353,8 +3357,12 @@ class Orchestrator:
         most pressing one. Skipped if a cycle is already active (single-flight guard) — the
         engine has already discharged, and pressure will rebuild.
         """
-        if self._cycle_active:
-            logger.debug("[ignition] deferred — a cycle is active (dim=%s)", dominant_dim)
+        # J-6491 / F-7717: the gate is held across the Curiosity call (it reads and writes my shared state), so a human
+        # turn that arrives meanwhile waits in line instead of starting a cycle beside it (core/cycle_serialise.py).
+        from core import cycle_serialise as _cs
+        _ign = _cs.hold_for_ignition(self)
+        if _ign is None:
+            logger.debug("[ignition] deferred — a cycle is active or a human turn is waiting (dim=%s)", dominant_dim)
             try:   # J-2667: leave a trace (trigger="deferred", discharged reservoir value); observe-only
                 self.climate.log_deferred(dominant_dim)
             except Exception:
@@ -3362,7 +3370,19 @@ class Orchestrator:
             return
         try:
             if "curiosity" in self.nodes:
-                ok = await self.nodes["curiosity"].run(self.state)
+                try:
+                    ok = await self.nodes["curiosity"].run(self.state)
+                finally:
+                    # Asked again after the call. No await may sit between here and run_cycle below.
+                    _free = _cs.release_after_ignition(self, _ign)
+                if not _free:
+                    logger.info("[ignition] deferred — a human turn arrived during the Curiosity call (dim=%s)",
+                                dominant_dim)
+                    try:
+                        self.climate.log_deferred(dominant_dim)
+                    except Exception:
+                        pass
+                    return
                 if ok and self.state.background_curiosities:
                     # Filter schema-artifact placeholder strings — the quantized model
                     # occasionally outputs the JSON example keys literally (e.g. "q1", "q2")
@@ -3425,6 +3445,8 @@ class Orchestrator:
             raise
         except Exception as exc:
             logger.error("[ignition] autonomous thought failed: %s", exc)
+        finally:
+            _cs.leave(_ign)   # J-6491: no-op when already given back; never leaves the gate shut
 
     def start_background(self) -> None:
         """Launch background node loops as asyncio Tasks."""
@@ -3550,13 +3572,11 @@ class Orchestrator:
         self._background_tasks.append(
             asyncio.create_task(self.competence.run_stability_loop(self.state))
         )
-        # Phase C0, Path 1 (2026-09-25, J-1343): contradiction-triggered Tier-3 external-witness
-        # probe — background idle-gated loop draining self._tier3_queue (same shape as the stability
-        # engine above). Observe-only: feeds no behaviour, only data/accuracy_observations.jsonl
-        # (source="tier3_model"). Path 1 only (contradiction-triggered); Path 2 (proactive sampling)
-        # stays unbuilt, gated on the 3070 VRAM headroom question — see docs/plans/epistemics_phase_c.md.
+        # Tier-3 witness sample (J-6774, D-1732; docs/reviews/epistemics_path2_design_2026-12-28.md): an outside
+        # model checks a few of my answers. Observer log only; switch `witness_sample`.
+        from core import witness_sample
         self._background_tasks.append(
-            asyncio.create_task(self.competence.run_tier3_probe_loop(self.state))
+            asyncio.create_task(witness_sample.run_loop(self.state))
         )
         if "monologue" in self.nodes:
             # Give the monologue its nightly sleep callback so it can dream + recover

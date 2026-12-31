@@ -5,8 +5,9 @@ Status: phases 1 and 2 BUILT 2026-12-11 (J-5944), not yet run live (Du down). Ru
 ```plan-state
 stage: built
 phase: phases 1 and 2 built 2026-12-11, not yet run live; phase 3 not built
-verified: 2026-12-13
-next: restart Du so the written_by table fills, then read it
+verified: 2026-12-29
+evidence_read: 2026-12-26
+next: J-6640 renames the 1,601 blob-path model names (lab); J-6641 checks whether assessment_events can fire and which writers written_by misses; phases 3 read paths, 4, 5 not built (F-7904)
 ```
 
 
@@ -119,7 +120,10 @@ model's own idea. A reworded copy has no writer.
 4. DuX1 carry-over (section 4). Not built.
 5. Cover the remaining senders and stores (section 2). Not built.
 
-## Current State — verified 2026-12-13
+## Current State — verified 2026-12-29
+- **2026-12-29** (F-8047): J-6758: each essay chapter's writer is taken when the chapter is written, kept in the chapter state and put on its row at store() (branch jobrun/J-6758, merge pending; test with fake model OK, not run live). The contents-list row is assembled by code and stays unnamed. Old rows not backfilled. Switches essay_chapters and source_record are already on in data/flow_switches.json.
+
+- **2026-12-28** (F-8046): J-6641: assessment_events can fire but had nothing to record since 12-13 (0 retractions, 0 teacher challenges; F-8046). written_by gaps in action and lived rows are code or human words; the real gap is essay chapters (F-8047, successor job queued for it).
 - **2026-12-13** (F-7117): J-6117: assessment_events switched on (record only); undo: python scripts/flow_switch.py off assessment_events.
 
 - **2026-12-12** (F-7091): J-6084: phase 3 built record-only on branch jobrun/w7-memory-builds (switch assessment_events off, flip J-6117); emitters are fragment retraction and answered teacher challenge.

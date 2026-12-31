@@ -19,14 +19,16 @@ records) · F-5294 (the dandelion hypothesis is unreachable from memory) · F-52
 
 ```plan-state
 stage: designed
-phase: Rollout as a native filetype ruled 12-11 (D-1468, D-1470, D-1471; link record D-1472 by Claude): native file is the truth, text a guaranteed view, Python first, name stays DuX1. Section 11 designed, nothing built. Prototype lab side built (192 + 118 tests pass 12-07). Nothing in Du reads or writes it yet.
-verified: 2026-12-15
-next: S0 the specification (J-5945), then S1 lab reader/writer and S2 benchmark; J-5946 (live write door) on hold until S2 passes. D-1473 open for the founder. Prototype lab jobs J-5711, J-5219, J-5406, J-4742 still open.
+phase: Native filetype ruled 12-11 (D-1468, D-1470, D-1471, D-1472); spec (J-5945), lab reader/writer (J-5950), benchmark passed (J-5951) and live write door core/dux1n_door.py (J-5946, default-off switch) built. Du reads nothing yet.
+verified: 2026-12-24
+next: S4: J-6072 wires the night pair reading to dux1n_door.submit, record-only; J-5986 turns the dux1n_door switch on after the S4 go. D-1473 ruled (own models readings are his thought, J-5953).
 history: docs/plan_history/jsondu.md
 cluster: 0
 ```
 
-## Current State — verified 2026-12-15
+## Current State — verified 2026-12-24
+- 12-28 F-8063: [[project_boxes]] needs S5 early.
+- **2026-12-24** (F-7679): J-4742 closed from dated snapshots (Du down): fragments and edges lose no rows; only hundreds of fragment rows change per interval lately. Sec 6c's memory_pool_changes.seq change feed does not work: ~90k no-op rows per init, log pruned to 10k, blind to importance. Use a full read or content_hash comparison (docs/lab/dux1_source_change_rate_2026-12-02.md addendum).
 
 - **2026-12-15** (F-7289): J-6227: D-1550 (B) built, commit 2121a78b on jobrun/J-6227, awaiting the run's merge step: the SAME_IN exact key ignores punctuation; neardup write step refuses (no near-duplicate claims). Lab only; no stored volume rebuilt, the 12-02 MAY_BE_SAME lab claims are left as they were.
 - **2026-12-15** (F-7277): J-6214 (D-1532): DuX1 proposed sources updated. 10 gate judges are now own, the other panel, left lane and commitment judges stay lab with the reason on each row (field d1532); no input carries unperceived simulated-world truth (F-7277). Commits de3e7035, 35ddaeaf. Still a proposal file: no SOURCE/1 is written. For the founder: (1) observer-only, switched-off and shadow judges were kept hidden by Claude's reading of "part of him"; (2) D-1532's defeater may already apply, since a follow-line judge verdict reaches him as the plain line "What you found did not settle it." (own_why flip, J-6046, would stop it); (3) a flow-switch change moves a judge between own and lab, so re-check before declaring sources.

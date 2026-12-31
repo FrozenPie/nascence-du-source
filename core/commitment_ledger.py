@@ -488,6 +488,16 @@ def _deeds_since_held(c: dict, enactments: list[dict]) -> list[dict]:
     return [e for e in enactments if e.get("ts") is None or e["ts"] >= held]
 
 
+def _composed_offered(c: dict, origin: str) -> bool:
+    """J-6802: composed text is offered only to a stand whose own words name that writing (core/achieved_composed.py)."""
+    try:
+        from core import achieved_composed
+        return achieved_composed.offered(str(c.get("statement", "") or ""), origin)
+    except Exception as exc:
+        logger.warning("[commitment] composed-deed gate failed (offering as before): %s", exc)
+        return True
+
+
 def _achieved_by(c: dict, enactments: list[dict]) -> str | None:
     """Deterministic: has a recent DEED fulfilled this held commitment? Returns the evidence line or None.
     J-2160: a done_when written at formation (side store) adds its words to the match -- achieved-against-done_when."""
@@ -500,6 +510,8 @@ def _achieved_by(c: dict, enactments: list[dict]) -> str | None:
         if m in cwords:
             want_origins |= set(origins)
     for e in _deeds_since_held(c, enactments):
+        if not _composed_offered(c, e["origin"]):
+            continue
         ewords = _ow(e["content"] or "") if OVERLAP_CONTENT_WORDS_ONLY else {w for w in (e["content"] or "").lower().split() if len(w) > 3}
         overlap = cwords & ewords
         if _overlap_proposes(e["origin"], want_origins, overlap):
@@ -524,6 +536,8 @@ def _achieved_detail(c: dict, enactments: list[dict]) -> dict:
             if m in cwords:
                 want |= set(origins)
         for e in _deeds_since_held(c, enactments):
+            if not _composed_offered(c, e["origin"]):
+                continue
             ewords = _ow(e["content"] or "") if OVERLAP_CONTENT_WORDS_ONLY else {w for w in (e["content"] or "").lower().split() if len(w) > 3}
             ov = cwords & ewords
             if _overlap_proposes(e["origin"], want, ov):
@@ -1023,6 +1037,10 @@ async def _second_look(c: dict, cycle_id: str) -> None:
             row["error"] = "unparsed" if data else "no_reply"
             if data:
                 row["raw"] = data   # J-6303: the whole reply, so an unparsed row can be read later (log only)
+            if v in ("deed", "practice", "value"):
+                # J-6391 / F-7555: the KIND landed in the verdict field. Log only; second_look and kind stay empty
+                # because core/goals._second_looks and _stand_kind read them.
+                row["would_verdict"], row["would_kind"] = "stand", v
     except Exception as exc:
         row["error"] = type(exc).__name__
         # J-4193: the 13% "ValueError" rows were all 90 s lane timeouts wrapped by call_node_json ("all servers

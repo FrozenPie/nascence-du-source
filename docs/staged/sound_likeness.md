@@ -2,6 +2,14 @@
 
 Status: STAGED, draft 2026-12-18. Nothing built. Asked for by Travis in chat the same day.
 
+```plan-state
+stage: designed
+phase: draft; nothing built; Phase 0 model ear failed its bar (12B, CLAP)
+verified: unknown
+next: Paused: needs a judge that can hear before Phase 1; bars and new unknown sounds are open for Travis
+```
+
+
 ## What already exists (searched first)
 
 - `core/soundscape.py`: 95 sounds with six-number signatures; `neighbours()` and `distance()` already compute likeness. Nothing shows it to Du.

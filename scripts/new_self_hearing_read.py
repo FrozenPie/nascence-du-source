@@ -77,7 +77,7 @@ def main() -> None:
                   f"{j.get('model')} integrated={j.get('integrated')} conf={j.get('confidence')}: {j.get('reason')}"))
 
     try:
-        p = json.loads((Path(a.data) / "provisional_axiom.json").read_text(encoding="utf-8"))
+        p = json.loads((Path(a.data) / "identity" / "provisional_axiom.json").read_text(encoding="utf-8"))
         print(f"\nOPEN NOW: {p.get('theme')} since {when(p.get('started_ts', 0))}")
     except (FileNotFoundError, ValueError):
         pass

@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import core                                          # before lab_env
 from core import climate_engine as ce, ignition_promotion as ip
+ip.PROMOTION_LIVE = False      # the flag-off cases set it themselves; it ships True since D-1619
 assert str(Path(core.__file__).resolve()).startswith(str(ROOT)), core.__file__
 sys.path.append(r"C:\Users\USER\.claude\skills\job-queue")
 import lab_env

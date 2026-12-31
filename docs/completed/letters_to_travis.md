@@ -11,10 +11,9 @@
 ```plan-state
 stage: shipped
 phase: J-2348 live since 2026-10-16; letters reach the prompts whole (J-4961); defeater (i) read and ruled no change (F-6598, D-1309); defeater (ii) J-2355 pending, 1 HUD view row
-verified: 2026-12-09
+verified: 2026-12-28
 gate: J-2355 30-day view count (540 of 720 live hours on 12-08)
 next: Closed 2026-12-08 (founder). Check jobs still open: J-2355.
-open_decisions: D-1430
 cluster: 3
 ```
 
@@ -61,6 +60,7 @@ The full pending set blows the Executive prompt budget (measure after the first 
 more than 5 pending), **or** the HUD view is never opened by Travis in 30 days.
 
 ## Current State
+- **2026-12-28**: J-6737 (D-1693 B+C) built on branch jobrun/J-6737 (c9cc347c): new letters print whole in Du's console, du_pulse and session-resume show unread letters, read state follows a typed console line or a digest --mark (data/letters_shown.jsonl); no flag; takes effect after merge and Du's next start. Unproven live.
 
 - **2026-12-09** (F-6854): J-4992: friend letters stopped 11-04 (8 threads owed, unnamed wishes unserved, wide latch shadow); Travis letters unaffected; D-1430 opened
 - **2026-12-08** (F-6598): J-2354 read done (F-6598): defeater (i) fired once, 2026-11-16, 24 letters overflowed the then 8192-token Executive window and about 8 were cut whole; today's 24576 window with no cutting holds. D-1309 (claude): no cap.

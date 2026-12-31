@@ -67,6 +67,9 @@ def keep(message: str, cycle_id: str = "", now: float | None = None) -> bool:
         text = str(message or "").strip()
         if not text or not _on("challenge_keep"):
             return False
+        from core.heard import other_speaker
+        if other_speaker(text):     # J-6539: heard aloud from someone else; never kept under Travis's name
+            return False
         from core.farewell_echo import is_farewell
         if is_farewell(text) or any(r.get("message") == text for r in _rows(_STORE)):
             return False

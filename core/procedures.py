@@ -305,14 +305,68 @@ _ROLL_FAILED = (
     "which way it has moved since morning you cannot make out", "Whether it is climbing or falling you cannot tell",
     "the knife skids on the wet trunk", "the chip will not come away clean",
 )
+# J-6538 (F-7773, D-1647): plain sentences the general precond words below do not reach. In each the world's state
+# refused (a thing is dry, wet, absent, out of season, in the dark, or out of sight), not my hands. Literal fragments of
+# the hands' own sentences, per module; "{}" stands where the sentence has an f-string placeholder.
+# scripts/_test_j2578_refusal_kind_shadow.py reads the sentences out of the source and fails if one is reworded.
+# TAG ONLY: unknown and precond take the same branch in observe_hand (neither docks, D-0804), so no rung, failure
+# count or defeater moves; only the kind written on the evidence row and the shadow row changes. This row sits after
+# both skill rows, so skill still wins. The carrier note (kind "object") is not here: it stays in the table that only
+# instruments read (D-1647), which no live code imports.
+_PRECOND_SAID = {
+    "garden": (
+        "a trickle, then nothing. The barrel is dry",
+        "The bed is waterlogged; digging now would only make a puddled mess of it",
+        "but this is not their season; you fold the packet",
+    ),
+    "study_life": (
+        "The lamp is dry; it wants oil before it will burn",
+        "The lantern is dry",
+        "And the lantern is dry besides",
+        "You have not brought the pail",
+    ),
+    "fieldcraft": (
+        "There is nothing in the grate to bank",
+        "You would need the water pail, filled, or a scoop of sand; you have neither to hand",
+    ),
+    "wood_life": (
+        "There is nothing here to saw",
+        "There are no dry logs to split",
+    ),
+    "shore_life": (
+        "Not in the dark",
+    ),
+    "sensorium": (
+        "You cannot see the {} from ",
+    ),
+    # J-6599 (D-1654, travis): the cat's handling-budget refusal (core/cat.py _refuses_hand: a fifth tend inside one
+    # real hour). Her state refused, not my approach, so it is a precond and no rung is docked. Tag only, as above.
+    "cat": (
+        "slides out from under your hand and is away, tail lashing; she will not be handled",
+        "slides out from under your hand, tail lashing, and is somewhere you cannot see; she will not be handled",
+        "she pulls free and stalks off to be somewhere your hands are not",
+        # J-6609 (F-7853): the indoor "slips" variant of the same refusal (the skill row below excepts exactly this
+        # sentence) and the sleeping-cat sentence. Both are her state refusing.
+        "she slips out from under your hand and out of sight",
+        "is deep asleep and does not stir; whatever you meant for her waits",
+    ),
+}
+
+
+def _said_rx(fragment: str) -> str:
+    """A said fragment as a pattern: literal text, with each "{}" standing for whatever the hand put there."""
+    return r".+?".join(re.escape(part) for part in fragment.split("{}"))
+
+
 REFUSAL_KINDS = [
     ("already", re.compile(r"\balready\b", re.I)),
-    ("skill", re.compile(r"\b(slips|fumble|will not draw|won't draw|fails|snaps|comes apart|miss(?:es)?|"
+    ("skill", re.compile(r"\b(slips(?! out from under your hand and out of sight)|fumble|will not draw|won't draw|fails|snaps|comes apart|miss(?:es)?|"
                          r"splits|crooked|too short|collapses|won't hold|will not hold)\b", re.I)),
     ("skill", re.compile("|".join(re.escape(f) for f in _ROLL_FAILED), re.I)),
     ("precond", re.compile(r"\b(no \w+ to hand|is not here|isn't here|not here|nothing to|nothing for|"
                            r"wants clearing|choked|too dark|empty|none left|out of|no \w+ (?:left|here)|"
-                           r"there is no|you have no|cannot reach|is gone|isn't there)\b", re.I)),
+                           r"there is no|you have no|cannot reach|is gone|isn't there|a trickle, then nothing)\b", re.I)),
+    ("precond", re.compile("|".join(_said_rx(f) for v in _PRECOND_SAID.values() for f in v), re.I)),
 ]
 
 

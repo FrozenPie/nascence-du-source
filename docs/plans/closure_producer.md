@@ -6,8 +6,7 @@
 ```plan-state
 stage: live
 verified: 2026-12-16
-next: D-1562 (kill criterion, Travis); J-5284 founder hand-grade; switch closing_words_recall (J-5738, built, off) waits on Travis to flip
-open_decisions: D-1562
+next: D-1562 ruled: kill clock restarted, re-read after 30 Du-up days with the D-1527 encyclopedia route live. J-5284 graded by Claude (F-7581); closing_words_recall (J-5738) is switched on in data/flow_switches.json.
 ```
 
 ## Why this exists

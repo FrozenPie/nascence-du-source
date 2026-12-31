@@ -87,7 +87,7 @@ def test_text_change_reembeds_only_that_entry(tmp_path):
 
 def test_arrival_cap_offset_and_no_double_processing(tmp_path, monkeypatch):
     monkeypatch.setattr(na, "ARRIVALS_PER_NIGHT", 2)
-    ft = _setup(tmp_path, [{"id": "a", "q": "river", "status": "open"}], [(f"e{i}", "river") for i in range(5)])
+    ft = _setup(tmp_path, [{"id": "a", "q": "old river", "status": "open"}], [(f"e{i}", "river") for i in range(5)])
     r1 = _run(tmp_path, ft)
     assert r1["arrivals_processed"] == 2 and r1["arrivals_left_pending"] == 3
     r2 = _run(tmp_path, ft)
@@ -100,7 +100,7 @@ def test_links_recorded_all_but_surfaced_n_with_rest_and_once_per_night(tmp_path
     monkeypatch.setattr(na, "N_MORNING", 1)
     monkeypatch.setattr(na, "REST_NIGHTS", 2)
     hyps = [{"id": "hi", "q": "river stone", "status": "open"}, {"id": "lo", "q": "river stone salt", "status": "open"}]
-    ft = _setup(tmp_path, hyps, [("e1", "river stone"), ("e2", "river stone")])
+    ft = _setup(tmp_path, hyps, [("e1", "stone by the river"), ("e2", "stone by the river")])
     r1 = _run(tmp_path, ft)
     assert r1["links_recorded"] == 4 and [s["hyp_id"] for s in r1["selected"]] == ["hi"]    # one hypothesis once, two arrivals
     r2 = _run(tmp_path, ft)                                            # hi rests; lo's older link still competes and is reached
@@ -113,8 +113,8 @@ def test_links_recorded_all_but_surfaced_n_with_rest_and_once_per_night(tmp_path
 
 def test_late_embedded_hypothesis_meets_earlier_arrivals(tmp_path, monkeypatch):
     monkeypatch.setattr(na, "FADED_EMBED_SLICE", 1)
-    hyps = [{"id": "o", "q": "star", "status": "open"}, {"id": "f1", "q": "river", "status": "faded"},
-            {"id": "f2", "q": "river stone", "status": "faded"}]
+    hyps = [{"id": "o", "q": "star", "status": "open"}, {"id": "f1", "q": "old river", "status": "faded"},
+            {"id": "f2", "q": "stone old river", "status": "faded"}]
     ft = _setup(tmp_path, hyps, [("e1", "river")])
     r1 = _run(tmp_path, ft)
     assert r1["hyps_compared"] == 2 and r1["links_recorded"] == 1          # f1 (embedded first) met e1; f2 has no vector yet
@@ -123,6 +123,54 @@ def test_late_embedded_hypothesis_meets_earlier_arrivals(tmp_path, monkeypatch):
     assert "f2" in (tmp_path / "arrival_links.jsonl").read_text()
     monkeypatch.setattr(na, "PENDING_KEEP_NIGHTS", 0)
     assert na._load_recent({"aidx": tmp_path / "arrivals_recent_index.json", "arec": tmp_path / "arrivals_recent.npy"}, 5)[0] == []
+
+
+def test_self_matches_are_neither_recorded_nor_selected(tmp_path):
+    read = 1000.0
+    hyps = [{"id": "verbatim", "q": "Is the river a stone?", "status": "open"},
+            {"id": "variant", "q": "why river", "status": "open", "variants": [{"q": "a  river of STONE.", "ts": 5.0}]},
+            {"id": "same_session", "q": "stone against river", "status": "open", "asked_by": {"fragment_id": "f-near"}},
+            {"id": "born_in", "q": "river versus stone", "status": "open", "born": read + 50},
+            {"id": "other_session", "q": "river then stone", "status": "open", "born": read + 900,
+             "asked_by": {"fragment_id": "f-far"}}]
+    text = "a river of stone. My study note: is the\nriver a   stone?"
+    ft = _setup(tmp_path, hyps, [("e1", text)])
+
+    def sittings(aids, frags):
+        all_ = {"e1": {"book": "b", "read": read, "end": read + 200, "text": ""},
+                "near": {"book": "b", "read": read + 1, "end": read + 180},
+                "far": {"book": "b", "read": read + 730, "end": read + 900}}
+        return all_, {"f-near": "near", "f-far": "far"}
+
+    row = _run(tmp_path, ft, fetch_sittings=sittings, now=read + 1000)
+    assert row["pairs_above_floor"] == 5 and row["links_recorded"] == 1 and row["self_dropped"] == 4
+    assert row["self_dropped_by"] == {"verbatim": 2, "origin_sitting": 1, "born_in_sitting": 1}
+    assert [s["hyp_id"] for s in row["selected"]] == ["other_session"] and "self_check_error" not in row
+
+
+def test_self_links_recorded_earlier_are_not_selected(tmp_path):
+    ft = _setup(tmp_path, [{"id": "a", "q": "river", "status": "open"}], [])
+    (tmp_path / "arrival_links.jsonl").write_text(json.dumps({"n": 1, "a": "old", "l": "a:9000"}) + "\n", encoding="utf-8")
+    (tmp_path / "night_arrivals_state.json").write_text(json.dumps({"night_n": 1, "link_offsets": {"1": 0}}), encoding="utf-8")
+    row = _run(tmp_path, lambda r: "the river" if r["arrival_id"] == "old" else ft(r))
+    assert row["self_dropped_at_selection"] == 1 and row["selected"] == []
+
+
+def test_store_lookup_on_a_temp_db(tmp_path, monkeypatch):
+    import sqlite3
+    from core.memory import store
+    db = sqlite3.connect(tmp_path / "m.db")
+    db.execute("create table memory_fragments (fragment_id text, encounter_id text, source_type text, source_id text, "
+               "timestamp real, content text)")
+    db.executemany("insert into memory_fragments values (?,?,?,?,?,?)",
+                   [("p", "e1", "book", "b", 10.0, "[From 'T'] one"), ("n", "e1", "study_note", "s", 20.0, "two"),
+                    ("q", "e2", "book", "b", 11.0, "three"), ("x", "e3", "book", "b", 12.0, "four")])
+    db.commit()
+    db.close()
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "m.db")
+    sittings, frag_enc = na.fetch_sittings_from_store(["e1"], ["q"])
+    assert frag_enc == {"q": "e2"} and set(sittings) == {"e1", "e2"}
+    assert sittings["e1"] == {"book": "b", "read": 10.0, "end": 20.0, "text": "one two"}
 
 
 def test_missing_text_and_never_raises(tmp_path):

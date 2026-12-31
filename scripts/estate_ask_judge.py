@@ -286,8 +286,8 @@ async def judge_replies(db: Path, out: Path, limit: int | None, since: float | N
         # input_type is not on the fragment: use the internal keyword set when the question reads as Du's own
         # (渡 / first person) and the human set otherwise -- both sets are tried, the stricter first.
         sq = iea.is_self_question(question, "internal") if not keyword_only else (
-            {"reason": "keyword", "hit": iea._kw_hit(question, iea.SELF_KEYWORDS_INTERNAL), "score": 1.0}
-            if iea._kw_hit(question, iea.SELF_KEYWORDS_INTERNAL) else None)
+            {"reason": "keyword", "hit": iea._internal_kw(question), "score": 1.0}
+            if iea._internal_kw(question) else None)
         itype = "internal"
         if not sq:
             sq = iea.is_self_question(question, "human") if not keyword_only else (

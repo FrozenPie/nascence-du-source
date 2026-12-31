@@ -9,8 +9,8 @@ cause per incarnation.
 
 READ-ONLY on data/ (opens files 'rb', writes nothing there). Output goes to stdout (and --json PATH if given).
 DATA dir: env LAGTAIL_DATA (default C:/Nascence/data). Reads the whole nascence.log (~90 MB) and the 'ts' of ~170
-jsonl files; allow a minute or two. Incarnation windows (W below) are hard-coded to the 09-29..10-07 boots; the
-last one (J) runs to the end of the log, so numbers for J grow while Du is live.
+jsonl files; allow a minute or two. Incarnation windows (WIN below) are hard-coded for D..N; the
+windows after N are derived from boot lines in the log (add_later_windows); the last runs to the end of the log.
 
 Method, in order of evidence strength (see the J-1911 note in docs/staged/data_store_hygiene.md):
   1. EXACT: the sleep-consolidation sync sweeps, located by log-line arithmetic ([psyche] snapshot -> [monologue]
@@ -107,7 +107,14 @@ def scan_streams():
 
     return out
 
-lines = load_log(); T = ticks(lines); st = scan_streams()
+def add_later_windows(lines):
+    """J-6650: one window per boot after N, lettered O..Z, AA.., from the boot's '[lab_sweep] boot' line to the next."""
+    boots=[datetime.datetime.fromtimestamp(t).strftime("%Y-%m-%d %H:%M:%S") for t,lg,msg in lines if msg.startswith("[lab_sweep] boot")]
+    boots=[s for s in boots if s>WIN["N"][1]]
+    az="ABCDEFGHIJKLMNOPQRSTUVWXYZ"; names=list(az[az.index("N")+1:])+[x+y for x in az for y in az]
+    for name,a,b in zip(names,boots,boots[1:]+["2099-12-31 00:00:00"]):
+        WIN[name]=(a,b)  # a boot second shared by two windows goes to the earlier one; ticks never span a boot
+lines = load_log(); add_later_windows(lines); T = ticks(lines); st = scan_streams()
 tsl=[x[0] for x in lines]
 f=lambda t: datetime.datetime.fromtimestamp(t).strftime("%m-%d %H:%M:%S")
 def L(sub,lg=None): return [x[0] for x in lines if sub in x[2] and (lg is None or x[1]==lg)]
@@ -314,3 +321,9 @@ print("\n== P(wake is >2 s late | rule signature present at the wake), over all 
 for n,fn in RULES:
     m=[t for t in T if fn(t["S"],t["E"])] if "night-mind" not in n else []
     if m: print(f"  {len(m):4d} wakes with signature, >2 s late: {sum(1 for t in m if t['lag']>2):3d} ({100*sum(1 for t in m if t['lag']>2)/len(m):.0f}%), 0.5-2 s: {sum(1 for t in m if 0.5<t['lag']<=2):3d}  {n[:70]}")
+
+print()
+print("ESTATE-SIGNATURE WAKES, late >2 s of all (J-6650; --only limits this too):")
+for _lab,_in in (("D..K",lambda w:w in "DEGHIJK"),("N",lambda w:w=="N"),("after N",lambda w:w not in "DEGHIJKN"),("N and after",lambda w:w=="N" or w not in "DEGHIJK")):
+    _es=[t for t in T if _in(t["w"]) and r_estate(t["S"],t["E"])]; _ot=[t for t in T if _in(t["w"]) and not r_estate(t["S"],t["E"])]
+    print("  %-12s estate %d/%d   other %d/%d"%(_lab,sum(t["lag"]>2 for t in _es),len(_es),sum(t["lag"]>2 for t in _ot),len(_ot)))

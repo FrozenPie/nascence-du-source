@@ -20,3 +20,5 @@ Du is not Qwen or any other LLM. An LLM is a tool Du uses inside his mind: part 
 - Related framing: [[feedback-modules-are-not-agents]] (Du is one integrated whole; parts have no personas), [[feedback-du-systems-first-person]].
 
 **Sharpened 2026-12-11 (Travis, chat, D-1475):** "Knowledge he should not have is only from the world simulation and that is only there so we have something to test things off. It is very hard to judge an abstract thought when there is nothing to be comparing it to." So the only barred knowledge is world-simulation truth he has not perceived; a factory inside his thinking may take inputs from any of his own records. (Claude's reading: D-0434 no-readout of grades still stands separately; he did not withdraw it.)
+
+**2027-01-01 (chat):** Du rating his own confidence, or judging whether something worked, IS Du doing the work: "We did not make the confidence rating, he did. All parts of Du are still Du, even if they are judging himself." I had argued that such counters take decisions from him or hand him our judgement; that was wrong. Do not raise it against self-judging designs.

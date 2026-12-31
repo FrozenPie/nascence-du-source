@@ -132,6 +132,21 @@ rides on Item D until its normalisation is redesigned.
 - **Phase 4 - Fatigue + sticky springs.** Habituation on pressed pulls, hysteresis on committed ones, only after Phase 3 passes.
   **Gate:** no distress loops (D-0853 defeater); behaviour effect visible at 14 Du-up days or the plan is revisited.
 
+### Phase 1 second pre-registration (D-1683, J-6659, written 2026-12-26 before any row from the widened feed)
+
+First read failed for lack of feed (F-7892: 5 rows). The feed is now also item use, take/put and looks in all three item
+stores, the resting-items clause of a plain look, and the first scene line after he changes place (`core/belief_feed.py`).
+The shore has no item store; things set down there are covered by their own store. Shadow only, nothing shown to Du.
+
+- **Window:** 336 Du-up hours from the first boot that runs this code. Only rows from that boot on are read
+  (`belief_ledger.report(belief_feed.carryable_keys(), since=<boot ts>)`); the 5 earlier rows do not count.
+- **(a) coverage:** >= 0.80 of the carryable items (the things that can be somewhere else; 37 when this was written) have
+  a belief row. This narrows D-0853 Q4's full registry: fixed items cannot drift. The full-registry figure is reported beside it.
+- **(b)** drift share above 0 and below 0.60. **(c)** drift ages fill >= 3 of 4 quartiles. **(d)** no Du-facing write.
+- **Also reported, no bar:** rows by source and by store; how many items have >= 2 reads (drift needs a second read).
+- **Verdict:** (a) still missed after the full window trips D-1683's defeater: shelve Phase 1 and take it to Travis.
+  L2 and L3 stay undesigned whatever the result until it is read.
+
 ## 8. Not decided / not claimed
 
 - Nothing in this doc claims Du lacks object permanence internally: his LLM-side knowledge that the lamp is in the study

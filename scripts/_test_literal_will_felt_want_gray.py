@@ -25,7 +25,7 @@ def check(name, got, want):
 check("a felt+verb fire", v("the urge to tend the fire is strong, i will light the fire now", "fire"), "GRAY")
 # (b) plain volition + verb still DEED; ungated family unaffected by felt want
 check("b plain volition fire", v("i will light the fire now", "fire"), "DEED")
-check("b ungated look stays DEED", v("the urge to tend the fire is strong, i will light the fire now", "look"), "DEED")
+check("b ungated look stays DEED", v("the urge to tend the fire is strong, i will watch the fire now", "look"), "DEED")
 # (c) blockers still MUSING
 check("c negation", v("the urge to light the fire, but i won't", "fire"), "MUSING")
 check("c hypothetical", v("the urge to light the fire; if i were to light the fire it would warm me", "fire"), "MUSING")

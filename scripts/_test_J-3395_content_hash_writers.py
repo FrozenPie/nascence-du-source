@@ -147,15 +147,19 @@ check(stats["minted"] == 1 and stats["evolved"] == 0, f"refinery minted one stan
 ins = rows("SELECT * FROM memory_fragments WHERE origin='standing_insight'")
 check(len(ins) == 1, "one standing_insight row")
 hash_ok(ins[0]["fragment_id"], "refinery INSERT (mint)")
-check(ins[0]["layer"] == "archive" and ins[0]["abstraction_level"] == 2 and abs(ins[0]["importance"] - 0.9) < 1e-9,
+check(ins[0]["layer"] == "archive" and ins[0]["abstraction_level"] == 2 and abs(ins[0]["importance"] - 0.5) < 1e-9 and abs(ins[0]["relevance"] - 0.5) < 1e-9,
       "refinery INSERT other columns unchanged")
 old_ins = ins[0]["content"]
 add_syntheses(2, 2000.0)
+with sqlite3.connect(store.DB_PATH) as _c:   # J-6763: a stored 0.9/0.85 insight comes down when evolved
+    _c.execute("UPDATE memory_fragments SET importance=0.9, relevance=0.85 WHERE origin='standing_insight'")
 stats = asyncio.run(refinery.refine(fake_call_json, ["stub"]))
 check(stats["evolved"] == 1 and stats["minted"] == 0, f"refinery evolved the standing insight {stats}")
 ins2 = rows("SELECT * FROM memory_fragments WHERE origin='standing_insight'")
 check(len(ins2) == 1 and ins2[0]["content"] != old_ins, "standing insight content was rewritten in place")
 hash_ok(ins2[0]["fragment_id"], "refinery UPDATE (evolve)")
+check(abs(ins2[0]["importance"] - 0.5) < 1e-9 and abs(ins2[0]["relevance"] - 0.5) < 1e-9, "evolve writes ordinary importance/relevance")
+check(ins2[0]["content"].endswith("."), "evolved text whole")
 
 # ---- 3. study_note revise in place
 note = {"title": "Tides", "subject": "tides", "understanding": "Tides follow the moon.", "key_facts": ["two a day"],

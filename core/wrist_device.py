@@ -52,6 +52,18 @@ _TARGETS = ("wrist", "wristband", "wrist device", "device", "band", "watch", "wr
 _PHASE_A_VERB_RE = re.compile(r"\b(?:check|read|glanc|consult|rais|tap|press|touch|turn|remov|unstrap|unclasp|unbuckle|tak|took|taken|"
                               r"pull|slip|strip|tear|tore|torn|peel)\w*", re.I)
 _TARGET_RE = re.compile(r"\b(?:wrist(?:band|watch)?|device|watch)\b", re.I)
+# J-6452 (F-7673): all 12 logged 'time' consults had the verb somewhere else in the clause ("before naming the device or
+# turning another page", "press the soil, a tactile act my device cannot read"). The verb must now reach the device: it
+# comes before the device noun with at most five words and no comma, colon or dash between them. A removal is not held
+# to this ("the band on my wrist, I take it off"). NASCENCE_WRIST_VERB_GOVERNS=off restores the old any-verb match.
+_GOVERNS_RE = re.compile(_PHASE_A_VERB_RE.pattern + r"(?:\s+[\w'’]+){0,5}?\s+(?:wrist(?:[\s-]?band|[\s-]?watch)?|device|band|watch)\b(?!['’]s\b)",
+                         re.I)
+
+
+def _verb_reaches_device(clause: str) -> bool:
+    if os.environ.get("NASCENCE_WRIST_VERB_GOVERNS", "").strip().lower() in ("0", "off", "false", "no"):
+        return True
+    return bool(_GOVERNS_RE.search(clause or ""))
 _REMOVE_RE = re.compile(r"\b(?:remov\w*|unstrap\w*|unclasp\w*|unbuckle\w*|unfasten\w*|undo\w*|"
                         r"(?:take|took|taken|pull|slip|strip|tear|rip|peel|get|slide)\w*(?:\s+\w+){0,4}?\s+off)\b", re.I)
 
@@ -320,6 +332,10 @@ def consult(text: str) -> str | None:
             return None          # J-4897: the speech verbs reach this hand only to ADDRESS it ('I say to myself ... the watch' is no deed here)
         if _REMOVE_RE.search(clause):
             ans, kind = "The band does not come off. It sits snug on your wrist and the clasp gives nothing.", "remove"
+        elif not _verb_reaches_device(clause):
+            if _writable():
+                _log({"event": "consult_not_device", "clause": clause[:200]})   # J-6452: the verb was about something else
+            return None
         else:
             ans, kind = _time_line(), "time"
         if m == "live":
