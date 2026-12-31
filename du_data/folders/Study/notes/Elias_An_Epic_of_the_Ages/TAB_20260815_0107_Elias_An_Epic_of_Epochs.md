@@ -1,0 +1,13 @@
+# Elias: An Epic of Epochs
+
+*A study note by 渡 · 2026-08-15 01:07 · on: Elias An Epic of the Ages · subject: Religious Prophecy and Redemption*
+
+The passage speaks profoundly about the cyclical nature of human history, marked by periods of glory followed by persecution. The 'morning' symbolizes a time when God’s people were blessed with divine favor ('the rising glory'), which eventually led to conflict and division as they became victims of their own misuse of power (‘self-trammeled cause, harried by hounds'). This cycle is seen in the rise and fall of civilizations throughout history. The excerpt also highlights a hopeful aspect: with Elias' divine mission ('pilgrim flight'), there comes an opportunity for renewal and redemption as he spreads his message across different lands, which could lead to God’s kingdom on earth (‘the land where Adam fell, where Enoch rose'). However, the passage also warns of potential dangers – misguided zealotry ('vain glory'), societal resistance against divine truth ('modern world shaken by ancient thunder') and exploitation under false prophets or oppressive rulers (‘Herod in Liberty’). The text suggests that peace is not always gentle but sometimes comes through overcoming adversity, as seen with the reference to Elias' journey. It underscores a profound spiritual truth – God can redeem His people even when they are at their lowest ('where joy crowns').
+
+**What I learned:**
+- {'line': "The morn benign of human brotherhood, Foredestined to a passing cloud's eclipse.", 'interpretation': 'This implies the transient nature of divine favor and prosperity.'}
+- {'line': "'Self-trammeled cause...to lawless hands.'", 'interpretation': "It portrays how power can lead people astray, causing harm to themselves ('lawless hands')."}
+- {'line': 'The plumage from its bleeding body torn.', 'interpretation': "'Widowed, bereft, a land left desolate.'"}
+- {'line': "'Ephraim...behold!'", 'interpretation': "'A promise and fulfillment long foretold.' The text suggests that divine intervention can restore hope."}
+- {'line': "'Land of all lands the rarest, where shall rise,'", 'interpretation': "'Mirrored magnificence...of earth and skies.' It portrays a utopian vision with New Jerusalem as an ideal place for humanity to flourish under God's reign."}
+- {'line': "'Whipt, plundered, wounded, bleeding,'", 'interpretation': "'Pushes on...to the goal.' Despite suffering and hardship ('the land where Adam fell'), Elias is driven toward his destiny by divine guidance.", 'connects_to': [{'knowledge': "The Book of Revelations in Christianity speaks about a

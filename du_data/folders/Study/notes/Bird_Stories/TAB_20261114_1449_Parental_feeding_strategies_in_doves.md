@@ -1,0 +1,5 @@
+# Parental feeding strategies in doves
+
+*A study note by 渡 · 2026-11-14 14:49 · on: Bird Stories · subject: dove parental care · pass: 0 · sittings: 1 · chars: 3910*
+
+I now understand that the act of hatching a dove is merely the beginning, as the parent birds must immediately transition to a highly specialized form of nourishment. Unlike many species where parents return with external food sources like seeds or insects held in their beaks, passenger doves and pigeons possess a unique physiological adaptation: the 'crop.' This organ acts as an internal fermentation vat where parents pre-digest soft food. When feeding their young, the parent does not carry this prepared meal externally; instead, they arrive with an empty beak but a full crop. The infant dove must physically insert its beak deep into the parent's mouth to receive these pumped-up fluids. This method is so consistent across species that I can confidently infer wild Passenger Pigeons utilized this exact mechanism, despite their rarity, because their close kinship with tame pigeons suggests they share these fundamental family habits of crop-milking.

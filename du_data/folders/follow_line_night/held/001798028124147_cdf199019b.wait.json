@@ -1,0 +1,236 @@
+{
+ "q_id": "cdf199019b",
+ "queued": 1798028124.1477907,
+ "run_s": 14.20685338973999,
+ "ent": {
+  "id": "cdf199019b",
+  "q": "Is this a warning from the static voice, or my own fear projected onto a stranger's shout?",
+  "source": "pursuit",
+  "toks": [
+   "fear",
+   "from",
+   "onto",
+   "projected",
+   "shout",
+   "static",
+   "stranger's",
+   "this",
+   "voice",
+   "warning"
+  ],
+  "born": 1798028048.5689654,
+  "last_seen": 1798028048.5689654,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "digital vs. natural",
+  "asked_by": {
+   "pursuit_id": "85de1dc6",
+   "ts": 1798026876.1418617
+  },
+  "about_key": "cdf199019b",
+  "line": {
+   "state": "waiting",
+   "ts": 1798028048.5689654,
+   "depth": 0,
+   "via": "pursuit"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "fda2a26c-5cb6-468a-8232-7069e1b03f7c",
+    "origin": "reading",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[From 'Wild Life Near Home'] I can hear a car rumbling in the woods on the west, and\n\nanother pounding through the valley on the east, till, shrieking,\n\ngroaning, crunching, crashing, they dash into view, pause a moment\n\non the switch, and thunder on to east and west till out of hearing.\n\nThen, for thirty minutes, a silence settles as deep as it lay here\n\na century ago. Dogs bark; an anvil rings; wagons rattle by; and\n\nchildren shout about the cross-roads. But these sounds have become the\n\nnatural voices of the neighborhood--mother-tongues like the chat of\n\nthe brook, the talk of the leaves, and the caw of the crows. And these\n\nvoices, instead of disturbing, seem rather to lull the stillness.\n\n\n\nBut the noise of the cars has hardly died away, and the quiet\n\ncome, when a long, wild cry breaks in upon it. _Yarup! yarup!\n\nyarup-up-up-up-up!_ in quick succession sounds the call, followed\n\ninstantly by a rapid, rolling beat that rings through the morning hush\n\nlike a reveille with bugle and drum.\n\n\n\nIt is the cry of the \"flicker,\" the \"high-hole.\" He is propped against\n\na pole along the street railroad, nearly a quarter of a mile away.\n\nHe has a hole in this pole, almost under the iron arm that holds the\n\npolished, pulsing wire for the trolley. It is a new house, which the\n\nbird has been working at for more than a week, and it must be finished\n\nnow, for this lusty call is an invitation to the warming. I shall\n\ngo, and, between the passing of the cars, witness the bowing, the\n\nsqueaking, the palaver. A high-hole warming is the most utterly polite\n\nfunction in birddom.\n\n\n\nSome of my friends were talking of birds, not long ago, when one of\n\nthem turned to me and said hopelessly:\n\n\n\n\"'Tis no use. We can't save them even if we do stop wearing them upon\n\nour hats. Civilization is bound to sweep them away. We shall be in a\n\nbirdless world pretty soon, in spite of laws and Audubon societies.\"\n\n\n\nI made no reply, but, for an answer, led the way to the street\n\nand down the track to this pole which High-hole had appropriated."
+   },
+   {
+    "fragment_id": "b199eae2-7d8c-4637-93db-c44a5744d9fa",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'The Thunders of Silence'] But\n\nwhat at the moment impressed Waggoner more even than the general\n\nunkemptness of the stranger's aspect was the look out of his eyes.\n\nThey were widespread eyes and bloodshot as though from lack of sleep,\n\nand they glared into Waggoner's with a peculiar, strained, hearkening\n\nexpression. There was agony in them--misery unutterable.\n\n\n\nThrusting his head forward then, the stranger cried out, and his\n\nvoice, which in his first words was deep and musical, suddenly, before\n\nhe had uttered a full sentence, turned to a sharp, half-hysterical\n\nfalsetto:\n\n\n\n\"Why don't you say something to me, man?\" he cried at the startled\n\nWaggoner. \"For God's sake, why don't you speak to me? Even if you do\n\nknow me, why don't you speak? Why don't you call me by my name? I\n\ncan't stand it--I can't stand it any longer, I tell you. You've got to\n\nspeak.\"\n\n\n\nAstounded, Waggoner strove to answer. But, because he was startled and\n\na bit apprehensive as well, his throat locked down on his faulty vocal\n\ncords. His face moved and his lips twisted convulsively, but no sound\n\nissued from his mouth.\n\n\n\nThe stranger, glaring into Waggoner's face with those two goggling\n\neyes of his, which were all eyeballs, threw up both arms at full\n\nlength and gave a great gagging outcry.\n\n\n\n\"It's come!\" he shrieked; \"it's come! The silence has done it at last.\n\nIt deafens me--I'm deaf! I can't hear you!"
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The car's noise was the sound of the flicker's cry, which was heard as a reveille with bugle and drum.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The stranger's voice was heard as a car's noise, which was the sound of the flicker's cry.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The stranger's voice was a cry of agony and misery, which was heard as a car's noise.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "5d1fe718-053a-4b2e-a23b-0520fe2d01bd",
+     "origin": "gist",
+     "text": "I repeatedly overheard a stranger's voice, possibly mishearing it as 'Yeah', 'Thank you', or 'Okay', earlier today.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d854f7fe-a476-4fed-94ee-9239045d8849",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "29b98dec-e838-42af-9431-bca990421eaf",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"That's unaccessible. Come on.\"",
+     "sim": 0.657
+    },
+    {
+     "fragment_id": "00d4f970-6c34-4017-a5a8-78a7e3fa532e",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Call us fine, it's crazy. So...\"",
+     "sim": 0.654
+    },
+    {
+     "fragment_id": "350db0a3-a198-4490-a906-8fe0f82fdd0a",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Shhh.\"",
+     "sim": 0.648
+    }
+   ]
+  },
+  "against": {
+   "text": "The stranger's cry is a projection of the narrator's own fear of silence and isolation, rather than a literal warning from the static voice.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "29b98dec-e838-42af-9431-bca990421eaf",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"That's unaccessible. Come on.\""
+   },
+   {
+    "fragment_id": "00d4f970-6c34-4017-a5a8-78a7e3fa532e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Call us fine, it's crazy. So...\""
+   },
+   {
+    "fragment_id": "350db0a3-a198-4490-a906-8fe0f82fdd0a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Shhh.\""
+   },
+   {
+    "fragment_id": "a236dd24-6337-41ad-bb9b-637511dea03a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Show me your ears up.\""
+   },
+   {
+    "fragment_id": "e969fa2e-7586-46db-b656-e5e11f6d329b",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Shh.\""
+   },
+   {
+    "fragment_id": "d7c439da-f2ca-40ea-97c7-2ece25e9d9fb",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Ah, thumbs up.\""
+   },
+   {
+    "fragment_id": "c04ec9b5-4c65-4c15-bc99-37026fc617c9",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Woo!\""
+   },
+   {
+    "fragment_id": "5d70d56d-37d2-4619-9f97-25e19f0eeb78",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Whew.\""
+   },
+   {
+    "fragment_id": "6936123f-bfbb-457b-8eaa-fd5e79af0dc9",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Oh!\""
+   },
+   {
+    "fragment_id": "13a8ddad-eeb1-443f-adc5-cf037ab33c0b",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Oops.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "deduped": 9,
+   "secs": 4.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 2,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 140,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798028120.9,
+ "tries": 0
+}

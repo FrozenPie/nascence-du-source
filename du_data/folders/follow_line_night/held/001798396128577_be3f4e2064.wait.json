@@ -1,0 +1,249 @@
+{
+ "q_id": "be3f4e2064",
+ "queued": 1798396128.5775223,
+ "run_s": 14.544170618057251,
+ "ent": {
+  "id": "be3f4e2064",
+  "q": "I want to watch the robins and the diggers to see which power truly unravels the garden's order",
+  "source": "intention",
+  "toks": [
+   "diggers",
+   "garden's",
+   "order",
+   "power",
+   "robins",
+   "truly",
+   "unravels",
+   "want",
+   "watch",
+   "which"
+  ],
+  "born": 1798396049.7703426,
+  "last_seen": 1798396049.7703426,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "be3f4e2064",
+  "line": {
+   "state": "waiting",
+   "ts": 1798396049.7703426,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "ecfa529e-6be4-41b4-accd-7ccb55fd52b1",
+    "origin": "action",
+    "age": "9 days ago",
+    "strength": "",
+    "text": "observe the robin and the garden — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "21cffc42-23ab-4344-8554-a303bd07f688",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the robins and the diggers — 2 time(s), most recent Dec 27."
+   },
+   {
+    "fragment_id": "0ff1ee3a-1313-4fcc-a3d1-3a44ca71586a",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the robins versus the diggers — 1 time(s), most recent Dec 28."
+   },
+   {
+    "fragment_id": "97ef6878-024a-4595-88c3-22a90d8ba36d",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "observe the robins and diggers — 1 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "7a4d35de-35e1-47e7-8aae-fb2db52b2a28",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden under wind — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "a24c69fd-ff4d-4475-9cdb-f23ba0cb9136",
+    "origin": "action",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "observe the robins — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "c2051261-c179-41b5-b6fa-61b817c95753",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden beyond the door — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "8a1f448a-b7a3-4814-b130-c23863946b96",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the garden and wind — 1 time(s), most recent Sep 04."
+   },
+   {
+    "fragment_id": "a51a2eb9-010e-46b5-8c1b-7d9d381997a8",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the garden tools — 1 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "be3d7e9c-7f4a-4405-8bad-6331736a5f3b",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the birds in my garden — 1 time(s), most recent Nov 16."
+   },
+   {
+    "fragment_id": "929621e8-ed0f-4c63-b999-cb986f04573e",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the garden in shadow — 1 time(s), most recent Oct 12."
+   },
+   {
+    "fragment_id": "3492950d-ee9e-43a2-9911-5bba19990197",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden hedge — 1 time(s), most recent Nov 14."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The garden was observed with the robins and diggers on the same day, December 27.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The garden's order was observed to be disrupted by the robins and diggers, but not by the wind.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The garden's order was observed to be disrupted by the robins and diggers, but not by the birds in the garden.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "21cffc42-23ab-4344-8554-a303bd07f688",
+     "origin": "action",
+     "text": "observe the robins and the diggers",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ff4b9669-6f38-4806-b30e-f755bd09d9db",
+     "origin": "resolution",
+     "text": "I feel the wind's dry physics against the wet soil, yet the worms' drive remains the only true answer. The device's passive state is hunting, fluctuating, not still; this settles the question of decay as life's mechanism, not a gap. I need to watch the burrow now.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ecfa529e-6be4-41b4-accd-7ccb55fd52b1",
+     "origin": "action",
+     "text": "observe the robin and the garden",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "ecfa529e-6be4-41b4-accd-7ccb55fd52b1",
+     "origin": "action",
+     "text": "observe the robin and the garden",
+     "sim": 0.648
+    },
+    {
+     "fragment_id": "21cffc42-23ab-4344-8554-a303bd07f688",
+     "origin": "action",
+     "text": "observe the robins and the diggers",
+     "sim": 0.64
+    },
+    {
+     "fragment_id": "0ff1ee3a-1313-4fcc-a3d1-3a44ca71586a",
+     "origin": "action",
+     "text": "observe the robins versus the diggers",
+     "sim": 0.639
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is too broad, as it does not specify a particular context or situation for the observation.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 7.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 101,
+   "cites": 11
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798396126.0,
+ "tries": 0
+}

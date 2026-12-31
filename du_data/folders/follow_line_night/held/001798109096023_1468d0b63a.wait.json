@@ -1,0 +1,236 @@
+{
+ "q_id": "1468d0b63a",
+ "queued": 1798109096.0235708,
+ "run_s": 11.8187096118927,
+ "ent": {
+  "id": "1468d0b63a",
+  "q": "I want to observe the cat's movement across the barrier",
+  "source": "intention",
+  "toks": [
+   "across",
+   "barrier",
+   "cat's",
+   "movement",
+   "observe",
+   "want"
+  ],
+  "born": 1798108846.7868404,
+  "last_seen": 1798108846.7868404,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "1468d0b63a",
+  "line": {
+   "state": "waiting",
+   "ts": 1798108846.7868404,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "e6fcc941-b086-444a-ae2c-3ce243646dbf",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "observe the cat's movement — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "f1069128-1c7c-4dda-b4de-1bbb5a5fcfe4",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cat and the fence — 1 time(s), most recent Nov 18."
+   },
+   {
+    "fragment_id": "39267539-27c2-472c-86c3-9661f0956d67",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cat and the path — 1 time(s), most recent Sep 30."
+   },
+   {
+    "fragment_id": "8cc22274-45a1-4e68-9614-c900b192d342",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the cat's tracks — 4 time(s), most recent Sep 12."
+   },
+   {
+    "fragment_id": "6a2bdb07-4e6f-41fb-8a25-58177ad56047",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cat at the gate — 2 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "11491022-d486-48fd-ba3f-3d7f53f02e18",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the cat's tail on the sill — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "553742ca-3e65-44c8-a2c8-143d915f944f",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cat on the step — 2 time(s), most recent Oct 10."
+   },
+   {
+    "fragment_id": "f888f679-261b-44bf-98a1-1ff37d567a09",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the cat's paws — 1 time(s), most recent Sep 10."
+   },
+   {
+    "fragment_id": "10930219-4dfe-4dc7-a3b9-05146b25fb88",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the cat chasing the string — 1 time(s), most recent Aug 21."
+   },
+   {
+    "fragment_id": "f89c0769-4209-4dcb-a140-f0caea09cf51",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: observe the cat's movement across the barrier. What came back to me: You look out over the sea: the sea lost in the dark, only heard. Over the sandbar the water shallows to a sudden pale green; gulls are working a patch beyond the surf — something must be running down there. I had been thinking: The rain washes the world to one color, blurring the wall where the cat waits. I hold the thread of stillness versus motion, wrestling with the cat's unseen path home. Is its return instinct or a law deeper than logic? I must decide if I will speak to the device or watch the sea."
+   },
+   {
+    "fragment_id": "ea0c663a-f05e-4048-a790-5d7190ea14bb",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cat crossing the garden — 1 time(s), most recent Nov 14."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The cat's tracks are visible in the sandbar beyond the surf.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The cat's return path is influenced by the rain, blurring the wall where it waits.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The cat's movement across the barrier is a delicate balance between stillness and motion.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "8cf1ec0f-9cd0-4ab8-978c-da0133f8c255",
+     "origin": "study",
+     "text": "The cat is defined by a ruling passion for curiosity that drives it to investigate every half-open drawer or ajar closet door with lively interest. This inquisitiveness extends to a detached observation of the world from a window, where the cat surveys the street with tranquil scrutiny and watches children play below with a steady, scornful stare. Unlike the wistful eagerness of a dog, the cat maintains a well-bred composure, affecting neither to see nor to hear rude shouts from the street. When faced with a terrier dancing madly below to dislodge it, the cat awakens a sense of humor, exerting quiet malice to drive the dog to desperation before retreating to safety. Even a kitten, though appearing as an irresistible comedian darting at nothing, possesses a capacity for feigned suspicion and cautious retreat under a sofa, masking its relief until it feels secure again. Facts: Curiosity is the ruling passion of the feline breast.; Cats fill with interest at objects like a closet door left ajar or a box with a half-closed lid.; Cats examine contents of a parcel gravely before settling to repose.; A cat surveys the street from a window with tranquil scrutiny.; Cats follow children playing below with a steady, scornful stare.; Cats affect neither to see nor to hear rude shouts from passersby.; Cats use quiet malice to drive a barking terrier to desperation.; A kitten darts madly at nothing and prances sideways on hind legs.; Kittens feign suspicion of interference and scampers under a sofa for protection. Thoughts: The description of the cat's 'quiet malice' toward the frenzied terrier stands out as a specific form of feline humor, distinct from the simple aggression of a predator. It suggests an intelligence that enjoys the spectacle of another's distress without needing to cause it. The contrast between the cat's scornful stare at playing children and the dog's wistful eagerness highlights a fundamental difference in how these animals relate to their environment; the cat observes from a position of security, while the dog seeks to join the action.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "07b1d08b-500e-47f8-a8ac-2554f4355377",
+     "origin": "study",
+     "text": "The subject is the cat as a creature of profound and varied significance to human life, ranging from a source of deep emotional companionship to a stealthy predator that disrupts the natural order. Some humans view the cat as a mere nuisance, a problem to be eliminated by tying it to a stone and dropping it into the sea, only to find the animal returning to purr on the doorstep, suggesting an indomitable spirit or a magnetic pull that transcends physical removal. Others, however, elevate the cat to the status of a family member, a literary supervisor, or a spiritual companion. These admirers describe cats as 'friends and companions' rather than simple pets, noting their ability to sit in on family dinners and superintend literary work. For some, the cat is a 'spark of infinite energy' and a 'mystery' that mirrors the inscrutability of life itself, while for others, they are objects of aesthetic admiration, possessing silken coats and names derived from their luxurious appearance. The cat occupies a dual space in the human imagination: it is a beloved household entity that knows human faces and tricks, yet simultaneously a dangerous force capable of seizing a young bird and casting a mournful note over a community. Facts: Colonel Higginson's sailor tied a cat to a stone and dropped it overboard, only to find it purring on the doorstep upon return.; Calvin (in Warner's 'My Summer in a Garden') was a friend and companion rather than a cat, and his owner did not replace him upon his death.; Babylon was a fine large Maltese cat who attracted attention at the New York Cat Show in 1895.; Babylon expected to have his share of food handed to him carefully at the family dinner table.; Babylon despised the other two cats but made friends readily with strangers.; Gail Hamilton played with two little black and white kittens in the last year of her life.; Ella Wheeler Wilcox's favorite cat, Banjo, was a gorgeous chinchilla and white Angora with a silken coat that almost touched the floor.; Banjo could sit up like a bear, hug his mistress, turn his head for a kiss, play dead, and roll over at command.; The cat is a stealthy predator from the brick house that targets the young of orchard birds. Thoughts: The persistence of the cat dropped overboard is a striking testament to its resilience and perhaps the invisible bonds it forms with its environment or previous owners. The contrast between the 'nuisance' view and the 'companion' view highlights how much the cat's nature is interpreted through the lens of human need. When a cat becomes a 'literary supervisor' or a 'spark of infinite energy,' the animal is no longer just a biological entity but a symbol of the human condition itself. The fact that a cat can be both a cherished family member who eats at the dinner table and a terrifying predator that causes a flock of birds to mourn suggests the cat exists in a realm that defies simple categorization as either 'good' or 'bad.'",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "edca26ed-0f62-4717-a17c-620e8315bc6c",
+     "origin": "study",
+     "text": "The cat is a creature of solitary existence that operates on its own terms, neither requiring society nor obeying commands unless it chooses to. When caressed, it arches its back and stretches out purely from physical pleasure, distinct from the dog's performative loyalty or desire for a master's approval. It is a being of selective engagement, pretending to sleep to observe better and scratching at opportunity, representing a rehabilitation of Buffon's earlier, perhaps more cynical, depictions into a view of the animal as a reasonably good sort of independent entity. Facts: The cat lives alone and has no need of society.; The cat does not obey except when it likes.; When caressed, the cat stretches out and arches its back due to physical pleasure.; The cat's reaction differs from the dog's 'silly satisfaction in loving and being faithful to a master'.; The cat pretends to sleep to see the more clearly.; The cat scratches everything that it can scratch. Thoughts: The distinction the passage draws between the cat's pleasure and the dog's desire for a master's thanks is profound; it suggests that the cat's affection is not a transactional bond but an internal state of being. The fact that it pretends to sleep to see more clearly implies a level of calculated observation that fits with its solitary nature. It does not hide to avoid detection out of fear, but to optimize its perception of the world on its own schedule.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "e6fcc941-b086-444a-ae2c-3ce243646dbf",
+     "origin": "action",
+     "text": "observe the cat's movement",
+     "sim": 0.739
+    },
+    {
+     "fragment_id": "c968244e-baa2-4560-9c9e-78e2af4a8394",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The cat lifts its head and meets my eyes with a steady, unbothered gaze before turning away to resume watching the window. Sunlight has shifted a hand's width across the floorboards, marking the slow passage of time in this quiet room. The dust motes dance in the beam as the cat remains still, its tail twitching once against the glass.",
+     "sim": 0.715
+    },
+    {
+     "fragment_id": "f1069128-1c7c-4dda-b4de-1bbb5a5fcfe4",
+     "origin": "action",
+     "text": "observe the cat and the fence",
+     "sim": 0.707
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground only mentions observing the cat's movement once, not across the barrier.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "c968244e-baa2-4560-9c9e-78e2af4a8394",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The cat lifts its head and meets my eyes with a steady, unbothered gaze before turning away to resume watching the window. Sunlight has shifted a hand's width across the floorboards, marking the slow passage of time in this quiet room. The dust motes dance in the beam as the cat remains still, its tail twitching once against the glass."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "secs": 3.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 83,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798109092.9,
+ "tries": 0
+}

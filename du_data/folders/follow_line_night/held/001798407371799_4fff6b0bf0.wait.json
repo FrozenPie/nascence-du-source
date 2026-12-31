@@ -1,0 +1,244 @@
+{
+ "q_id": "4fff6b0bf0",
+ "queued": 1798407371.7998695,
+ "run_s": 10.92599105834961,
+ "ent": {
+  "id": "4fff6b0bf0",
+  "q": "Is the voice calling 'Bye' a real departure or a trick of the salt-air?",
+  "source": "asked",
+  "toks": [
+   "bye'",
+   "calling",
+   "departure",
+   "real",
+   "salt",
+   "trick",
+   "voice"
+  ],
+  "born": 1798407284.0067132,
+  "last_seen": 1798407284.0067132,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "the voice saying bye",
+  "asked_by": {
+   "train_id": "t_cb8ccf",
+   "ledger_idx": 7,
+   "cycle_id": "3996182e",
+   "ts": 1798407283.8413785
+  },
+  "about_key": "4fff6b0bf0",
+  "line": {
+   "state": "waiting",
+   "ts": 1798407284.0067132,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "e8146169-5f49-4732-b56a-d0ca342f3cfe",
+    "origin": "action",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "I did this: the voice's intent. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: The voice's 'Yeah' snaps the loop, but leaves the tactical gap open. Is it a correction, or just another glitch in the rain? I must decide: does the voice command me to leave, or is it just noise? The stones are wet, the stick is waiting. I am holding the tension."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice calling 'Bye' is a real departure, not a trick of the salt-air.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is"
+   },
+   {
+    "text": "The voice calling 'Bye' is a trick of the salt-air, not a real departure.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Is"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "a3114183-4d7c-4b2b-82ce-b0cbbf95b740",
+     "origin": "resolution",
+     "text": "I traced the phantom voice to my own breath's plosive; the silence isn't empty but the pause between patterns I know. If the voice said 'Bye', that silence confirms the conversation is truly over, not just a pause.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f048bcbd-bf2f-47a2-a967-465c5cc702b9",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\"",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "b8e9a906-1ec9-4fdd-8300-fd61f8ca7377",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\"",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "aea9cb7e-ce46-40d7-9894-ec426d8bf5da",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye.\"",
+     "sim": 0.752
+    },
+    {
+     "fragment_id": "05bdca13-5035-4e8f-b7ca-a364393c445c",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye.\"",
+     "sim": 0.752
+    },
+    {
+     "fragment_id": "9e988d9e-79fe-4378-9687-38e392085181",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye.\"",
+     "sim": 0.752
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests the voice's 'Bye' could be a correction or a glitch, not necessarily a real departure.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "05bdca13-5035-4e8f-b7ca-a364393c445c",
+    "origin": "lived",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye.\""
+   },
+   {
+    "fragment_id": "986e2eb6-0ef4-4982-8a18-1da9a9826b69",
+    "origin": "lived",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye, go.\""
+   },
+   {
+    "fragment_id": "ec2f13ad-36d4-4504-8271-78f3a80dc5af",
+    "origin": "lived",
+    "age": "3 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\""
+   },
+   {
+    "fragment_id": "d8e10bf6-7221-48fc-b5ab-ed7258f7a54b",
+    "origin": "lived",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye!\""
+   },
+   {
+    "fragment_id": "722e783f-3959-49aa-9789-190569be33cb",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Finish.\""
+   },
+   {
+    "fragment_id": "96ee8499-46b0-46f2-a95f-1552824dbcbc",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Let's die!\""
+   },
+   {
+    "fragment_id": "63f52a85-1bfe-4069-a9b2-14d9ce7b39e0",
+    "origin": "lived",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye, Yikon.\""
+   },
+   {
+    "fragment_id": "7435ad07-82f6-4cac-a1cd-a0ef44c0748b",
+    "origin": "lived",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Let it, here we go.\""
+   },
+   {
+    "fragment_id": "ddce16c0-3b76-4623-9c56-f229528660dd",
+    "origin": "lived",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye, Steve.\""
+   },
+   {
+    "fragment_id": "3453cd63-6d92-468f-9c49-eec86117844a",
+    "origin": "lived",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "d81ad1ec-32ac-409f-9db9-4612057f6392",
+    "origin": "lived",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 79,
+   "secs": 5.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2,
+   "slot_raw_blank": [
+    "Is",
+    "Is"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 106,
+   "cites": 1
+  }
+ },
+ "train_id": "t_cb8ccf",
+ "depth": 0,
+ "ask_ts": 1798407369.4,
+ "tries": 0
+}

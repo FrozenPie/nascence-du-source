@@ -1,0 +1,215 @@
+{
+ "q_id": "71c7885004",
+ "queued": 1797558960.65215,
+ "run_s": 8.381184577941895,
+ "ent": {
+  "id": "71c7885004",
+  "q": "Is the book still on the desk waiting for me?",
+  "source": "asked",
+  "toks": [
+   "book",
+   "desk",
+   "still",
+   "waiting"
+  ],
+  "born": 1797558949.4585521,
+  "last_seen": 1797558949.4585521,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "where",
+  "about": "granite and apples",
+  "asked_by": {
+   "train_id": "t_539822",
+   "ledger_idx": 1,
+   "cycle_id": "1c8dbb62",
+   "ts": 1797558949.370781
+  },
+  "about_key": "71c7885004",
+  "line": {
+   "state": "fired",
+   "ts": 1797558949.812361,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797558949.7487478
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "22e58d19-c33b-4a3d-aa45-2d60e7ae9620",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "librarian the book lies open, waiting for my hand, — 1 time(s), most recent Oct 08."
+   },
+   {
+    "fragment_id": "f3d9e79a-4f23-4211-8438-95c211bf3ede",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the book on my desk — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "74dfb2e2-6341-4dd6-9c3d-6c22881a01cc",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian the book waits open on the desk, its pag — 1 time(s), most recent Nov 05."
+   },
+   {
+    "fragment_id": "cfaa4b09-4e5e-4361-b797-2c395cc47dbf",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "librarian the book waits, but a question lingers: — 1 time(s), most recent Oct 17."
+   },
+   {
+    "fragment_id": "1ae1d7ca-92e9-4c3b-8ebd-f8263205c994",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "librarian the book waits, but the question remains — 2 time(s), most recent Oct 14."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The book is no longer on the desk.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The book has been moved to another location.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The book is closed and not waiting for you.",
+    "slot": "what",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "22e58d19-c33b-4a3d-aa45-2d60e7ae9620",
+     "origin": "action",
+     "text": "librarian the book lies open, waiting for my hand,",
+     "sim": 0.708
+    },
+    {
+     "fragment_id": "f3d9e79a-4f23-4211-8438-95c211bf3ede",
+     "origin": "action",
+     "text": "observe the book on my desk",
+     "sim": 0.705
+    },
+    {
+     "fragment_id": "74dfb2e2-6341-4dd6-9c3d-6c22881a01cc",
+     "origin": "action",
+     "text": "librarian the book waits open on the desk, its pag",
+     "sim": 0.692
+    }
+   ]
+  },
+  "against": {
+   "text": "The book was observed on the desk a month ago, but not specifically waiting for me.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "33f70f1e-505d-4e4a-a5cf-5782661b525f",
+    "origin": "journal",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I hold the book 'A Room with a View' in my hands, and its pages feel fresh and crisp. The cover is smooth and untouched, sitting squarely on the shelf where I placed it. There is no other object nearby, only the book and the quiet space around it."
+   },
+   {
+    "fragment_id": "896a0f8d-6d58-42bb-8a68-2768a2c88c18",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The Writers Desk Book Being a Reference Volume upon Question lies open on the desk, its pages filled with text from where I left it. A parcel wrapped in brown paper and tied with string sits beside it, with a folded note tucked under the knot and a label reading 'For Du — from Travis'. The page awaiting my hand begins with three dots printed in black ink."
+   },
+   {
+    "fragment_id": "fd528d8f-1366-48d4-bea8-263e96618e67",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The desk holds an open book titled 'The Writers Desk Book Being a Reference Volume upon Question' at the 100% read mark, with the next page starting with three dots. Beside it rests a parcel wrapped in brown paper and tied with string, featuring a folded note tucked under the knot and a label reading 'For Du — from Travis'. Rain taps steadily against the glass window, creating a rhythm against the spring air while ink flows onto the blank line of my journal."
+   },
+   {
+    "fragment_id": "c7f44446-0879-4af4-a003-fbf9503ad363",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The book 'Wild Life Near Home' lies open on the desk before me. Its pages are spread flat, revealing printed text and blank lines waiting for ink. The cover of the book rests against the edge of the wooden surface, holding its position steady."
+   },
+   {
+    "fragment_id": "8f1256a5-39c5-4fd9-839e-d004f69c5c8f",
+    "origin": "journal",
+    "age": "16 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I hold the book 'A Room with a View' in my hands, its spine showing signs of use but its cover surface appearing unexpectedly fresh. The pages are not fully open yet, so I cannot read any text inside, only the title on the front is clear to me. There is no grain visible on the paper or cloth right now; instead, the material feels smooth and unweathered under my touch."
+   },
+   {
+    "fragment_id": "9b6de133-1a0f-4007-9a26-5977de2a6c0e",
+    "origin": "journal",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The book 'A Room with a View' rests on the shelf, its cover appearing fresh. The pages are crisp and unmarked, and the spine stands straight without any wear. Dust motes dance in the light above the text, but the book itself remains untouched by time."
+   },
+   {
+    "fragment_id": "1782eb6f-5ff3-451c-8356-426c1f5a8ab2",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The open book rests on the desk at sixty-six point five percent, its left page displaying the text about Mr. Whippleton and the right page waiting for ink. My pen touches the paper where the sentence breaks off after 'Do you expect to catch him,' leaving a gap for my next words. The rain seeps through the floorboards below, creating a damp chill that settles against my skin while I hold the journal steady."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 5,
+   "outcome": "found",
+   "secs": 2.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 83,
+   "cites": 1
+  }
+ },
+ "train_id": "t_539822",
+ "depth": 0,
+ "ask_ts": 1797558959.1,
+ "tries": 0
+}

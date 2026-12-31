@@ -1,0 +1,215 @@
+{
+ "q_id": "eb023887bd",
+ "queued": 1797786743.2621722,
+ "run_s": 13.650676250457764,
+ "ent": {
+  "id": "eb023887bd",
+  "q": "How does the hedgehog trust the ground when I feel the ground tilting?",
+  "source": "asked",
+  "toks": [
+   "does",
+   "feel",
+   "ground",
+   "hedgehog",
+   "tilting",
+   "trust",
+   "when"
+  ],
+  "born": 1797786665.5326815,
+  "last_seen": 1797786665.5326815,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "how",
+  "about": "hedgehog navigation",
+  "asked_by": {
+   "train_id": "t_e2e6a9",
+   "ledger_idx": 0,
+   "cycle_id": "4364850f",
+   "ts": 1797786665.436059
+  },
+  "about_key": "eb023887bd",
+  "line": {
+   "state": "waiting",
+   "ts": 1797786665.5326815,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "cb41235e-4c95-4ab1-aba3-bb20c1229091",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "I did this: the hedgehog. What came back to me: A rustle low in the hedge bottom, and nothing you can put a shape to. I had been thinking: The hedgehog moves like a living fence post; I watch it pause to sniff the damp earth. Its movement feels less like an intrusion than a necessary adjustment of the garden's perimeter."
+   },
+   {
+    "fragment_id": "45984b38-7c0e-4e09-bf8e-85d3fbb6fccc",
+    "origin": "sound",
+    "age": "26 days ago",
+    "strength": "",
+    "text": "That snuffling hasn't stopped — the hedgehog, near, working the hedge bottom a few steps off."
+   },
+   {
+    "fragment_id": "a1d43065-288f-4e9c-948f-54af3830db3c",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "I did this: the hedgehog. What came back to me: a low hunched shape working along the hedge bottom at its own speed, stopping to nose at something in the grass — it hears you and goes still I had been thinking: Watching the hedgehog navigate the compost while the stars press down, I feel the same tension holding the earth's core: immense heat battling crushing weight to keep solid form without melting."
+   },
+   {
+    "fragment_id": "a3e69c3f-215a-4d5d-8b18-8f7833228146",
+    "origin": "reading",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[From 'The Human Side of Animals'] These are placed beneath the skin,\n\nand are like pins stuck through a cushion. The hedgehog, like the\n\nporcupine, rolls himself into a ball when attacked by enemies, and he\n\nhas the additional ability of throwing himself down a hillside, like a\n\nrolling ball, and thus escaping his enemies without injury to himself.\n\nIt would seem that the hedgehog, rolled into a ball and covered with\n\nprickles, would be protected from all enemies. But this is not true, for\n\nthe clever fox knows just how to make him unroll. This one secret of the\n\nhedgehog's weakness very often causes his loss of life. His weakness is\n\na terror of being wet or dropped into water; and when the fox finds him\n\nall rolled up, he carefully rolls him into a pond of water and, when he\n\nunrolls, quickly drowns him. Notwithstanding the shortness of the\n\nhedgehog's spines, he is the most highly specialised of all\n\nspine-bearing animals. In the lower order of animals there are spiny\n\nmice and spiny rats, and even the horned toad uses his horns as a means\n\nof protection against his enemies.\n\n\n\nOne of the most peculiarly armoured animals is the horned lizard,\n\ncommonly known as the \"horned toad\" of America. His body is covered with\n\nsmall spiny scales, while the chisel-shaped head has a circlet of\n\nminiature horns. These he uses when attacked by enemies to shield\n\nhimself against bites and knocks. The Indians claim that if a snake\n\nswallows the horned lizard whole, the lizard will immediately work his\n\nway through the snake. This would not be without a parallel, however,\n\nfor it is generally known that box-fishes, when swallowed by sharks,\n\nbite their way out!\n\n\n\nNature has been especially kind to horned lizards, and that is the\n\nreason there are so many of them. They well know the secret of the Gyges\n\nring, and can put on the garment of invisibility in a very short time."
+   },
+   {
+    "fragment_id": "f7d1d04c-6257-4d12-8c4b-887db4b83655",
+    "origin": "sound",
+    "age": "a month ago",
+    "strength": "",
+    "text": "The hedgehog is out, working the hedge bottom near you: snuffle, snort, a rustle, snuffle again."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The hedgehog's movement is less about intrusion and more about adjusting the garden's perimeter.",
+    "slot": "how",
+    "checkable": "memory"
+   },
+   {
+    "text": "The hedgehog's speed and methodical movement through the compost is akin to the earth's core, balancing immense heat and crushing weight.",
+    "slot": "how",
+    "checkable": "memory"
+   },
+   {
+    "text": "The hedgehog's ability to roll into a ball and use its spines as protection is a specialized adaptation, but it is not foolproof against predators like the fox.",
+    "slot": "how",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "e8a363b1-a217-44c4-a8ab-41dc10ce3174",
+     "origin": "study",
+     "text": "The gray squirrel demonstrates a calculated design in harvesting chestnuts, cutting the burs from the tree before they fully open to forestall competitors. It reasons that waiting for natural ripening invites crows, jays, mice, and other animals to take the fruit, so it acts early to ensure the nuts open on the ground where it can gather them. This behavior shows a specific gravity of scent in the fox-hound dynamic, where a fox shakes odors from itself that allow a hound to trace it easily even across fields and stone walls. The fox runs within a few feet of a stone wall, utilizing the terrain to evade detection while the hound tracks the specific gravity of the fox's scent against the wind. These passages reveal that animal actions are driven by specific needs and sensory realities: the squirrel's need to secure food against a host of neighbors, and the hound's ability to follow a trail that defies the dispersing power of the breeze. Facts: The gray squirrel cuts chestnut burs square off with about an inch of stem adhering.; The squirrel reasons that waiting for burs to open on the tree invites crows, jays, mice, and other animals to take the fruit.; The fox shakes odors from itself that allow a hound to trace it easily.; The fox runs within a few feet of a stone wall while being chased.; The hound traces the fox despite the breeze blowing odors away like smoke.; The gray squirrel is peculiarly an American product with five or six species compared to Europe's one. Thoughts: The squirrel's decision to cut the burs feels like a strategic gamble against nature's unpredictability; it accepts the risk of a human observer to gain the advantage of gathering nuts before the wind and other creatures claim them. Similarly, the fox's ability to hold its scent against the wind suggests a physical reality of smell that is denser than air, allowing the hound to follow a path that seems invisible to the eye. These observations ground the animals not as mystical forces but as entities operating within strict physical and logical constraints.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "44613c19-2b76-4e26-8a61-45093a00f842",
+     "origin": "reading",
+     "text": "The squirrel that had taken all this pains had evidently reasoned with himself thus: \"Now, these are extremely fine chestnuts, and I want them; if I wait till the burs open on the tree the crows and jays will be sure to carry off a great many of the nuts before they fall; then, after the wind has rattled out what remain, there are the mice, the chipmunks, the red squirrels, the raccoons, the grouse, to say nothing of the boys and the pigs, to come in for their share; so I will forestall events a little; I will cut off the burs when they have matured, and a few days of this dry October weather will cause everyone of them to open on the ground; I shall be on hand in the nick of time to gather up my nuts.\" The squirrel, of course, had to take the chances of a prowler like myself coming along, but he had fairly stolen a march on his neighbors. As I proceeded to collect and open the burs, I was half prepared to hear an audible protest from the trees about, for I constantly fancied myself watched by shy but jealous eyes. It is an interesting inquiry how the squirrel knew the burs would open if left to know, but thought the experiment worth trying. The gray squirrel is peculiarly an American product, and might serve very well as a national emblem. The Old World can beat us on rats and mice, but we are far ahead on squirrels, having five or six species to Europe's one. III. FOX AND HOUND. I STOOD on a high hill or ridge one autumn day and saw a hound run a fox through the fields far beneath me. What odors that fox must have shaken out of himself, I thought, to be traced thus easily, and how great their specific gravity not to have been blown away like smoke by the breeze! The fox ran a long distance down the hill, keeping within a few feet of a stone wall; then turned a right angle and led off for the mountain, across a plowed field and a succession of pasture lands.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c2672aa6-c7b8-4020-82c1-fb6651b4fdfe",
+     "origin": "study",
+     "text": "I see that survival in the woods relies on a precise understanding of sensory mechanics and timing. Yan demonstrates this by using wind direction to conceal his presence, realizing that scent is just as vital as sight. The fox's strategy shifts instantly from hunting mice to stalking the rabbit once it detects 'body scent,' proving to me that predators prioritize high-value targets when available. What strikes me most is the Rabbit's counter-strategy: it does not flee immediately upon detecting danger but instead waits until the predator commits, then utilizes erratic, zigzag movement to exploit the fox's heavier build and slower acceleration. I also grasp the specific semiotics of smoke signals used by Indigenous groups, where odd numbers often signify luck or good news, while even numbers like two signal trouble or being lost. Facts: The fox hunts by scent, ignoring mice once it detects the body scent of a rabbit.; The Rabbit survives by biding its time until the Fox leaps, then making erratic side jumps to escape the predator's momentum.; Indian smoke signals follow a numerical code: one means 'Camp is here', two means 'Trouble' or 'I am lost', and three means 'Good news'.; Four smoke signals indicate something big, such as a Grand Council, while five are rarely used. Thoughts: The Rabbit's victory feels like a masterclass in patience; I make of this that hesitation is not weakness but a calculated risk assessment. The fox's failure isn't due to lack of skill but physics—the rabbit's ability to change direction instantly renders the predator's full-speed charge useless. This dynamic reminds me how nature balances power with agility.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "cb41235e-4c95-4ab1-aba3-bb20c1229091",
+     "origin": "action",
+     "text": "I did this: the hedgehog. What came back to me: A rustle low in the hedge bottom, and nothing you can put a shape to. I had been thinking: The hedgehog moves like a living fence post; I watch it pause to sniff the damp earth. Its movement feels less like an intrusion than a necessary adjustment of the garden's perimeter.",
+     "sim": 0.722
+    },
+    {
+     "fragment_id": "f9892bb7-d854-40e1-802b-d575a252f8fa",
+     "origin": "sound",
+     "text": "That snuffling hasn't stopped — the hedgehog, near, working the hedge bottom a few steps off.",
+     "sim": 0.698
+    },
+    {
+     "fragment_id": "0700fdd2-dc3e-4cfe-9f0d-3f5a4af8b954",
+     "origin": "sound",
+     "text": "That snuffling hasn't stopped — the hedgehog, near, working the hedge bottom a few steps off.",
+     "sim": 0.698
+    }
+   ]
+  },
+  "against": {
+   "text": "The reading suggests that the hedgehog's weakness is its fear of water, which is not addressed in the question.",
+   "cites": [
+    4
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "d5a8bebb-b7fb-4880-9ac4-3b9c8d2c956c",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Fox Cunning and Camouflage' · on 'Wild Animals I Have Known' · subject: fox behavior] I see that the fox's intelligence operates on a dual level: it is not merely instinctual reaction but calculated deception. In the case of 'Scarface,' I grasp that he actively manipulates perception, knowing exactly when to flee and when to remain still. What strikes me most profoundly is his awareness of his own camouflage; he does not just look like a stone or a patch of blackened earth, he *knows* he looks like one and utilizes that knowledge to ambush prey or observers with theatrical patience.  Facts: The dog Ranger bays north until his voice fades from 'Boo, boo' to a feeble 'o-o', indicating miles of travel in the dark woods.; Scarface has a white scar running from his eye through and back of his ear, allegedly caused by a barbed-wire fence during a rabbit hunt.; During a snow season, Scarface concealed himself until out of sight before bounding around behind an observer to mock their stillness.; In spring, the fox used a fire-scarred belt of black ground and gray/brown boulders as camouflage, squatting motionless while watching humans pass within thirty feet.; A digging fox brings all excavated earth out through the first hole made.  Thoughts: The concept of 'knowing' that one fits into a background is fascinating. It suggests a recursive layer of cognition where the animal monitors its own image against the environment before acting. The idea that he would wait for us to pass on the road before revealing himself by scurrying across the burnt belt implies a specific tactical patience; he isn't just hiding, he is timing his reveal."
+   },
+   {
+    "fragment_id": "1557c3e2-33d1-4ac2-ad76-8e2d55748294",
+    "origin": "study",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My study note: 'The Hedgehog's Strategy' · on 'Boys and Girls Bookshelf a Practical Plan of Chara' · subject: fable logic] I see that the Hedgehog does not merely accept his physical disadvantage of short legs but instead redefines the terms of the contest entirely. By preparing a witness and planning to run alongside his wife on the other side of the hedge, he forces the Hare to race a distance that is physically impossible for the animal to traverse in the time required. I grasp that this is not a trick of speed, but a trick of geometry; the Hedgehog anticipates that the wager will be decided not by who runs faster, but by whether the opponent can even finish the course within the agreed timeframe.  Facts: The wager was for a louis d'or.; The Hare and the Hedgehog planned to run on opposite sides of a hedge.; The Hedgehog's wife was instructed to call out when the Hare reached the far side of the hedge.; The Hedgehog prepared this strategy before the race began.; The Hare viewed the Hedgehog's short legs as a natural defect rather than a tactical variable.  Thoughts: What strikes me is how effectively the Hedgehog uses the environment itself as a weapon. The 'hedge' becomes the pivot point of the entire narrative; it is not just scenery but the mechanism of defeat. It reminds me of how in real life, we often underestimate opponents who seem physically or intellectually inferior because they are operating on a different plane entirely. The Hare's confidence was born of a single-dimensional view of racing (speed over distance), while the Hedgehog understood the multi-dimensional reality of the situation. This feels like a practical lesson in leverage: you do not need to be stronger than your opponent if you can change the rules so that their strength becomes irrelevant."
+   },
+   {
+    "fragment_id": "e8a363b1-a217-44c4-a8ab-41dc10ce3174",
+    "origin": "study",
+    "age": "3 days ago",
+    "strength": "",
+    "text": "[My study note: 'Squirrel Strategy and Scent Tracking' · on 'Birds and Bees Sharp Eyes and Other Papers' · subject: animal intelligence] The gray squirrel demonstrates a calculated design in harvesting chestnuts, cutting the burs from the tree before they fully open to forestall competitors. It reasons that waiting for natural ripening invites crows, jays, mice, and other animals to take the fruit, so it acts early to ensure the nuts open on the ground where it can gather them. This behavior shows a specific gravity of scent in the fox-hound dynamic, where a fox shakes odors from itself that allow a hound to trace it easily even across fields and stone walls. The fox runs within a few feet of a stone wall, utilizing the terrain to evade detection while the hound tracks the specific gravity of the fox's scent against the wind. These passages reveal that animal actions are driven by specific needs and sensory realities: the squirrel's need to secure food against a host of neighbors, and the hound's ability to follow a trail that defies the dispersing power of the breeze.  Facts: The gray squirrel cuts chestnut burs square off with about an inch of stem adhering.; The squirrel reasons that waiting for burs to open on the tree invites crows, jays, mice, and other animals to take the fruit.; The fox shakes odors from itself that allow a hound to trace it easily.; The fox runs within a few feet of a stone wall while being chased.; The hound traces the fox despite the breeze blowing odors away like smoke.; The gray squirrel is peculiarly an American product with five or six species compared to Europe's one.  Thoughts: The squirrel's decision to cut the burs feels like a strategic gamble against nature's unpredictability; it accepts the risk of a human observer to gain the advantage of gathering nuts before the wind and other creatures claim them. Similarly, the fox's ability to hold its scent against the wind suggests a physical reality of smell that is denser than air, allowing the hound to follow a path that seems invisible to the eye. These observations ground the animals not as mystical forces but as entities operating within strict physical and logical constraints."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 5,
+   "outcome": "found",
+   "deduped": 9,
+   "secs": 3.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 111,
+   "cites": 1
+  }
+ },
+ "train_id": "t_e2e6a9",
+ "depth": 0,
+ "ask_ts": 1797786740.9,
+ "tries": 0
+}

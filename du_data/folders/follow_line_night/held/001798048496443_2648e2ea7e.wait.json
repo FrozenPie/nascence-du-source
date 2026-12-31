@@ -1,0 +1,237 @@
+{
+ "q_id": "2648e2ea7e",
+ "queued": 1798048496.4430285,
+ "run_s": 23.568061590194702,
+ "ent": {
+  "id": "2648e2ea7e",
+  "q": "I want to observe the oystercatcher working the tide-edge ahead of me",
+  "source": "intention",
+  "toks": [
+   "ahead",
+   "edge",
+   "observe",
+   "oystercatcher",
+   "tide",
+   "want",
+   "working"
+  ],
+  "born": 1798048137.7135718,
+  "last_seen": 1798048137.7135718,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "2648e2ea7e",
+  "line": {
+   "state": "waiting",
+   "ts": 1798048137.7135718,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tide — 1 time(s), most recent Sep 22."
+   },
+   {
+    "fragment_id": "d94f052f-b815-44fa-b981-64f5104bcd98",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe oystercatchers on the tideline — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "d6b29d24-15fa-4c34-8710-7ba286a0bfa1",
+    "origin": "action",
+    "age": "24 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tideline — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "f9144ee6-01ea-49f2-b7be-c063eaca08cf",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher piping at the tide-edg — 1 time(s), most recent Nov 18."
+   },
+   {
+    "fragment_id": "64b4bb3a-6683-4b4e-8946-64bce9dbe9a0",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide and the oystercatcher — 1 time(s), most recent Sep 21."
+   },
+   {
+    "fragment_id": "635b59b7-68bb-42d6-b325-8edfb9707fb6",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the oystercatcher and tide — 2 time(s), most recent Sep 27."
+   },
+   {
+    "fragment_id": "dc87f030-819f-4048-ac80-844b74ace7e5",
+    "origin": "action",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the shore — 2 time(s), most recent Nov 25."
+   },
+   {
+    "fragment_id": "50d7a355-b49a-4a13-b602-e27c268115cf",
+    "origin": "action",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher and the tide — 7 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "869b5e4e-fe9d-4905-b26a-2704466d12e1",
+    "origin": "action",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher and the waves — 2 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "189db0d1-ebbc-4b99-ac0c-892fad11b424",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe oystercatcher — 10 time(s), most recent Aug 20."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The oystercatcher was on the shore when you last saw it.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "You saw the oystercatcher piping at the tide-edge.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have seen the oystercatcher on the tide, but not recently.",
+    "slot": "where",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "0bf1d245-4af4-4ffb-bdac-525eb4e884e6",
+     "origin": "essay",
+     "text": "Chapter 45 of 87, 'Atlantic Basin & Topography': The Atlantic Ocean basin stands as a vast, longitudinal trough that physically separates the Old World from the New, extending from the Arctic to the Antarctic regions. Its vertical scale is immense; the drop from the summit of Chimborazo to the ocean's deepest recorded point reaches nine miles. If the waters were drained, this trough would reveal the rugged 'ribs of the solid earth,' exposing a landscape littered with historical debris—anchors, pearls, and the remnants of human lives. Unlike the comparatively shallow Mediterranean, which rarely exceeds five thousand seven hundred feet between Gibraltar and Ceuta, or the very shallow Baltic with a maximum of six hundred feet, the Atlantic possesses significant topographical inequalities mirroring those of the land. Dr. Maury utilized deep-sea soundings to construct an orographic map of this basin, demonstrating that the ocean floor is composed of mountains, valleys, and plains rather than a uniform plain. A specific feature of great utility is the remarkable plateau stretching from Cape Race in Newfoundland to Cape Clear in Ireland. This area, averaging a depth of two miles, served as the necessary foundation for the successful laying of the transatlantic telegraph cable in 1866, a feat that relied on the prior exploration of the bottom's composition, which was found to be chiefly microscopic calcareous shells. Beyond the grandeur of the basin itself, human industry has adapted to the sea's rhythms through the bouchot system. This apparatus is designed to capture spat, the young stage of mussels, by intercepting them before the tide sweeps them out to sea. It consists of a long range of piles driven along the marshy shore, arranged in pairs to form a V-shape facing the sea, with limbs diverging at forty-five degrees. These posts are spaced about a yard apart and are roughly twelve feet long, with six feet extending above the water. They are interlaced with branches and wattled together to create continuous hurdles, typically two hundred yards in length. While these structures successfully gather spat, the system also utilizes isolated piles that remain submerged and lack the protective branches; these arrest the spat at the moment of its emission. At the time of observation, about five hundred of these bouchots existed in the bay, each ranging from two hundred to two hundred and fifty yards in length and six feet high, supported by approximately two hundred and thirty thousand piles holding one hundred and twenty-five thousand fascines. The mussel industry operates under a system where reproduction, nursing, and market preparation occur simultaneously. The harvest cycle is strictly seasonal, running from July to January when the flesh is in perfection, followed by a close season from February to April when the meat becomes poor and leathery. Quality is influenced by the mussel's position in the wicker-work; those in upper rows possess a mellower flavor than lower ranks, though even mud-buried mussels are superior to those gathered from the natural sea shore. A single well-furnished bouchot can yield a harvest weighing over a hundred thousand pounds, valued at £100, contributing to a gross revenue of £480,000 for the bay. However, this valuable food source carries a risk of poisoning for certain individuals, manifesting symptoms like throat constriction, nausea, and skin eruptions hours after consumption. While causes such as copper pyrites, parasitic crabs, or star-fish spawn have been proposed, the true cause likely resides in individual predisposition, with the simple remedy being an emetic and acidulated beverages.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5f563605-1981-43e7-9e6b-77568f35d1a6",
+     "origin": "essay",
+     "text": "Chapter 63 of 87, 'Cartilaginous Fish Anatomy (3 of 7)': The flatfish group, exemplified by the dab (Platessa limanda), is distinguished by hard, dentate scales and a body form that is rhomboidal like the turbot. In these species, the eyes are typically situated on the right side, the dorsal fin extends only to a line with the eye leaving an interval before the caudal fin, and the jaws possess a single row of obtuse teeth. This group includes the flounder, plaice, and dab, with the dab being particularly common in Parisian markets. In contrast, the halibut (Hippoglossus vulgaris) inhabits northern seas like those of Europe and Greenland, where it reaches massive sizes, such as seven feet in length and weighing up to four hundred pounds. The halibut's body is more elongated than that of the plaice or flounder, and its jaws and pharyngeans are armed with strong, pointed teeth. The Gadidæ family, which includes the cod and haddock, is characterized by ventral fins positioned under the throat, pointed fins, small soft scales, and unequal-pointed teeth on the jaws and os vomer arranged in several rows. The cod-fish is a voracious sea-dweller with a vast stomach capable of consuming fish, crabs, molluscs, and even pieces of wood. Its anatomy is distinct: the head is compressed with eyes placed closely together and veiled by a transparent membrane, a feature once thought to aid navigation through ice but unsupported by other naturalists. The jaws are unequal with mobile teeth that can be hidden or raised, while the fins are arranged in specific clusters—three dorsal, two anal, narrow pectoral, and a slightly forked caudal fin. Its coloration is an ashy grey spotted with yellow on the back and white or reddish beneath. This species inhabits the Northern Ocean between the fortieth and sixty-sixth degrees of latitude, favoring specific ranges off Greenland and the vast banks of Newfoundland, where it swarms alongside herrings. The processing of this fish varies by location and fleet. In Newfoundland, the initial separation of intestines and salting occurs in a shed raised on piles, half in the water and half on shore, where laborers work amidst strong odors produced by the fish. A cauldron sunk in the earth collects oil pressed from the liver, which is then drawn off into casks. Drying sheds, now often of stone, are placed where wind can blow freely, as the wind is the primary agent for drying while the sun merely scorches. In other fisheries, particularly French fleets, cod are sent to France merely salted, with the curing completed later in ports like Rochelle. In home fisheries, cod are eaten fresh or cured simply by splitting them, washing away blood, removing part of the backbone, draining them, and laying them in vats covered with salt and heavy weights. Once removed, they are drained, brushed, bleached on beaches or rocks, and finally collected into heaps called 'steeples' where a whitish 'bloom' appears, signaling readiness for market. The female cod is very prolific, with roe sometimes constituting half the fish's gross weight and specimens carrying over eight million eggs, spawning in mid-winter. Growth is slow, with some cod gaining only eight to twelve ounces per annum despite abundant food. The cod fishery relies on a specific mechanical setup involving long lines known as 'taes,' which are deployed from small boats or schooners anchored in fifty to sixty fathoms of water. A crew of eight to twelve men operates these lines, each consisting of fifty fathoms of line holding a hundred baited hooks. The operation requires precise coordination: a cork buoy with a flagstaff marks the station, held down by a 'pow end' anchored to the bottom, while the main fishing line is paid out as the boat sails at four to five knots. The baiting strategy is equally critical, utilizing fresh bait like herring, whiting, and capelan, the latter of which migrate in massive shoals from the North Sea to Newfoundland, providing an abundant supply for the hooks.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1e6e19a8-2d2e-41fb-9b5c-9c78d704c0ce",
+     "origin": "essay",
+     "text": "Chapter 82 of 87, 'Clupeid Species: Shad & Pilchard (1 of 2)': The pilchard, Clupea pilchardus, stands as a native inhabitant of our shores, dispelling older beliefs that it was migratory like the herring. While known to spawn in May, the usual breeding time is October, with authorities suggesting it breeds only once annually. Its presence in shallow water generates immense excitement along the Cornwall coast, where watchers known as 'huers' stand on cliffs to signal approaching shoals to boats below. The young of the pilchard is believed to be the sardine of commerce, a species taken in the Channel, Brittany, Cornwall, the Mediterranean, and Sardinia. Fishing methods vary significantly by region; Basque fishermen use a sack-like net with rings at the corners, while Cornish operations employ boats carrying five men each, utilizing floating-nets drawn only when fully charged. The catch is arranged bed upon bed in osier baskets, with boats returning to port after securing twenty-five thousand fishes. The fishery lasts five or six months, yielding about six hundred millions of sardines. On the Cornish coast, the fishery is a staple industry pursued systematically, with pilchards appearing in shoals past the Scilly Islands as early as July and moving north to Devonshire and the south coast of Ireland by October and November. A shoal of pilchards approaching the shore creates a visual phenomenon resembling the shadow of a dark cloud. As the shoal draws nearer, the fish leap and play on the surface, eventually huddling so close to the beach that they can be caught in water fifty or sixty feet deep. In massive shoals, the pressure of the fish behind forces those in front up onto the shore. The capture process relies on a specific sequence of signals; once the huer discerns the shoal, he waves a bush to signal the beach and the seine-boat. The boat, carrying a large seine of one hundred and ninety fathoms in length and fifteen tons burden, rows out to the shoal. The grand objective is to enclose the entire shoal within an oblong barrier of netting, using leads to sink one side to the bottom and corks to buoy the other. Once secured, the net acts as a reservoir that can remain in the water for a week or more. A second, smaller net called the 'tuck' is then deployed inside the seine to bring the fish closer to the surface for collection. The pilchard fishery represents a moment of intense collective effort where the net rises from the water to reveal a teeming mass of fish. In contrast, the anchovy fishery is a Mediterranean operation focused on preservation rather than immediate bulk hauls. These small, slender fish, greenish on the back and silvery below, are only fit for consumption after being cured. The process involves placing them in strong brine, removing heads and entrails, and layering them in alternate strata of salt within barrels or tin boxes before hermetically sealing them for transport to markets across Europe. The mackerel is a voracious predator defined by its ability to traverse the sea in direct or sinuous courses, distinct from the periodical circles traced by other species like the tunny. Its distribution is not uniform; different varieties haunt specific neighborhoods, appearing late in the season at the Orkneys despite their presumed ascent from Polar seas. Biologically, the mackerel possesses phosphorescent properties that cause it to shine in the dark, particularly after death. Its ecological role is that of a hardy predator, attacking fishes much larger and stronger than itself, and it is even noted for loving human flesh, as evidenced by historical accounts of shoals attacking a bathing sailor.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+     "origin": "action",
+     "text": "observe the oystercatcher on the tide",
+     "sim": 0.835
+    },
+    {
+     "fragment_id": "d94f052f-b815-44fa-b981-64f5104bcd98",
+     "origin": "action",
+     "text": "observe oystercatchers on the tideline",
+     "sim": 0.83
+    },
+    {
+     "fragment_id": "d6b29d24-15fa-4c34-8710-7ba286a0bfa1",
+     "origin": "action",
+     "text": "observe the oystercatcher on the tideline",
+     "sim": 0.809
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is specific about the oystercatcher's behavior at the tide-edge, but the ground only mentions observing the oystercatcher on the tide, which is a broader action.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "9d984a0c-95bb-444b-a5ad-ee0420ef0b7d",
+    "origin": "journal",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline reading what the sea has left. An oystercatcher works the tide-edge ahead of me, piping, on stilt-red legs. The bird moves along the wet sand while I observe the shells and debris the water deposited."
+   },
+   {
+    "fragment_id": "2460a338-68c3-43f5-ab39-f60ecf2d04db",
+    "origin": "journal",
+    "age": "3 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline where the sea has left its mark. An oystercatcher stands ahead with stilt-red legs, piping as it works the tide-edge. The bird moves along the wet sand, its beak picking at the surface."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 10,
+   "outcome": "found",
+   "secs": 10.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 171,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798048493.3,
+ "tries": 0
+}

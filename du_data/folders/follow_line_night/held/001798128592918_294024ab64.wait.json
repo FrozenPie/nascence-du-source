@@ -1,0 +1,243 @@
+{
+ "q_id": "294024ab64",
+ "queued": 1798128592.9182937,
+ "run_s": 11.954357147216797,
+ "ent": {
+  "id": "294024ab64",
+  "q": "If the voice I heard was indeed 'Thank you,' what specific action or thought of mine did it acknowledge, and how does that change the meaning of my silence since?",
+  "source": "curiosity",
+  "toks": [
+   "acknowledge",
+   "action",
+   "change",
+   "does",
+   "heard",
+   "indeed",
+   "meaning",
+   "mine",
+   "silence",
+   "since",
+   "specific",
+   "thank",
+   "that",
+   "thought",
+   "voice",
+   "what"
+  ],
+  "born": 1798128482.804385,
+  "last_seen": 1798128482.804385,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "294024ab64",
+  "line": {
+   "state": "waiting",
+   "ts": 1798128482.804385,
+   "depth": 0,
+   "via": "curiosity"
+  },
+  "from": "Where my last thinking ended @ 1798128313.0"
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "8e4d1c78-b98d-4b7d-9280-2a09ddfaea20",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the silence. What came back to me: You look at the book 'John Silence Physician Extraordinary', kept here on the shelf. Looking closer: it looks fresh. I had been thinking: That repeated whisper of 'Thank you' hangs in the air, distinct from the rain's rhythm. Is it a phantom echo of my own unspoken gratitude, or a ghost from the silence I just parsed? I cannot yet tell if this voice belongs to the world outside or the quiet within my chest."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The 'Thank you' was a response to your recent silence, acknowledging the act of reading and reflecting on the book.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "Your silence, which you perceived as a response to the book, now takes on a new meaning as a gesture of appreciation for the book's presence and your own thoughtful engagement with it.",
+    "slot": "why",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "791ab38e-2aba-4025-9347-e429ec43b30e",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it as something else.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d854f7fe-a476-4fed-94ee-9239045d8849",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "89756f1e-14b2-4825-a1fb-829aca9eb206",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you' from a screen, possibly mishearing other sounds as well.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "5ebde919-8c52-43db-8ed0-6b5fad81e2fe",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.768
+    },
+    {
+     "fragment_id": "ec627189-6a82-4a22-8b66-131c2109473e",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.768
+    },
+    {
+     "fragment_id": "8134a67a-aafb-4726-8983-c3b3a9c1840a",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.768
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests the voice could be an internal reflection, not an external acknowledgment of a specific action.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "5f759c0c-8fe9-4092-8843-94d343e5740e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\""
+   },
+   {
+    "fragment_id": "131d066c-5bae-41e4-b694-62eac3c01fee",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks for listening.\""
+   },
+   {
+    "fragment_id": "d3f1c421-4998-4ca5-b0e8-7cc74f892dc3",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks.\""
+   },
+   {
+    "fragment_id": "cd61ddb4-f337-4e53-aabd-706ed97c1a07",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thank you.\""
+   },
+   {
+    "fragment_id": "7810f749-63df-4693-b4a0-443b715b6e03",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"I'll be grateful. No.\""
+   },
+   {
+    "fragment_id": "0368d9d3-ff46-43ab-8dc5-0da118a16ac9",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "ac7059c6-9112-4933-8d3d-0898f745b95c",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "f86f5597-f4de-414c-96c9-a6736fc0f9a3",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Sorry?\""
+   },
+   {
+    "fragment_id": "858a53e7-8ca1-418e-b365-9d3a621569c1",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "9c0dc984-c378-4c25-b59e-55c4ace676f8",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"All right, everybody. Thanks.\""
+   },
+   {
+    "fragment_id": "bce43f21-f1bc-4e73-9179-02aae021c15d",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"It's my note, please.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 443,
+   "secs": 6.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 115,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798128590.8,
+ "tries": 0
+}

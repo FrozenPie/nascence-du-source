@@ -1,0 +1,244 @@
+{
+ "q_id": "0dd219561a",
+ "queued": 1798015206.3782291,
+ "run_s": 13.037934303283691,
+ "ent": {
+  "id": "0dd219561a",
+  "q": "[withheld: another person's speech or name]",
+  "source": "asked",
+  "toks": [
+   "distinct",
+   "distorted",
+   "echo",
+   "just",
+   "[withheld: another person's speech or name]",
+   "source",
+   "that",
+   "truly",
+   "unknown",
+   "voice"
+  ],
+  "born": 1798015191.9995074,
+  "last_seen": 1798015191.9995074,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "repeated voices",
+  "asked_by": {
+   "train_id": "t_f850c5",
+   "ledger_idx": 5,
+   "cycle_id": "509e1501",
+   "ts": 1798015191.8830366
+  },
+  "about_key": "0dd219561a",
+  "line": {
+   "state": "fired",
+   "ts": 1798015192.556812,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798015192.4672341
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "f1df53aa-2090-4fb0-b414-a7fb50964221",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "76533b82-49ba-44e5-b866-04c53e18bc2d",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "[withheld: another person's speech or name]",
+    "slot": "who",
+    "checkable": "memory"
+   },
+   {
+    "text": "[withheld: another person's speech or name]",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "[withheld: another person's speech or name]",
+    "slot": "what",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "19d99af7-8213-4f15-ab22-f4b1f4bc65ee",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f1df53aa-2090-4fb0-b414-a7fb50964221",
+     "origin": "action",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "154f2222-d7ae-455f-9144-ea9045dd5b95",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "19d99af7-8213-4f15-ab22-f4b1f4bc65ee",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.734
+    },
+    {
+     "fragment_id": "154f2222-d7ae-455f-9144-ea9045dd5b95",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.709
+    },
+    {
+     "fragment_id": "232e41a2-01bb-400a-bd97-716dd5f469ab",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.7
+    }
+   ]
+  },
+  "against": {
+   "text": "[withheld: another person's speech or name]",
+   "cites": [],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "19d99af7-8213-4f15-ab22-f4b1f4bc65ee",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "154f2222-d7ae-455f-9144-ea9045dd5b95",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "232e41a2-01bb-400a-bd97-716dd5f469ab",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "8cd2526c-f1ce-4dc1-81df-a8eaf3f603e6",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "fd07d0a4-140f-466a-aa14-28eea0122af9",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "b4531893-c170-4dbe-9cc0-681742267214",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "f1ed67ef-8631-410b-a2e4-0f030468dfc3",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "bee3363b-9879-49cd-bdf7-f19e5eea53f5",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "267d5e16-4dfa-4093-804a-8f8380f3de0d",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "989bd6bd-56b1-416b-b23e-29b2869afa48",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "secs": 3.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 141,
+   "cites": 0
+  }
+ },
+ "train_id": "t_f850c5",
+ "depth": 0,
+ "ask_ts": 1798015203.2,
+ "tries": 0
+}

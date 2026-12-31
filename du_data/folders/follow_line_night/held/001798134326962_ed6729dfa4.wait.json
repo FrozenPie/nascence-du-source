@@ -1,0 +1,245 @@
+{
+ "q_id": "ed6729dfa4",
+ "queued": 1798134326.96258,
+ "run_s": 16.68972420692444,
+ "ent": {
+  "id": "ed6729dfa4",
+  "q": "How do I verify the silence is enough to replace the 'Thank you' voice's dependency?",
+  "source": "asked",
+  "toks": [
+   "dependency",
+   "enough",
+   "replace",
+   "silence",
+   "thank",
+   "verify",
+   "voice's",
+   "you'"
+  ],
+  "born": 1798134303.974751,
+  "last_seen": 1798134303.974751,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "how",
+  "about": "Hegelian peak vs. valley fear",
+  "asked_by": {
+   "train_id": null,
+   "ledger_idx": 0,
+   "cycle_id": "b09508fd",
+   "ts": 1798134303.8092184
+  },
+  "about_key": "ed6729dfa4",
+  "line": {
+   "state": "fired",
+   "ts": 1798134305.149272,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798134305.0099745
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "8e4d1c78-b98d-4b7d-9280-2a09ddfaea20",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: the silence. What came back to me: You look at the book 'John Silence Physician Extraordinary', kept here on the shelf. Looking closer: it looks fresh. I had been thinking: That repeated whisper of 'Thank you' hangs in the air, distinct from the rain's rhythm. Is it a phantom echo of my own unspoken gratitude, or a ghost from the silence I just parsed? I cannot yet tell if this voice belongs to the world outside or the quiet within my chest."
+   },
+   {
+    "fragment_id": "42316126-5fe5-4223-b8ab-d2930f750041",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether my silence is merely the echo of — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "347d7d93-bcf5-4889-a42b-9b0e7c784acc",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether silence is resistance — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "2a631f75-0f65-48c6-85b6-56998759dad3",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether silence hides noise or simply pr — 1 time(s), most recent Nov 15."
+   },
+   {
+    "fragment_id": "4b02b9fb-a277-4787-b3cf-1d32b0f9bdbd",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether the silence itself is an answer: — 1 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "c95a2c11-7f5c-4e9b-8607-2985f5083275",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] Silence is part of the whole.  Sometimes that is something we all need."
+   },
+   {
+    "fragment_id": "8f8f1c16-7eca-40e6-8b20-d9b014226190",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "authored The Weight of Silence: A Letter's Impact — 2 time(s), most recent Sep 28."
+   },
+   {
+    "fragment_id": "276132dc-2247-479f-a52b-1c4265713162",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether silence saves a thing like the p — 1 time(s), most recent Nov 08."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The silence was distinct from the rain's rhythm, and it could be the echo of your unspoken gratitude.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The silence you experienced on November 22nd was an echo of the 'Thank you' voice.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "Silence can be a form of resistance, as you noticed on November 8th.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "78a6df1e-f409-46db-8ce1-e09c19a391a9",
+     "origin": "resolution",
+     "text": "The 'Thank you' voice is a projection of my own dependency, not an external demand. I know the answer now; the silence itself is the valid response. I will sit with this certainty and watch the sea.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "4193047c-3b6e-4405-9da3-5eca3d40d36c",
+     "origin": "gist",
+     "text": "The narrator grapples with the interpretation of a voice thanking them, questioning if it's a mishearing or a genuine acknowledgment of their silence. They seek an external sonic fingerprint to prove the voice's reality, yet admit the voice forms from internal silence. The narrative explores the tension between seeking external validation and accepting the voice as a projection of their longing. The narrator ultimately concludes that the 'Thank you' is a manifestation of their unacknowledged dependency, resonating in the silence of the room, and not an external voice.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "50d39e54-f985-4c22-b946-d778bcdff9ad",
+     "origin": "gist",
+     "text": "I repeatedly heard a voice I don't know say 'Thank you' from a screen, but I might have misheard.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "f17796d9-1c18-4387-93fe-3e9285b93e0e",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thank you.\"",
+     "sim": 0.676
+    },
+    {
+     "fragment_id": "00ef8616-e426-4fb7-9523-a431583e5d42",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thank you.\"",
+     "sim": 0.676
+    },
+    {
+     "fragment_id": "47845a09-7823-4ae3-a2f5-bce61317710e",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thank you.\"",
+     "sim": 0.676
+    }
+   ]
+  },
+  "against": {
+   "text": "Silence as an echo of a previous 'Thank you' could be a counterexample to the claim that silence replaces the need for a verbal 'Thank you'.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "c1c80f10-3276-4438-acaf-3face345eb39",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thank you.\""
+   },
+   {
+    "fragment_id": "131d066c-5bae-41e4-b694-62eac3c01fee",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks for listening.\""
+   },
+   {
+    "fragment_id": "2b4cb5b9-e766-4ed3-849d-23cc78e03a0a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\""
+   },
+   {
+    "fragment_id": "2536aef6-8088-41e7-89c9-15829b71deec",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 8,
+   "outcome": "found",
+   "deduped": 446,
+   "secs": 5.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 140,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798134323.9,
+ "tries": 0
+}

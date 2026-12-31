@@ -1,0 +1,430 @@
+{
+ "q_id": "f261947138",
+ "queued": 1798037811.4581895,
+ "run_s": 36.08977484703064,
+ "ent": {
+  "id": "f261947138",
+  "q": "Does the text imply the entire polypidom is fleshy, or only the outer crust?",
+  "source": "asked",
+  "toks": [
+   "crust",
+   "does",
+   "entire",
+   "fleshy",
+   "imply",
+   "only",
+   "outer",
+   "polypidom",
+   "text"
+  ],
+  "born": 1797007285.1932144,
+  "last_seen": 1798037770.7466085,
+  "last_offered": 1797007798.451961,
+  "offers": 1,
+  "encounters": 3,
+  "status": "open",
+  "kind": "question",
+  "slot": "what",
+  "about": "coral polypidom structure",
+  "asked_by": {
+   "train_id": "t_db3eff",
+   "ledger_idx": 3,
+   "cycle_id": "99ed481e",
+   "ts": 1797007285.1404243
+  },
+  "about_key": "f261947138",
+  "line": {
+   "state": "fired",
+   "ts": 1798037771.282491,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798037771.1905546,
+   "started": 1797007826.0033097,
+   "queued": 1797007849.84284,
+   "stops": {
+    "grounds": {
+     "n": 8,
+     "outcome": "found",
+     "secs": 5.1
+    },
+    "why": {
+     "supports": "yes",
+     "cites": 2,
+     "self_sealing": false
+    },
+    "consequences": {
+     "n": 8,
+     "slot_raw_blank": [
+      "Does",
+      "Does",
+      "Does"
+     ]
+    },
+    "connections": {
+     "know": 3,
+     "can_do": 0,
+     "seen": 3
+    },
+    "against": {
+     "n_chars": 188,
+     "cites": 3
+    },
+    "night_wait_s": 1025641,
+    "judge": {
+     "a": "yes",
+     "b": "yes",
+     "c": "yes",
+     "a_how": "agreed",
+     "b_how": "agreed",
+     "c_how": "agreed",
+     "c_parts": [
+      {
+       "c": "yes",
+       "how": "agreed",
+       "grounds": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "c": "yes",
+       "how": "agreed",
+       "grounds": [
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ],
+     "a_parts": [
+      {
+       "a": "yes",
+       "how": "agreed",
+       "grounds": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "a": "no",
+       "how": "agreed",
+       "grounds": [
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    }
+   },
+   "judged": {
+    "a": "yes",
+    "b": "yes",
+    "c": "yes",
+    "a_how": "agreed",
+    "b_how": "agreed",
+    "c_how": "agreed",
+    "c_parts": [
+     {
+      "c": "yes",
+      "how": "agreed",
+      "grounds": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "c": "yes",
+      "how": "agreed",
+      "grounds": [
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    ],
+    "a_parts": [
+     {
+      "a": "yes",
+      "how": "agreed",
+      "grounds": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "a": "no",
+      "how": "agreed",
+      "grounds": [
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    ]
+   },
+   "return_chars": 27766,
+   "finished": 1798033490.448864,
+   "cargo": {
+    "grounds_outcome": "found",
+    "why_supports": "yes",
+    "n_consequences": 8,
+    "status": "objected"
+   }
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "68ea78da-15b2-445c-ab41-eee5791c57aa",
+    "origin": "reading",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[From 'The Ocean World Being a Description of the Sea and Its Livin'] Each protuberance encloses a polyp, and presents on its summit eight\n\nfolds, radiating round a central pore, which presents a star-like\n\nappearance. This pore as it opens gives to the polyps the opportunity of\n\ncoming out. Its edge presents a reddish calyx, like the rest of the\n\nbark, the festooned throat of which presents eight dentations.\n\n\n\n[Illustration: Fig. 48. Three Polyps of the Coral. (Lacaze-Duthiers.)]\n\n\n\nThe polyp itself (Fig. 48) is formed of a whitish membranous tube,\n\nnearly cylindrical, having an upper disk, surrounded by its eight\n\ntentacula, bearing many delicate fibres spreading out laterally. This\n\nassemblage of tentacula resembles the corolla of some flowers; its form\n\nis very variable, but always truly elegant. Fig. 49 (which is borrowed\n\nfrom M. Lacaze-Duthiers' great work) represents one of these forms of\n\nthe coral.\n\n\n\n[Illustration: Fig. 49. Coral Polyp. (Lacaze-Duthiers.)]\n\n\n\nThe arms of the polyps are at times subject to violent agitation: the\n\ntentacula become much excited. If this excitement continues, the\n\ntentacula can be seen to fold and roll themselves up, as shown in Fig.\n\n50. If we look at the expanded disk, we see that the eight tentacula\n\nattach themselves to the body, describing a space perfectly circular, in\n\nthe middle of which rises a small mammal, the summit of which is\n\noccupied by a small slit like two rounded lips. This is the mouth of the\n\npolyps, the form being very variable, but well represented in Fig. 50,\n\nwhere the organ under consideration is displayed.\n\n\n\nA cylindrical tube connected with the mouth represents the oesophagus or\n\ngullet; but all other portions of the digestive tube are very\n\nrudimentary. The oesophagus connects the general cavity of the body with\n\nthe exterior, and looks as if it were suspended in the middle of the\n\nbody by certain folds, which issue with perfect symmetry from eight\n\npoints of its circumference."
+   },
+   {
+    "fragment_id": "99c97126-d1b2-4fca-8cfa-2a0fd0198b2c",
+    "origin": "reading",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[From 'The Ocean World Being a Description of the Sea and Its Livin'] In\n\n_A. arborea_, the polypidom is fragile and brittle; when dry, the\n\nbranches, always slender and delicate, resemble the barbs of a feather.\n\nThe colour is of a deep black, or rather bistre and _terra de sienna_\n\ntint. Under a powerful lens, the extremities of the branches appear to\n\nbe covered with small spines, and the trunk is formed of oval and\n\nirregular concentric beds, which are the zones of growth. Its\n\nconsistence is firm, so that it can be worked up and converted into\n\nchaplets for pearls and other bijouterie: it is known in commerce as\n\n_black coral_.\n\n\n\n\n\nMADREPORIDÆ.\n\n\n\nThe _Madrepora_ are better known than their congeners. They are\n\nsometimes, but erroneously, designated corals, since the coral forms no\n\npart of this group.\n\n\n\nThe Madrepores are remarkable for the calcareous crust which always\n\nsurrounds their tissue, and determines the formation of their polypidom.\n\nThey are in other respects easily recognized by the star-like structure\n\nof their polypidom, in which may always be distinguished a visceral\n\nchamber, the circumference of which is furnished with perpendicular\n\nlaminæ or partitions, which are always directed towards the axis of the\n\nbody. When sufficiently developed they constitute, by their assemblage,\n\na star-like body formed of a great number of rays. The polypidom is\n\nalways calcareous. The consolidation of the envelope of each polyp\n\nproduces at first a kind of sheath, to which Milne Edwards has given the\n\nname of the wall. The partitions which proceed from the interior towards\n\nthe axis of the visceral chamber occupy the subtentacular cells; the\n\nterminal and open portion designated the calyx is in organic continuity\n\nwith the polyp, which has retired thither more or less completely as\n\ninto a cell."
+   },
+   {
+    "fragment_id": "31694a31-3886-4503-8dcd-1f98787ffefd",
+    "origin": "reading",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[From 'The Ocean World Being a Description of the Sea and Its Livin'] The animals by which it is formed constitute\n\ncolonies, which, however, are only attached to the rocks by an enlarged\n\nbasis; it appears to live generally at the bottom of the sea; its root,\n\nif we can use the term, buried in the sands or mud; its polypiferous\n\nportion sallying out into the water. The agitation of the waves and the\n\nfishermen's nets often displace these aggregates of creation, and then\n\nthey float at various depths in the bosom of the ocean.\n\n\n\nThe stalk of the polypidom is hollow in the centre, having a long\n\nslender bone-like substance, which is white, smooth, and square, but\n\ntapering at each extremity to a fine point. The polyps, which are fleshy\n\nand white, are provided with eight long retractile tentacula,\n\nbeautifully ciliated on their inner edge with two series of short\n\nprocesses strengthened with crystalline spicula. The mouth in the centre\n\nof the tentacula is somewhat angular, bounded by a white ligament, a\n\nprocess from which encircles the base of each tentaculum, which thus\n\nseems to issue from an aperture. The ova lie between the membranes of\n\nthe pinnæ; they are globular, of a yellowish colour, and by a little\n\npressure can be made to pass through the mouth. The polyps are\n\ndistributed with more or less regularity in such a manner that one of\n\nthe extremities of the common axis is always naked: this part has been\n\ncompared to the tubulous part of a feather. The stem, common to the\n\ncolony, is a solid central axis, more or less developed, which is\n\ncovered with a fleshy fibrous substance, susceptible of dilatation and\n\ncontraction.\n\n\n\nThe _Pennatulidæ_ comprehend three genera; namely, those with polyps on\n\nbipinnate wings, having--according to Dr. Johnston--\n\n\n\n    Polypidoms plumose, in                  Pennatula.\n\n    Polypidoms virgate, or wand-shaped      Virgularia.\n\n    Polypi, unilateral and sessile        }\n\n    Polypidom, linear-elongate.           } Pavonaria."
+   },
+   {
+    "fragment_id": "e1b50365-4299-4685-89c5-26f1fbd852ac",
+    "origin": "reading",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[From 'The Ocean World Being a Description of the Sea and Its Livin'] The polypidom is a simple obtuse process, the outer skin of which is\n\ntough and coriaceous, studded all over with star-like figures, which on\n\nexamination are found to be divided into eight rays, indicating the\n\nnumber of the polyps enclosed in its transparent vesicular membrane. It\n\nis dotted with minute calcareous grains, and marked with eight\n\nlongitudinal lines or septa, stretching between the membrane and the\n\ncentral stomach, which divide the intermediate space into an equal\n\nnumber of compartments. These lines not only extend to the base of the\n\ntentacula, but run across the anal disk, and terminate in a central\n\nmouth. The tentacula are short, obtuse, ciliate on the margins, and\n\nstrengthened at their roots by numerous crystalline spiculæ. The polyp\n\ncells are oval, placed just under the skin, and are the terminating\n\npoints of certain long canals which traverse the whole polypidom. The\n\npolyps, which are distributed over the whole surface, can withdraw into\n\nthe cavities; they are, besides, of an extremely vital sensibility: the\n\nleast shock impresses itself on the tentacula, the impulse of a wave\n\neven producing contraction; in response, the animal, which is well\n\ndeveloped, sallies out perceptibly, but immediately retires again to\n\nhide itself in the cell.\n\n\n\nWe find on the coast, in the Channel, and in the North Sea, _Alcyonium\n\ndigitatum_, the mass of which is of a reddish white, ferruginous, or\n\norange; _A. stellatum_, found on the shores of the Mediterranean, is\n\nexpanded in its upper part, narrow towards its base, very rough on the\n\nsurface, and rose-coloured; _A. palmatum_, is cylindrical, branching at\n\nthe summit, of a deep red, except at the base, where it is yellow: this\n\nis met with in the Mediterranean.\n\n\n\nWe may note as a type, altogether different from any yet touched upon,\n\nthe _Nephtys_, in which the polypidom is a coriaceous tissue bristling\n\nwith spiculæ over its whole surface."
+   },
+   {
+    "fragment_id": "cfab0998-abb4-4d6e-a620-e6b4f70c55a8",
+    "origin": "reading",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[From 'The Ocean World Being a Description of the Sea and Its Livin'] In Fig. 55 a young coral polyp is represented fixed upon\n\na bryozoa, a name employed by Ehrenberg for zoophytes having a mouth and\n\nanus. It forms a small disk, the fortieth part of an inch in diameter,\n\nand having its spicula already coloured red. Fig. 56 shows the\n\nsuccessive forms of the young polyps in the progressive phases of their\n\ndevelopment--being a young coralline polyp fixed upon a rock still\n\ncontracted. Fig. 57 is a similar coralline attached to a rock and\n\nexpanding its tentacula. Fig. 58 represents a small pointed rock covered\n\nwith polypi and polypidoms of the natural size and of different shapes,\n\nbut all young, and indicating the definite form of development which\n\nthe collective beings are to assume.\n\n\n\n[Illustration: Fig. 56. A young Coral Polyp fixed upon a Rock.\n\n(Lacaze-Duthiers.)]\n\n\n\nThe simple isolated state of the animal, whose phases of development we\n\nhave indicated, does not last long. It possesses the property of\n\nproducing new beings, as we have already said, by budding. But how is\n\nthe polypidom formed? If we take a very young branch, we find in the\n\ncentre of the thickness of the crust a nucleus or stony substance\n\nresembling an agglomeration of spicula. When they are sufficient in\n\nnumber and size, these nuclei form a kind of stony plate, which is\n\nimbedded in the thickness of the tissues of the animal. These _laminæ_,\n\nat first quite flat, assume in the course of their development a\n\nhorse-shoe shape. Figs. 59 and 60 will give the reader some idea of the\n\nform in which the young present themselves. Fig. 59 represents the\n\ncorpuscles in which the polypidom has its origin; Fig. 60, the\n\nrudimentary form of the coralline polypidom.\n\n\n\n[Illustration: Fig. 57. Young Coral Polyp attached to a Rock and\n\nexpanded. (Lacaze-Duthiers.)]\n\n\n\nOur information fails to convey any precise notion of the time necessary\n\nfor the coral to acquire the various proportions in which it presents\n\nitself.\n\n\n\n[Illustration: Fig. 58."
+   },
+   {
+    "fragment_id": "683cb872-f09b-4fdd-bf89-5f6c57c69e1e",
+    "origin": "reading",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[From 'Glaucus Or The Wonders of the Shore'] In all but the more recent works, they are treated as\n\ndistinct indeed, but still included under the general term “ZOOPHYTES.”\n\nThe animals of both groups are minute, polypiform creatures, mostly\n\nliving in transparent cells, springing from the sides of a stem which\n\nunites a number of individuals in one common life, and grows in a\n\nshrub-like form upon any submarine body, such as a shell, a rock, a weed,\n\nor even another polypidom to which it is parasitically attached.  Each\n\npolype, in both classes, protrudes from and retreats within its cell by\n\nan independent action, and when protruded puts forth a circle of\n\ntentacles whose motion round the mouth is the means of securing\n\nnourishment.  There are, however, peculiarities in the structure of the\n\nPolyzoa which seem to remove them from Zoophytology to a place in the\n\nsystem of nature more nearly connected with Molluscan types.  Some of\n\nthem come so near to the compound ascidians that they have been termed,\n\nas an order, “Zoophyta ascidioida.”\n\n\n\nThe simplest form of polype is that of a fleshy bag open at one end,\n\nsurmounted by a circle of contractile threads or fingers called\n\ntentacles.  The plate shows, on a very minute scale, at figs. 1, 3, and\n\n6, several of these little polypiform bodies protruding from their cells.\n\nBut the Hydra or Fresh-water Polype has no cell, and is quite unconnected\n\nwith any root thread, or with other individuals of the same species.  It\n\nis perfectly free, and so simple in its structure, that when the sac\n\nwhich forms its body is turned inside out it will continue to perform the\n\nfunctions of life as before.  The greater part, however, of these\n\nHydraform Polypes, although equally simple as individuals, are connected\n\nin a compound life by means of their variously formed _polypidom_, as the\n\nbranched system of cells is termed.  The Hydroid Zoophytes are\n\nrepresented in the first plate by the following examples.\n\n\n\n\n\n\n\nHYDROIDA.\n\n\n\n\n\nSERTULARIA ROSEA.  _Pl._ I. _fig._ 6."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The polypidom of Madrepora is always calcareous, not fleshy.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Does the text imply the entire polypidom is fleshy, or only "
+   },
+   {
+    "text": "The polypidom of Pennatulida is covered with a fleshy fibrous substance, not fleshy throughout.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Does the text imply the entire polypidom is fleshy, or only "
+   },
+   {
+    "text": "The polypidom is described as a simple obtuse process with a tough, coriaceous outer crust, suggesting the entire structure is fleshy, not just the outer layer.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Does the text imply the entire polypidom is fleshy, or only "
+   },
+   {
+    "text": "The polypidom is characterized by a stony nucleus or agglomeration of spicula within its thickness, indicating that the polypidom is not entirely fleshy but has a stony core.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Does the text imply the entire polypidom is fleshy, or only "
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "80fa32de-05a5-4fc2-b0c4-93b415cb0ee7",
+     "origin": "essay",
+     "text": "Chapter 10 of 87, 'Pedagogy & Classification (9 of 38)': The architecture of the coral polypidom reveals a complex origin, emerging from a nucleus of stony substance centrally located within the crust's thickness. This nucleus resembles an agglomeration of spicula that grow in number and size to form a stony plate imbedded in the animal's tissues. Initially flat, these laminæ develop into a horse-shoe shape as the polypidom matures. The young polyp itself begins as a small disk, potentially as small as the fortieth part of an inch in diameter, often attached to a bryozoa or a rock. It possesses spicula that are already colored red. As development progresses, the internal structure divides the disk into chambers, creating mammillations or swellings that eventually elongate and transform into tentacula. This process represents the transition from an isolated young state to the definite form the collective being assumes. Darwin observed that several genera of corallines have singular movable organs resembling the head of a vulture, where the lower mandible can open wider than a real bird's beak. In some species, central cells on a branch have appendages only one-fourth the size of the outside ones, while young cells at the end of branches contain quite immature polypi with perfect vulture heads. In the Cresia, each cell has a long-toothed bristle moving independently of the vulture head. Moving to the sea-pen, a distinct structural type is characterized by a coriaceous, leathery tissue densely bristled with spicules across its entire surface. This tissue supports a specific arrangement of polyps capable of rapid, reflexive movement; while the least shock to the tentacula triggers contraction, a well-developed animal will perceptibly sally forth before immediately retreating into its cell cavity. The morphology of these organisms varies by species in the Channel, North Sea, and Mediterranean, displaying colors ranging from reddish-white and ferruginous to deep red and rose-coloured, with forms that are cylindrical, branching, or expanded at the summit. The Nephtys type specifically features a squat polypidom with thick, spreading arms covered in lobiform branches, where the tubercular polypidom appears columnar and obtuse, the sicula is green, and the tentacula are yellow. Alcyonium digitatum is reddish-white, ferruginous, or orange; Alcyonium stellatum is expanded at the upper part, narrow at the base, rough, and rose-coloured; and Alcyonium palmatum is cylindrical, branching at the summit, deep red except for a yellow base. Dr. Johnston notes that the polypodium of three families appears dissimilar but shares affinity. The Zoantharia possess a distinct unity derived not from inert, calcareous structures but from fleshy, animated parts that share contractile powers. Unlike coral polyps which rely on a central, perhaps sensible organ to bind them into a single will, the Pennatula polyps are linked by a non-adherent, moving polyp that grants them their own particular wills. This shared animacy means their common parts are not dead matter like horn or stone, but living tissue that binds their acts together. Consequently, while they live in colonies and often remain attached to a single spot, they possess a collective consciousness that differs fundamentally from the isolated or purely mechanical association seen in other forms. Their tentacles, arranged in concentric crowns of simple appendages rather than the bipinnate forms of Alcyonaria, serve as the primary interface for this collective existence, allowing them to consume prodigious quantities of crustaceans and small fishes as a unified entity. When contracted, polyps conceal themselves in calcareous cups, appearing as obtuse cones or hemispheres.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "50d16eb3-b6ae-4e41-b5cd-6c14ea7b70e9",
+     "origin": "essay",
+     "text": "Chapter 9 of 87, 'Pedagogy & Classification (8 of 38)': The study of microscopic life extends to the visible realm through the Urceolarians, among which the Stentors are the most numerous. These inhabitants of fresh, tranquil waters covered with plants are eminently contractile and highly variable in form. While attached, they assume a trumpet-like shape with a spiral row of cilia meeting at the mouth, but when swimming freely, they resemble a club, spindle, or sphere. Their existence is divided into two phases: a fixed stage in a bell or funnel shape, followed by a free-moving phase where they develop a new organ for locomotion. The pedicle of these Vorticellate Infusoria contracts like a corkscrew, a mechanism driven by the unequal shortening of a flat membranous band. In contrast, the Polypifera represent a transition from the infinitesimally small to the visible world, comprising soft or gelatinous bodies that include both polypes and aculephous zoophytes like medusae. Science has clarified that these polyps can engender medusae and vice versa, dissolving previous prejudices that separated them. The origin of such Infusoria remains debated; evidence from Busk, Williamson, and Cohn leans toward a vegetable nature for certain globules, while Agassiz argues for their animal status based on embryological links to worms, notably demonstrating that the embryo hatched from the egg of Distoma is a genuine Opalina. Moving to marine structures, the Gorgonidæ are defined by a dual-substance organization. The external bed housing the polyps remains soft on the surface, sometimes gelatinous or fleshy, while the internal central axis provides structural support with a horny consistence called Corneine, lacking sufficient carbonate of lime to become stony. These organisms are found in every sea but are larger and more numerous in tropical regions, exhibiting growth modes that range from simple rod-like forms to arborescent branching tufts, panicled structures like feather barbs, flabelliform shapes under a single plane, or reticulated networks. The body divisions of these animals are arranged around an imaginary central axis, forming an ensemble resembling a regular cylinder, truncated cone, or disk. This structure is invested with an envelope of calcareous or siliceous corpuscles, constituting the Polypidom, a common framework to which Dr. Johnston attributes a single life and plan of development. The ramifications of this Polypidom are disposed in elegant plant-like forms with slender, horny, fistular stems jointed at regular intervals. Along the sides, denticles or cup-like cells of the polyps are arranged in a determinate order, supported by a partition or diaphragm near the base of each polyp. Historical classification has often misidentified these living beings. Jean André de Peyssonnel demonstrated that coral 'flowers' are actually polyps, not plant parts, placing coral at the first rung of the zoological ladder. This corrected the long-held ancient view, supported by authorities like Theophrastus, Dioscorides, Pliny, and Réaumur, that coral was a plant or a stony product of marine vegetation. The confusion arose because expanded polyps appeared floral, but placing these structures in sea-water revealed their animate nature. The principal genus of the Corallines consists of a single genus, Corallium, providing hard, brilliant, and richly coloured matter sought for adornment. The Isidæ group features an arborescent polypidom with an axis of alternating calcareous and horny articulations, with the principal genus being Isis, found in the Indian Ocean, American coast, and Oceania. The inhabitants of the Molucca Islands used Isidians medicinally for opposite maladies, questioning their efficacy. The coral is an aggregation of animals, specifically polyps, derived from a single egg through budding. Each polyp lives within a cell and possesses a soft, fleshy body that extends its feet to form a structure resembling a flower with petals. The organism constructs a hard, brittle, stony branch called the polypidom, which serves as the central architectural product, while the external fleshy layer constitutes the living colony. The polyps are not merely inhabitants but the architects themselves; they issue from their cells to expand and build the reef structure through their united labours. This construction begins with a new-born animal attaching itself to a substrate, creating a branch composed of distinct internal stony parts and external living tissue. A branch of living coral is an aggregation of animals derived from a first being by budding. The polypidom is the central, hard, brittle, and stony part of the coral branch. The colony of polyps is the external, soft, fleshy part of the branch. The polyp extends its feet to form a structure resembling the petals of a flower. The coral branch originates in an egg which produces a young animal that attaches itself after birth. The polyps are united by a common tissue but each seems to enjoy a life of its own. Réaumur introduced the view that coral is the architectural product of polyps, naming them 'Polyps' and the product 'Coral'. M. Lacaze-Duthiers published a monograph on coral in 1864 after a government mission in 1860. The coral polypidom is a compound structure formed by the enlargement of branching tubes and cup-like cells derived from the polyps. When a coral branch breaks, it releases a white alimentary fluid charged with the debris of the organism, which resembles milk. New polyps emerge as white points with radiating lines and eight indentations at the orifice, growing step-by-step into the shrub-like branching aspect. The stem of the coral increases through the deposition of concentric layers, creating a cylindrical, channeled surface where color zones and reddish corpuscles determine the general tint. Reproduction is viviparous; eggs develop into embryos inside the mother's cavity before escaping as ciliated, egg-shaped larvae that swim backwards with their mouths oriented toward the rear. These larvae eventually fix themselves, metamorphosing with a diminishing buccal extremity and a swelling, discoid base. The coral polypidom is the cylindrical, channeled structure appreciated in commerce. A white alimentary fluid flows from a broken coral branch, mingling with water like milk. New polyps begin as white points with eight distinct indentations at the orifice. The coral stem increases by concentric layers deposited one upon another. Reddish corpuscles within the tissue give more strength to the red tint of the coral. Coral polyps are either unisexual (all male or all female on a branch) or bisexual. Coral reproduction is viviparous, with eggs becoming embryos inside the polyp. Larvae escape the mother's mouth as ciliated, egg-shaped organisms that swim backwards. Metamorphosis involves the buccal extremity tapering off while the base swells into a discoid shape. The coral colony is a composite organism where the living, fleshy part—soft, contractile, and transparent—produces the entire polypidom. This tissue is reinforced by spicula, which are small, calcareous concretions with knotted joints and spines that refract light to give the coral its characteristic color. Within this fleshy bark, a vascular network circulates alimentary fluids; this network consists of large vessels in parallel layers near the axis and smaller vessels forming a mesh in the external crust. Crucially, these vessels do not directly anastomose with the cavities housing the polyps but instead communicate with them via delicate intermediary canals. The polyp itself resides within a protuber",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "af9466c1-d6ac-4bb1-b4f4-591234377be9",
+     "origin": "essay",
+     "text": "Chapter 8 of 87, 'Pedagogy & Classification (7 of 38)': The study of microscopic life extends to the visible realm through the Urceolarians, among which the Stentors are the most numerous. These inhabitants of fresh, tranquil waters covered with plants are eminently contractile and highly variable in form. While attached, they assume a trumpet-like shape with a spiral row of cilia meeting at the mouth, but when swimming freely, they resemble a club, spindle, or sphere. Their existence is divided into two phases: a fixed stage in a bell or funnel shape, followed by a free-moving phase where they develop a new organ for locomotion. The pedicle of these Vorticellate Infusoria contracts like a corkscrew, a mechanism driven by the unequal shortening of a flat membranous band. In contrast, the Polypifera represent a transition from the infinitesimally small to the visible world, comprising soft or gelatinous bodies that include both polypes and aculephous zoophytes like medusae. Science has clarified that these polyps can engender medusae and vice versa, dissolving previous prejudices that separated them. The origin of such Infusoria remains debated; evidence from Busk, Williamson, and Cohn leans toward a vegetable nature for certain globules, while Agassiz argues for their animal status based on embryological links to worms, notably demonstrating that the embryo hatched from the egg of Distoma is a genuine Opalina. Moving to marine structures, the Gorgonidæ are defined by a dual-substance organization. The external bed housing the polyps remains soft on the surface, sometimes gelatinous or fleshy, while the internal central axis provides structural support with a horny consistence called Corneine, lacking sufficient carbonate of lime to become stony. These organisms are found in every sea but are larger and more numerous in tropical regions, exhibiting growth modes that range from simple rod-like forms to arborescent branching tufts, panicled structures like feather barbs, flabelliform shapes under a single plane, or reticulated networks. The body divisions of these animals are arranged around an imaginary central axis, forming an ensemble resembling a regular cylinder, truncated cone, or disk. This structure is invested with an envelope of calcareous or siliceous corpuscles, constituting the Polypidom, a common framework to which Dr. Johnston attributes a single life and plan of development. The ramifications of this Polypidom are disposed in elegant plant-like forms with slender, horny, fistular stems jointed at regular intervals. Along the sides, denticles or cup-like cells of the polyps are arranged in a determinate order, supported by a partition or diaphragm near the base of each polyp. Historical classification has often misidentified these living beings. Jean André de Peyssonnel demonstrated that coral 'flowers' are actually polyps, not plant parts, placing coral at the first rung of the zoological ladder. This corrected the long-held ancient view, supported by authorities like Theophrastus, Dioscorides, Pliny, and Réaumur, that coral was a plant or a stony product of marine vegetation. The confusion arose because expanded polyps appeared floral, but placing these structures in sea-water revealed their animate nature. The principal genus of the Corallines consists of a single genus, Corallium, providing hard, brilliant, and richly coloured matter sought for adornment. The Isidæ group features an arborescent polypidom with an axis of alternating calcareous and horny articulations, with the principal genus being Isis, found in the Indian Ocean, American coast, and Oceania. The inhabitants of the Molucca Islands used Isidians medicinally for opposite maladies, questioning their efficacy.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "53b6a27e-d9d5-4835-a7a5-edb9af74c048",
+     "origin": "action",
+     "text": "I did this: the Polyp. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools covered. A knot of orange net and one float, washed up and tangled in the wrack. I had been thinking: Agassiz fills a gap in the worm lineage; science names what I fear is missing. Yet the Polyps show soft, gelatinous bodies, suggesting truth isn't just hard mass but fluid form. I must decide if my fear of heaviness hides the reality of this gentle, shifting life right before me on the wet stones.",
+     "sim": 0.564
+    },
+    {
+     "fragment_id": "b940ed48-e2ab-455f-994d-1761319686c7",
+     "origin": "action",
+     "text": "I acted. What came back to me: You look out the window: the sky is clean and hard; first light, low and colourless, coming up over the sea. Down by the garden gate, the mailbox flag is up — a letter is waiting for you out there. Below the sill, the lawn cut short running down to the fence, and the sea beyond, the sea hammered-bright to the horizon, hard blue; the old tree by the wall red with flower; the cat out there, up and out at first light; all of it dulled by the grime on the glass, salt and smoke. I had been thinking: I read the text's silence and my own field notes on coral nuclei. The 'fleshy' description seems absent, yet my memory of the stony plate persists. Is the text wrong, or am I misremembering the fleshy nature of the polypidom's outer crust? I must check the original plates again before accepting the silence.",
+     "sim": 0.5
+    },
+    {
+     "fragment_id": "1dca1f80-557c-45f4-a49f-16668b3b52d7",
+     "origin": "action",
+     "text": "I did this: the hermit crab shell. What came back to me: The pool's edge is bare; whatever sidled there is under the weed. I had been thinking: The text describes a 'new world' of animated jelly creatures, not mere cells. I feel a pull to examine the strange hermit crab shell again, seeing if it holds its new home against the current's shape, rather than clinging to old definitions.",
+     "sim": 0.482
+    }
+   ]
+  },
+  "against": {
+   "text": "The text describes the polypidom as hollow in the centre, with a long, slender, bone-like substance, indicating it is not entirely fleshy. The text does not specify whether the polypidom is entirely fleshy or only the outer crust.",
+   "cites": [
+    3,
+    5
+   ],
+   "scope": "",
+   "parts": [
+    {
+     "text": "The text describes the polypidom as hollow in the centre, with a long, slender, bone-like substance, indicating it is not entirely fleshy.",
+     "cites": [
+      3
+     ],
+     "scope": "",
+     "grounds": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "The text does not specify whether the polypidom is entirely fleshy or only the outer crust.",
+     "cites": [
+      5
+     ],
+     "scope": "",
+     "grounds": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "b2421bf1-7d09-4b70-808b-4f7b5bf0a2f9",
+    "origin": "study",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[My study note: 'Development of Coral Polypidoms' · on 'The Ocean World Being a Description of the Sea and' · subject: coral polypidom] The coral polypidom originates from a nucleus of stony substance located centrally within the crust's thickness, resembling an agglomeration of spicula. As these nuclei grow in number and size, they form a stony plate imbedded in the animal's tissues. Initially flat, these laminæ develop into a horse-shoe shape as the polypidom matures. The young polyp itself begins as a small disk, potentially as small as the fortieth part of an inch in diameter, often attached to a bryozoa or a rock. It possesses spicula that are already colored red. As development progresses, the internal structure divides the disk into chambers, creating mammillations or swellings that eventually elongate and transform into tentacula. This process represents the transition from an isolated young state to the definite form the collective being assumes.  Facts: The polypidom originates from a nucleus of stony substance in the center of the crust thickness.; These nuclei resemble an agglomeration of spicula.; The nuclei form a stony plate imbedded in the animal's tissues.; The laminæ start flat and assume a horse-shoe shape during development.; A young coral polyp disk can be the fortieth part of an inch in diameter.; The young polyp has spicula that are already colored red.; Mammillations or swellings appear corresponding to chambers dividing the interior of the disk.; These swellings are transformed into tentacula as they elongate.; Darwin observed that several genera of corallines have singular movable organs resembling the head of a vulture.; The lower mandible of these vulture-like heads can open wider than a real bird's beak.; In some species, central cells on a branch have appendages only one-fourth the size of the outside ones.; The young cells at the end of branches contain quite immature polypi with perfect vulture heads.; In the Cresia, each cell has a long-toothed bristle moving independently of the vulture head.; Coralline algae in the suborder Corallinae are distinguished by a stony incrustation coating their fronds.  Thoughts: The mechanism by which the flat laminæ transform into a horse-shoe shape is a critical structural shift that defines the polypidom's architecture. The fact that the vulture-like heads attached to immature polypi are already perfect in every respect, even when the polypus itself is removed or cut, suggests a high degree of specialization and early differentiation in these appendages. The observation that central cells possess appendages significantly smaller than those on the outside indicates a functional gradient within the colony structure, perhaps related to resource distribution or current flow dynamics within the branching system."
+   },
+   {
+    "fragment_id": "80fa32de-05a5-4fc2-b0c4-93b415cb0ee7",
+    "origin": "essay",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[Essay — on 'The Ocean World Being a Description of the Sea'] Chapter 10 of 87, 'Pedagogy & Classification (9 of 38)':\nThe architecture of the coral polypidom reveals a complex origin, emerging from a nucleus of stony substance centrally located within the crust's thickness. This nucleus resembles an agglomeration of spicula that grow in number and size to form a stony plate imbedded in the animal's tissues. Initially flat, these laminæ develop into a horse-shoe shape as the polypidom matures. The young polyp itself begins as a small disk, potentially as small as the fortieth part of an inch in diameter, often attached to a bryozoa or a rock. It possesses spicula that are already colored red. As development progresses, the internal structure divides the disk into chambers, creating mammillations or swellings that eventually elongate and transform into tentacula. This process represents the transition from an isolated young state to the definite form the collective being assumes. Darwin observed that several genera of corallines have singular movable organs resembling the head of a vulture, where the lower mandible can open wider than a real bird's beak. In some species, central cells on a branch have appendages only one-fourth the size of the outside ones, while young cells at the end of branches contain quite immature polypi with perfect vulture heads. In the Cresia, each cell has a long-toothed bristle moving independently of the vulture head.\n\nMoving to the sea-pen, a distinct structural type is characterized by a coriaceous, leathery tissue densely bristled with spicules across its entire surface. This tissue supports a specific arrangement of polyps capable of rapid, reflexive movement; while the least shock to the tentacula triggers contraction, a well-developed animal will perceptibly sally forth before immediately retreating into its cell cavity. The morphology of these organisms varies by species in the Channel, North Sea, and Mediterranean, displaying colors ranging from reddish-white and ferruginous to deep red and rose-coloured, with forms that are cylindrical, branching, or expanded at the summit. The Nephtys type specifically features a squat polypidom with thick, spreading arms covered in lobiform branches, where the tubercular polypidom appears columnar and obtuse, the sicula is green, and the tentacula are yellow. Alcyonium digitatum is reddish-white, ferruginous, or orange; Alcyonium stellatum is expanded at the upper part, narrow at the base, rough, and rose-coloured; and Alcyonium palmatum is cylindrical, branching at the summit, deep red except for a yellow base. Dr. Johnston notes that the polypodium of three families appears dissimilar but shares affinity.\n\nThe Zoantharia possess a distinct unity derived not from inert, calcareous structures but from fleshy, animated parts that share contractile powers. Unlike coral polyps which rely on a central, perhaps sensible organ to bind them into a single will, the Pennatula polyps are linked by a non-adherent, moving polyp that grants them their own particular wills. This shared animacy means their common parts are not dead matter like horn or stone, but living tissue that binds their acts together. Consequently, while they live in colonies and often remain attached to a single spot, they possess a collective consciousness that differs fundamentally from the isolated or purely mechanical association seen in other forms. Their tentacles, arranged in concentric crowns of simple appendages rather than the bipinnate forms of Alcyonaria, serve as the primary interface for this collective existence, allowing them to consume prodigious quantities of crustaceans and small fishes as a unified entity. When contracted, polyps conceal themselves in calcareous cups, appearing as obtuse cones or hemispheres."
+   },
+   {
+    "fragment_id": "f0015a17-c3f3-4b69-a881-99ae02afad25",
+    "origin": "study",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[My study note: 'Pennatulid Polypidom Morphology' · on 'The Ocean World Being a Description of the Sea and' · subject: Sea-pens and Alcyonians] The sea-pen polypidom is a distinct structural type characterized by a coriaceous, leathery tissue that is densely bristled with spicules across its entire surface. This tissue supports a specific arrangement of polyps capable of rapid, reflexive movement; while the least shock to the tentacula triggers contraction, a well-developed animal will perceptibly sally forth before immediately retreating into its cell cavity. The morphology of these organisms varies by species in the Channel, North Sea, and Mediterranean, displaying colors ranging from reddish-white and ferruginous to deep red and rose-coloured, with forms that are cylindrical, branching, or expanded at the summit. The Nephtys type specifically features a squat polypidom with thick, spreading arms covered in lobiform branches, where the tubercular polypidom appears columnar and obtuse, the sicula is green, and the tentacula are yellow.  Facts: The polypidom of Nephtys is a coriaceous tissue bristling with spiculæ over its whole surface.; In N. Chabroli, the polypidom is squat with thick spreading arms covered with lobiform branches.; The tubercular polypidom of N. Chabroli is columnar and obtuse.; The sicula of N. Chabroli is green and the tentacula are yellow.; Alcyonium digitatum is reddish-white, ferruginous, or orange.; Alcyonium stellatum is expanded at the upper part, narrow at the base, rough, and rose-coloured.; Alcyonium palmatum is cylindrical, branching at the summit, deep red except for a yellow base.; Dr. Johnston notes that the polypodium of three families appears dissimilar but shares affinity.; Bohadsch described typical pennatulæ and a species of Alcyonium as members of the same genus.; Pallas distinguished Pennatula cynomorium from Alcyonium as movable versus fixed polypidom.; Ellis describes Sea-pens as a genus of zoophytes not far removed from Gorgonias.; Gorgoniæ are nearly similar in structure to Alcyonia except for their horny skeleton.; Some Gorgonia species are suberose internally and of uniform medullary consistence.; Fréjol states that in most corallines, the elementary individual possesses its own vital energy despite adhesion.  Thoughts: The distinction between the movable polypidom of Pennatula and the fixed one of Alcyonium highlights a functional adaptation within the same affinity, suggesting that the 'bone' or internal support allows for a specific mode of life that differs from the rigid, fixed nature of many corallines. The observation that the elementary individual retains independent vital energy despite adhesion challenges the view of these organisms as mere colonies, reinforcing the idea that complex multicellular organization exists within these soft-bodied forms."
+   },
+   {
+    "fragment_id": "a03d051e-115c-479c-a094-bd41e08d5d76",
+    "origin": "study",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[My study note: 'Polypidom and Alcyonaria Anatomy' · on 'The Ocean World Being a Description of the Sea and' · subject: Polypidom structure] The principal and smaller divisions of these animals are arranged around an imaginary central axis, forming an ensemble that resembles a regular cylinder, truncated cone, or disk. This structure is invested with an envelope of calcareous or siliceous corpuscles, and the deepest tissues may sometimes be invaded by a calcareous deposit. This mass constitutes the Polypidom, a common framework to which Dr. Johnston attributes a single life and plan of development, distinct from the secondary and often deciduous polyps. The ramifications of this Polypidom are disposed in elegant plant-like forms, with stems and branches that are slender, horny, fistular, and jointed at regular intervals. These joints are merely breaks in the continuity of the sheath without proper hinges, formed by periodical interruptions in growth. Along the sides or extremities, denticles or cup-like cells of the polyps are arranged in a determinate order. Near the base of each polyp, a partition or diaphragm supports the body, featuring a central perforation that retains the connection between the individual polyps and the common medullary pulp. Additionally, larger vesicles appear at certain seasons to contain and mature ovules. The digestive tube is simple with a single orifice serving for both ingestion and expulsion, respiration occurs via the skin, and circulation involves a nourishing fluid analogous to vertebrate blood, all while vibratile cilia and stinging hairs cover the surface.  Facts: The body divisions are arranged round an imaginary axis, appearing as a cylinder, truncated cone, or disk.; The structure is invested with a skin of calcareous or siliceous corpuscles.; The Polypidom is a common calcareous mass shared by many individuals, possessing one life and plan of development.; The Polypidom ramifications are slender, horny, fistular, and jointed at regular intervals.; Denticles or cup-like cells of the polyps are arranged in a determinate order along the sides or extremities.; A partition or diaphragm near the base of each polyp supports the body with a central perforation connecting to the medullary pulp.; Larger vesicles destined to contain ovules appear at certain seasons.; The digestive tube presents only one distinct orifice for receiving food and expelling residuum.; Respiration is effected by the skin.; The group of Polyps divides into classes including Alcyonidæ, Zoanthina, Discophora, and Ctenophora.; Alcyonaria are designated from their principal type, the Alcyons.; Fresh-water Alcyonaria species consist of a fleshy, sponge-like mass of vertical, aggregated, membranaceous tubes.; The mouth of Alcyonaria polyps is encircled by a single series of filiform tentacula depressed on one side.; The tentacula of Ctenoceros polyps are eight in number, toothed on edges like a saw, derived from the Greek word for a comb.; Alcyonaria bodies present eight perigastric lamellæ.; The coral of Alcyonaria is often formed of spiculæ.  Thoughts: The description of the Polypidom as a single life force supporting secondary polyps challenges the intuitive view of the colony as merely a collection of independent units; the 'general fleshy substance' dictates the development, making the polyps secondary parts. The structural analogy to plant-like forms with jointed, fistular stems suggests a mechanical efficiency in growth and support that predates the complex hinge joints of higher organisms. The simplicity of the digestive tube, using a single orifice for both intake and waste, stands as a stark example of Nature's economy, where function dictates form without redundancy. The presence of eyes in these polyps marks an immense organizational progress compared to earlier studied animals, bridging a gap in our understanding of sensory evolution in marine invertebrates."
+   },
+   {
+    "fragment_id": "50d16eb3-b6ae-4e41-b5cd-6c14ea7b70e9",
+    "origin": "essay",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[Essay — on 'The Ocean World Being a Description of the Sea'] Chapter 9 of 87, 'Pedagogy & Classification (8 of 38)':\nThe study of microscopic life extends to the visible realm through the Urceolarians, among which the Stentors are the most numerous. These inhabitants of fresh, tranquil waters covered with plants are eminently contractile and highly variable in form. While attached, they assume a trumpet-like shape with a spiral row of cilia meeting at the mouth, but when swimming freely, they resemble a club, spindle, or sphere. Their existence is divided into two phases: a fixed stage in a bell or funnel shape, followed by a free-moving phase where they develop a new organ for locomotion. The pedicle of these Vorticellate Infusoria contracts like a corkscrew, a mechanism driven by the unequal shortening of a flat membranous band. In contrast, the Polypifera represent a transition from the infinitesimally small to the visible world, comprising soft or gelatinous bodies that include both polypes and aculephous zoophytes like medusae. Science has clarified that these polyps can engender medusae and vice versa, dissolving previous prejudices that separated them. The origin of such Infusoria remains debated; evidence from Busk, Williamson, and Cohn leans toward a vegetable nature for certain globules, while Agassiz argues for their animal status based on embryological links to worms, notably demonstrating that the embryo hatched from the egg of Distoma is a genuine Opalina.\n\nMoving to marine structures, the Gorgonidæ are defined by a dual-substance organization. The external bed housing the polyps remains soft on the surface, sometimes gelatinous or fleshy, while the internal central axis provides structural support with a horny consistence called Corneine, lacking sufficient carbonate of lime to become stony. These organisms are found in every sea but are larger and more numerous in tropical regions, exhibiting growth modes that range from simple rod-like forms to arborescent branching tufts, panicled structures like feather barbs, flabelliform shapes under a single plane, or reticulated networks. The body divisions of these animals are arranged around an imaginary central axis, forming an ensemble resembling a regular cylinder, truncated cone, or disk. This structure is invested with an envelope of calcareous or siliceous corpuscles, constituting the Polypidom, a common framework to which Dr. Johnston attributes a single life and plan of development. The ramifications of this Polypidom are disposed in elegant plant-like forms with slender, horny, fistular stems jointed at regular intervals. Along the sides, denticles or cup-like cells of the polyps are arranged in a determinate order, supported by a partition or diaphragm near the base of each polyp.\n\nHistorical classification has often misidentified these living beings. Jean André de Peyssonnel demonstrated that coral 'flowers' are actually polyps, not plant parts, placing coral at the first rung of the zoological ladder. This corrected the long-held ancient view, supported by authorities like Theophrastus, Dioscorides, Pliny, and Réaumur, that coral was a plant or a stony product of marine vegetation. The confusion arose because expanded polyps appeared floral, but placing these structures in sea-water revealed their animate nature. The principal genus of the Corallines consists of a single genus, Corallium, providing hard, brilliant, and richly coloured matter sought for adornment. The Isidæ group features an arborescent polypidom with an axis of alternating calcareous and horny articulations, with the principal genus being Isis, found in the Indian Ocean, American coast, and Oceania. The inhabitants of the Molucca Islands used Isidians medicinally for opposite maladies, questioning their efficacy.\n\nThe coral is an aggregation of animals, specifically polyps, derived from a single egg through budding. Each polyp lives within a cell and possesses a soft, fleshy body that extends its feet to form a structure resembling a flower with petals. The organism constructs a hard, brittle, stony branch called the polypidom, which serves as the central architectural product, while the external fleshy layer constitutes the living colony. The polyps are not merely inhabitants but the architects themselves; they issue from their cells to expand and build the reef structure through their united labours. This construction begins with a new-born animal attaching itself to a substrate, creating a branch composed of distinct internal stony parts and external living tissue. A branch of living coral is an aggregation of animals derived from a first being by budding. The polypidom is the central, hard, brittle, and stony part of the coral branch. The colony of polyps is the external, soft, fleshy part of the branch. The polyp extends its feet to form a structure resembling the petals of a flower. The coral branch originates in an egg which produces a young animal that attaches itself after birth. The polyps are united by a common tissue but each seems to enjoy a life of its own. Réaumur introduced the view that coral is the architectural product of polyps, naming them 'Polyps' and the product 'Coral'. M. Lacaze-Duthiers published a monograph on coral in 1864 after a government mission in 1860.\n\nThe coral polypidom is a compound structure formed by the enlargement of branching tubes and cup-like cells derived from the polyps. When a coral branch breaks, it releases a white alimentary fluid charged with the debris of the organism, which resembles milk. New polyps emerge as white points with radiating lines and eight indentations at the orifice, growing step-by-step into the shrub-like branching aspect. The stem of the coral increases through the deposition of concentric layers, creating a cylindrical, channeled surface where color zones and reddish corpuscles determine the general tint. Reproduction is viviparous; eggs develop into embryos inside the mother's cavity before escaping as ciliated, egg-shaped larvae that swim backwards with their mouths oriented toward the rear. These larvae eventually fix themselves, metamorphosing with a diminishing buccal extremity and a swelling, discoid base. The coral polypidom is the cylindrical, channeled structure appreciated in commerce. A white alimentary fluid flows from a broken coral branch, mingling with water like milk. New polyps begin as white points with eight distinct indentations at the orifice. The coral stem increases by concentric layers deposited one upon another. Reddish corpuscles within the tissue give more strength to the red tint of the coral. Coral polyps are either unisexual (all male or all female on a branch) or bisexual. Coral reproduction is viviparous, with eggs becoming embryos inside the polyp. Larvae escape the mother's mouth as ciliated, egg-shaped organisms that swim backwards. Metamorphosis involves the buccal extremity tapering off while the base swells into a discoid shape.\n\nThe coral colony is a composite organism where the living, fleshy part—soft, contractile, and transparent—produces the entire polypidom. This tissue is reinforced by spicula, which are small, calcareous concretions with knotted joints and spines that refract light to give the coral its characteristic color. Within this fleshy bark, a vascular network circulates alimentary fluids; this network consists of large vessels in parallel layers near the axis and smaller vessels forming a mesh in the external crust. Crucially, these vessels do not directly anastomose with the cavities housing the polyps but instead communicate with them via delicate intermediary canals. The polyp itself resides within a protuber"
+   },
+   {
+    "fragment_id": "f8c92be8-ad60-4165-9583-9a6dbc931d0c",
+    "origin": "study",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "[My study note: 'Coral as Animal Architecture' · on 'The Ocean World Being a Description of the Sea and' · subject: coral biology] The coral is an aggregation of animals, specifically polyps, derived from a single egg through budding. Each polyp lives within a cell and possesses a soft, fleshy body that extends its feet to form a structure resembling a flower with petals. The organism constructs a hard, brittle, stony branch called the polypidom, which serves as the central architectural product, while the external fleshy layer constitutes the living colony. The polyps are not merely inhabitants but the architects themselves; they issue from their cells to expand and build the reef structure through their united labours. This construction begins with a new-born animal attaching itself to a substrate, creating a branch composed of distinct internal stony parts and external living tissue.  Facts: A branch of living coral is an aggregation of animals derived from a first being by budding.; The polypidom is the central, hard, brittle, and stony part of the coral branch.; The colony of polyps is the external, soft, fleshy part of the branch.; The polyp extends its feet to form a structure resembling the petals of a flower.; The coral branch originates in an egg which produces a young animal that attaches itself after birth.; The polyps are united by a common tissue but each seems to enjoy a life of its own.; Réaumur introduced the view that coral is the architectural product of polyps, naming them 'Polyps' and the product 'Coral'.; M. Lacaze-Duthiers published a monograph on coral in 1864 after a government mission in 1860.  Thoughts: The mechanism of the polyp extending its feet to form a flower-like structure is a vivid image of active construction rather than passive growth. It challenges the earlier vegetable theories by showing that the 'petals' are actually the animal itself advancing out of its cell. The distinction between the hard stony polypidom and the soft fleshy colony clarifies that the 'living coral' is the fleshy bed supporting the animal inhabitants, a nuance often lost in commercial descriptions of the 'coral' as merely a stone."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 6,
+   "outcome": "found",
+   "secs": 5.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 4,
+   "slot_raw_blank": [
+    "Does the text imply the entire polypidom is fleshy, or only ",
+    "Does the text imply the entire polypidom is fleshy, or only ",
+    "Does the text imply the entire polypidom is fleshy, or only "
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 230,
+   "cites": 2
+  }
+ },
+ "train_id": "t_db3eff",
+ "depth": 0,
+ "ask_ts": 1798037807.0,
+ "tries": 0
+}

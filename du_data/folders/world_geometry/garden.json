@@ -1,0 +1,275 @@
+{
+ "room": "garden",
+ "outdoor": true,
+ "frame": "SAME compass as the study: origin SW corner · +x east · +y north (toward the sea) · metres",
+ "size": [
+  10.5,
+  12.5,
+  0
+ ],
+ "authored": "2026-07-05 from the founder's reference image + the world's own prose (harakeke, dune grass, gate, raised bed, garden wall, the fence the black cat sits on)",
+ "features": {
+  "cottage": {
+   "pos": [
+    6.5,
+    1.0,
+    0.0
+   ],
+   "note": "the cottage along the south edge; the study inside; its window looks north over the garden to the sea"
+  },
+  "door_study": {
+   "pos": [
+    3.0,
+    1.5,
+    0.0
+   ],
+   "note": "the garden door in the cottage's west face — the same door as the study's, seen from outside"
+  },
+  "doorstep": {
+   "pos": [
+    2.5,
+    1.5,
+    0.0
+   ],
+   "note": "the doorstep — the kept cat's gate-meet greeting spot"
+  },
+  "window_outside": {
+   "pos": [
+    6.0,
+    2.2,
+    1.2
+   ],
+   "note": "the study window from outside — lamplight in it at dusk"
+  },
+  "raised_bed": {
+   "pos": [
+    5.5,
+    5.5,
+    0.35
+   ],
+   "note": "the raised bed mid-garden: parsley, thyme, mint, rosemary, lettuce, tomatoes, sunflowers; the blackbird works it"
+  },
+  "tree": {
+   "pos": [
+    8.8,
+    3.5,
+    2.2
+   ],
+   "note": "the old tree by the east wall, its branch reaching over the window — the tui's morning post"
+  },
+  "garden_wall": {
+   "pos": [
+    9.9,
+    6.0,
+    1.0
+   ],
+   "note": "the stone wall, east boundary — the 'far wall' the distant cat sometimes sits on"
+  },
+  "fence": {
+   "pos": [
+    5.0,
+    11.7,
+    0.9
+   ],
+   "note": "the wooden fence at the seaward edge — the distant black cat's fence; the sea beyond and below"
+  },
+  "flower_bushes": {
+   "pos": [
+    7.5,
+    10.9,
+    1.0
+   ],
+   "note": "the flowering bushes along the fence — pink blooms against the sea"
+  },
+  "harakeke": {
+   "pos": [
+    2.0,
+    10.5,
+    1.5
+   ],
+   "note": "the harakeke clump near the northwest fence — the flax that whips in wind; the distant cat vanishes behind it"
+  },
+  "gate": {
+   "pos": [
+    1.5,
+    11.5,
+    0.0
+   ],
+   "note": "the gate at the path's head — the steep path down to the shore starts here"
+  },
+  "letterbox": {
+   "pos": [
+    1.2,
+    11.3,
+    1.0
+   ],
+   "note": "the letterbox at the gate — the flag goes up when a letter waits"
+  },
+  "lean_to": {
+   "pos": [
+    8.3,
+    1.5,
+    1.2
+   ],
+   "note": "the lean-to against the cottage's east end — the axe, the bow-saw, the barrow, the chopping block, the green stack of logs drying (2026-08-22, wood life)"
+  },
+  "chopping_block": {
+   "pos": [
+    8.9,
+    2.0,
+    0.35
+   ],
+   "note": "a sawn round of trunk, scarred, by the lean-to"
+  }
+ },
+ "sightlines": {
+  "sea": {
+   "beyond": "fence",
+   "note": "below the fence line the land falls away — the bay, the surf lines, the far headland"
+  },
+  "shore": {
+   "beyond": "gate",
+   "note": "the shingle beach below, reached by the steep path"
+  },
+  "ridge": {
+   "beyond": "garden_wall",
+   "note": "the ridge to the northeast — a distant-cat spot, a long way off"
+  }
+ },
+ "cat_spots": {
+  "garden": "raised_bed",
+  "garden_wall": "garden_wall",
+  "doorstep": "doorstep"
+ },
+ "spot_phrases": {
+  "raised_bed": "in the garden by the raised bed",
+  "garden_wall": "up on the garden wall",
+  "doorstep": "on the doorstep"
+ },
+ "sound_sources": {
+  "tui_song": "tree",
+  "blackbird_song": "raised_bed",
+  "gull_cries": "fence",
+  "wind_in_eaves": "harakeke",
+  "waves_on_shingle": {
+   "beyond": "fence",
+   "note": "the sea's far sound, up from below"
+  },
+  "morepork_call": "tree"
+ },
+ "anchors": [
+  [
+   "raised_bed",
+   "the raised bed, the herbs thick in it"
+  ],
+  [
+   "letterbox",
+   "the letterbox at the gate"
+  ],
+  [
+   "tree",
+   "the old tree"
+  ],
+  [
+   "door_study",
+   "the garden door"
+  ]
+ ],
+ "default_standpoint": "mid_garden",
+ "standpoints": {
+  "at_the_door": {
+   "pos": [
+    2.6,
+    1.8,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "just stepped out — the garden laid out north before him"
+  },
+  "at_the_bed": {
+   "pos": [
+    5.5,
+    4.8,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "tending, watering, watching the bed"
+  },
+  "by_the_fence": {
+   "pos": [
+    5.0,
+    11.0,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "the lookout — the sea below and beyond"
+  },
+  "at_the_gate": {
+   "pos": [
+    1.9,
+    11.0,
+    0.0
+   ],
+   "facing_deg": 315,
+   "note": "at the letterbox, the path falling away to the shore"
+  },
+  "under_the_tree": {
+   "pos": [
+    8.4,
+    4.0,
+    0.0
+   ],
+   "facing_deg": 270,
+   "note": "in the tree's shade, the garden west of him"
+  },
+  "mid_garden": {
+   "pos": [
+    5.0,
+    7.5,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "standing in the open middle"
+  },
+  "at_the_lean_to": {
+   "pos": [
+    8.4,
+    2.2,
+    0.0
+   ],
+   "facing_deg": 90,
+   "note": "at the lean-to by the cottage's east end — the block, the axe, the saw (2026-08-22)"
+  },
+  "at_the_barrel": {
+   "pos": [
+    4.6,
+    1.8,
+    0.0
+   ],
+   "facing_deg": 180,
+   "note": "at the rain barrel by the cottage corner"
+  }
+ },
+ "act_standpoints": {
+  "note": "at_the_gate",
+  "water": "at_the_bed",
+  "tend": "at_the_bed",
+  "replant": "at_the_bed",
+  "observe_bed": "at_the_bed",
+  "letter_fetch": "at_the_gate",
+  "move_shore": "at_the_gate",
+  "look_garden": "by_the_fence",
+  "move_in": "at_the_door",
+  "harvest": "at_the_bed",
+  "sow": "at_the_bed",
+  "weed": "at_the_bed",
+  "net": "at_the_bed",
+  "stake": "at_the_bed",
+  "split": "at_the_lean_to",
+  "sharpen": "at_the_lean_to",
+  "fill_pail": "at_the_barrel",
+  "collect_box": "at_the_gate",
+  "clothesline": "under_the_tree",
+  "mow": "mid_garden"
+ }
+}

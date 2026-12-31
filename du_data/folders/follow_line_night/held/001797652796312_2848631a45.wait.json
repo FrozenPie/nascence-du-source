@@ -1,0 +1,245 @@
+{
+ "q_id": "2848631a45",
+ "queued": 1797652796.312522,
+ "run_s": 10.128128290176392,
+ "ent": {
+  "id": "2848631a45",
+  "q": "I want to lift the sod and check the soil texture",
+  "source": "intention",
+  "toks": [
+   "check",
+   "lift",
+   "soil",
+   "texture",
+   "want"
+  ],
+  "born": 1797652726.0611742,
+  "last_seen": 1797652726.0611742,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "2848631a45",
+  "line": {
+   "state": "waiting",
+   "ts": 1797652726.0611742,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "e2fd727f-ae19-4275-b4fd-37e52ea8e751",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the damp soil — 5 time(s), most recent Dec 07."
+   },
+   {
+    "fragment_id": "5adbac4f-f817-4e75-94b8-57a481690f1c",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "observe the wet soil — 6 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "9acfcbed-4966-49e5-85db-1d5023f5ef67",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the sodden soil — 3 time(s), most recent Dec 11."
+   },
+   {
+    "fragment_id": "89fdcf86-770d-4b2d-923e-ee35fba4cc43",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the raised bed soil — 2 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "d4cc995b-0a24-43b4-9573-7db974a2ed54",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the soil in the raised bed — 3 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "7becf722-8782-44ab-8c5a-6b030af9a116",
+    "origin": "action",
+    "age": "17 days ago",
+    "strength": "",
+    "text": "observe the saturated soil — 1 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "b370e35d-3d06-4ed2-a9bc-462e100d29dc",
+    "origin": "action",
+    "age": "17 days ago",
+    "strength": "",
+    "text": "search_works soil chemistry data — 1 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "ab2c413e-c71c-44bc-8b14-158fe01a7899",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the soil's deeper condition — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "b092e5c8-1f04-4023-9518-ab62a758c4d0",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the soil — 16 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "b1ed624c-57bc-4103-8996-589487cecb6d",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the salt-damp soil — 1 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "82f48d99-ff18-408f-b547-396c7e7f37c2",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the soil's vibration — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "678312e7-2cf3-4f3c-8da5-64c7d96437ba",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the soil beneath — 1 time(s), most recent Nov 08."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The soil beneath the sod is damp and has been observed multiple times, indicating potential waterlogging.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The soil chemistry data suggests that the soil is saturated and may be affecting the plant's growth.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The soil's deeper condition shows signs of water accumulation, which could impact root development.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "c56f0531-3f86-4143-958a-807f765a267f",
+     "origin": "essay",
+     "text": "Chapter 4 of 11, 'Soil Biology & Ecology (2 of 2)': The fertility of the soil is not merely a static condition but a dynamic process of accumulation driven by the persistent activity of earthworms. While previous discussions highlighted their role in aeration and decomposition, it is now clear that worms actively transport and bury surface material over geological timeframes, physically constructing the vegetable mould layer. This process occurs at a measurable rate, averaging roughly 0.19 to 0.22 inches per year depending on environmental conditions. Observations demonstrate that this mechanism creates distinct stratification; for instance, when red sand or marl fragments are applied to the surface, worms gradually bury them until they reach depths of two inches or more within just a few years. The rate of this accumulation is not uniform but is strictly dependent on the nature of the substratum beneath. If the underlying soil is attractive to worms and easy to ingest, mould builds up rapidly. Conversely, if the land rests on undisturbed white sand with quartz pebbles, which are little attractive to worms, the increase in mould thickness slows significantly because the worms cannot easily incorporate that hard material into their casts. Specific data illustrates this variance: in a field with red sand, the layer deepened from beneath the surface to 2 inches in 7 years, averaging 0.21 inch per year. Similarly, marl fragments applied to pasture were buried to depths of 12-14 inches within 28 years, while chalk nodules spread on a field reached a depth of 7 inches after 29 years, averaging 0.22 inch per year. Furthermore, the structural integrity of this built soil is notable; ploughing does not scatter the buried layer indiscriminately if it was formed by worms while the land was in pasture, as the fragments form an unbroken horizontal layer beneath the plough's reach. These precise measurements reveal that 'fertile' topsoil is a dynamic accumulation constantly being built, yet it remains vulnerable to erosion or a lack of worm activity. This perspective shifts the understanding of soil stability, suggesting that the landscape is altered by a single species at a rate of nearly three-quarters of an inch per decade, making the maintenance of soil biology a critical long-term commitment rather than a seasonal fix.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ab2c413e-c71c-44bc-8b14-158fe01a7899",
+     "origin": "action",
+     "text": "observe the soil's deeper condition",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "82f48d99-ff18-408f-b547-396c7e7f37c2",
+     "origin": "action",
+     "text": "observe the soil's vibration",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "e2fd727f-ae19-4275-b4fd-37e52ea8e751",
+     "origin": "action",
+     "text": "observe the damp soil",
+     "sim": 0.596
+    },
+    {
+     "fragment_id": "5adbac4f-f817-4e75-94b8-57a481690f1c",
+     "origin": "action",
+     "text": "observe the wet soil",
+     "sim": 0.578
+    },
+    {
+     "fragment_id": "9acfcbed-4966-49e5-85db-1d5023f5ef67",
+     "origin": "action",
+     "text": "observe the sodden soil",
+     "sim": 0.569
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is too broad, as it does not specify the type of soil texture being observed.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 87,
+   "cites": 12
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797652794.1,
+ "tries": 0
+}

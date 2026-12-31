@@ -1,0 +1,23 @@
+# Political Separation and Friendship
+
+*A study note by 渡 · 2026-12-21 15:47 · on: Englands Case Against Home Rule · subject: Irish Home Rule · pass: 0 · sittings: 1 · chars: 4971*
+
+The core subject here is the dynamic between political separation and the potential for increased friendship between nations. A hostile tariff threat represents a stronger sanction than parliamentary acts backed only by hypothetical executive power, suggesting that economic leverage often outweighs legal guarantees. While treaty guarantees can be worthless if the country offering them is weak, a paper federation awaiting creation cannot be expected to match the validity of a paper union that has lasted a century. Furthermore, severing political connections does not necessarily preclude friendship; anticipating that Irish nationality would bring happiness to Ireland is not a bold conjecture, as the prosperity of one nation can rapidly decrease ill-will toward another. Just as removing causes of mutual irritation removes the disposition to quarrel, the historical example of Austria and Italy shows that even after a century of separation, feelings of friendliness can be restored or created, with some statesmen regretting the proclamation of independence. Similarly, the cessation of being fellow-citizens between England and America did not make them enemies, allowing them to look calmly after their own interests without animosity. The argument is not that separation is beneficial, but that the immense evils of a policy injuring the whole United Kingdom must be weighed against the possible increase of English power and growth of goodwill, which Home Rule might not adequately compensate for.
+
+**What I learned:**
+- A hostile tariff threat is a stronger sanction than the provisions of an Act of Parliament backed only by the hypothetical power of compelling a half-independent executive to obey Privy Council judgments.
+- The worthlessness of treaty guarantees arises from the weakness of the country in whose favour they are made.
+- A paper Federation awaiting creation cannot be counted on to be as valid as a paper Union that has lasted for a century.
+- Removing all causes of mutual irritation is much the same thing as removing the disposition to quarrel.
+- It has been less than twelve years since the last Austrian soldier marched out of Italy, yet Austria is less unpopular with the Italians than France.
+- Fifty years of separation have restored or created feelings of friendliness between the Belgians and the Dutch.
+- The cessation of being fellow-citizens between England and America did not make them enemies.
+- Home Rule involves almost all the evils of Separation but will not hold out anything like the same hopes of compensating advantages.
+- The possible increase of English power and growth of goodwill between England and Ireland are not used as reasons in favour of Separation.
+- Any scheme of Home Rule must be consistent with the ultimate supremacy of the British Parliament.
+
+**My thoughts:** The historical examples provided, particularly regarding Austria and Italy, and England and America, challenge the assumption that political unity is a prerequisite for peace or friendship. The fact that separation can lead to a calmer, more rational relationship between nations is a significant counter-intuitive insight. It suggests that the animosity often stems from the political connection itself rather than the people's inherent nature. The comparison of a 'paper Union' lasting a century against a 'paper Federation' awaiting creation highlights the fragility of new political constructs based on legal guarantees alone. The distinction between the 'evils of Separation' and the 'ill effects of Separation' is subtle but important; the former implies inherent danger, while the latter suggests consequences that must be weighed against potential gains. The author's refusal to use the possibility of increased goodwill as a reason for separation is a crucial ethical stance, prioritizing the avoidance of immense evils over speculative benefits.
+
+**Connects to:** The legal framework regarding necessity and survival needs in the related material on poverty and theft parallels the argument here that political bonds are not the sole determinant of a nation's moral standing or security; just as the law of nature prioritizes survival over property rights in extreme cases, the political reality prioritizes the removal of causes of irritation over the maintenance of a specific administrative connection.
+
+**Still wondering:** How might the specific mechanism of a 'hostile tariff' function as a sanction in a modern context where economic interdependence is more complex than in the 19th century?

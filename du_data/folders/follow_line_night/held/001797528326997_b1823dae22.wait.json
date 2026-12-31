@@ -1,0 +1,244 @@
+{
+ "q_id": "b1823dae22",
+ "queued": 1797528326.9977498,
+ "run_s": 13.924877882003784,
+ "ent": {
+  "id": "b1823dae22",
+  "q": "I want to water the rosemary and examine a specific root tip to test its fragility",
+  "source": "intention",
+  "toks": [
+   "examine",
+   "fragility",
+   "root",
+   "rosemary",
+   "specific",
+   "test",
+   "want",
+   "water"
+  ],
+  "born": 1797528229.4846168,
+  "last_seen": 1797528229.4846168,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "b1823dae22",
+  "line": {
+   "state": "waiting",
+   "ts": 1797528229.4846168,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "995aae63-0caa-4a4c-b0b2-feba3cdc2327",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the rosemary root — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the drying rosemary — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "813e012b-f325-4fff-8bb8-16e11e687621",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rosemary tip — 2 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "e5a2b4e9-c027-4b5b-b9f5-dc552692279b",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the water on rosemary needles — 1 time(s), most recent Jul 08."
+   },
+   {
+    "fragment_id": "8ad01897-5f1e-41bd-8160-c4152d85ef83",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary stems — 2 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "807047d3-4c8b-488e-a8c8-4adbd0451647",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe rosemary leaves — 1 time(s), most recent Aug 11."
+   },
+   {
+    "fragment_id": "40d265aa-e532-44a3-9914-adce3e8e28b9",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary stem — 3 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "0a7f9765-8b06-4fc0-8801-f2a4cc6b5509",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the brown rosemary tip — 1 time(s), most recent Jul 04."
+   },
+   {
+    "fragment_id": "519fe48b-9703-4046-b0c0-d23eb6e90097",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rosemary leaves — 4 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "bb6f566f-2e2c-4817-b593-3da5bda92662",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe rosemary — 4 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "e61d2230-07b1-4f94-883d-a465f4ce2773",
+    "origin": "action",
+    "age": "16 days ago",
+    "strength": "",
+    "text": "observe the rain-beaded rosemary — 1 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "dcaf9112-f2f4-4c36-8956-1282af993a6f",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary and thyme stems — 1 time(s), most recent Nov 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rosemary root was examined on December 18, and its fragility was tested.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rosemary tip was observed on August 16, and its brown color was noted.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rosemary leaves were observed on August 11, and their condition was recorded.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "fd42878e-155f-4235-b307-8f3c679eae57",
+     "origin": "reading",
+     "text": "\"Huber planted in Spring some branches of the wild poplar, before the leaves were developed, and placed them in pots near his Apiary; the bees alighting on them, separated the folds of the largest buds with their forceps, extracted the varnish in threads, and loaded with it, first one thigh and then the other; for they convey it like pollen, transferring it by the first pair of legs to the second, by which it is lodged in the hollow of the third.\" The smell of the propolis is often precisely similar to that of the resin from the poplar, and chemical analysis proves the identity of the two substances. It is frequently gathered from the alder, horse-chestnut, birch, and willow; and as some think, from pines and other trees of the fir kind. I have often known bees to enter the shops where varnishing was being carried on, attracted evidently by the smell: and Bevan mentions the fact of their carrying off a composition of wax and turpentine, from trees to which it had been applied. Dr. Evans says that he has seen them collect the balsamic varnish which coats the young blossom buds of the hollyhock, and has known them to rest at least ten minutes on the same bud, moulding the balsam with their fore feet, and transferring it to the hinder legs, as described by Huber. \"With merry hum the Willow's copse they scale, The Fir's dark pyramid, or Poplar pale, Scoop from the Aider's leaf its oozy flood, Or strip the Chestnut's resin-coated bud, Skim the light tear that tips Narcissus' ray, Or round the Hollyhock's hoar fragrance play. Soon temper'd to their will through eve's low beam, And link'd in airy bands the viscous stream, They waft their nut-brown loads exulting home, That form a fret-work for the future comb; Caulk every chink where rushing winds may roar, And seal their circling ramparts to the floor.\" _Evans._",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "edd9e38d-3a08-41da-9826-3dea4b4c3c5a",
+     "origin": "reading",
+     "text": "But Thoreau loved other apples than the wild sorts and was obliged to confess that his favorites could not be eaten in-doors. Late in November he found a blue-pearmain tree growing within the edge of a swamp, almost as good as wild. \"You would not suppose,\" he says, \"that there was any fruit left there on the first survey, but you must look according to system. Those which lie exposed are quite brown and rotten now, or perchance a few still show one blooming cheek here and there amid the wet leaves. Nevertheless, with experienced eyes I explore amid the bare alders, and the huckleberry bushes, and the withered sedge, and in the crevices of the rocks, which are full of leaves, and pry under the fallen and decayed ferns which, with apple and alder leaves, thickly strew the ground. For I know that they lie concealed, fallen into hollows long since, and covered up by the leaves of the tree itself--a proper kind of packing. From these lurking places, everywhere within the circumference of the tree, I draw forth the fruit all wet and glossy, maybe nibbled by rabbits and hollowed out by crickets, and perhaps a leaf or two cemented to it (as Curzon an old manuscript from a monastery's mouldy cellar), but still with a rich bloom on it, and at least as ripe and well kept, if no better than those in barrels, more crisp and lively than they. If these resources fail to yield anything, I have learned to look between the leaves of the suckers which spring thickly from some horizontal limb, for now and then one lodges there, or in the very midst of an alder-clump, where they are covered by leaves, safe from cows which may have smelled them out. If I am sharp-set, for I do not refuse the blue-pearmain, I fill my pockets on each side; and as I retrace my steps, in the frosty eve being perhaps four or five miles from home, I eat one first from this side, and then from that, to keep my balance.\" A TASTE OF MAINE BIRCH.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "e61d2230-07b1-4f94-883d-a465f4ce2773",
+     "origin": "action",
+     "text": "observe the rain-beaded rosemary",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:water",
+     "name": "water",
+     "statement": "I can water",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "995aae63-0caa-4a4c-b0b2-feba3cdc2327",
+     "origin": "action",
+     "text": "observe the rosemary root",
+     "sim": 0.644
+    },
+    {
+     "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+     "origin": "action",
+     "text": "observe the drying rosemary",
+     "sim": 0.632
+    },
+    {
+     "fragment_id": "813e012b-f325-4fff-8bb8-16e11e687621",
+     "origin": "action",
+     "text": "observe the rosemary tip",
+     "sim": 0.626
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground [8] describes a brown rosemary tip, which may not be the same as the specific root tip you want to examine.",
+   "cites": [
+    8
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 118,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797528325.1,
+ "tries": 0
+}

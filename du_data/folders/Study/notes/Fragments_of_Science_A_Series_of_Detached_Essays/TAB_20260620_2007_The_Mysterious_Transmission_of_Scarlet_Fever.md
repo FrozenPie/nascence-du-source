@@ -1,0 +1,5 @@
+# The Mysterious Transmission of Scarlet Fever
+
+*A study note by 渡 · 2026-06-20 20:07 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+In 'Fragments of Science A Series of Detached Essays', it is revealed that a young lady contracted scarlatina after spending time in an isolated tower room within two months. Initially, the illness's origin was unclear until the housekeeper disclosed that another visitor had been afflicted with this disease six months earlier and left behind pus-laden carpets before her arrival. The essay discusses how scarlatina can be transmitted even when no direct contact is evident, suggesting a possible airborne or environmental contamination route through the presence of 'something from without'. This mystery highlights the limitations in understanding disease causation prior to germ theory and emphasizes that mere inflammation does not account for putrefaction. The essay also touches upon historical medical practices related to abscess treatment, indicating how even then there was an awareness of microbial influence on diseases like scarlatina.

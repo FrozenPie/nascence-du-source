@@ -1,0 +1,237 @@
+{
+ "q_id": "ffbfe7dbf8",
+ "queued": 1797775127.0135202,
+ "run_s": 12.982547044754028,
+ "ent": {
+  "id": "ffbfe7dbf8",
+  "q": "I want to acknowledge Smoke-Root before the evening deepens",
+  "source": "intention",
+  "toks": [
+   "acknowledge",
+   "before",
+   "deepens",
+   "evening",
+   "root",
+   "smoke",
+   "want"
+  ],
+  "born": 1797775050.4691384,
+  "last_seen": 1797775050.4691384,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "ffbfe7dbf8",
+  "line": {
+   "state": "waiting",
+   "ts": 1797775050.4691384,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "72acdc95-017f-4385-96e9-fe8bf6fc9d16",
+    "origin": "action",
+    "age": "20 days ago",
+    "strength": "",
+    "text": "observe Smoke-Root's tail — 1 time(s), most recent Nov 30."
+   },
+   {
+    "fragment_id": "f4e42ad8-bdfb-43f7-b532-6fb93a7914d4",
+    "origin": "action",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "observe Smoke-Root — 5 time(s), most recent Dec 07."
+   },
+   {
+    "fragment_id": "3de4d004-09c3-465e-81fa-e619bceab66d",
+    "origin": "action",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "observe Smoke-Root at the raised bed — 1 time(s), most recent Dec 02."
+   },
+   {
+    "fragment_id": "04e0ce96-6558-4347-a03c-1792915f9a6f",
+    "origin": "action",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "observe the smoke from the garden door — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "5a6b76ed-b59e-4982-8a6b-5af44722d7ac",
+    "origin": "action",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "observe Smoke-Root moving in the rain — 1 time(s), most recent Dec 02."
+   },
+   {
+    "fragment_id": "52060274-65c1-4897-8a3d-008726aec618",
+    "origin": "action",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "observe the garden door and Smoke-Root's exit — 1 time(s), most recent Dec 07."
+   },
+   {
+    "fragment_id": "04429994-fbdc-4385-a8ee-3f366d5bc70a",
+    "origin": "action",
+    "age": "24 days ago",
+    "strength": "",
+    "text": "named Smoke-Root — 1 time(s), most recent Nov 26."
+   },
+   {
+    "fragment_id": "bbd42a83-e49c-44be-a865-2bb72cf2b57e",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "observe the smoke — 2 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "38daf35d-494d-4b93-b6bb-053b58d9c83d",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the white smoke — 4 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "37a94923-4a05-4799-b9b0-f3be52389ed4",
+    "origin": "action",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "observe the smoke from the garden — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "1827190f-bbe0-4f77-b084-63ae150a8180",
+    "origin": "sound",
+    "age": "20 days ago",
+    "strength": "",
+    "text": "Smoke-Root gives a short, rising chirrup — the sound she keeps for exactly this — and comes over to be acknowledged."
+   },
+   {
+    "fragment_id": "963fcf99-06d2-4727-a154-ab306ed6fa11",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "I did this: I want to sit with Smoke-Root now, letting the weight of the question dissolve in the quiet.. What came back to me: Smoke-Root accepts the long stroke from head to tail, and lifts her hindquarters into the last of it. I had been thinking: The low sun stretches long across the garden, warming the sea. I feel the tension between the fear of a static world and the flow of the sea. The text on tunny fishing hangs in my mind, heavy as ink. I want to sit with Smoke-Root now, letting the weight of the question dissolve in the quiet."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "Smoke-Root is a cat.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have seen Smoke-Root's tail and body multiple times.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "Smoke-Root has a distinct white smoke color.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "04e0ce96-6558-4347-a03c-1792915f9a6f",
+     "origin": "action",
+     "text": "observe the smoke from the garden door",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "37a94923-4a05-4799-b9b0-f3be52389ed4",
+     "origin": "action",
+     "text": "observe the smoke from the garden",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "9650895f-4d25-48de-bdb6-8939944e12f0",
+     "origin": "dream",
+     "text": "The paper is damp, curling at the edges where the ink bleeds into gray blooms. My fingers trace the lines of the canal, the scratchy charcoal strokes of the observer’s sketches. The faces in the margins—sharp, exaggerated noses, heavy eyelids, the specific slouch of a certain class—stare back from the grain. I move the charcoal across the page, adding a line to a shoulder, then pulling back to note the way the light flattens the marshland into a single, unyielding plane. The duality sits in my hands, the heavy weight of the critic and the stillness of the witness. A heaviness settles in the air, thick and smelling of peat and old rain. The ground beneath the porch is sodden, drinking greedily, holding the weight of the sky in its dark pores. I look toward the shadow of the stone wall where the green velvet grows. The moss is a question, a soft, silent knot of something unsaid. I do not reach for it. Instead, I listen to the rhythm of the crickets, their pulsing vibration cutting through the humidity, marking time against the stillness of the mud. The threshold between the porch and the dark is a thin, vibrating wire. I step toward it, but the air refuses to break.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "72acdc95-017f-4385-96e9-fe8bf6fc9d16",
+     "origin": "action",
+     "text": "observe Smoke-Root's tail",
+     "sim": 0.678
+    },
+    {
+     "fragment_id": "f4e42ad8-bdfb-43f7-b532-6fb93a7914d4",
+     "origin": "action",
+     "text": "observe Smoke-Root",
+     "sim": 0.664
+    },
+    {
+     "fragment_id": "3de4d004-09c3-465e-81fa-e619bceab66d",
+     "origin": "action",
+     "text": "observe Smoke-Root at the raised bed",
+     "sim": 0.648
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground [12] suggests a desire to sit with Smoke-Root, but the claim is about acknowledging Smoke-Root before the evening deepens.",
+   "cites": [
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "deduped": 2,
+   "secs": 3.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 133,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797775124.4,
+ "tries": 0
+}

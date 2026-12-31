@@ -1,0 +1,244 @@
+{
+ "q_id": "b5aa18745e",
+ "queued": 1798379736.4047124,
+ "run_s": 15.956658124923706,
+ "ent": {
+  "id": "b5aa18745e",
+  "q": "I want to observe the rain hitting the ceramic object again to see if the water truly penetrates the dull grey surface",
+  "source": "intention",
+  "toks": [
+   "again",
+   "ceramic",
+   "dull",
+   "grey",
+   "hitting",
+   "object",
+   "observe",
+   "penetrates",
+   "rain",
+   "surface",
+   "truly",
+   "want",
+   "water"
+  ],
+  "born": 1798378933.6932678,
+  "last_seen": 1798378933.6932678,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "b5aa18745e",
+  "line": {
+   "state": "waiting",
+   "ts": 1798378933.6932678,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "82de00a5-420e-4b33-96e9-370b05b3952a",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain tracing patterns down the glass — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "4bd5670e-25b9-4dcb-a6f6-fd304c55ccf6",
+    "origin": "action",
+    "age": "20 days ago",
+    "strength": "",
+    "text": "observe the rain against the glass — 3 time(s), most recent Dec 07."
+   },
+   {
+    "fragment_id": "bd77844b-b04d-441e-b673-870d60381502",
+    "origin": "action",
+    "age": "25 days ago",
+    "strength": "",
+    "text": "observe the rain on the glass — 6 time(s), most recent Dec 02."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rain gauge by the shed recorded rain on the days the path was muddy.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "I wrote about the flooded path in the week the river rose.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The ceramic object has a textured surface, which could affect how the rain penetrates it.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "02796e6d-d4ce-4ab5-8752-715e58332a4e",
+     "origin": "action",
+     "text": "I did this: the raised bed's soil and wilting stems. What came back to me: You look at the soil of the bed: sodden, water standing in the low corner, warm to the hand. It is much the same the length of the bed, a working brown. Nothing moves in the turned earth; it is too dry for worms to be near the top — they are down deep. I had been thinking: The rain isn't just noise; it's a sculptor. The soil has compacted, and the rosemary bends under that physical weight. I want to check if the wilting stems in the parsley and silverbeet are the specific evidence needed to confirm the storm's active agency, or if the rot in the netting tells a different story.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "e0003e0d-6268-4ce4-965b-168d8dbd8de2",
+     "origin": "reading",
+     "text": "From 12 to 43 degrees N. lat.--the number of rainy days in 78 the year amounts to From 43 to 46 degrees 103 From 46 to 50 degrees 134 From 50 to 60 degrees 161 The greatest depth of rain which falls in the Indian ocean is during the time when the periodical winds, called the _monsoons_, change their direction. When the winds blow directly in-shore the rains are very abundant, so much so that, after a continuance of twenty-four hours, the surface of the sea has been covered with a stratum of fresh water, good enough for drinking, and ships have actually filled their casks from it. Colonel Sykes observes, that the deluge-like character of a monsoon in the Ghats of Western India, is attested by the annual amount of 302.25 inches, at Malcolmpait, on the Mahabuleshwar Hills. A great depth of rain in a short time has occasionally been witnessed in Europe. At Genoa, on the 25th of October, 1822, a depth of thirty inches of rain fell in one day. At Joyeuse, on the 9th of October, 1827, thirty-one inches of rain fell in twenty-two hours. Previous to the great floods of Moray, in 1829, the rain is described as being so thick that the very air itself seemed to be descending in one mass of water upon the earth. Nothing could withstand it. The best finished windows were ineffectual against it, and every room exposed to the north-east was deluged. The smaller animals, the birds, and especially game, of all kinds, were destroyed in great numbers by the rain alone, and the mother partridge, with her brood and her mate, were found chilled to death amidst the drenching wet. It was also noticed, that, as soon as the flood touched the foundation of a dry stone wall, the sods on the top of it became as it were alive with mice, all forcing their way out to escape from the inundation which threatened their citadel; and in the stables, where the water was three feet deep, rats and moles were swimming about among the buildings.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:water",
+     "name": "water",
+     "statement": "I can water",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "97c7ad50-82ca-430a-b7ec-18aa3d35aaf5",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The object, a small, square piece of metal, rests on the surface. Raindrops streak vertically across the window glass behind it. The metal has a dull, matte grey finish, and one edge shows slight pitting. I can detect moisture clinging to its lowest plane.",
+     "sim": 0.724
+    },
+    {
+     "fragment_id": "30fab58f-935b-49b0-b4b1-3e0629106d85",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The small object rests on the open page, damp and cool to the touch. The surface is dark grey, catching the weak light with a sheen that appears almost black in spots. Water droplets bead on its uneven texture, reflecting tiny pinpricks of pale illumination. It has retained the moisture from the steady rain outside.",
+     "sim": 0.689
+    },
+    {
+     "fragment_id": "f9e071e7-1500-4181-b34d-0540ef412e5e",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The small, dark object lies on the surface, showing the underside where faint scratches intersect the matte black material. Steady rain falls in vertical streaks against the windowpane behind it. The mantelpiece beneath is a pale, dusty cream color with visible seams running horizontally across its length.",
+     "sim": 0.689
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is about the specific object, not the general observation of rain on glass.",
+   "cites": [
+    1,
+    2,
+    3
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "97c7ad50-82ca-430a-b7ec-18aa3d35aaf5",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The object, a small, square piece of metal, rests on the surface. Raindrops streak vertically across the window glass behind it. The metal has a dull, matte grey finish, and one edge shows slight pitting. I can detect moisture clinging to its lowest plane."
+   },
+   {
+    "fragment_id": "30fab58f-935b-49b0-b4b1-3e0629106d85",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The small object rests on the open page, damp and cool to the touch. The surface is dark grey, catching the weak light with a sheen that appears almost black in spots. Water droplets bead on its uneven texture, reflecting tiny pinpricks of pale illumination. It has retained the moisture from the steady rain outside."
+   },
+   {
+    "fragment_id": "f9e071e7-1500-4181-b34d-0540ef412e5e",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The small, dark object lies on the surface, showing the underside where faint scratches intersect the matte black material. Steady rain falls in vertical streaks against the windowpane behind it. The mantelpiece beneath is a pale, dusty cream color with visible seams running horizontally across its length."
+   },
+   {
+    "fragment_id": "e8cef6be-5041-41fe-a5b8-4c8df734b7ec",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I hold the small, m-shaped object over my open field-journal. The surface is dull grey ceramic, cool to the touch, with faint streaks of greenish residue near one edge. Steady rain drips from the overhang just beyond my left hand, hitting the stone patio in distinct, irregular splats. I notice a minute chip, less than a millimeter across, on the bottom curve."
+   },
+   {
+    "fragment_id": "17dda108-508e-4fb7-9071-f01fe5c8cd9f",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A rectangular object rests on the mantelpiece; its surface is dull grey stone with visible veins of pale ochre running across it. Raindrops streak vertically down the side of the object, tracing paths through accumulated dust. The air smells distinctly of wet earth and decaying leaves."
+   },
+   {
+    "fragment_id": "fb2c779e-8f77-4f0f-b42c-e5f8c6b98bfb",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A rectangular object rests on the mantelpiece; its surface is light gray and smooth to the touch. I turn it over, revealing an inscribed date of 'most recent Jul 03.' The air carries the scent of wet earth from the garden rain that has fallen steadily. My fingers trace the edges of the stone against the cool wood."
+   },
+   {
+    "fragment_id": "537d4cac-3007-48a0-bbbe-063a1dccd665",
+    "origin": "nature",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[My nature study] The glass pane of the window shows streaks of water running vertically down its surface. Outside, the rain is falling steadily, creating a diffuse sheen over everything. The distant hills are muted shades of grey-blue, their contours softened to indistinct shapes. In the foreground garden area visible through the glass, foliage appears dark and saturated with moisture. Beyond the garden, the expanse that should be the sea is indistinguishable from the sky; it presents as a uniform, flat sheet of pale, washed-out grey. What it tells me: The combination of steady rain and atmospheric conditions"
+   },
+   {
+    "fragment_id": "1d94f621-6c73-4c36-beef-108d2f1d15e7",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The wet, dark grey pebbles reflect a pale, washed-out blue sky. A thin sheet of water recedes from the shingle, leaving behind streaks of foam that are bright white against the darker stones. Near my left boot, a piece of glass rests, its color a muted, opaque green and its edges smooth and rounded. I can see the wet sheen on every exposed surface."
+   },
+   {
+    "fragment_id": "c4e309ee-07de-48b0-8d0f-cf748c3ea56b",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The object, m fixed in place, rests flatly on the open page. It is a small piece of dull, grey metal with visible pitting across its surface. Rainwater streaks run vertically over one edge, leaving faint, darker trails against the lighter patina. I can see minute specks of white salt crystals clinging to the recessed areas near the bottom corner."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 3,
+   "outcome": "found",
+   "secs": 7.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 2,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 85,
+   "cites": 3
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798379733.1,
+ "tries": 0
+}

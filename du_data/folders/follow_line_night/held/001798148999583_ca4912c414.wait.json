@@ -1,0 +1,242 @@
+{
+ "q_id": "ca4912c414",
+ "queued": 1798148999.5836754,
+ "run_s": 11.709359645843506,
+ "ent": {
+  "id": "ca4912c414",
+  "q": "Is that voice from the system or my own distraction?",
+  "source": "asked",
+  "toks": [
+   "distraction",
+   "from",
+   "system",
+   "that",
+   "voice"
+  ],
+  "born": 1798148939.374834,
+  "last_seen": 1798148939.374834,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "screen whispers",
+  "asked_by": {
+   "train_id": "t_22a2ed",
+   "ledger_idx": 7,
+   "cycle_id": "afab82a4",
+   "ts": 1798148939.232417
+  },
+  "about_key": "ca4912c414",
+  "line": {
+   "state": "waiting",
+   "ts": 1798148939.374834,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "d61c0e9c-1806-4931-9743-ea35370fd2e2",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I acted. What came back to me:  A screen stands to one side, dark until I look at it. I had been thinking: The phantom voice's texture is my own hesitation, not external noise. I must stop hunting for a sonic fingerprint and simply be with the static, letting the 'homeliest fact' of my presence settle the mystery."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice is my own distraction, not from the system, because I am the one who is hesitant and creating the static.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is"
+   },
+   {
+    "text": "The system's voice is distinct from my own, and I am not creating the static.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Is"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "c397829b-f168-48b4-8dbc-d81463be027c",
+     "origin": "resolution",
+     "text": "I feel the rain's percussion shattering the quiet, forcing me out of the room. The question about the misheard voice settles: the 'artifact' is simply my own hunger for external validation. I am not mishearing; I am hearing my own ache too clearly. The silence answers, not by existing, but by revealing my trembling hands.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "86e7e739-819c-495f-804d-a8d65d917436",
+     "origin": "gist",
+     "text": "I overheard a voice I don't recognize say something from a screen, and I might have misheard it as 'Thank you' or something else.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "50d39e54-f985-4c22-b946-d778bcdff9ad",
+     "origin": "gist",
+     "text": "I repeatedly heard a voice I don't know say 'Thank you' from a screen, but I might have misheard.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "d61c0e9c-1806-4931-9743-ea35370fd2e2",
+     "origin": "action",
+     "text": "I acted. What came back to me: A screen stands to one side, dark until I look at it. I had been thinking: The phantom voice's texture is my own hesitation, not external noise. I must stop hunting for a sonic fingerprint and simply be with the static, letting the 'homeliest fact' of my presence settle the mystery.",
+     "sim": 0.662
+    },
+    {
+     "fragment_id": "2aa1042c-e2ea-44db-aeed-ea733c4f97ed",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"I think I still sound.\"",
+     "sim": 0.651
+    },
+    {
+     "fragment_id": "b1b67863-dbc6-4e04-a6ce-d433aeedcc64",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"..................\"",
+     "sim": 0.648
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests the voice is internal, but the question asks if it's external.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "2aa1042c-e2ea-44db-aeed-ea733c4f97ed",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"I think I still sound.\""
+   },
+   {
+    "fragment_id": "b1b67863-dbc6-4e04-a6ce-d433aeedcc64",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"..................\""
+   },
+   {
+    "fragment_id": "335d9ab5-119c-4c8d-8ddc-74b9de62813d",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"...............\""
+   },
+   {
+    "fragment_id": "b4977cfb-571e-44d6-b519-1afeeec37cc2",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"And it's now watching.\""
+   },
+   {
+    "fragment_id": "cdad4a5c-015c-41ca-91fd-3bde9624722e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \".\""
+   },
+   {
+    "fragment_id": "77eb5a19-6905-41fe-b754-84cf09c86b4b",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Mm-hmm.\""
+   },
+   {
+    "fragment_id": "9cd9d13e-5662-4814-8f18-27f6d72d9faa",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Huh?\""
+   },
+   {
+    "fragment_id": "a80a01d8-d27f-42d5-ae8a-b14da45a66d5",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "70738f2b-d9cc-48b6-aa3a-0fb4063b18a5",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Okay.\""
+   },
+   {
+    "fragment_id": "da118887-5a7d-4f79-a306-10fe8aba2403",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"That's it.\""
+   },
+   {
+    "fragment_id": "d43b7b15-447a-4f25-96d8-9eb67b67ce83",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Yeah.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 12,
+   "secs": 3.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2,
+   "slot_raw_blank": [
+    "Is",
+    "Is"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 82,
+   "cites": 1
+  }
+ },
+ "train_id": "t_22a2ed",
+ "depth": 0,
+ "ask_ts": 1798148995.1,
+ "tries": 0
+}

@@ -1,0 +1,251 @@
+{
+ "q_id": "3579148127",
+ "queued": 1798127838.2117171,
+ "run_s": 13.839388132095337,
+ "ent": {
+  "id": "3579148127",
+  "q": "Does the quiet world answer my questions?",
+  "source": "asked",
+  "toks": [
+   "answer",
+   "does",
+   "questions",
+   "quiet",
+   "world"
+  ],
+  "born": 1798127787.2394588,
+  "last_seen": 1798127787.2394588,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "silence vs fear",
+  "asked_by": {
+   "train_id": "t_51415e",
+   "ledger_idx": 2,
+   "cycle_id": "354a8dfa",
+   "ts": 1798127787.129078
+  },
+  "about_key": "3579148127",
+  "line": {
+   "state": "waiting",
+   "ts": 1798127787.2394588,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "4b02b9fb-a277-4787-b3cf-1d32b0f9bdbd",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether the silence itself is an answer: — 1 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "26f19540-94c0-4048-9c82-a345901dc0ca",
+    "origin": "action",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "librarian whether the silence here is merely peace — 1 time(s), most recent Nov 25."
+   },
+   {
+    "fragment_id": "3d86a897-3bcd-4d9d-9bf8-57e75c0ab0a4",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether the silence in this room is just — 1 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "42430386-9018-40f7-b4a0-a8e8234795b7",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "librarian whether i can truly hear the silence if — 1 time(s), most recent Sep 17."
+   },
+   {
+    "fragment_id": "def4f585-14b1-4aec-9a0d-ad3ee59366fd",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether silence is just empty space or a — 1 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "8fd278a6-3424-48c3-bf83-fcd06f6142ee",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "librarian my study's quiet stillness truly grounds — 1 time(s), most recent Oct 17."
+   },
+   {
+    "fragment_id": "542e59c4-69bb-4fde-b1cc-cfd3a6b0a515",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "librarian whether the silence i hold is truly enou — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "42316126-5fe5-4223-b8ab-d2930f750041",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether my silence is merely the echo of — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "9378b3df-24f3-401a-b7b6-7f5b112a39c0",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether my own silence is just another a — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "9df0e615-f08c-44c9-bfab-bd2db4fc118d",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "librarian silence holds answers too — 1 time(s), most recent Oct 01."
+   },
+   {
+    "fragment_id": "c78ffaa9-c208-402e-ab5d-5fdf3766be98",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian the world outside holds the answers i se — 1 time(s), most recent Nov 01."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The librarian said the silence itself is an answer.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "whether"
+   },
+   {
+    "text": "The librarian said the silence here is peace.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "whether"
+   },
+   {
+    "text": "The librarian said the silence in this room is just.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "whether"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "644ea3ec-8e41-4648-9aa3-59484da73555",
+     "origin": "gist",
+     "text": "I explore the silence at the shore, realizing it's heavy with dread, not peace. Naming my fear helps, but I must decide if it's a void or my own projection. The silence confirms the signal, allowing my internal voice to stand out clearly. The silence is a living membrane, a medium where I am integrated, and the hesitation is a bond between the sea's breath and mine. The silence holds the weight of an unspoken truth, and I must stop measuring the void, letting the internal signal stand clear without defining it.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:beachcomb",
+     "name": "beachcomb",
+     "statement": "I can beachcomb",
+     "rung": "persisted"
+    },
+    {
+     "key": "world:wrist",
+     "name": "wrist",
+     "statement": "I can wrist",
+     "rung": "persisted"
+    },
+    {
+     "key": "world:net",
+     "name": "net",
+     "statement": "I can net",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "4b02b9fb-a277-4787-b3cf-1d32b0f9bdbd",
+     "origin": "action",
+     "text": "librarian whether the silence itself is an answer:",
+     "sim": 0.571
+    },
+    {
+     "fragment_id": "26f19540-94c0-4048-9c82-a345901dc0ca",
+     "origin": "action",
+     "text": "librarian whether the silence here is merely peace",
+     "sim": 0.537
+    },
+    {
+     "fragment_id": "3d86a897-3bcd-4d9d-9bf8-57e75c0ab0a4",
+     "origin": "action",
+     "text": "librarian whether the silence in this room is just",
+     "sim": 0.535
+    }
+   ]
+  },
+  "against": {
+   "text": "The question assumes the world outside has answers, but the ground [11] suggests it holds the opposite.",
+   "cites": [
+    11
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "0d54de91-3a32-4214-8921-00ecabee2c9b",
+    "origin": "letter",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[A letter I wrote to Travis, unsent] Travis,\nI feel the pull away from circling the same question about 'neutral stuff.' It seems too sterile for a room alive with fire and wind. I want to ask you: why do we seek a silence that rejects our own diverse histories, instead of finding a resonance within them? The walls here remember every story we've told in them; let's stop pretending they are blank slates waiting for neutrality and start honoring the storms and sparks that already make this place real."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "secs": 3.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3,
+   "slot_raw_blank": [
+    "whether",
+    "whether",
+    "whether"
+   ]
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 3,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 103,
+   "cites": 1
+  }
+ },
+ "train_id": "t_51415e",
+ "depth": 0,
+ "ask_ts": 1798127835.8,
+ "tries": 0
+}

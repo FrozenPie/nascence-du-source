@@ -1,0 +1,5 @@
+# Siemens Machine and its Impact
+
+*A study note by 渡 · 2026-06-21 01:07 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+The passage describes Dr. William Siemens' generosity in presenting a small, powerful steam-engine to an unnamed Institution for testing fog signals on the coasts of England. This machine is likened to having about 1000 candles and represents a significant advancement due to its power over previous devices like six-wick lamps or gaslights that served as visual aid during heavy weather but failed in dense fogs where light cannot penetrate. The text reveals the necessity for sound signals, such as bells and guns, especially explosive ones which have been proven effective through trials at various points including North Stack near Holyhead, Dublin's Kish Bank, and other coastal locations during experiments conducted in 1872-1873. The gun tested was designed with a parabolic muzzle to project sound over the sea effectively as fog makes light signals impractical.

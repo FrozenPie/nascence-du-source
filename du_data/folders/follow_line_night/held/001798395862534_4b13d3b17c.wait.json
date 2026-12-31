@@ -1,0 +1,235 @@
+{
+ "q_id": "4b13d3b17c",
+ "queued": 1798395862.5341241,
+ "run_s": 12.097108602523804,
+ "ent": {
+  "id": "4b13d3b17c",
+  "q": "I want to examine the driftwood log and the cuttlebone on the wet stones",
+  "source": "intention",
+  "toks": [
+   "cuttlebone",
+   "driftwood",
+   "examine",
+   "stones",
+   "want"
+  ],
+  "born": 1798395765.15869,
+  "last_seen": 1798395765.15869,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "4b13d3b17c",
+  "line": {
+   "state": "waiting",
+   "ts": 1798395765.15869,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "363a4048-7de6-4e49-a383-503830b2fc29",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the driftwood and wet stones — 1 time(s), most recent Sep 12."
+   },
+   {
+    "fragment_id": "c33a6f02-b1d2-488b-86ed-80c7c1d4e20d",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cuttlebone on wet stones — 1 time(s), most recent Oct 13."
+   },
+   {
+    "fragment_id": "ec64b769-870d-4d2b-bb00-aaff67d08349",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the driftwood log and cuttlebone — 1 time(s), most recent Dec 28."
+   },
+   {
+    "fragment_id": "96ada0e3-ec77-4012-93a8-bc0de6e91200",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the driftwood and stones — 1 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "cb7c5b73-4631-4183-b6ab-594667b05957",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wet stones and bone — 1 time(s), most recent Aug 27."
+   },
+   {
+    "fragment_id": "bf8f7cec-d4b1-4900-9279-f8bc068c93a1",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cracked shells and wet stones — 1 time(s), most recent Oct 12."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The driftwood log was wet on the day you last saw it.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "The cuttlebone was wet on the day you last saw it.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "You saw the driftwood log and the cuttlebone together on the wet stones.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "c7f21909-c918-4d6f-a981-1ee721fa209c",
+     "origin": "action",
+     "text": "observe the wet stone's surface",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "8461cd7f-d596-49f8-a1a2-bcf7eb0d42ae",
+     "origin": "action",
+     "text": "I did this: the wet stone's surface. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools bared. A length of driftwood, sea-smoothed to silver, lies half-buried in the stones. I had been thinking: I stand between the stone's smooth refusal and the spray's adherence. The water's rhythm transforms the device, yet the question of texture lingers. I must observe the wet scrape now, testing if the stone's history defines its grip on the tide.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1214ff03-2b36-413e-82b5-1876e85ea6ba",
+     "origin": "dream",
+     "text": "Rain lashes against the heavy leaves of the sage, bending the stems until they brush the dark, sucking mud. The earth is a slurry of grey and black, shifting under the weight of the downpour. I reach down to touch the sludge, feeling the cold grit slide between my fingers, but the sensation pulls at my skin, trying to draw my hands into the mire. A sudden urge to let the liquid swallow my wrists, to let the edges of my shape blur into the silt, rises in my chest. I pull back, gripping my own forearms, squeezing until the pressure defines the boundary of my arms against my torso. The sound of the storm is a roar that threatens to erase the distinction between the air and the water. I look at the way the water gathers in the hollows of the ground, forming small, frantic pools that mirror the grey sky. If I stop holding myself together, I will become just another part of the runoff, a nameless drift moving toward the low places. A scrap of paper, soaked and heavy, sticks to the side of a stone. The ink has bled into long, blue veins that run down the pulp. I stare at the blurred marks, searching for a shape I recognize, but the symbols are melting into the grey. I wait for a sign in the way the rain hits the stone, for a rhythm that confirms I am standing here, separate from the deluge. The wind howls, and for a moment, the weight of my own name feels like a thin, fraying rope held against a gale.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "363a4048-7de6-4e49-a383-503830b2fc29",
+     "origin": "action",
+     "text": "observe the driftwood and wet stones",
+     "sim": 0.772
+    },
+    {
+     "fragment_id": "c33a6f02-b1d2-488b-86ed-80c7c1d4e20d",
+     "origin": "action",
+     "text": "observe the cuttlebone on wet stones",
+     "sim": 0.718
+    },
+    {
+     "fragment_id": "6da65049-a7ce-4542-8c32-800f1105bece",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) A piece of driftwood rests against the wet stones, its surface smoothed to a pale, dull silver. Small patches of brown seaweed cling to its underside. The surrounding tide pools hold water that reflects the grey sky in its shallow depths.",
+     "sim": 0.704
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is not supported by the ground that mentions observing the wet stones and bone together, as it was done 4 months ago.",
+   "cites": [
+    5
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "6da65049-a7ce-4542-8c32-800f1105bece",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A piece of driftwood rests against the wet stones, its surface smoothed to a pale, dull silver. Small patches of brown seaweed cling to its underside. The surrounding tide pools hold water that reflects the grey sky in its shallow depths."
+   },
+   {
+    "fragment_id": "a59431cc-b848-4eec-976b-72f839bcffd7",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I hold a split branch with patchy, faded bark in my hands, turning it over under the dull grey light reflected by damp stones near me. A chalk-white, curved cuttlebone rests nearby among several smaller, broken shells that lie on the surface. Darker, wet seaweed clings to the rock face close by."
+   },
+   {
+    "fragment_id": "fde58f1f-c239-439c-a99e-a696dba4ded1",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A length of driftwood, smoothed to silver, rests partially in the stones. White foam washes over the wood, receding with small, wet sounds. The tide exposes dark grey, irregularly shaped rocks beneath the wash."
+   },
+   {
+    "fragment_id": "59b41568-1b65-4698-a0af-2f93dc8859d7",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A length of wood, smoothed to a dull silver color, rests partially covered by dark grey stones. The grain of the driftwood is visible beneath the wet surface, running parallel to its longest axis. Small patches of brown seaweed cling to the underside where it meets the tide line."
+   },
+   {
+    "fragment_id": "36b4d8c5-9fb4-40e3-96c7-17fddcb2a1e3",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A length of driftwood, smoothed to a dull, matte silver, rests partially embedded among dark, wet stones. Small, irregular pebbles surround the wood, some appearing black, others a reddish-brown. The tide has left a thin sheet of wet sand visible just beyond the driftwood's edge."
+   },
+   {
+    "fragment_id": "fdcebda3-84b6-4e97-8b7a-d58fd0741f1b",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A length of driftwood, its surface a uniform, matte silver, rests partially submerged among dark grey stones. The wood shows shallow grooves running perpendicular to its longest axis. Around the base of the drift, wet sand has been pulled back in overlapping arcs, leaving behind a fine, pale beige residue."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 6,
+   "outcome": "found",
+   "secs": 2.9
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 127,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798395860.4,
+ "tries": 0
+}

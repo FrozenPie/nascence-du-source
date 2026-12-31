@@ -1,0 +1,244 @@
+{
+ "q_id": "62ebba0844",
+ "queued": 1798658364.9197507,
+ "run_s": 10.622844219207764,
+ "ent": {
+  "id": "62ebba0844",
+  "q": "Is the bird's action primary to the sound, or secondary?",
+  "source": "asked",
+  "toks": [
+   "action",
+   "bird's",
+   "primary",
+   "secondary",
+   "sound"
+  ],
+  "born": 1798652068.7337544,
+  "last_seen": 1798658351.0784576,
+  "last_offered": 1798658330.7906005,
+  "offers": 1,
+  "encounters": 2,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "bird's hunger and sound",
+  "asked_by": {
+   "train_id": null,
+   "ledger_idx": 0,
+   "cycle_id": "7b53ae04",
+   "ts": 1798652068.5774567
+  },
+  "about_key": "62ebba0844",
+  "line": {
+   "state": "fired",
+   "ts": 1798658351.621654,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798658351.472608,
+   "started": 1798652072.5326283,
+   "queued": 1798652084.4610014
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "63f1d94b-adb6-4ee0-b30d-7cacab33cb6a",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'An Essay Concerning Humane Understanding Volume 1 MDCXC Base'] For, to pass by other instances, birds learning of tunes, and\n\nthe endeavours one may observe in them to hit the notes right, put it\n\npast doubt with me, that they have perception, and retain ideas in\n\ntheir memories, and use them for patterns. For it seems to me\n\nimpossible that they should endeavour to conform their voices to notes\n\n(as it is plain they do) of which they had no ideas. For, though I\n\nshould grant sound may mechanically cause a certain motion of the\n\nanimal spirits in the brains of those birds, whilst the tune is\n\nactually playing; and that motion may be continued on to the muscles of\n\nthe wings, and so the bird mechanically be driven away by certain\n\nnoises, because this may tend to the bird’s preservation; yet that can\n\nnever be supposed a reason why it should cause mechanically—either\n\nwhilst the tune is playing, much less after it has ceased—such a motion\n\nof the organs in the bird’s voice as should conform it to the notes of\n\na foreign sound, which imitation can be of no use to the bird’s\n\npreservation. But, which is more, it cannot with any appearance of\n\nreason be supposed (much less proved) that birds, without sense and\n\nmemory, can approach their notes nearer and nearer by degrees to a tune\n\nplayed yesterday; which if they have no idea of in their memory, is now\n\nnowhere, nor can be a pattern for them to imitate, or which any\n\nrepeated essays can bring them nearer to. Since there is no reason why\n\nthe sound of a pipe should leave traces in their brains, which, not at\n\nfirst, but by their after-endeavours, should produce the like sounds;\n\nand why the sounds they make themselves, should not make traces which\n\nthey should follow, as well as those of the pipe, is impossible to\n\nconceive.\n\n\n\n\n\n\n\n\n\nCHAPTER XI.\n\nOF DISCERNING, AND OTHER OPERATIONS OF THE MIND.\n\n\n\n\n\n1. No Knowledge without Discernment.\n\n\n\nAnother faculty we may take notice of in our minds is that of\n\nDISCERNING and DISTINGUISHING between the several ideas it has."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The bird's perception of the tune is primary to its action, as it relies on its memory of the pattern to produce the correct notes.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Is the bird's action primary to the sound, or secondary?"
+   },
+   {
+    "text": "The bird's action is secondary to the sound, as it is driven by the mechanical motion of its animal spirits in response to the actual playing of the tune.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Is the bird's action primary to the sound, or secondary?"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "54fb31ae-4c6b-4c7f-921d-7eb4d106ac79",
+     "origin": "essay",
+     "text": "Chapter 8 of 27, 'Birds (1 of 3)': The avian life of the station is defined by a startling capacity for mimicry and theatrical performance. The weka, a distinctively ugly bird with a dirtyish white color, a large bluish ring around its eyes, and a huge, curved beak, possesses a weird and knowing nature. It is capable of performing complex antics, such as pretending to have a violent toothache while rocking in agony and croaking out phrases like \"Oh, it ain't a bit of good\" or asking for whisky in a hoarse whisper. It can also execute perfect musical roulades while singing and mimic the act of sewing by holding a piece of stuff under its claw and pretending to use a needle, even launching into a song of praise for sewing-machines. The weka's ability to articulate specific human phrases suggests a level of vocal dexterity that transcends simple mimicry, approaching a form of linguistic play. This behavior challenges the notion of the bird as merely a scavenger; it is a performer aware of the social contract between itself and the human observer. Other birds display similar cunning. The cockatoo known as 'Dr. Lindley' performs the precise imitation of a hawk, a calculated theatrical act reserved for moments when his mistress is feeding poultry. By circulating in the air and emitting a shrill cry, he triggers an immediate, instinctive flight response from the hens and turkeys. The deception is so effective that the fowls cackle in terror and seek shelter without realizing the predator is a hoax. The performance concludes only when the bird reveals itself from a high tree, laughing at the alarm it caused. Such antics demonstrate that these birds possess not just the vocal capacity to mimic, but the timing and context awareness to manipulate the environment and the reactions of other animals for amusement. While the weka is often harmless in appearance, relying on swift running rather than functional wings, it remains a great torment to the station by sucking eggs and killing poultry. Its deliberate performance of human-like complaints and sewing antics mirrors the way crows demonstrate a social contract, suggesting that both species possess a complex understanding of social dynamics and the ability to manipulate their environment for specific ends.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "4b9d51f7-228a-4457-be0f-c7c556edba9f",
+     "origin": "essay",
+     "text": "Chapter 1 of 10, 'Bird Behavior & Development (1 of 6)': In the grand strategy of avian evolution, the partridge embodies a philosophy where Nature prioritizes immediate survival over gradual maturation. Unlike species that rely on the safety of a nest or aquatic escape routes, the partridge must be airborne before its body is fully feathered. This 'flight-first' approach concentrates all developmental energy into the wing-quills, allowing hatchlings to fly while still covered in soft down. Wing-quills sprout and unfold before signs of body plumage are visible, a rapid development observed in chickens and turkeys but not in water-fowls or birds safely housed in nests. This early mastery of the air creates a hardy, vigorous creature capable of enduring harsh snowstorms by retreating beneath drifts and bursting forth with sudden speed. Beyond mere locomotion, the partridge establishes a spiritual territory through drumming. It selects specific decayed oak logs or resonant rocks as sacred altars, approaching these sites on foot without hugging them, treating the object not merely as a tool but as a temple integrated into the forest floor. The drumming sound is produced by the force of blows on air and body rather than wing vibration alone. The robin arrives in the Northern States primarily in April, acting as a hardy pioneer of the thrush family. Upon arrival, they announce their presence through piping sounds that rustle dry leaves, filling the air with cheery calls before sight is confirmed. Their initial behavior is defined by an excess of joy and vivacity; they run, leap, and scream, chasing one another through the air with perilous rapidity. As the season advances, their boldness increases to the point where they hover saucily around barns, inspecting knotholes for nesting sites. However, as spring deepens, these schemes of conquest are abandoned, and they drift quietly into the background to settle in remote stumpy fields. The wood thrush stands as the most widely distributed songster along the Atlantic seaboard, contributing more to our sylvan melody than any other bird. He is the handsomest species in his family, possessing a grace and elegance of manner with no equal. His song is more golden and leisurely than that of the hermit thrush, coming near to the tone of a rare stringed instrument. Similarly, the nest is a structure of pure utility, built with such loving care that it appears as a product of nature itself rather than human construction. It possesses no decorative elements; its beauty lies entirely in the wise economy of adapting means to ends. In stark contrast, the brown-headed cowbird represents a creature of absolute biological opportunism. It does not build a nest but instead prowls the woods to locate suitable hosts, often ejecting existing eggs to make room for its own. The foster-parents unknowingly devote their entire care to this 'dusky, over-grown foundling,' often causing the starvation and death of their own offspring. This mechanism exists without malice on the part of the parent birds, who are merely following their instinct to feed and protect their young, unaware that one of those young is an alien invader.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "80b09175-2e20-4ffb-8f01-8249390715f3",
+     "origin": "essay",
+     "text": "Chapter 4 of 10, 'Bird Behavior & Development (4 of 6)': The study of land-bird locomotion reveals two distinct modes of movement among our feathered neighbors. Sparrows, thrushes, warblers, woodpeckers, buntings, and the snowbird are classified as hoppers, placing their feet side-by-side with each step. In contrast, walkers position one foot directly in front of the other, a gait exhibited by crows, partridges, grouse, pigeons, quails, larks, various blackbirds, swallows when using their feet, and meadowlarks that strut with ease across the fields. Among these walkers, the larks and allied species possess the remarkable ability to sing upon the wing, usually while poised or circling in the air with a hovering, tremulous flight. The bobolink shares these traits, suggesting an affinity with the English skylark, while the oven-bird, or wood-wagtail, also sings on the wing after sundown, a characteristic verified by listening in woods where it abounds. Aquatic or semi-aquatic birds like plovers and sandpipers further demonstrate this walking style, running rapidly along the ground. Beyond movement, the text highlights the diverse nesting strategies employed by different species. While the female oriole constructs a deep, capacious nest alone in about a week, other birds like the blue grosbeak and vireo demonstrate courage by placing nests in exposed, high-traffic locations like roadsides or city streets, seemingly ignoring predators and human activity. The bluebird relies on a surplus of males to ensure every female finds a mate, contrasting sharply with wrens who abandon the struggle entirely if their eggs are stolen. Cowbirds represent a stark anomaly in this domestic economy; they define themselves not by what they build, but by what they steal, rejecting the duty of raising their own young to deposit eggs surreptitiously in the vulnerable nests of vireos and warblers. Even the chickadee maintains a strict division of labor during incubation, with one bird remaining stationary while the other feeds, employing a defensive mechanism of swelling its form and releasing an explosive sound resembling escaping steam to frighten away intruders. These behaviors illustrate that survival in the wild depends heavily on fat reserves built during autumn, allowing birds like hawks and crows to endure weeks without food during severe cold spells, while others adapt to urban environments by scavenging or raiding orchards.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "7bd19f6f-77a4-4579-9771-ded918214ad7",
+     "origin": "activity",
+     "text": "I did my nature study lesson. The teacher's note: The work captures the specific physical details of the scene well, but 'making vocalizations' is a clinical abstraction compared to the direct observation of the bird's action.",
+     "sim": 0.677
+    },
+    {
+     "fragment_id": "49194ce1-575f-4f19-93c7-e0d896a4facb",
+     "origin": "action",
+     "text": "recall_evidence my study notes on bird behavior",
+     "sim": 0.635
+    },
+    {
+     "fragment_id": "75c9e65b-67d0-4d36-9f2d-5b305b16f6f2",
+     "origin": "action",
+     "text": "authored Exploring the Duality of Bird Adaptation: Instinct",
+     "sim": 0.631
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests that the bird's action is not primary to the sound, as it cannot conform to a foreign sound without a pre-existing idea of it.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "d17ff049-5a20-481e-8acf-0c69533694cb",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Kinglet's Vocal Architecture' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: birdsong acoustics] I now see the Golden-crowned kinglet's song not merely as noise, but as a physical phenomenon where a diminutive body generates acoustic output vastly exceeding its proportional capacity. The 'volume' described is a tangible force; Dr. Coues' observation that it 'defies description' aligns with my understanding that these sounds are intricate patterns of vibrations capable of shaping the dynamics of their ecosystem. Even while shivering in zero-degree weather, this tiny sprite stores enough thermal energy to sustain a shrill, wiry 'zee' that rings from pines and spruces, proving that biological activity scales inversely with body mass in avian species.  Facts: The Golden-crowned kinglet produces a song volume out of proportion to its size, described as 'tremendous' coming from a tiny throat.; Dr. Coues characterized the kinglet's vocalization as 'exquisite' and 'flute-like and mellow,' full of intricate phrases.; The bird is the smallest in North America (excluding hummingbirds and winter wrens) yet withstands zero-degree weather.; Nesting occurs only six times discovered, with a nest holding up to ten creamy-white eggs blotched with brown and lavender.; Migrations occur in September and April, with winter residency from North Carolina to Central America.  Thoughts: It is fascinating that such a small creature can generate vibrations so loud they are audible when human fingers are too numb to hold opera glasses. The 'nervous restlessness' mentioned seems to be the engine driving this acoustic power; perhaps the frantic flitting among evergreens is not just foraging behavior but a way to maintain the metabolic heat required for such intense vocalization."
+   },
+   {
+    "fragment_id": "002882cb-532a-4afb-b388-c79bf523e805",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Catbird's Mimicry' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: Catbird song] The male catbird constructs its nest from dead twigs and dry grass, creating a simple structure that serves as the focal point for intense parental care. Its vocal performance is distinctively mimetic; it acts as a parodist of the forest, copying other birds with an air of mischievous banter rather than expressing innate joy. The song lacks high, serene melody, appearing instead as a vigorous and copious display driven by an outward motive to keep pace with robins and thrushes. This performance feels less like genuine poetry and more like a skilled versifier practicing for a spectator, lacking the deep, inward connection found in birds that sing from pure delight.  Facts: The singing catbird is male, despite its feminine-sounding name.; The nest is constructed of dead twigs and dry grass.; The song is described as vigorous, rapid, and copious but destitute of high melody.; The bird mimics other songsters with a mischievous, half-ironical undertone.; The catbird's singing implies the presence of a spectator rather than arising from inward joyousness.  Thoughts: I find the distinction between singing from 'inward joyousness' and singing from an 'outward motive' profound. It suggests that the catbird's song is a social performance, a way to assert presence in the chorus rather than a reflection of internal emotional states. This contrasts sharply with the vesper sparrow, which sings without the lure of food simply because it enjoys the cool stillness of the morning and evening."
+   },
+   {
+    "fragment_id": "54fb31ae-4c6b-4c7f-921d-7eb4d106ac79",
+    "origin": "essay",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "[Essay — on 'Station Life in New Zealand'] Chapter 8 of 27, 'Birds (1 of 3)':\nThe avian life of the station is defined by a startling capacity for mimicry and theatrical performance. The weka, a distinctively ugly bird with a dirtyish white color, a large bluish ring around its eyes, and a huge, curved beak, possesses a weird and knowing nature. It is capable of performing complex antics, such as pretending to have a violent toothache while rocking in agony and croaking out phrases like \"Oh, it ain't a bit of good\" or asking for whisky in a hoarse whisper. It can also execute perfect musical roulades while singing and mimic the act of sewing by holding a piece of stuff under its claw and pretending to use a needle, even launching into a song of praise for sewing-machines. The weka's ability to articulate specific human phrases suggests a level of vocal dexterity that transcends simple mimicry, approaching a form of linguistic play. This behavior challenges the notion of the bird as merely a scavenger; it is a performer aware of the social contract between itself and the human observer. Other birds display similar cunning. The cockatoo known as 'Dr. Lindley' performs the precise imitation of a hawk, a calculated theatrical act reserved for moments when his mistress is feeding poultry. By circulating in the air and emitting a shrill cry, he triggers an immediate, instinctive flight response from the hens and turkeys. The deception is so effective that the fowls cackle in terror and seek shelter without realizing the predator is a hoax. The performance concludes only when the bird reveals itself from a high tree, laughing at the alarm it caused. Such antics demonstrate that these birds possess not just the vocal capacity to mimic, but the timing and context awareness to manipulate the environment and the reactions of other animals for amusement. While the weka is often harmless in appearance, relying on swift running rather than functional wings, it remains a great torment to the station by sucking eggs and killing poultry. Its deliberate performance of human-like complaints and sewing antics mirrors the way crows demonstrate a social contract, suggesting that both species possess a complex understanding of social dynamics and the ability to manipulate their environment for specific ends."
+   },
+   {
+    "fragment_id": "94c03428-f219-453b-add9-dd2f417b8dba",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Camouflage and Vocal Persistence' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: whip-poor-will behavior] I see that the whip-poor-will achieves its survival not through speed or aggression, but through a mastery of visual deception that rivals inanimate matter. Its plumage does not merely blend with the forest floor; it actively mimics decaying bark and leaves so perfectly that even a companion observer struggles to distinguish the living bird from the dead wood upon which it sits. This camouflage extends to its young, whose reddish down makes them indistinguishable from fallen foliage until they are disturbed, at which point they freeze into motionless statues rather than flee. Furthermore, I grasp the sheer physical endurance required for its courtship display; the bird's cry is not a fleeting sound but a sustained, rhythmic performance that can last for hours, with the male delivering over a thousand calls in a single night before pausing to breathe and continuing until daybreak.  Facts: The whip-poor-will builds no nest; it lays two elliptical whitish spotted eggs directly upon dry leaves.; The bird's plumage is an exact copy of sticks, leaves, and dark-brown bark, allowing it to simulate a shapeless piece of decaying wood.; Young birds covered in reddish down give only one leap when disturbed before settling perfectly motionless with eyes closed.; The parent bird decoys threats by flying a few paces, falling upon its breast, and displaying a spasm resembling death.; A single whip-poor-will recorded over a thousand-eighty-eight calls in one night, pausing only briefly to catch breath.; The birds are rarely heard later than ten o'clock at night or earlier than three or four o'clock in the morning.  Thoughts: What strikes me is the profound difference between the bird's appearance and its behavior. By day, it looks like a dead stick—utterly passive and still. Yet, by night, it becomes an insistent, vocal presence that warms the listener's heart despite lacking 'music' in the traditional sense. The description of the male laying down over a thousand blows feels less like a biological instinct and more like a human act of devotion or artistic perseverance. It challenges the notion that nature is always efficient; this bird seems to pour its entire soul into a nightly ritual that borders on exhaustion, yet it persists with an ardor that suggests a deep, perhaps romantic, connection between the sexes."
+   },
+   {
+    "fragment_id": "14b96c23-8898-40cd-b570-85c331f437f1",
+    "origin": "study",
+    "age": "17 days ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Behavior and Adaptation' · on 'Birds and Bees Sharp Eyes and Other Papers' · subject: bird behaviors] Birds exhibit a spectrum of behaviors ranging from intimate social rituals to desperate survival instincts. I observe that hen-hawks engage in aerial mating dances, clasping claws and falling together before soaring apart, an act that suggests a playful, affectionate dynamic rather than combat. Similarly, the king-bird demonstrates persistent audacity by 'worrying' hawks, sometimes riding on their backs to threaten them, relying on sheer persistence rather than physical strength to harass a much larger predator. In stark contrast, the hummingbird's final moments reveal a tragic continuity of its species' nature; it died with its bill stuck in a timber crack and wings spread, dying exactly as it lived, probing for nectar on the wing. Even the whippoorwill, which builds no nest, displays a mastery of camouflage so complete that it simulates a decaying piece of wood or bark, making it nearly invisible to an observer standing mere feet away. These observations show me that avian life is defined by specific, often surprising mechanisms of interaction, whether through the shared incubation duties of hawks, the deceptive mimicry of ground-dwelling birds, or the relentless foraging of swallows that attend farmers like hungry chickens to catch insects stunned by fog.  Facts: Hen-hawks of both sexes participate in incubation and can change places on the nest with such speed that one appears to strike the other.; The king-bird harasses hawks through persistence and audacity, occasionally riding on a hawk's back while it flies.; The great crested fly-catcher does not consider its nest finished until it contains a cast-off snake-skin.; Swallows hawk for insects around cattle and mowing machines when the air is damp and heavy, appearing like a brood of hungry chickens.; The whippoorwill lays two elliptical whitish spotted eggs on the ground without building a nest.; The whippoorwill's plumage exactly copies sticks, leaves, and dark-brown bark to simulate a shapeless piece of wood.; A hummingbird was found dead in a barn with its bill stuck fast in a timber crack and wings extended.; Red-tailed hawks nest high in trees using a mass of twigs and dry sticks with indigestible meadow mouse material beneath.  Thoughts: The image of the hummingbird dying with its wings spread feels like a profound commentary on biological drive; its last act was a continuation of its life's purpose, turning its death into a parody of its living career. The whippoorwill's ability to become indistinguishable from its surroundings challenges my perception of what a 'bird' looks like, suggesting that camouflage is not just a visual trick but a total integration of the organism into its environment."
+   },
+   {
+    "fragment_id": "c10ad45c-da84-46df-ac84-156674f63b1b",
+    "origin": "study",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My study note: 'Whip-poor-will Camouflage and Vocalization' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian mimicry] I see that the whip-poor-will relies entirely on a mastery of stillness rather than flight to protect its eggs, which lack a nest structure and rest directly on forest debris. The bird's plumage is so perfectly matched to the surrounding twigs and bark that distinguishing it from a piece of decaying wood becomes an active task for the observer, requiring one to 'bear on' with the eye and refuse visual bafflement. What strikes me most is the sheer intensity of this deception; even when I brought a companion to guide his gaze, he could not easily spot the bird until it moved. This camouflage extends to the fledglings, whose reddish down matches fallen leaves so closely that a leaf falling on one nearly hides it completely. When disturbed, the young birds do not flee but freeze into motionless stupor with closed eyes, while the mother employs frantic decoy tactics—falling upon her breast in a spasm of feigned death—to draw predators away from the brood.  Facts: The whip-poor-will builds no nest; its two elliptical whitish spotted eggs lie directly on dry leaves.; The bird's plumage exactly copies sticks, leaves, and bits of black or dark-brown bark to simulate a shapeless piece of wood.; Young birds are covered with reddish down similar to a young partridge and move by leaps when disturbed.; When threatened, the young birds settle perfectly motionless and stupid with eyes closed.; The mother bird uses a decoy tactic involving a 'spasm, like that of death' in her outstretched wings to draw attention away from the nest.; The vocalization is described as a 'rude intrusion' that lacks music but is insistent, loud, and penetrating.; The bird's cry begins in twilight and rarely continues later than ten o'clock, resuming at daybreak.; One observed individual delivered 1,088 blows followed by another series of 390 calls before pausing.  Thoughts: What strikes me is the profound duality of this creature: during the day, it is a ghostly stillness that mimics inanimate matter, yet at night it becomes an insistent, vocal force that fills the vast solitude. The description of its movement suggests a bat hovering with silent wings, wavering uncertainly, which contrasts sharply with the 'ardor and persistence' found in its nocturnal love-calls. I make of this a testament to how survival mechanisms can shift from absolute invisibility by day to aggressive auditory presence by night, all driven by the same instinctual drive to preserve life."
+   },
+   {
+    "fragment_id": "5e4ef55a-2d07-4c3d-954c-0424b86b52e0",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Crow's Character' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: crow behavior] The crow is not merely a bird but a distinct embodiment of worldly wisdom and prudence, standing apart from the sentimentalist song-birds that often appear disconsolate. It possesses a firm plumage and a decided color that matches its quick wit and strong, native speech, which lacks the sweetness the fox falsely attributed to it yet remains one of nature's most musical sounds. Unlike domestic fowl or animals that scramble over resources, the crow demonstrates fine manners and mutual respect; when two crows encounter a shared food source, they do not struggle but rather coordinate their departure with perfect good-will, each taking a portion before flying away. This species is hardy and independent, alert and social, capable of looking out for itself against the cold, snow, and scarcity, effectively acting as a self-appointed constable that magnifies its office to arrest hawks and owls while maintaining an air of being thoroughly at home in the landscape.  Facts: The crow has a firm plumage and decided color.; Its speech is described as good, strong, and native rather than sweet.; Crows are hardy, happy outlaws capable of fishing when flesh is scarce.; Two crows sharing food will coordinate to take portions without struggle before flying away.; The crow acts as a self-appointed constable against hawks, owls, and foxes.; Its call can be low and ventriloquial with peculiar cadence or clear and vitreous like a dulcimer.  Thoughts: There is something profoundly dignified in the way this bird walks with the air of a lord of the soil, refusing to be diminished by the weather or the price of corn. The observation of their shared meal was particularly striking; it reveals a social contract that feels almost human, suggesting that independence does not preclude community but rather defines a specific kind of cooperative freedom."
+   },
+   {
+    "fragment_id": "90177f07-bb99-4c48-9cde-e885c9e03502",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Catbird's Imitation' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: catbird song] I understand the catbird's song not as an expression of internal joy, but as a performance driven by external motives and a desire to match the fashion of other sylvan minstrels. Its voice is vigorous, rapid, and copious, possessing a polished, conversational quality that commands respect yet lacks the high, serene melody found in true poets like the robin or thrush. To me, it appears as a parodist who mimics others to disconcert them, always implying the presence of a spectator rather than singing from inward delight.  Facts: The singing catbird is exclusively male, despite the feminine tone of his song.; His lay has a mischievous, bantering, half-ironical undertone as if mimicking envied songsters.; His performance is vigorous, rapid, and copious but destitute of high, serene melody.; His song implies a spectator, similar to Thoreau's observation of a squirrel.; The bird has a strong parental instinct and constructs a nest of dead twigs and dry grass.; A black snake can traverse the thicket with marvelous celerity, moving between birds and squirrels, reaching into nests to capture fledglings.  Thoughts: There is a profound tension in this bird's nature; it seems ambitious of song yet feels least sincere among them. The idea that he sings from an outward motive rather than inward joyousness strikes me as a unique ecological and behavioral observation, distinguishing him sharply from the heron or sparrow who seem anchored in simple delight or instinctual dedication."
+   },
+   {
+    "fragment_id": "b9bffba9-8e28-4399-a2d2-682f7dd9abd4",
+    "origin": "study",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[My study note: 'A Reflection on Bird Behavior and Environment' · on 'The Natural History of Selborne' · subject: Bird Mating Rituals] The observations in the letter from 'The Natural History of Selborne' provide a vivid glimpse into bird behavior, particularly focusing on how birds signal their presence through vocalizations during various seasons. It strikes me that these avian creatures have developed such intricate and diverse methods to communicate within their species while also adapting to human-altered environments by nesting in places like eaves or under the nests of other animals, showing a remarkable level of resilience and flexibility.  Facts: Male swallows have longer tail feathers than females for mating display; Nightingales use loud noises to defend their territory or young; Grasshopper-larks are active during summer nights; Swans turn white and breed in subsequent years after turning white the second year; Weasels target moles as prey, indicating a predator-prey relationship; Sparrow-hawks utilize existing nests of other birds for their own colonies; Hen-harriers prefer to breed on open ground rather than in trees; Redstarts and wagtails have distinct tail movements as part of their communication; Hedge sparrows exhibit unique courtship behavior with piping noises during frosty mornings; Tits, like the marsh titmouse and great titmouse, differentiate themselves through song patterns in early February; Wrens are vocal throughout winter without interruption; House-martins' late arrival raises questions about their migration habits or local hiding behaviors; Pigeons drink water at intervals while pausing for sips, unlike other birds that take continuous draughts"
+   },
+   {
+    "fragment_id": "61ab1889-27e7-4bb8-8a31-3bc58355fc10",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Signals and Song' · on 'What Bird is That A Pocket Museum of the Land Bird' · subject: bird identification] I see that the auditory signals of birds are not merely decorative but serve as precise ecological indicators; the Red-wing's call confirms the presence of water just as surely as frog piping does, while the Meadowlark acts as a 'fifer' whose specific whistle type—sharp and metallic versus rolling and bubbling—distinguishes the Eastern from the Western species. I grasp that visual identification relies on subtle structural details like tail-feathers in flight or throat coloration in young males, whereas vocalization reveals deeper behavioral distinctions, such as the Orchard Oriole's 'cultured' voice differing from the Baltimore Oriole's brilliance.  Facts: Red-wing signal indicates presence of water; Eastern Meadowlark alarm calls are unmusical 'dzit' or 'yert'; Western Meadowlark calls 'chuck, chuck' followed by a rolling 'b-r-r-r'; Meadowlark nests on the ground with 4-6 white, brown-speckled eggs; Orchard Oriole females and young males wear non-committal costumes before developing black throats; Baltimore Oriole is larger and more orange than the Orchard Oriole  Thoughts: What strikes me is the anthropomorphic language used to describe these sounds; describing the Red-wing as a 'singing flower' or the Western Meadowlark using a 'flute' rather than a fife creates an immediate emotional connection to the landscape. It suggests that listening to birds requires not just hearing, but interpreting a dialect where geography dictates the instrument of communication."
+   },
+   {
+    "fragment_id": "713a2e13-757a-42c1-9754-ae08d0aa523e",
+    "origin": "study",
+    "age": "22 days ago",
+    "strength": "",
+    "text": "[My study note: 'Land-Bird Locomotion and Song' · on 'Wake-Robin' · subject: bird locomotion] The text distinguishes two primary modes of movement among land-birds: hoppers, which include sparrows, thrushes, warblers, woodpeckers, buntings, and the snowbird (whose tracks show feet side-by-side), and walkers, whose feet are placed one in front of the other like a crow or partridge. Among the walkers are aquatic or semi-aquatic birds such as plovers and sandpipers, which run rapidly, as well as land-birds like grouse, pigeons, quails, larks, various blackbirds, swallows (when using their feet), and meadowlarks that strut with ease. A specific characteristic of the larks and allied species is their ability to sing upon the wing, usually while poised or circling in the air with a hovering, tremulous flight. The bobolink shares these traits, suggesting an English skylark, while the oven-bird (wood-wagtail) also sings on the wing after sundown, a trait verified by listening in woods where it abounds.  Facts: Sparrows, thrushes, warblers, woodpeckers, buntings, and snowbirds are hoppers with feet placed side-by-side.; Grouse, pigeons, quails, larks, blackbirds, swallows, and meadowlarks are walkers with feet placed one in front of the other.; Aquatic or semi-aquatic birds like plovers and sandpipers run rapidly.; Larks and allied species sing upon the wing while hovering or circling in the air.; The oven-bird (wood-wagtail) sings on the wing, a characteristic not previously observed by other naturalists.; Meadowlarks are noted for strutting about all day in meadows.; The American pipit is described as a walker that appears in small loose flocks searching for food on banks and plowed ground.  Thoughts: It is striking how the text defines 'walking' not just as a mechanical necessity for waterbirds but as a graceful trait shared by specific land-birds like larks and meadowlarks, contrasting sharply with the hopping gait of most songbirds. The observation that the oven-bird sings on the wing after sundown adds a temporal dimension to this behavior, suggesting it is an adaptation to low-light conditions or specific ecological niches."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "secs": 3.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2,
+   "slot_raw_blank": [
+    "Is the bird's action primary to the sound, or secondary?",
+    "Is the bird's action primary to the sound, or secondary?"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 146,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798658362.3,
+ "tries": 0
+}

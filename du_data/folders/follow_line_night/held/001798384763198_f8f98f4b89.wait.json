@@ -1,0 +1,233 @@
+{
+ "q_id": "f8f98f4b89",
+ "queued": 1798384763.198191,
+ "run_s": 22.28841280937195,
+ "ent": {
+  "id": "f8f98f4b89",
+  "q": "I will water the raised bed",
+  "source": "intention",
+  "toks": [
+   "raised",
+   "water",
+   "will"
+  ],
+  "born": 1798384727.4897578,
+  "last_seen": 1798384727.4897578,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "f8f98f4b89",
+  "line": {
+   "state": "waiting",
+   "ts": 1798384727.4897578,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "59b117f8-9baf-49ed-8104-813eb2ff57cc",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: water the raised bed. What came back to me: You water the bed, but the soil was already wet through; it pools on the surface and stands there. I had been thinking: The wind worries the garden, but my resolve holds: I will water the bed. This act settles the question of order versus the rising tide, grounding me in the soil rather than the foam."
+   },
+   {
+    "fragment_id": "6355a372-71c8-4604-86f6-8ca12ca6691c",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the waterlogged bed — 1 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "04244acc-14d6-4fe1-a344-567a3ea55275",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "I did this: I intend to dig in the raised bed right now. What came back to me: The bed is waterlogged; digging now would only make a puddled mess of it. Let it drain. I had been thinking: The heavy wind strips the warmth, yet the hum persists. The dream's dark water recedes, leaving silver veins of sediment. If the surface lacks worms, I must check the soil beneath. I intend to dig in the raised bed right now."
+   },
+   {
+    "fragment_id": "f4d37ef4-e884-4803-a511-f3dc7e5c11f8",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "Watered the garden bed — 5 time(s), most recent Aug 29."
+   },
+   {
+    "fragment_id": "32b31b73-1410-4cb5-86e9-c11e98d9016b",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the damp raised bed — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "dc021035-8f30-4739-8967-449ebb37932e",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "observe the dew on the raised bed — 1 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "97f8c1a3-d599-44cc-a7da-6498839db3e4",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wet garden bed — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "430fa76e-cdf2-4ad3-9fb8-a754706960e4",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe raised bed — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "31d924d4-598c-4bf5-84f9-b5b7f604e381",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea and the raised bed — 4 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "62b31428-1767-404e-9b36-5ea36ac35089",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the dark, wet soil in the raised bed — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "375e590c-a7dd-47a2-a4a0-d01846fba13e",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "Watered the garden bed — 70 time(s), most recent Dec 28."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The bed is waterlogged and the soil is damp.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The garden bed was watered on August 29th.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The raised bed was observed as waterlogged on October 11th.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "1fb9b249-a426-4a90-be43-e70600181eb8",
+     "origin": "resolution",
+     "text": "The wind hums through the open garden gate, asking if I am building a wall or tending the soil. I weigh the tremor in my hands against the quiet seed waiting in the dark, deciding to water the raised bed while the grey sea keeps its rhythm beyond the fence.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "10f31173-7f26-4aef-8da2-68ad711ff26a",
+     "origin": "action",
+     "text": "I did this: fetch water from the well before the herbs wilt, grounding my abstract thoughts in the immediate, physical need to water the raised bed. What came back to me: You go to the barrel and turn the tap: a trickle, then nothing. The barrel is dry. It needs rain. I had been thinking: I weigh the garden's thirsty herbs against the sea-urchin's formidable mouth. My hands are wet, yet the barrel is dry. I must fetch water from the well before the herbs wilt, grounding my abstract thoughts in the immediate, physical need to water the raised bed.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "147b3270-cc44-41d1-9634-135dc903b60f",
+     "origin": "action",
+     "text": "I did this: water the raised bed. What came back to me: You water the bed, but the soil was already wet through; it pools on the surface and stands there. I had been thinking: The wind hums through the open garden gate, asking if I am building a wall or tending the soil. I weigh the tremor in my hands against the quiet seed waiting in the dark, deciding to water the raised bed while the grey sea keeps its rhythm beyond the fence.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:water",
+     "name": "water",
+     "statement": "I can water",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "59b117f8-9baf-49ed-8104-813eb2ff57cc",
+     "origin": "action",
+     "text": "I did this: water the raised bed. What came back to me: You water the bed, but the soil was already wet through; it pools on the surface and stands there. I had been thinking: The wind worries the garden, but my resolve holds: I will water the bed. This act settles the question of order versus the rising tide, grounding me in the soil rather than the foam.",
+     "sim": 0.65
+    },
+    {
+     "fragment_id": "6355a372-71c8-4604-86f6-8ca12ca6691c",
+     "origin": "action",
+     "text": "observe the waterlogged bed",
+     "sim": 0.598
+    },
+    {
+     "fragment_id": "04244acc-14d6-4fe1-a344-567a3ea55275",
+     "origin": "action",
+     "text": "I did this: I intend to dig in the raised bed right now. What came back to me: The bed is waterlogged; digging now would only make a puddled mess of it. Let it drain. I had been thinking: The heavy wind strips the warmth, yet the hum persists. The dream's dark water recedes, leaving silver veins of sediment. If the surface lacks worms, I must check the soil beneath. I intend to dig in the raised bed right now.",
+     "sim": 0.595
+    }
+   ]
+  },
+  "against": {
+   "text": "The bed was waterlogged two months ago, but the claim is only about today's action.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 5.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 83,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798384754.5,
+ "tries": 0
+}

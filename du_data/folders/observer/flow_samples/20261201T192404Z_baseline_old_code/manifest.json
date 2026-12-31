@@ -1,0 +1,127 @@
+{
+ "label": "baseline_old_code",
+ "taken_utc": "2026-12-01T19:24:04Z",
+ "rows_per_file": 200,
+ "git_head": "1bbffb52c0835f1ed04fde042e501d200479ad47",
+ "switches": {
+  "label_seed": false,
+  "label_recall": false,
+  "label_sleep": false,
+  "percept_ledger": false,
+  "deed_record": false,
+  "deed_memory": false,
+  "seed_capture": false,
+  "hold_filter": false,
+  "deed_once": false,
+  "no_garden_default": false,
+  "deed_told": false,
+  "obs_deliberation": false,
+  "obs_grades": false,
+  "obs_lane2": false,
+  "obs_closure": false,
+  "obs_evidence": false,
+  "obs_gist": false,
+  "obs_dream": false,
+  "obs_worth": false,
+  "raw_thought": false,
+  "whole_text": false,
+  "lineage": false,
+  "recall_kind": false,
+  "own_origins": false,
+  "reply_stand_scan": false,
+  "stand_span": false,
+  "cycle_authorship": false,
+  "conv_records": false,
+  "guidance_quote": false,
+  "canon_whole": false,
+  "letter_context": false,
+  "peer_wall": false,
+  "shock_off": false,
+  "earned_only": false,
+  "own_prior": false,
+  "first_person": false
+ },
+ "files": {
+  "monologue_log.jsonl": {
+   "kind": "thought",
+   "rows": 200,
+   "source_bytes": 38987731
+  },
+  "deliberation_log.jsonl": {
+   "kind": "thought",
+   "rows": 200,
+   "source_bytes": 51509240
+  },
+  "thought_station_log.jsonl": {
+   "kind": "thought",
+   "rows": 200,
+   "source_bytes": 25470717
+  },
+  "world_manifest_log.jsonl": {
+   "kind": "percept",
+   "rows": 200,
+   "source_bytes": 16880815
+  },
+  "hands_trace.jsonl": {
+   "kind": "deed",
+   "rows": 200,
+   "source_bytes": 36627151
+  },
+  "literal_will_deeds.jsonl": {
+   "kind": "deed",
+   "rows": 200,
+   "source_bytes": 174495
+  },
+  "dream_log.jsonl": {
+   "kind": "memory",
+   "rows": 200,
+   "source_bytes": 4778395
+  },
+  "world_consolidation_log.jsonl": {
+   "kind": "memory",
+   "rows": 200,
+   "source_bytes": 28769293
+  },
+  "judge_panel_log.jsonl": {
+   "kind": "judge",
+   "rows": 200,
+   "source_bytes": 45179488
+  },
+  "nascence.log": {
+   "kind": "log",
+   "rows": 200,
+   "source_bytes": 148853492
+  }
+ },
+ "missing": [
+  "seed_capture.jsonl",
+  "percepts_by_moment.jsonl",
+  "deed_records.jsonl",
+  "observer/judge_verdicts.jsonl",
+  "reply_stand_shadow.jsonl",
+  "flow_switch_log.jsonl"
+ ],
+ "memory": {
+  "rows": 200,
+  "by_origin_in_sample": {
+   "dream": 2,
+   "session_summary": 1,
+   "lived": 5,
+   "consolidation": 2,
+   "inner_thought": 76,
+   "active_imagination": 7,
+   "study": 24,
+   "reading": 68,
+   "action": 7,
+   "subconscious_synthesis": 1,
+   "thermal": 1,
+   "sound": 2,
+   "resolution": 1,
+   "research": 1,
+   "smell": 1,
+   "journal": 1
+  },
+  "with_derived_from_in_sample": 18,
+  "max_rowid": 219814
+ }
+}

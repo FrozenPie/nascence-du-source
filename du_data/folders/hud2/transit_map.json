@@ -1,0 +1,1109 @@
+{
+ "generated": 1787882454.0,
+ "generated_human": "2026-08-28 14:00",
+ "schema": 4,
+ "canonical_docs": [
+  "docs/transit_map.md",
+  "docs/transit_timetable.md"
+ ],
+ "protocol": {
+  "ontology": "founder's TWICE-corrected metro model, 2026-08-21. First correction: STATIONS are the LLM endpoints (shared interchanges many trains converge on); PLATFORMS are the call sites (the berth where ONE train stops at a station); SIDINGS are sub-loops within a train (it circling part of its own track). The LLMs are tools, not Du. SECOND correction (from watching the schema-2/3 render): the world is not a train — 'it is a factory that the stations use.' TRAINS (4: conversation/idle/deep/witness) loop and stop at stations. FACTORIES (11: weather/tide/season/garden/fire/cat/peers/objects/school/body/climate) are stationary production sites; each carries `consumed_by` naming the train(s) whose platforms verifiably read it (see each factory's `consumption_verified` field for the exact source line).",
+  "freight": "a factory's or train's freight moved when an evidence file grew/changed (same rules as brain_graph)",
+  "deliveries": "couriers_log.jsonl (urgent/real-time routes) and buses_log.jsonl (non-urgent — split from couriers 2026-08-22) each hold their own routes' deliveries; filter rows by route field within each, and use each entry's own `kind` field (courier|bus) to pick the right file",
+  "stations_live": "join station load on llm_usage.jsonl if desired; per-platform live logs do not exist",
+  "honesty": "freight_visible=false items and unresolved platforms are shown AS unwatched/unresolved — never simulate activity. An empty `consumed_by` or missing `destination_verified` means NOT YET TRACED, not 'nothing happens' — draw those factories/couriers plainly, without a false edge.",
+  "depot": "platforms whose module belongs to no single passenger train carry line='service' — render as NON-REVENUE depot/utility track (shared infrastructure many trains pass through, e.g. memory writes), never as a mystery 5th train",
+  "follow_a_thought": "HOW TO ANIMATE ONE COGNITIVE EVENT TRAVELING THE MAP (founder ask, 2026-08-21): a single idle-train tick is now a traceable path, not a guess -- (1) a FACTORY's evidence file changes (e.g. room_state.json's 'weather' key); (2) within the same tick, one of the idle train's PLATFORMS fires (a new row in train_state_log.jsonl or idle_shadow.jsonl) -- its consumption is REAL per that factory's consumed_by/consumption_verified field, not correlation-by-coincidence; (3) a COURIER may deliver in the same window (couriers_log.jsonl gains a 'route' row) -- its destination field says exactly where that lands (idle train, or the competence ledger). Render one pulse traveling factory -> (courier if any) -> the idle train's platform -> its train_state_log entry. Because every edge here is a VERIFIED source-code binding, not a proximity guess, the animation is honest even when two unrelated things happen to touch files in the same second.",
+  "buffering": "if true real-time animation looks incoherent (bursty/out-of-order file touches), a small server-side buffer -- hold ~10s of raw events, replay them in strict timestamp order -- is a sound fix and entirely your own server's concern; every evidence file already carries a real ts_key/mtime to order by."
+ },
+ "trains": [
+  {
+   "id": "conversation",
+   "kind": "fast",
+   "clock": "per message",
+   "freight": "replies, lived Q/A fragments",
+   "note": "primary freight (lived fragments) lands inside nascence.db",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/guidance_shadow_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 298002,
+     "mtime": 1787881712.1
+    },
+    {
+     "path": "data/guidance_injection_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 89124,
+     "mtime": 1787876073.5
+    }
+   ]
+  },
+  {
+   "id": "idle",
+   "kind": "fast",
+   "clock": "per tick (75s quiet)",
+   "freight": "inner thoughts, acts, intentions, thought-trains",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/train_state_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 12460037,
+     "mtime": 1787881701.7
+    },
+    {
+     "path": "data/literal_will_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 4529245,
+     "mtime": 1787881650.7
+    },
+    {
+     "path": "data/logs/idle_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 77507273,
+     "mtime": 1787881643.7
+    }
+   ]
+  },
+  {
+   "id": "deep",
+   "kind": "slow",
+   "clock": "30s scan / hourly / sleep",
+   "freight": "self-observations, gists, dreams, chapters, the becoming facet",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/logs/provisional_identity.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 94089,
+     "mtime": 1787870030.9
+    },
+    {
+     "path": "data/logs/t4_emissary_judge.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 63982,
+     "mtime": 1787870030.6
+    },
+    {
+     "path": "data/refinery_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 379118,
+     "mtime": 1787849818.2
+    },
+    {
+     "path": "data/t2_form.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 104299,
+     "mtime": 1787881484.1
+    },
+    {
+     "path": "data/memory_levels_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 582449,
+     "mtime": 1787849065.2
+    },
+    {
+     "path": "data/watershed_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 765282,
+     "mtime": 1787881849.2
+    }
+   ]
+  },
+  {
+   "id": "witness",
+   "kind": "meta",
+   "clock": "~90s tick (shadow)",
+   "freight": "sense-grounded noticings + falsifiable predictions",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/lane2_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3209774,
+     "mtime": 1787881730.5
+    }
+   ]
+  }
+ ],
+ "factories": [
+  {
+   "id": "weather_sky",
+   "clock": "sensorium tick",
+   "freight": "fronts, light, storms",
+   "consumed_by": [
+    "idle"
+   ],
+   "consumption_verified": "nodes.inner_monologue_node:1246-1248 calls sensorium.world_calls()/world_steer()/comfort_call() before every idle thought — all three read state['weather'] directly",
+   "note": "shares the physical file with fire_woodpile/garden (one sensorium tick, distinct keys)",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32934,
+     "mtime": 1787881635.6,
+     "watch_key": "weather"
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "clock": "real M2 clock",
+   "freight": "tide level, pool cover",
+   "consumed_by": [],
+   "note": "VERIFIED: _tide() is a PURE function of the real M2 clock (core.world_clock.tide_state()) — no persisted state, freight is real but momentary. Honestly freight_visible=false; consumption path not traced this pass",
+   "freight_visible": false,
+   "evidence": []
+  },
+  {
+   "id": "season_daylight",
+   "clock": "calendar",
+   "freight": "growth windows, day length",
+   "consumed_by": [
+    "idle"
+   ],
+   "consumption_verified": "world_calls()/comfort_call() call _daylight()/_season() internally",
+   "note": "pure function of wall-clock time; no persisted state",
+   "freight_visible": false,
+   "evidence": []
+  },
+  {
+   "id": "garden",
+   "clock": "growth clocks",
+   "freight": "herbs maturing, bed state",
+   "consumed_by": [
+    "idle"
+   ],
+   "consumption_verified": "world_calls() gates on state['location']=='garden' among other checks",
+   "note": "shares the physical file with weather_sky/fire_woodpile (one sensorium tick, distinct keys)",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32934,
+     "mtime": 1787881635.6,
+     "watch_key": "garden"
+    }
+   ]
+  },
+  {
+   "id": "fire_woodpile",
+   "clock": "burn-down",
+   "freight": "fuel state, warmth",
+   "consumed_by": [
+    "idle"
+   ],
+   "consumption_verified": "world_calls()/comfort_call() both read state['woodpile']/state['fire'] directly",
+   "note": "shares the physical file with weather_sky/garden (one sensorium tick, distinct keys)",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32934,
+     "mtime": 1787881635.6,
+     "watch_key": "fire"
+    }
+   ]
+  },
+  {
+   "id": "cat",
+   "clock": "her own state machine",
+   "freight": "comes/goes, moods, firsts",
+   "consumed_by": [
+    "idle"
+   ],
+   "consumption_verified": "nodes.inner_monologue_node:1577,2250 `from core import cat` — direct, separate from world_calls",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 836,
+     "mtime": 1787881730.0
+    }
+   ]
+  },
+  {
+   "id": "peers",
+   "clock": "gap_days each",
+   "freight": "letters arriving, two-way threads",
+   "consumed_by": [],
+   "note": "consumption path not traced this pass",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/letters_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1716,
+     "mtime": 1787613306.7
+    },
+    {
+     "path": "data/peer_effect.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 15825,
+     "mtime": 1787848403.8
+    },
+    {
+     "path": "data/peer_picker_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 333,
+     "mtime": 1786967562.9
+    }
+   ]
+  },
+  {
+   "id": "objects",
+   "clock": "spawn/trace/erosion",
+   "freight": "object histories, observable state",
+   "consumed_by": [
+    "idle"
+   ],
+   "consumption_verified": "nodes.inner_monologue_node:3526 world_substrate.last_looked_object() — the inference-forming pathway",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/world_substrate.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 253585,
+     "mtime": 1787880999.5
+    },
+    {
+     "path": "data/world_substrate_events.jsonl",
+     "kind": "events",
+     "ts_key": "NONE",
+     "size": 1831,
+     "mtime": 1786427611.9
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "clock": "curriculum",
+   "freight": "assignments, capstones",
+   "consumed_by": [
+    "idle"
+   ],
+   "note": "VERIFIED: essay_lesson.py/study_note.py take call_node_json as an INJECTED PARAMETER (same pattern as journal.py) — no dedicated platform of its own; its synthesis rides on whichever idle-line platform invokes it",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/school.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12922,
+     "mtime": 1787875603.9
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "clock": "somatic tick",
+   "freight": "energy, fatigue, drives, felt states",
+   "consumed_by": [],
+   "note": "consumption path not traced this pass",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/homeostasis_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1499466,
+     "mtime": 1787881377.1
+    },
+    {
+     "path": "data/arousal_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3842009,
+     "mtime": 1787881849.1
+    }
+   ]
+  },
+  {
+   "id": "climate",
+   "clock": "5s field",
+   "freight": "psychological weather, dissonance",
+   "consumed_by": [],
+   "note": "consumption path not traced this pass",
+   "freight_visible": true,
+   "evidence": [
+    {
+     "path": "data/climate_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 560,
+     "mtime": 1787881738.3
+    }
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "station_11433",
+   "port": "11433",
+   "model": "qwen3.5:9b",
+   "also_hosts": [],
+   "hardware": "1080 Ti - local GPU (the Self's silicon)",
+   "num_ctx": 8192,
+   "platform_count": 17
+  },
+  {
+   "id": "station_11436",
+   "port": "11436",
+   "model": "falcon3:7b",
+   "also_hosts": [],
+   "hardware": "Threadripper i9 CPU - reserve hub (falcon3:7b, nothing wired, by design)",
+   "num_ctx": null,
+   "platform_count": 0,
+   "status": "ORPHANED — no platform currently routes here; verify still in service"
+  },
+  {
+   "id": "station_11437",
+   "port": "11437",
+   "model": "granite3.1-moe:3b",
+   "also_hosts": [],
+   "hardware": "GTX 1650 Super - dedicated hub (granite3.1-moe: judge tiebreak + curiosity worth-judge, 08-28)",
+   "num_ctx": null,
+   "platform_count": 1
+  },
+  {
+   "id": "station_11438",
+   "port": "11438",
+   "model": "mixtral:8x7b",
+   "also_hosts": [],
+   "hardware": "Threadripper i9 CPU - dream primary + commitment judge (mixtral:8x7b, D-0044/D-0056)",
+   "num_ctx": null,
+   "platform_count": 1
+  },
+  {
+   "id": "station_11439",
+   "port": "11439",
+   "model": "gemma4:12b",
+   "also_hosts": [],
+   "hardware": "Threadripper CPU - judge hub 1",
+   "num_ctx": 8192,
+   "platform_count": 2
+  },
+  {
+   "id": "station_11440",
+   "port": "11440",
+   "model": "falcon3:7b",
+   "also_hosts": [],
+   "hardware": "Threadripper CPU - judge hub 2",
+   "num_ctx": 8192,
+   "platform_count": 1
+  },
+  {
+   "id": "station_11441",
+   "port": "11441",
+   "model": "command-r7b",
+   "also_hosts": [],
+   "hardware": "RTX 3070 - Ramses, SOLE tenant (command-r7b: background lane + Witness stopgap, D-0056/D-0058)",
+   "num_ctx": 4096,
+   "platform_count": 14
+  },
+  {
+   "id": "station_11442",
+   "port": "11442",
+   "model": "yi:34b-v1.5",
+   "also_hosts": [],
+   "hardware": "Threadripper CPU - dreamer failover (yi:34b-v1.5) + peer voices",
+   "num_ctx": 8192,
+   "platform_count": 0,
+   "status": "ORPHANED — no platform currently routes here; verify still in service"
+  },
+  {
+   "id": "station_11444",
+   "port": "11444",
+   "model": "deepseek-r1:7b",
+   "also_hosts": [],
+   "hardware": "Threadripper i9 CPU - planned Lane 2 hub (deepseek-r1:7b, D-0057; standup pending)",
+   "num_ctx": null,
+   "platform_count": 0,
+   "status": "ORPHANED — no platform currently routes here; verify still in service"
+  }
+ ],
+ "platforms": [
+  {
+   "id": "core.commitment_ledger:351",
+   "module": "core.commitment_ledger",
+   "line_no": 351,
+   "line": "service",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "SERVE_CHAINS.get('judge_mixtral') or SERVE_CHAINS.get('background') or SERVE_CHA",
+   "max_tokens": 150,
+   "temperature": 0.2
+  },
+  {
+   "id": "core.competence:689",
+   "module": "core.competence",
+   "line_no": 689,
+   "line": "service",
+   "station": "station_11433",
+   "station_how": "SERVE_CHAINS[hot][0] in source",
+   "lane_expr": "url"
+  },
+  {
+   "id": "core.decomposed_critic:184",
+   "module": "core.decomposed_critic",
+   "line_no": 184,
+   "line": "service",
+   "station": "station_11439",
+   "station_how": "fallback literal in source",
+   "lane_expr": "urls",
+   "max_tokens": 400,
+   "temperature": 0.0
+  },
+  {
+   "id": "core.deliberation:146",
+   "module": "core.deliberation",
+   "line_no": 146,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "hot_urls",
+   "max_tokens": 200,
+   "temperature": 0.1
+  },
+  {
+   "id": "core.deliberation:187",
+   "module": "core.deliberation",
+   "line_no": 187,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "hot_urls",
+   "max_tokens": 220,
+   "temperature": 0.6
+  },
+  {
+   "id": "core.journal:181",
+   "module": "core.journal",
+   "line_no": 181,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "caller:monologue conscious_urls",
+   "lane_expr": "base_urls",
+   "max_tokens": 768,
+   "temperature": 0.6
+  },
+  {
+   "id": "core.journal:223",
+   "module": "core.journal",
+   "line_no": 223,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "caller:monologue conscious_urls",
+   "lane_expr": "base_urls",
+   "max_tokens": 360,
+   "temperature": 0.55
+  },
+  {
+   "id": "core.librarian:135",
+   "module": "core.librarian",
+   "line_no": 135,
+   "line": "service",
+   "station": "unresolved",
+   "station_how": "unresolved",
+   "lane_expr": "hub",
+   "max_tokens": 120,
+   "temperature": 0.0
+  },
+  {
+   "id": "core.node_base:73",
+   "module": "core.node_base",
+   "line_no": 73,
+   "line": "service",
+   "station": "dynamic",
+   "station_how": "dynamic:per-node SERVE_CHAINS[self.lane]",
+   "lane_expr": "self.base_urls"
+  },
+  {
+   "id": "core.node_base:123",
+   "module": "core.node_base",
+   "line_no": 123,
+   "line": "service",
+   "station": "dynamic",
+   "station_how": "dynamic:per-node SERVE_CHAINS[self.lane]",
+   "lane_expr": "self.base_urls"
+  },
+  {
+   "id": "core.orchestrator:2447",
+   "module": "core.orchestrator",
+   "line_no": 2447,
+   "line": "conversation",
+   "station": "station_11441",
+   "station_how": "background failover loop in source (SERVE_CHAINS['background'][0])",
+   "lane_expr": "_url",
+   "max_tokens": 220,
+   "temperature": 0.6
+  },
+  {
+   "id": "core.peers:481",
+   "module": "core.peers",
+   "line_no": 481,
+   "line": "conversation",
+   "station": "unresolved",
+   "station_how": "unresolved",
+   "lane_expr": "p['url']",
+   "max_tokens": 1600,
+   "temperature": 0.85
+  },
+  {
+   "id": "core.peers:781",
+   "module": "core.peers",
+   "line_no": 781,
+   "line": "conversation",
+   "station": "unresolved",
+   "station_how": "unresolved",
+   "lane_expr": "hub",
+   "max_tokens": 40,
+   "temperature": 0.0
+  },
+  {
+   "id": "core.scholar:53",
+   "module": "core.scholar",
+   "line_no": 53,
+   "line": "service",
+   "station": "station_11433",
+   "station_how": "SERVE_CHAINS[hot][0] in source",
+   "lane_expr": "url",
+   "max_tokens": 220,
+   "temperature": 0.3
+  },
+  {
+   "id": "core.self_interrogation:169",
+   "module": "core.self_interrogation",
+   "line_no": 169,
+   "line": "deep",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "SERVE_CHAINS['hot']",
+   "max_tokens": 180,
+   "temperature": 0.7
+  },
+  {
+   "id": "core.self_mirror:104",
+   "module": "core.self_mirror",
+   "line_no": 104,
+   "line": "service",
+   "station": "dynamic",
+   "station_how": "dynamic:caller-passed urls",
+   "lane_expr": "urls",
+   "max_tokens": 300,
+   "temperature": 0.6
+  },
+  {
+   "id": "core.symbol_evolution:176",
+   "module": "core.symbol_evolution",
+   "line_no": 176,
+   "line": "service",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self._base_urls",
+   "max_tokens": 160,
+   "temperature": 0.7
+  },
+  {
+   "id": "nodes.dream_node:378",
+   "module": "nodes.dream_node",
+   "line_no": 378,
+   "line": "deep",
+   "station": "station_11438",
+   "station_how": "_DREAM_URLS[0] literal in source — mixtral primary, yi:11442 stays the explicit failover only",
+   "lane_expr": "_DREAM_URLS",
+   "max_tokens": 512,
+   "temperature": 0.85
+  },
+  {
+   "id": "nodes.inner_monologue_node:1467",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 1467,
+   "line": "idle",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 400,
+   "temperature": 0.7
+  },
+  {
+   "id": "nodes.inner_monologue_node:4125",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 4125,
+   "line": "idle",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 500,
+   "temperature": 0.6
+  },
+  {
+   "id": "nodes.inner_monologue_node:930",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 930,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "self.conscious_urls",
+   "max_tokens": 500,
+   "temperature": 0.1
+  },
+  {
+   "id": "nodes.inner_monologue_node:2402",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 2402,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "self.conscious_urls"
+  },
+  {
+   "id": "nodes.inner_monologue_node:4164",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 4164,
+   "line": "idle",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 1400,
+   "temperature": 0.75
+  },
+  {
+   "id": "nodes.inner_monologue_node:4148",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 4148,
+   "line": "idle",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 1100,
+   "temperature": 0.75
+  },
+  {
+   "id": "nodes.inner_monologue_node:2826",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 2826,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "self.conscious_urls",
+   "max_tokens": 500,
+   "temperature": 0.7
+  },
+  {
+   "id": "nodes.inner_monologue_node:2897",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 2897,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "self.conscious_urls",
+   "max_tokens": 500,
+   "temperature": 0.7
+  },
+  {
+   "id": "nodes.inner_monologue_node:2969",
+   "module": "nodes.inner_monologue_node",
+   "line_no": 2969,
+   "line": "idle",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "self.conscious_urls",
+   "max_tokens": 1600,
+   "temperature": 0.7
+  },
+  {
+   "id": "nodes.subconscious_node:397",
+   "module": "nodes.subconscious_node",
+   "line_no": 397,
+   "line": "deep",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 160,
+   "temperature": 0.6
+  },
+  {
+   "id": "nodes.subconscious_node:1027",
+   "module": "nodes.subconscious_node",
+   "line_no": 1027,
+   "line": "deep",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 256,
+   "temperature": 0.5
+  },
+  {
+   "id": "nodes.subconscious_node:1237",
+   "module": "nodes.subconscious_node",
+   "line_no": 1237,
+   "line": "deep",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 400,
+   "temperature": 0.7
+  },
+  {
+   "id": "nodes.subconscious_node:2027",
+   "module": "nodes.subconscious_node",
+   "line_no": 2027,
+   "line": "deep",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "_T4_URLS",
+   "max_tokens": 256,
+   "temperature": 0.4
+  },
+  {
+   "id": "nodes.subconscious_node:2074",
+   "module": "nodes.subconscious_node",
+   "line_no": 2074,
+   "line": "deep",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "_T4_URLS",
+   "max_tokens": 200,
+   "temperature": 0.4
+  },
+  {
+   "id": "nodes.subconscious_node:2157",
+   "module": "nodes.subconscious_node",
+   "line_no": 2157,
+   "line": "deep",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "_T4_URLS",
+   "max_tokens": 768,
+   "temperature": 0.6
+  },
+  {
+   "id": "nodes.subconscious_node:2240",
+   "module": "nodes.subconscious_node",
+   "line_no": 2240,
+   "line": "deep",
+   "station": "station_11433",
+   "station_how": "chain:hot",
+   "lane_expr": "_T4_URLS",
+   "max_tokens": 768,
+   "temperature": 0.6
+  },
+  {
+   "id": "nodes.subconscious_node:2518",
+   "module": "nodes.subconscious_node",
+   "line_no": 2518,
+   "line": "deep",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 300,
+   "temperature": 0.5
+  },
+  {
+   "id": "nodes.subconscious_node:1060",
+   "module": "nodes.subconscious_node",
+   "line_no": 1060,
+   "line": "deep",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 256,
+   "temperature": 0.7
+  },
+  {
+   "id": "nodes.subconscious_node:2707",
+   "module": "nodes.subconscious_node",
+   "line_no": 2707,
+   "line": "deep",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 250,
+   "temperature": 0.5
+  },
+  {
+   "id": "nodes.subconscious_node:2736",
+   "module": "nodes.subconscious_node",
+   "line_no": 2736,
+   "line": "deep",
+   "station": "station_11441",
+   "station_how": "chain:background",
+   "lane_expr": "self.base_urls",
+   "max_tokens": 200,
+   "temperature": 0.5
+  },
+  {
+   "id": "core.lane2:_ask",
+   "module": "core.lane2",
+   "line_no": 602,
+   "line": "witness",
+   "station": "station_11441",
+   "station_how": "hand-verified: bespoke aiohttp wrapper, not call_node",
+   "lane_expr": "BASE_URL (Ramses 3070 command-r7b hub :11441, D-0058 stopgap — SHARED with the subconscious/background lane; deepseek-r1:7b on :11444 is the deferred D-0057 pick)",
+   "evidence": [
+    {
+     "path": "data/lane2_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3209774,
+     "mtime": 1787881730.5
+    }
+   ]
+  },
+  {
+   "id": "core.judge_panel:131",
+   "module": "core.judge_panel",
+   "line_no": 131,
+   "line": "service",
+   "station": "station_11437",
+   "station_how": "hand-verified: bespoke aiohttp _ask(), not call_node",
+   "lane_expr": "TIEBREAK (granite3.1-moe, dedicated hub since 08-28 — judge escalation on a split verdict)",
+   "evidence": [
+    {
+     "path": "data/judge_panel_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1208889,
+     "mtime": 1787881730.5,
+     "filter": {
+      "how": "tiebreak"
+     }
+    }
+   ]
+  },
+  {
+   "id": "core.judge_panel:124",
+   "module": "core.judge_panel",
+   "line_no": 124,
+   "line": "service",
+   "station": "station_11439",
+   "station_how": "hand-verified: bespoke aiohttp _ask(), not call_node",
+   "lane_expr": "JUDGE_1 (gemma4:12b — panel member A, every ruling)",
+   "evidence": [
+    {
+     "path": "data/judge_panel_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1208889,
+     "mtime": 1787881730.5,
+     "filter": {
+      "v1": "not null"
+     }
+    }
+   ]
+  },
+  {
+   "id": "core.judge_panel:125",
+   "module": "core.judge_panel",
+   "line_no": 125,
+   "line": "service",
+   "station": "station_11440",
+   "station_how": "hand-verified: bespoke aiohttp _ask(), not call_node",
+   "lane_expr": "JUDGE_2 (falcon3:7b — panel member B, every ruling)",
+   "evidence": [
+    {
+     "path": "data/judge_panel_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1208889,
+     "mtime": 1787881730.5,
+     "filter": {
+      "v2": "not null"
+     }
+    }
+   ]
+  }
+ ],
+ "sidings": [
+  {
+   "id": "thought_train",
+   "line": "idle",
+   "shape": "circling siding",
+   "what": "the train pulls off the main loop and circles — thought feeding thought, up to 40 steps, holding a working-state — before rejoining",
+   "evidence": [
+    {
+     "path": "data/train_state_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 12460037,
+     "mtime": 1787881701.7
+    }
+   ],
+   "visible": true
+  },
+  {
+   "id": "deliberation_pass",
+   "line": "idle",
+   "shape": "passing loop",
+   "what": "an eligible self-thought runs OUT to the Emissary to be grounded and rejoins two stops later (the three-pass grounded-why)",
+   "evidence": [
+    {
+     "path": "data/deliberation_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 10198438,
+     "mtime": 1787881701.6
+    }
+   ],
+   "visible": true
+  },
+  {
+   "id": "reentry_settle",
+   "line": "idle",
+   "shape": "rare shunt",
+   "what": "a forming admission is re-presented with one new decoupled ingredient and settles (observe-only; fires rarely by design)",
+   "evidence": [],
+   "visible": false
+  },
+  {
+   "id": "t2_form_retry",
+   "line": "deep",
+   "shape": "single-lap shunt",
+   "what": "a synthesis that opens on a banned stock frame takes exactly one retry lap",
+   "evidence": [
+    {
+     "path": "data/t2_form.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 104299,
+     "mtime": 1787881484.1
+    }
+   ],
+   "visible": true
+  },
+  {
+   "id": "t4_chain",
+   "line": "deep",
+   "shape": "multi-berth branch",
+   "what": "tension -> evidence -> delta -> authored self -> decoupled judge -> probation",
+   "evidence": [
+    {
+     "path": "data/logs/provisional_identity.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 94089,
+     "mtime": 1787870030.9
+    },
+    {
+     "path": "data/logs/t4_emissary_judge.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 63982,
+     "mtime": 1787870030.6
+    }
+   ],
+   "visible": true
+  }
+ ],
+ "couriers": [
+  {
+   "id": "context_echo",
+   "moves": "past weather-matched memory -> the wandering trail",
+   "law": "only what he himself lived; provenance-stamped; can be wrong",
+   "destination_kind": "train",
+   "destination": "idle",
+   "kind": "courier",
+   "destination_verified": "core.couriers:116 calls wandering.perceive(line) directly",
+   "delivery_log": {
+    "path": "data/couriers_log.jsonl",
+    "kind": "events",
+    "ts_key": "ts",
+    "size": 10154,
+    "mtime": 1787877924.7
+   },
+   "delivery_filter": {
+    "route": "context_echo"
+   }
+  },
+  {
+   "id": "object_ledger",
+   "moves": "his own observation ledger -> the look-render on re-encounter",
+   "law": "his facts, assembled by him, fallible -- not time-sensitive, a BUS not a courier",
+   "destination_kind": "train",
+   "destination": "idle",
+   "kind": "bus",
+   "destination_verified": "core.sensorium:1344 calls buses.object_ledger_line() inside look() -- its return value IS the idle train's perceived scene text (moved from core.couriers 2026-08-22)",
+   "delivery_log": {
+    "path": "data/buses_log.jsonl",
+    "kind": "events",
+    "ts_key": "ts",
+    "size": 252,
+    "mtime": 1787821275.3
+   },
+   "delivery_filter": {
+    "route": "object_ledger"
+   }
+  },
+  {
+   "id": "sound_echo",
+   "moves": "past sound-matched memory -> the wandering trail",
+   "law": "same as context_echo, keyed on the Hearing Ledger",
+   "destination_kind": "train",
+   "destination": "idle",
+   "kind": "courier",
+   "destination_verified": "core.couriers:250 calls wandering.perceive(line) directly",
+   "delivery_log": {
+    "path": "data/couriers_log.jsonl",
+    "kind": "events",
+    "ts_key": "ts",
+    "size": 10154,
+    "mtime": 1787877924.7
+   },
+   "delivery_filter": {
+    "route": "sound_echo"
+   }
+  },
+  {
+   "id": "calibration_sync",
+   "moves": "prediction/outcome episodes -> world_calibration.jsonl",
+   "law": "observe-first; feeds the competence model -- a batch sync, a BUS not a courier",
+   "destination_kind": "ledger",
+   "destination": "competence_model",
+   "kind": "bus",
+   "destination_verified": "core.buses.sync_investigation_calibration() writes to world_calibration.jsonl, a data store the competence model reads -- NOT a perceived stream (moved from core.couriers 2026-08-22)",
+   "delivery_log": {
+    "path": "data/buses_log.jsonl",
+    "kind": "events",
+    "ts_key": "ts",
+    "size": 252,
+    "mtime": 1787821275.3
+   },
+   "delivery_filter": {
+    "route": "calibration_sync"
+   },
+   "destination_log": {
+    "path": "data/world_calibration.jsonl",
+    "kind": "events",
+    "ts_key": "ts",
+    "size": 3621,
+    "mtime": 1787821275.3
+   }
+  }
+ ]
+}

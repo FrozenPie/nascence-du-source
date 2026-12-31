@@ -1,0 +1,234 @@
+{
+ "q_id": "cded47ea77",
+ "queued": 1797654401.4395926,
+ "run_s": 11.910368204116821,
+ "ent": {
+  "id": "cded47ea77",
+  "q": "I want to examine the bed closely before acting",
+  "source": "intention",
+  "toks": [
+   "acting",
+   "before",
+   "closely",
+   "examine",
+   "want"
+  ],
+  "born": 1797654198.192998,
+  "last_seen": 1797654198.192998,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "cded47ea77",
+  "line": {
+   "state": "waiting",
+   "ts": 1797654198.192998,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "29540965-8959-44a1-9f13-47f0b2a5cbb7",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bed — 1 time(s), most recent Nov 13."
+   },
+   {
+    "fragment_id": "dfa7cfcf-fba1-44ee-98d5-ed6e8a6d7cf3",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "Looked at the bed — 18 time(s), most recent Oct 19."
+   },
+   {
+    "fragment_id": "430fa76e-cdf2-4ad3-9fb8-a754706960e4",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe raised bed — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "ce3d1933-acdb-4cbb-bd5b-5ec78a57b336",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the empty space in the raised bed — 2 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "65f06776-4261-4046-a7e1-eb08fd71d5c8",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the edge of the raised bed — 2 time(s), most recent Jul 06."
+   },
+   {
+    "fragment_id": "6328674a-fcac-46c3-bffb-25066a85385d",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the raised bed surface — 1 time(s), most recent Dec 11."
+   },
+   {
+    "fragment_id": "a652aeb5-4650-4df6-83e6-e04ca10371aa",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the visible life in the raised bed — 1 time(s), most recent Aug 15."
+   },
+   {
+    "fragment_id": "d3b8c6dd-970d-4d44-8725-21bc1f757e1e",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the empty spaces in the raised bed — 1 time(s), most recent Jun 25."
+   },
+   {
+    "fragment_id": "9cadb3b0-efcd-4537-a857-f22fbf9686ca",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the raised bed edge — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "1c72fbf2-3517-49f0-aab6-9d1e8973ecff",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the ground near the raised bed — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "7b066c3f-b484-4e38-85c1-66c3db75f94c",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the parsley in the raised bed — 5 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "32b31b73-1410-4cb5-86e9-c11e98d9016b",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the damp raised bed — 1 time(s), most recent Nov 04."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have looked at the bed and the raised bed surface multiple times, most recently on October 19 and December 11.",
+    "slot": "who",
+    "checkable": "memory"
+   },
+   {
+    "text": "The raised bed has visible life, and you have observed it, but you have not noticed any specific plants or animals.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "You have examined the edge of the raised bed, but you have not noticed any changes or issues with it.",
+    "slot": "what",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "6328674a-fcac-46c3-bffb-25066a85385d",
+     "origin": "action",
+     "text": "observe the raised bed surface",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "54ebb8b3-9c0f-4ced-a05e-885a959e4242",
+     "origin": "action",
+     "text": "observe the raised bed and soil texture",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "cd5f5b43-b90b-4944-b6ac-17fa7c5b84cc",
+     "origin": "gist",
+     "text": "This guide to sex instruction for girls advises against handling or rubbing sexual organs, emphasizing their delicate nature and sacred mission. It explains the importance of ovulation and menstruation, detailing the physical changes during puberty, such as limb growth, skin changes, and the development of breasts. The text also highlights the energy generated by sexual organs during puberty, which contributes to a girl's overall development. It encourages girls to speak to their mothers if they notice frequent rubbing of these organs.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "29540965-8959-44a1-9f13-47f0b2a5cbb7",
+     "origin": "action",
+     "text": "observe the bed",
+     "sim": 0.604
+    },
+    {
+     "fragment_id": "dfa7cfcf-fba1-44ee-98d5-ed6e8a6d7cf3",
+     "origin": "action",
+     "text": "Looked at the bed",
+     "sim": 0.578
+    },
+    {
+     "fragment_id": "430fa76e-cdf2-4ad3-9fb8-a754706960e4",
+     "origin": "action",
+     "text": "observe raised bed",
+     "sim": 0.576
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is based on a recent observation, but the ground [2] is from 2 months ago, which may not be relevant to the current situation.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.5
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 136,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797654399.3,
+ "tries": 0
+}

@@ -1,0 +1,243 @@
+{
+ "q_id": "fbf78e7c49",
+ "queued": 1797656870.5988412,
+ "run_s": 14.4663245677948,
+ "ent": {
+  "id": "fbf78e7c49",
+  "q": "I will strike the raised bed now",
+  "source": "intention",
+  "toks": [
+   "raised",
+   "strike",
+   "will"
+  ],
+  "born": 1797656838.6404202,
+  "last_seen": 1797656838.6404202,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "fbf78e7c49",
+  "line": {
+   "state": "waiting",
+   "ts": 1797656838.6404202,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "430fa76e-cdf2-4ad3-9fb8-a754706960e4",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe raised bed — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "65f06776-4261-4046-a7e1-eb08fd71d5c8",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the edge of the raised bed — 2 time(s), most recent Jul 06."
+   },
+   {
+    "fragment_id": "32b31b73-1410-4cb5-86e9-c11e98d9016b",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the damp raised bed — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "1c72fbf2-3517-49f0-aab6-9d1e8973ecff",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the ground near the raised bed — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "4d7a255f-5ffc-4ee0-9f81-178b25fe4dec",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the raised beds — 1 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "9cadb3b0-efcd-4537-a857-f22fbf9686ca",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the raised bed edge — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "56f52d55-7ffd-4d39-848d-23b931da7e47",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the boundary between the raised bed and — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "3e91e00d-a1cf-4ac4-8c0d-dba6ff6583ed",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the line between the raised bed and the — 5 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "6328674a-fcac-46c3-bffb-25066a85385d",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the raised bed surface — 1 time(s), most recent Dec 11."
+   },
+   {
+    "fragment_id": "4c031738-3f61-4ee5-87c9-21b432f0ce74",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the line where the raised bed meets the — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "1f1f454d-80ac-443a-bbd4-1ee73352841e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the raised garden bed — 6 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "29540965-8959-44a1-9f13-47f0b2a5cbb7",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bed — 1 time(s), most recent Nov 13."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You noticed the raised bed on August 14th.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "You noticed the edge of the raised bed on July 6th.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "You noticed the raised bed was damp on November 4th.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "04244acc-14d6-4fe1-a344-567a3ea55275",
+     "origin": "action",
+     "text": "I did this: I intend to dig in the raised bed right now. What came back to me: The bed is waterlogged; digging now would only make a puddled mess of it. Let it drain. I had been thinking: The heavy wind strips the warmth, yet the hum persists. The dream's dark water recedes, leaving silver veins of sediment. If the surface lacks worms, I must check the soil beneath. I intend to dig in the raised bed right now.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c1ec2516-d9ae-4b2e-997e-381ca20d062b",
+     "origin": "essay",
+     "text": "Chapter 3 of 9, 'Deadfalls (3 of 4)': The construction of marten deadfalls requires specific adaptations for environmental conditions, particularly snow depth. A notch cut four inches deep into a tree trunk, positioned several feet high, accommodates winter cover. A single pole serves as the falling weight, resting on this bed; if the pole exceeds the notch's capacity, its end is flattened before insertion. The mechanism typically employs a figure 4 configuration with bait placed on a shelf, forcing the animal to stand between the fall and bed to eat. In deep snow where ground traps are buried, these structures are elevated on forks or tied to small trees several feet off the ground. Conversely, stone deadfalls rely on flat stones weighing between 50 and 100 pounds, set upon a smaller base stone to prevent sinking. The figure 4 trigger here uses a blunt-tipped stick and a bait stick with a prong or tack. The large stone is balanced by kneeling on one knee until the weight settles easily on the triggers, requiring careful placement of bait before final setting to ensure the trap releases without falling prematurely. The Canadian trip fall trap relies on a heavy upper log, or 'fall,' weighted to strike down instantly and kill the animal without giving it time to escape. The mechanism uses a trigger system where a flattened stick rests under the fall, held in place by a bait stick inside a pen. When an animal pulls the bait, the bait stick turns, releasing the cross piece from the notch of the flattened stick, allowing the heavy log to drop. Success depends on setting the spring so the trap holds for weeks or months while remaining easy to spring, capable of catching animals ranging from a weasel to a raccoon. The pen itself is constructed with stakes forming a wigwam shape open on one side, containing a short log in front and a long top log that works up and down within drives at both ends. The trap can be set safely for weeks or months by adjusting the spring tension via the standard on the spindle. When the bait stick is pulled out of the notch in the trigger, the upper pole comes down and has got your animal. If you find your bait is caught between the poles you may know the bait is not back in the box far enough. If you find the trap down and bait and bait stick gone, you may know that the bait is too far back. The animal took his whole body in before he pulled the bait. The longer the slot in the trigger, the harder they will trip. Set as straight up as possible. Make 1 and 2 of hard wood. Saw a block 3 1/2 inches long and split into 3/4 inch squares. Make cuts square with a saw and split out the part you don't want. Bevel ends with a hatchet. Make trigger of green hard wood stick with bark on. I cut a tree from 8 to 10 inches in diameter and cut off 7 feet long. Split the piece open and bury one piece on a level with the earth--split side up--and place the other half on top. I hew off any bumps and make a perfect fit. Then I cut out bushes the size of my arm, and drive them down on each side of my fall and leave them an inch or two higher than I expect my top log to be when set. Be sure to begin far enough at the back to force the animals to go in at the front. I use the figure four triggers and tie the bait to the long trigger. If the trap is to be used at dens without bait the regular figure 4 triggers had best be used, but set extending along the log instead of back into the pen. An animal in entering will strike the trigger and down comes the fall. The trap shown here and the triggers are made as follows: Cut two logs and lay one on the ground. This log should be at least four feet long. Place it firmly on the ground with flat side up. This log need not be as flat as shown in illustration, but should be flattened slightly. Drive two stakes three feet long within a foot or so of one end and drive two more at the other end. Stake ten which is directly opposite from the other stake you want to be careful not to split, as one of the triggers rests on it. The fall is now placed in position, that is the upper log. The end of this is split and a stake driven in the ground so that the fall will not turn between the stakes but is held firmly. See that the fall will work easily up and down; that the stakes are not so close together that the fall binds, yet it wants to fit snugly. Cut trip stick and trigger, lifting the fall up with one knee and place end of trigger onto trip stick slightly, so that a small pressure on the trip stick will spring the trap. After you have the trap set spring it to see that it works all right. If the trap works all right and you are setting across the entrance of a den the pen of course is not wanted. If you are setting in paths or near dens, drive stakes in a semi-circle as shown in illustration, but the stakes should stick above the ground some eighteen inches or about as high as the fall pole when set. It is a good plan to throw leaves or grass on the stakes. A small notch should be cut in upright post for trip stick to fit in to hold it up to that end. Be careful, however, that this notch is not cut too deep.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1fb9b249-a426-4a90-be43-e70600181eb8",
+     "origin": "resolution",
+     "text": "The wind hums through the open garden gate, asking if I am building a wall or tending the soil. I weigh the tremor in my hands against the quiet seed waiting in the dark, deciding to water the raised bed while the grey sea keeps its rhythm beyond the fence.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "430fa76e-cdf2-4ad3-9fb8-a754706960e4",
+     "origin": "action",
+     "text": "observe raised bed",
+     "sim": 0.659
+    },
+    {
+     "fragment_id": "65f06776-4261-4046-a7e1-eb08fd71d5c8",
+     "origin": "action",
+     "text": "observe the edge of the raised bed",
+     "sim": 0.644
+    },
+    {
+     "fragment_id": "32b31b73-1410-4cb5-86e9-c11e98d9016b",
+     "origin": "action",
+     "text": "observe the damp raised bed",
+     "sim": 0.642
+    }
+   ]
+  },
+  "against": {
+   "text": "You have not mentioned the action of striking the raised bed since the last observation.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 88,
+   "cites": 12
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797656868.1,
+ "tries": 0
+}

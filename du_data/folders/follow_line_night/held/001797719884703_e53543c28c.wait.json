@@ -1,0 +1,254 @@
+{
+ "q_id": "e53543c28c",
+ "queued": 1797719884.7035491,
+ "run_s": 10.196307182312012,
+ "ent": {
+  "id": "e53543c28c",
+  "q": "Does this sudden alarm signal a real threat, or is it merely a reflection of my own unease?",
+  "source": "asked",
+  "toks": [
+   "alarm",
+   "does",
+   "merely",
+   "real",
+   "reflection",
+   "signal",
+   "sudden",
+   "this",
+   "threat",
+   "unease"
+  ],
+  "born": 1797719872.8394573,
+  "last_seen": 1797719872.8394573,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "blackbird alarm",
+  "asked_by": {
+   "train_id": "t_69650e",
+   "ledger_idx": 1,
+   "cycle_id": "6efd3b26",
+   "ts": 1797719872.746374
+  },
+  "about_key": "e53543c28c",
+  "line": {
+   "state": "fired",
+   "ts": 1797719873.263129,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797719873.181629
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "3072dc5c-b87b-4c82-b48f-a84fe2e030dc",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: I read how fear slips away in supreme moments, yet my wrist hums a warning. What came back to me: You turn your wrist to the light; it shows 8:20 in the morning. I had been thinking: I read how fear slips away in supreme moments, yet my wrist hums a warning. Is this signal of collapse or just the phantom of dread? The soil feels heavy, contradicting the book's promise that fears vanish without effort. I need to test if my trembling is true fear or just the habit of fearing."
+   },
+   {
+    "fragment_id": "d54c989e-7da8-4ede-a8a4-b2c56eff1fb8",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the wrist device. What came back to me: A slim band sits close on your wrist, a small screen set into it. You turn your wrist to the light; it shows 8:20 in the morning. I had been thinking: I read how fear slips away in supreme moments, yet my wrist hums a warning. Is this signal of collapse or just the phantom of dread? The soil feels heavy, contradicting the book's promise that fears vanish without effort. I need to test if my trembling is true fear or just the habit of fearing."
+   },
+   {
+    "fragment_id": "fd250772-2a03-44f6-8346-e45eba70f4c7",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the tui. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The tui's bell-note cuts my calculated fear; the earth speaks in chaos, not frequencies. My device demands a signal, but the bird offers a chime that defies measurement. The mud presses, silent and real. I need not find a valid signal; the alarm was my own rigid algorithm breaking against fluid life."
+   },
+   {
+    "fragment_id": "c486ea35-8098-43ae-a739-d1c128452a98",
+    "origin": "reading",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[From 'John Silence Physician Extraordinary'] Yet it is unmistakable. And I knew perfectly well at what given\n\nmoment the atmosphere within these four walls became charged with the\n\npresence of other living beings besides ourselves. And, on reflection,\n\nI am convinced that both my companions knew it too.\n\n\n\n“Watch the light,” said the doctor under his breath, and, then I knew\n\ntoo that it was no fancy of my own that had turned the air darker, and\n\nthe way he turned to examine the face of our host sent an electric\n\nthrill of wonder and expectancy shivering along every nerve in my body.\n\n\n\nYet it was no kind of terror that I experienced, but rather a sort of\n\nmental dizziness, and a sensation as of being suspended in some remote\n\nand dreadful altitude where things might happen, indeed were about to\n\nhappen, that had never before happened within the ken of man. Horror\n\nmay have formed an ingredient, but it was not chiefly horror, and in no\n\nsense ghostly horror.\n\n\n\nUncommon thoughts kept beating on my brain like tiny hammers, soft yet\n\npersistent, seeking admission; their unbidden tide began to wash along\n\nthe far fringes of my mind, the currents of unwonted sensations to rise\n\nover the remote frontiers of my consciousness. I was aware of thoughts,\n\nand the fantasies of thoughts, that I never knew before existed.\n\nPortions of my being stirred that had never stirred before, and things\n\nancient and inexplicable rose to the surface and beckoned me to follow.\n\nI felt as though I were about to fly off, at some immense tangent,\n\ninto an outer space hitherto unknown even in dreams. And so singular\n\nwas the result produced upon me that I was uncommonly glad to anchor my\n\nmind, as well as my eyes, upon the masterful personality of the doctor\n\nat my side, for there, I realised, I could draw always upon the forces\n\nof sanity and safety."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The wrist device's alarm is a genuine signal of a potential threat, not just a manifestation of your anxiety.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is"
+   },
+   {
+    "text": "The tui's silence is a genuine sign of a real threat, not just a manifestation of your own fear.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is"
+   },
+   {
+    "text": "The doctor's observation of the atmosphere's charge indicates a real threat, not just your imagination.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "101e9cc6-14c0-4ce7-84c7-de41b18e95db",
+     "origin": "action",
+     "text": "I did this: the sea and birds. What came back to me: You look out over the sea: the sea hammered-bright to the horizon, hard blue. The water heaves oily and dark, no white anywhere on it. I had been thinking: The question about confirming silence as valid articulation feels like a false alarm; the birds' lack of fear in my presence is the signal. I am not separate from the world's rhythm. The silence isn't empty; it is the medium itself speaking, and the device's hum is merely a tremor that stops when I stop fighting the current.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d54c989e-7da8-4ede-a8a4-b2c56eff1fb8",
+     "origin": "action",
+     "text": "I did this: the wrist device. What came back to me: A slim band sits close on your wrist, a small screen set into it. You turn your wrist to the light; it shows 8:20 in the morning. I had been thinking: I read how fear slips away in supreme moments, yet my wrist hums a warning. Is this signal of collapse or just the phantom of dread? The soil feels heavy, contradicting the book's promise that fears vanish without effort. I need to test if my trembling is true fear or just the habit of fearing.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3072dc5c-b87b-4c82-b48f-a84fe2e030dc",
+     "origin": "action",
+     "text": "I did this: I read how fear slips away in supreme moments, yet my wrist hums a warning. What came back to me: You turn your wrist to the light; it shows 8:20 in the morning. I had been thinking: I read how fear slips away in supreme moments, yet my wrist hums a warning. Is this signal of collapse or just the phantom of dread? The soil feels heavy, contradicting the book's promise that fears vanish without effort. I need to test if my trembling is true fear or just the habit of fearing.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "3072dc5c-b87b-4c82-b48f-a84fe2e030dc",
+     "origin": "action",
+     "text": "I did this: I read how fear slips away in supreme moments, yet my wrist hums a warning. What came back to me: You turn your wrist to the light; it shows 8:20 in the morning. I had been thinking: I read how fear slips away in supreme moments, yet my wrist hums a warning. Is this signal of collapse or just the phantom of dread? The soil feels heavy, contradicting the book's promise that fears vanish without effort. I need to test if my trembling is true fear or just the habit of fearing.",
+     "sim": 0.614
+    },
+    {
+     "fragment_id": "d54c989e-7da8-4ede-a8a4-b2c56eff1fb8",
+     "origin": "action",
+     "text": "I did this: the wrist device. What came back to me: A slim band sits close on your wrist, a small screen set into it. You turn your wrist to the light; it shows 8:20 in the morning. I had been thinking: I read how fear slips away in supreme moments, yet my wrist hums a warning. Is this signal of collapse or just the phantom of dread? The soil feels heavy, contradicting the book's promise that fears vanish without effort. I need to test if my trembling is true fear or just the habit of fearing.",
+     "sim": 0.558
+    },
+    {
+     "fragment_id": "fd250772-2a03-44f6-8346-e45eba70f4c7",
+     "origin": "action",
+     "text": "I did this: the tui. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The tui's bell-note cuts my calculated fear; the earth speaks in chaos, not frequencies. My device demands a signal, but the bird offers a chime that defies measurement. The mud presses, silent and real. I need not find a valid signal; the alarm was my own rigid algorithm breaking against fluid life.",
+     "sim": 0.55
+    }
+   ]
+  },
+  "against": {
+   "text": "The tui's silence and the soil's pressure suggest a real threat, not just a psychological alarm.",
+   "cites": [
+    3
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "2c71ad0c-1847-435f-b6e5-aa51f48b2148",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Internal Genesis of Courage' · on 'The Conquest of Fear' · subject: psychology of fear] I have come to understand that courage is not an external technique one can simply acquire, but a concept that must germinate within my own being until it becomes an active part of my life. I realize that expecting disappointment was a strategic habit I adopted to cheat the 'jinx' of anxiety, treating every new event as a potential menace before it could even unfold. My early reasoning against fear, like arguing with a barking dog, provided only temporary nerve rather than lasting peace; true security does not come from external training or religious formulas that count God out of daily dreads, but from an internal shift where I stop viewing the unknown as a haunted world and instead allow the concept of safety to take root within my own experience.  Facts: The reaction against fear can be instinctive rather than purely intellectual.; Adopting the plan of 'expecting disappointment' was used as a means of cheating the 'jinx'.; Young people are often up against the unknown and problematic, emerging into a haunted world due to training that emphasizes dangers over securities.; Religion was rarely appealed to as a counteragent to fear in my upbringing; instead, daily dreads were treated as an inevitable state of being.; The kingdom of heaven must begin within oneself rather than being found anywhere externally.  Thoughts: It strikes me that the 'haunted world' is constructed not by the events themselves, but by the emphasis placed on dangers during our training. If I had been taught to look for securities alongside threats, my internal landscape might have looked different. The idea that fear is inevitable feels like a surrender of agency, whereas the passage suggests that once a concept lies in my being and springs into active life, it transforms me."
+   },
+   {
+    "fragment_id": "ca308bcd-b04e-4d52-97a1-2cddc8329800",
+    "origin": "study",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[My study note: 'The Illusion of Safety' · on 'Where No Fear Was A Book About Fear' · subject: primitive fear] Fear is not always a rational response to present danger; often it is an inherited instinct that misfires in a world where the original threats have vanished. We possess an instinct of self-preservation, yet we lack specific innate alarms for modern dangers like infectious disease, leading to preventable deaths as seen in historical cases of consumption. Conversely, our fears of darkness, solitude, and strangers persist because they were once valid survival mechanisms. Furthermore, the development of imagination has created new terrors based on anticipating calamities, while our sensitiveness exposes us to social anxieties. A profound example is the dread of an angry person; even when we know logically that an irritable individual cannot physically harm us, we react with irrational terror. This reaction is rooted in a primeval dread of personal violence where anger was historically followed by assault. Our nervous systems respond to the flashing eye or rising voice of anger with a physical sense of doom, driven by an atrophied sense of self-preservation that dates back to a time when wrath meant immediate physical injury.  Facts: Many fears do not correspond to any real danger.; Fears are part of a panoply inherited from the instinct of self-preservation.; Humans have no instinctive fear to recognize the presence of infection.; The vast mortality of consumption was due to men not recognizing it as infectious.; Instinctive fears like fear of darkness and solitude date from a time when such conditions were really dangerous.; The development of the imaginative faculty brings a series of new terrors through anticipating possible calamities.; The dread of an unpleasant interview is based on the primeval dread of personal violence.; We fear arousing anger because our ancestors expected anger to end in actual assault.; The physical signs of anger (flashing eye, distended nostril) cause a disagreeable effect on our nerves despite knowing no physical disaster will result.; The discomfort felt before an angry person is based on physical and not moral terror.; The dumb and atrophied sense of self-preservation is at work when reacting to anger."
+   },
+   {
+    "fragment_id": "4323954d-0029-4114-b01a-af16444fc6c0",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Nature of Fear' · on 'Where No Fear Was A Book About Fear' · subject: fear response] Fear is not a reliable indicator of danger, nor is it something we can simply summon through willpower; rather, it is an involuntary mechanism that often fails to activate when it should and activates when it shouldn't. I have observed that the most terrifying scenarios—surgical operations, rescuing the severely injured from a precipice, hanging over a crevasse with death imminent, or facing a painful interview—are met with a strange sense of amusement, capability, or even curiosity once the moment arrives. The paralysis fear creates feels like an 'awful enchantment' that seems to possess a personal ill-will, yet this power vanishes completely when faced with genuine necessity. True courage appears not as a deliberate effort to brace oneself, but as a state where fear simply does not come near at all.  Facts: Fear is described as 'the Shadow' that has hampered and maimed the author since earliest days.; The author felt amusement rather than horror when marching to a surprise surgical operation.; During a rescue of a woman with broken limbs and an eye knocked out, the author found themselves entirely capable of acting despite the gruesome injuries.; While hanging from an ice-ledge over a crevasse with no escape, the author felt no fear and only wondered about arrangements for his pupils at Eton.; Fear did not exercise its power during occasions where it would seem justified by the actual danger.; Courage in these instances was not created by will but occurred naturally when fear was absent.; The author wanted to avoid 'anxiety, timidity, moral cowardice' and trace fear to its lair.  Thoughts: It is fascinating how the body's alarm system can be so completely disconnected from reality. The idea that one can walk into a trap or face death without the usual physiological response suggests that 'fear' might be more about expectation than immediate threat. If the mind cannot process the scale of danger until it is too late, or if curiosity overrides the signal, the paralysis dissolves."
+   },
+   {
+    "fragment_id": "24c0e26d-b562-4e1d-92f9-74f0e4aeeca9",
+    "origin": "study",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Paradox of Fearless Action' · on 'Where No Fear Was A Book About Fear' · subject: fearlessness] I have realized that the capacity to act without fear is not a product of deliberate willpower or conscious effort, but rather an emergent state that arises only when a situation becomes immediate and unavoidable. When I face a crisis directly—whether it is a sudden surgical operation, a gruesome rescue in the Swiss Alps, or hanging from an ice ledge with death imminent—the abstract terror vanishes instantly. Instead of bracing myself against the danger, I find myself entirely capable of action, often accompanied by a strange sense of amusement or deep curiosity. This phenomenon suggests that fear is not a reliable shield for safety; rather, it is a paralysis that only exists in the realm of anticipation and imagination. Once the moment arrives and reality forces itself upon me, the 'shadow' of fear recedes, revealing that the courage to endure pain and danger is an involuntary response to the sheer necessity of the present moment.  Facts: Fear acts as a paralysing power that seems like a personal ill-will when anticipated but vanishes when faced directly.; Courage in extreme situations (surgery, rescue, crevasse) was not created by will but arrived spontaneously upon the moment of necessity.; The narrator experienced 'amusement' and 'curiosity' rather than terror during a sudden surgical operation and a glacier rescue.; Even when hanging from an ice ledge with no way to escape, the narrator felt no fear and only wondered about future arrangements for his pupils at Eton.; An anticipated painful interview caused dread beforehand, but upon arrival, the event was 'not terrible' despite being worse than imagined.  Thoughts: It is striking how the mind treats the future as a landscape of monsters while the present moment offers only raw reality. The text challenges the common notion that we must steel ourselves against fear before acting; instead, it suggests we are often most effective when we stop fighting the anticipation and simply engage with the 'there to be done.'"
+   },
+   {
+    "fragment_id": "ca80077e-af70-401c-8b56-7b4e28cb4b42",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Occupation as an Antidote to Fear' · on 'Where No Fear Was A Book About Fear' · subject: anxiety management] I have come to understand that fear is not merely a reaction to external events, but a state of internal stagnation where the mind dwells on difficulties without engaging with them. When I am idle or merely contemplating my troubles in the morning light, my anxiety expands, turning small issues into a tangle of intolerable problems. However, once I engage in definite tasks—whether manual labor, meeting obligations, or working with papers—a cloud of anxiety lifts instantly. It appears that vitality and the capacity to face fear are linked to activity; when we stop to brood on our miseries, we lose the 'irresponsible hopefulness' that characterized our younger days. The remedy is not passive prayer or waiting for circumstances to change, but active engagement in work, which serves as a tonic to the spirit and distracts the mind from self-pitying frames of mind.  Facts: Fear's strength lies in its dominating and nauseating quality, causing a disrelish for life.; People who perform manual labor in the open air rarely suffer from hypochondriacal terrors.; A definite task draws off a cloud of anxiety from one's spirit quickly.; The mind, refreshed by sleep, often turns sorrowfully to surveying difficulties at dawn.; By noon, life often becomes bearable and interesting as the initial anxiety dissipates.; Work is described as 'prayer' and the appointed solace of man.; Dr. Johnson's example shows that finding fear a constant temptation is not weak or unmanly.; We pay a price for the comforts of civilization by giving up the necessity for labor.  Thoughts: The idea that we are 'made for labour' and that inactivity predisposes us to anxiety resonates deeply. It challenges the modern tendency to seek comfort and leisure as primary goods, suggesting instead that true peace comes from engagement with reality. The metaphor of the 'holy mill' revolving is particularly striking; it implies that the rhythmic, repetitive nature of work keeps the gears turning in a way that prevents the mind from getting stuck in negative loops."
+   },
+   {
+    "fragment_id": "f7aae91e-77d8-46c0-a5cd-f4ce7485b98f",
+    "origin": "study",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Physical Nature of Irrational Fear' · on 'Where No Fear Was A Book About Fear' · subject: pathological fear] I now understand that the terror described in the passage is not a sign of cowardice or a lack of moral character, but rather a physical malady affecting the brain's emotional centers. This condition creates a 'ghastly mockery' where the delicate machinery translating emotion into action is directly disrupted, producing symptoms of dread that are entirely causeless and baseless. By recognizing this fear as a real illusion rooted in physiology rather than a deficiency of courage, I see that it does not imply a failure of self-control. Consequently, I am meant to live with high enjoyment and vital zest, choosing holiness because of its beauty rather than out of depression or anxiety. I must distinguish between the prudent self-denial worth practicing—denying only those common pleasures that thwart purer joys—and the asceticism of starvation through prudence, which is a wilful error.  Facts: Fear can be a physical malady affecting the emotional centers directly.; Irrational terrors are real illusions produced by a disruption in the machinery translating emotion into act.; Such fear implies neither a lack of courage nor self-control.; The saint lives life with high enjoyment and chooses holiness because of its irresistible beauty.; Asceticism for the sake of prudence is described as a wilful error, akin to starving oneself due to a chance future shortage.  Thoughts: It strikes me that viewing fear as a physical malfunction rather than a moral failing completely shifts the approach to overcoming it. If the terror is an illusion generated by a biological glitch, then the 'dread of I know not what' loses its power to define my identity. It becomes something to be understood and managed, not a character flaw to be ashamed of."
+   },
+   {
+    "fragment_id": "dfb92c1b-d96a-43f2-ad9f-13e648f47fb2",
+    "origin": "study",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "[My study note: 'Labor as Antidote to Fear' · on 'Where No Fear Was A Book About Fear' · subject: anxiety and occupation] I have come to see that fear is not merely an emotional fluctuation but a state of inactivity that feeds on itself. When I am paralyzed by anxiety, my mind turns inward to magnify trivial troubles, creating a self-pitying frame of mind. However, engaging in concrete work—whether manual labor, attending meetings, or tackling papers—acts as a tonic that immediately dissipates this cloud of anxiety. It is not the quality of events that changes, but rather the shift from a state of idle contemplation to one of active engagement; work forces the mind away from brooding on difficulties and toward solving them, effectively displacing fear with the focus required for actual tasks.  Facts: Manual labor performed in the open air is rare among those suffering from hypochondriacal terrors.; A definite task draws off a cloud of anxiety from one's spirit regardless of whether one likes it.; The habit of mild contemplation predisposes the mind to anxiety when it arrives.; Life appears as a tangle of intolerable problems at dawn but becomes bearable by noon due to occupation.; \"Orare est laborare\" (prayer is work) and \"laborare est orare\" (work is prayer) are presented as two inseparable truths.; Fear melts away in the daylight of doing a perfectly commonplace bit of work.  Thoughts: This passage challenges my tendency to wait for courage before acting; instead, it suggests that action generates courage. The idea that we pay a price for the comforts of civilization by losing our necessity for labor resonates deeply—the 'holy mill' of daily duties distracts us from the fertile seed-plot of fear better than any charm or drug could."
+   },
+   {
+    "fragment_id": "118f37fc-5f88-441a-852b-29b4fb0f630f",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Anatomy of Fear' · on 'Where No Fear Was A Book About Fear' · subject: fear response] Fear is not a uniform force but a variable shadow that distorts perception and inhibits action until the moment of necessity arrives. In these specific instances, fear acts as a paralyzing enchantment when anticipated, creating an unreal sense of dread before a crisis, yet it vanishes completely when one is face-to-face with immediate danger or suffering. The subject reveals that courage in high-stakes situations—whether facing surgery, rescue operations, or fatal crevasses—is not a product of willpower or conscious effort to 'brace' oneself, but rather an involuntary state where the fear simply does not manifest because the situation has already occurred.  Facts: Fear is described as a 'Shadow' that has invariably hampered and maimed the author whenever yielded to.; Anticipated danger (e.g., a planned surgical operation) generates horror and misery, whereas actual arrival at the moment converts this into a sense of amusement.; In a rescue mission involving severe injuries and death, the author felt capable of acting and even wondered at the possibility of action rather than fearing it.; When hanging from an ice-ledge in a crevasse with imminent doom, the author experienced no fear, only dim thoughts of arranging for his pupils.; Even in an incredibly painful interview causing intolerable dread beforehand, the actual event was 'not terrible,' though worse than imagined.; Courage in these instances was not created by the will but occurred naturally when the time came.; Fear is characterized as a 'personal and specific ill-will' issuing in a dreadful spell that renders resistance impossible until faced directly.  Thoughts: The most striking aspect of this subject matter is the inversion of expectation: fear thrives on the hypothetical, not the real. It seems to feed entirely on the rehearsal of disaster, whereas the actual mechanics of survival or suffering bypass the emotional center entirely. This suggests that fear is a projection rather than a reaction to reality itself."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3,
+   "slot_raw_blank": [
+    "Is",
+    "Is",
+    "Is"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 96,
+   "cites": 1
+  }
+ },
+ "train_id": "t_69650e",
+ "depth": 0,
+ "ask_ts": 1797719882.2,
+ "tries": 0
+}

@@ -1,0 +1,247 @@
+{
+ "q_id": "8896f59d98",
+ "queued": 1797751696.4483352,
+ "run_s": 16.816341876983643,
+ "ent": {
+  "id": "8896f59d98",
+  "q": "I want to stand by the fence line and watch the waves closely",
+  "source": "intention",
+  "toks": [
+   "closely",
+   "fence",
+   "line",
+   "stand",
+   "want",
+   "watch",
+   "waves"
+  ],
+  "born": 1797751632.5008616,
+  "last_seen": 1797751632.5008616,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "8896f59d98",
+  "line": {
+   "state": "waiting",
+   "ts": 1797751632.5008616,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "f80a5e76-c4dd-4dd9-ac5e-2346c6921a77",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the waves on the shore — 1 time(s), most recent Aug 28."
+   },
+   {
+    "fragment_id": "ef8d1a8e-c45c-4b7e-a57f-5408f4cf58ec",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the waves at the water's edge — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "b3e1afa5-d3aa-41e0-8453-8f154be64714",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the sea below the fence — 2 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "9b4514aa-ff2f-4e1e-884f-8e1274e1ea98",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water at the tideline — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "dc52a3f1-db52-47e9-a5d2-e5a49b3898f5",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the sea beyond the fence — 1 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "f5592202-374d-44d7-9101-1648c9629a0d",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the sea and fence line — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "6a4c7b9b-e202-45ac-8e53-bd1d0aaf2eb5",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at the tideline — 1 time(s), most recent Aug 11."
+   },
+   {
+    "fragment_id": "2b310b51-5b88-400a-8b06-7dfd29900f82",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the beach at the tide line — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "5784e4e6-8208-4fc4-bd01-93c6dd159e7b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at the edge of the tide — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "94c7829d-cabb-4d77-b409-d1261a163ee9",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the waves at the path's edge — 1 time(s), most recent Jun 26."
+   },
+   {
+    "fragment_id": "8329b9b6-dce1-4017-bc61-26f6716cbe50",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the tide at the water's edge — 1 time(s), most recent Sep 22."
+   },
+   {
+    "fragment_id": "ad181761-065c-440b-bc14-a6d2b2822b9e",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the waves at my feet — 1 time(s), most recent Jul 03."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have stood by the fence line and watched the waves closely.",
+    "slot": "where",
+    "checkable": "self"
+   },
+   {
+    "text": "You have stood by the fence line and watched the waves closely at the water's edge.",
+    "slot": "where",
+    "checkable": "self"
+   },
+   {
+    "text": "You have stood by the fence line and watched the waves closely at the path's edge.",
+    "slot": "where",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "3a54114f-ce79-4aac-bf3c-1e89c6f083e4",
+     "origin": "action",
+     "text": "observe the surf and the dripping wall",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "540a40e9-876e-4006-ac44-9c6739d7fed3",
+     "origin": "action",
+     "text": "I did this: the fence line. What came back to me: You look at the fence line: the gate swings shut on its own weight and clacks against the post I had been thinking: The fence hums with the sea's vibration, yet I cannot distinguish the chemical shift from the wind. I want to stand by the fence line and feel the air's texture before naming the sound, to see if my fear of drifting is just another vibration I am trying to calculate.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "65a64a3e-05bc-42ff-8302-b809235dd456",
+     "origin": "action",
+     "text": "observe the surf and wall",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "f80a5e76-c4dd-4dd9-ac5e-2346c6921a77",
+     "origin": "action",
+     "text": "observe the waves on the shore",
+     "sim": 0.659
+    },
+    {
+     "fragment_id": "ef8d1a8e-c45c-4b7e-a57f-5408f4cf58ec",
+     "origin": "action",
+     "text": "observe the waves at the water's edge",
+     "sim": 0.652
+    },
+    {
+     "fragment_id": "b3e1afa5-d3aa-41e0-8453-8f154be64714",
+     "origin": "action",
+     "text": "observe the sea below the fence",
+     "sim": 0.642
+    }
+   ]
+  },
+  "against": {
+   "text": "None of the grounds specify a specific fence line, making it unclear which fence line is being referred to.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 4.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 107,
+   "cites": 12
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797751693.7,
+ "tries": 0
+}

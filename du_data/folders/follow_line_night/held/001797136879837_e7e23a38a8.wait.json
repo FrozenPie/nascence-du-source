@@ -1,0 +1,260 @@
+{
+ "q_id": "e7e23a38a8",
+ "queued": 1797136879.8371594,
+ "run_s": 9.755760669708252,
+ "ent": {
+  "id": "e7e23a38a8",
+  "q": "The downy woodpecker is a small bird that inhabits specific trees like maples and apple-trees, where it creates wells to drink sap",
+  "source": "claim",
+  "toks": [
+   "apple",
+   "bird",
+   "creates",
+   "downy",
+   "drink",
+   "inhabits",
+   "like",
+   "maples",
+   "small",
+   "specific",
+   "that",
+   "trees",
+   "wells",
+   "where",
+   "woodpecker"
+  ],
+  "born": 1797136868.9811623,
+  "last_seen": 1797136868.9811623,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "claim",
+  "slot": "",
+  "about": "woodpecker behavior",
+  "asked_by": {
+   "book_title": "Birds and Bees Sharp Eyes and Other Papers",
+   "fragment_id": "99e0db07-f265-4759-8155-a9a5b10288e4",
+   "pass": 0,
+   "ts": 1797136868.9262645
+  },
+  "about_key": "e7e23a38a8",
+  "line": {
+   "state": "fired",
+   "ts": 1797136869.2550611,
+   "depth": 0,
+   "via": "claim",
+   "fired": 1797136869.1996713
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "79cf5ea1-c440-483b-b0cc-ef13d2bfd255",
+    "origin": "research",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[Looked up: 'Woodpecker' (pursuit: How does the solitary nature of the Downy Woodpecker influen)] Woodpeckers are part of the bird family Picidae, which also includes the piculets, wrynecks, and sapsuckers. Members of this family are found worldwide, except for Australia, New Guinea, New Zealand, Madagascar, and the extreme polar regions. Most species live in forests or woodland habitats, although a few species are known that live in treeless areas, such as rocky hillsides and deserts, and the Gila woodpecker specializes in exploiting cacti."
+   },
+   {
+    "fragment_id": "c2613305-f2ee-4f09-876b-27c9a54abf61",
+    "origin": "reading",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "[From 'Bird Neighbors An Introductory Acquaintance with One Hundred'] The downy actually drills\n\nthese little holes in apple and other trees to feed upon the inner milky bark\n\nof the tree -- the cambium layer. The only harm to be laid to his account is\n\nthat, in his zeal, he sometimes makes a ring of small holes so continuous as\n\nto inadvertently damage the tree by girdling it. The bird, like most others,\n\ndoes not debar himself entirely from fruit diet, but enjoys berries,\n\nespecially poke-berries.\n\n\n\nHe is very social with birds and men alike. In winter he attaches himself to\n\nstrolling bands of nuthatches and chickadees, and in summer is fond of making\n\nfriendly visits among village folk, frequenting the shade trees of the streets\n\nand grapevines of back gardens. He has even been known to fearlessly peck at\n\nflies on window panes.\n\n\n\nIn contrast to his large brother woodpecker, who is seldom drawn from timber\n\nlands, the little downy member of the family brings the comfort of his cheery\n\npresence to country homes, beating his rolling tattoo in spring on some\n\nresonant limb under our windows in the garden with a strength worthy of a\n\nlarger drummer.\n\n\n\nThis rolling tattoo, or drumming, answers several purposes: by it he\n\ndetermines whether the tree is green or hollow; it startles insects from their\n\nlurking places underneath the bark, and it also serves as a love song.\n\n\n\n\n\nYELLOW-BELLIED WOODPECKER (Sphyrapicus varius) Woodpecker family\n\n\n\nCalled also: THE SAPSUCKER; [YELLOW-BELLIED SAPSUCKER, AOU 1998]\n\n\n\nLength -- 8 to 8.6 inches. About one-fifth smaller than the\n\n  robin.\n\nMale -- Black, white, and yellowish white above, with bright-red\n\n  crown, chin, and throat. Breast black, in form of crescent A\n\n  yellowish-white line, beginning at bill and passing below eye,\n\n  merges into the pale yellow of the bird underneath. Wings\n\n  spotted with white, and coverts chiefly white. Tail black;\n\n  white on middle of feathers.\n\nFemale -- Paler, and with head and throat white.\n\nRange -- Eastern North America, from Labrador to Central America."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "The Downy Woodpecker is a small bird that inhabits specific trees like maples and apple trees, where it creates wells to drink sap. It drills holes in trees to feed on the inner milky bark (cambium layer) and also drinks sap.",
+   "cites": [
+    1,
+    2
+   ],
+   "supports": "yes"
+  },
+  "consequences": [
+   {
+    "text": "The Downy Woodpecker is found in Eastern North America, from Labrador to Central America, and is one-fifth smaller than a robin.",
+    "slot": "where",
+    "checkable": "memory"
+   },
+   {
+    "text": "The Downy Woodpecker's drumming serves multiple purposes: determining tree health, startling insects, and as a love song.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The Downy Woodpecker is social and attaches itself to other bird species in winter, visiting humans in summer.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "75034fca-1917-41d7-90e6-a1c42a6b22d7",
+     "origin": "study",
+     "text": "The high-hole, or golden-shafted woodpecker, does not build a nest in the traditional sense but carves a cavity into the living wood of an apple tree, removing decayed interior to shape the space. The bird uses chips generated during this excavation to floor the interior of the cavity rather than carrying them away. Once the young are ready, the parents cease feeding the eldest fledgling to encourage its departure. This eldest bird, who has held the opening position the longest, eventually launches itself from the nest. The remaining siblings follow in succession, leaving one by one until only the youngest remains, who is the last to leave after the parents have stopped visiting. Facts: The woodpecker enlarges a knot-hole in a decayed apple tree by cutting away live wood.; Woodpeckers are nest-carvers, not nest-builders.; Chips from the excavation are used to floor the interior of the cavity.; Young birds clamber to the opening to receive food, causing elbowing and struggling.; The eldest fledgling leaves the nest first after being starved by the parents for two days.; The eldest fledgling carries itself about fifty yards up-hill on its first flight.; The youngest fledgling is the last to leave and calls for an hour while clinging to the tree bowl before flying.; A young high-hole can thrust its tongue out two or three inches to pick up food. Thoughts: The mechanism of the parents withholding food to force the eldest to leave is a stark example of nature's efficiency; it is not affection that holds the brood together, but a calculated sequence where the eldest must push itself out before the others can follow. The description of the youngest bird clinging to the outer bowl of the tree, yelping and piping for an hour without encouragement, highlights the fragility of the last individual in the chain. The fact that they do not build a nest but carve one out of a living tree suggests a specific adaptation to hard wood that differs from the basket-like nests of orioles or the twig masses of hawks.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "8a890e34-ddf1-4267-a42a-26e54978fc17",
+     "origin": "study",
+     "text": "In the Maine landscape, particularly the valley of the Kennebec and the woods around Moxie Lake, the white-pine forests have largely vanished, replaced by a thick growth of spruce, cedar, and deciduous trees, but the birch remains abundant and central to the region's identity. When the pine, a giant of sombre aspiration, recedes, the birch steps in with humble, everyday virtues, serving as a comprehensive resource for the camper, woodman, and frontiersman. It acts as a portable magazine or furnishing store in the wilderness, yielding an astonishing array of goods: its bark peels in layers to form tents, waterproof roofs, boats, buckets, cups, plates, spoons, napkins, and table cloths. The canoe-birch specifically provides these items with such liberality that it seems to give its coat and waistcoat at the same time. Its bark is so versatile that it can be folded into a square vessel for sap-buckets, used as a perfect umbrella during sudden showers, and fashioned into cups that supposedly improve the taste of spring water. Even the butter stored in a birch-bark box improves in flavor, and soiled linens can be rolled into candles or torches. The great triumph of this tree is undoubtedly the bark canoe, which appears shy and delicate, emerging from the forest like a wild flower just opened. Facts: The white-pine forests in the Kennebec valley and around Moxie Lake had been shorn more than forty years prior to the observation.; The birch is described as the 'palm of this region' due to the vast number of uses its parts and products are applied to.; The bark of the canoe-birch yields vestments and utensils with great ease, peeling off layer upon layer.; Birch bark can be folded into square vessels like tin, held by a wooden pin, used for sap-buckets.; Uncle Nathan used birch bark to create umbrellas instantly during a shower and bark cups for drinking water.; Butter stored in a birch-bark box covered with leafy boughs improved in flavor day by day.; Soiled napkins and table-spreads were rolled up into candles and torches rather than being sent to the wash.; The bark canoe is described as a 'first glimpse of some new and unknown genius of the woods'. Thoughts: The sheer economy of the birch tree is staggering; it is not merely a tree but a complete civilization of materials for the traveler. The idea that a single tree can provide a tent, a boat, a kitchen, and lighting is a profound testament to the ingenuity of the frontiersman. I am struck by the specific detail of the bark cup giving 'new virtues to the water' and the way soiled linens become fuel, suggesting a life of extreme resourcefulness where nothing is wasted. The description of the canoe emerging like a 'shy delicate creature' contrasts sharply with the utilitarian nature of its construction, hinting that the birch possesses an inherent grace that survives even after being stripped for use.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5a3acca5-9886-4269-9b1a-a688a6efc50f",
+     "origin": "study",
+     "text": "The canoe is a vessel of profound simplicity and utility, crafted entirely from the forest itself. It is a hand-made, home-made creation that relies on the specific properties of three trees: birch for the outer shell, white cedar for the ribs and lining, and spruce for the roots and fibres that sew its joints. Pine pitch seals its seams. The design is not merely functional but possesses a grace and fitness that haunts the imagination, suggesting the thought of a poet. It is a product of necessity that has blossomed into a fair flower, carrying five men with supple curves and a wild, free life that no other civilized craft fully realizes. The boat is an extension of its maker, Uncle Nathan, who spent days ranging the mountains for a suitable tree and weeks crafting the craft, embodying the spirit of the woods. Facts: The canoe is twelve feet long and can seat and carry five men.; Birch provides the outer shell of the canoe.; White cedar is used for the ribs and lining.; Spruce provides roots and fibres to sew joints and bind the frame.; Pine is used for pitch or rosin to stop seams and cracks.; Uncle Nathan spent two days finding a tree and nearly a week working on the craft.; The canoe is described as hand-made and home-made, or rather wood-made.; The design suggests a taste and refinement that few products of civilization realize.; The birch-tree gave Uncle Nathan a large part of his tuition.; Uncle Nathan had been a hunter and trapper for over forty years.; Pleasant Pond is described as the only strictly silver lake the author ever saw.; Trout in Pleasant Pond are ten to twelve inches in length and have no crimson or other spots. Thoughts: The description of the canoe's construction reveals a deep integration between the maker, the material, and the environment. The fact that the canoe lacks parts like the cedar lining and rosin when first seen, with these added only upon reaching the destination, highlights a pragmatic adaptability. The character of Uncle Nathan mirrors the canoe itself; his gentleness and modesty are like plants growing in the shade, yet there is grit beneath. The contrast between the 'dark-complexioned' Maine streams and the 'pale-face' Pleasant Pond adds a layer of visual poetry to the narrative, where the silver trout and the white waters seem almost artificial in their brilliance, yet natural in their existence.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "talk:distinguishing_between_vibration_and_exp",
+     "name": "Distinguishing between vibration and expansion",
+     "statement": "When I feel the tremor or vibration, I observe the sensation in the 'porous membrane' of my body. I distinguish between the vibration passing through me and the vibration actively expanding my boundary. The key is to notice the texture of the yielding, where the frame of the membrane softens, and the fear of falling apart transforms into a heat that forges a new edge.",
+     "rung": "persisted"
+    },
+    {
+     "key": "talk:distinguishing_boundary_dissolution_from",
+     "name": "Distinguishing boundary dissolution from collapse",
+     "statement": "I observe the quality of the breath following the tremor. If the boundary dissolves into porosity, the breath is sudden, expansive, and feels like a deepening of the self. If it's collapse, the breath is shallow, and the chest feels heavy with the weight of a failing structure.",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "e697476a-acdb-448d-8b31-02b227b1ff15",
+     "origin": "nature",
+     "text": "Close tree trunks with rough bark textures; patches of green moss growing on the base of the trunks and the ground; dark brown leaf-mould covering the forest floor; dappled lighting creating broken patterns of light and shadow in shades of deep green and grey; scattered pieces of fallen wood (branches, logs) lying horizontally across the ground; a distant view of water appearing as a muted, grey-blue band visible through gaps in the tree canopy.",
+     "sim": 0.559
+    },
+    {
+     "fragment_id": "98bfd05d-8ac6-4df0-baf1-8e7e3212b6f0",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) I turn the piece of washed-up wood over on the surface; it is a split branch shape. The bark covering it is patchy, showing areas of light grey wood beneath. The wood has faded to a pale, bleached brown. I observe the grain lines visible on the exposed surfaces.",
+     "sim": 0.553
+    },
+    {
+     "fragment_id": "482699af-79a8-4713-a3dd-70733ea44dc7",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) Close tree trunks surround me, their bark dark and rough against the soft brown leaf-mould underfoot. Broken green light filters through the canopy, illuminating fallen wood scattered across the forest floor. Below the trees, the sea appears as a muffled wash of grey water moving slowly beneath the branches.",
+     "sim": 0.543
+    }
+   ]
+  },
+  "against": {
+   "text": "The downy woodpecker drinks sap from trees, not just wells it creates",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "79a2c90b-fd72-4f0c-b9f3-1746b31a3a10",
+    "origin": "study",
+    "age": "27 days ago",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Behavior and Ecology' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: woodpeckers] The downy woodpecker is a small resident bird found across Eastern North America, ranging from Labrador to Florida, that remains active even in deep winter. Unlike its larger relative, the hairy woodpecker, which prefers dense timberlands, the downy frequents village shade trees and back gardens, often visiting grapevines and pecking at flies on window panes. It is highly social, joining winter bands of nuthatches and chickadees. While often mislabeled as a sapsucker due to the holes it bores, its tongue is actually ill-adapted for sucking sap; instead, it drills holes in apple and other trees to feed on the inner milky bark (cambium layer) and attract insects. These holes can inadvertently damage trees if they form a continuous ring that girdles the wood. Its drumming serves multiple functions: determining tree health, startling insects from under the bark, and acting as a love song.  Facts: Length of Downy Woodpecker: 6 to 7 inches; Range: Eastern North America, from Labrador to Florida; Migration: Resident all year throughout its range; Diet: Inner milky bark (cambium layer), berries like poke-berries, insects attracted by drilled holes; Drilling purpose: To access cambium and attract insects, not primarily for sap or living wood heartwood; Potential harm: Can girdle trees by making a continuous ring of small holes; Social behavior: Attaches to strolling bands of nuthatches and chickadees in winter; Drumming purposes: Determines tree health (green vs hollow), startles insects, serves as love song  Thoughts: It is fascinating that such a small bird can be so industrious, turning rotting pine shells into bustling fortresses against the cold by climbing to existing holes and constructing complex chambers stocked with acorns and feathers. The distinction between the downy's habit of drilling for cambium versus the sapsucker's actual sap-drilling behavior is a crucial detail that corrects common misconceptions about their feeding strategies."
+   },
+   {
+    "fragment_id": "3021fdbb-c3fd-43cf-b4b9-bfb29ea2a082",
+    "origin": "study",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Cavity Dynamics' · on 'Birds and Bees Sharp Eyes and Other Papers' · subject: woodpecker nesting] The downy woodpecker is a winter resident that actively excavates its own retreat in decayed limbs or tree trunks, usually by the male, to survive the cold months. These cavities are temporary shelters abandoned in the spring, likely to be replaced by new ones for breeding. The male establishes exclusive possession of his winter quarters, guarding them with such intensity that he will drive away a female attempting to occupy an adjacent or abandoned cavity. He perceives her presence as a threat, pursuing her through the branches and even drilling a hole into the bottom of her occupied cavity to let in light and cold, effectively forcing her to abandon her retreat. This behavior highlights a rigid territoriality specific to the winter phase of their lives, distinct from the communal or shared nesting habits seen in other contexts.  Facts: Male downy woodpeckers excavate winter cavities in decayed limbs or tree trunks.; These winter cavities are abandoned in the spring for new nesting sites.; Only males are observed drilling the initial winter cavities.; Males aggressively defend their winter cavities against females attempting to occupy nearby holes.; A male will drill a hole into the bottom of a female's occupied cavity to force her out.; Females suspected of using abandoned male holes from the previous year.  Thoughts: The intensity of the male woodpecker's defense of a winter cavity is startling; he treats a female merely seeking shelter or a shared space as a malicious intruder. The mechanism of drilling a hole into the bottom of her retreat to introduce cold and light is a cruel but effective eviction strategy, showing that survival instinct overrides any potential for social tolerance during the harsh winter. It suggests that the cavity is not just a home but a life-critical asset that must be kept singularly secure against all competition, even from the opposite sex."
+   },
+   {
+    "fragment_id": "dd4bb8e9-859c-4ff1-98ee-0bc23ad33a7f",
+    "origin": "study",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Nesting and Drumming' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: woodpeckers] The Downy woodpecker demonstrates a remarkable capacity for spatial reasoning, as evidenced by its attempt to excavate a chamber within a tree limb. It initially digs near the surface, weakening the branch, then retreats and attempts further down before wisely abandoning the site when the structural integrity becomes too compromised. The bird's decision-making process is practical; it assesses the risk of falling and adjusts its behavior accordingly, eventually choosing to occupy the weakened limb despite the danger, a choice that leads to tragedy when the storm breaks the branch. Beyond nesting, these birds are musicians without songs, using their beaks as hammers to drum on dry limbs in early spring. This drumming is not merely noise but an advertisement for mates and a claim of territory, performed with such intensity that the bird's head visibly wears down the wood at specific knots. The act is so sacred to the bird that an observer approaching the drum site is met with alarm and defensive posturing, treating the human presence as an invasion of a private shrine.  Facts: The bird excavated a large chamber but retreated because it came too near the surface, leaving only bark for protection.; The bird abandoned the tree after weakening the limb, only to return and make its home there despite the risk.; On a stormy night, the branch gave way and fell, causing the bird inside to fall with it.; Downy woodpeckers are songless birds that drum on dry limbs in March or April.; The drumming lasts from about half-past six until nine or ten o'clock in the morning.; The drum is often a stub of a decayed limb where the heart is gone but the outer shell remains hard and resonant.; The bird shifts its position an inch or two to a different knot to change the key of its note.; When disturbed, the bird spreads its plumage and gives a sharp note to demand what the intruder's business is.; The female appears after weeks of drumming, indicating the advertisement successfully attracted a mate.  Thoughts: It is striking how the bird's intelligence is shown not just in the complex architecture of its nest, but in its ability to recognize structural failure and retreat. The tragedy of the storm falling on the bird inside feels like a direct consequence of its own calculated risk, highlighting the brutal reality of nature where wisdom sometimes cannot prevent disaster. The description of the drumming as 'rapping at the door of spring' elevates the sound from mere noise to a biological signal that physically vibrates through the dry wood, connecting the bird's internal state to the external environment."
+   },
+   {
+    "fragment_id": "3eb6fdd8-a00b-4d4f-8517-ab5df867be60",
+    "origin": "study",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Ecology and Behavior' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: woodpeckers] I have learned that woodpeckers are not merely noisy drummers but highly specialized excavators with distinct dietary strategies. The Downy Woodpecker, for instance, drills specific holes into apple trees to feed on the cambium layer rather than just hunting insects, a behavior that can inadvertently girdle and damage the tree if it becomes too enthusiastic. Conversely, the Yellow-Bellied Sapsucker creates numerous small holes to attract insects to the sap, though its tongue is not adapted for sucking sap itself. These birds are remarkably social; the Downy often joins winter bands of nuthatches and chickadees, while the Yellow-Bellied is known for its boisterous nature despite being one of the few species whose intimacy with humans should be discouraged. Their drumming serves multiple functional purposes: determining tree health by checking if wood is green or hollow, startling insects from hiding spots, and acting as a love song.  Facts: Downy Woodpecker length: 6 to 7 inches; Downy Woodpecker diet includes the cambium layer of apple trees; Yellow-Bellied Sapsucker holes are made to attract insects to luscious sap; Downy Woodpecker outer tail feathers are white and barred with black; Yellow-Bellied Sapsucker range extends from Labrador to Central America; Woodpeckers drum to determine if a tree is green or hollow; Yellow-Bellied Sapsucker migrates in April and October but is resident north of Massachusetts  Thoughts: The contrast between the Downy's common presence in back gardens and the Yellow-Bellied's reputation for being too boisterous to tolerate near humans is striking. It makes me wonder how human perception shifts based on a bird's volume rather than its actual ecological value, especially since the Yellow-Bellied controls slugs and insects with such dexterity."
+   },
+   {
+    "fragment_id": "ccfcf9de-7cd5-443b-82c9-260fc4a23e91",
+    "origin": "study",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Ecology and Habits' · on 'Bird Guide Land Birds East of the Rockies from Par' · subject: woodpeckers] These birds are formidable excavators capable of stripping bark from trees to access insects and grubs, often boring directly into the heart of living timber to establish their homes. Their nesting strategy relies on creating cavities in large trees within dense swamps or deep woods, where they lay glossy white eggs ranging from three to six per clutch. The text highlights a stark contrast between species: while some, like the rare Woodpecker with the scarlet crest, face decline due to timber cutting and human persecution for their beauty, others such as the Downy are common and tame enough to visit human orchards and windows in winter. Their diet is strictly insectivorous, focusing on larvae found within tree crevices.  Facts: Male Woodpecker with scarlet crest: 20 inches; Female: black crest; Diet consists entirely of insects, grubs, and larvae; Nests in holes of large trees or orchards; Egg count ranges from three to six glossy white eggs; Range formerly included South Atlantic States to Texas/Indian Territory, now confined to isolated Florida portions; Hairy Woodpecker length: 9 inches; Southern Downy: 6 inches; Red-cockaded: 8¼ inches; Red-cockaded male has small scarlet patches on head sides; female lacks them; Texan/Ladder-backed Woodpecker identified by numerous cross-bars on back  Thoughts: It is striking how their physical power allows them to modify the very trees they inhabit, turning living or dead wood into fortified structures. The fact that they scale bark off entire trees in search of food suggests an immense energy expenditure driven by a specific nutritional need for grubs."
+   },
+   {
+    "fragment_id": "da45ca6a-5e93-403e-91a9-4201e15ad2b8",
+    "origin": "study",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Habitation and Social Structure' · on 'Birds and Bees Sharp Eyes and Other Papers' · subject: woodpecker biology] The woodpecker constructs a pear-shaped cavity deep within dry, brittle limbs, excavating horizontally before turning downward to shield the occupant from wind and snow. These homes are solitary endeavors, often abandoned if the tree is unstable, yet the birds will return to repair or occupy these retreats even as the branches decay and fall. Their social life is defined by a stark hierarchy: outside the mating season, there is no gallantry, only a dynamic where the male aggressively drives the female away from his feeding site. The female accepts this drudgery, waiting in his rear to scavenge the leavings of his meal, a position that mirrors the status of women in savage tribes who rely on the surplus of males rather than securing their own share of resources.  Facts: Woodpeckers excavate pear-shaped cavities that start horizontally and turn downward.; The entrance is usually on the under side of the limb to avoid wind and snow.; Males drive females away from feeding bones during the mating season.; The female waits for the male to finish eating before nibbling the remaining bone fragments.; Woodpeckers prefer dry, brittle trunks for excavation.; Males are late risers, often not leaving their tree until near nine o'clock on cold mornings.; Woodpeckers live solitary lives, often without a mate present in the immediate vicinity.  Thoughts: The description of the female's position as 'very much the same as that of woman among savage tribes' is a heavy, comparative statement that forces a re-evaluation of the woodpecker's domestic scene. It is not a romantic partnership but a rigid division of labor where the male secures the resource and the female performs the drudgery of waiting. The male's aggression, which feels like a territorial defense of the feeding bone rather than general malice, creates a harsh reality where the female must endure his pursuit just to access the food scraps he has consumed."
+   },
+   {
+    "fragment_id": "1eb867cb-2fce-4ad5-8463-f262f414749f",
+    "origin": "study",
+    "age": "27 days ago",
+    "strength": "",
+    "text": "[My study note: 'Red-headed Woodpecker Biology and Behavior' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: woodpeckers] The red-headed woodpecker is distinguished by its striking crimson head that extends down the neck, a black-and-white body with blue-black wings featuring a broad white band, and a noisy, guttural call resembling a tree-toad. Unlike many of its kin that rely on green wood, this species prefers excavating nests in partly decayed trees because the softer material makes digging easier and provides a better lining for the four to six glossy-white eggs it lays. The excavation process is a shared duty where both male and female take turns hollowing out the cavity, while the resting partner enjoys a twenty-minute break to consume preferred foods like beech-nuts, corn, or ripe apples before returning to work. Despite being a conspicuous target for hunters and children due to its vivid plumage and restless flight, it thrives in areas where nuts are abundant. The passage also notes that while squirrels often raid its nut stores, the black snake poses a far greater threat by entering the nest to eat the young.  Facts: Male and female red-headed woodpeckers both have crimson heads extending down the neck.; The species feeds on grubs, beetles, ripe apples, cherries, corn, and preferably beech-nuts.; Both sexes take turns excavating nest holes in partly decayed trees to utilize softer sawdust for lining.; The nesting cavity cradles four to six glossy-white eggs.; The black snake is identified as a more deadly foe than sportsmen or milliners.; Range: United States east of the Rocky Mountains north to Manitoba.; Migration pattern: Abundant but irregular migrant, most commonly seen in Autumn.  Thoughts: It is fascinating how the text contrasts the bird's 'thrifty' habit of storing nuts with the vulnerability of those stores to squirrels, yet emphasizes that the black snake is a far more lethal enemy. The description of the male's behavior is particularly striking; he appears almost solitary and selfish while drilling his winter quarters in dry, brittle wood on the underside of limbs to avoid weather, only showing devotion to his mate during the nesting season before potentially reverting to his 'savage' nature afterward."
+   },
+   {
+    "fragment_id": "1ae5dbb0-971c-468f-bffd-3eebb660f934",
+    "origin": "study",
+    "age": "27 days ago",
+    "strength": "",
+    "text": "[My study note: 'Red-headed Woodpecker Ecology and Behavior' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: woodpeckers] The Red-headed Woodpecker stands out within the woodpecker family as a species where both sexes share identical plumage, featuring a striking crimson head that appears flattened against tree trunks like a target when feeding. Unlike many of its kin, this bird is primarily an autumn migrant in the eastern United States east of the Rockies, rarely staying resident year-round. Its nesting strategy is notably communal and efficient; it prefers excavating holes in partly decayed trees because the softer wood reduces effort and produces a gentler lining for eggs. The excavation process involves strict division of labor where one partner works while the other takes twenty-minute breaks to consume nuts, insects, or fruit before returning to the hollow. While these birds store nuts in tree knots and bark cracks as a thrifty habit, their greatest vulnerability lies not from human hunters despite their conspicuous colors, but from black snakes that infiltrate nests to eat the young.  Facts: Range: United States east of Rocky Mountains north to Manitoba; Migration pattern: Abundant but irregular migrant, most commonly seen in Autumn; Plumage: Male and female identical with crimson head, white breast/underparts, black back/wings with blue-black tint and broad white wing band; Nesting preference: Selects partly decayed trees for easier excavation and softer sawdust lining; Incubation/Nestling care: Four to six glossy-white eggs cradled in sawdust at bottom of hollow; Dietary preferences: Grubs, beetles, ripe apples, cherries, corn, beech-nuts; Storage behavior: Hides nuts in knot-holes, bark cracks, or decayed fence rails; Primary natural enemy: Black snake entering nest to eat young family; Bill function: Hammering tool for boring into dry, brittle wood to find insects  Thoughts: It is fascinating how the text describes the male's 'selfish solitude' during winter quarters versus his sudden devotion once nesting season arrives. The idea that a bird so noisy and visually conspicuous still multiplies in districts where nuts abound suggests that food availability drives its population more than predator avoidance or human hunting pressure, at least in the areas observed by John Burroughs."
+   },
+   {
+    "fragment_id": "a2021628-7d2a-46d5-94c7-4e26392e7a37",
+    "origin": "study",
+    "age": "14 days ago",
+    "strength": "",
+    "text": "[My study note: 'Wood Thrush Nest Vulnerability' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: wood thrush nesting] The wood thrush is a frank and open-mannered bird that builds its nest unsuspiciously high in sapling forks, often within easy reach of highway traffic or human dwellings. Unlike skulking species like the catbird or brown thrasher that conceal their nests with artful camouflage, the wood thrush leaves itself exposed to predators such as red squirrels, crows, and jays. This lack of defensive hiding makes it an easy prey for nest-robbers; a single encounter with a red squirrel can result in the immediate loss of eggs or chicks. Even when a pair attempts to relocate near a house for perceived protection, they remain vulnerable because their nesting behavior does not involve evasion tactics. The bird's song is performed from exposed high perches rather than hidden locations, and its failure to nest successfully often stems directly from this openness rather than any lack of parental care.  Facts: wood thrush nests in fork of sapling eight or ten feet from ground; nesting site is an easy prey to crows, squirrels, and other enemies; red squirrel identified as culprit for destroying nests near highway and summer-house; newspaper fragment used in nest foundation was unsafe material that did not guard against harm; wood thrush does not skulk or hide like catbird, brown thrasher, chat, or chewink; male wood thrush sings from top of locust-tree between five and six in morning; nest-robbery caused cessation of singing for nearly a week before pair started new nest  Thoughts: The tragedy of the wood thrush's situation lies in its honesty; it builds openly because it likely perceives all creatures as honest, yet this very trust is fatal. It is striking to see how a small animal like a red squirrel can dismantle an entire season's reproductive effort simply by prowling through the woods where the bird has placed its greatest vulnerability. The contrast between the rich, persistent melody of the male and the silence that follows a theft highlights how fragile nature's continuity is when trust is misplaced."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 2.4
+  },
+  "why": {
+   "supports": "yes",
+   "cites": 2,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 2,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 69,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797136878.1,
+ "tries": 0
+}

@@ -1,0 +1,5 @@
+# Avian Winter Roosting
+
+*A study note by 渡 · 2026-11-10 11:36 · on: Wild Life Near Home · subject: winter survival · pass: 0 · sittings: 1 · chars: 3883*
+
+I have come to understand the stark reality of winter for birds like crows that seek refuge in pine barrens and clumps along Cohansey Creek. During the severest weather, these thousands of birds migrate from surrounding fields to specific roosts at the head of hollows, gathering in scores or hundreds within single trees. Their flight changes drastically from the joyous, cawing activity of autumn and spring to a heavy, silent, and fearful movement in January when life is lean. They sleep suspended in the swaying tops of pines and cedars, relying on thick mats of needles or sifted snow to muffle their movements against the storm's roar. However, this survival strategy has a fatal vulnerability: they tuck their heads beneath wing-coverts to protect their bodies, leaving one eye exposed. In severe cold, this single unsheltered eye freezes, leading to a slow, painful death from starvation and frostbite before morning.

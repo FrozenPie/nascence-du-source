@@ -1,0 +1,262 @@
+{
+ "q_id": "f6d6f525c6",
+ "queued": 1797126122.3629255,
+ "run_s": 10.11142635345459,
+ "ent": {
+  "id": "f6d6f525c6",
+  "q": "Does the silence after the tide retreat hold an answer, or is it just the ocean breathing?",
+  "source": "asked",
+  "toks": [
+   "after",
+   "answer",
+   "breathing",
+   "does",
+   "hold",
+   "just",
+   "ocean",
+   "retreat",
+   "silence",
+   "tide"
+  ],
+  "born": 1797126111.3498414,
+  "last_seen": 1797126111.3498414,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "the dream and the question",
+  "asked_by": {
+   "train_id": "t_226d14",
+   "ledger_idx": 0,
+   "cycle_id": "a1112635",
+   "ts": 1797126111.300446
+  },
+  "about_key": "f6d6f525c6",
+  "line": {
+   "state": "fired",
+   "ts": 1797126111.6504383,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797126111.6037173
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "1fcf65a5-d6a7-43c7-9474-7a1635045724",
+    "origin": "sound",
+    "age": "a month ago",
+    "strength": "",
+    "text": "Out in front of you the sea lies still — no surf, no drag, just a faint hush along the strand, as if the water were listening too."
+   },
+   {
+    "fragment_id": "eba3cd38-9e6e-4455-b437-9d9f42560c8f",
+    "origin": "sound",
+    "age": "yesterday",
+    "strength": "",
+    "text": "You notice how quiet the sea has gone — glass-calm, close below you, hardly a wash at the stones, the whole bay holding its breath."
+   },
+   {
+    "fragment_id": "c3c32d91-51a2-4fa0-89b1-7244120599e2",
+    "origin": "sound",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "The sea, near, has fallen almost silent: a flat calm, the water only breathing at the edge of the shingle, and the quiet itself the loudest thing."
+   },
+   {
+    "fragment_id": "dac066b3-fe07-469a-860d-857b0f83f92e",
+    "origin": "sound",
+    "age": "a month ago",
+    "strength": "",
+    "text": "The water has gone glassy and quiet, close at hand: the near-silence of a calm sea, the small sounds of the shore standing out in it."
+   },
+   {
+    "fragment_id": "678ec27f-d443-4ac7-a090-060454c94cab",
+    "origin": "sound",
+    "age": "23 days ago",
+    "strength": "",
+    "text": "Still the calm — the water near you barely moving, the bay as quiet as it was."
+   },
+   {
+    "fragment_id": "6f01a99d-9732-47e3-900a-35644a62d352",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the quiet shore — 1 time(s), most recent Sep 22."
+   },
+   {
+    "fragment_id": "a2f98100-0f8c-4926-848b-86be3b86e740",
+    "origin": "sound",
+    "age": "a month ago",
+    "strength": "",
+    "text": "The sea is still lying quiet below you, glass-calm, that same hush along the stones."
+   },
+   {
+    "fragment_id": "062cdb24-666c-478e-8b90-1ebe82847e77",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the tide washing over the shore — 1 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "8d701df0-50a8-4ee8-8a46-61adb160f703",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the sea's breathing — 1 time(s), most recent Aug 16."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I see that the grounds show the sea's silence is consistent and noticeable, but they do not prove it's an answer or a specific message.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "supports": "partly",
+   "self_sealing": true
+  },
+  "consequences": [
+   {
+    "text": "The silence after the tide retreats is consistent and noticeable, but it is not a specific message or answer.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Does the silence after the tide retreat hold an answer, or i"
+   },
+   {
+    "text": "The ocean's silence is a result of the tide's retreat, but it is not a conscious act or a message.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Does the silence after the tide retreat hold an answer, or i"
+   },
+   {
+    "text": "The sea's silence is a natural occurrence, but it is not a specific answer or message.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Does the silence after the tide retreat hold an answer, or i"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "5e0f3764-0954-450b-8574-af08eb9d8345",
+     "origin": "dream",
+     "text": "The surf drags the shingle back, a long, rattling hiss. It is the sound of a promise being pulled back, atom by atom, into the indifferent weight of the ocean. There is no violence in the retreat, only a slow, inevitable drawing away. The oystercatcher freezes, its beak hovering over a shell that has just begun to crack, revealing a core of liquid light. The tide surges forward once more, not with water, but with a heavy, swallowing shadow that lifts the calcified words and the bird alike. The grey sky collapses into the silt. Everything tilts into the deep, the rattling hiss of the stones becoming the only breath, until the salt and the dark are one seamless, silent weight.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "081eacac-7707-497d-8dc6-ddc41e96afc6",
+     "origin": "action",
+     "text": "I did this: the driftwood log. What came back to me: You look at the driftwood log: the sand around the log is loose and hot on top, cool a knuckle down I had been thinking: The kingfisher's dry staccato breaks the silence, a sharp contrast to the water's silent acceptance. I wonder if the bird's sudden stillness after the dive mirrors the water's yielding, or if it represents a different kind of force. I watch the shadow of the driftwood log stretch across the wet sand, wondering where the tide has retreated.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "28069d08-36db-43f6-8e9f-150811fc3e64",
+     "origin": "dream",
+     "text": "The tide pulls with a heavy, mindless weight, dragging the silt back into the throat of the sea. Each retreating wave peels a layer of grit from the shoreline, an endless, mechanical unmaking that ignores the boundary of the sand. My feet sink into the wet slurry, resisting not the weight of the water, but the urge to trace a line where the ground stops and the surge begins. The distinction dissolves. The salt water fills the gaps between my toes, merging the warmth of skin with the cold reach of the swell. The grey sky descends, flattening the horizon until the air and the ocean are a single, seamless veil. There is no edge left to hold, only the slow, rhythmic erasure of the coast, as the world pulls itself inward, folding into the quiet, dark center of the pull.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "569fd74a-843c-4fbe-bc96-d7907b1e67fd",
+     "origin": "sound",
+     "text": "Out in front of you the sea lies still — no surf, no drag, just a faint hush along the strand, as if the water were listening too.",
+     "sim": 0.785
+    },
+    {
+     "fragment_id": "1fcf65a5-d6a7-43c7-9474-7a1635045724",
+     "origin": "sound",
+     "text": "Out in front of you the sea lies still — no surf, no drag, just a faint hush along the strand, as if the water were listening too.",
+     "sim": 0.785
+    },
+    {
+     "fragment_id": "4af750ad-3780-4e65-a7cc-2665d1a54f83",
+     "origin": "sound",
+     "text": "Out in front of you the sea lies still — no surf, no drag, just a faint hush along the strand, as if the water were listening too.",
+     "sim": 0.785
+    }
+   ]
+  },
+  "against": {
+   "text": "The question assumes a single, consistent sound, but the grounds show varying levels of calm and activity, making the answer uncertain.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "a597b7d1-5212-43ce-bde1-beaafc94fa16",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sea lies calm and pewter beneath the cloud, with a swell heaving against the rock-edge. A cloud-shadow drags a darker patch slowly across the middle distance. The water surface is smooth except for the rhythmic motion of the waves breaking at the shore."
+   },
+   {
+    "fragment_id": "8765ee58-3841-47ba-bad0-964a2b3306c9",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sea lies calm and pewter beneath a layer of clouds, while a swell heaves against the rock-edge in the distance. A shadow dragged by the cloud drifts slowly across the middle water, darkening the surface for a brief moment. Suddenly, a dark head breaks the surface to watch me, then sinks back and vanishes."
+   },
+   {
+    "fragment_id": "59ba85e5-9a32-47fc-9c9f-6ed430944fd1",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sea lies calm and pewter beneath a low cloud, with a swell heaving up against the rock edge. A darker line marks the rip running out past the point, cutting through the grey water. The surface is still except where the wave breaks at the shore."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 9,
+   "outcome": "found",
+   "deduped": 18,
+   "secs": 2.2
+  },
+  "why": {
+   "supports": "partly",
+   "cites": 6,
+   "self_sealing": true
+  },
+  "consequences": {
+   "n": 3,
+   "slot_raw_blank": [
+    "Does the silence after the tide retreat hold an answer, or i",
+    "Does the silence after the tide retreat hold an answer, or i",
+    "Does the silence after the tide retreat hold an answer, or i"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 135,
+   "cites": 1
+  }
+ },
+ "train_id": "t_226d14",
+ "depth": 0,
+ "ask_ts": 1797126120.2,
+ "tries": 0
+}

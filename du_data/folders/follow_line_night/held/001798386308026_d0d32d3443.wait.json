@@ -1,0 +1,249 @@
+{
+ "q_id": "d0d32d3443",
+ "queued": 1798386308.0260453,
+ "run_s": 14.702025890350342,
+ "ent": {
+  "id": "d0d32d3443",
+  "q": "I want to stand on the shingle and observe how the tide dictates the bone's curve",
+  "source": "intention",
+  "toks": [
+   "bone's",
+   "curve",
+   "dictates",
+   "observe",
+   "shingle",
+   "stand",
+   "tide",
+   "want"
+  ],
+  "born": 1798385807.2834296,
+  "last_seen": 1798385807.2834296,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "d0d32d3443",
+  "line": {
+   "state": "fired",
+   "ts": 1798386292.9317296,
+   "depth": 0,
+   "via": "intention",
+   "fired": 1798386292.8211496
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "1d594772-e827-49b8-be35-bf8a3a650b49",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide's movement over the shingle — 1 time(s), most recent Aug 18."
+   },
+   {
+    "fragment_id": "44798193-386f-436f-bfd5-602e0266d8b5",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide working the shingle — 1 time(s), most recent Aug 20."
+   },
+   {
+    "fragment_id": "8e4f0ace-8588-475a-8ca3-9e0833585950",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the shingle at low tide — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "5b39b501-9a6a-4c2b-8baa-d95ea90560c0",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide working at the shingle — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "fbf4d329-c00e-4bf0-a9fd-00093e88d3eb",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide on shingle — 1 time(s), most recent Sep 12."
+   },
+   {
+    "fragment_id": "bb6ec2bb-c0a6-4511-9400-e1f60d1bd7da",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide-worn shingle — 1 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "ce28f46d-4698-475e-a9c3-e3e07287d54a",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide at the shingle — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "7094af9e-58d0-48c8-b4e4-321b2588af0e",
+    "origin": "action",
+    "age": "9 days ago",
+    "strength": "",
+    "text": "observe the tide on the shingle — 5 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "15b9f24b-92aa-416b-b9e4-d1671fc5611b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wet shingle and bone — 1 time(s), most recent Aug 27."
+   },
+   {
+    "fragment_id": "c01bbbce-56b2-4729-8a0c-cdb315b4448b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the shingle and the tide line — 3 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "5b15b977-44b9-4e59-a0c6-32978a566499",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide-swept shingle — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "21666b1d-27af-4f07-b8ed-8c841e0eba42",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide's working at the shingle — 1 time(s), most recent Aug 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The tide has changed the shape of the bone since you last saw it.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The bone's curve is altered by the tide's movement over the shingle.",
+    "slot": "how",
+    "checkable": "world"
+   },
+   {
+    "text": "The tide has created a distinct curve in the bone's shape.",
+    "slot": "what",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "39d1b70b-a186-4880-9477-7bda11f21645",
+     "origin": "reading",
+     "text": "It is curious to see their fine transparent feelers, fastening themselves by means of the terminal suckers on such a floating piece of sea-weed, drawing it gently down and packing it delicately over the surface of the body. As locomotive appendages, the tentacles are chiefly serviceable on the lower or oral side of the animal, which always moves with the mouth downward. About this portion of the body the tentacles are numerous (Fig. 134) and large, and when the animal advances it stretches them in a given direction, fastens them by means of the suckers on some surface, be it of rock, or shell, or the side of the glass jar in which they are kept, and being thus anchored it drags itself forward. The tentacles are of a violet hue, though when stretched to their greatest length they lose their color, and become almost white and transparent; but in their ordinary condition the color is quite decided, and the rows along which they occur make as many violet lines upon the surface of the body. [Illustration: Fig. 134. Sea-urchin seen from the mouth side. (_Agassiz_.)] [Illustration: Fig. 135. Magnified spine.] Almost the sole function of the spines seems to be that of protecting the animal, and enabling it to resist the attacks of its enemies, the force of the waves, or any sudden violent contact with the rocks. The spines, when magnified, are seen to be finely ribbed for nearly the whole length (Fig. 135), the bare basal knob serving as the point of attachment for the powerful muscles, which move these spines on a regular ball-and-socket joint, the ball surmounting the tubercles (seen in Fig. 132), which fit exactly in a socket at the base of the spine. In a transverse section of a spine (Fig. 136), we see that the ribs visible on the outside are delicate columns placed closely side by side, and connected by transverse rods forming an exceedingly delicate pattern.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f2f8e549-b125-45c7-b945-bc95c7cd8c9e",
+     "origin": "reading",
+     "text": "The ambulacral furrow, like the ambulacral zone in the Sea-urchin, is pierced with numerous holes, alternating with each other in a kind of zigzag arrangement, one hole a little in advance, the next a little farther back, and so on, and through these holes pass the tentacles, terminating in suckers, as in the Sea-urchins, and serving as in them for locomotive organs. The most prominent and strongest spines are arranged upon the large interambulacral plates on both sides of the ambulacral furrows; but the upper surface of the animal is also completely studded with smaller spines, scattered at various distances, apparently without any regular arrangement. (Fig. 142.) [Illustration: Fig. 141. Star-fish ray, seen from mouth side. (_Agassiz_.)] [Illustration: Fig. 142. Star-fish; natural size, seen from above.] The position of the pedicellariæ is quite different from that which they occupy in the Sea-urchin, where they are scattered singly between the spines and tentacles, though more regularly and closely grouped along the lines upon which the refuse food is moved off. In the Star-fish, on the contrary, these singular organs seem to be grouped for some special purpose around the spines, on the upper surface of the body. Every such spine swells near its point of attachment, thus forming a spreading base (Fig. 143), around which the pedicellariæ are arranged in a close wreath, in the centre of which the summit of the spine projects; they differ also from those of the Sea-urchin in having two prongs instead of three. Other pedicellariæ are scattered independently over the surface of the animal, but they are smaller than those forming the clusters and connected with the spines. The function of these organs in the Star-fish remains unexplained; the opening on the upper surface, through which the refuse food is thrown out, is in such a position that they evidently do not serve here the same purpose which renders them so useful to the Sea-urchin.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "42615bc5-09d9-46e2-ad51-8b9c43e68af3",
+     "origin": "study",
+     "text": "The Echinarachnius is a flat sea-urchin common along sandy shores, distinguished by its disk which is only slightly convex on the upper side. It bears small silky bristles and, when dried, resembles a sand-cake with a star-shaped figure. Its ambulacral tubes project from the ambulacra and expand near the summit into gill-like appendages forming a central rosette. The internal structure, revealed in transverse section, shows suture lines of the plates corresponding exactly to those of spherical sea-urchins. The teeth or jaws are simple flat pieces arranged around the mouth without muscular bands, and they move concentrically towards the centre rather than up and down or side to side. This flat form belongs to the Clypeastroids group, and its general aspect in section reminds one of an Aurelia, suggesting that all Radiates are built on one structural plan with differences being modes of expression of the same idea. The Star-fish, though homologous in parts to the sea-urchin, spreads its zones on one level in the shape of a star, placing eye-specks at arm extremities and ovarian openings between arms. The madreporic body sits on the upper disk surface between arms, and its tube runs vertically to connect with the circular mouth tube and ambulacral rows. In the Star-fish, ambulacral zones appear as furrows along the lower side of each ray. Facts: Echinarachnius is a flat sea-urchin common along sandy shores; Its disk is only slightly convex on the upper side; It bears small silky bristles when alive; When dried and bristle-free, it resembles a sand-cake with a star-shaped figure; Ambulacral tubes project from ambulacra and expand near the summit into gill-like appendages forming a central rosette; Suture lines of plates in Echinarachnius correspond exactly to those in spherical sea-urchins; Teeth in Echinarachnius are simple flat pieces arranged around the mouth without muscular bands; Teeth move concentrically towards the centre in Echinarachnius; Echinarachnius belongs to the Clypeastroids group (shield-like sea-urchins); Its internal structure in transverse section resembles an Aurelia; All Radiates are built on one structural plan with differences as modes of expression; In Star-fishes, zones correspond to sea-urchins but are spread out on one level in the shape of a star; Eye-specks in Star-fishes are at the extremities of the arms; Ovarian openings in Star-fishes are in the angles between the arms; The madreporic body in Star-fishes is on the upper surface of the disk at the angle between two arms; The tube from the madreporic body runs vertically to connect with the circular mouth tube and ambulacral rows; Ambulacral zones in Star-fishes have the shape of a furrow running along the lower side of each ray Thoughts: The concentric movement of the teeth in Echinarachnius is a striking adaptation within the radiate plan, differing fundamentally from vertebrate or articulate jaw mechanics. The comparison of the Echinarachnius section to an Aurelia underscores a deep unity in the radiate body plan, suggesting that form is a flexible expression of a single underlying architecture. The Star-fish's integration of locomotion and digestion through the arms—where ambulacra serve as both feet and digestive tubes—reveals an economy of design where structural framework directly supports metabolic function, a principle that seems to maximize efficiency in the marine environment.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "1d594772-e827-49b8-be35-bf8a3a650b49",
+     "origin": "action",
+     "text": "observe the tide's movement over the shingle",
+     "sim": 0.708
+    },
+    {
+     "fragment_id": "44798193-386f-436f-bfd5-602e0266d8b5",
+     "origin": "action",
+     "text": "observe the tide working the shingle",
+     "sim": 0.705
+    },
+    {
+     "fragment_id": "8e4f0ace-8588-475a-8ca3-9e0833585950",
+     "origin": "action",
+     "text": "observe the shingle at low tide",
+     "sim": 0.705
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes a specific action (standing on the shingle) that is not explicitly mentioned in the grounds.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 110,
+   "cites": 12
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798386304.8,
+ "tries": 0
+}

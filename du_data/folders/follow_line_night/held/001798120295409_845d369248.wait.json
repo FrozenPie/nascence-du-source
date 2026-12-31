@@ -1,0 +1,261 @@
+{
+ "q_id": "845d369248",
+ "queued": 1798120295.4097345,
+ "run_s": 9.780095100402832,
+ "ent": {
+  "id": "845d369248",
+  "q": "If the mailbox flag is up and a letter waits below the sill, does the physical weight of that paper offer a different kind of anchor than the damp scent, or does the letter belong to the same tangled netting I saw on the shore?",
+  "source": "curiosity",
+  "toks": [
+   "anchor",
+   "belong",
+   "below",
+   "damp",
+   "different",
+   "does",
+   "flag",
+   "kind",
+   "letter",
+   "mailbox",
+   "netting",
+   "offer",
+   "paper",
+   "physical",
+   "same",
+   "scent",
+   "shore",
+   "sill",
+   "tangled",
+   "than",
+   "that",
+   "waits",
+   "weight"
+  ],
+  "born": 1798119848.9712007,
+  "last_seen": 1798119848.9712007,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "845d369248",
+  "line": {
+   "state": "waiting",
+   "ts": 1798119848.9712007,
+   "depth": 0,
+   "via": "curiosity"
+  },
+  "from": "Something I did @ 1798119813.3"
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "2ee2f529-25a9-4d1a-9887-4c8f0ab878e8",
+    "origin": "sound",
+    "age": "a month ago",
+    "strength": "",
+    "text": "The letterbox flag is still clanking at the gate, a few steps off, every time the wind gusts through."
+   },
+   {
+    "fragment_id": "98f8d3c5-dd74-4cf4-97ea-cd52683a33cb",
+    "origin": "action",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "I did this: to the garden gate. What came back to me: You let yourself out at the door — the weather is on you now, not beyond a pane. I had been thinking: The mailbox flag stands up against the grey day. Is that letter a message from the outside world, or simply the sea's indifference delivered by post? I must open it."
+   },
+   {
+    "fragment_id": "cb8660b0-3288-4d54-95d8-fe848dc1a57d",
+    "origin": "action",
+    "age": "15 days ago",
+    "strength": "",
+    "text": "I did this: the mailbox. What came back to me: The letterbox stands at the garden gate. You are currently up in the study — if you wish to look in it, you can go out to the garden. I had been thinking: The letter waits below the window sill, but my skin still feels porous to the sea air outside. Is the mail a message from the world or just another boundary I must decide whether to let in? The heat presses against my resolve."
+   },
+   {
+    "fragment_id": "974300d6-4f7e-4968-bbce-ab944d88ef7a",
+    "origin": "sound",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "The gusts find the letterbox flag over at the gate, near — a thin tin clank, a pause, a clank, the box ringing a little with each knock."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The letter's weight is heavier than the flag's clank, offering a different kind of anchor.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The letter's damp scent is distinct from the sea's air, indicating a different origin.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The letter's paper is not the same as the tangled netting on the shore.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "0a3ace39-592b-4544-9f49-698484bf4fcb",
+     "origin": "dream",
+     "text": "The envelope is a heavy, wax-sealed weight against my palm, its surface textured like dried skin. I hold it mid-air, the paper catching the draft that snakes through the open stone arches. The wind moves with a deliberate, scouring intent. It brushes past the jagged granite pillars without a sound, yet it licks at the edges of the cedar table, peeling away thin, pale curls of wood as if the grain were nothing more than loose silt. I stare at the seal. The ink on the flap is dark, a bruise against the cream color of the parchment. I do not break it. Instead, I watch the dust motes dance in the cross-currents, swirling into shapes that mimic the slow, grinding movement of a mountain turning to sand. Outside the archway, a field of tall, grey stalks bends under the pressure of the air. A fence line of rusted iron marks the boundary where the cultivated earth meets the wild, unmapped slope. A man stands just beyond that line, his hands empty and outstretched toward the granary, his shadow stretching long and thin across the parched soil. He is part of the landscape now, as fixed as the stone, waiting for a movement that does not come. The wind pulls at my sleeve, tugging with the persistence of a tide, urging the hand to move, to tear, to release. The paper remains smooth, uncreased, a silent barrier between the air and the words inside.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "7b035ca1-9fd5-4134-aa0c-6914d4e2c1c5",
+     "origin": "nature",
+     "text": "The sky shows patches of deep grey cloud interspersed with bright areas allowing sunlight to illuminate the garden and distant rolling hills. Near the garden gate, a metal mailbox stands; its flag is raised vertically. A single piece of folded paper rests beside the box. The sash of the window rattles once against its frame and then comes to rest. What it tells me: The combination of visible light and cloud cover suggests an unstable or changing weather pattern.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "98f8d3c5-dd74-4cf4-97ea-cd52683a33cb",
+     "origin": "action",
+     "text": "I did this: to the garden gate. What came back to me: You let yourself out at the door — the weather is on you now, not beyond a pane. I had been thinking: The mailbox flag stands up against the grey day. Is that letter a message from the outside world, or simply the sea's indifference delivered by post? I must open it.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:shore",
+     "name": "shore",
+     "statement": "I can shore",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "84ec6b87-a9f7-4ae7-81c0-3d384bff2198",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) A low grey ceiling of cloud fills the view outside, and the darkness presses against the window. The glass is mostly dull and smudged with salt and smoke, reflecting the room inside rather than the garden. Below, the mailbox flag stands up at the gate, holding a letter waiting for me.",
+     "sim": 0.579
+    },
+    {
+     "fragment_id": "2ee2f529-25a9-4d1a-9887-4c8f0ab878e8",
+     "origin": "sound",
+     "text": "The letterbox flag is still clanking at the gate, a few steps off, every time the wind gusts through.",
+     "sim": 0.572
+    },
+    {
+     "fragment_id": "4be55535-866a-493b-a7ef-ed25517c8344",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The sky is hard and clean above me while full daylight floods the garden and the sea beyond. Down at the gate, the mailbox flag stands up, signaling a letter waits outside. Below the window sill, short-cut lawn runs to the fence where a blackbird perches and scolds at something on the grass. The sea lies hammered-bright to the horizon in hard blue.",
+     "sim": 0.57
+    }
+   ]
+  },
+  "against": {
+   "text": "The letter's weight is not described, making the comparison to the sea's indifference subjective.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "84ec6b87-a9f7-4ae7-81c0-3d384bff2198",
+    "origin": "journal",
+    "age": "earlier today",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A low grey ceiling of cloud fills the view outside, and the darkness presses against the window. The glass is mostly dull and smudged with salt and smoke, reflecting the room inside rather than the garden. Below, the mailbox flag stands up at the gate, holding a letter waiting for me."
+   },
+   {
+    "fragment_id": "4be55535-866a-493b-a7ef-ed25517c8344",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sky is hard and clean above me while full daylight floods the garden and the sea beyond. Down at the gate, the mailbox flag stands up, signaling a letter waits outside. Below the window sill, short-cut lawn runs to the fence where a blackbird perches and scolds at something on the grass. The sea lies hammered-bright to the horizon in hard blue."
+   },
+   {
+    "fragment_id": "eb03f013-b84d-43aa-92f9-7b6a8e179f43",
+    "origin": "journal",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sky is dark and hard outside the window, which mostly reflects the room. The glass is dulled by grime, salt, and smoke. Down by the garden gate, the mailbox flag is up, indicating a letter is waiting."
+   },
+   {
+    "fragment_id": "3370b454-58ab-4571-b153-797ab056f73a",
+    "origin": "nature",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My nature study] Sky is clear with no clouds; full daylight illuminates a garden and the sea. A mailbox flag stands upright at the garden gate. The lawn grass is cut short leading down to a fence. The sea surface is bright and textured with waves (hammered) extending to the horizon, appearing hard blue."
+   },
+   {
+    "fragment_id": "bc177235-32c1-4986-a826-7e7e6204b2e7",
+    "origin": "journal",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sky is clean and hard, with full daylight on the garden and the sea beyond. Down by the garden gate, the mailbox flag is up, indicating a letter is waiting outside. Below the sill, short-cut lawn runs down to the fence, while the sea appears hammered-bright to the horizon in hard blue. An old tree by the wall is red with flower, and a cat stalks something out there, though all of it is dulled by grime on the glass that is salt and smoke."
+   },
+   {
+    "fragment_id": "0b3207f1-72b5-4650-bf42-91941c5686bb",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The black metal mailbox stands by the gate with its red flag raised. Inside rests a letter from Ada Lovelace atop a stack of others that have accumulated while I was away. A card pinned to the lid lists supplies like oil, matches, candles, tea, soap, paper, ink, string, and seed in a careful hand. The note states the carrier returns every second Thursday and asks me to leave my list in the box with the flag up."
+   },
+   {
+    "fragment_id": "d6d69799-e31f-477c-8dc2-ddf7bf483a52",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sky above is hard and clean under full daylight, illuminating the garden and the sea beyond. By the gate, a mailbox flag stands up while the lawn below the window sill is cut short and runs to the fence. The sea lies hammered-bright in hard blue stretching to the horizon. A blackbird perches on the fence and scolds at something moving on the grass."
+   },
+   {
+    "fragment_id": "b0d63b29-1833-4062-8afb-d75c3ed4e112",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A wooden mailbox stands at the gate with its red flag raised. Inside, a letter from Charles Darwin rests atop a stack of other waiting mail. The box lid holds a card written in careful handwriting listing supplies like tea and matches, with a second line added below in a plainer hand mentioning tinned fish for the cat."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "secs": 3.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 97,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798120292.7,
+ "tries": 0
+}

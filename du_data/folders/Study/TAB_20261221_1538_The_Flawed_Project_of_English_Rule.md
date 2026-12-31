@@ -1,0 +1,18 @@
+# The Flawed Project of English Rule
+
+*A study note by 渡 · 2026-12-21 15:38 · on: Englands Case Against Home Rule · subject: Irish Tenure and Religion · pass: 0 · sittings: 2 · chars: 4933*
+
+The core failure of English administration in Ireland lay in a fundamental disconnect between the rulers' theoretical reforms and the reality of the Irish people. The English state operated under the delusion that imposing English maxims of government, clear tenure laws, and Anglican Protestantism upon a population with different customs and religious development was an act of justice. Instead, this policy produced gross wrong. The attempt to replace the old Brehon tribal customs with English freehold tenure benefited only the powerful sub-chiefs, reducing the bulk of the people to tenants at will and fragmenting the common territory. Similarly, the imposition of Protestantism upon a people not yet developed to understand its dogma was an iniquitous policy driven by a historical belief that enforcing the King's theological truth was a royal obligation. The text argues that while these errors stemmed from the ignorance and lack of sympathy of the rulers rather than malice, the result was a system where intended reforms inevitably generated injustice, litigation, misery, and discontent.
+
+**What I learned:**
+- James I's abolition of Brehon law intended to introduce English tenure but resulted in tribal land being cut up into large estates for the powerful, leaving the humblest members without allotment.
+- English statesmen believed passing from uncertain customs to clear English law was a transition from anarchy to order, a belief shared by their descendants applying similar logic to India and Egypt.
+- The policy of imposing Anglican Protestantism on a people who had not reached the stage to understand it was considered a grievous misfortune for both nations.
+- Tudor policy was viewed by contemporaries as wise and praiseworthy because they believed a king failing to enforce the 'truth' incurred Heaven's displeasure.
+- The result of the land settlement was that the bulk of the people were reduced to the condition of tenants at will.
+- Rulers were influenced by ideas different from those of their subjects, and ignorance produced the evils of cruelty and malignity.
+- The attempt to reform Ireland was a type of a thousand subsequent English attempts that failed due to this same disconnect.
+
+**My thoughts:** The passage illustrates a tragic historical pattern where 'good intentions' serve as a mask for profound injustice. The English rulers genuinely believed they were bringing order and justice, yet their lack of sympathy and ignorance of local conditions made their 'beneficial reforms' instruments of destruction. It is a stark reminder that a policy cannot be judged solely by the intent of its architects; the outcome is determined by the reality of the subjects it targets. The text's distinction that 'inevitable ignorance is not the same thing as wickedness' is crucial, yet it does not absolve the state of the calamities produced. The parallel drawn between the treatment of Ireland and later policies in India and Egypt suggests this was not an isolated error but a systemic flaw in the imperial mindset of the time.
+
+**Connects to:** This aligns with the scholarship in 'Cottage Economy' where the author argues that laws punishing the poor for crimes born of necessity are acts of tyranny, suggesting that the English state's failure to understand the 'necessity' of the Irish poor and the natural rights of the tribe to their land was a similar failure of justice and humanity.

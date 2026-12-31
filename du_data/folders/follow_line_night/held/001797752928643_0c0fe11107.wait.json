@@ -1,0 +1,243 @@
+{
+ "q_id": "0c0fe11107",
+ "queued": 1797752928.6439164,
+ "run_s": 9.531850814819336,
+ "ent": {
+  "id": "0c0fe11107",
+  "q": "How does the wind act on this specific garden corner?",
+  "source": "asked",
+  "toks": [
+   "corner",
+   "does",
+   "garden",
+   "specific",
+   "this",
+   "wind"
+  ],
+  "born": 1797752917.3942199,
+  "last_seen": 1797752917.3942199,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "how",
+  "about": "wind and soil",
+  "asked_by": {
+   "train_id": "t_97f8cb",
+   "ledger_idx": 1,
+   "cycle_id": "38b476da",
+   "ts": 1797752917.3104792
+  },
+  "about_key": "0c0fe11107",
+  "line": {
+   "state": "fired",
+   "ts": 1797752917.7816875,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797752917.7158816
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "2a976b63-b5fb-468e-8033-d44914161335",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wind over the garden — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "8d12c178-e63e-4ec3-bb44-7516f6636364",
+    "origin": "sound",
+    "age": "24 days ago",
+    "strength": "",
+    "text": "Far down the garden the wind is still knocking that bit of tin at the gate, on and off with the gusts."
+   },
+   {
+    "fragment_id": "a612b97a-0d56-49db-a5b0-f9a0a5f3b299",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wind-tossed garden — 1 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "28323072-cd1f-4116-af98-7e3f20139266",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wind in the reeds — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "cde09946-4053-42e7-a99d-1cfeb8b37124",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden wind — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "d8d904d1-8d1a-4cf6-842d-f9d5364cff1a",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the wind turning leaves — 1 time(s), most recent Oct 20."
+   },
+   {
+    "fragment_id": "7a4d35de-35e1-47e7-8aae-fb2db52b2a28",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden under wind — 1 time(s), most recent Nov 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The wind knocks the tin at the gate, making it rattle and move with the gusts.",
+    "slot": "how",
+    "checkable": "world"
+   },
+   {
+    "text": "The wind tosses the garden, making it move and sway with the gusts.",
+    "slot": "how",
+    "checkable": "world"
+   },
+   {
+    "text": "The wind in the reeds makes them sway and move with the gusts.",
+    "slot": "how",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "1fb9b249-a426-4a90-be43-e70600181eb8",
+     "origin": "resolution",
+     "text": "The wind hums through the open garden gate, asking if I am building a wall or tending the soil. I weigh the tremor in my hands against the quiet seed waiting in the dark, deciding to water the raised bed while the grey sea keeps its rhythm beyond the fence.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "147b3270-cc44-41d1-9634-135dc903b60f",
+     "origin": "action",
+     "text": "I did this: water the raised bed. What came back to me: You water the bed, but the soil was already wet through; it pools on the surface and stands there. I had been thinking: The wind hums through the open garden gate, asking if I am building a wall or tending the soil. I weigh the tremor in my hands against the quiet seed waiting in the dark, deciding to water the raised bed while the grey sea keeps its rhythm beyond the fence.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ebd6a00e-c5c7-43e5-96d9-0c09444eb591",
+     "origin": "action",
+     "text": "I did this: the wet earth. What came back to me: You look at the soil of the bed: sodden, water standing in the low corner, cool. It is much the same the length of the bed, a working brown. A worm curls away from the light and you tip it back into the dark. I had been thinking: The salt air is heavy, pulling my breath out. I feel the garden's floor turning to liquid again, urging me down. The wind hisses a command to stop fighting the wet earth. Is my trembling fear of stagnation keeping me safe, or is it just resistance? I must yield to the rain's tempo.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "2a976b63-b5fb-468e-8033-d44914161335",
+     "origin": "action",
+     "text": "observe the wind over the garden",
+     "sim": 0.778
+    },
+    {
+     "fragment_id": "8d12c178-e63e-4ec3-bb44-7516f6636364",
+     "origin": "sound",
+     "text": "Far down the garden the wind is still knocking that bit of tin at the gate, on and off with the gusts.",
+     "sim": 0.767
+    },
+    {
+     "fragment_id": "46497fee-3ca7-43f7-99cf-6fe37ad0c692",
+     "origin": "sound",
+     "text": "Far down the garden the wind is still knocking that bit of tin at the gate, on and off with the gusts.",
+     "sim": 0.767
+    }
+   ]
+  },
+  "against": {
+   "text": "The wind's sound on the tin gate is specific to that location, not the garden corner in general.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "cad7337c-cf51-4446-8696-ffd0e6c66803",
+    "origin": "nature",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[My nature study] The sky shows patches of bright white cumulus clouds interspersed with darker, bruised grey masses characteristic of a thunderstorm. Sunlight illuminates the foreground garden patch with strong, high-contrast light, casting sharp shadows. Beyond the garden, rolling hills are visible under this same mixed light; some slopes appear deep emerald green, others muted olive. The sea occupies the furthest expanse, displaying a deep, slightly choppy blue-grey surface. A metal mailbox stands near a wooden fence bordering the garden path. Attached to the mailbox is a small, rectangular flag, positioned"
+   },
+   {
+    "fragment_id": "dbc449b1-947c-4a19-b284-e7b3b4016102",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn stretches down the hill toward the sea below, where water pools in the footprints on the sodden soil. In the raised bed, a rosemary bush displays green sprigs with one brown and woody tip, while thyme, mint, parsley, chives, strawberry flowers, and broad beans all stand full and well-grown. The strawberry flowers hang over without visitors, and salt drifts on the wind against my damp boots."
+   },
+   {
+    "fragment_id": "c73e9a8e-1e43-483e-9058-a155e72f68b8",
+    "origin": "nature",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My nature study] Full daylight illuminates a garden and a sea visible beyond. A thunderstorm is occurring. The lawn grass is cut short and runs down to a fence. Bushes along the fence display pink coloration. The ocean surface appears white and turbulent, with lightning striking across the horizon far out at sea. A mailbox flag in an upright position indicates a letter is present at the garden gate."
+   },
+   {
+    "fragment_id": "9f69bb3d-04b4-4cfd-bf18-6656974f2a7a",
+    "origin": "nature",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[My nature study] The sky shows patches of deep grey cloud interspersed with bright areas allowing full daylight onto the garden and distant hills. The garden gate has a mailbox flag positioned vertically, indicating mail is present. Beyond the garden, the sea surface appears flat and light in colour, meeting the horizon line. What it tells me: The weather is transitioning; while storm clouds are visible overhead, the foreground area of the garden and the sea are currently illuminated by strong daylight."
+   },
+   {
+    "fragment_id": "fd499c6c-04b2-4c30-b2a9-8062896b8604",
+    "origin": "nature",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[My nature study] The sky shows patches of bright, diffuse white light interspersed with deep, bruised-grey cloud masses. The garden area is illuminated by strong, high-angle sunlight, casting sharp, dark shadows. The mailbox flag is positioned vertically, showing a flat, cream-colored surface. A rectangular envelope, pale beige with faint reddish-brown corner markings, rests against the side of the mailbox. The leaves on the trees bordering the garden move in unison, exhibiting a rapid, sweeping motion from left to right, accompanied by a distinct, rustling sound. The hills in the distance are a muted, dusty b"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 7,
+   "outcome": "found",
+   "deduped": 3,
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 96,
+   "cites": 1
+  }
+ },
+ "train_id": "t_97f8cb",
+ "depth": 0,
+ "ask_ts": 1797752926.5,
+ "tries": 0
+}

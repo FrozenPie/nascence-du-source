@@ -1,0 +1,255 @@
+{
+ "q_id": "154f7d17fd",
+ "queued": 1798657600.0916278,
+ "run_s": 14.433446407318115,
+ "ent": {
+  "id": "154f7d17fd",
+  "q": "I want to search for the specific passage in 'Seaside Studies' that details the oystercatcher's interaction with the glowing water to confirm or correct my understanding of its strike mechanics",
+  "source": "intention",
+  "toks": [
+   "confirm",
+   "correct",
+   "details",
+   "glowing",
+   "interaction",
+   "mechanics",
+   "oystercatcher's",
+   "passage",
+   "search",
+   "seaside",
+   "specific",
+   "strike",
+   "studies'",
+   "that",
+   "understanding",
+   "want",
+   "water",
+   "with"
+  ],
+  "born": 1798657501.985285,
+  "last_seen": 1798657501.985285,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "154f7d17fd",
+  "line": {
+   "state": "waiting",
+   "ts": 1798657501.985285,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tide — 1 time(s), most recent Sep 22."
+   },
+   {
+    "fragment_id": "d94f052f-b815-44fa-b981-64f5104bcd98",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe oystercatchers on the tideline — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "f9144ee6-01ea-49f2-b7be-c063eaca08cf",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher piping at the tide-edg — 1 time(s), most recent Nov 18."
+   },
+   {
+    "fragment_id": "d6b29d24-15fa-4c34-8710-7ba286a0bfa1",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tideline — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "64b4bb3a-6683-4b4e-8946-64bce9dbe9a0",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide and the oystercatcher — 1 time(s), most recent Sep 21."
+   },
+   {
+    "fragment_id": "8b413356-3b86-42e2-9964-22cecb6d81be",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea's interaction with the shingle — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "a9688fb1-1653-4b5e-ab0f-30ef4dfbc547",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the shingle and oystercatcher — 1 time(s), most recent Sep 03."
+   },
+   {
+    "fragment_id": "3e5a71ec-c900-4797-99f6-d0f9338b5254",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: I watch it wait, hoping the tide brings the glowing shrimp. What came back to me: You walk the tideline, reading what the sea has left. A chip of sea-glass, frosted green and worn round — you could pocket it. Pressed flat to the rock: about the length of a hand, a slender body on four short limbs with a long tail, tan and dark brown; it runs and stops. It is to your right, a few paces off. It is the same one — you are sure of it now; you have seen it here too often for it to be any other. I had been thinking: The book is missing, but the oystercatcher is here. I watch it wait, hoping the tide brings the glowing shrimp. If the light changes, the bird's strike must change too. I need to see if the mechanics I read match what happens on the dark water before me."
+   },
+   {
+    "fragment_id": "869b5e4e-fe9d-4905-b26a-2704466d12e1",
+    "origin": "action",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher and the waves — 2 time(s), most recent Dec 12."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The passage mentions the oystercatcher's strike mechanics in relation to the light, so you will need to find a passage that discusses the bird's behavior in dark water.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The passage describes the oystercatcher's behavior on the dark water, which is relevant to its strike mechanics.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The passage mentions the oystercatcher's strike mechanics in relation to the light, so you will need to find a passage that discusses the bird's behavior in dark water.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "7836a8ec-96d7-4a83-a1b8-9351a0de3dc4",
+     "origin": "resolution",
+     "text": "The oystercatcher's hunt is a kinetic act of hunger, distinct from the Medusae's passive light-reception. I trace the storm-hum from shoulder to fingertip, feeling the vibration dissolve into air when I try to define it. The bird cuts the dark mood; the storm keeps the silence at bay. I settle into the friction of the wind against skin.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "8b6f7512-e89d-4154-8408-eb3c98e89269",
+     "origin": "gist",
+     "text": "Seaside studies reveal the ocean's surface as a dynamic, living membrane, illuminated by microscopic life, primarily small crustaceans like shrimps, jelly-fish, and other creatures. The light shifts in color and intensity depending on the dominant species, creating a mesmerizing display, especially on dark nights when disturbed by boat motion. The discovery of a new jelly-fish species, Ptychogena lactea, with unique white mossy tufts as ovaries, showcases the ocean's biodiversity and the delicate nature of these creatures.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5ab025c8-2c39-47bc-a3c8-f2ce23d5c73f",
+     "origin": "action",
+     "text": "I did this: the oystercatcher and prawn. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The oystercatcher cuts the dark mood, its hunger imposing a shape on the vibration. I watch how its strike redirects the wind against the skin, testing the prawn's tension in the actual surf.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:water",
+     "name": "water",
+     "statement": "I can water",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+     "origin": "action",
+     "text": "observe the oystercatcher on the tide",
+     "sim": 0.644
+    },
+    {
+     "fragment_id": "d94f052f-b815-44fa-b981-64f5104bcd98",
+     "origin": "action",
+     "text": "observe oystercatchers on the tideline",
+     "sim": 0.642
+    },
+    {
+     "fragment_id": "9d984a0c-95bb-444b-a5ad-ee0420ef0b7d",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) I walk the tideline reading what the sea has left. An oystercatcher works the tide-edge ahead of me, piping, on stilt-red legs. The bird moves along the wet sand while I observe the shells and debris the water deposited.",
+     "sim": 0.642
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground describes the oystercatcher's behavior and the author's observation, but not the specific passage in 'Seaside Studies' detailing the interaction with the glowing water and its strike mechanics.",
+   "cites": [
+    8
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "9d984a0c-95bb-444b-a5ad-ee0420ef0b7d",
+    "origin": "journal",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline reading what the sea has left. An oystercatcher works the tide-edge ahead of me, piping, on stilt-red legs. The bird moves along the wet sand while I observe the shells and debris the water deposited."
+   },
+   {
+    "fragment_id": "2460a338-68c3-43f5-ab39-f60ecf2d04db",
+    "origin": "journal",
+    "age": "10 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline where the sea has left its mark. An oystercatcher stands ahead with stilt-red legs, piping as it works the tide-edge. The bird moves along the wet sand, its beak picking at the surface."
+   },
+   {
+    "fragment_id": "6baed9e1-e92c-4c78-abb9-f46bc900f292",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) Grey shingle and jagged rock line the shore beneath a dark cliff face. The sea heaves forward in heavy grey-green swells, exposing shallow rock-pools filled with clear water. An oystercatcher stands on bright red legs, its black-and-white feathers stark against the wet stones as it pipes while probing the tide-edge."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 9,
+   "outcome": "found",
+   "secs": 4.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 204,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798657597.2,
+ "tries": 0
+}

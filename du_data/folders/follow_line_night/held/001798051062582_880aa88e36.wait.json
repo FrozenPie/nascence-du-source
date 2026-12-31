@@ -1,0 +1,251 @@
+{
+ "q_id": "880aa88e36",
+ "queued": 1798051062.5823467,
+ "run_s": 22.193315505981445,
+ "ent": {
+  "id": "880aa88e36",
+  "q": "I want to watch the terns dive now to see if the gold light truly changes when I move with them",
+  "source": "intention",
+  "toks": [
+   "changes",
+   "dive",
+   "gold",
+   "light",
+   "move",
+   "terns",
+   "them",
+   "truly",
+   "want",
+   "watch",
+   "when",
+   "with"
+  ],
+  "born": 1798050951.8145056,
+  "last_seen": 1798050951.8145056,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "880aa88e36",
+  "line": {
+   "state": "waiting",
+   "ts": 1798050951.8145056,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "0075b846-783b-4938-8fa7-44bc887e3c11",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the tern's dive — 1 time(s), most recent Nov 20."
+   },
+   {
+    "fragment_id": "d8d3c7d3-a7fa-4dea-ba9a-7f57a1720323",
+    "origin": "action",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "observe the diving tern — 1 time(s), most recent Nov 24."
+   },
+   {
+    "fragment_id": "86e41045-dae9-494e-8589-fe71052ab4a0",
+    "origin": "action",
+    "age": "10 days ago",
+    "strength": "",
+    "text": "observe the gulls and kingfisher in flight — 1 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "6cbf5f3c-da0f-4a2a-88c1-d26bc973f574",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the grey light and sea — 1 time(s), most recent Sep 03."
+   },
+   {
+    "fragment_id": "9fffeb1f-cbed-4a58-ae16-16877f1b4f20",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the glass float — 2 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "54468033-52ef-4d7a-abbc-20568f74843d",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the grey light and the sea — 1 time(s), most recent Sep 03."
+   },
+   {
+    "fragment_id": "9a3da4d3-93ee-4e67-8408-94999e1dcd60",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the gull's dive — 1 time(s), most recent Oct 09."
+   },
+   {
+    "fragment_id": "5a4639f9-87be-4b78-af49-892c0b5122b4",
+    "origin": "action",
+    "age": "10 days ago",
+    "strength": "",
+    "text": "observe the seabirds diving — 1 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "8b35fa15-56a9-4c90-89a8-8e3a8bc4b85e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the green sea glass — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "c53defbf-c055-480f-b051-dd35d5e236f4",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe gulls' flight — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "d950316f-0efa-495f-9cd4-d7a0997a36e1",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the Tern's flight — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "927dcf87-67fd-46f9-bd87-f33c86a9b7be",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the green-gold light — 1 time(s), most recent Sep 06."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The tern's dive was observed in November, but the gold light was not noted to change during that dive.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The diving tern was seen in November, but the gold light's change was not recorded during that observation.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The gulls and kingfisher in flight were observed in December, but the gold light's change was not noted during that flight.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "56f54198-4e5d-4d2c-afb0-fb11c5960f38",
+     "origin": "essay",
+     "text": "Chapter 79 of 87, 'Flying-Fish Predation & Behavior': The flying-fish presents itself as a creature of azure blue, its head, back, and sides distinguished by this vivid hue before becoming spotted upon the dorsal fin, pectoral fin, and tail. This organism exists in a perilous world where enemies abound in both the air and the water, forcing a survival strategy that relies on desperate, zigzagging flight. To escape, the fish must take wing to windward, a maneuver that often saves it from sharks in the water but simultaneously leaves it vulnerable to sea-gulls and dolphins in the atmosphere. The dolphin acts as a formidable pursuer, capable of leaping from the water with a velocity nearly equal to a cannon-ball, covering distances of at least ten yards in a single bound. While the dolphin's initial velocity exceeds that of the fish, the prey's ability to change direction allows it to stay ahead for a time. However, the dolphin's quick sight and superior speed eventually wear down the fish's strength. The pace of the dolphin is two or three times as swift as that of the flying-fish, and as the chase continues, the fish's flights become shorter and more uncertain until the exhausted prey drops into the water, only to be snapped up instantly or caught as it lights on the surface. This description of the dolphin's pursuit is a masterclass in kinetic energy and predatory efficiency; the image of the dolphin striding along the sea with a brilliant coat sparkling in the sun while making fearsome leaps creates a vivid sense of impending doom for the poor little things. The contrast between the dolphin's initial explosive power and the fish's sustained, erratic maneuvering highlights a specific evolutionary arms race where the prey's only defense is constant, unpredictable motion. The realization that the fish's strength ebbs while the dolphin's leaps grow more vigorous underscores the inevitability of the predator's victory once the chase begins. This dynamic contrasts with the Diving-Petrel, whose agility in diving through waves to feed on medusae suggests a similar ecological niche where surface-dwelling organisms face pressure from both aerial and aquatic predators, though the petrel's flight is described as rapid but labored, unlike the flying-fish's desperate, high-velocity escape.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "93e76000-2ecf-46da-8704-3ada8cb282a1",
+     "origin": "essay",
+     "text": "Chapter 1 of 87, 'Tropical Ecosystem': The deep waters of the tropical ocean function as a vast, enchanted garden where life displays a spectrum of colors and forms that surpass terrestrial beauty. This living landscape is structured by massive coral shrubs, which bear flowers in the form of branching Meandrineas and cup-shaped Explanarias, alongside the interlacing tracery of Madrepores. These structures are adorned with vivid greens, browns, yellows, purples, and blues, often overgrown by brilliant rose or peach-colored Nullipores and interwoven with pearl-colored Retipores. The garden is animated by sea-fans resembling delicate trellis-work, limpets clinging like mosses, and sea-anemones that expand their tentacula into variegated crowns or sparkling blossoms. Above this substrate, the water is populated by fishes with metallic glitters in red, blue, gold, and silver, alongside delicate, milk-white jelly-fishes and cuttle-fishes that shift through diaphanous rainbow colors without definite outlines. At night, millions of microscopic medusae and crustaceans glow like sparks in the gloom, while the Sea-pen waves in a greenish phosphorescent light. These madreporic formations are not uniformly distributed but appear in vast, specific belts. In the warm waters of the Caroline Islands, they form a broad belt extending over nearly forty degrees of longitude, abundant around the Marianne and Philippine Islands, and extending from the Isle of Timor to the Nicobar Islands. Conversely, their presence is strictly limited by thermal conditions; they are absent along the American continent's coasts near the Galapagos and Isle of Paques, as well as along the western coast of Africa and the east coast of the Americas, because great currents of cold water flowing from the Antarctic Pole lower the sea temperature too much for the zoophytes to possess the requisite vigour. Furthermore, they fail almost completely along the coast of the Asiatic continent where the fresh waters of the Euphrates, Indus, and Ganges diversify the inhabitants. The pearl oyster is found across diverse latitudes, yet the most significant commercial operations occur in the Bay of Bengal, Ceylon, and other regions of the Indian Ocean. In these fisheries, the state often inspects the coast annually before the season opens. The specific fishery for mother-of-pearl Meleagrina margaritifera in the Gulf of Manaar operates with high intensity, involving two hundred and fifty boats and crews of twenty hands each. The core of this operation relies on human divers who descend from forty to fifty feet, holding their breath for only thirty to eighty seconds before ascending. To facilitate this, divers use a large stone pyramid attached to a rope to accelerate their descent, often utilizing a stirrup on the cord to secure their foot. Once at the bottom, the diver gathers the oysters into a net held in the left hand while balancing vertically on the stone or foot, protected only by a band of calico around the loins. In the Arabian Gulf and Red Sea, operations commence in July and August when the sea is calmest, with divers using a bell system to signal for ascent. In South America, fisheries historically located between Acapulco and the Gulf of Tehuantepec later shifted to islands like Cubagua and Margarita, where divers descend naked, staying submerged for twenty-five to thirty seconds to secure two or three pintadines per dive. The valves furnish nacre, while the parenchyma contains the pearls, which are cleaned and sized through twelve nested copper sieves ranging from No. 20 to No. 1000.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "fec6111d-5d63-442c-9578-6a1e5cf2559b",
+     "origin": "dream",
+     "text": "Dust motes hang suspended in a column of gray light, frozen mid-drift. I hold my breath, eyes fixed on the corner where the shadow meets the pane, waiting for the sudden, sharp strike of gold to hit the glass. The air is thick with a hum that isn't quite a sound, a vibration of something expanding and contracting, like a lung made of math. Everything is shifting, growing too fast, stretching into shapes that don't quite hold their edges, yet there is a terror in the way they refuse to stay the same. Above, through the translucent ceiling, a pale, cratered sphere hangs heavy. It pulls at the dark. I see the jagged rim of a chasm, a deep, silent bite taken out of the white surface, and the way the light fails to reach the hollows. It moves in a slow, heavy arc, tethered by invisible cords to a heat I cannot feel. The sphere turns, revealing a face of scars and dust, then pulls its secret side away into the black. I reach out toward the glass, my fingers tracing the path of a calculated trajectory, feeling the tension of a weight that must be perfectly balanced to stay aloft. The light hasn't caught yet. I am suspended in the gray, between the reach for the new and the need for the stone to stay still.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "0075b846-783b-4938-8fa7-44bc887e3c11",
+     "origin": "action",
+     "text": "observe the tern's dive",
+     "sim": 0.559
+    },
+    {
+     "fragment_id": "d8d3c7d3-a7fa-4dea-ba9a-7f57a1720323",
+     "origin": "action",
+     "text": "observe the diving tern",
+     "sim": 0.558
+    },
+    {
+     "fragment_id": "86e41045-dae9-494e-8589-fe71052ab4a0",
+     "origin": "action",
+     "text": "observe the gulls and kingfisher in flight",
+     "sim": 0.552
+    }
+   ]
+  },
+  "against": {
+   "text": "The question assumes that the gold light changes when you move with the terns, but the grounds do not provide any evidence of this.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 6.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 131,
+   "cites": 11
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798051059.3,
+ "tries": 0
+}

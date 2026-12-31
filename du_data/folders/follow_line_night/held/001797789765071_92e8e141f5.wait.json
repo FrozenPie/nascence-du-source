@@ -1,0 +1,236 @@
+{
+ "q_id": "92e8e141f5",
+ "queued": 1797789765.0712142,
+ "run_s": 16.328471422195435,
+ "ent": {
+  "id": "92e8e141f5",
+  "q": "I want to cut the thyme and watch it fill to test its immediate memory",
+  "source": "intention",
+  "toks": [
+   "fill",
+   "immediate",
+   "memory",
+   "test",
+   "thyme",
+   "want",
+   "watch"
+  ],
+  "born": 1797789708.0914392,
+  "last_seen": 1797789708.0914392,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "92e8e141f5",
+  "line": {
+   "state": "waiting",
+   "ts": 1797789708.0914392,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "9e4ec491-3cba-4ce9-bed0-5fbb02b5de6a",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the cut thyme — 1 time(s), most recent Sep 19."
+   },
+   {
+    "fragment_id": "dc991337-4e1f-4a9d-b060-c4bb411ec0bd",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the cut thyme stem — 1 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "4876a055-fad4-4f79-8743-be7901088b00",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the light on the thyme — 1 time(s), most recent Sep 04."
+   },
+   {
+    "fragment_id": "41bfc72a-15ad-492d-ab3a-e6005cfef79e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe thyme — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "a0192a56-ddd1-4c99-979f-f6195af59d22",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the thyme leaves — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "f743f3e5-9e8c-47a3-907f-0c30c34d17e0",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wet thyme — 3 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "f0327a65-1769-4552-98dd-d567cf15cdeb",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "kept my eyes on the thyme — 1 time(s), most recent Oct 12."
+   },
+   {
+    "fragment_id": "37ecb7a8-e699-4623-a24d-6f93827b5f85",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the thyme sprigs — 1 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "d1c35e05-4d6b-4bbf-8376-585c405cdfc3",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the thyme stems — 2 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "48970364-f145-4452-9337-c790bb333ffd",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the recovering thyme — 1 time(s), most recent Oct 10."
+   },
+   {
+    "fragment_id": "c455f594-ead7-4d4f-aa8c-fd41329a2b3a",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the thyme's stems — 1 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "4512269c-14db-4619-9729-9fa2ae92a06a",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "recall_evidence The thyme cuts sharp against the salt ai — 1 time(s), most recent Nov 03."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The thyme cut on September 19th is still green and healthy.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The thyme stems observed on December 21st are longer than those cut on August 12th.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The light on the thyme observed on September 4th is consistent with the natural sunlight it receives.",
+    "slot": "when",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "dc991337-4e1f-4a9d-b060-c4bb411ec0bd",
+     "origin": "action",
+     "text": "observe the cut thyme stem",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d1c35e05-4d6b-4bbf-8376-585c405cdfc3",
+     "origin": "action",
+     "text": "observe the thyme stems",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c455f594-ead7-4d4f-aa8c-fd41329a2b3a",
+     "origin": "action",
+     "text": "observe the thyme's stems",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "9e4ec491-3cba-4ce9-bed0-5fbb02b5de6a",
+     "origin": "action",
+     "text": "observe the cut thyme",
+     "sim": 0.643
+    },
+    {
+     "fragment_id": "dc991337-4e1f-4a9d-b060-c4bb411ec0bd",
+     "origin": "action",
+     "text": "observe the cut thyme stem",
+     "sim": 0.64
+    },
+    {
+     "fragment_id": "4876a055-fad4-4f79-8743-be7901088b00",
+     "origin": "action",
+     "text": "observe the light on the thyme",
+     "sim": 0.609
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim relies on a single observation from earlier today, which may not be representative of the thyme's overall behavior.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 5.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 125,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797789762.8,
+ "tries": 0
+}

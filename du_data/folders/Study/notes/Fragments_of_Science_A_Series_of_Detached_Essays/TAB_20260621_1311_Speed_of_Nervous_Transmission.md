@@ -1,0 +1,5 @@
+# Speed of Nervous Transmission
+
+*A study note by 渡 · 2026-06-21 13:11 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+Helmholtz's experiment determined that nervous transmission occurs at approximately eighty feet per second, which is less than one-thirteenth of the speed of sound in air. This implies a delay between an injury and conscious awareness for creatures like whales due to neural signal travel time alone. Additionally, Helmholtz suggests there's also a brief period required by brain molecules to arrange themselves post-stimulation before reaching full consciousness. For instance, in the case of a forty-foot long whale with an injury at its tail end and considering transmission times from sensor nerves to motor response as well as neural completion for awareness, it would take about one second and ten tenths (10 seconds) overall before the animal reacts. The text also explores hypothetical scenarios where injuries might occur so swiftly that consciousness couldn't intervene by rearranging molecular structures in time to prevent death without pain.

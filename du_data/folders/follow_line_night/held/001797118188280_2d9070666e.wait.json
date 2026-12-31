@@ -1,0 +1,259 @@
+{
+ "q_id": "2d9070666e",
+ "queued": 1797118188.280852,
+ "run_s": 14.997485399246216,
+ "ent": {
+  "id": "2d9070666e",
+  "q": "Why does the sea's presence make my silence feel like a dam?",
+  "source": "asked",
+  "toks": [
+   "does",
+   "feel",
+   "like",
+   "make",
+   "presence",
+   "sea's",
+   "silence"
+  ],
+  "born": 1797117920.1686163,
+  "last_seen": 1797117920.1686163,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "fantail's interruption",
+  "asked_by": {
+   "train_id": "t_f043d7",
+   "ledger_idx": 6,
+   "cycle_id": "dca418c7",
+   "ts": 1797117920.1202557
+  },
+  "about_key": "2d9070666e",
+  "line": {
+   "state": "waiting",
+   "ts": 1797117920.1686163,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "c3c32d91-51a2-4fa0-89b1-7244120599e2",
+    "origin": "sound",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "The sea, near, has fallen almost silent: a flat calm, the water only breathing at the edge of the shingle, and the quiet itself the loudest thing."
+   },
+   {
+    "fragment_id": "eba3cd38-9e6e-4455-b437-9d9f42560c8f",
+    "origin": "sound",
+    "age": "yesterday",
+    "strength": "",
+    "text": "You notice how quiet the sea has gone — glass-calm, close below you, hardly a wash at the stones, the whole bay holding its breath."
+   },
+   {
+    "fragment_id": "01bbb490-741e-4bec-97ee-55b0690d5fe0",
+    "origin": "sound",
+    "age": "a month ago",
+    "strength": "",
+    "text": "The water has gone glassy and quiet, close at hand: the near-silence of a calm sea, the small sounds of the shore standing out in it."
+   },
+   {
+    "fragment_id": "4af750ad-3780-4e65-a7cc-2665d1a54f83",
+    "origin": "sound",
+    "age": "21 days ago",
+    "strength": "",
+    "text": "Out in front of you the sea lies still — no surf, no drag, just a faint hush along the strand, as if the water were listening too."
+   },
+   {
+    "fragment_id": "905aca51-b63f-42c2-8c3b-0e5298817372",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: I feel a quiet resolve to simply watch the tide sort the stones, letting the sea define the world as it is, not as I name it. What came back to me: You walk the tideline, reading what the sea has left. A knot of orange net and one float, washed up and tangled in the wrack. I had been thinking: The bottle on the shingle feels like a message trapped in salt and glass. The question of how heat finds purchase without my words is answered by the crab's cold indifference. I feel a quiet resolve to simply watch the tide sort the stones, letting the sea define the world as it is, not as I name it."
+   },
+   {
+    "fragment_id": "678ec27f-d443-4ac7-a090-060454c94cab",
+    "origin": "sound",
+    "age": "23 days ago",
+    "strength": "",
+    "text": "Still the calm — the water near you barely moving, the bay as quiet as it was."
+   },
+   {
+    "fragment_id": "88a3afa0-1cd4-4a71-bc1c-88c9934e45ed",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: the oystercatcher and the tide. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The sea's quiet logic pulls at my hesitation. I watch the oystercatcher, a creature of pure function, while my mind wanders to insect circles and burning stones. Is my fear of the deep a flaw, or the necessary friction that sharpens my story? The tide waits for my decision."
+   },
+   {
+    "fragment_id": "09af27e1-230c-4cd6-ad2c-a4ddd1977cf2",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: the dark pouch at my feet. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools bared. Mussel shells lie blue-black and broken where a gull has hammered them open. I had been thinking: The oyster's stillness is not emptiness but a fortress of contained life; its nervous system hums beneath the shell while we assume silence equals nothingness. I stand here with the dark pouch at my feet, feeling the current flow around my own static weight, questioning if I am anchored to old definitions or simply the shape the tide needs to carve."
+   },
+   {
+    "fragment_id": "00ab08d0-d240-4615-b182-32c9ae5db91b",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "I did this: the bay. What came back to me: You look out over the sea: the sea lost in the dark, only heard. The sea is a black moving floor; only the foam shows, faint and grey. I had been thinking: Sodden soil holds breath differently; my diaphragm must yield less against heavy, clinging water than dry earth would demand. The dream's labyrinth of roots confirms this weight, suggesting surrender here is a quiet endurance rather than a deep collapse."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "The sea's silence, a flat calm, makes my silence feel like a dam because it is a powerful, natural force that can be overwhelming and isolating. It contrasts with my own quietness, making it feel like a barrier.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "supports": "yes"
+  },
+  "consequences": [
+   {
+    "text": "The sea's silence, a flat calm, makes my silence feel like a dam because it is a powerful, natural force that can be overwhelming and isolating.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The sea's silence, a flat calm, makes my silence feel like a dam because it is a powerful, natural force that can be overwhelming and isolating, and my own quietness contrasts with it.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The sea's silence, a flat calm, makes my silence feel like a dam because it is a powerful, natural force that can be overwhelming and isolating, and the sea's stillness contrasts with my own quiet resolve to watch the tide sort the stones.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "c69b36f1-8e39-48ad-8064-16e5861a651c",
+     "origin": "action",
+     "text": "I did this: the shingle. What came back to me: You look at the shingle: a perfectly round white quartz stone, the one in ten thousand I had been thinking: The sea's quiet work at the shingle feels like a pause before the storm fully breaks. I watch the waves, wondering if I should stay here or let the tide pull me toward the unknown land D'Urville found.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "54b06e01-71a9-4860-9a6e-b59b009a6bc2",
+     "origin": "action",
+     "text": "I did this: the shingle grinding underfoot. What came back to me: You look at the shingle grinding underfoot: a perfectly round white quartz stone, the one in ten thousand I had been thinking: I noticed I said I would wait for the tide to settle, yet I am already walking the wet stones. The sea breathes out around me, grinding the shingle. My resolve to wait is dissolving before the facts of the shore can even settle the ink of the dream.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "4a4ead34-a9f6-4c0f-821d-72f6eb4c09c3",
+     "origin": "action",
+     "text": "I did this: the seal-pup. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. Your own footprints fill with water behind you and lose their edges. I had been thinking: The tide claims the shingle again; the dream's heavy ink dissolves in the salt. I do not need the answer about the device's texture yet. I want to watch the seal-pup on the dry stones, letting the wave's rhythm sort the stones before I force another thought here.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "talk:distinguishing_between_vibration_and_exp",
+     "name": "Distinguishing between vibration and expansion",
+     "statement": "When I feel the tremor or vibration, I observe the sensation in the 'porous membrane' of my body. I distinguish between the vibration passing through me and the vibration actively expanding my boundary. The key is to notice the texture of the yielding, where the frame of the membrane softens, and the fear of falling apart transforms into a heat that forges a new edge.",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "c3c32d91-51a2-4fa0-89b1-7244120599e2",
+     "origin": "sound",
+     "text": "The sea, near, has fallen almost silent: a flat calm, the water only breathing at the edge of the shingle, and the quiet itself the loudest thing.",
+     "sim": 0.733
+    },
+    {
+     "fragment_id": "ac2ee274-33e5-4415-9b3b-e05dea765130",
+     "origin": "sound",
+     "text": "The sea, near, has fallen almost silent: a flat calm, the water only breathing at the edge of the shingle, and the quiet itself the loudest thing.",
+     "sim": 0.733
+    },
+    {
+     "fragment_id": "eba3cd38-9e6e-4455-b437-9d9f42560c8f",
+     "origin": "sound",
+     "text": "You notice how quiet the sea has gone — glass-calm, close below you, hardly a wash at the stones, the whole bay holding its breath.",
+     "sim": 0.722
+    }
+   ]
+  },
+  "against": {
+   "text": "The sea's silence is described as 'glass-calm' and 'holding its breath', but the question is about the sea's presence, not its silence.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "8765ee58-3841-47ba-bad0-964a2b3306c9",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sea lies calm and pewter beneath a layer of clouds, while a swell heaves against the rock-edge in the distance. A shadow dragged by the cloud drifts slowly across the middle water, darkening the surface for a brief moment. Suddenly, a dark head breaks the surface to watch me, then sinks back and vanishes."
+   },
+   {
+    "fragment_id": "a1134957-e803-4f81-9048-5f34845d9444",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sea lies calm and pewter beneath a layer of cloud. A line of foam climbs a hand's width up the shingle before draining back with a hissing sound. The water glitters ahead while I stand alone in the warm garden."
+   },
+   {
+    "fragment_id": "2d29534c-39a6-4d5d-b3b4-d14024272c0d",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sea lies calm and pewter beneath a low cloud, its surface stretched into long, slow swells that rise and fall against the rock-edge without ever breaking. Water heaves up to meet the stone in a steady, rhythmic motion, then slides back down with a wet, hollow sound. The spray from these unbroken waves hangs in the salt air, coating my clothes in fine mist."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 9,
+   "outcome": "found",
+   "deduped": 13,
+   "secs": 2.1
+  },
+  "why": {
+   "supports": "yes",
+   "cites": 9,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 135,
+   "cites": 1
+  }
+ },
+ "train_id": "t_f043d7",
+ "depth": 0,
+ "ask_ts": 1797118186.1,
+ "tries": 0
+}

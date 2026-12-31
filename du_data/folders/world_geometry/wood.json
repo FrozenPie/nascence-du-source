@@ -1,0 +1,192 @@
+{
+ "room": "wood",
+ "outdoor": true,
+ "frame": "SAME compass as study/garden/shore: origin SW · +x east · +y north (downhill, out to sea) · metres · coarse. The little wood on the slope of the path between the garden (up, behind) and the shore (down, ahead).",
+ "size": [
+  24,
+  20,
+  10
+ ],
+ "authored": "2026-07-08 — the wood fleshed out (Travis: sounds, and locations for sounds to come from). Sound sources positioned so the canopy sounds come from ABOVE, the undergrowth from BESIDE, the sea from BELOW.",
+ "features": {
+  "the_path": {
+   "pos": [
+    10.0,
+    10.0,
+    0.0
+   ],
+   "note": "the track worn down through the wood — the garden gate up behind, the shore below ahead; leaf-mould and root underfoot"
+  },
+  "canopy": {
+   "pos": [
+    10.0,
+    10.0,
+    8.0
+   ],
+   "note": "the leafy roof overhead, moving in any wind — where the wood pigeons coo and clatter, the small birds work, the rain drips from long after it has stopped"
+  },
+  "undergrowth": {
+   "pos": [
+    6.0,
+    8.0,
+    0.6
+   ],
+   "note": "bracken and bramble thick between the trunks beside the path — the wren's country, where things rustle in the leaf-litter"
+  },
+  "leaf_floor": {
+   "pos": [
+    10.0,
+    10.0,
+    0.0
+   ],
+   "note": "deep soft leaf-mould and moss underfoot, dark and springy, fallen wood lying everywhere through it"
+  },
+  "the_old_oak": {
+   "pos": [
+    5.0,
+    13.0,
+    0.0
+   ],
+   "note": "the great old oak, ivy thick as an arm climbing it — the wood's one clear landmark"
+  },
+  "deadfall": {
+   "pos": [
+    15.0,
+    7.0,
+    0.0
+   ],
+   "note": "the tangle of fallen branches and deadfall off the path — the firewood, there for the gathering"
+  },
+  "sea_gap": {
+   "pos": [
+    13.0,
+    18.0,
+    1.0
+   ],
+   "note": "the gap in the trees downhill, ahead, where the grey sea shows between the trunks and its wash comes up muffled and softened"
+  },
+  "clearing": {
+   "pos": [
+    18.0,
+    12.0,
+    0.0
+   ],
+   "note": "a small clearing where a tree came down — more light falls here, and foxgloves and bramble have taken the open ground"
+  },
+  "the_spring": {
+   "pos": [
+    4.0,
+    14.0,
+    0.0
+   ],
+   "note": "a pipe in the bank where the spring comes out — always running, cold enough to ache (2026-08-22, the household loops)"
+  }
+ },
+ "sightlines": {
+  "shore_below": {
+   "beyond": "sea_gap",
+   "note": "downhill through the trunks, ahead — the grey sea, the shingle, the way on down to the shore"
+  },
+  "garden_above": {
+   "beyond": "the_path",
+   "note": "back up the track, behind — the garden gate, the cottage, home"
+  }
+ },
+ "cat_spots": {
+  "wood": "undergrowth"
+ },
+ "spot_phrases": {
+  "undergrowth": "in the undergrowth",
+  "deadfall": "by the fallen wood",
+  "the_old_oak": "under the old oak",
+  "sea_gap": "at the gap down to the sea",
+  "clearing": "in the little clearing"
+ },
+ "sound_sources": {
+  "wood_pigeon": "canopy",
+  "small_birds": "canopy",
+  "wind_in_trees": "canopy",
+  "branches_creak": "canopy",
+  "canopy_drip": "canopy",
+  "rain_on_roof": "canopy",
+  "morepork_call": "canopy",
+  "wren_scold": "undergrowth",
+  "leaf_rustle": "undergrowth",
+  "waves_on_shingle": "sea_gap"
+ },
+ "anchors": [
+  [
+   "the_old_oak",
+   "the old ivy-hung oak"
+  ],
+  [
+   "deadfall",
+   "the fallen wood"
+  ],
+  [
+   "sea_gap",
+   "the gap down to the sea"
+  ]
+ ],
+ "default_standpoint": "on_the_path",
+ "standpoints": {
+  "on_the_path": {
+   "pos": [
+    10.0,
+    10.0,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "on the track down through the wood — the garden above and behind, the shore below ahead, the canopy closing overhead"
+  },
+  "by_the_oak": {
+   "pos": [
+    6.0,
+    13.0,
+    0.0
+   ],
+   "facing_deg": 45,
+   "note": "beside the great ivy-hung oak, the wood's one landmark, the undergrowth thick to the left"
+  },
+  "gathering": {
+   "pos": [
+    14.0,
+    8.0,
+    0.0
+   ],
+   "facing_deg": 90,
+   "note": "in among the deadfall off the path, gathering fallen wood, the canopy well overhead"
+  },
+  "at_the_gap": {
+   "pos": [
+    13.0,
+    17.0,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "at the downhill gap, the sea showing grey through the trunks below, its wash coming up muffled"
+  },
+  "at_the_spring": {
+   "pos": [
+    4.5,
+    14.0,
+    0.0
+   ],
+   "facing_deg": 270,
+   "note": "at the spring in the bank (2026-08-22)"
+  }
+ },
+ "act_standpoints": {
+  "note": "P1 — which acts imply which standpoint",
+  "gather_wood": "gathering",
+  "look_wood": "on_the_path",
+  "move_wood_to_shore": "at_the_gap",
+  "move_wood_to_garden": "on_the_path",
+  "move_up": "on_the_path",
+  "fill_pail": "at_the_spring",
+  "saw": "gathering",
+  "tinder": "gathering",
+  "acorns": "by_the_oak",
+  "glowworms": "at_the_spring"
+ }
+}

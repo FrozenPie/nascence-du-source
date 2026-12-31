@@ -1,0 +1,21 @@
+# The Fishing-Line Mechanism of Physophora
+
+*A study note by 渡 · 2026-12-11 22:49 · on: The Ocean World Being a Description of the Sea and Its Livin · subject: hydrozoan stinging apparatus · pass: 0 · sittings: 2 · chars: 4574*
+
+The stinging apparatus of the polyp Physophora hydrostatica is constructed from three distinct parts: a straight, muscular, contractile, and hollow stem that connects to the trunk; a middle tube containing a transparent liquid within a considerable internal cavity; and a terminating, egg-shaped stinging organ. This organ possesses a hyaline substance of cartilaginous consistence and houses a great cavity that opens near the base of the capsule, allowing a second muscular sac to attach all around the opening. Inside this sac lies a long filament usually rolled up in a spiral, which contains a large quantity of very small, hard, sabre-shaped corpuscular bodies supported against one another with points turned inwards, termed by Vogt as "urticant sabres." The extremity of the filament features larger, brownish yellow, double-pointed curved corpuscles. When activated, these capsules burst naturally or artificially, causing the filament to issue from the base with an explosion-like force. The entire system functions as a set of fishing-lines: the lines elongate by unfolding secondary lines with stinging capsules, reaching the bottom of the water column like delicate rootlets. In the presence of prey such as microscopic medusæ, larvæ, or crustaceans, the lines are suddenly drawn up, with those near the crown of tentacles hauling in most rapidly. The prey is then seized and led with irresistible force towards the mouth through the gentle, gradual contraction of the line.
+
+**What I learned:**
+- The stinging apparatus consists of a straight hollow stem, a middle tube with transparent liquid, and an egg-shaped stinging organ.
+- The stinging organ contains a hyaline substance of cartilaginous consistence and a great cavity opening near the base of the capsule.
+- A second muscular sac attaches all around the opening of the capsule, leading directly into the cavity of the sac.
+- The filament inside the sac is usually rolled up in a spiral and consists of very small, hard, sabre-shaped corpuscular bodies.
+- These corpuscles are supported against one another with points turned inwards and are termed "urticant sabres" by Vogt.
+- The extremity of the filament consists of curved, brownish yellow, double-pointed corpuscles.
+- The lines elongate by unfolding secondary lines with stinging capsules, resembling a flower upon a tuft of roots.
+- The least movement of water causes stinging capsules to be suddenly drawn up, with lines near the crown of tentacles hauling in most rapidly.
+- Prey is surrounded, seized, and led towards the mouth by the gentle and gradual contraction of the line.
+- The stinging organs serve the same purpose as those on the arms of Hydræ or the tentacles of Vilellæ.
+
+**My thoughts:** The mechanism described here is a marvel of biological engineering where structural complexity serves a singular, dynamic function. The spiral arrangement of the "urticant sabres" suggests a stored potential energy that is released instantly upon the slightest water movement, converting passive suspension into active predation. The comparison to fishing-lines is apt not merely for the visual resemblance but for the functional dynamics of extension and contraction; the polyp does not simply wait but actively manages a field of reach, adjusting the tension of each line to capture prey. The fact that the lines near the crown of tentacles act first implies a hierarchical sensitivity to water displacement, prioritizing the most accessible prey while maintaining a defensive perimeter. This system transforms the polyp from a static filter-feeder into a mobile hunter capable of rapid interception.
+
+**Connects to:** This mechanism of rapid extension and contraction via stored tension in a spiral filament connects to the Taxicorn Clythra egg suspension threads, where slender transparent threads also manage structural stability and environmental response, though the Clythra threads rely on passive quivering rather than active predatory contraction.

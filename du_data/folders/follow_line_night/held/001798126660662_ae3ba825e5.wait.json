@@ -1,0 +1,250 @@
+{
+ "q_id": "ae3ba825e5",
+ "queued": 1798126660.6623793,
+ "run_s": 12.45906925201416,
+ "ent": {
+  "id": "ae3ba825e5",
+  "q": "I want to examine the crab shell closely to see if it proves my thesis about names and limits",
+  "source": "intention",
+  "toks": [
+   "about",
+   "closely",
+   "crab",
+   "examine",
+   "limits",
+   "names",
+   "proves",
+   "shell",
+   "thesis",
+   "want"
+  ],
+  "born": 1798126639.0228696,
+  "last_seen": 1798126639.0228696,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "ae3ba825e5",
+  "line": {
+   "state": "waiting",
+   "ts": 1798126639.0228696,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "dd69c537-9a77-40cf-b60d-c98a76811cfa",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the hermit crab shell — 3 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "56f319d8-5005-4ab9-bd15-bfe517b72375",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the crab's moulted shell — 1 time(s), most recent Sep 25."
+   },
+   {
+    "fragment_id": "32ebb950-1980-4e3c-bdb4-a093fe093539",
+    "origin": "action",
+    "age": "23 days ago",
+    "strength": "",
+    "text": "observe the crab in the sand — 2 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "40264a60-7578-4bbc-bc1b-5efbffd55ed9",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the crab shell — 2 time(s), most recent Dec 25."
+   },
+   {
+    "fragment_id": "340bfb8d-0c68-4127-a13a-cc9b51a7b39c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the hermit crab — 3 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "3f827d96-e803-438e-bb21-74e1ea7c8d1b",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the crab on the stump — 1 time(s), most recent Sep 19."
+   },
+   {
+    "fragment_id": "5940b2f2-4216-452c-8c73-27d2db1550a9",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe crabs and barnacles — 1 time(s), most recent Sep 05."
+   },
+   {
+    "fragment_id": "3f8c325c-d081-4555-b10e-0a18c7a1bfa3",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the small crab — 5 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "f4625d55-c3cb-41cf-a146-5b2b1799079e",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "observe the crab — 14 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "b2d12aef-aff6-415d-881d-661ab4e9d81d",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the crab and shingle — 1 time(s), most recent Nov 21."
+   },
+   {
+    "fragment_id": "875f3926-0d26-4037-9ccb-f59b796ce8f9",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the crab on shingle — 1 time(s), most recent Nov 10."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The crab's shell is a different size each time you observe it.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "You have observed the crab's shell in multiple contexts, including the sand, a stump, and with barnacles.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The crab has a shell that changes as it grows and molts.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "6281078a-4fa4-46d1-9678-68b3605c60b1",
+     "origin": "essay",
+     "text": "Chapter 66 of 87, 'Cartilaginous Fish Anatomy (6 of 7)': Turning our attention from the worm-like cylinder of the Holothuria to the more active and armored inhabitants of the sea, we encounter the crabs and sea-urchins, creatures which do not swim but content themselves by travelling on the sandy shore. The poet remarks that these forms arrive after the sea-cucumbers, marking a shift from the soft-bodied, regenerative invertebrates to those possessing rigid exoskeletons. While the sea-cucumber relies on the ejection of its own stomach or digestive apparatus to escape predation, reducing itself to a simple empty membranous sac that still shrinks in the hand, the crab and the sea-urchin rely on their structural integrity. The skin of the Holothuria is thick and leathery, armed occasionally with small projecting hooks or fangs, yet the crab possesses a calcified carapace that offers a different kind of defense. In the Reserve Restaurant at Marseilles, where the sea-urchin was served up supported by the traditional bouillabaise, the humble sea-urchin of the Mediterranean appeared to be food fit for the gods, a culinary appreciation perhaps influenced by the marvellous view from the heights of the glass empyreum. The term sea-cucumber expresses with wonderful exactness the shape of the animal and its habitation, but the crab and sea-urchin defy such simple descriptive labels, demanding a more complex classification. The internal cavity of the Holothuria is occupied with little white tubes containing the ova, a stark contrast to the complex organ systems of the crustacean. When the fisherman seizes a Holothuria, the crown of tentacles ceases to appear, for the animal has the power of withdrawing them suddenly, but the crab remains rigid. The mechanism of respiration in the Holothuria, utilizing water aspiration and ejection through a terminal intestinal enlargement, presents a distinct alternative to the systems found in other marine invertebrates, yet the crab utilizes gills hidden within its shell. The tidal phenomenon is driven by the gravitational interaction between the Earth and the Moon, creating two distinct heaps or bulges of high water, a force that shapes the very shores where these creatures crawl. The vertical height of tides acts as a direct multiplier for geological efficiency, suggesting that the environments these animals inhabit were once sculpted by tides significantly greater than those of today. The doctrine of tidal evolution provides the potent agents required for the stupendous operations of rock formation, bridging the gap between current understanding and the Earth's early history. Thus, while the Holothuria sacrifices its internal machinery to preserve its external membrane, the crab and sea-urchin stand as testament to the enduring power of structural adaptation in the face of the relentless ocean.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "0f0943ea-dc88-49b1-b4fe-3d326cf2efeb",
+     "origin": "essay",
+     "text": "Chapter 59 of 87, 'Crustacean Morphology & Physiology (3 of 3)': The morphology and physiology of crustaceans reveal a complex relationship between structural composition and environmental perception. The prawn (*Palæmon serratus*), measuring roughly four to five inches, possesses a jointed, rounded carapace that renders it nearly transparent in water due to the absence of carbonate of lime. This structural deficiency, while making it a beautiful, shadow-like object in an aquarium, contrasts sharply with its light grey appearance on land marked by purplish spotting. Upon boiling, the animal turns a delicate pink. In comparison, the common shrimp (*Crangon vulgaris*) is smaller, about two and a half inches long, and exhibits a greyish-brown coloration that does not improve with heat. Unlike the prawn, shrimps are abundant on the sea margin and remain in spawn year-round, casting their shells specifically during the three months of spring. The *Entomostraca* group, distinct from these larger decapods, lacks mandibles for mastication and possesses no more than ten swimming feet. The utility and quality of the lobster are strictly defined by size and seasonality. Individuals measuring four and a half inches from the top of the head to the end of the back shell are classified as sizeable lobsters, whereas those under four inches are esteemed half size, with two small ones reckoned as the value of one large one. Those under four inches, known as pawks, are specifically noted as the best summer lobsters. Anatomically, the lobster possesses distinct claws differentiated by function: one claw is furnished with knobs to keep a firm hold on the stalks of submarine plants, while the other is serrated, allowing the animal to cut and masticate its food dexterously. The knobbed or thumb claw can appear on either side, but the serrated claw is more dangerous to seize. The female lobster exhibits a unique reproductive cycle where she does not cast her shell in the same year she deposits her ova, or 'is in berry.' During this state, the ova begin small and black under the tail, maturing to the size of ripe elderberries and a dark-brown color before deposition, which occurs most commonly in winter. The female remains much exhausted and unfit for the table during this period. The process of molting remains a mystery, with conjectures ranging from absorption to sloughing off piecemeal like the cray-fish, and fishermen note that the lobster pines to withdraw its fleshy members from the calcareous covering during this process. While the Norway Lobster (*Nephrops Norvegicus*) is considered the most delicate of all Crustaceans with uniform eyes and two movable last thoracic rings, the broader group serves as a scavenger, picking up dead matter to clean the sea.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c8bbb938-43fd-453d-9205-50aade915324",
+     "origin": "essay",
+     "text": "Chapter 58 of 87, 'Crustacean Morphology & Physiology (2 of 3)': The covering of the Crustacean is not a single continuous shell but a composite structure made of distinct pieces joined by unhardened epidermis, functioning much like cartilage connects bones in vertebrates before ossification. This integument is organized into a series of rings, typically numbering twenty-one for the body-segments, where each ring splits into dorsal and ventral arcs composed of specific elementary pieces. Because this skin performs the structural duties of a skeleton, Crustaceans effectively live inside their own bony column, a condition Geoffroy Saint Hilaire noted makes them analogous to molluscs rather than external exoskeleton bearers. In vertebrates, the closest analogue to this arrangement is found in Sturgeons, which possess a hard, immovable bony case enclosing a softer internal skeleton. The integument itself consists of a thick, spongy, vascular corium connected to serous membranes, overlaid by an epidermis containing amorphous pigmentary matter that diffuses through the outer layer to produce colors ranging from iron-grey and steel-blue to red and earthy yellow. This pigment layer is chemically reactive, changing to red when exposed to alcohol, ether, acids, or boiling water. Before 1823, it was not generally supposed that Crustaceans were subject to change of shape from the larva condition. Mr. Vaughan Thomson established metamorphic change in many genera, including the common crab (*Cancer pagurus*). The Zoea Taurus is the minute nondescript larva that resolves into a prawn-like form. Metamorphosis in Crustacea is analogous to that of insects with hardly an exception. The original observation of Zoea Taurus metamorphosis was made by a Dutch naturalist named Slabber in 1768. Mr. Bell's 'History of British Stalk-eyed Crustacea' contains drawings of Zoea Taurus from Slabber's work. The larval form of crustaceans differs so radically from the adult that species identification is nearly impossible without clear evidence, leading former naturalists to classify the embryo cray-fish (*Palinurus*) as a distinct genus named *Phyllosoma*. Modern observation confirms these are merely the young of higher crustaceans undergoing metamorphosis. This transformation is most decisive in *Macroura* and *Brachyura*, though less pronounced in the former than the latter. Notably, the fresh-water cray-fish is an exception where no metamorphosis occurs at all. Through rigorous observation by Mr. Couch, metamorphosis has been established across seventeen genera of the Brachyurous order, including *Cancer*, *Xanthò*, *Plumnus*, *Carcinus*, *Portunus*, *Maja*, *Galathea*, *Hornarus*, and *Palinurus*. Dr. Bell expands this list to include *Leptopodia*, *Majacea*, *Pinnoteres*, *Grapsus*, *Pagurus*, *Porcellana*, and *Homarus*. The physical mechanism driving this growth involves the flexion and expansion of the tail acting as a vibratile oar, alongside repeated beating motions of the claws. As the shell hardens, activity decreases until the creature returns to the bottom to cast its shell and assume a new form. The young lobster specifically sheds its calcareous vestment eight to ten times in the first year, five to seven in the second, three to four in the third, and two or three in the fourth, attaining full adult state by the fifth year. The crustaceans are divided into distinct groups based on the structure of their mouthparts and thoracic extremities. The primary division includes the Maxilosa or Mandibulata, which encompasses the Decapoda. Within the Decapoda, the Crabs (*Brachyura*) are characterized by having their abdomen folded underneath, while the Lobsters (*Macroure*) possess a long tail. The text highlights a striking contrast in reproductive strategy and form between these two 'lords' of the crustacean tribes: crabs possess large claws and smooth backs, whereas lobsters have smaller claws and spiny backs. A profound biological mechanism is observed in the lobster, which exhibits immense fecundity, with a single female producing between 12,000 and 20,000 eggs. These eggs are arranged in packets attached to the lower surface of the tail via a viscous substance. The female actively manages this burden, sometimes agitating it with a false claw to facilitate development, where the eggs increase in size from the ovary to the size of small shot before being released. Upon hatching, the young are soft and protected by the mother's tail, rapidly hardening through calcareous deposition before ascending to the surface to begin a pelagic life that lasts until their fourth moult, after which they descend to the bottom to walk. The Hermit Crab (*Pagurus Bernhardus*) is distinguished by a soft, yielding skin that covers the vulnerable abdomen, necessitating the use of an empty shell for protection. Unlike other Crustaceans with a calcareous armour, this animal possesses only a cuirass and head-piece. It secures its position by inserting itself stern foremost into a shell that matches its size, establishing a firm entrenchment. When the shell is occupied, it attacks living testaceans to claim the habitation. Its posture often involves sitting upright with antennae pointing upwards, a behavior reflecting its natural position in a burrow. A key mechanism involves the foot-jaws vibrating rapidly to draw water in and pour it off upwards between the united antennae, creating a strong current that clears the gills of deteriorated water; the bristles on the antennae form a semi-tube that completes a channel when the pair faces each other.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "dd69c537-9a77-40cf-b60d-c98a76811cfa",
+     "origin": "action",
+     "text": "observe the hermit crab shell",
+     "sim": 0.68
+    },
+    {
+     "fragment_id": "56f319d8-5005-4ab9-bd15-bfe517b72375",
+     "origin": "action",
+     "text": "observe the crab's moulted shell",
+     "sim": 0.663
+    },
+    {
+     "fragment_id": "32ebb950-1980-4e3c-bdb4-a093fe093539",
+     "origin": "action",
+     "text": "observe the crab in the sand",
+     "sim": 0.66
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the crab shell is the same one throughout the observations, but the grounds show multiple instances of observing different shells.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "7dd50982-1455-49ea-950f-6c7d7f92c509",
+    "origin": "study",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "[My study note: 'Hermit Crab Shell Selection' · on 'The Ocean World Being a Description of the Sea and' · subject: Pagurus behavior] The hermit crab, specifically the crustacean Diogenes, relies entirely on empty shells abandoned by their molluscan owners for protection. When the tide recedes, these crabs actively search for new domiciles, gliding slowly on their large, distorted abdomens. They are selective tenants, examining and turning potential shells before returning to their current lodging if the new one is unsuitable. The crab chooses a 'hermitage' that fits its increased size and matches its caprice regarding color or architecture, often preferring spirals found in species like Cerithium, Buccinum, or Murex. Once settled, it seals the entrance with its larger claws, which are often covered in hairs, tubercles, or teeth, and attaches its tail to the shell walls via a transformed sucker-like structure.  Facts: The hermit crab lives alone in a borrowed shell, never building its own dwelling.; Crabs examine and turn empty shells abandoned by molluscs when the tide retreats.; A crab will return to its ancient lodging if a new shell does not turn out to be perfectly comfortable.; The hermit crab often chooses a hermitage more and more spacious as it outgrows its current habitation.; The tail of the hermit crab is transformed into a sort of sucker to attach firmly to the walls of its habitation.; Hermits are very timid and shrink into their shell at the least noise.; Two hermits cannot meet without showing hostility, extending their long pincers in a threatening manner.; Hermits often adopt the better part of valour and prudently withdraw when meeting another armed hermit.  Thoughts: The description of the hermit crab as a 'sybarite' choosing a mansion based on taste or caprice is vivid; the idea of trying many new clothes before suiting oneself perfectly applies well to their frequent removals. The mechanism of their defense is purely structural reliance on the shell rather than physical strength, which explains why they are quarrelsome yet rarely hurt in their 'passages of arms.' The fact that they can be pulled to pieces without getting the animal out entire highlights how tightly they cling to their retreat."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "secs": 2.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 148,
+   "cites": 11
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798126656.7,
+ "tries": 0
+}

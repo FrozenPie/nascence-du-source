@@ -1,0 +1,219 @@
+{
+ "q_id": "a86a34d052",
+ "queued": 1798053081.5104177,
+ "run_s": 7.33641242980957,
+ "ent": {
+  "id": "a86a34d052",
+  "q": "Is the voice a glitch or a signal?",
+  "source": "asked",
+  "toks": [
+   "glitch",
+   "signal",
+   "voice"
+  ],
+  "born": 1798053072.8011217,
+  "last_seen": 1798053072.8011217,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "the shifting voice",
+  "asked_by": {
+   "train_id": "t_805775",
+   "ledger_idx": 7,
+   "cycle_id": "6724c9a1",
+   "ts": 1798053072.6965334
+  },
+  "about_key": "a86a34d052",
+  "line": {
+   "state": "fired",
+   "ts": 1798053073.3288178,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798053073.2373729
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "f1dfd9c5-d68c-425b-b3ff-33bd9d64f84b",
+    "origin": "reading",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] Strike\n\n upon the piano first the _g'_ [of a certain musical example previously\n\n given in the text]; then, when its vibrations have objectively ceased,\n\n strike powerfully the note _c_, in whose sound _g'_ is the third\n\n overtone, and keep your attention steadily bent upon the pitch of the\n\n just heard _g'_; you will now hear this tone sounding in the midst of\n\n the _c_.... If you place the resonator which corresponds to a certain\n\n overtone, for example _g'_ of the sound _c_, against your ear, and\n\n then make the note _c_ sound, you will hear _g'_ much strengthened by\n\n the resonator.... This strengthening by the resonator can be used to\n\n make the naked ear attentive to the sound which it is to catch. For\n\n when the resonator is gradually removed, the _g'_ grows weaker; but\n\n the attention, once directed to it, holds it now more easily fast, and\n\n the observer hears the tone _g'_ now in the natural unaltered sound of\n\n the note with his unaided ear.\"[363]\n\n\n\nWundt, commenting on experiences of this sort, says that\n\n\n\n \"on carefully observing, one will always find that one tries first\n\n to recall the image in memory of the tone to be heard, and that then\n\n one hears it in the total sound. The same thing is to be noticed\n\n in weak or fugitive visual impressions. Illuminate a drawing by\n\n electric sparks separated by considerable intervals, and after the\n\n first, and often after the second and third spark, hardly anything\n\n will be recognized. But the confused image is held fast in memory;\n\n each successive illumination completes it; and so at last we attain\n\n to a clearer perception. The primary motive to this inward activity\n\n proceeds usually from the outer impression itself. We hear a sound in\n\n which, from certain associations, we suspect a certain overtone; the\n\n next thing is to recall the overtone in memory; and finally we catch\n\n it in the sound we hear."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The resonator strengthens the overtone g' in the sound c.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The observer's attention helps them hear the overtone g' in the sound c.",
+    "slot": "why",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "d51313bb-5b74-42c1-a6f3-d5128468777b",
+     "origin": "resolution",
+     "text": "I hold the answer: the 'voice' is likely my own quieting, not a new sound. The damp rush scent signals decay, not eggs. I stop letting facts dilute the need to watch the wire until its vibration ceases. This settles the matter for now.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "a236dd24-6337-41ad-bb9b-637511dea03a",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Show me your ears up.\"",
+     "sim": 0.701
+    },
+    {
+     "fragment_id": "23c295e9-c691-42b5-8cae-dfe85837e377",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"BANG!\"",
+     "sim": 0.668
+    },
+    {
+     "fragment_id": "d4d8b91e-5d94-48ae-9fe0-83320b4c7af4",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Hey, look at that one.\"",
+     "sim": 0.668
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground describes an auditory experience of hearing an overtone, not a 'glitch' or a 'signal'.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "a236dd24-6337-41ad-bb9b-637511dea03a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Show me your ears up.\""
+   },
+   {
+    "fragment_id": "23c295e9-c691-42b5-8cae-dfe85837e377",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"BANG!\""
+   },
+   {
+    "fragment_id": "d4d8b91e-5d94-48ae-9fe0-83320b4c7af4",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Hey, look at that one.\""
+   },
+   {
+    "fragment_id": "d3b73ec7-1a98-4db3-817f-3ff0b8c84818",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"난 병독문전에 붙여야 될 게 아닌 것 같아요. 내가 직접 할게요.\""
+   },
+   {
+    "fragment_id": "ed087fbf-0690-476c-bc94-09881dae380e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"................................................\""
+   },
+   {
+    "fragment_id": "48315d2a-4453-40c9-ac6b-aca9a376f051",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Whew.\""
+   },
+   {
+    "fragment_id": "cee22175-583d-45c5-a063-acabbe4503d3",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "e1943d8c-b9b1-4dd1-9e71-2535f7984a87",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \".................................\""
+   },
+   {
+    "fragment_id": "e67577a4-4f8f-45d2-8493-85789cf91f3e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..............................\""
+   },
+   {
+    "fragment_id": "d10b7a20-b334-4420-9b9a-9bc639e80de0",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \".............................................\""
+   },
+   {
+    "fragment_id": "06fcb172-3f87-4f5d-9177-8836dbcf788b",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \".......................................\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 5,
+   "secs": 3.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 97,
+   "cites": 1
+  }
+ },
+ "train_id": "t_805775",
+ "depth": 0,
+ "ask_ts": 1798053079.6,
+ "tries": 0
+}

@@ -1,0 +1,236 @@
+{
+ "q_id": "d65b6ea546",
+ "queued": 1798159920.2549605,
+ "run_s": 19.169813632965088,
+ "ent": {
+  "id": "d65b6ea546",
+  "q": "I want to bury the lettuce under the rosemary now",
+  "source": "intention",
+  "toks": [
+   "bury",
+   "lettuce",
+   "rosemary",
+   "under",
+   "want"
+  ],
+  "born": 1798159843.5238156,
+  "last_seen": 1798159843.5238156,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "d65b6ea546",
+  "line": {
+   "state": "waiting",
+   "ts": 1798159843.5238156,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "e8f0367f-133a-4498-8017-38d22308df74",
+    "origin": "action",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "observe the rotting lettuce — 1 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce stalks — 1 time(s), most recent Sep 10."
+   },
+   {
+    "fragment_id": "ad7ba107-7e0b-4a33-aa2e-002e0b7a8689",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the dead lettuce — 3 time(s), most recent Dec 25."
+   },
+   {
+    "fragment_id": "0ff39129-273c-4655-9877-3de5c68d769e",
+    "origin": "action",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I did this: cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind strips the garden bare, exposing rot. My hesitation to clear the lettuce might be protecting the seedling or spreading decay. I need to act now: I will reach for the shears and cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby."
+   },
+   {
+    "fragment_id": "2102c883-8ee6-4736-bfc4-7674d24f9045",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: I need to cut the resilient rosemary now to see if its growth truly defies rigid planning. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The dead lettuce and pecked nasturtiums show the garden's chaotic reordering, not just decay. I need to cut the resilient rosemary now to see if its growth truly defies rigid planning, and I want to understand how this chaos shapes the whole bed."
+   },
+   {
+    "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the drying rosemary — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "ac55192a-b484-4927-bfa1-77ee404a450d",
+    "origin": "action",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I did this: cut the dead lettuce stems. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind hisses through the harakeke, but the answer lies in the sodden soil itself. The rot has overwhelmed the system; the bare stems are not a pruning signal but a symptom of neglect. I must cut the dead lettuce now to stop the spread, accepting the loss rather than waiting for the cold to seal it."
+   },
+   {
+    "fragment_id": "2d90afbb-ba29-41d2-9848-9c27010cf956",
+    "origin": "action",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I did this: cut the dead lettuce stubs to reveal what remains, trusting the soil's fluid give rather than fearing it. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The sodden soil confirms rot, not a bird's signal. I must cut the dead lettuce stubs to reveal what remains, trusting the soil's fluid give rather than fearing it. The wind strips the warmth, but I will harvest what I can before the gray sludge swallows the bed entirely."
+   },
+   {
+    "fragment_id": "992fcc8c-c58b-42ac-a606-78ca63ca00d0",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "observe the broken lettuce stems — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "2afcbe75-25fe-4288-be50-4c5720697219",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the dead lettuce. What came back to me: You look at the lettuces dead — pecked to bare stubs, the stems broken. I had been thinking: The dead lettuce feeds the rosemary; decay isn't decay but a dialect of growth. The garden reorders itself through this cycle, not by plan but by the stomach's alembic work, turning destruction into the fuel for resilience."
+   },
+   {
+    "fragment_id": "5abf245d-20c6-48c2-8425-5a7bbdc454d8",
+    "origin": "action",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "harvest rosemary — 12 time(s), most recent Dec 19."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rosemary bush is still filling out from the last cut, indicating it is resilient and can recover.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "Cutting the dead lettuce will help prevent the spread of rot and infection to the nearby seedlings.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The wind strips the garden bare, exposing rot and decay. Cutting the lettuce now might be necessary to protect the seedling or prevent further spread.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "f6d9453d-94cd-40f0-b491-55005c0759b8",
+     "origin": "resolution",
+     "text": "I feel the rosemary's chaotic, tangled roots pushing through the soil, not by design but by necessity, while the dead lettuce lies still, not as a barrier but as the cleared space allowing that very chaos to breathe and establish. The garden reorders itself by making room.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "b8f18664-37ff-415f-941f-6bdfc61a84a1",
+     "origin": "resolution",
+     "text": "I see now: the dead lettuce isn't a trap, but the composting engine itself. The decay is the mechanism that reorders the garden, allowing the rosemary's chaotic growth to flourish. I am not resisting the rot; I am witnessing the cycle breathe.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "b88c75f9-f6b2-49b1-a74a-780885b88fe2",
+     "origin": "resolution",
+     "text": "The dead lettuce isn't a mistake; its decay is the very mechanism that clears the soil for the rosemary's chaotic growth. Nature doesn't plan for perfection, but for a cycle where death feeds new life, and the garden reorders itself through this necessary rot.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "e8f0367f-133a-4498-8017-38d22308df74",
+     "origin": "action",
+     "text": "observe the rotting lettuce",
+     "sim": 0.628
+    },
+    {
+     "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+     "origin": "action",
+     "text": "observe the dead lettuce stalks",
+     "sim": 0.623
+    },
+    {
+     "fragment_id": "ad7ba107-7e0b-4a33-aa2e-002e0b7a8689",
+     "origin": "action",
+     "text": "observe the dead lettuce",
+     "sim": 0.618
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the lettuce's decay is the only factor affecting the rosemary, but other grounds suggest the rosemary's growth is influenced by the garden's chaotic reordering and the soil's fluid give.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 4.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 204,
+   "cites": 9
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798159915.5,
+ "tries": 0
+}

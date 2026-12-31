@@ -1,0 +1,236 @@
+{
+ "q_id": "921c000d33",
+ "queued": 1798655842.7232604,
+ "run_s": 54.33746075630188,
+ "ent": {
+  "id": "921c000d33",
+  "q": "I want to watch a wave break to see if I move with it or against it",
+  "source": "intention",
+  "toks": [
+   "against",
+   "break",
+   "move",
+   "want",
+   "watch",
+   "wave",
+   "with"
+  ],
+  "born": 1798655234.240059,
+  "last_seen": 1798655234.240059,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "921c000d33",
+  "line": {
+   "state": "waiting",
+   "ts": 1798655234.240059,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "64fb266d-c6e1-4b2d-aeff-0071510717a3",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wave break — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "c3a6b0f6-46e1-43ea-8ff6-6107d15b342a",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the moment before the wave breaks — 1 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "74e08cbb-7aa8-445e-9d6d-630eb3f3cf62",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the breaking waves — 15 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "364ffe79-c275-4288-8309-2fd959f4574c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the crashing wave — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "0fcc295d-c8ad-4ded-a3da-db88e30a4d5c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wave breaking — 3 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "149300c4-7875-4d0d-8345-170944b6b958",
+    "origin": "action",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "observe the wave crashing — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "88f93504-e669-49ac-8378-bc3bb08d2ad6",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wave breaking at my feet — 2 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "6082a477-3020-4232-b714-f13ae3a44ff0",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the white, breaking wave — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "b0eafeae-3445-44f1-9d2b-bed2df9047e9",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the breaking wave — 10 time(s), most recent Dec 31."
+   },
+   {
+    "fragment_id": "6c84109b-8d0a-4a65-99af-e49c32fcd0bc",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the crashing waves — 5 time(s), most recent Sep 28."
+   },
+   {
+    "fragment_id": "befe4d83-743a-431d-9921-adc2322f55d2",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea's breaking waves — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "7906caa6-f4da-4891-a4be-0779c1fc33af",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the crashing surf — 1 time(s), most recent Sep 25."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have observed the moment before the wave breaks, but not the wave itself breaking.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have observed the wave breaking at your feet, but not the wave breaking in general.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have observed the white, breaking wave, but not the wave breaking at your feet.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "149300c4-7875-4d0d-8345-170944b6b958",
+     "origin": "action",
+     "text": "observe the wave crashing",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3d468eb0-db0e-48e2-b25b-99a54e642453",
+     "origin": "action",
+     "text": "observe the tide and the crab",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3bf965b0-fb5e-40a1-8645-5aba5ae892b9",
+     "origin": "action",
+     "text": "observe the wrack and tide",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "64fb266d-c6e1-4b2d-aeff-0071510717a3",
+     "origin": "action",
+     "text": "observe the wave break",
+     "sim": 0.687
+    },
+    {
+     "fragment_id": "c3a6b0f6-46e1-43ea-8ff6-6107d15b342a",
+     "origin": "action",
+     "text": "observe the moment before the wave breaks",
+     "sim": 0.655
+    },
+    {
+     "fragment_id": "74e08cbb-7aa8-445e-9d6d-630eb3f3cf62",
+     "origin": "action",
+     "text": "observe the breaking waves",
+     "sim": 0.649
+    }
+   ]
+  },
+  "against": {
+   "text": "You have observed the breaking wave multiple times, but there is no indication of whether you move with it or against it.",
+   "cites": [
+    9
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 4.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 121,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798655819.1,
+ "tries": 0
+}

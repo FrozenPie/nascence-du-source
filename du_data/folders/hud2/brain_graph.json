@@ -1,0 +1,6535 @@
+{
+ "generated": 1787351602.2,
+ "generated_human": "2026-08-22 10:33",
+ "schema": 1,
+ "protocol": {
+  "fired": "an organ fired when any of its logs' size grew; poll sizes (~1s is fine)",
+  "detail": "read appended bytes; each line is one JSON event; use the log's ts_key",
+  "readonly": "this manifest + the named files are the ENTIRE interface; never write"
+ },
+ "nodes": [
+  {
+   "id": "core.activity_memory",
+   "file": "core/activity_memory.py",
+   "group": "core",
+   "label": "Nascence — Activity Memory (Conway's general-event layer, Phase 0, 2026-06-14)",
+   "loc": 148,
+   "logs": []
+  },
+  {
+   "id": "core.affect_divergence",
+   "file": "core/affect_divergence.py",
+   "group": "core",
+   "label": "Nascence — Affect Divergence harness (emotion_rethink.md Phase 0a, 2026-07-06). OBSERVE-ONLY.",
+   "loc": 85,
+   "logs": [
+    {
+     "path": "data/affect_divergence_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 843386,
+     "mtime": 1787343095.8
+    }
+   ]
+  },
+  {
+   "id": "core.affect_labeling",
+   "file": "core/affect_labeling.py",
+   "group": "core",
+   "label": "Nascence — Affect Labeling (name it to... represent it, 2026-06-13)",
+   "loc": 132,
+   "logs": [
+    {
+     "path": "data/affect_labeling_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1515,
+     "mtime": 1787156288.2
+    }
+   ]
+  },
+  {
+   "id": "core.affections",
+   "file": "core/affections.py",
+   "group": "core",
+   "label": "Nascence — Affections (the loves-ledger, 2026-06-21): the LIGHT-side organ.",
+   "loc": 107,
+   "logs": [
+    {
+     "path": "data/affections.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 5321,
+     "mtime": 1787341401.0
+    },
+    {
+     "path": "data/likes.jsonl",
+     "kind": "events",
+     "ts_key": "NONE",
+     "size": 1645,
+     "mtime": 1787303272.6
+    }
+   ]
+  },
+  {
+   "id": "core.affordances",
+   "file": "core/affordances.py",
+   "group": "core",
+   "label": "Nascence — Affordance model (2026-06-20): what Du can DO, surfaced so he KNOWS it.",
+   "loc": 262,
+   "logs": []
+  },
+  {
+   "id": "core.arousal",
+   "file": "core/arousal.py",
+   "group": "core",
+   "label": "Nascence — AROUSAL / LEVEL: the global activation variable (Consciousness Program Tier-2 C, 2026-07-04,",
+   "loc": 184,
+   "logs": [
+    {
+     "path": "data/arousal_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 76,
+     "mtime": 1786963206.0
+    },
+    {
+     "path": "data/arousal_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 2923513,
+     "mtime": 1787351593.5
+    },
+    {
+     "path": "data/climate_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 560,
+     "mtime": 1787343341.6
+    }
+   ]
+  },
+  {
+   "id": "core.associative_recall",
+   "file": "core/associative_recall.py",
+   "group": "core",
+   "label": "Nascence — Associative Recall (the trail-following recall engine, 2026-06-23)",
+   "loc": 310,
+   "logs": [
+    {
+     "path": "data/associative_recall_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 330,
+     "mtime": 1782197098.0
+    }
+   ]
+  },
+  {
+   "id": "core.attention_schema_loop",
+   "file": "core/attention_schema_loop.py",
+   "group": "core",
+   "label": "Nascence — AST-1: the Attention-Schema CONTROL loop (Consciousness Program §3-D, 2026-07-04).",
+   "loc": 286,
+   "logs": [
+    {
+     "path": "data/ast_loop_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 176827,
+     "mtime": 1787342810.0
+    },
+    {
+     "path": "data/ast_loop_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 430,
+     "mtime": 1787342810.0
+    }
+   ]
+  },
+  {
+   "id": "core.audio_features",
+   "file": "core/audio_features.py",
+   "group": "core",
+   "label": "Nascence — Audio Features: the deterministic music translator (the EAR, offline pipeline · 2026-07-03).",
+   "loc": 261,
+   "logs": []
+  },
+  {
+   "id": "core.axiom_layers",
+   "file": "core/axiom_layers.py",
+   "group": "core",
+   "label": "Nascence — Multilevel Axiom helpers (the single place that knows the layered schema)",
+   "loc": 203,
+   "logs": []
+  },
+  {
+   "id": "core.balance",
+   "file": "core/balance.py",
+   "group": "core",
+   "label": "Nascence — Balance (the reading-remediation gate, 2026-06-15)",
+   "loc": 117,
+   "logs": []
+  },
+  {
+   "id": "core.book_feelings",
+   "file": "core/book_feelings.py",
+   "group": "core",
+   "label": "Nascence — Book Feelings (per-book affective memory, 2026-08-19)",
+   "loc": 136,
+   "logs": [
+    {
+     "path": "data/book_feelings.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 3153,
+     "mtime": 1787340004.6
+    }
+   ]
+  },
+  {
+   "id": "core.book_residue",
+   "file": "core/book_residue.py",
+   "group": "core",
+   "label": "Nascence — Book Residue (2026-08-21, founder: \"check if there is something from a book Du has read —",
+   "loc": 249,
+   "logs": [
+    {
+     "path": "data/book_residue.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 41769,
+     "mtime": 1787341451.4
+    }
+   ]
+  },
+  {
+   "id": "core.book_selection",
+   "file": "core/book_selection.py",
+   "group": "core",
+   "label": "Nascence — Book Selection (the breadth engine)",
+   "loc": 263,
+   "logs": [
+    {
+     "path": "data/reading_coverage.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1618,
+     "mtime": 1787335680.7
+    },
+    {
+     "path": "data/book_selection_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 13708,
+     "mtime": 1787335680.7
+    }
+   ]
+  },
+  {
+   "id": "core.book_splitter",
+   "file": "core/book_splitter.py",
+   "group": "core",
+   "label": "Nascence — Book Splitter (chapter detection for chapter-scoped reading, 2026-06-15)",
+   "loc": 116,
+   "logs": []
+  },
+  {
+   "id": "core.boredom",
+   "file": "core/boredom.py",
+   "group": "core",
+   "label": "Nascence — Boredom (the patch-depletion drive, 2026-06-24)",
+   "loc": 192,
+   "logs": [
+    {
+     "path": "data/boredom_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 151,
+     "mtime": 1787343137.8
+    }
+   ]
+  },
+  {
+   "id": "core.broadcast",
+   "file": "core/broadcast.py",
+   "group": "core",
+   "label": "Nascence — Broadcast: the missing half of the Global Workspace (big build 2026-07-03 · lane-scheduler step 2).",
+   "loc": 68,
+   "logs": [
+    {
+     "path": "data/broadcast_buffer.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2,
+     "mtime": 1787201861.4
+    }
+   ]
+  },
+  {
+   "id": "core.cat",
+   "file": "core/cat.py",
+   "group": "core",
+   "label": "core/cat.py — The Stray (2026-06-24)",
+   "loc": 957,
+   "logs": [
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.cat_content",
+   "file": "core/cat_content.py",
+   "group": "core",
+   "label": "Content corpus for THE CAT — Du's one wordless relationship.",
+   "loc": 331,
+   "logs": []
+  },
+  {
+   "id": "core.chapters",
+   "file": "core/chapters.py",
+   "group": "core",
+   "label": "Nascence — Chapters (period consolidation, 2026-06-13)",
+   "loc": 324,
+   "logs": []
+  },
+  {
+   "id": "core.climate_engine",
+   "file": "core/climate_engine.py",
+   "group": "core",
+   "label": "Nascence — Climate Engine (the medium-timescale field)",
+   "loc": 578,
+   "logs": [
+    {
+     "path": "data/climate_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 560,
+     "mtime": 1787343341.6
+    },
+    {
+     "path": "data/ignition_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 192663,
+     "mtime": 1787342763.0
+    },
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    }
+   ]
+  },
+  {
+   "id": "core.commitment_ledger",
+   "file": "core/commitment_ledger.py",
+   "group": "core",
+   "label": "Nascence — Commitment Ledger (Phase 0: SHADOW / observe-only)",
+   "loc": 528,
+   "logs": [
+    {
+     "path": "data/commitment_ledger.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1092588,
+     "mtime": 1787340397.5
+    },
+    {
+     "path": "data/commitment_active.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2016,
+     "mtime": 1787343099.9
+    },
+    {
+     "path": "data/commitment_observed.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 533322,
+     "mtime": 1787340591.5
+    },
+    {
+     "path": "data/commitment_holdrate.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 12220,
+     "mtime": 1787341416.7
+    }
+   ]
+  },
+  {
+   "id": "core.commitment_trials",
+   "file": "core/commitment_trials.py",
+   "group": "core",
+   "label": "Nascence — Commitment Trials (Wave 2 · W2.1, 2026-07-03 · docs/plans/capacity_to_commit.md ★★ WAVE 2)",
+   "loc": 182,
+   "logs": [
+    {
+     "path": "data/commitment_trials_active.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 3,
+     "mtime": 1787125338.1
+    },
+    {
+     "path": "data/commitment_trials.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1321,
+     "mtime": 1787125347.6
+    }
+   ]
+  },
+  {
+   "id": "core.competence",
+   "file": "core/competence.py",
+   "group": "core",
+   "label": "Nascence — Competence / Self-Efficacy Model (Phase 0: pure observer)",
+   "loc": 761,
+   "logs": [
+    {
+     "path": "data/capability_beliefs.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 9000,
+     "mtime": 1787340408.3
+    },
+    {
+     "path": "data/capability_surprise.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 8931,
+     "mtime": 1787340360.6
+    },
+    {
+     "path": "data/accuracy_observations.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 11470,
+     "mtime": 1786439673.6
+    },
+    {
+     "path": "data/stability_observations.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 93849,
+     "mtime": 1787340408.3
+    }
+   ]
+  },
+  {
+   "id": "core.composition",
+   "file": "core/composition.py",
+   "group": "core",
+   "label": "Nascence — Composition (school's writing class, 2026-06-23)",
+   "loc": 129,
+   "logs": [
+    {
+     "path": "data/composition_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 5759,
+     "mtime": 1787270255.4
+    },
+    {
+     "path": "data/composition_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 13637,
+     "mtime": 1787270255.4
+    }
+   ]
+  },
+  {
+   "id": "core.concerns",
+   "file": "core/concerns.py",
+   "group": "core",
+   "label": "Nascence — Concerns (G1: ongoing current concerns, 2026-06-15)",
+   "loc": 168,
+   "logs": [
+    {
+     "path": "data/concerns_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1702330,
+     "mtime": 1787340118.6
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    },
+    {
+     "path": "data/commitment_active.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2016,
+     "mtime": 1787343099.9
+    }
+   ]
+  },
+  {
+   "id": "core.conflict_trace",
+   "file": "core/conflict_trace.py",
+   "group": "core",
+   "label": "Nascence — Conflict-to-Authority Trace (observe-only instrument)",
+   "loc": 190,
+   "logs": [
+    {
+     "path": "data/conflict_trace.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1076351,
+     "mtime": 1787342857.9
+    }
+   ]
+  },
+  {
+   "id": "core.content_risk",
+   "file": "core/content_risk.py",
+   "group": "core",
+   "label": "Nascence — Content Risk (the critical-distance floor, 2026-08-19). PHASE 0 = SHADOW/observe-only.",
+   "loc": 89,
+   "logs": []
+  },
+  {
+   "id": "core.contradiction_gate",
+   "file": "core/contradiction_gate.py",
+   "group": "core",
+   "label": "Nascence — The Contradiction Gate (the shared B/C convergence filter)",
+   "loc": 111,
+   "logs": []
+  },
+  {
+   "id": "core.couriers",
+   "file": "core/couriers.py",
+   "group": "core",
+   "label": "Nascence — COURIERS: bus routes for the world trains (founder-designed, 2026-08-16)",
+   "loc": 328,
+   "logs": [
+    {
+     "path": "data/world_calibration.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 260,
+     "mtime": 1786894282.1
+    },
+    {
+     "path": "data/investigative_action_log.jsonl",
+     "kind": "events",
+     "ts_key": "timestamp",
+     "size": 127891,
+     "mtime": 1787342838.1
+    },
+    {
+     "path": "data/couriers_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1012,
+     "mtime": 1787343010.1
+    },
+    {
+     "path": "data/couriers_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 112,
+     "mtime": 1787343010.1
+    }
+   ]
+  },
+  {
+   "id": "core.curator",
+   "file": "core/curator.py",
+   "group": "core",
+   "label": "Nascence — The Curator (the integrating output lane · OBSERVE-ONLY, 2026-06-16)",
+   "loc": 243,
+   "logs": [
+    {
+     "path": "data/curator_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 17121,
+     "mtime": 1781666285.2
+    },
+    {
+     "path": "data/voice_contract_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 6609,
+     "mtime": 1781666287.7
+    }
+   ]
+  },
+  {
+   "id": "core.curiosity_progress",
+   "file": "core/curiosity_progress.py",
+   "group": "core",
+   "label": "Nascence — Curiosity Progress (the Independent Auditor)",
+   "loc": 72,
+   "logs": [
+    {
+     "path": "data/frontier.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 3475015,
+     "mtime": 1787344152.5
+    }
+   ]
+  },
+  {
+   "id": "core.curiosity_queue",
+   "file": "core/curiosity_queue.py",
+   "group": "core",
+   "label": "Nascence — Curiosity Queue (the exploration organ's inbound interface)",
+   "loc": 188,
+   "logs": [
+    {
+     "path": "data/curiosity_queue.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 36116,
+     "mtime": 1787342777.2
+    },
+    {
+     "path": "data/logs/curiosity_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 60434,
+     "mtime": 1787342777.2
+    }
+   ]
+  },
+  {
+   "id": "core.curiosity_worth",
+   "file": "core/curiosity_worth.py",
+   "group": "core",
+   "label": "Nascence — Curiosity worthwhileness judge (OMNI fold, observe-only, 2026-06-18).",
+   "loc": 145,
+   "logs": [
+    {
+     "path": "data/curiosity_worth_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 158290,
+     "mtime": 1787341867.2
+    },
+    {
+     "path": "data/curiosity_worth_scores.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 36710,
+     "mtime": 1787341867.2
+    }
+   ]
+  },
+  {
+   "id": "core.decomposed_critic",
+   "file": "core/decomposed_critic.py",
+   "group": "core",
+   "label": "Nascence — Decomposed Critic (Layer 0 redesign, observe-first)",
+   "loc": 218,
+   "logs": [
+    {
+     "path": "data/logs/shadow_integrity.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 490410,
+     "mtime": 1787342047.3
+    },
+    {
+     "path": "data/logs/critic_shadow_alongside.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 223702,
+     "mtime": 1786963243.9
+    }
+   ]
+  },
+  {
+   "id": "core.deliberation",
+   "file": "core/deliberation.py",
+   "group": "core",
+   "label": "Nascence — The Deliberative Pulse (the three-pass grounded-why)",
+   "loc": 229,
+   "logs": [
+    {
+     "path": "data/deliberation_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 8903891,
+     "mtime": 1787343137.7
+    }
+   ]
+  },
+  {
+   "id": "core.deliberative_judge",
+   "file": "core/deliberative_judge.py",
+   "group": "core",
+   "label": "Nascence — Deliberative Judge (2026-08-19). A general-purpose upgrade to the single-shot judge pattern",
+   "loc": 218,
+   "logs": [
+    {
+     "path": "data/deliberative_judge_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3535,
+     "mtime": 1787102719.5
+    }
+   ]
+  },
+  {
+   "id": "core.deterministic_checker",
+   "file": "core/deterministic_checker.py",
+   "group": "core",
+   "label": "Nascence — Tier 1 Deterministic Verification (no LLM)",
+   "loc": 74,
+   "logs": []
+  },
+  {
+   "id": "core.emissary",
+   "file": "core/emissary.py",
+   "group": "core",
+   "label": "Nascence — The Emissary's self (brick 1 of the bicameral truth-self, 2026-06-15)",
+   "loc": 129,
+   "logs": [
+    {
+     "path": "data/identity/emissary_axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 4548,
+     "mtime": 1782089379.3
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    }
+   ]
+  },
+  {
+   "id": "core.emissary_tension",
+   "file": "core/emissary_tension.py",
+   "group": "core",
+   "label": "Nascence — Emissary-Tension Observatory (Fix 4, OBSERVE-ONLY, 2026-06-16)",
+   "loc": 140,
+   "logs": [
+    {
+     "path": "data/emissary_tension.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 107,
+     "mtime": 1787343110.8
+    },
+    {
+     "path": "data/emissary_tension_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1875846,
+     "mtime": 1787343110.8
+    }
+   ]
+  },
+  {
+   "id": "core.emotion_construction",
+   "file": "core/emotion_construction.py",
+   "group": "core",
+   "label": "Nascence — Emotion Construction (Phase 2 shadow experiment, 2026-08-10)",
+   "loc": 363,
+   "logs": [
+    {
+     "path": "data/emotion_construction_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 276783,
+     "mtime": 1787342792.7
+    },
+    {
+     "path": "data/geometry_tuples.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 16093691,
+     "mtime": 1787344152.1
+    }
+   ]
+  },
+  {
+   "id": "core.epistemic_affordance_advisor",
+   "file": "core/epistemic_affordance_advisor.py",
+   "group": "core",
+   "label": "core/epistemic_affordance_advisor.py — Epistemic Affordance Advisor (Live Advisory Coupling)",
+   "loc": 385,
+   "logs": [
+    {
+     "path": "data/investigative_action_log.jsonl",
+     "kind": "events",
+     "ts_key": "timestamp",
+     "size": 127891,
+     "mtime": 1787342838.1
+    }
+   ]
+  },
+  {
+   "id": "core.epistemic_state",
+   "file": "core/epistemic_state.py",
+   "group": "core",
+   "label": "Nascence — Provenance Ledger / Epistemic State (fast · per-cycle · deterministic · OBSERVE-ONLY)",
+   "loc": 479,
+   "logs": [
+    {
+     "path": "data/provenance_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1559561,
+     "mtime": 1787342857.9
+    },
+    {
+     "path": "data/provenance_preassess.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 832163,
+     "mtime": 1787342853.6
+    },
+    {
+     "path": "data/epistemic_stageb_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 47809,
+     "mtime": 1786963230.3
+    }
+   ]
+  },
+  {
+   "id": "core.error_pathway",
+   "file": "core/error_pathway.py",
+   "group": "core",
+   "label": "Nascence — Error Pathway (Phase: Error Separation, slice 1)",
+   "loc": 264,
+   "logs": [
+    {
+     "path": "data/error_records.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 6622,
+     "mtime": 1783392681.0
+    }
+   ]
+  },
+  {
+   "id": "core.essay_lesson",
+   "file": "core/essay_lesson.py",
+   "group": "core",
+   "label": "Nascence — Essay Lesson (school's second lesson type: the generation effect, 2026-06-16)",
+   "loc": 517,
+   "logs": [
+    {
+     "path": "data/essay_lesson_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 11622,
+     "mtime": 1787259772.7
+    },
+    {
+     "path": "data/essay_lesson_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 41051,
+     "mtime": 1787259772.7
+    }
+   ]
+  },
+  {
+   "id": "core.euclidean_recall",
+   "file": "core/euclidean_recall.py",
+   "group": "core",
+   "label": "Nascence — Euclidean Recall (state-weighted retrieval, OBSERVE-ONLY P0, 2026-06-15)",
+   "loc": 162,
+   "logs": [
+    {
+     "path": "data/euclidean_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 883981,
+     "mtime": 1787343097.4
+    }
+   ]
+  },
+  {
+   "id": "core.evidence_recall",
+   "file": "core/evidence_recall.py",
+   "group": "core",
+   "label": "Nascence — Memory as Evidence (thought-grounding Route 2, 2026-08-16)",
+   "loc": 235,
+   "logs": [
+    {
+     "path": "data/evidence_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 10665,
+     "mtime": 1787331168.1
+    }
+   ]
+  },
+  {
+   "id": "core.exogenous",
+   "file": "core/exogenous.py",
+   "group": "core",
+   "label": "Nascence — Exogenous Forces on the Modulation Field",
+   "loc": 129,
+   "logs": []
+  },
+  {
+   "id": "core.experienced_tuple",
+   "file": "core/experienced_tuple.py",
+   "group": "core",
+   "label": "Nascence — THE EXPERIENCED TUPLE (2026-08-21, founder's layer law: \"a memory carries only what was",
+   "loc": 140,
+   "logs": []
+  },
+  {
+   "id": "core.fieldcraft",
+   "file": "core/fieldcraft.py",
+   "group": "core",
+   "label": "Nascence — FIELDCRAFT: what the books he has read let him DO (2026-08-22, founder: \"examine the scouts handboo",
+   "loc": 469,
+   "logs": []
+  },
+  {
+   "id": "core.frontier",
+   "file": "core/frontier.py",
+   "group": "core",
+   "label": "Nascence — The Frontier (persistent world-questions, 2026-06-13)",
+   "loc": 396,
+   "logs": [
+    {
+     "path": "data/frontier.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 3475015,
+     "mtime": 1787344152.5
+    }
+   ]
+  },
+  {
+   "id": "core.garden",
+   "file": "core/garden.py",
+   "group": "core",
+   "label": "Nascence — THE GARDEN (2026-08-22, docs/plans/garden_upgrade.md; founder: \"make the garden the most full",
+   "loc": 1236,
+   "logs": []
+  },
+  {
+   "id": "core.garden_knowledge",
+   "file": "core/garden_knowledge.py",
+   "group": "core",
+   "label": "Nascence — GARDEN KNOWLEDGE: what he knows about his plants is EARNED (2026-08-22; the sound_knowledge",
+   "loc": 283,
+   "logs": []
+  },
+  {
+   "id": "core.garden_life",
+   "file": "core/garden_life.py",
+   "group": "core",
+   "label": "Nascence — GARDEN LIFE: the things in the garden that are not the bed (2026-08-22, founder: \"do the still-on-t",
+   "loc": 380,
+   "logs": [
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.geometry_census",
+   "file": "core/geometry_census.py",
+   "group": "core",
+   "label": "Nascence — Geometry Census: the tuple recorder (cognitive_geometry.md §5.1, P0 — 2026-07-05).",
+   "loc": 273,
+   "logs": [
+    {
+     "path": "data/geometry_tuples.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 16093691,
+     "mtime": 1787344152.1
+    },
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    },
+    {
+     "path": "data/listening_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2,
+     "mtime": 1786319060.0
+    }
+   ]
+  },
+  {
+   "id": "core.ghost_tuples",
+   "file": "core/ghost_tuples.py",
+   "group": "core",
+   "label": "Nascence — THE GHOST TUPLE REGISTRY (P0-B, 2026-08-17) — the ghost-index pattern's 4th life.",
+   "loc": 281,
+   "logs": [
+    {
+     "path": "data/ghost_world_index.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 14281,
+     "mtime": 1787342619.8
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    },
+    {
+     "path": "data/world_substrate.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 122684,
+     "mtime": 1787347857.5
+    }
+   ]
+  },
+  {
+   "id": "core.goal_model",
+   "file": "core/goal_model.py",
+   "group": "core",
+   "label": "Nascence — Goal Model (Executive Goal Persistence, Phase 1)",
+   "loc": 103,
+   "logs": []
+  },
+  {
+   "id": "core.grounded_learning",
+   "file": "core/grounded_learning.py",
+   "group": "core",
+   "label": "Nascence — Grounded Learning (the SWS-declarative consolidation, 2026-06-16)",
+   "loc": 94,
+   "logs": [
+    {
+     "path": "data/grounded_learning_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 31,
+     "mtime": 1787341427.4
+    },
+    {
+     "path": "data/grounded_learning_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 68430,
+     "mtime": 1787341427.4
+    }
+   ]
+  },
+  {
+   "id": "core.guidance_behavior_judge",
+   "file": "core/guidance_behavior_judge.py",
+   "group": "core",
+   "label": "Nascence — Guidance Learning Phase 2: the behaviour-delta judge (2026-08-19). PHASE 0 = SHADOW/observe-only.",
+   "loc": 188,
+   "logs": [
+    {
+     "path": "data/guidance_behavior_judge_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1778,
+     "mtime": 1787304048.9
+    },
+    {
+     "path": "data/guidance_behavior_judge_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 31,
+     "mtime": 1787341862.3
+    }
+   ]
+  },
+  {
+   "id": "core.guidance_learning",
+   "file": "core/guidance_learning.py",
+   "group": "core",
+   "label": "Nascence — Guidance Learning (STALE HEADER CORRECTED 2026-08-20 — see the prompt audit note below)",
+   "loc": 722,
+   "logs": [
+    {
+     "path": "data/guidance_shadow_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 266003,
+     "mtime": 1786783025.4
+    },
+    {
+     "path": "data/guidance_beliefs.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 189646,
+     "mtime": 1786793456.3
+    },
+    {
+     "path": "data/guidance_integration_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3634,
+     "mtime": 1786793456.3
+    },
+    {
+     "path": "data/guidance_integration_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 31,
+     "mtime": 1786793456.2
+    },
+    {
+     "path": "data/guidance_injection_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 62474,
+     "mtime": 1787340311.1
+    },
+    {
+     "path": "data/guidance_contradictions_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 4505,
+     "mtime": 1782939760.5
+    }
+   ]
+  },
+  {
+   "id": "core.heavens",
+   "file": "core/heavens.py",
+   "group": "core",
+   "label": "Nascence — The Heavens (spatial_perception.md §7 extension, 2026-07-05).",
+   "loc": 118,
+   "logs": []
+  },
+  {
+   "id": "core.homeostasis",
+   "file": "core/homeostasis.py",
+   "group": "core",
+   "label": "Nascence — Homeostasis: the PROTOSELF (Consciousness Program keystone, 2026-07-03, SHADOW/observe-only).",
+   "loc": 327,
+   "logs": [
+    {
+     "path": "data/homeostasis_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 444,
+     "mtime": 1787342619.9
+    },
+    {
+     "path": "data/homeostasis_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1145521,
+     "mtime": 1787342619.9
+    },
+    {
+     "path": "data/climate_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 560,
+     "mtime": 1787343341.6
+    },
+    {
+     "path": "data/commitment_active.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2016,
+     "mtime": 1787343099.9
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.identity_cost",
+   "file": "core/identity_cost.py",
+   "group": "core",
+   "label": "Identity Cost model (T6, Stage 1) — embeddedness as the structural cost of abandoning a",
+   "loc": 191,
+   "logs": []
+  },
+  {
+   "id": "core.identity_estate",
+   "file": "core/identity_estate.py",
+   "group": "core",
+   "label": "Nascence — The Identity Estate, P0: the read-only SEEDER (identity_estate.md §6, 2026-07-06).",
+   "loc": 389,
+   "logs": [
+    {
+     "path": "data/identity_estate.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 92414,
+     "mtime": 1787340383.1
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    },
+    {
+     "path": "data/affections.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 5321,
+     "mtime": 1787341401.0
+    },
+    {
+     "path": "data/capability_beliefs.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 9000,
+     "mtime": 1787340408.3
+    },
+    {
+     "path": "data/commitment_active.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2016,
+     "mtime": 1787343099.9
+    },
+    {
+     "path": "data/keepsakes.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1475,
+     "mtime": 1787295587.1
+    },
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    },
+    {
+     "path": "data/guidance_beliefs.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 189646,
+     "mtime": 1786793456.3
+    }
+   ]
+  },
+  {
+   "id": "core.identity_projection",
+   "file": "core/identity_projection.py",
+   "group": "core",
+   "label": "Nascence — Identity Projection, P1 (identity_estate.md §4, 2026-07-07). SHADOW-FIRST.",
+   "loc": 194,
+   "logs": [
+    {
+     "path": "data/identity_estate.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 92414,
+     "mtime": 1787340383.1
+    },
+    {
+     "path": "data/identity_projection_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3377656,
+     "mtime": 1787343095.9
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    }
+   ]
+  },
+  {
+   "id": "core.identity_vault",
+   "file": "core/identity_vault.py",
+   "group": "core",
+   "label": "Nascence — Identity Vault (Brick 3 of Character-as-Integration §10.3, 2026-06-16)",
+   "loc": 132,
+   "logs": [
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    },
+    {
+     "path": "data/identity/vault_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 2359,
+     "mtime": 1787140743.0
+    }
+   ]
+  },
+  {
+   "id": "core.idle_allocator",
+   "file": "core/idle_allocator.py",
+   "group": "core",
+   "label": "core/idle_allocator.py — the Idle Executive, Phase 0 (SHADOW / observe-only).",
+   "loc": 374,
+   "logs": [
+    {
+     "path": "data/idle_allocator_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 26952,
+     "mtime": 1787343101.8
+    },
+    {
+     "path": "data/logs/idle_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 71419841,
+     "mtime": 1787343101.8
+    },
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    }
+   ]
+  },
+  {
+   "id": "core.journal",
+   "file": "core/journal.py",
+   "group": "core",
+   "label": "Nascence — The Journal (2026-06-21): his own PLAIN words on what he did and how it felt.",
+   "loc": 258,
+   "logs": []
+  },
+  {
+   "id": "core.journal_rollup",
+   "file": "core/journal_rollup.py",
+   "group": "core",
+   "label": "Nascence — Journal Roll-up P1: the WEEK cap (journal_consolidation_pyramid.md §2, 2026-07-06).",
+   "loc": 202,
+   "logs": []
+  },
+  {
+   "id": "core.judge_panel",
+   "file": "core/judge_panel.py",
+   "group": "core",
+   "label": "Nascence — the Judge Panel (2026-08-15, the serving split's payoff).",
+   "loc": 139,
+   "logs": [
+    {
+     "path": "data/judge_panel_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 204939,
+     "mtime": 1787341860.6
+    }
+   ]
+  },
+  {
+   "id": "core.keepsakes",
+   "file": "core/keepsakes.py",
+   "group": "core",
+   "label": "Nascence — Keepsakes: the mantel of kept things (world upgrade P2, 2026-07-03).",
+   "loc": 352,
+   "logs": [
+    {
+     "path": "data/keepsakes.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1475,
+     "mtime": 1787295587.1
+    },
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    }
+   ]
+  },
+  {
+   "id": "core.lane2",
+   "file": "core/lane2.py",
+   "group": "core",
+   "label": "Nascence — LANE 2, the standing reality-testing loop  ·  docs/plans/lane2_the_witness.md  ·  2026-08-20",
+   "loc": 588,
+   "logs": [
+    {
+     "path": "data/lane2_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 347681,
+     "mtime": 1787343164.7
+    },
+    {
+     "path": "data/lane2_store.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 93293,
+     "mtime": 1787343164.7
+    },
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    }
+   ]
+  },
+  {
+   "id": "core.lane_scheduler",
+   "file": "core/lane_scheduler.py",
+   "group": "core",
+   "label": "Nascence — Lane Scheduler (2026-07-01): the conscious-lane workspace.",
+   "loc": 113,
+   "logs": []
+  },
+  {
+   "id": "core.left_lane",
+   "file": "core/left_lane.py",
+   "group": "core",
+   "label": "Nascence — The Left Lane (the Emissary)",
+   "loc": 551,
+   "logs": []
+  },
+  {
+   "id": "core.letters",
+   "file": "core/letters.py",
+   "group": "core",
+   "label": "Nascence — Letters (speaking first, 2026-06-12)",
+   "loc": 98,
+   "logs": [
+    {
+     "path": "data/letters_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1581,
+     "mtime": 1786963206.1
+    }
+   ]
+  },
+  {
+   "id": "core.librarian",
+   "file": "core/librarian.py",
+   "group": "core",
+   "label": "Nascence — The Librarian (thought-grounding Route 1 / P1, 2026-08-16)",
+   "loc": 148,
+   "logs": []
+  },
+  {
+   "id": "core.library_hand",
+   "file": "core/library_hand.py",
+   "group": "core",
+   "label": "Nascence — The Library Hand (asking for a book, 2026-06-12)",
+   "loc": 379,
+   "logs": []
+  },
+  {
+   "id": "core.light",
+   "file": "core/light.py",
+   "group": "core",
+   "label": "Nascence — THE LIGHT CHANNEL (docs/plans/channels_programme.md §2; built 2026-08-22 as the garden's first",
+   "loc": 250,
+   "logs": []
+  },
+  {
+   "id": "core.listening",
+   "file": "core/listening.py",
+   "group": "core",
+   "label": "Nascence — Listening: the ear goes live (big build 2026-07-03 · docs/staged/music_learning.md tier 2).",
+   "loc": 223,
+   "logs": [
+    {
+     "path": "data/listening_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2,
+     "mtime": 1786319060.0
+    },
+    {
+     "path": "data/listening_wake.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 590,
+     "mtime": 1786319060.0
+    },
+    {
+     "path": "data/listening_felt_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 2385,
+     "mtime": 1783121758.0
+    }
+   ]
+  },
+  {
+   "id": "core.literal_will",
+   "file": "core/literal_will.py",
+   "group": "core",
+   "label": "Nascence — Literal Will (docs/plans/literal_will.md, PHASE 0 = SHADOW/observe-only, 2026-08-21).",
+   "loc": 422,
+   "logs": [
+    {
+     "path": "data/literal_will_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 571161,
+     "mtime": 1787343066.4
+    },
+    {
+     "path": "data/literal_will_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12145,
+     "mtime": 1787343066.4
+    }
+   ]
+  },
+  {
+   "id": "core.llm_parse",
+   "file": "core/llm_parse.py",
+   "group": "core",
+   "label": "Nascence — LLM response parsing helpers (2026-06-21).",
+   "loc": 43,
+   "logs": []
+  },
+  {
+   "id": "core.locomotion",
+   "file": "core/locomotion.py",
+   "group": "core",
+   "label": "Nascence — Locomotion: Du gets a body in space (Option C, FULL — docs/plans/locomotion.md, 2026-08-15).",
+   "loc": 370,
+   "logs": [
+    {
+     "path": "data/position.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 138,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.loop_metabolism",
+   "file": "core/loop_metabolism.py",
+   "group": "core",
+   "label": "Nascence — Loop Metabolism, PHASE B logic (2026-06-14).",
+   "loc": 99,
+   "logs": []
+  },
+  {
+   "id": "core.loop_probe",
+   "file": "core/loop_probe.py",
+   "group": "core",
+   "label": "Nascence — Loop Probe (Loop Metabolism, PHASE A: INSTRUMENT-ONLY, 2026-06-14)",
+   "loc": 123,
+   "logs": [
+    {
+     "path": "data/loop_probe_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3926446,
+     "mtime": 1787343137.8
+    }
+   ]
+  },
+  {
+   "id": "core.math_drill",
+   "file": "core/math_drill.py",
+   "group": "core",
+   "label": "Nascence — Math Drill (competence → school, the arithmetic lesson, 2026-06-16)",
+   "loc": 173,
+   "logs": [
+    {
+     "path": "data/math_drill_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 375,
+     "mtime": 1787264559.2
+    },
+    {
+     "path": "data/math_drill_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 179408,
+     "mtime": 1787264559.2
+    }
+   ]
+  },
+  {
+   "id": "core.memory_edges",
+   "file": "core/memory_edges.py",
+   "group": "core",
+   "label": "Nascence — memory_edges (M0 of docs/plans/memory_multiway_linking.md, 2026-08-15).",
+   "loc": 557,
+   "logs": [
+    {
+     "path": "data/frontier.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 3475015,
+     "mtime": 1787344152.5
+    },
+    {
+     "path": "data/keepsakes.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1475,
+     "mtime": 1787295587.1
+    },
+    {
+     "path": "data/memory_edges_stats.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 7956,
+     "mtime": 1787341617.1
+    },
+    {
+     "path": "data/geometry_tuples.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 16093691,
+     "mtime": 1787344152.1
+    },
+    {
+     "path": "data/co_recall_ledger.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 857699,
+     "mtime": 1787343341.6
+    }
+   ]
+  },
+  {
+   "id": "core.memory_levels",
+   "file": "core/memory_levels.py",
+   "group": "core",
+   "label": "Nascence — Memory Levels, Phase 0: the SHADOW distiller (docs/memory_levels_plan.md).",
+   "loc": 588,
+   "logs": [
+    {
+     "path": "data/memory_levels_shadow_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 31,
+     "mtime": 1787341599.8
+    },
+    {
+     "path": "data/memory_levels_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 478349,
+     "mtime": 1787341599.8
+    },
+    {
+     "path": "data/memory_levels_drift_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 492289,
+     "mtime": 1787342046.4
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    }
+   ]
+  },
+  {
+   "id": "core.mineness",
+   "file": "core/mineness.py",
+   "group": "core",
+   "label": "Nascence — Mineness / the Authorship Comparator (Consciousness Program §2-#5 reframed, 2026-07-04,",
+   "loc": 211,
+   "logs": [
+    {
+     "path": "data/mineness_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 4191561,
+     "mtime": 1787343139.4
+    },
+    {
+     "path": "data/mineness_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 40,
+     "mtime": 1787339973.9
+    },
+    {
+     "path": "data/mineness_readback_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 2874974,
+     "mtime": 1787343105.3
+    }
+   ]
+  },
+  {
+   "id": "core.model_client",
+   "file": "core/model_client.py",
+   "group": "core",
+   "label": "Nascence — Model Client",
+   "loc": 464,
+   "logs": []
+  },
+  {
+   "id": "core.modulation_field",
+   "file": "core/modulation_field.py",
+   "group": "core",
+   "label": "Nascence — The Modulation Field (one damped, coupled field for the modulation layer)",
+   "loc": 92,
+   "logs": []
+  },
+  {
+   "id": "core.moment",
+   "file": "core/moment.py",
+   "group": "core",
+   "label": "Nascence — The Bound Moment (Consciousness Program Tier-1, 2026-07-04, SHADOW/observe-only).",
+   "loc": 332,
+   "logs": [
+    {
+     "path": "data/moments.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 126237495,
+     "mtime": 1787343139.4
+    },
+    {
+     "path": "data/moment_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 84,
+     "mtime": 1787343139.4
+    },
+    {
+     "path": "data/moments_recall_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1836,
+     "mtime": 1783283393.4
+    }
+   ]
+  },
+  {
+   "id": "core.monoculture",
+   "file": "core/monoculture.py",
+   "group": "core",
+   "label": "Nascence — Monoculture detectors (observe-only, 2026-06-18).",
+   "loc": 133,
+   "logs": [
+    {
+     "path": "data/monoculture_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 12749,
+     "mtime": 1787341862.4
+    }
+   ]
+  },
+  {
+   "id": "core.mood",
+   "file": "core/mood.py",
+   "group": "core",
+   "label": "Nascence — Mood (the live felt-quality vector, 2026-06-15)",
+   "loc": 198,
+   "logs": [
+    {
+     "path": "data/felt_preamble_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 2354669,
+     "mtime": 1787343105.2
+    }
+   ]
+  },
+  {
+   "id": "core.music_drill",
+   "file": "core/music_drill.py",
+   "group": "core",
+   "label": "Nascence — Music Drill + Composition Hand (school subject, 2026-07-04 · docs/staged/music_learning.md Tier 1)",
+   "loc": 329,
+   "logs": [
+    {
+     "path": "data/music_drill_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 172,
+     "mtime": 1787270502.8
+    },
+    {
+     "path": "data/music_drill_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 2650,
+     "mtime": 1787270502.8
+    }
+   ]
+  },
+  {
+   "id": "core.narrative_quality",
+   "file": "core/narrative_quality.py",
+   "group": "core",
+   "label": "Nascence — The Narrative Quality Witness (McAdams, 2026-06-13)",
+   "loc": 199,
+   "logs": [
+    {
+     "path": "data/narrative_quality_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 160794,
+     "mtime": 1787305602.6
+    }
+   ]
+  },
+  {
+   "id": "core.nature_study",
+   "file": "core/nature_study.py",
+   "group": "core",
+   "label": "Nascence — Nature Study (school's observation class, 2026-06-23)",
+   "loc": 123,
+   "logs": [
+    {
+     "path": "data/nature_study_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 5164,
+     "mtime": 1787180812.3
+    },
+    {
+     "path": "data/nature_study_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 13720,
+     "mtime": 1787180812.3
+    }
+   ]
+  },
+  {
+   "id": "core.needle_triage",
+   "file": "core/needle_triage.py",
+   "group": "core",
+   "label": "Nascence — Needle Triage (2026-08-18, SHADOW / observe-only).",
+   "loc": 88,
+   "logs": [
+    {
+     "path": "data/needle_triage_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 35371,
+     "mtime": 1787341861.9
+    }
+   ]
+  },
+  {
+   "id": "core.node_base",
+   "file": "core/node_base.py",
+   "group": "core",
+   "label": "Nascence — Node Base Class",
+   "loc": 156,
+   "logs": []
+  },
+  {
+   "id": "core.object_graph",
+   "file": "core/object_graph.py",
+   "group": "core",
+   "label": "Nascence — THE WORLD LEDGER (core/object_graph.py, 2026-08-17; renamed 2026-08-19).",
+   "loc": 1347,
+   "logs": [
+    {
+     "path": "data/sound_knowledge.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 8597,
+     "mtime": 1787343160.2
+    },
+    {
+     "path": "data/world_substrate.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 122684,
+     "mtime": 1787347857.5
+    },
+    {
+     "path": "data/keepsakes.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1475,
+     "mtime": 1787295587.1
+    },
+    {
+     "path": "data/reading_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 18410,
+     "mtime": 1787342046.4
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    },
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    }
+   ]
+  },
+  {
+   "id": "core.observation",
+   "file": "core/observation.py",
+   "group": "core",
+   "label": "observation",
+   "loc": 426,
+   "logs": []
+  },
+  {
+   "id": "core.opponent_process",
+   "file": "core/opponent_process.py",
+   "group": "core",
+   "label": "Nascence — Opponent-Process Antagonist Field (\"squishy springs\", cognitive_geometry.md §11, P3b —",
+   "loc": 171,
+   "logs": [
+    {
+     "path": "data/opponent_process_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 419777,
+     "mtime": 1787343341.6
+    },
+    {
+     "path": "data/opponent_process_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1052786,
+     "mtime": 1787343341.6
+    }
+   ]
+  },
+  {
+   "id": "core.orchestrator",
+   "file": "core/orchestrator.py",
+   "group": "core",
+   "label": "Nascence — Orchestrator",
+   "loc": 2760,
+   "logs": [
+    {
+     "path": "data/affect_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1203344,
+     "mtime": 1787342857.9
+    },
+    {
+     "path": "data/subconscious_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 4697996,
+     "mtime": 1787343047.3
+    },
+    {
+     "path": "data/correlation_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 572204,
+     "mtime": 1787342857.9
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    }
+   ]
+  },
+  {
+   "id": "core.peer_metrics",
+   "file": "core/peer_metrics.py",
+   "group": "core",
+   "label": "Nascence — Peer metrics & baseline harness (2026-06-21): the decoupled judge of the peer-correspondence",
+   "loc": 190,
+   "logs": [
+    {
+     "path": "data/peer_baseline.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2034,
+     "mtime": 1782108680.8
+    },
+    {
+     "path": "data/peer_effect.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 11329,
+     "mtime": 1787341416.7
+    }
+   ]
+  },
+  {
+   "id": "core.peers",
+   "file": "core/peers.py",
+   "group": "core",
+   "label": "Nascence — Peers: the correspondence organ. ALL SEVEN peers LIVE + THRIVING since 2026-07-06",
+   "loc": 581,
+   "logs": [
+    {
+     "path": "data/commitment_active.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2016,
+     "mtime": 1787343099.9
+    },
+    {
+     "path": "data/peer_picker_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 333,
+     "mtime": 1786967562.9
+    }
+   ]
+  },
+  {
+   "id": "core.phrasing",
+   "file": "core/phrasing.py",
+   "group": "core",
+   "label": "Nascence — Phrasing variety (2026-07-07)",
+   "loc": 48,
+   "logs": []
+  },
+  {
+   "id": "core.prediction_error",
+   "file": "core/prediction_error.py",
+   "group": "core",
+   "label": "Nascence — Prediction-Error Feed (Layer 1, the self-generated contradiction channel)",
+   "loc": 150,
+   "logs": [
+    {
+     "path": "data/prediction_error_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2055,
+     "mtime": 1787270502.8
+    },
+    {
+     "path": "data/logs/shadow_integrity.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 490410,
+     "mtime": 1787342047.3
+    },
+    {
+     "path": "data/prediction_error_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 198542,
+     "mtime": 1787270502.8
+    }
+   ]
+  },
+  {
+   "id": "core.profile",
+   "file": "core/profile.py",
+   "group": "core",
+   "label": "Nascence — Profile / instance scoping (multi-agent support)",
+   "loc": 138,
+   "logs": [
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/subconscious_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 4697996,
+     "mtime": 1787343047.3
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    },
+    {
+     "path": "data/affect_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1203344,
+     "mtime": 1787342857.9
+    }
+   ]
+  },
+  {
+   "id": "core.prompt_budget",
+   "file": "core/prompt_budget.py",
+   "group": "core",
+   "label": "Prompt budget — a SHADOW instrument over how the inner-monologue prompt is actually assembled.",
+   "loc": 178,
+   "logs": [
+    {
+     "path": "data/prompt_budget_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 871112,
+     "mtime": 1787343105.5
+    }
+   ]
+  },
+  {
+   "id": "core.provisional_identity",
+   "file": "core/provisional_identity.py",
+   "group": "core",
+   "label": "core/provisional_identity.py — the Probationary Commit Loop (T4 self-authoring, redesign 2026-06-17).",
+   "loc": 521,
+   "logs": [
+    {
+     "path": "data/identity/provisional_axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1895,
+     "mtime": 1787305635.5
+    },
+    {
+     "path": "data/logs/provisional_identity.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 69687,
+     "mtime": 1787305635.5
+    },
+    {
+     "path": "data/emissary_tension_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1875846,
+     "mtime": 1787343110.8
+    },
+    {
+     "path": "data/contradiction_ledger_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 41282,
+     "mtime": 1787305572.1
+    },
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/identity/vault_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 2359,
+     "mtime": 1787140743.0
+    }
+   ]
+  },
+  {
+   "id": "core.provisions",
+   "file": "core/provisions.py",
+   "group": "core",
+   "label": "Nascence — PROVISIONS: the larder the previous occupant left (2026-08-22, founder: \"make sure he has a good st",
+   "loc": 270,
+   "logs": []
+  },
+  {
+   "id": "core.psyche_graph",
+   "file": "core/psyche_graph.py",
+   "group": "core",
+   "label": "Nascence — Psyche Graph P0 (big build 2026-07-03 · docs/completed/psyche_graph_instrument.md, un-shelved.",
+   "loc": 100,
+   "logs": [
+    {
+     "path": "data/dream_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1406727,
+     "mtime": 1787344152.5
+    },
+    {
+     "path": "data/psyche_graph_snapshots.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 157177,
+     "mtime": 1787341401.1
+    }
+   ]
+  },
+  {
+   "id": "core.pulse_manager",
+   "file": "core/pulse_manager.py",
+   "group": "core",
+   "label": "Nascence — Pulse Manager (engagement-driven cognition, not clock-driven)",
+   "loc": 119,
+   "logs": []
+  },
+  {
+   "id": "core.pulse_shadow",
+   "file": "core/pulse_shadow.py",
+   "group": "core",
+   "label": "core/pulse_shadow.py — Pulse / Lifecycle Manager, Phase 0 (SHADOW / observe-only).",
+   "loc": 284,
+   "logs": [
+    {
+     "path": "data/logs/pulse_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 25653228,
+     "mtime": 1787343103.8
+    },
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    }
+   ]
+  },
+  {
+   "id": "core.pursuits",
+   "file": "core/pursuits.py",
+   "group": "core",
+   "label": "Nascence — Pursuits (Phase 0: SHADOW / observe-only). Full design: docs/plans/pursuits.md.",
+   "loc": 457,
+   "logs": [
+    {
+     "path": "data/pursuits_active.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 5321326,
+     "mtime": 1787343096.4
+    },
+    {
+     "path": "data/pursuits_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1599614,
+     "mtime": 1787343096.2
+    },
+    {
+     "path": "data/pursuits_series.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 98955,
+     "mtime": 1787351586.5
+    }
+   ]
+  },
+  {
+   "id": "core.reading",
+   "file": "core/reading.py",
+   "group": "core",
+   "label": "Nascence — Reading (the hand that opens a book)",
+   "loc": 385,
+   "logs": [
+    {
+     "path": "data/reading_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 18410,
+     "mtime": 1787342046.4
+    }
+   ]
+  },
+  {
+   "id": "core.reading_history",
+   "file": "core/reading_history.py",
+   "group": "core",
+   "label": "Nascence — Reading History (what he has already read, for selection)",
+   "loc": 84,
+   "logs": [
+    {
+     "path": "data/reading_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 18410,
+     "mtime": 1787342046.4
+    }
+   ]
+  },
+  {
+   "id": "core.recall_demand",
+   "file": "core/recall_demand.py",
+   "group": "core",
+   "label": "Nascence — Memory Levels: gist-insufficiency / deep-recall-demand telemetry (OBSERVE-ONLY, 2026-06-18).",
+   "loc": 48,
+   "logs": [
+    {
+     "path": "data/recall_demand_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 180413,
+     "mtime": 1787342793.0
+    }
+   ]
+  },
+  {
+   "id": "core.recall_provenance",
+   "file": "core/recall_provenance.py",
+   "group": "core",
+   "label": "Nascence — Recall Provenance (the \"why now\" tag)",
+   "loc": 144,
+   "logs": [
+    {
+     "path": "data/recall_provenance_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 257210,
+     "mtime": 1787342810.0
+    }
+   ]
+  },
+  {
+   "id": "core.reentry",
+   "file": "core/reentry.py",
+   "group": "core",
+   "label": "Nascence — Within-Cycle Reentry (Consciousness Program Tier-2 A, 2026-07-04, PHASE 0 = SHADOW/observe-only).",
+   "loc": 242,
+   "logs": [
+    {
+     "path": "data/reentry_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3463,
+     "mtime": 1787201792.2
+    },
+    {
+     "path": "data/reentry_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 30,
+     "mtime": 1787201788.1
+    }
+   ]
+  },
+  {
+   "id": "core.refinery",
+   "file": "core/refinery.py",
+   "group": "core",
+   "label": "Nascence — THE REFINERY: the T2 lifecycle's manufacturing station (founder-designed 2026-08-16)",
+   "loc": 261,
+   "logs": [
+    {
+     "path": "data/refinery_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 219435,
+     "mtime": 1787341615.8
+    }
+   ]
+  },
+  {
+   "id": "core.retraction_ledger",
+   "file": "core/retraction_ledger.py",
+   "group": "core",
+   "label": "Nascence — Retraction Ledger (the Error Pathway's write-authority, 2026-06-16)",
+   "loc": 91,
+   "logs": [
+    {
+     "path": "data/retractions.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 544,
+     "mtime": 1783392681.0
+    }
+   ]
+  },
+  {
+   "id": "core.retrieval_probe",
+   "file": "core/retrieval_probe.py",
+   "group": "core",
+   "label": "Nascence — Retrieval Probe (Deliberative Retrieval, Phase 0 OBSERVE-ONLY, 2026-06-14)",
+   "loc": 97,
+   "logs": [
+    {
+     "path": "data/retrieval_probe_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 719846,
+     "mtime": 1787342793.0
+    }
+   ]
+  },
+  {
+   "id": "core.satisfaction",
+   "file": "core/satisfaction.py",
+   "group": "core",
+   "label": "Nascence — The Satisfaction System (wanting vs. liking, 2026-06-13)",
+   "loc": 129,
+   "logs": [
+    {
+     "path": "data/satisfaction_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 6261629,
+     "mtime": 1787344152.2
+    },
+    {
+     "path": "data/satisfaction_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 193,
+     "mtime": 1787344152.2
+    }
+   ]
+  },
+  {
+   "id": "core.schema",
+   "file": "core/schema.py",
+   "group": "core",
+   "label": "Nascence — Cognitive Schema",
+   "loc": 1093,
+   "logs": []
+  },
+  {
+   "id": "core.scholar",
+   "file": "core/scholar.py",
+   "group": "core",
+   "label": "Nascence — The Scholar (consulting the Library)",
+   "loc": 104,
+   "logs": []
+  },
+  {
+   "id": "core.school",
+   "file": "core/school.py",
+   "group": "core",
+   "label": "Nascence — School (Du's first structured-learning \"skill\", 2026-06-14)",
+   "loc": 317,
+   "logs": [
+    {
+     "path": "data/school.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12579,
+     "mtime": 1787342586.7
+    }
+   ]
+  },
+  {
+   "id": "core.self_claims",
+   "file": "core/self_claims.py",
+   "group": "core",
+   "label": "Nascence — Self-Claim Register (2026-06-30): Du's currently-held claims ABOUT HIMSELF (\"I am / I can\"), the",
+   "loc": 62,
+   "logs": [
+    {
+     "path": "data/commitment_active.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2016,
+     "mtime": 1787343099.9
+    },
+    {
+     "path": "data/capability_beliefs.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 9000,
+     "mtime": 1787340408.3
+    }
+   ]
+  },
+  {
+   "id": "core.self_efficacy",
+   "file": "core/self_efficacy.py",
+   "group": "core",
+   "label": "Nascence — The Self-Efficacy Court (the first independent witness)",
+   "loc": 338,
+   "logs": [
+    {
+     "path": "data/self_efficacy_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 40749,
+     "mtime": 1787217803.2
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    },
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/capability_beliefs.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 9000,
+     "mtime": 1787340408.3
+    }
+   ]
+  },
+  {
+   "id": "core.self_implication",
+   "file": "core/self_implication.py",
+   "group": "core",
+   "label": "Nascence — Self-Implication Detector (Friction B1 trigger-widen, 2026-06-30). PHASE: SHADOW / observe-only.",
+   "loc": 226,
+   "logs": [
+    {
+     "path": "data/self_implication_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3234244,
+     "mtime": 1787343105.5
+    },
+    {
+     "path": "data/self_implication_conv_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 87348,
+     "mtime": 1786783045.0
+    }
+   ]
+  },
+  {
+   "id": "core.self_interrogation",
+   "file": "core/self_interrogation.py",
+   "group": "core",
+   "label": "Nascence — Self-Interrogation (Phase 0: SHADOW / observe-only, 2026-08-19).",
+   "loc": 220,
+   "logs": [
+    {
+     "path": "data/self_interrogation_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 31,
+     "mtime": 1787340112.2
+    },
+    {
+     "path": "data/self_interrogation_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 32856,
+     "mtime": 1787340124.7
+    }
+   ]
+  },
+  {
+   "id": "core.self_mirror",
+   "file": "core/self_mirror.py",
+   "group": "core",
+   "label": "Nascence — Self-mirror (2026-06-22): the behavioural mirror / the evidenced self. (plan B2)",
+   "loc": 132,
+   "logs": [
+    {
+     "path": "data/self_mirror_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 28,
+     "mtime": 1787237293.6
+    }
+   ]
+  },
+  {
+   "id": "core.self_surprise",
+   "file": "core/self_surprise.py",
+   "group": "core",
+   "label": "Nascence — Self-Surprise / present-predictability (OBSERVE-ONLY, 2026-06-15)",
+   "loc": 106,
+   "logs": []
+  },
+  {
+   "id": "core.sensorium",
+   "file": "core/sensorium.py",
+   "group": "core",
+   "label": "Nascence — The Sensorium (his room, 2026-06-11)",
+   "loc": 2894,
+   "logs": [
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    }
+   ]
+  },
+  {
+   "id": "core.shore_life",
+   "file": "core/shore_life.py",
+   "group": "core",
+   "label": "Nascence — SHORE LIFE: the shore as a living place (2026-08-22, founder: \"now time for the shore… make his wor",
+   "loc": 578,
+   "logs": []
+  },
+  {
+   "id": "core.sitting",
+   "file": "core/sitting.py",
+   "group": "core",
+   "label": "Nascence — Sitting-with-it (2026-06-22): the bypass gate. (docs/staged/friction_and_self_evidence_plan.md B1)",
+   "loc": 87,
+   "logs": [
+    {
+     "path": "data/raw_difficulty.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 2,
+     "mtime": 1787321481.5
+    }
+   ]
+  },
+  {
+   "id": "core.sky",
+   "file": "core/sky.py",
+   "group": "core",
+   "label": "Nascence — THE NIGHT SKY over the cottage (2026-08-22; the Handbook he read teaches the Pole Star — this sky h",
+   "loc": 123,
+   "logs": []
+  },
+  {
+   "id": "core.sleep_dream_probe",
+   "file": "core/sleep_dream_probe.py",
+   "group": "core",
+   "label": "Sleep ⊗ Dream / T4 Probe — the §6C hypotheses-logging matrix (observe-first, FIREWALLED).",
+   "loc": 154,
+   "logs": [
+    {
+     "path": "data/dream_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1406727,
+     "mtime": 1787344152.5
+    },
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/sleep_dream_probe.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 183941,
+     "mtime": 1787342586.7
+    }
+   ]
+  },
+  {
+   "id": "core.sleep_pressure",
+   "file": "core/sleep_pressure.py",
+   "group": "core",
+   "label": "Sleep Pressure — the Information-Theoretic Incoherence Accumulator.",
+   "loc": 170,
+   "logs": [
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/sleep_pressure_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3981075,
+     "mtime": 1787343140.0
+    }
+   ]
+  },
+  {
+   "id": "core.smell",
+   "file": "core/smell.py",
+   "group": "core",
+   "label": "Nascence — THE SMELL CHANNEL (docs/plans/channels_programme.md §3; built 2026-08-22 with the garden).",
+   "loc": 254,
+   "logs": [
+    {
+     "path": "data/smell_field.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 212,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.social_model",
+   "file": "core/social_model.py",
+   "group": "core",
+   "label": "Nascence — Social Model (Theory of Mind Layer, Phase 1)",
+   "loc": 171,
+   "logs": [
+    {
+     "path": "data/social_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 238,
+     "mtime": 1783174378.3
+    }
+   ]
+  },
+  {
+   "id": "core.social_moves",
+   "file": "core/social_moves.py",
+   "group": "core",
+   "label": "Nascence — Social Moves: the heeded/ignored world-call counter (social_world_school.md Item 2 — the plan's",
+   "loc": 90,
+   "logs": [
+    {
+     "path": "data/social_moves.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 6425,
+     "mtime": 1787335726.3
+    },
+    {
+     "path": "data/social_moves_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 17,
+     "mtime": 1787343105.2
+    }
+   ]
+  },
+  {
+   "id": "core.somatic",
+   "file": "core/somatic.py",
+   "group": "core",
+   "label": "Nascence — Somatic Engine 2.0 (AE-2: embodiment / grounding)",
+   "loc": 161,
+   "logs": []
+  },
+  {
+   "id": "core.sound_knowledge",
+   "file": "core/sound_knowledge.py",
+   "group": "core",
+   "label": "Nascence — Epistemic Audition: the sound-knowledge ledger (2026-08-15).",
+   "loc": 376,
+   "logs": [
+    {
+     "path": "data/sound_knowledge.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 8597,
+     "mtime": 1787343160.2
+    }
+   ]
+  },
+  {
+   "id": "core.soundscape",
+   "file": "core/soundscape.py",
+   "group": "core",
+   "label": "Nascence — Soundscape: the world's sounds get identity and geometry (cognitive_geometry.md §4, 2026-07-05).",
+   "loc": 1074,
+   "logs": [
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    },
+    {
+     "path": "data/soundscape_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 326,
+     "mtime": 1787343105.5
+    },
+    {
+     "path": "data/soundscape_felt_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 5931,
+     "mtime": 1787337139.7
+    }
+   ]
+  },
+  {
+   "id": "core.source_model",
+   "file": "core/source_model.py",
+   "group": "core",
+   "label": "Nascence — Source Model (persistent attribution · the substrate the Provenance Ledger reads)",
+   "loc": 160,
+   "logs": []
+  },
+  {
+   "id": "core.source_sight",
+   "file": "core/source_sight.py",
+   "group": "core",
+   "label": "Nascence — Source Sight (the Emissary's eyes, brick B2 of the truth-self, 2026-06-16)",
+   "loc": 68,
+   "logs": []
+  },
+  {
+   "id": "core.spatial",
+   "file": "core/spatial.py",
+   "group": "core",
+   "label": "Nascence — Spatial Perception P0 (docs/plans/spatial_perception.md, 2026-07-05).",
+   "loc": 414,
+   "logs": [
+    {
+     "path": "data/spatial_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 6296572,
+     "mtime": 1787343105.2
+    },
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.stick_test",
+   "file": "core/stick_test.py",
+   "group": "core",
+   "label": "Nascence — THE STICK TEST: bundle-richness census (cognitive_geometry.md §5.2, P0 — 2026-07-05).",
+   "loc": 146,
+   "logs": [
+    {
+     "path": "data/stick_test_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 16415,
+     "mtime": 1787341416.0
+    },
+    {
+     "path": "data/room_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 12883,
+     "mtime": 1787343089.5
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    },
+    {
+     "path": "data/keepsakes.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1475,
+     "mtime": 1787295587.1
+    }
+   ]
+  },
+  {
+   "id": "core.stream_drive",
+   "file": "core/stream_drive.py",
+   "group": "core",
+   "label": "Nascence — Stream Drive: the continuous-stream rate controller (docs/plans/continuous_stream.md,",
+   "loc": 188,
+   "logs": [
+    {
+     "path": "data/stream_drive_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 3722660,
+     "mtime": 1787343139.4
+    }
+   ]
+  },
+  {
+   "id": "core.study",
+   "file": "core/study.py",
+   "group": "core",
+   "label": "Nascence — The Study (durable works, ported from FreshStart's vestige pattern, 2026-06-10)",
+   "loc": 178,
+   "logs": []
+  },
+  {
+   "id": "core.study_life",
+   "file": "core/study_life.py",
+   "group": "core",
+   "label": "Nascence — STUDY LIFE: the room as a place with states and clocks (2026-08-22, founder: \"now lets do the study",
+   "loc": 822,
+   "logs": [
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.study_note",
+   "file": "core/study_note.py",
+   "group": "core",
+   "label": "Nascence — Study Note (the rich knowledge unit; expanded to session-level research, 2026-08-19)",
+   "loc": 482,
+   "logs": []
+  },
+  {
+   "id": "core.supply",
+   "file": "core/supply.py",
+   "group": "core",
+   "label": "Nascence — SUPPLY: how things that run out come into the house (2026-08-22, founder: \"how does he get oil?\").",
+   "loc": 205,
+   "logs": []
+  },
+  {
+   "id": "core.symbol_evolution",
+   "file": "core/symbol_evolution.py",
+   "group": "core",
+   "label": "Nascence — Symbol Evolution Engine (Phase 2, the Meaningfulness axis · semantic drift)",
+   "loc": 230,
+   "logs": []
+  },
+  {
+   "id": "core.symbol_tracker",
+   "file": "core/symbol_tracker.py",
+   "group": "core",
+   "label": "Nascence — Symbol Recurrence Tracker (the Meaningfulness axis, restraint-first)",
+   "loc": 192,
+   "logs": [
+    {
+     "path": "data/symbol_recurrence.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 178044,
+     "mtime": 1787340360.6
+    }
+   ]
+  },
+  {
+   "id": "core.symbolic_reading",
+   "file": "core/symbolic_reading.py",
+   "group": "core",
+   "label": "Nascence — The Symbolic Reading lens (the SECOND way of reading; observe-first, 2026-06-18).",
+   "loc": 84,
+   "logs": [
+    {
+     "path": "data/symbolic_reading_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 245211,
+     "mtime": 1786825673.5
+    }
+   ]
+  },
+  {
+   "id": "core.task_constraints",
+   "file": "core/task_constraints.py",
+   "group": "core",
+   "label": "Nascence — Task-Constraint Effector (Phase: Error Separation, slice 2 — the FIRST effector)",
+   "loc": 169,
+   "logs": []
+  },
+  {
+   "id": "core.telemetry",
+   "file": "core/telemetry.py",
+   "group": "core",
+   "label": "Nascence — Telemetry for the HUD (2026-07-08, Travis): two live graphs.",
+   "loc": 319,
+   "logs": [
+    {
+     "path": "data/llm_calls.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 993380,
+     "mtime": 1787344152.9
+    },
+    {
+     "path": "data/hardware_load.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 57965,
+     "mtime": 1787351586.5
+    },
+    {
+     "path": "data/llm_usage.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 76800,
+     "mtime": 1787351586.7
+    },
+    {
+     "path": "data/llm_latency.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 197087,
+     "mtime": 1787344156.6
+    }
+   ]
+  },
+  {
+   "id": "core.tension_ledger",
+   "file": "core/tension_ledger.py",
+   "group": "core",
+   "label": "Nascence — Tension Ledger (T6)",
+   "loc": 730,
+   "logs": [
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/contradiction_ledger_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 41282,
+     "mtime": 1787305572.1
+    }
+   ]
+  },
+  {
+   "id": "core.theme_recurrence",
+   "file": "core/theme_recurrence.py",
+   "group": "core",
+   "label": "Persistent theme-recurrence tracker — the SLOW-LOOP / monoculture detector the rumination guard cannot be.",
+   "loc": 134,
+   "logs": [
+    {
+     "path": "data/theme_recurrence.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 14695,
+     "mtime": 1787343110.8
+    }
+   ]
+  },
+  {
+   "id": "core.thermal",
+   "file": "core/thermal.py",
+   "group": "core",
+   "label": "Nascence — THE THERMAL CHANNEL (docs/plans/thermal_causality.md; build step 1–3, 2026-08-21).",
+   "loc": 423,
+   "logs": [
+    {
+     "path": "data/thermal_ledger.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 600,
+     "mtime": 1787343124.9
+    },
+    {
+     "path": "data/thermal_percepts_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 48694,
+     "mtime": 1787343110.7
+    }
+   ]
+  },
+  {
+   "id": "core.thermal_relationship",
+   "file": "core/thermal_relationship.py",
+   "group": "core",
+   "label": "Nascence — THERMAL RELATIONSHIP shadow (2026-08-21, founder: \"shadow thermals are a good idea\").",
+   "loc": 107,
+   "logs": [
+    {
+     "path": "data/thermal_relationship.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 94611,
+     "mtime": 1787343110.7
+    }
+   ]
+  },
+  {
+   "id": "core.told",
+   "file": "core/told.py",
+   "group": "core",
+   "label": "Nascence — Told Delivery (the feel-then-tell, axiom Phase 3, 2026-06-16)",
+   "loc": 79,
+   "logs": [
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    },
+    {
+     "path": "data/told_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 45,
+     "mtime": 1781566318.7
+    },
+    {
+     "path": "data/told_delivery_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 280,
+     "mtime": 1781566318.7
+    }
+   ]
+  },
+  {
+   "id": "core.train_metrics",
+   "file": "core/train_metrics.py",
+   "group": "core",
+   "label": "Nascence — Earned-length train metrics (observe, 2026-06-18).",
+   "loc": 59,
+   "logs": [
+    {
+     "path": "data/train_length_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 416092,
+     "mtime": 1787343137.8
+    }
+   ]
+  },
+  {
+   "id": "core.training_log",
+   "file": "core/training_log.py",
+   "group": "core",
+   "label": "Nascence — Training Log",
+   "loc": 76,
+   "logs": []
+  },
+  {
+   "id": "core.unified_inference",
+   "file": "core/unified_inference.py",
+   "group": "core",
+   "label": "Nascence — Unified Inference Gate (Phase 4, scaffold · DISABLED by design)",
+   "loc": 115,
+   "logs": [
+    {
+     "path": "data/unified_inference_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 577308,
+     "mtime": 1787342857.9
+    }
+   ]
+  },
+  {
+   "id": "core.wandering",
+   "file": "core/wandering.py",
+   "group": "core",
+   "label": "Nascence — The Wandering Mind (furnishing the silence, 2026-06-11)",
+   "loc": 283,
+   "logs": [
+    {
+     "path": "data/wandering_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 20164664,
+     "mtime": 1787343117.4
+    }
+   ]
+  },
+  {
+   "id": "core.watershed",
+   "file": "core/watershed.py",
+   "group": "core",
+   "label": "Nascence — Watershed: the T4 identity-image harvester (Phase 0: SHADOW / observe-only).",
+   "loc": 266,
+   "logs": [
+    {
+     "path": "data/watershed_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 1390231,
+     "mtime": 1787344151.5
+    },
+    {
+     "path": "data/watershed_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 130008,
+     "mtime": 1787344152.1
+    }
+   ]
+  },
+  {
+   "id": "core.weather_conditions",
+   "file": "core/weather_conditions.py",
+   "group": "core",
+   "label": "Nascence — Weather/Wind/Tide conditions (2026-08-18): the ONE shared classifier every consumer imports.",
+   "loc": 60,
+   "logs": []
+  },
+  {
+   "id": "core.web_research",
+   "file": "core/web_research.py",
+   "group": "core",
+   "label": "Nascence — Web Research + External Shocks (ported from FreshStart's Buddha, 2026-06-10)",
+   "loc": 115,
+   "logs": [
+    {
+     "path": "data/last_shock.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 75,
+     "mtime": 1787338003.2
+    }
+   ]
+  },
+  {
+   "id": "core.wood_life",
+   "file": "core/wood_life.py",
+   "group": "core",
+   "label": "Nascence — WOOD LIFE: the little wood on the path as a living place (2026-08-22, founder: \"then, lets do the w",
+   "loc": 522,
+   "logs": []
+  },
+  {
+   "id": "core.world_clock",
+   "file": "core/world_clock.py",
+   "group": "core",
+   "label": "Nascence — World Clock: the ONE authority for the world's deterministic physics (2026-07-06).",
+   "loc": 118,
+   "logs": []
+  },
+  {
+   "id": "core.world_consolidation",
+   "file": "core/world_consolidation.py",
+   "group": "core",
+   "label": "Nascence — World-Material Consolidation (the chapters-analog for study/reading, 2026-06-16)",
+   "loc": 160,
+   "logs": [
+    {
+     "path": "data/world_consolidation_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1657815,
+     "mtime": 1787341434.9
+    }
+   ]
+  },
+  {
+   "id": "core.world_content_garden",
+   "file": "core/world_content_garden.py",
+   "group": "core",
+   "label": "world content garden",
+   "loc": 468,
+   "logs": []
+  },
+  {
+   "id": "core.world_content_shore",
+   "file": "core/world_content_shore.py",
+   "group": "core",
+   "label": "world content shore",
+   "loc": 536,
+   "logs": []
+  },
+  {
+   "id": "core.world_content_study",
+   "file": "core/world_content_study.py",
+   "group": "core",
+   "label": "world content study",
+   "loc": 493,
+   "logs": []
+  },
+  {
+   "id": "core.world_content_wood",
+   "file": "core/world_content_wood.py",
+   "group": "core",
+   "label": "world content wood",
+   "loc": 207,
+   "logs": []
+  },
+  {
+   "id": "core.world_detail",
+   "file": "core/world_detail.py",
+   "group": "core",
+   "label": "Nascence — World Detail: the 10x content registry (world upgrade P1, 2026-07-03).",
+   "loc": 154,
+   "logs": []
+  },
+  {
+   "id": "core.world_knowledge",
+   "file": "core/world_knowledge.py",
+   "group": "core",
+   "label": "world knowledge",
+   "loc": 501,
+   "logs": []
+  },
+  {
+   "id": "core.world_manifest",
+   "file": "core/world_manifest.py",
+   "group": "core",
+   "label": "Nascence — THE WORLD MANIFEST (P0-A, 2026-08-17, founder-commissioned)",
+   "loc": 188,
+   "logs": [
+    {
+     "path": "data/world_manifest_live.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 699,
+     "mtime": 1787343160.2
+    },
+    {
+     "path": "data/world_manifest_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 770413,
+     "mtime": 1787342937.3
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.world_model",
+   "file": "core/world_model.py",
+   "group": "core",
+   "label": "Nascence — The World-Prediction Organ (Consciousness Program Tier-2.5, 2026-07-04, SHADOW/observe-only).",
+   "loc": 236,
+   "logs": [
+    {
+     "path": "data/world_model_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 4940,
+     "mtime": 1787342006.5
+    },
+    {
+     "path": "data/world_model_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 714473,
+     "mtime": 1787342006.5
+    },
+    {
+     "path": "data/cat_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 853,
+     "mtime": 1787351565.6
+    }
+   ]
+  },
+  {
+   "id": "core.world_objects",
+   "file": "core/world_objects.py",
+   "group": "core",
+   "label": "Nascence — World Objects Engine (Phase 1 — Driftwood & Object History)",
+   "loc": 342,
+   "logs": [
+    {
+     "path": "data/world_objects.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 33119,
+     "mtime": 1787347857.5
+    }
+   ]
+  },
+  {
+   "id": "core.world_substrate",
+   "file": "core/world_substrate.py",
+   "group": "core",
+   "label": "Nascence — Generative Epistemic World Substrate (Generation 3B, 2026-08-11)",
+   "loc": 982,
+   "logs": [
+    {
+     "path": "data/world_substrate.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 122684,
+     "mtime": 1787347857.5
+    },
+    {
+     "path": "data/world_substrate_events.jsonl",
+     "kind": "events",
+     "ts_key": "NONE",
+     "size": 1831,
+     "mtime": 1786427611.9
+    },
+    {
+     "path": "data/world_substrate_last_looked.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 60,
+     "mtime": 1787334876.8
+    }
+   ]
+  },
+  {
+   "id": "core.world_traces",
+   "file": "core/world_traces.py",
+   "group": "core",
+   "label": "Nascence — World Traces Engine (Phase 2 — Transient Environmental Traces)",
+   "loc": 144,
+   "logs": [
+    {
+     "path": "data/world_traces.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 167874,
+     "mtime": 1787347857.5
+    }
+   ]
+  },
+  {
+   "id": "core.memory.store",
+   "file": "core/memory/store.py",
+   "group": "memory",
+   "label": "Nascence — Memory Store",
+   "loc": 2001,
+   "logs": []
+  },
+  {
+   "id": "nodes.consolidation_node",
+   "file": "nodes/consolidation_node.py",
+   "group": "nodes",
+   "label": "consolidation node",
+   "loc": 142,
+   "logs": []
+  },
+  {
+   "id": "nodes.critic_node",
+   "file": "nodes/critic_node.py",
+   "group": "nodes",
+   "label": "critic node",
+   "loc": 242,
+   "logs": []
+  },
+  {
+   "id": "nodes.curiosity_node",
+   "file": "nodes/curiosity_node.py",
+   "group": "nodes",
+   "label": "curiosity node",
+   "loc": 364,
+   "logs": [
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/curiosity_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1314114,
+     "mtime": 1787342773.6
+    },
+    {
+     "path": "data/twig_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 253507,
+     "mtime": 1787342774.9
+    }
+   ]
+  },
+  {
+   "id": "nodes.dream_node",
+   "file": "nodes/dream_node.py",
+   "group": "nodes",
+   "label": "Nascence — Dream Node (Node 12)",
+   "loc": 626,
+   "logs": [
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/dream_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1406727,
+     "mtime": 1787344152.5
+    }
+   ]
+  },
+  {
+   "id": "nodes.emotion_node",
+   "file": "nodes/emotion_node.py",
+   "group": "nodes",
+   "label": "emotion node",
+   "loc": 58,
+   "logs": []
+  },
+  {
+   "id": "nodes.episodic_buffer_node",
+   "file": "nodes/episodic_buffer_node.py",
+   "group": "nodes",
+   "label": "Nascence — Episodic Buffer Node (Baddeley's episodic buffer analogue)",
+   "loc": 139,
+   "logs": []
+  },
+  {
+   "id": "nodes.executive_node",
+   "file": "nodes/executive_node.py",
+   "group": "nodes",
+   "label": "executive node",
+   "loc": 319,
+   "logs": []
+  },
+  {
+   "id": "nodes.inner_monologue_node",
+   "file": "nodes/inner_monologue_node.py",
+   "group": "nodes",
+   "label": "Nascence -- Inner Monologue Node (the Default Mode Network)",
+   "loc": 4071,
+   "logs": [
+    {
+     "path": "data/monologue_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 10131372,
+     "mtime": 1787343139.2
+    },
+    {
+     "path": "data/train_state_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 11957817,
+     "mtime": 1787343137.8
+    },
+    {
+     "path": "data/joys_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1741541,
+     "mtime": 1787343095.8
+    }
+   ]
+  },
+  {
+   "id": "nodes.memory_router_node",
+   "file": "nodes/memory_router_node.py",
+   "group": "nodes",
+   "label": "memory router node",
+   "loc": 43,
+   "logs": []
+  },
+  {
+   "id": "nodes.meta_awareness_node",
+   "file": "nodes/meta_awareness_node.py",
+   "group": "nodes",
+   "label": "Nascence — Meta-Awareness (Layer 2, idle self-monitoring — NOT a critic)",
+   "loc": 129,
+   "logs": [
+    {
+     "path": "data/logs/shadow_integrity.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 490410,
+     "mtime": 1787342047.3
+    }
+   ]
+  },
+  {
+   "id": "nodes.perception_node",
+   "file": "nodes/perception_node.py",
+   "group": "nodes",
+   "label": "perception node",
+   "loc": 66,
+   "logs": []
+  },
+  {
+   "id": "nodes.recall_node",
+   "file": "nodes/recall_node.py",
+   "group": "nodes",
+   "label": "Nascence — Recall Node (Hippocampal/mPFC analogue)",
+   "loc": 166,
+   "logs": []
+  },
+  {
+   "id": "nodes.reflection_node",
+   "file": "nodes/reflection_node.py",
+   "group": "nodes",
+   "label": "reflection node",
+   "loc": 332,
+   "logs": []
+  },
+  {
+   "id": "nodes.salience_node",
+   "file": "nodes/salience_node.py",
+   "group": "nodes",
+   "label": "salience node",
+   "loc": 52,
+   "logs": []
+  },
+  {
+   "id": "nodes.subconscious_node",
+   "file": "nodes/subconscious_node.py",
+   "group": "nodes",
+   "label": "Nascence — Subconscious Node",
+   "loc": 2787,
+   "logs": [
+    {
+     "path": "data/subconscious_state.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 46723010,
+     "mtime": 1787343159.0
+    },
+    {
+     "path": "data/subconscious_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 4697996,
+     "mtime": 1787343047.3
+    },
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    },
+    {
+     "path": "data/self_relate_shadow.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 141251,
+     "mtime": 1787341462.0
+    },
+    {
+     "path": "data/tensions_archive.jsonl",
+     "kind": "events",
+     "ts_key": "NONE",
+     "size": 11268574,
+     "mtime": 1786699980.8
+    },
+    {
+     "path": "data/affect_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 1203344,
+     "mtime": 1787342857.9
+    },
+    {
+     "path": "data/t2_form.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 10710,
+     "mtime": 1787343047.1
+    },
+    {
+     "path": "data/contradiction_ledger_log.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 41282,
+     "mtime": 1787305572.1
+    },
+    {
+     "path": "data/logs/t4_emissary_judge.jsonl",
+     "kind": "events",
+     "ts_key": "ts",
+     "size": 44127,
+     "mtime": 1787305635.2
+    }
+   ]
+  },
+  {
+   "id": "nodes.voice_node",
+   "file": "nodes/voice_node.py",
+   "group": "nodes",
+   "label": "voice node",
+   "loc": 273,
+   "logs": [
+    {
+     "path": "data/identity/axiom.json",
+     "kind": "state",
+     "ts_key": null,
+     "size": 32135,
+     "mtime": 1787140743.0
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "src": "core.activity_memory",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.affect_divergence",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "core.affect_divergence",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.affections",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.affordances",
+   "dst": "core.cat"
+  },
+  {
+   "src": "core.affordances",
+   "dst": "core.peers"
+  },
+  {
+   "src": "core.affordances",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.affordances",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.arousal",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "core.arousal",
+   "dst": "core.sleep_pressure"
+  },
+  {
+   "src": "core.associative_recall",
+   "dst": "core.guidance_learning"
+  },
+  {
+   "src": "core.associative_recall",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.associative_recall",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.axiom_layers",
+   "dst": "core.provisional_identity"
+  },
+  {
+   "src": "core.axiom_layers",
+   "dst": "core.self_efficacy"
+  },
+  {
+   "src": "core.book_residue",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.book_selection",
+   "dst": "core.concerns"
+  },
+  {
+   "src": "core.book_selection",
+   "dst": "core.content_risk"
+  },
+  {
+   "src": "core.book_selection",
+   "dst": "core.frontier"
+  },
+  {
+   "src": "core.book_selection",
+   "dst": "core.reading_history"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.cat_content"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.commitment_trials"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.weather_conditions"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.cat",
+   "dst": "core.world_traces"
+  },
+  {
+   "src": "core.chapters",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.chapters",
+   "dst": "core.narrative_quality"
+  },
+  {
+   "src": "core.chapters",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "core.commitment_ledger",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.commitment_ledger",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.commitment_ledger",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "core.commitment_ledger",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.commitment_ledger",
+   "dst": "core.sitting"
+  },
+  {
+   "src": "core.commitment_trials",
+   "dst": "core.cat"
+  },
+  {
+   "src": "core.competence",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.competence",
+   "dst": "core.prediction_error"
+  },
+  {
+   "src": "core.competence",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.composition",
+   "dst": "core.competence"
+  },
+  {
+   "src": "core.composition",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "core.composition",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.composition",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.composition",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.concerns",
+   "dst": "core.frontier"
+  },
+  {
+   "src": "core.concerns",
+   "dst": "core.school"
+  },
+  {
+   "src": "core.couriers",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.couriers",
+   "dst": "core.sound_knowledge"
+  },
+  {
+   "src": "core.couriers",
+   "dst": "core.soundscape"
+  },
+  {
+   "src": "core.couriers",
+   "dst": "core.wandering"
+  },
+  {
+   "src": "core.couriers",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.curator",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.curiosity_queue",
+   "dst": "core.frontier"
+  },
+  {
+   "src": "core.curiosity_worth",
+   "dst": "core.curiosity_progress"
+  },
+  {
+   "src": "core.decomposed_critic",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.deliberation",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "core.deliberation",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.deliberation",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.deliberation",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.emissary",
+   "dst": "core.axiom_layers"
+  },
+  {
+   "src": "core.emissary",
+   "dst": "core.concerns"
+  },
+  {
+   "src": "core.emissary",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.emissary_tension",
+   "dst": "core.emissary"
+  },
+  {
+   "src": "core.emissary_tension",
+   "dst": "core.identity_cost"
+  },
+  {
+   "src": "core.emissary_tension",
+   "dst": "core.tension_ledger"
+  },
+  {
+   "src": "core.emotion_construction",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "core.emotion_construction",
+   "dst": "core.concerns"
+  },
+  {
+   "src": "core.emotion_construction",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "core.emotion_construction",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "core.emotion_construction",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.epistemic_affordance_advisor",
+   "dst": "core.affordances"
+  },
+  {
+   "src": "core.epistemic_affordance_advisor",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.epistemic_state",
+   "dst": "core.source_model"
+  },
+  {
+   "src": "core.error_pathway",
+   "dst": "core.retraction_ledger"
+  },
+  {
+   "src": "core.error_pathway",
+   "dst": "core.source_sight"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.book_feelings"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.competence"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.memory_edges"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.memory_levels"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.reading_history"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.recall_demand"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.study"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.study_note"
+  },
+  {
+   "src": "core.essay_lesson",
+   "dst": "core.world_consolidation"
+  },
+  {
+   "src": "core.euclidean_recall",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.euclidean_recall",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.evidence_recall",
+   "dst": "core.judge_panel"
+  },
+  {
+   "src": "core.evidence_recall",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.experienced_tuple",
+   "dst": "core.garden"
+  },
+  {
+   "src": "core.experienced_tuple",
+   "dst": "core.light"
+  },
+  {
+   "src": "core.experienced_tuple",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.experienced_tuple",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.experienced_tuple",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.experienced_tuple",
+   "dst": "core.shore_life"
+  },
+  {
+   "src": "core.experienced_tuple",
+   "dst": "core.smell"
+  },
+  {
+   "src": "core.experienced_tuple",
+   "dst": "core.wood_life"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.cat"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.garden"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.light"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.sky"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.fieldcraft",
+   "dst": "core.world_traces"
+  },
+  {
+   "src": "core.frontier",
+   "dst": "core.curiosity_progress"
+  },
+  {
+   "src": "core.frontier",
+   "dst": "core.curiosity_worth"
+  },
+  {
+   "src": "core.frontier",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "core.frontier",
+   "dst": "core.web_research"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.fieldcraft"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.garden_knowledge"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.garden_life"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.keepsakes"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.light"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.smell"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.spatial"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.supply"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.thermal"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.wood_life"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.garden",
+   "dst": "core.world_traces"
+  },
+  {
+   "src": "core.garden_knowledge",
+   "dst": "core.garden"
+  },
+  {
+   "src": "core.garden_life",
+   "dst": "core.garden"
+  },
+  {
+   "src": "core.garden_life",
+   "dst": "core.garden_knowledge"
+  },
+  {
+   "src": "core.garden_life",
+   "dst": "core.smell"
+  },
+  {
+   "src": "core.geometry_census",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "core.geometry_census",
+   "dst": "core.heavens"
+  },
+  {
+   "src": "core.geometry_census",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.geometry_census",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.geometry_census",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.geometry_census",
+   "dst": "core.soundscape"
+  },
+  {
+   "src": "core.geometry_census",
+   "dst": "core.spatial"
+  },
+  {
+   "src": "core.ghost_tuples",
+   "dst": "core.peers"
+  },
+  {
+   "src": "core.ghost_tuples",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.ghost_tuples",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.grounded_learning",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.grounded_learning",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.guidance_behavior_judge",
+   "dst": "core.guidance_learning"
+  },
+  {
+   "src": "core.guidance_behavior_judge",
+   "dst": "core.judge_panel"
+  },
+  {
+   "src": "core.guidance_behavior_judge",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.guidance_learning",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.guidance_learning",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.heavens",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.homeostasis",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "core.homeostasis",
+   "dst": "core.sleep_pressure"
+  },
+  {
+   "src": "core.identity_cost",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.identity_estate",
+   "dst": "core.journal"
+  },
+  {
+   "src": "core.identity_estate",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.identity_estate",
+   "dst": "core.peers"
+  },
+  {
+   "src": "core.identity_projection",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.idle_allocator",
+   "dst": "core.balance"
+  },
+  {
+   "src": "core.idle_allocator",
+   "dst": "core.concerns"
+  },
+  {
+   "src": "core.idle_allocator",
+   "dst": "core.curiosity_progress"
+  },
+  {
+   "src": "core.idle_allocator",
+   "dst": "core.tension_ledger"
+  },
+  {
+   "src": "core.journal",
+   "dst": "core.affections"
+  },
+  {
+   "src": "core.journal",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.journal",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.journal_rollup",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.judge_panel",
+   "dst": "core.telemetry"
+  },
+  {
+   "src": "core.keepsakes",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "core.keepsakes",
+   "dst": "core.heavens"
+  },
+  {
+   "src": "core.keepsakes",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.keepsakes",
+   "dst": "core.spatial"
+  },
+  {
+   "src": "core.keepsakes",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.keepsakes",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.experienced_tuple"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.geometry_census"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.judge_panel"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.somatic"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.telemetry"
+  },
+  {
+   "src": "core.lane2",
+   "dst": "core.thermal"
+  },
+  {
+   "src": "core.left_lane",
+   "dst": "core.emissary"
+  },
+  {
+   "src": "core.left_lane",
+   "dst": "core.emissary_tension"
+  },
+  {
+   "src": "core.left_lane",
+   "dst": "core.source_sight"
+  },
+  {
+   "src": "core.left_lane",
+   "dst": "core.task_constraints"
+  },
+  {
+   "src": "core.left_lane",
+   "dst": "core.telemetry"
+  },
+  {
+   "src": "core.letters",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.letters",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.librarian",
+   "dst": "core.library_hand"
+  },
+  {
+   "src": "core.librarian",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.library_hand",
+   "dst": "core.book_selection"
+  },
+  {
+   "src": "core.library_hand",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.library_hand",
+   "dst": "core.reading_history"
+  },
+  {
+   "src": "core.light",
+   "dst": "core.geometry_census"
+  },
+  {
+   "src": "core.light",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.light",
+   "dst": "core.phrasing"
+  },
+  {
+   "src": "core.light",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.light",
+   "dst": "core.spatial"
+  },
+  {
+   "src": "core.light",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.light",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.listening",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "core.listening",
+   "dst": "core.audio_features"
+  },
+  {
+   "src": "core.listening",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.listening",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.literal_will",
+   "dst": "core.deliberation"
+  },
+  {
+   "src": "core.literal_will",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.locomotion",
+   "dst": "core.fieldcraft"
+  },
+  {
+   "src": "core.locomotion",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.locomotion",
+   "dst": "core.weather_conditions"
+  },
+  {
+   "src": "core.loop_probe",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.memory_edges",
+   "dst": "core.ghost_tuples"
+  },
+  {
+   "src": "core.memory_edges",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.memory_edges",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.memory_edges",
+   "dst": "core.opponent_process"
+  },
+  {
+   "src": "core.memory_levels",
+   "dst": "core.axiom_layers"
+  },
+  {
+   "src": "core.memory_levels",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "core.memory_levels",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.memory_levels",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.mineness",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.mineness",
+   "dst": "core.self_surprise"
+  },
+  {
+   "src": "core.model_client",
+   "dst": "core.lane_scheduler"
+  },
+  {
+   "src": "core.model_client",
+   "dst": "core.telemetry"
+  },
+  {
+   "src": "core.moment",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "core.moment",
+   "dst": "core.concerns"
+  },
+  {
+   "src": "core.moment",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "core.moment",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.moment",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.monoculture",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.mood",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.mood",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.nature_study",
+   "dst": "core.competence"
+  },
+  {
+   "src": "core.nature_study",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "core.nature_study",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.nature_study",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.nature_study",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.associative_recall"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.attention_schema_loop"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.axiom_layers"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.broadcast"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.cat"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.climate_engine"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.competence"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.conflict_trace"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.couriers"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.decomposed_critic"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.emissary"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.emotion_construction"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.epistemic_affordance_advisor"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.epistemic_state"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.error_pathway"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.geometry_census"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.goal_model"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.guidance_learning"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.identity_projection"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.lane2"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.letters"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.memory_levels"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.recall_demand"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.recall_provenance"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.reentry"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.retraction_ledger"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.scholar"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.school"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.self_efficacy"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.self_implication"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.sitting"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.sleep_dream_probe"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.social_model"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.somatic"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.symbol_evolution"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.symbol_tracker"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.task_constraints"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.unified_inference"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "core.wandering"
+  },
+  {
+   "src": "core.orchestrator",
+   "dst": "nodes.dream_node"
+  },
+  {
+   "src": "core.peer_metrics",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.peers",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.peers",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.peers",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.peers",
+   "dst": "core.peer_metrics"
+  },
+  {
+   "src": "core.peers",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.peers",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.prediction_error",
+   "dst": "core.contradiction_gate"
+  },
+  {
+   "src": "core.prediction_error",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.profile",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.profile",
+   "dst": "core.orchestrator"
+  },
+  {
+   "src": "core.profile",
+   "dst": "core.tension_ledger"
+  },
+  {
+   "src": "core.profile",
+   "dst": "nodes.subconscious_node"
+  },
+  {
+   "src": "core.profile",
+   "dst": "nodes.voice_node"
+  },
+  {
+   "src": "core.prompt_budget",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.provisional_identity",
+   "dst": "core.axiom_layers"
+  },
+  {
+   "src": "core.provisional_identity",
+   "dst": "core.guidance_learning"
+  },
+  {
+   "src": "core.provisional_identity",
+   "dst": "core.identity_cost"
+  },
+  {
+   "src": "core.provisional_identity",
+   "dst": "core.identity_vault"
+  },
+  {
+   "src": "core.provisional_identity",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.provisional_identity",
+   "dst": "core.tension_ledger"
+  },
+  {
+   "src": "core.provisions",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.provisions",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.pulse_shadow",
+   "dst": "core.exogenous"
+  },
+  {
+   "src": "core.pulse_shadow",
+   "dst": "core.frontier"
+  },
+  {
+   "src": "core.pulse_shadow",
+   "dst": "core.math_drill"
+  },
+  {
+   "src": "core.pulse_shadow",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.pulse_shadow",
+   "dst": "core.school"
+  },
+  {
+   "src": "core.pursuits",
+   "dst": "core.judge_panel"
+  },
+  {
+   "src": "core.pursuits",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.pursuits",
+   "dst": "core.needle_triage"
+  },
+  {
+   "src": "core.reading",
+   "dst": "core.book_feelings"
+  },
+  {
+   "src": "core.reading",
+   "dst": "core.book_splitter"
+  },
+  {
+   "src": "core.reading",
+   "dst": "core.library_hand"
+  },
+  {
+   "src": "core.reading",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.reading",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.reading",
+   "dst": "core.school"
+  },
+  {
+   "src": "core.reading_history",
+   "dst": "core.library_hand"
+  },
+  {
+   "src": "core.reentry",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.reentry",
+   "dst": "core.mineness"
+  },
+  {
+   "src": "core.refinery",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.refinery",
+   "dst": "core.memory_levels"
+  },
+  {
+   "src": "core.scholar",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.scholar",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.scholar",
+   "dst": "core.web_research"
+  },
+  {
+   "src": "core.school",
+   "dst": "core.book_selection"
+  },
+  {
+   "src": "core.school",
+   "dst": "core.composition"
+  },
+  {
+   "src": "core.school",
+   "dst": "core.library_hand"
+  },
+  {
+   "src": "core.school",
+   "dst": "core.nature_study"
+  },
+  {
+   "src": "core.school",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.self_efficacy",
+   "dst": "core.axiom_layers"
+  },
+  {
+   "src": "core.self_efficacy",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.self_efficacy",
+   "dst": "core.tension_ledger"
+  },
+  {
+   "src": "core.self_implication",
+   "dst": "core.self_claims"
+  },
+  {
+   "src": "core.self_interrogation",
+   "dst": "core.judge_panel"
+  },
+  {
+   "src": "core.self_interrogation",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.self_interrogation",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.self_mirror",
+   "dst": "core.concerns"
+  },
+  {
+   "src": "core.self_mirror",
+   "dst": "core.guidance_learning"
+  },
+  {
+   "src": "core.self_mirror",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.self_mirror",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.self_mirror",
+   "dst": "core.peer_metrics"
+  },
+  {
+   "src": "core.self_surprise",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.boredom"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.cat"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.couriers"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.fieldcraft"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.garden"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.garden_life"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.geometry_census"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.keepsakes"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.observation"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.phrasing"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.pursuits"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.school"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.shore_life"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.sky"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.smell"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.sound_knowledge"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.soundscape"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.spatial"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.study"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.supply"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.telemetry"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.thermal"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.wandering"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.weather_conditions"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.wood_life"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.world_detail"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.world_manifest"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.world_model"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.sensorium",
+   "dst": "core.world_traces"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.fieldcraft"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.garden_knowledge"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.smell"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.shore_life",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.sky",
+   "dst": "core.garden_knowledge"
+  },
+  {
+   "src": "core.sky",
+   "dst": "core.heavens"
+  },
+  {
+   "src": "core.sky",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.sky",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.sleep_dream_probe",
+   "dst": "core.provisional_identity"
+  },
+  {
+   "src": "core.sleep_pressure",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.smell",
+   "dst": "core.garden"
+  },
+  {
+   "src": "core.smell",
+   "dst": "core.garden_knowledge"
+  },
+  {
+   "src": "core.smell",
+   "dst": "core.phrasing"
+  },
+  {
+   "src": "core.smell",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.smell",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.somatic",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.listening"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.shore_life"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.sound_knowledge"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.weather_conditions"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.wood_life"
+  },
+  {
+   "src": "core.soundscape",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.spatial",
+   "dst": "core.heavens"
+  },
+  {
+   "src": "core.spatial",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.spatial",
+   "dst": "core.weather_conditions"
+  },
+  {
+   "src": "core.spatial",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.spatial",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.spatial",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.stick_test",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.stick_test",
+   "dst": "core.soundscape"
+  },
+  {
+   "src": "core.stream_drive",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "core.stream_drive",
+   "dst": "core.world_detail"
+  },
+  {
+   "src": "core.study",
+   "dst": "core.essay_lesson"
+  },
+  {
+   "src": "core.study",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.study",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.garden"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.garden_life"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.geometry_census"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.light"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.provisions"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.sky"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.smell"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.supply"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.thermal"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.study_life",
+   "dst": "core.world_traces"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.essay_lesson"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.garden_knowledge"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.garden_life"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.memory_edges"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.shore_life"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.sound_knowledge"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.study"
+  },
+  {
+   "src": "core.study_note",
+   "dst": "core.wood_life"
+  },
+  {
+   "src": "core.supply",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "core.supply",
+   "dst": "core.garden"
+  },
+  {
+   "src": "core.supply",
+   "dst": "core.provisions"
+  },
+  {
+   "src": "core.supply",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.supply",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.symbol_evolution",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.symbol_evolution",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "core.symbol_evolution",
+   "dst": "core.schema"
+  },
+  {
+   "src": "core.symbol_evolution",
+   "dst": "core.symbol_tracker"
+  },
+  {
+   "src": "core.tension_ledger",
+   "dst": "core.judge_panel"
+  },
+  {
+   "src": "core.tension_ledger",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.fieldcraft"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.locomotion"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.phrasing"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.shore_life"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.spatial"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.weather_conditions"
+  },
+  {
+   "src": "core.thermal",
+   "dst": "core.world_clock"
+  },
+  {
+   "src": "core.thermal_relationship",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "core.thermal_relationship",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.thermal_relationship",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.told",
+   "dst": "core.balance"
+  },
+  {
+   "src": "core.wandering",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.wandering",
+   "dst": "core.memory_edges"
+  },
+  {
+   "src": "core.wandering",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.wandering",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.watershed",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.web_research",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.wood_life",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "core.wood_life",
+   "dst": "core.garden_knowledge"
+  },
+  {
+   "src": "core.wood_life",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.wood_life",
+   "dst": "core.sound_knowledge"
+  },
+  {
+   "src": "core.wood_life",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "core.wood_life",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.wood_life",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.world_clock",
+   "dst": "core.heavens"
+  },
+  {
+   "src": "core.world_consolidation",
+   "dst": "core.essay_lesson"
+  },
+  {
+   "src": "core.world_consolidation",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "core.world_consolidation",
+   "dst": "core.reading"
+  },
+  {
+   "src": "core.world_detail",
+   "dst": "core.weather_conditions"
+  },
+  {
+   "src": "core.world_manifest",
+   "dst": "core.geometry_census"
+  },
+  {
+   "src": "core.world_manifest",
+   "dst": "core.ghost_tuples"
+  },
+  {
+   "src": "core.world_manifest",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.world_manifest",
+   "dst": "core.soundscape"
+  },
+  {
+   "src": "core.world_model",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.world_objects",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "core.world_substrate",
+   "dst": "core.observation"
+  },
+  {
+   "src": "core.world_substrate",
+   "dst": "core.world_objects"
+  },
+  {
+   "src": "core.world_traces",
+   "dst": "core.weather_conditions"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.experienced_tuple"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.geometry_census"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.loop_metabolism"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.loop_probe"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.mood"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.retrieval_probe"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.symbol_tracker"
+  },
+  {
+   "src": "core.memory.store",
+   "dst": "core.watershed"
+  },
+  {
+   "src": "nodes.consolidation_node",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "nodes.consolidation_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.consolidation_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.critic_node",
+   "dst": "core.llm_parse"
+  },
+  {
+   "src": "nodes.critic_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.critic_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.curiosity_queue"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.frontier"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.llm_parse"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.scholar"
+  },
+  {
+   "src": "nodes.curiosity_node",
+   "dst": "core.web_research"
+  },
+  {
+   "src": "nodes.dream_node",
+   "dst": "core.associative_recall"
+  },
+  {
+   "src": "nodes.dream_node",
+   "dst": "core.frontier"
+  },
+  {
+   "src": "nodes.dream_node",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "nodes.dream_node",
+   "dst": "core.memory_edges"
+  },
+  {
+   "src": "nodes.dream_node",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "nodes.dream_node",
+   "dst": "core.mood"
+  },
+  {
+   "src": "nodes.dream_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.emotion_node",
+   "dst": "core.llm_parse"
+  },
+  {
+   "src": "nodes.emotion_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.emotion_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.episodic_buffer_node",
+   "dst": "core.llm_parse"
+  },
+  {
+   "src": "nodes.episodic_buffer_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.episodic_buffer_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.executive_node",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "nodes.executive_node",
+   "dst": "core.mood"
+  },
+  {
+   "src": "nodes.executive_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.executive_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.executive_node",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.activity_memory"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.affect_divergence"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.affect_labeling"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.affections"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.affordances"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.arousal"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.associative_recall"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.balance"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.book_feelings"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.book_residue"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.book_selection"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.boredom"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.broadcast"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.cat"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.chapters"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.commitment_ledger"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.commitment_trials"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.competence"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.composition"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.concerns"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.couriers"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.curiosity_worth"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.deliberation"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.emissary_tension"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.essay_lesson"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.euclidean_recall"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.evidence_recall"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.frontier"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.geometry_census"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.grounded_learning"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.guidance_behavior_judge"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.guidance_learning"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.homeostasis"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.identity_estate"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.identity_projection"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.idle_allocator"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.journal"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.journal_rollup"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.keepsakes"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.letters"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.librarian"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.library_hand"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.light"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.listening"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.literal_will"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.math_drill"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.memory_edges"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.memory_levels"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.mineness"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.moment"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.monoculture"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.mood"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.music_drill"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.nature_study"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.peer_metrics"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.peers"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.phrasing"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.prompt_budget"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.psyche_graph"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.pulse_shadow"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.pursuits"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.reading"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.refinery"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.retraction_ledger"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.scholar"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.school"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.self_implication"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.self_interrogation"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.self_mirror"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.sensorium"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.sitting"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.sleep_pressure"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.smell"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.social_moves"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.soundscape"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.spatial"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.stick_test"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.stream_drive"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.study"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.study_life"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.study_note"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.symbol_evolution"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.symbolic_reading"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.tension_ledger"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.theme_recurrence"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.thermal"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.thermal_relationship"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.told"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.train_metrics"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.wandering"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.web_research"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.world_consolidation"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "core.world_substrate"
+  },
+  {
+   "src": "nodes.inner_monologue_node",
+   "dst": "nodes.meta_awareness_node"
+  },
+  {
+   "src": "nodes.memory_router_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.memory_router_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.meta_awareness_node",
+   "dst": "core.contradiction_gate"
+  },
+  {
+   "src": "nodes.meta_awareness_node",
+   "dst": "core.curiosity_queue"
+  },
+  {
+   "src": "nodes.meta_awareness_node",
+   "dst": "core.loop_probe"
+  },
+  {
+   "src": "nodes.meta_awareness_node",
+   "dst": "core.self_surprise"
+  },
+  {
+   "src": "nodes.perception_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.perception_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.recall_node",
+   "dst": "core.llm_parse"
+  },
+  {
+   "src": "nodes.recall_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.recall_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.reflection_node",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "nodes.reflection_node",
+   "dst": "core.llm_parse"
+  },
+  {
+   "src": "nodes.reflection_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.reflection_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.salience_node",
+   "dst": "core.llm_parse"
+  },
+  {
+   "src": "nodes.salience_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.salience_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.axiom_layers"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.curiosity_queue"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.emissary"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.emissary_tension"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.error_pathway"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.guidance_learning"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.identity_cost"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.identity_vault"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.left_lane"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.loop_metabolism"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.memory.store"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.memory_edges"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.model_client"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.narrative_quality"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.provisional_identity"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.satisfaction"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.subconscious_node",
+   "dst": "core.tension_ledger"
+  },
+  {
+   "src": "nodes.voice_node",
+   "dst": "core.llm_parse"
+  },
+  {
+   "src": "nodes.voice_node",
+   "dst": "core.mood"
+  },
+  {
+   "src": "nodes.voice_node",
+   "dst": "core.node_base"
+  },
+  {
+   "src": "nodes.voice_node",
+   "dst": "core.schema"
+  },
+  {
+   "src": "nodes.voice_node",
+   "dst": "core.sensorium"
+  }
+ ]
+}

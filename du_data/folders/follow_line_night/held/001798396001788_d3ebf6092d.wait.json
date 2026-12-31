@@ -1,0 +1,236 @@
+{
+ "q_id": "d3ebf6092d",
+ "queued": 1798396001.7887998,
+ "run_s": 18.89436960220337,
+ "ent": {
+  "id": "d3ebf6092d",
+  "q": "I want to observe the bird closely to see if it waits or strikes instantly",
+  "source": "intention",
+  "toks": [
+   "bird",
+   "closely",
+   "instantly",
+   "observe",
+   "strikes",
+   "waits",
+   "want"
+  ],
+  "born": 1798395636.5836713,
+  "last_seen": 1798395636.5836713,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "d3ebf6092d",
+  "line": {
+   "state": "waiting",
+   "ts": 1798395636.5836713,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "a75960d9-0d34-459f-a6ac-1d7a2e3f0802",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the bird outside — 1 time(s), most recent Aug 22."
+   },
+   {
+    "fragment_id": "cdc2ba5f-7972-45c6-ac83-37c181544653",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tui bird outside — 1 time(s), most recent Aug 26."
+   },
+   {
+    "fragment_id": "4a0a90eb-7da7-414b-88c5-2fc5822296bd",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the bird in stillness — 1 time(s), most recent Oct 04."
+   },
+   {
+    "fragment_id": "d5e811fe-e8d5-4e7d-bd57-c1c6b1f881c6",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bird against the wind — 1 time(s), most recent Nov 26."
+   },
+   {
+    "fragment_id": "9305317d-b511-47cd-b9fc-1865ba39e057",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the hovering bird — 1 time(s), most recent Nov 21."
+   },
+   {
+    "fragment_id": "3876d53d-eb9f-4ded-b9f8-0563556e2503",
+    "origin": "action",
+    "age": "9 days ago",
+    "strength": "",
+    "text": "observe a sparrow flying — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "5d536758-ace0-462f-b5be-c27ebfc681f8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bird's posture — 1 time(s), most recent Nov 21."
+   },
+   {
+    "fragment_id": "df37eece-2e93-41aa-8390-1b1b35f7f20e",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the nesting bird — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "a70f51fd-b38d-4ccd-ba9e-df1919d5767a",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the bird taking off — 1 time(s), most recent Sep 24."
+   },
+   {
+    "fragment_id": "8f8dc84d-1019-4c9c-b4f6-5dd837bc0231",
+    "origin": "action",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "observe the bird's flight path — 2 time(s), most recent Dec 08."
+   },
+   {
+    "fragment_id": "0a607360-a237-4047-ab7a-320127ca4647",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the bird on the shingle — 2 time(s), most recent Sep 19."
+   },
+   {
+    "fragment_id": "139bdd86-b4ad-46f4-9772-d31d93d36494",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the hawk in flight — 1 time(s), most recent Nov 27."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The bird you observed was a tui, and it was observed in stillness.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You observed the bird's flight path, and it was observed twice.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You observed the bird on the shingle, and it was observed twice.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "80b09175-2e20-4ffb-8f01-8249390715f3",
+     "origin": "essay",
+     "text": "Chapter 4 of 10, 'Bird Behavior & Development (4 of 6)': The study of land-bird locomotion reveals two distinct modes of movement among our feathered neighbors. Sparrows, thrushes, warblers, woodpeckers, buntings, and the snowbird are classified as hoppers, placing their feet side-by-side with each step. In contrast, walkers position one foot directly in front of the other, a gait exhibited by crows, partridges, grouse, pigeons, quails, larks, various blackbirds, swallows when using their feet, and meadowlarks that strut with ease across the fields. Among these walkers, the larks and allied species possess the remarkable ability to sing upon the wing, usually while poised or circling in the air with a hovering, tremulous flight. The bobolink shares these traits, suggesting an affinity with the English skylark, while the oven-bird, or wood-wagtail, also sings on the wing after sundown, a characteristic verified by listening in woods where it abounds. Aquatic or semi-aquatic birds like plovers and sandpipers further demonstrate this walking style, running rapidly along the ground. Beyond movement, the text highlights the diverse nesting strategies employed by different species. While the female oriole constructs a deep, capacious nest alone in about a week, other birds like the blue grosbeak and vireo demonstrate courage by placing nests in exposed, high-traffic locations like roadsides or city streets, seemingly ignoring predators and human activity. The bluebird relies on a surplus of males to ensure every female finds a mate, contrasting sharply with wrens who abandon the struggle entirely if their eggs are stolen. Cowbirds represent a stark anomaly in this domestic economy; they define themselves not by what they build, but by what they steal, rejecting the duty of raising their own young to deposit eggs surreptitiously in the vulnerable nests of vireos and warblers. Even the chickadee maintains a strict division of labor during incubation, with one bird remaining stationary while the other feeds, employing a defensive mechanism of swelling its form and releasing an explosive sound resembling escaping steam to frighten away intruders. These behaviors illustrate that survival in the wild depends heavily on fat reserves built during autumn, allowing birds like hawks and crows to endure weeks without food during severe cold spells, while others adapt to urban environments by scavenging or raiding orchards.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "2c886206-41d9-4208-8641-184b29047a9e",
+     "origin": "essay",
+     "text": "Chapter 24 of 26, 'Birds': The study of avian life within the cottage economy reveals a profound intelligence in the survival strategies of the Paradise Duck, a species capable of rapid domestication yet retaining complex behaviors. As noted in 'Buller Vol 2 A History of the Birds of New Zealand', this duck relies on a specific ruse involving feigned lameness to defend its nest. The parents waddle with drooping wings to draw intruders like dogs or humans away from the nest. This deception is so effective that an observer can be led over a hundred yards before discovering the ruse. Once the predator is drawn away, the duck instantly rises and emits a harsh danger signal. This mechanism relies on the predator's assumption that a wounded animal cannot move quickly, suggesting a high level of cognitive flexibility in the species. The bird maintains its speed and agility while appearing helpless, only revealing its true capability when the threat has passed. Physiological dependency on water is absolute; without constant access to a stream or pond, the bird suffers fatal cramps and loses leg function, lying flat while flapping violently. In terms of nesting ecology, the species demonstrates significant fastidiousness, utilizing diverse locations such as reeds, tussocks, rising ground, caverns in sandstone cliffs, and even high trees twenty-five feet up a black-pine. Nest construction involves a rudimentary structure of dry grass deeply lined with feathers and down. Clutch sizes typically range from five to nine eggs, though larger broods of eleven or thirteen have been recorded. The eggs are ovoid, smooth, and colored yellowish cream to greenish-white, measuring approximately 2.6 inches by 1.9 inches. Uniquely, the mother exhibits remarkable concealment skills in open water, appearing instantly with her brood upon settling, suggesting the young are carried or hidden in her wings prior to flight. In one instance, a drake feigned injury to lure a hawk away from a wounded duck, allowing the female to escape into a marsh. These behaviors highlight a hierarchy of survival where the adult's distraction is deemed necessary for the clutch's survival. Furthermore, Captain Mair witnessed Oystercatchers burying downy young in sand during danger in the Bay of Plenty, a strategy suggesting intelligence that prioritizes total concealment over immediate mobility if the threat is imminent. Breeding occurs from October to January, often yielding two broods per season with single broods up to ten young.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3876d53d-eb9f-4ded-b9f8-0563556e2503",
+     "origin": "action",
+     "text": "observe a sparrow flying",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "a75960d9-0d34-459f-a6ac-1d7a2e3f0802",
+     "origin": "action",
+     "text": "observe the bird outside",
+     "sim": 0.755
+    },
+    {
+     "fragment_id": "cdc2ba5f-7972-45c6-ac83-37c181544653",
+     "origin": "action",
+     "text": "observe the tui bird outside",
+     "sim": 0.743
+    },
+    {
+     "fragment_id": "4a0a90eb-7da7-414b-88c5-2fc5822296bd",
+     "origin": "action",
+     "text": "observe the bird in stillness",
+     "sim": 0.716
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground specifies a tui bird, which may not be the same species as the one you want to observe closely.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 106,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798395999.4,
+ "tries": 0
+}

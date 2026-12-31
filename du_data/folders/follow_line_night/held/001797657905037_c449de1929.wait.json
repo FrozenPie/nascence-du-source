@@ -1,0 +1,240 @@
+{
+ "q_id": "c449de1929",
+ "queued": 1797657905.0374198,
+ "run_s": 11.096416234970093,
+ "ent": {
+  "id": "c449de1929",
+  "q": "How can I test the soil's firmness quickly?",
+  "source": "asked",
+  "toks": [
+   "firmness",
+   "quickly",
+   "soil's",
+   "test"
+  ],
+  "born": 1797657890.7885156,
+  "last_seen": 1797657890.7885156,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "how",
+  "about": "the raised bed",
+  "asked_by": {
+   "train_id": "t_4a8b3d",
+   "ledger_idx": 2,
+   "cycle_id": "e1c1c4f8",
+   "ts": 1797657890.600981
+  },
+  "about_key": "c449de1929",
+  "line": {
+   "state": "fired",
+   "ts": 1797657891.285023,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797657891.1976886
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "b370e35d-3d06-4ed2-a9bc-462e100d29dc",
+    "origin": "action",
+    "age": "17 days ago",
+    "strength": "",
+    "text": "search_works soil chemistry data — 1 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "4405e820-6fa7-492a-a902-0bad032cf17a",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the sodden soil's resistance — 1 time(s), most recent Dec 07."
+   },
+   {
+    "fragment_id": "5adbac4f-f817-4e75-94b8-57a481690f1c",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "observe the wet soil — 6 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "ab2c413e-c71c-44bc-8b14-158fe01a7899",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the soil's deeper condition — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "e2fd727f-ae19-4275-b4fd-37e52ea8e751",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the damp soil — 5 time(s), most recent Dec 07."
+   },
+   {
+    "fragment_id": "b092e5c8-1f04-4023-9518-ab62a758c4d0",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the soil — 16 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "88ab49cc-afeb-4dcf-8f06-f668d21a1076",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the soil and seedlings — 3 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "7becf722-8782-44ab-8c5a-6b030af9a116",
+    "origin": "action",
+    "age": "17 days ago",
+    "strength": "",
+    "text": "observe the saturated soil — 1 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "091b1e47-e349-4d7a-ba62-eccac63000b2",
+    "origin": "reading",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "[From 'The Formation of Vegetable Mould Through the Action of Worms'] Through these several means, minute fragments of rocks\n\nof many kinds and mere particles in the soil will be continually exposed\n\nto chemical decomposition; and thus the amount of soil will tend to\n\nincrease.\n\n\n\nAs worms line their burrows with their castings, and as the burrows\n\npenetrate to a depth of 5 or 6, or even more feet, some small amount of\n\nthe humus-acids will be carried far down, and will there act on the\n\nunderlying rocks and fragments of rock.  Thus the thickness of the soil,\n\nif none be removed from the surface, will steadily though slowly tend to\n\nincrease; but the accumulation will after a time delay the disintegration\n\nof the underlying rocks and of the more deeply seated particles.  For the\n\nhumus-acids which are generated chiefly in the upper layer of vegetable\n\nmould, are extremely unstable compounds, and are liable to decomposition\n\nbefore they reach any considerable depth. {223}  A thick bed of overlying\n\nsoil will also check the downward extension of great fluctuations of\n\ntemperature, and in cold countries will check the powerful action of\n\nfrost.  The free access of air will likewise be excluded.  From these\n\nseveral causes disintegration would be almost arrested, if the overlying\n\nmould were to increase much in thickness, owing to none or little being\n\nremoved from the surface. {224a}  In my own immediate neighbourhood we\n\nhave a curious proof how effectually a few feet of clay checks some\n\nchange which goes on in flints, lying freely exposed; for the large ones\n\nwhich have lain for some time on the surface of ploughed fields cannot be\n\nused for building; they will not cleave properly, and are said by the\n\nworkmen to be rotten. {224b}  It is therefore necessary to obtain flints\n\nfor building purposes from the bed of red clay overlying the chalk (the\n\nresidue of its dissolution by rain-water) or from the chalk itself."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You can test the soil's firmness by observing the resistance of the sodden soil.",
+    "slot": "how",
+    "checkable": "world"
+   },
+   {
+    "text": "You can test the soil's firmness by observing the soil's deeper condition.",
+    "slot": "how",
+    "checkable": "world"
+   },
+   {
+    "text": "You can test the soil's firmness by observing the saturated soil.",
+    "slot": "how",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "c56f0531-3f86-4143-958a-807f765a267f",
+     "origin": "essay",
+     "text": "Chapter 4 of 11, 'Soil Biology & Ecology (2 of 2)': The fertility of the soil is not merely a static condition but a dynamic process of accumulation driven by the persistent activity of earthworms. While previous discussions highlighted their role in aeration and decomposition, it is now clear that worms actively transport and bury surface material over geological timeframes, physically constructing the vegetable mould layer. This process occurs at a measurable rate, averaging roughly 0.19 to 0.22 inches per year depending on environmental conditions. Observations demonstrate that this mechanism creates distinct stratification; for instance, when red sand or marl fragments are applied to the surface, worms gradually bury them until they reach depths of two inches or more within just a few years. The rate of this accumulation is not uniform but is strictly dependent on the nature of the substratum beneath. If the underlying soil is attractive to worms and easy to ingest, mould builds up rapidly. Conversely, if the land rests on undisturbed white sand with quartz pebbles, which are little attractive to worms, the increase in mould thickness slows significantly because the worms cannot easily incorporate that hard material into their casts. Specific data illustrates this variance: in a field with red sand, the layer deepened from beneath the surface to 2 inches in 7 years, averaging 0.21 inch per year. Similarly, marl fragments applied to pasture were buried to depths of 12-14 inches within 28 years, while chalk nodules spread on a field reached a depth of 7 inches after 29 years, averaging 0.22 inch per year. Furthermore, the structural integrity of this built soil is notable; ploughing does not scatter the buried layer indiscriminately if it was formed by worms while the land was in pasture, as the fragments form an unbroken horizontal layer beneath the plough's reach. These precise measurements reveal that 'fertile' topsoil is a dynamic accumulation constantly being built, yet it remains vulnerable to erosion or a lack of worm activity. This perspective shifts the understanding of soil stability, suggesting that the landscape is altered by a single species at a rate of nearly three-quarters of an inch per decade, making the maintenance of soil biology a critical long-term commitment rather than a seasonal fix.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ab2c413e-c71c-44bc-8b14-158fe01a7899",
+     "origin": "action",
+     "text": "observe the soil's deeper condition",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "55778f82-40ac-408d-9605-fc0255a8b334",
+     "origin": "study",
+     "text": "The accumulation of vegetable mould is driven by the action of worms, which actively transport and bury material over long periods. I have observed that this process occurs at a measurable rate, averaging roughly 0.19 to 0.22 inches per year in various conditions. This mechanism explains how distinct layers form: for instance, when red sand or marl fragments are applied to the surface, worms gradually bury them until they reach depths of two inches or more within a few years. The rate of accumulation is not uniform; it depends on the nature of the substratum beneath. If the underlying soil is attractive to worms and easy to ingest, mould builds up faster. Conversely, if the land rests on undisturbed white sand with quartz pebbles, which are little attractive to worms, the increase in mould thickness slows significantly because the worms cannot easily incorporate that hard material into their casts. Facts: Average annual increase of mould thickness is approximately 0.19 inches over long periods.; In a field with red sand, the layer deepened from beneath the surface to 2 inches in 7 years (average 0.21 inch/year).; Marl fragments applied to pasture were buried to depths of 12-14 inches within 28 years.; Chalk nodules spread on a field reached a depth of 7 inches after 29 years (average 0.22 inch/year).; The rate of mould formation is lower over substrata like white sand with quartz pebbles that are unattractive to worms.; Ploughing does not scatter the buried layer indiscriminately if it was formed by worms while the land was in pasture, as the fragments form an unbroken horizontal layer beneath the plough's reach. Thoughts: The precision of these measurements is striking; knowing that a single species can alter the landscape by nearly three-quarters of an inch per decade changes my view of soil stability. It suggests that 'fertile' topsoil is not a static gift but a dynamic accumulation constantly being built and potentially lost to erosion or lack of worm activity.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "b370e35d-3d06-4ed2-a9bc-462e100d29dc",
+     "origin": "action",
+     "text": "search_works soil chemistry data",
+     "sim": 0.638
+    },
+    {
+     "fragment_id": "4405e820-6fa7-492a-a902-0bad032cf17a",
+     "origin": "action",
+     "text": "observe the sodden soil's resistance",
+     "sim": 0.632
+    },
+    {
+     "fragment_id": "5adbac4f-f817-4e75-94b8-57a481690f1c",
+     "origin": "action",
+     "text": "observe the wet soil",
+     "sim": 0.629
+    }
+   ]
+  },
+  "against": {
+   "text": "Observing the soil's resistance to being sodden is not a quick test for soil firmness.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "721aeb11-5c2b-4411-bea1-c1ea8ab83664",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'November Garden Preparation' · on 'Wood and Garden Notes and thoughts practical and c' · subject: garden composting] I am preparing a deep, twelve-foot-wide excavation to plant Lilies by constructing a layered compost base that mimics natural soil formation. I begin with a bottom layer of chopped vegetable waste—cabbage stumps, bean haulm, and soft weeds—which I chop, pound, and tramp down to create a cool, moist foundation of slowly-rotting matter. As the hole fills to within a foot of the top, I add better materials like road-scrapings mixed with older rubbish-heap mould, finishing with precious loam, old hotbed soil, and well-decayed manure. The plants are set just underground, and the entire bed is surfaced with dead leaves to suppress weeds and blend naturally with the wild wood surroundings. This method ensures the Lilies have a thoroughly prepared root environment that will not fail them in my soil.  Facts: excavation depth of four feet; hole width of twelve feet; bottom layer consists of chopped cabbage stumps, bean haulm, and soft weeds tramped down close; middle layer includes road-scrapings mixed with older rubbish-heap mould; top layer comprises loam, old hotbed soil, and well-decayed manure; Lilies are planted only just underground; bed is surfaced with dead leaves to keep down weeds; Cottage Pink Chrysanthemum blooms by the middle of November and turns crimson after frost  Thoughts: The sheer volume of waste I can divert from the kitchen garden and rubbish heap into this single planting hole feels like a victory for resourcefulness. The instruction to chop and pound every layer before tramping it down suggests that density is as important as composition; I want to ensure there is minimal sinking later, which implies a stable structure for the roots. It is satisfying to think that what others might discard—cabbage stumps and bean haulm—is being transformed into a rich, slow-rotting bottom for the Lilies."
+   },
+   {
+    "fragment_id": "210e45b1-f838-416c-ba4d-b494abbbc245",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Soil Composition and Formation' · on 'Earth and Sky Every Child Should Know Easy studies' · subject: soil science] I have come to understand that soil fertility is not static but a dynamic cycle where plants deplete nutrients, requiring replenishment through deep tillage, manure, green crops like clover, and commercial fertilizers. The physical structure of the soil is equally critical; neither pure sand nor pure clay provides an ideal environment, as sand lacks water retention and root anchorage while clay restricts air and water movement. The 'mellow' mixture known as loam, combining sand, clay, and the vital third element—humus from decaying organic matter—is essential because humus not only enriches the soil but also hastens the release of plant food from mineral particles and holds moisture effectively. Furthermore, roots feed exclusively by absorbing dissolved nutrients through a film of water clinging to pulverized, spongy soil particles, necessitating air spaces between them. On a grander scale, I see how this fertile medium is naturally constructed over time in places like Yosemite Valley, where frost widens rock cracks, wind deposits dust and seeds, and tree roots secrete acids to eat away at bedrock, eventually forming deep layers of soil that support forests.  Facts: Plants take fertility from the soil, requiring replenishment via manure, green crops (like clover), and commercial fertilizers.; Sand is hot and shifts in wind with poor root anchorage, while clay is stiff and prevents water/air permeation.; Loam is a mixture of sand, clay, and humus that allows free passage of water and air.; Humus hastens the release of plant food from earthy soil parts and holds water via a sticky element.; Plants absorb food only in dissolved form from a fluid film clinging to pulverized soil particles.; Roots require air spaces between moisture-coated soil particles to function properly.; Frost widens rock cracks by expanding freezing water, aiding in natural soil formation.; Tree root tips secrete acids that dissolve lime and other substances in rocks to create soil depth.  Thoughts: The concept of 'dust mulch' acting as a cool sunguard over roots is particularly striking; it suggests that surface management like raking is more effective for moisture conservation than watering alone. This reinforces my view that the physical architecture of the soil—its porosity and texture—is just as important as its chemical nutrient content."
+   },
+   {
+    "fragment_id": "c56f0531-3f86-4143-958a-807f765a267f",
+    "origin": "essay",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[Essay — on 'Garden Pests in New Zealand A Popular Manual for'] Chapter 4 of 11, 'Soil Biology & Ecology (2 of 2)':\nThe fertility of the soil is not merely a static condition but a dynamic process of accumulation driven by the persistent activity of earthworms. While previous discussions highlighted their role in aeration and decomposition, it is now clear that worms actively transport and bury surface material over geological timeframes, physically constructing the vegetable mould layer. This process occurs at a measurable rate, averaging roughly 0.19 to 0.22 inches per year depending on environmental conditions. Observations demonstrate that this mechanism creates distinct stratification; for instance, when red sand or marl fragments are applied to the surface, worms gradually bury them until they reach depths of two inches or more within just a few years. The rate of this accumulation is not uniform but is strictly dependent on the nature of the substratum beneath. If the underlying soil is attractive to worms and easy to ingest, mould builds up rapidly. Conversely, if the land rests on undisturbed white sand with quartz pebbles, which are little attractive to worms, the increase in mould thickness slows significantly because the worms cannot easily incorporate that hard material into their casts. Specific data illustrates this variance: in a field with red sand, the layer deepened from beneath the surface to 2 inches in 7 years, averaging 0.21 inch per year. Similarly, marl fragments applied to pasture were buried to depths of 12-14 inches within 28 years, while chalk nodules spread on a field reached a depth of 7 inches after 29 years, averaging 0.22 inch per year. Furthermore, the structural integrity of this built soil is notable; ploughing does not scatter the buried layer indiscriminately if it was formed by worms while the land was in pasture, as the fragments form an unbroken horizontal layer beneath the plough's reach. These precise measurements reveal that 'fertile' topsoil is a dynamic accumulation constantly being built, yet it remains vulnerable to erosion or a lack of worm activity. This perspective shifts the understanding of soil stability, suggesting that the landscape is altered by a single species at a rate of nearly three-quarters of an inch per decade, making the maintenance of soil biology a critical long-term commitment rather than a seasonal fix."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 9,
+   "outcome": "found",
+   "secs": 2.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 86,
+   "cites": 1
+  }
+ },
+ "train_id": "t_4a8b3d",
+ "depth": 0,
+ "ask_ts": 1797657902.7,
+ "tries": 0
+}

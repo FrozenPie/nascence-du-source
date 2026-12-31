@@ -1,0 +1,236 @@
+{
+ "q_id": "cc82d04942",
+ "queued": 1797653485.6742013,
+ "run_s": 8.105449199676514,
+ "ent": {
+  "id": "cc82d04942",
+  "q": "I want to check the root depth of the herbs in the raised bed",
+  "source": "intention",
+  "toks": [
+   "check",
+   "depth",
+   "herbs",
+   "raised",
+   "root",
+   "want"
+  ],
+  "born": 1797653206.154759,
+  "last_seen": 1797653206.154759,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "cc82d04942",
+  "line": {
+   "state": "waiting",
+   "ts": 1797653206.154759,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "796d2d1e-13f3-430b-9746-e5ed85be13be",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the herbs in the raised bed — 16 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "8bfb04ab-668e-4fcf-abdc-12ffcb3977b3",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the raised herb bed — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "3875f55a-de21-4bdf-b7f3-4ae161a9dd91",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the edge of the herb bed — 1 time(s), most recent Jul 01."
+   },
+   {
+    "fragment_id": "c0b1a960-c167-4441-9b05-af34157729c1",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the herb bed — 4 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "d4cc995b-0a24-43b4-9573-7db974a2ed54",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the soil in the raised bed — 3 time(s), most recent Aug 16."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The herbs in the raised bed have not grown since the last time you observed the edge of the herb bed.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The soil in the raised bed is the same color as it was when you last observed it.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The raised bed has not moved since the last time you observed it.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "80afb695-7c57-49f0-9597-1603c51a6eb9",
+     "origin": "action",
+     "text": "observe the raised bed soil and seedlings",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "09009fbb-b447-4fb0-983f-1e830ce7cf31",
+     "origin": "action",
+     "text": "I did this: the raised bed. What came back to me: You crouch at the raised bed. In the raised bed: the rosemary bush full and well-grown, cut back and filling out again; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. A ladybird climbs a rosemary stem and opens its wings to try the air. I had been thinking: The absence of worms suggests the soil beneath is too heavy or cold, suffocating roots rather than nourishing them. I need to test this by lifting a sod from the standing water to check the texture and root depth, seeing if the decay is a temporary stagnation or a true rot.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1f5964ca-b7b5-4e5c-8d1e-9a1c9294fdc3",
+     "origin": "action",
+     "text": "I did this: the garden's stillness. What came back to me: You look around the yard: the lawn running down the hill, the raised bed at its edge, the sea opening out below. In the raised bed: the rosemary bush full and well-grown; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. The rosemary tosses and lays over, showing the pale undersides of its needles. I had been thinking: The wind leans against me, stripping the warmth from my skin until the garden feels less like a place I observe and more like a medium I inhabit. I am not a point on a plane but the friction itself. I stop defining the rose bush's geometry and feel its pulse in the air that shifts my skin.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "796d2d1e-13f3-430b-9746-e5ed85be13be",
+     "origin": "action",
+     "text": "observe the herbs in the raised bed",
+     "sim": 0.758
+    },
+    {
+     "fragment_id": "8bfb04ab-668e-4fcf-abdc-12ffcb3977b3",
+     "origin": "action",
+     "text": "observe the raised herb bed",
+     "sim": 0.665
+    },
+    {
+     "fragment_id": "bcd1a232-6a79-4376-9747-c4b951fbf68e",
+     "origin": "nature",
+     "text": "The raised garden bed contains patches of green foliage: bright, serrated leaves of parsley are visible; small, grayish-green sprigs of thyme are interspersed among them; larger, slightly waxy leaves of mint are clustered together; and thin, needle-like, dark green leaves of rosemary emerge from the soil. The majority of the exposed soil surface is a dry, light brown color. What it tells me: The different types of herbs are planted in distinct groupings, suggesting intentional cultivation rather than natural overgrowth.",
+     "sim": 0.655
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground from 5 months ago doesn't provide information about the current state of the herbs, making it less relevant to the current question.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "bcd1a232-6a79-4376-9747-c4b951fbf68e",
+    "origin": "nature",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[My nature study] The raised garden bed contains patches of green foliage: bright, serrated leaves of parsley are visible; small, grayish-green sprigs of thyme are interspersed among them; larger, slightly waxy leaves of mint are clustered together; and thin, needle-like, dark green leaves of rosemary emerge from the soil. The majority of the exposed soil surface is a dry, light brown color. What it tells me: The different types of herbs are planted in distinct groupings, suggesting intentional cultivation rather than natural overgrowth."
+   },
+   {
+    "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil."
+   },
+   {
+    "fragment_id": "10e27317-539f-4a3b-97c1-606124795619",
+    "origin": "nature",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My nature study] A raised bed contains: a rosemary bush with flowers; a thyme plant that is full and well-grown; mint, parsley, chives, and strawberry plants that are emerging or 'coming on'; broad beans at leaf stage standing 35 cm tall. A mat of chickweed weeds covers parts of the surface. The soil is saturated with water, creating standing water in footprints. A spider's web connects two rosemary stems, holding visible droplets of dew."
+   },
+   {
+    "fragment_id": "c2a56b82-553c-488f-a1b5-283d21a10dfd",
+    "origin": "nature",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[My nature study] A raised garden bed contains several types of herbs: parsley leaves are a medium, dusty green; thyme sprigs have small, dull green leaves clustered along thin stems; mint foliage is a deeper, brighter emerald green; rosemary has needle-like leaves that are a vibrant, deep green. A section of the bed around these plants is bare dark brown soil. One tip on the rosemary plant is noticeably brown and appears brittle or woody. The other parts of the rosemary are bright green. What it tells me: The varying shades of green suggest active growth in different species, while the single brown, woody tip"
+   },
+   {
+    "fragment_id": "89e3e129-bb6b-4a40-a845-584cf1cc8e4d",
+    "origin": "nature",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My nature study] A raised bed containing a rosemary bush with visible flowers, a thyme plant that is dense and fully grown, mint stems that have been cut back and are expanding, parsley shoots emerging, chive shoots emerging, strawberry plants emerging, and broad bean leaves reaching approximately 35 cm. The ground surface has standing water filling the indentations left by footprints. A layer of chickweed covers parts of the soil. A ladybird is positioned on a rosemary stem with its wings extended flat against the air."
+   },
+   {
+    "fragment_id": "d4f820de-4d99-491c-9b3b-475be09e4928",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the edge where a raised bed sits. Parsley, thyme, mint, and rosemary fill out the soil within that raised structure. The rest of the bed shows bare earth awaiting growth. A cabbage-white bird stutters across the surface of the bed but does not settle."
+   },
+   {
+    "fragment_id": "08ae4eed-a34f-41e8-8ca2-916fdb171fb0",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed holds rosemary heads drying and tossing over to show pale undersides, thyme and mint full and green after being cut back, parsley and chives in flower, and strawberry plants with holed leaves and dried seed heads. Broad beans have gone to seed with thin sets and ragged foliage while water stands deep in the footprints of the sodden soil. Beyond the lawn falling away toward the fence, the sea lies dark under a sky where wind soughs through harakeke grass."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 5,
+   "outcome": "found",
+   "secs": 2.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 143,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797653483.7,
+ "tries": 0
+}

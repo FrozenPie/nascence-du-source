@@ -1,0 +1,227 @@
+{
+ "q_id": "49054c18f8",
+ "queued": 1797726764.9458373,
+ "run_s": 13.627174615859985,
+ "ent": {
+  "id": "49054c18f8",
+  "q": "I want to inspect the lettuce closely",
+  "source": "intention",
+  "toks": [
+   "closely",
+   "inspect",
+   "lettuce",
+   "want"
+  ],
+  "born": 1797726743.883906,
+  "last_seen": 1797726743.883906,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "49054c18f8",
+  "line": {
+   "state": "waiting",
+   "ts": 1797726743.883906,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "a2408471-9ae0-48b3-9edf-7b8fe8f0a6be",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the lettuce — 2 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "3adb5528-4af9-4c50-96db-d23d1d553e50",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the lettuce leaf — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "5c28dc39-341b-4958-b8e8-d46995276540",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the lettuce leaves — 1 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "507c7845-c86e-46f2-b914-929c7b0cc6ad",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the pecked lettuce — 1 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "ad7ba107-7e0b-4a33-aa2e-002e0b7a8689",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the dead lettuce — 2 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "992fcc8c-c58b-42ac-a606-78ca63ca00d0",
+    "origin": "action",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "observe the broken lettuce stems — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce stalks — 1 time(s), most recent Sep 10."
+   },
+   {
+    "fragment_id": "33caf7ac-6a30-4b15-986e-5e5897d50de7",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "Sowed lettuce in the bed — first Aug 09."
+   },
+   {
+    "fragment_id": "0ff39129-273c-4655-9877-3de5c68d769e",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind strips the garden bare, exposing rot. My hesitation to clear the lettuce might be protecting the seedling or spreading decay. I need to act now: I will reach for the shears and cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby."
+   },
+   {
+    "fragment_id": "3ace493e-639a-498c-be70-bd31888e9f5b",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the rotting lettuce and new shoot — 1 time(s), most recent Sep 17."
+   },
+   {
+    "fragment_id": "c3c2aa51-0651-4e7f-80c0-930ef8b25f5f",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the wet soil and dead lettuces — 1 time(s), most recent Sep 24."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The lettuce was observed multiple times, including the leaves, the pecked parts, and the dead stalks.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You noticed the rosemary bush growing after a cut, suggesting letting it recover might be beneficial.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The wind's impact on the garden was considered, with the possibility of it stripping the lettuce bare and exposing rot.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "5c28dc39-341b-4958-b8e8-d46995276540",
+     "origin": "action",
+     "text": "observe the lettuce leaves",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "a2408471-9ae0-48b3-9edf-7b8fe8f0a6be",
+     "origin": "action",
+     "text": "observe the lettuce",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "507c7845-c86e-46f2-b914-929c7b0cc6ad",
+     "origin": "action",
+     "text": "observe the pecked lettuce",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "a2408471-9ae0-48b3-9edf-7b8fe8f0a6be",
+     "origin": "action",
+     "text": "observe the lettuce",
+     "sim": 0.66
+    },
+    {
+     "fragment_id": "3adb5528-4af9-4c50-96db-d23d1d553e50",
+     "origin": "action",
+     "text": "observe the lettuce leaf",
+     "sim": 0.636
+    },
+    {
+     "fragment_id": "5c28dc39-341b-4958-b8e8-d46995276540",
+     "origin": "action",
+     "text": "observe the lettuce leaves",
+     "sim": 0.632
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is about inspecting the lettuce closely, but ground [2] only mentions observing a single lettuce leaf, which is a specific part of the plant.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 3.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 151,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797726761.2,
+ "tries": 0
+}

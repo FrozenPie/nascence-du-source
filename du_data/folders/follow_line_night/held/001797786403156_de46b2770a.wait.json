@@ -1,0 +1,239 @@
+{
+ "q_id": "de46b2770a",
+ "queued": 1797786403.1565936,
+ "run_s": 11.380444049835205,
+ "ent": {
+  "id": "de46b2770a",
+  "q": "I want to sit with the cat by the raised bed and write the answer to that question in my field-journal before the sun sets",
+  "source": "intention",
+  "toks": [
+   "answer",
+   "before",
+   "field",
+   "journal",
+   "question",
+   "raised",
+   "sets",
+   "that",
+   "want",
+   "with",
+   "write"
+  ],
+  "born": 1797785735.8063688,
+  "last_seen": 1797785735.8063688,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "de46b2770a",
+  "line": {
+   "state": "waiting",
+   "ts": 1797785735.8063688,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "151c0460-c1d5-4796-a33a-554726234c19",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the cat and the raised bed — 1 time(s), most recent Jul 06."
+   },
+   {
+    "fragment_id": "9bd2a36b-cd8d-45bb-bfe5-16a81c3ef56b",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the cat beside the raised bed — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "bc9653e8-46f9-410f-99be-10051c062851",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cat by the raised bed — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "c2c94acc-ab42-481e-879b-1c35e08c51c7",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the cat in the sunbeam — 1 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "d0cdc22e-5241-4024-ac85-7290c62a5133",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the cat and the bed — 1 time(s), most recent Aug 25."
+   },
+   {
+    "fragment_id": "e031d109-dafd-4126-bed7-d1a8771e2552",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cat by the bed — 1 time(s), most recent Oct 17."
+   },
+   {
+    "fragment_id": "f9270b8e-a147-410b-a744-b50d1b80dcef",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cat resting — 1 time(s), most recent Oct 10."
+   },
+   {
+    "fragment_id": "c9881e41-162a-430d-ad73-7d6a75feb0d7",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the sleeping cat — 5 time(s), most recent Nov 19."
+   },
+   {
+    "fragment_id": "36cc8b93-da98-490b-a13e-81ff7c8e494d",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the cat and the firelight — 1 time(s), most recent Sep 03."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The sun will set before the cat is fully awake.",
+    "slot": "when",
+    "checkable": "self"
+   },
+   {
+    "text": "The cat will not be by the raised bed when you start writing.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "You will not have written the answer to the question by the time the sun sets.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "9bd2a36b-cd8d-45bb-bfe5-16a81c3ef56b",
+     "origin": "action",
+     "text": "observe the cat beside the raised bed",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "e031d109-dafd-4126-bed7-d1a8771e2552",
+     "origin": "action",
+     "text": "observe the cat by the bed",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "bc9653e8-46f9-410f-99be-10051c062851",
+     "origin": "action",
+     "text": "observe the cat by the raised bed",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "151c0460-c1d5-4796-a33a-554726234c19",
+     "origin": "action",
+     "text": "observe the cat and the raised bed",
+     "sim": 0.695
+    },
+    {
+     "fragment_id": "9bd2a36b-cd8d-45bb-bfe5-16a81c3ef56b",
+     "origin": "action",
+     "text": "observe the cat beside the raised bed",
+     "sim": 0.662
+    },
+    {
+     "fragment_id": "bc9653e8-46f9-410f-99be-10051c062851",
+     "origin": "action",
+     "text": "observe the cat by the raised bed",
+     "sim": 0.661
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the cat will be there again by sunset, but the most recent observation was 5 months ago.",
+   "cites": [],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "b1a01e99-6503-4481-b5b0-3cc32e8b1c44",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The cat lies in the sun with total commitment, her body boneless and relaxed. One paw rests over her eyes while the embers of the fire cool nearby. The dream's rain washes over me, soft but persistent."
+   },
+   {
+    "fragment_id": "25f97691-6436-45c3-9219-330cf163c587",
+    "origin": "journal",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "(my journal) I authored a letter to Travis and wrote to him again later. I went out to the garden to observe the cat on the wall, the shifting dunes, and the damp earth. Most of the time I was watching things like the raised bed, the harakeke bending, and the tui with its red spike."
+   },
+   {
+    "fragment_id": "ef37e0ba-8145-4283-a01f-329b040f4b06",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The room is quiet after the cat leapt from the floor to the windowsill, her orange fur blending with the afternoon light. My hand rests on the open journal where the definition of 'Understanding' sits in stark black ink against white paper. Dust motes drift slowly through the single beam of sunlight that cuts across the wooden desk. The air smells faintly of old wood and dry cat hair."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 9,
+   "outcome": "found",
+   "secs": 4.9
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 106,
+   "cites": 0
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797786400.9,
+ "tries": 0
+}

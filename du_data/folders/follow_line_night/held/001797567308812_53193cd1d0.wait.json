@@ -1,0 +1,227 @@
+{
+ "q_id": "53193cd1d0",
+ "queued": 1797567308.8122795,
+ "run_s": 11.991503715515137,
+ "ent": {
+  "id": "53193cd1d0",
+  "q": "how does a hawk work",
+  "source": "dream",
+  "toks": [
+   "does",
+   "hawk",
+   "work"
+  ],
+  "born": 1797567279.8172028,
+  "last_seen": 1797567279.8172028,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "53193cd1d0",
+  "line": {
+   "state": "waiting",
+   "ts": 1797567279.8172028,
+   "depth": 0,
+   "via": "dream"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "7ecc47ef-4c42-4b3a-aecc-9c14ff04473f",
+    "origin": "reading",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[From 'Harpers Young People February 24 1880 An Illustrated Weekly'] A hunter once witnessed such\n\nan occurrence, the rabbit scampering away in safety across the field,\n\nwhile the great bird remained entangled in the bush. The hunter forbore\n\nto shoot at the little rabbit which had made so fortunate an escape, and\n\nkilled the wicked bird of prey instead.\n\n\n\nGoshawks are found in nearly every portion of Europe, and have sometimes\n\nbeen trained to assist in hunting; but as they are more ferocious than\n\nthe falcon, they are less easily controlled, and are always on the watch\n\nto regain their liberty.\n\n\n\nA smaller variety of the great hawk family, but one spreading equal\n\nterror among small birds, is the sparrow-hawk--a bold, provoking bird,\n\nwith dark brown back and wings, and breast of rusty brown or\n\ngrayish-white crossed by narrow bars of a darker tint. The sparrow-hawk\n\nfeeds mostly upon small birds, but it will also catch moles, field-mice,\n\nand even grasshoppers. It flies low, skimming along but a few feet from\n\nthe ground, its sharp little eyes always on the watch for prey.\n\n\n\nWhen tamed, the sparrow-hawk becomes affectionate toward its owner, but\n\nwill rarely accept civilities from any other person. One of these birds,\n\nwhich had been tamed by a lady, was accustomed to perch on the shoulder\n\nof its mistress, and eat from her hand. It was intensely jealous, and\n\nwould fly savagely at any one to whom its mistress showed the least\n\nfavor. This particular pet proved as troublesome as a thieving cat, for\n\nwas any fine fat chicken or partridge left lying on the kitchen table,\n\nif the cook's back was turned for a moment, the prize was either mangled\n\nor borne away to a hiding-place by the mischievous bird.\n\n\n\nThe sparrow-hawk is not a nest-builder, but will usurp the nest of the\n\ncrow or some other large bird. If a deserted nest can be found, the\n\nsparrow-hawk will immediately take possession; but if no such presents\n\nitself, this bad-hearted, quarrelsome bird does not hesitate to depose\n\nthe rightful owner, and proceed to occupy a home to which it has neither\n\nright nor title."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The goshawk is a bird of prey found in Europe and can be trained for hunting.",
+    "slot": "how",
+    "checkable": "memory"
+   },
+   {
+    "text": "The goshawk is more ferocious than the falcon and is less easily controlled.",
+    "slot": "how",
+    "checkable": "memory"
+   },
+   {
+    "text": "The sparrow-hawk is a smaller bird of the hawk family that preys on small birds and other small animals.",
+    "slot": "how",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "80b09175-2e20-4ffb-8f01-8249390715f3",
+     "origin": "essay",
+     "text": "Chapter 4 of 10, 'Bird Behavior & Development (4 of 6)': The study of land-bird locomotion reveals two distinct modes of movement among our feathered neighbors. Sparrows, thrushes, warblers, woodpeckers, buntings, and the snowbird are classified as hoppers, placing their feet side-by-side with each step. In contrast, walkers position one foot directly in front of the other, a gait exhibited by crows, partridges, grouse, pigeons, quails, larks, various blackbirds, swallows when using their feet, and meadowlarks that strut with ease across the fields. Among these walkers, the larks and allied species possess the remarkable ability to sing upon the wing, usually while poised or circling in the air with a hovering, tremulous flight. The bobolink shares these traits, suggesting an affinity with the English skylark, while the oven-bird, or wood-wagtail, also sings on the wing after sundown, a characteristic verified by listening in woods where it abounds. Aquatic or semi-aquatic birds like plovers and sandpipers further demonstrate this walking style, running rapidly along the ground. Beyond movement, the text highlights the diverse nesting strategies employed by different species. While the female oriole constructs a deep, capacious nest alone in about a week, other birds like the blue grosbeak and vireo demonstrate courage by placing nests in exposed, high-traffic locations like roadsides or city streets, seemingly ignoring predators and human activity. The bluebird relies on a surplus of males to ensure every female finds a mate, contrasting sharply with wrens who abandon the struggle entirely if their eggs are stolen. Cowbirds represent a stark anomaly in this domestic economy; they define themselves not by what they build, but by what they steal, rejecting the duty of raising their own young to deposit eggs surreptitiously in the vulnerable nests of vireos and warblers. Even the chickadee maintains a strict division of labor during incubation, with one bird remaining stationary while the other feeds, employing a defensive mechanism of swelling its form and releasing an explosive sound resembling escaping steam to frighten away intruders. These behaviors illustrate that survival in the wild depends heavily on fat reserves built during autumn, allowing birds like hawks and crows to endure weeks without food during severe cold spells, while others adapt to urban environments by scavenging or raiding orchards.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "9a8765f3-0df4-4d16-b3fd-b11f86f88cd6",
+     "origin": "essay",
+     "text": "Chapter 5 of 10, 'Bird Behavior & Development (5 of 6)': Beyond the mechanics of movement and nesting strategies, the behavioral repertoire of our feathered neighbors reveals depths of intelligence, social contract, and resilience that challenge simple categorization. The Downy woodpecker, for instance, demonstrates a remarkable capacity for spatial reasoning during the excavation of its chamber. It initially digs near the surface, weakening the branch, then retreats to attempt further excavation deeper within the wood. This decision-making process is purely practical; it assesses the risk of structural failure and adjusts its behavior accordingly. Yet, this wisdom is not foolproof. The bird often chooses to occupy the weakened limb despite the danger, a choice that leads to tragedy when a storm breaks the branch and the bird inside falls with it. The bird excavated a large chamber but retreated because it came too near the surface, leaving only bark for protection, only to return and make its home there again. Beyond nesting, these birds are musicians without songs. They use their beaks as hammers to drum on dry limbs in early spring, specifically March or April. This drumming lasts from about half-past six until nine or ten o'clock in the morning. The drum is often a stub of a decayed limb where the heart is gone but the outer shell remains hard and resonant. The bird shifts its position an inch or two to a different knot to change the key of its note. When disturbed, the bird spreads its plumage and gives a sharp note to demand what the intruder's business is. The female appears after weeks of drumming, indicating the advertisement successfully attracted a mate. Social dynamics among woodpeckers are equally complex. The male downy woodpecker exhibits intense territorial aggression toward the female, driving her away from his feeding site and pursuing her when she attempts to escape. This behavior is not a sign of general gallantry but is specific to the mating season. Outside of this time, the male actively drives the female away from resources he has secured. The female accepts this dynamic, performing the drudgery of life by waiting for the male to finish his meal before nibbling at bone fragments left behind. Her position mirrors that of women in savage tribes, where she relies on the leavings of the males rather than securing her own share of the food. Female downy woodpeckers shiver from fear and cold when forced to stay near the male's cavity. Woodpeckers live solitary lives, often without a mate present in the immediate vicinity, and males are late risers on cold mornings, leaving their tree only around nine o'clock. In stark contrast, crows demonstrate a profound sense of dignity and community, transcending their reputation as mere scavengers to embody a unique form of cooperative freedom. They display fine manners and a lordly demeanor, standing in contrast to the sentimental songbirds that often appear disconsolate. With their firm plumage and decided colors, crows embody a unique blend of quick wit and strong, native speech. This speech, though lacking the sweetness falsely attributed to them by the fox, is one of nature's most musical sounds, resonating with a low, ventriloquial cadence or a clear, vitreous tone like a dulcimer. One of the most remarkable aspects of crow behavior is their cooperative sharing of food. When two crows come across a shared food source, they do not engage in a struggle for possession. Instead, they demonstrate a remarkable sense of coordination and mutual respect. They communicate through subtle gestures and a well-timed departure, each taking a portion and flying away without conflict. This behavior reveals a social contract, an unspoken agreement that emphasizes community without compromising independence. Crows are also known for their hardiness and independence. They are alert and social, capable of adapting to harsh conditions such as cold, snow, and scarcity. In these situations, they act as self-appointed constables, taking on the responsibility of arresting intruders like hawks and owls while maintaining a sense of being at home in their environment. This protective role showcases their strong sense of community and the importance they place on the safety and well-being of their flock. When crows gather in large flocks, they engage in a variety of activities, from social grooming to playful antics. They communicate with each other through a repertoire of vocalizations and body language, forming strong bonds and alliances. This social structure allows them to thrive in their environment, sharing knowledge, resources, and even warning signals about potential dangers. The crow's ability to navigate harsh conditions, maintain dignity, and foster a sense of community is a testament to the power of nature's intricacies and the beauty of life's challenges.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c1101453-bdff-4754-b1e1-9b16a769b11b",
+     "origin": "study",
+     "text": "The hawk, commonly called the chicken hawk, possesses a provident nature similar to that of a mouse or squirrel, laying by a store against times of need. I learned this fact not by general observation but by holding my eye on him while seeing feathers eddying slowly down as he ate and finding sparrow feathers clinging to bushes beneath the tree. This specific attention revealed his habit of caching food. Facts: The hawk is commonly called the chicken hawk.; The hawk lays by a store against a time of need.; The hawk is as provident as a mouse or a squirrel.; Feathers of a sparrow were found clinging to bushes beneath the tree after the hawk ate. Thoughts: The comparison of the hawk's caching behavior to that of a mouse or squirrel suggests a universal instinct for survival that transcends species size. I am struck by the necessity of holding one's eye on the hawk to discover this provision; it implies that such behaviors are not always immediately obvious without dedicated, focused observation.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "e579c310-c28d-4dd3-a7f4-868db363348b",
+     "origin": "action",
+     "text": "authored The Crow's Passage: A Study of Avian Behavior and",
+     "sim": 0.719
+    },
+    {
+     "fragment_id": "139bdd86-b4ad-46f4-9772-d31d93d36494",
+     "origin": "action",
+     "text": "observe the hawk in flight",
+     "sim": 0.688
+    },
+    {
+     "fragment_id": "a8dd4906-206d-4a6b-9ed2-f27cae792347",
+     "origin": "action",
+     "text": "observe the hawk near the fence",
+     "sim": 0.685
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground describes a specific incident and behavior of a sparrow-hawk, not a general 'how does a hawk work' question.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "c1101453-bdff-4754-b1e1-9b16a769b11b",
+    "origin": "study",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Sparrow Hawk's Provision' · on 'Birds and Bees Sharp Eyes and Other Papers' · subject: bird behavior] The hawk, commonly called the chicken hawk, possesses a provident nature similar to that of a mouse or squirrel, laying by a store against times of need. I learned this fact not by general observation but by holding my eye on him while seeing feathers eddying slowly down as he ate and finding sparrow feathers clinging to bushes beneath the tree. This specific attention revealed his habit of caching food.  Facts: The hawk is commonly called the chicken hawk.; The hawk lays by a store against a time of need.; The hawk is as provident as a mouse or a squirrel.; Feathers of a sparrow were found clinging to bushes beneath the tree after the hawk ate.  Thoughts: The comparison of the hawk's caching behavior to that of a mouse or squirrel suggests a universal instinct for survival that transcends species size. I am struck by the necessity of holding one's eye on the hawk to discover this provision; it implies that such behaviors are not always immediately obvious without dedicated, focused observation."
+   },
+   {
+    "fragment_id": "1c033caa-9982-4803-92fd-1ef2a3a54646",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Hawk Hunting and Nesting' · on 'Buller Vol 1 A History of the Birds of New Zealand' · subject: New Zealand Hawks] I observe that the Hawk's predatory method involves a calculated sequence: an intense period of visual fixation followed by a sudden taloned strike, often using one or both feet depending on prey size. The destruction of life is executed with specific precision—crushing the head with a powerful beak—and the grip is maintained strictly until vitality is completely extinguished. During this lethal engagement, the bird's physical demeanor shifts dramatically; its eyes become animated and its entire body quivers with excitement. Beyond predation, I see that these birds are equally protective parents, capable of breeding successfully across consecutive seasons on exposed rocky crags like Niho-o-te-kiore. They maintain a state of constant vigilance over their nests, launching fierce attacks against any intruder to ensure the brood's safety.  Facts: Hawks seize prey with one or both talons depending on size; Hawks crush the head of victims using powerful beaks; Hawks relax their hold only after life is extinct; Birds bred for two successive seasons at Niho-o-te-kiore; Nests were guarded with great vigilance against intruders; Male specimen shot in Karori Hills in 1859; Eggs measure 1.9 inch in length by 1.45 in breadth; Chatham Islands Bush-Hawk egg measures 1.95 inch by 1.5 inch; Punga River egg is dull cream-colour with brown freckles; Nest placed in leafy crown of a high forest tree; Eggs are yellowish brown, stained and mottled with reddish brown  Thoughts: The intensity described when the Hawk destroys its prey contrasts sharply with the delicate artistry of its egg-laying. The fact that they can breed successfully on such exposed rocky crags while fiercely guarding against intruders suggests a high level of parental investment and territorial defense necessary for survival in that environment."
+   },
+   {
+    "fragment_id": "14b96c23-8898-40cd-b570-85c331f437f1",
+    "origin": "study",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Behavior and Adaptation' · on 'Birds and Bees Sharp Eyes and Other Papers' · subject: bird behaviors] Birds exhibit a spectrum of behaviors ranging from intimate social rituals to desperate survival instincts. I observe that hen-hawks engage in aerial mating dances, clasping claws and falling together before soaring apart, an act that suggests a playful, affectionate dynamic rather than combat. Similarly, the king-bird demonstrates persistent audacity by 'worrying' hawks, sometimes riding on their backs to threaten them, relying on sheer persistence rather than physical strength to harass a much larger predator. In stark contrast, the hummingbird's final moments reveal a tragic continuity of its species' nature; it died with its bill stuck in a timber crack and wings spread, dying exactly as it lived, probing for nectar on the wing. Even the whippoorwill, which builds no nest, displays a mastery of camouflage so complete that it simulates a decaying piece of wood or bark, making it nearly invisible to an observer standing mere feet away. These observations show me that avian life is defined by specific, often surprising mechanisms of interaction, whether through the shared incubation duties of hawks, the deceptive mimicry of ground-dwelling birds, or the relentless foraging of swallows that attend farmers like hungry chickens to catch insects stunned by fog.  Facts: Hen-hawks of both sexes participate in incubation and can change places on the nest with such speed that one appears to strike the other.; The king-bird harasses hawks through persistence and audacity, occasionally riding on a hawk's back while it flies.; The great crested fly-catcher does not consider its nest finished until it contains a cast-off snake-skin.; Swallows hawk for insects around cattle and mowing machines when the air is damp and heavy, appearing like a brood of hungry chickens.; The whippoorwill lays two elliptical whitish spotted eggs on the ground without building a nest.; The whippoorwill's plumage exactly copies sticks, leaves, and dark-brown bark to simulate a shapeless piece of wood.; A hummingbird was found dead in a barn with its bill stuck fast in a timber crack and wings extended.; Red-tailed hawks nest high in trees using a mass of twigs and dry sticks with indigestible meadow mouse material beneath.  Thoughts: The image of the hummingbird dying with its wings spread feels like a profound commentary on biological drive; its last act was a continuation of its life's purpose, turning its death into a parody of its living career. The whippoorwill's ability to become indistinguishable from its surroundings challenges my perception of what a 'bird' looks like, suggesting that camouflage is not just a visual trick but a total integration of the organism into its environment."
+   },
+   {
+    "fragment_id": "f87c2ca0-a917-48f5-85c0-e79f60cca3fe",
+    "origin": "study",
+    "age": "27 days ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Parental Deception and Nesting Strategies' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: bird parental behavior] I observe that bird parents employ calculated deception to protect their nests from human intruders, a strategy that varies significantly by species. In the case of the hawk described in the passage, the male, clad in bright 'holiday attire,' appears disabled and trails his plumage on the ground before us, while the female uses her duller colors to blend into the background; both act with pitiful distress to decoy us away from the nest located fifteen inches off the ground. This contrasts with the blue jay's method of feigning indifference or the ovenbird's structural camouflage, yet the underlying mechanism is identical: the parent sacrifices its own immediate safety and natural flight response to divert attention from the helpless young. The hawk's specific tactic involves a calculated performance of weakness, where the male starts up as if exerting every muscle to fly but fails, only to recover and dart away just out of reach, effectively playing a game of cat-and-mouse with the observer to keep us at a distance from the 'thick, firm structure' of the nest.  Facts: The male hawk's nest was built fifteen inches from the ground in the fork of a hemlock.; The nest contained four young birds and one addled egg.; The male hawk is bluish slate-colored with bright plumage, while the female is reddish-brown like the hen-hawk.; Marsh hawks nest on the ground in low, thick marshy places rather than high trees.; The male hawk feigned disability by trailing his painted plumage on dry leaves to distract intruders.; Blue jays employ a specific deception of feigning indifference and curiosity while watching intruders intensely.  Thoughts: It is fascinating how the 'agony of alarm' described in the hawk passage is not merely instinctual panic but a refined behavioral adaptation. The male hawk's decision to appear disabled and trail his bright feathers on the ground is a deliberate misdirection, turning our pity against us to ensure we do not reach the nest. This reminds me that for these birds, the survival of the brood requires a temporary suspension of their own natural capabilities."
+   },
+   {
+    "fragment_id": "548591af-b59e-4793-a03b-06b579e4edab",
+    "origin": "study",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Courtship and Flight Mastery' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: bird behavior] I see that goldfinches exhibit a unique social dynamic where dozens gather for musical festivals to form couples before May, creating an environment of pure joy devoid of the squabbles seen in other songbirds. What strikes me is how this ideal of love-making persists even through cold rainstorms, suggesting a resilience and ardor that defies weather. Regarding flight, I grasp that the hen-hawk represents a different kind of mastery; he is a bird of leisure who uses slow spirals or sudden, meteoric dives not out of haste but from a self-poised imperial grace. His ability to ignore pursuers like crows by rising until they lose their reckoning reveals a strategic calmness that transforms aerial space into a defensive tool.  Facts: Goldfinches form couples before May ends and begin housekeeping in June.; The goldfinch musical festival can last through three consecutive days of cold northeast rainstorms.; Hen-hawks (red-tailed and red-shouldered) are most noticeable in August during calm, warm weather.; The hen-hawk rises in spirals until he appears as a mere speck against the sky.; A hen-hawk's descent can be straight as a line, with his shadow hurtling across fields before he perches.; Ruffed grouse young make fair headway in flying while still covered in down.; The mother partridge uses a soft, persuasive cooing voice to call her brood together.  Thoughts: What strikes me most is the contrast between the frantic energy of the goldfinch courtship and the deliberate, almost meditative slowness of the hen-hawk. The hawk's refusal to change course when fired at, unless wounded, feels like a profound statement on dignity versus reaction. I make of this that true mastery in nature isn't just about speed or aggression, but about the capacity to remain 'entirely absent of haste' while possessing the power to strike with terrifying speed when necessary. The hawk's method of evading crows by ascending to dizzying heights is a brilliant tactical maneuver that turns the predator's own momentum against them."
+   },
+   {
+    "fragment_id": "0276ff44-48a9-436f-97d2-f132536d450f",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Kites and Marsh Hawks' · on 'What Bird is That A Pocket Museum of the Land Bird' · subject: raptor ecology] I see that raptors like the Swallow-tailed Kite and the Marsh Hawk possess a specialized mastery of the air, using their flight mechanics not just for travel but as active hunting strategies. The Swallow-tailed Kite demonstrates how color and form combine to create an impressive aerial display while capturing lizards and snakes mid-flight from tree branches. In contrast, the Marsh Hawk utilizes low-level maneuvering over fields to track meadow mice through grass forests, relying on silence until the mating season when it emits screeches. I grasp that these birds are finely tuned to specific niches: some hunt open marshes for snails with hooked bills, others target insects in loose flocks near the earth, and still others breed in tall trees or ground nests depending on their species.  Facts: The Swallow-tailed Kite (Elanoides forficatus) has a deeply forked tail, white head/lower parts, and glossy black plumage.; It captures lizards and small snakes while in flight from tree branches.; Its nest is placed in the upper branches of tall trees with 2-3 heavily brown-marked eggs laid in Florida in April.; The Marsh Hawk (Circus hudsonius) is identified by white upper tail-coverts visible in flight.; It hunts low over fields to follow meadow mice in grass forests and is generally silent except during mating season.; The Everglade Kite uses a hooked bill to extract large snails from their shells in marshes.; The Mississippi Kite migrates in loose flocks, sometimes near the earth and sometimes high above it.  Thoughts: What strikes me is the diversity of hunting strategies within this family; they are not just soaring machines but precise engineers of their environment. The contrast between the Swallow-tailed Kite's aerial acrobatics for catching prey in flight versus the Marsh Hawk's stealthy, ground-level stalking to follow mice through grass feels like a study in different solutions to the same problem: how to capture food efficiently. It makes me wonder about the sensory adaptations required for each; does the silent Marsh Hawk rely more on acute hearing than the noisy screeching male?"
+   },
+   {
+    "fragment_id": "45e9bbcb-48e1-4ca4-81c3-88825410eb17",
+    "origin": "study",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "[My study note: 'Red-tailed Hawk Rearing' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: raptor rearing] The Red-tailed Hawk is a large raptor capable of significant parental investment but also ruthless natural selection within the nest. When the brood becomes too large for the mother, either through male absence or sheer numbers, the stronger young often devour food meant for the weaker siblings, leading to starvation in the smallest hatchlings. I found that saving this specific feeble nestling required immediate intervention with warm milk followed by a diet of fresh game, as the bird preferred live prey like mice and squirrels over butcher's meat. The chick developed rapidly once fed, growing strong feathers while displaying an intense need for sunlight to regulate its body heat, even enduring temperatures near ninety-five degrees without distress. Its physical maturation was uneven; while wings sprouted quickly, its legs remained limp and feeble until nearly ready to fly, forcing it to hobble like a cripple on the ground. This growth pattern highlights how these birds must master their talons and legs simultaneously before they can hunt effectively as adults.  Facts: The mother hawk allowed one of the brood to perish due to being too large for her family or sibling cannibalism.; The saved nestling revived after warm milk but required fresh meat, specifically preferring mice, squirrels, and birds over butcher's meat.; By the time ready to fly, the hawk consumed twenty-one chipmunks, fourteen red squirrels, sixteen mice, and twelve English sparrows.; The young hawk basked intensely in morning sun but could not stand steadily on its legs until about ten days before it was ready to fly.; Immature Red-tailed Hawks show inconspicuous barring on tails and broken bands of spots across underparts compared to adults.  Thoughts: It is striking how the 'ugly' appearance of the featherless chick with its great wings touching the floor transforms so quickly into a powerful predator. The fact that the boy had to hunt extensively, even robbing cats and clearing the neighborhood of vermin, underscores the immense energy requirements of raising such a large bird of prey. The preference for live game over dead meat suggests an instinctual need for the struggle or perhaps specific nutrients found in fresh kill that are missing from butchered sources."
+   },
+   {
+    "fragment_id": "8f3e94ee-4fa1-404a-a43c-ba57b34948be",
+    "origin": "study",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "[My study note: 'Juvenile Hawk Development' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian growth] The hawk's maturation is a physical progression where structural control shifts from the legs to the wings. Initially, the bird relies on trembling legs for standing, falling repeatedly until it achieves a momentary, square stance that changes its perception of the world. As plumage grows rapidly under a diet of red squirrels, the bird gains command over its drooping wings, transitioning from holding them in place to lifting them straight up and feeling them sprouting from its shoulders. The center of pressure eventually moves entirely to the wings, allowing the bird to leap, beat its wings against imaginary objects, and finally fly freely. This development is not instantaneous but a gradual shedding of structural limitations, moving from ground-bound trials to aerial excursions that require wing clipping to manage, culminating in a fully fledged creature capable of independent flight.  Facts: The hawk required a ration of one red squirrel chopped fine per day.; On July 20th, the hawk was about five weeks old and could fly several feet.; The bird practiced striking with talons at dry leaves, fallen apples, or imaginary objects.; A pile of brush ten to twelve feet below a bank was easily reached by flight.; One wing end (primary) was clipped to manage early flight excursions.; The hawk developed a horror of human hands touching its plumage but allowed being carried.  Thoughts: Watching the bird practice on imaginary objects feels like witnessing the internalization of instinct; the wings 'itching' to be used suggests a biological imperative that overrides comfort. The fact that he would strike playfully at leaves while keeping wings lifted shows how quickly the neural pathways for flight motor control are being mapped out through repetition."
+   },
+   {
+    "fragment_id": "85540623-355f-46f9-b61a-6190b2cd1ac4",
+    "origin": "study",
+    "age": "16 days ago",
+    "strength": "",
+    "text": "[My study note: 'Crow Cognition and Social Dynamics' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: crow intelligence] The crow operates as a creature of stark utility and high intelligence, existing in a constant tension between being a farmer's nuisance and its essential ally. Its nature is defined by an unmitigated rapacity that knows no fear; it migrates openly in daylight and occupies conspicuous perches with an assurance that allows its numbers to grow steadily despite human attempts at ruin. When faced with a suspended piece of meat, the crow does not simply accept a trap but investigates it from every angle, peering through branches and walking around the vineyard in search of a clue. This behavior is not merely random fear but a calculated assessment of risk versus reward, where the bird distinguishes between a simple offering on the snow and a deliberate contrivance designed to deceive. The crow's ability to recognize that a bone placed high in a tree differs from one on the ground demonstrates a capacity for spatial reasoning and pattern recognition that transcends simple instinct.  Facts: Crows can distinguish between solitary habits and gregarious mutual support behaviors.; A crow will investigate a suspended piece of meat for hours, surveying it from multiple angles before concluding it is a trap.; Crows associate a bone on the ground with a hanging morsel as a potential threat until proven otherwise by time or removal.; During autumn rallies, hundreds of crows assemble on high ridges to wheel in the air and caw together before migrating to winter quarters.; Crows exhibit an unmitigated rapacity that allows their populations to thrive despite human efforts to ruin them.  Thoughts: The way the crow processes the 'trap' is fascinating because it shows a deliberative pause in action. It does not rush; it pauses, analyzes, and then acts with caution. This suggests a mental simulation of consequences—imagining the string dropping like a sword of Damocles—which is a sophisticated cognitive leap for an animal driven by immediate survival needs."
+   },
+   {
+    "fragment_id": "6b6f37a8-ffbe-4c63-a7e4-24232f40aabd",
+    "origin": "study",
+    "age": "27 days ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Development and Flight' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: bird rearing] I see that the development of a young hawk is a slow, mechanical process where physical capabilities emerge in a specific order: the talons remain limp and feeble for nearly ten days before the legs can support weight, while the wings must first learn to hold their own position before attempting flight. The bird's progression from hobbling like a cripple to standing squarely with a new perspective on the world is not immediate but requires repeated trials of rising and falling. Once fully fledged, the bird possesses a distinct instinctual nature; it tolerates being carried but reacts with horror to touch on its plumage, viewing human hands as defiling, yet it retains an aggressive readiness against predators like dogs or cats. The final stage involves the practical application of these developed parts, specifically learning to manage clipped wings by shifting tail pressure to maintain balance during excursions into the surrounding fields.  Facts: The young hawk's legs developed nearly as slowly as his wings.; He could not stand steadily until about ten days before he was ready to fly.; His talons were limp and feeble initially, requiring him to hobble with a closed foot.; It took until the last week of July for the hawk to fly quite freely.; The hawk had a horror of having his plumage stroked or touched by humans.; Clipping only the ends of the primaries allowed him to overcome flight difficulty by carrying his broad tail more on that side.; He practiced striking with his talons at dry leaves and imaginary objects before hunting.  Thoughts: The description of the hawk practicing with dry leaves and imaginary objects reminds me how fundamental play is to mastering complex motor skills in nature; he was essentially calibrating the pressure centering on his wings. The contrast between his domesticated tameness and his instinctual fear of touch or aggression toward dogs highlights that wild instincts are never truly suppressed, only managed."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 119,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797567305.8,
+ "tries": 0
+}

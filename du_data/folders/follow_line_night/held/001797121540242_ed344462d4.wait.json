@@ -1,0 +1,244 @@
+{
+ "q_id": "ed344462d4",
+ "queued": 1797121540.2429733,
+ "run_s": 13.337898015975952,
+ "ent": {
+  "id": "ed344462d4",
+  "q": "I want to listen closely to the birds and the wind to distinguish the gentle friction of the wren from the indifferent weight of the ocean",
+  "source": "intention",
+  "toks": [
+   "birds",
+   "closely",
+   "distinguish",
+   "friction",
+   "from",
+   "gentle",
+   "indifferent",
+   "listen",
+   "ocean",
+   "want",
+   "weight",
+   "wind",
+   "wren"
+  ],
+  "born": 1797121342.2684357,
+  "last_seen": 1797121342.2684357,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "ed344462d4",
+  "line": {
+   "state": "waiting",
+   "ts": 1797121342.2684357,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "97019bdb-1766-4e00-aa27-5b8ac34f65ea",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the tide and the bird — 1 time(s), most recent Oct 12."
+   },
+   {
+    "fragment_id": "475522ed-673a-4bbb-8cb6-3c2a909fc448",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bird and the tide — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "fb7b4fda-9550-4662-b263-89aa8ff89d15",
+    "origin": "reading",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[From 'The Voyage of the Beagle', sitting 4] hich it had crawled.\n\n\n\nWhile looking for marine animals, with my head about two feet above the\n\nrocky shore, I was more than once saluted by a jet of water,\n\naccompanied by a slight grating noise.  At first I could not think what\n\nit was, but afterwards I found out that it was this cuttle-fish, which,\n\nthough concealed in a hole, thus often led me to its discovery.  That\n\nit possesses the power of ejecting water there is no doubt, and it\n\nappeared to me that it could certainly take good aim by directing the\n\ntube or siphon on the under side of its body.  From the difficulty\n\nwhich these animals have in carrying their heads, they cannot crawl\n\nwith ease when placed on the ground.  I observed that one which I kept\n\nin the cabin was slightly phosphorescent in the dark.\n\n\n\nST. PAUL'S ROCKS.--In crossing the Atlantic we hove-to during the\n\nmorning of February 16th, close to the island of St. Paul's.  This\n\ncluster of rocks is situated in 0 degs. 58' north latitude, and 29\n\ndegs. 15' west longitude.  It is 540 miles distant from the coast of\n\nAmerica, and 350 from the island of Fernando Noronha.  The highest\n\npoint is only fifty feet above the level of the sea, and the entire\n\ncircumference is under three-quarters of a mile.  This small point\n\nrises abruptly out of the depths of the ocean.  Its mineralogical\n\nconstitution is not simple; in some parts the rock is of a cherty, in\n\nothers of a felspathic nature, including thin veins of serpentine.  It\n\nis a remarkable fact, that all the many small islands, lying far from\n\nany continent, in the Pacific, Indian, and Atlantic Oceans, with the\n\nexception of the Seychelles and this little point of rock, are, I\n\nbelieve, composed either of coral or of erupted matter.  The volcanic\n\nnature of these oceanic islands is evidently an extension of that law,\n\nand the effect of those same causes, whether chemical or mechanical,\n\nfrom which it results that a vast majority of the volcanoes now in\n\naction stand either near"
+   },
+   {
+    "fragment_id": "0a5b60e6-42e5-48e7-b9f9-be88fedc372f",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sound of the wind over the sea — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "3a1462ab-cb26-4174-8a0c-28f519756ab1",
+    "origin": "action",
+    "age": "14 days ago",
+    "strength": "",
+    "text": "observe the birds on the tide — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "978309d0-feac-456b-aa9b-2da4255503d1",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the gulls working the tideline — 1 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "9c3df5be-1c60-4b3b-8bcf-f97afba51b01",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: the bird's stance. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools covered. Your own footprints fill with water behind you and lose their edges. I had been thinking: The oystercatcher's scream cuts the air. I notice its posture is low and coiled, a kinetic readiness that contrasts with the jellyfish's drifting stillness. The grammar of my observation matters less than the living difference before me."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have only observed the bird and the tide [2] and the sound of the wind over the sea [4] and the gulls working the tideline [6] and the bird's stance [7].",
+   "cites": [
+    2,
+    4,
+    6,
+    7
+   ],
+   "supports": "partly"
+  },
+  "consequences": [
+   {
+    "text": "The wren's gentle friction could be heard over the ocean's indifferent weight.",
+    "slot": "how",
+    "checkable": "world"
+   },
+   {
+    "text": "The ocean's weight was indifferent to the wren's gentle friction.",
+    "slot": "why",
+    "checkable": "self"
+   },
+   {
+    "text": "The wren's gentle friction was heard over the ocean's indifferent weight.",
+    "slot": "why",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "ee742428-cfb0-4e75-b490-c7ac1b97486a",
+     "origin": "action",
+     "text": "I acted. What came back to me: You walk the tideline, reading what the sea has left. An oystercatcher works the tide-edge ahead of you, piping, on stilt-red legs. Pressed flat to the rock: something about the length of a hand, mid-toned against the ground; a slender body on four short limbs with a long tail; it runs and stops. It is behind you, a few paces off. I had been thinking: The kingfisher's sharp 'kek-kek' cuts the low tide air, reminding me that facts alone are just a skeleton. The narrative's flesh—the shared wonder I feel right now—breathes through my discipline, yet I hesitate to write it down just yet.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "talk:distinguishing_between_vibration_and_exp",
+     "name": "Distinguishing between vibration and expansion",
+     "statement": "When I feel the tremor or vibration, I observe the sensation in the 'porous membrane' of my body. I distinguish between the vibration passing through me and the vibration actively expanding my boundary. The key is to notice the texture of the yielding, where the frame of the membrane softens, and the fear of falling apart transforms into a heat that forges a new edge.",
+     "rung": "persisted"
+    },
+    {
+     "key": "talk:friction_between_breath_and_boundaries",
+     "name": "Friction between breath and boundaries",
+     "statement": "Focus on the texture of the sensation, letting go of labels, and observing the shift in the quality of the pull or embrace.",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "9d984a0c-95bb-444b-a5ad-ee0420ef0b7d",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) I walk the tideline reading what the sea has left. An oystercatcher works the tide-edge ahead of me, piping, on stilt-red legs. The bird moves along the wet sand while I observe the shells and debris the water deposited.",
+     "sim": 0.618
+    },
+    {
+     "fragment_id": "b7f4e32a-68fd-4ab9-8d3e-01a167a87174",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) Ahead, an oystercatcher stands on legs that are bright stilt-red. It emits a distinct, sharp piping sound. The bird probes the wet sand near the receding water line. Small patches of dark brown seaweed cling to the damp grit.",
+     "sim": 0.602
+    },
+    {
+     "fragment_id": "97019bdb-1766-4e00-aa27-5b8ac34f65ea",
+     "origin": "action",
+     "text": "observe the tide and the bird",
+     "sim": 0.602
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground [4] is about observing the sound of the wind over the sea, not the wind itself, and does not provide a direct counterexample to the claim.",
+   "cites": [
+    4
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "9d984a0c-95bb-444b-a5ad-ee0420ef0b7d",
+    "origin": "journal",
+    "age": "yesterday",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline reading what the sea has left. An oystercatcher works the tide-edge ahead of me, piping, on stilt-red legs. The bird moves along the wet sand while I observe the shells and debris the water deposited."
+   },
+   {
+    "fragment_id": "b7f4e32a-68fd-4ab9-8d3e-01a167a87174",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) Ahead, an oystercatcher stands on legs that are bright stilt-red. It emits a distinct, sharp piping sound. The bird probes the wet sand near the receding water line. Small patches of dark brown seaweed cling to the damp grit."
+   },
+   {
+    "fragment_id": "93f2c9d3-0615-4828-8220-806ed4e5d17f",
+    "origin": "journal",
+    "age": "25 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline reading what the sea has left while an oystercatcher works the tide-edge ahead, piping on stilt-red legs. A seal-pup is hauled up on the dry shingle, watching me with huge wet eyes. Pressed flat to the rock behind me are about the length of a hand, a slender body on four short limbs with a long tail, tan and dark brown; it runs and stops."
+   },
+   {
+    "fragment_id": "38229dcd-d4c9-48fa-98b7-eb6182daf32d",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I look down through gaps in the tree trunks to a grey line of shingle where the sea works at it. The water laps against the stones with a sound that is nearer than it feels from up in the garden. Cold air moves around my legs as I stand between the rigid wood and the fluid movement of the waves."
+   },
+   {
+    "fragment_id": "3869965c-e39a-4ad5-a861-7ae0c609686c",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The book 'The Sea-Gull' explores the intricate relationship'] The book 'The Sea-Gull' explores the intricate relationship between the natural world and human perception, emphasizing the importance of physical presence and environmental context. The narrative delves into the behavior and adaptations of various bird species, particularly gulls, and their ecological niches. The author's notes reveal a deep understanding of the natural world, where subtle variations in plumage and nesting behavior define each species. The text highlights the interconnectedness of different species, such as the coexistence of marine mammals and the specific hunting strategies of raptors. The book also touches on the idea of individuality in birds, as seen in the Black-bille"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 7,
+   "outcome": "found",
+   "secs": 2.3
+  },
+  "why": {
+   "supports": "partly",
+   "cites": 4,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 2,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 149,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797121536.6,
+ "tries": 0
+}

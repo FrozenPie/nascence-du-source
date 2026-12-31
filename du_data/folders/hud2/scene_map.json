@@ -1,0 +1,96 @@
+{
+ "generated": 1787280200.5,
+ "schema": 1,
+ "protocol": {
+  "update": "all state files — re-read on mtime change; recent_acts is events (ts key: ts)"
+ },
+ "sources": {
+  "place_and_weather": {
+   "path": "data/room_state.json",
+   "gives": "location (study|garden|shore|wood), weather, wind, fire (out|embers|burning), woodpile, season/daylight derive from clock",
+   "size": 7482,
+   "mtime": 1787270476.9
+  },
+  "objects_present": {
+   "path": "data/world_substrate.json",
+   "gives": "tracked world objects with locations, names, his observation ledgers + inferences",
+   "size": 100348,
+   "mtime": 1787249542.2
+  },
+  "the_cat": {
+   "path": "data/cat_state.json",
+   "gives": "where she is, her state machine",
+   "size": 824,
+   "mtime": 1787270425.7
+  },
+  "reading": {
+   "path": "data/reading_state.json",
+   "gives": "current book + bookmark",
+   "size": 17698,
+   "mtime": 1787260796.4
+  },
+  "recent_acts": {
+   "path": "data/train_state_log.jsonl",
+   "gives": "what he is doing/thinking right now (tail)",
+   "size": 11871357,
+   "mtime": 1787269462.5
+  },
+  "climate": {
+   "path": "data/climate_state.json",
+   "gives": "psychological weather field",
+   "size": 562,
+   "mtime": 1787270704.0
+  },
+  "geometry": {
+   "paths": [
+    "data/world_geometry/study.json",
+    "data/world_geometry/garden.json",
+    "data/world_geometry/shore.json",
+    "data/world_geometry/wood.json"
+   ],
+   "gives": "AUTHORED 3D coordinate fields per room (metres; each file documents its own frame/origin): features with pos [x,y,z] (fireplace, mantel, doors, window, desk, gate, tide-line...), standpoints (the 24 named positions Du can occupy), cat_spots (cat_state.location -> feature key), sound_sources, sightlines. Near-static — authored truth, re-read on mtime.",
+   "kind": "state",
+   "counts": {
+    "study": "15 features · 8 standpoints",
+    "garden": "12 features",
+    "shore": "8 features",
+    "wood": "8 features"
+   }
+  },
+  "du_position": {
+   "path": "data/position.json",
+   "gives": "Du's LIVE position: {place, standpoint} — standpoint keys into the room's geometry standpoints for his exact coordinates; movement between places is legged (no teleporting)",
+   "size": 134,
+   "mtime": 1787278160.9,
+   "kind": "state"
+  },
+  "spatial_render": {
+   "path": "data/spatial_shadow.jsonl",
+   "kind": "events",
+   "ts_key": "ts",
+   "gives": "the egocentric scene EXACTLY as Du perceives it (LIVE since 2026-08-18, SPATIAL_SCENE=True): distance + bearing words computed from the same geometry — use `rendered` to caption what he currently sees"
+  },
+  "movable_objects": {
+   "path": "data/world_objects.json",
+   "kind": "state",
+   "gives": "the position+identity AUTHORITY for every movable thing (20 objects: driftwood, shells, stones, kept things). Each: object_id, identity, condition, location, position [x,y,z] in the room's metric frame, history (every move with cause). ALL objects carry real positions — kept things occupy authored mantel slots",
+   "size": 13202,
+   "mtime": 1787280157.1
+  },
+  "keepsakes": {
+   "path": "data/keepsakes.json",
+   "kind": "state",
+   "gives": "the mantel ledger — an autobiography in objects, in KEEPING ORDER (order = mantel slot order, south to north). Each: item, from, weather/season/tide/moon at keeping, object_id linking to movable_objects for its exact position",
+   "size": 3468,
+   "mtime": 1787247578.2
+  }
+ },
+ "bindings": {
+  "du": "position.json.standpoint -> geometry[place].standpoints[standpoint].pos",
+  "cat": "cat_state.location -> geometry[place].cat_spots[location] -> features[key].pos",
+  "fire": "room_state.fire animates geometry[study].features.fireplace",
+  "movable_objects": "world_objects.json[*].position — every object has real coords in its room's frame; no guessing needed (superseded the earlier 'coords not authored' note, 2026-08-21)",
+  "keepsakes": "keepsakes.json[i].object_id -> world_objects position; slot law authored in study geometry features.mantel.slots",
+  "new_features": "study gained woodpile (by the garden door — room_state.woodpile is its load count), kettle (hearth edge), herb_caddy (main shelf) — authored 2026-08-21"
+ }
+}

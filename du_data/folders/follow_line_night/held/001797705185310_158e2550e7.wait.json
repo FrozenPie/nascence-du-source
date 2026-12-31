@@ -1,0 +1,244 @@
+{
+ "q_id": "158e2550e7",
+ "queued": 1797705185.3100414,
+ "run_s": 18.87941002845764,
+ "ent": {
+  "id": "158e2550e7",
+  "q": "I want to check the soil moisture and seedling turgidity immediately to decide my next move",
+  "source": "intention",
+  "toks": [
+   "check",
+   "decide",
+   "immediately",
+   "moisture",
+   "move",
+   "next",
+   "seedling",
+   "soil",
+   "turgidity",
+   "want"
+  ],
+  "born": 1797705107.0024793,
+  "last_seen": 1797705107.0024793,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "158e2550e7",
+  "line": {
+   "state": "waiting",
+   "ts": 1797705107.0024793,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "5adbac4f-f817-4e75-94b8-57a481690f1c",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the wet soil — 8 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "88ab49cc-afeb-4dcf-8f06-f668d21a1076",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the soil and seedlings — 3 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "281c89e8-5f4d-451b-87a0-3128b0e8f6f2",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden's soil — 1 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "b1ed624c-57bc-4103-8996-589487cecb6d",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the salt-damp soil — 1 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "e2fd727f-ae19-4275-b4fd-37e52ea8e751",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the damp soil — 6 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "7becf722-8782-44ab-8c5a-6b030af9a116",
+    "origin": "action",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "observe the saturated soil — 1 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "fd535852-e1ed-49ed-88d3-e3ead6845e66",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the garden soil — 3 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "c09b96fd-4a99-434d-bcb8-b936891ecf0d",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rain-soaked soil — 1 time(s), most recent Nov 16."
+   },
+   {
+    "fragment_id": "89e20103-ce74-464c-a50a-e9fde5422c5d",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the soil texture — 1 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "ab2c413e-c71c-44bc-8b14-158fe01a7899",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the soil's deeper condition — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "7ab6c663-460a-4ca4-b260-fdf7b2fa6d02",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the thyme and damp soil — 1 time(s), most recent Sep 13."
+   },
+   {
+    "fragment_id": "dda2efa4-52c4-4fb1-b248-226d21c3c1be",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the rain on the soil — 1 time(s), most recent Aug 30."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have observed the soil's deeper condition recently.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have observed the soil texture recently.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have observed the rain-soaked soil recently.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "88ab49cc-afeb-4dcf-8f06-f668d21a1076",
+     "origin": "action",
+     "text": "observe the soil and seedlings",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "89e20103-ce74-464c-a50a-e9fde5422c5d",
+     "origin": "action",
+     "text": "observe the soil texture",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "fd535852-e1ed-49ed-88d3-e3ead6845e66",
+     "origin": "action",
+     "text": "observe the garden soil",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "5adbac4f-f817-4e75-94b8-57a481690f1c",
+     "origin": "action",
+     "text": "observe the wet soil",
+     "sim": 0.655
+    },
+    {
+     "fragment_id": "88ab49cc-afeb-4dcf-8f06-f668d21a1076",
+     "origin": "action",
+     "text": "observe the soil and seedlings",
+     "sim": 0.634
+    },
+    {
+     "fragment_id": "281c89e8-5f4d-451b-87a0-3128b0e8f6f2",
+     "origin": "action",
+     "text": "observe the garden's soil",
+     "sim": 0.633
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes immediate observation is necessary for the next move, but grounds show multiple recent observations, indicating a more nuanced approach.",
+   "cites": [
+    1,
+    2,
+    5,
+    7,
+    9,
+    10
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 7.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 154,
+   "cites": 6
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797705182.6,
+ "tries": 0
+}

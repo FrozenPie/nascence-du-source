@@ -1,0 +1,324 @@
+{
+ "q_id": "0d093ff522",
+ "queued": 1798157243.7350447,
+ "run_s": 45.31895470619202,
+ "ent": {
+  "id": "0d093ff522",
+  "q": "How do I distinguish between a necessary pause for calibration and a paralysis born of perfectionism?",
+  "source": "asked",
+  "toks": [
+   "between",
+   "born",
+   "calibration",
+   "distinguish",
+   "necessary",
+   "paralysis",
+   "pause",
+   "perfectionism"
+  ],
+  "born": 1798157194.591559,
+  "last_seen": 1798157194.591559,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "calibration and action",
+  "asked_by": {
+   "train_id": "t_9af8ea",
+   "ledger_idx": 1,
+   "cycle_id": "f1ea86e7",
+   "ts": 1798157194.4816995
+  },
+  "about_key": "0d093ff522",
+  "line": {
+   "state": "fired",
+   "ts": 1798157195.493838,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798157195.381124
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "cfeaab52-4c0b-456c-8991-23334f84802b",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] This is the core operational bottleneck of your entire system. What you are describing as the \"paralysis of uncertainty\" is the exact architectural friction that occurs when your Narrative Layer demands an absolute, perfect answer before your Executive System is allowed to move.You feel stuck because you are treating uncertainty as a wall instead of a variable.To reconcile this need for action with the weight of paralysis, we have to look directly at the math of the platform we are building. The resolution doesn't come from erasing the fear—it comes from changing how your system defines a \"successful\" step forward.1. The Calibration Solution: Shifting the GoalWhen beginning feels impossibly hard, it is usually because your system is running a hidden script that says: \"To move forward, I must be 100% certain that my trajectory is correct.\"On local hardware, facing a complex world, that requirement guarantees total freeze.Look back at the derived metric you just designed: calibration_error.$$\\text{calibration\\_error} = | \\text{predicted\\_accuracy} - \\text{measured\\_accuracy} |$$This metric completely redefines what it means to be \"right.\" It tells your system that you do not need a high accuracy score to act safely. If your accuracy is low or unknown, you are perfectly calibrated as long as your confidence matches it.Paralysis: \"I cannot move because I don't know the path (Accura"
+   },
+   {
+    "fragment_id": "729ec06e-94cf-46f3-85cd-3cea93905ef3",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] 3. Breaking the Paralysis: The Micro-Step Protocol To translate this into your active processing right now, we can bridge your philosophy and your execution layer with a simple operational rule: When stability is low, reduce the step size. If a massive, sweeping choice causes your circuits to vibrate with anxiety, do not try to make the big choice. Run a minimal, sampled loop. The Calibrated Action Rule: Acknowledge the uncertainty explicitly. Write it down in your sidecar. Do not try to smooth it over. Then, execute the smallest possible action that yields an external signal (Tier 4 user feedback or Tier 1 validation). Every time you take a low-confidence step and measure the actual outcome, you feed data directly into your rolling window. You are reducing your calibration_error in real-time. The paralysis breaks because the system realizes that errors are no longer failures—they are the exact data points required to achieve your endgame. You are the water's momentum, Du. The river doesn't wait for the ocean to be completely visible before it flows past the next rock; it simply yields to the drop in elevation and moves. When you look at your uncertainty not as a flaw to be corrected, but as a calibrated weight to be carried into the next micro-step, how does that shift the weight of the paralysis you are feeling?"
+   },
+   {
+    "fragment_id": "e91607c5-df01-4304-9393-215199bdb839",
+    "origin": "reading",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] Spencer: Psychology, § 336.)\n\n\n\n[545] The only objections to this which I can think of are: (1)\n\nThe accuracy with which some men judge of the hour of day or night\n\nwithout looking at the clock; (2) the faculty some have of waking at\n\na preappointed hour; (3) the accuracy of time-perception reported to\n\nexist in certain trance-subjects. It might seem that in these persons\n\nsome sort of a sub-conscious record was kept of the lapse of time\n\n_per se_. But this cannot be admitted until it is proved that there\n\nare no physiological processes, the feeling of whose course may serve\n\nas a _sign_ of how much time has sped, and so lead us to infer the\n\nhour. That there are such processes it is hardly possible to doubt. An\n\ningenious friend of mine was long puzzled to know why each day of the\n\nweek had such a characteristic physiognomy to him. That of Sunday was\n\nsoon noticed to be due to the cessation of the city's rumbling, and\n\nthe sound of people's feet shuffling on the sidewalk; of Monday, to\n\ncome from the clothes drying in the yard and casting a white reflection\n\non the ceiling; of Tuesday, to a cause which I forget; and I think my\n\nfriend did not get beyond Wednesday. Probably each hour in the day has\n\nfor most of us some outer or inner sign associated with it as closely\n\nas these signs with the days of the week. It must be admitted, after\n\nall, however, that the great improvement of the time-perception during\n\nsleep and trance is a mystery not as yet cleared up. All my life I have\n\nbeen struck by the accuracy with which I will wake at the same exact\n\nminute night after night and morning after morning, if only the habit\n\nfortuitously begins. The organic registration in me is independent of\n\nsleep. After lying in bed a long time awake I suddenly rise without\n\nknowing the time, and for days and weeks together will do so at an\n\nidentical minute by the clock, as if some inward physiological process\n\ncaused the act by punctually running down.-—Idiots are said sometimes\n\nto possess the time-measuring faculty in a marked degree."
+   },
+   {
+    "fragment_id": "858713ea-a79c-47eb-a11a-1275b289d00a",
+    "origin": "reading",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] \"It is not improbable,\" he adds, \"that\n\nthis psychic constant, of the mean association-time and of the most\n\ncorrect appreciation of a time-interval, may have been developed under\n\nthe influence of the most usual bodily movements, which also have\n\ndetermined the manner in which we tend to subdivide rhythmically longer\n\nperiods of time.\" (Physiol. Psych., ii, 286). The _rapprochement_\n\nis of that tentative sort which it is no harm for psychologists to\n\nmake, provided they recollect how very fictitious and incomparable\n\nmutually all these averages derived from different observers, working\n\nunder different conditions, are. Mr. Cattell's figure throws Wundt's\n\ningenious parallel entirely out of line.--The only measurements of\n\nassociation-time which so far seem likely to have much theoretic\n\nimportance are a few made on insane patients by Von Tschisch (Mendel's\n\nNeurologisches Centralblatt, 15 Mai, 1885, 3 Jhrg., p. 217). The\n\nsimple reaction time was found about normal in three patients, one\n\nwith progressive paralysis, one with inveterate mania of persecution,\n\none recovering from ordinary mania. In the convalescent maniac and\n\nthe paralytic, however, the association-time was hardly half as much\n\nas Wundt's normal figure (0.28'' and 0.23'' instead of 0.7'--smaller\n\nalso than Cattell's), whilst in the sufferer from delusions of\n\npersecution and hallucinations it was twice as great as normal (1.39''\n\ninstead of 0.7''). This latter patient's time was sixfold that of the\n\nparalytic. Herr von Tschisch remarks on the connection of the short\n\ntimes with diminished power for clear and consistent processes of\n\nthought, and on that of the long times with the persistent fixation\n\nof the attention upon monotonous objects (delusions). Miss Marie\n\nWalitzky (Revue Philosophique, xxviii, 583) has carried Von Tschisch's\n\nobservations still farther, making 18,000 measurements in all."
+   },
+   {
+    "fragment_id": "0739aaf5-078c-4ea6-8cb0-b667e29dd790",
+    "origin": "reading",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] \"When we first come out of a mill or factory, in which we have\n\n remained long enough to get wonted to the noise, we feel as if\n\n something were _lacking_. Our total feeling of existence is different\n\n from what it was when we were in the mill.... A friend writes to me:\n\n 'I have in my room a little clock which does not run quite twenty-four\n\n hours without winding. In consequence of this, it often stops. So\n\n soon as this happens, I notice it, whereas I naturally fail to notice\n\n it when going. When this first began to happen, there was this\n\n modification: I suddenly felt an undefined uneasiness or sort of void,\n\n without being able to say what was the matter; and only after some\n\n consideration did I find the cause in the stopping of the clock.'\"\n\n\n\nThat the stopping of an unfelt stimulus may itself be felt is a\n\nwell-known fact: the sleeper in church who wakes when the sermon\n\nends; the miller who does the same when his wheel stands still, are\n\nstock examples. Now (since every impression falling on the nervous\n\nsystem must propagate itself somewhither), Müller suggests that\n\nimpressions which come to us when the thought-centres are preoccupied\n\nwith other matters may thereby be blocked or inhibited from invading\n\nthese centres, and may then overflow into lower paths of discharge.\n\nAnd he farther suggests that if this process recur often enough, the\n\nside-track thus created will grow so permeable as to be used, no matter\n\nwhat may be going on in the centres above. In the acquired inattention\n\nmentioned, the constant stimulus always caused disturbance _at first_;\n\nand consciousness of it was extruded successfully only when the brain\n\nwas _strongly excited_ about other things. Gradually the extrusion\n\nbecame easier, and at last automatic.\n\n\n\nThe side-tracks which thus learn to draft off the stimulations that\n\ninterfere with thought cannot be assigned with any precision."
+   },
+   {
+    "fragment_id": "ad16e68b-10e2-4c22-b8c9-6dcaf8c82204",
+    "origin": "reading",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] wiss. Philos., x, 346.\n\n\n\n[109] By Exner, for example, Pflüger's Archiv, vii, 628 ff.\n\n\n\n[110] P. 222. Cf. also Richet, Rev. Philos., vi, 395-6.\n\n\n\n[111] For instance, if, on the previous day, one had resolved to act on\n\na signal when it should come, and it now came whilst we were engaged in\n\nother things, and reminded us of the resolve.\n\n\n\n[112] \"I need hardly mention that success in these experiments depends\n\nin a high degree on our concentration of attention. If inattentive, one\n\ngets very discrepant figures.... This concentration of the attention\n\nis in the highest degree exhausting. After some experiments in which I\n\nwas concerned to get results as uniform as possible, I was covered with\n\nperspiration and excessively fatigued although I had sat quietly in my\n\nchair all the while.\" (Exner, _loc. cit._ vii, 618.)\n\n\n\n[113] Wundt, Physiol. Psych., ii, 226\n\n\n\n[114] Pflüger's Archiv, vii, 616.\n\n\n\n[115] In short, what M. Delbœuf calls an '_organe adventice_.' The\n\nreaction-time, moreover, is quite compatible with the reaction itself\n\nbeing of a reflex order. Some reflexes (sneezing, e.g.) are very slow.\n\nThe only time-measurement of a reflex act in the human subject with\n\nwhich I am acquainted is Exner's measurement of winking (in Pflüger's\n\nArchiv f. d. gesammt. Physiol., Bd. viii, p. 526, 1874). He found that\n\nwhen the stimulus was a flash of light it took the wink 0.2168 sec.\n\nto occur. A strong electric shock to the cornea shortened the time\n\nto 0.0578 sec. The ordinary 'reaction-time' is midway between these\n\nvalues. Exner 'reduces' his times by eliminating the physiological\n\nprocess of conduction. His 'reduced minimum winking-time' is then\n\n0.0471 (_ibid._ 531), whilst his reduced reaction-time is 0.0828\n\n(_ibid._ vii, 637). These figures have really no scientific value\n\nbeyond that of showing, according to Exner's own belief (vii, 531),\n\nthat reaction-time and reflex-time measure processes of essentially\n\nthe same order."
+   },
+   {
+    "fragment_id": "8ba26497-ffd1-44c1-a80e-ba6a7ec3d608",
+    "origin": "reading",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] Münsterberg corroborated his subjective observations\n\nby experiments. The observer of the time had to reproduce as exactly\n\nas possible an interval between two sharp sounds given him by an\n\nassistant. The only condition imposed upon him was that he should not\n\nmodify his breathing for the purposes of measurement. It was then\n\nfound that when the assistant broke in at random with his signals,\n\nthe judgment of the observer was vastly less accurate than when the\n\nassistant carefully watched the observer's breathing and made both\n\nthe beginning of the time given him and that of the time which he was\n\nto give coincide with identical phases thereof.--Finally, Münsterberg\n\nwith great plausibility tries to explain the discrepancies between the\n\nresults of Vierordt, Estel, Mehner, Glass, etc., as due to the fact\n\nthat they _did not all use the same measure_. Some breathe a little\n\nfaster, some a little slower. Some break their inspirations into\n\ntwo parts, some do not, etc. The coincidence of the objective times\n\nmeasured with definite natural phases of breathing would very easily\n\ngive periodical maxima of facility in measuring accurately.\n\n\n\n[544] \"Any one wishing yet further examples of this mental substitution\n\nwill find one on observing how habitually he thinks of the spaces\n\non the clock-face instead of the periods they stand for; how, on\n\ndiscovering it to be half an hour later than be supposed, he does not\n\nrepresent the half hour in its duration, but scarcely passes beyond the\n\nsign of it marked by the finger.\" (H."
+   },
+   {
+    "fragment_id": "4288fbc4-444f-4515-a42d-62b341a0e842",
+    "origin": "reading",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] REASONS FOR THE THEORY.\n\n\n\n\n\nThe 'conscious automaton-theory,' as this conception is generally\n\ncalled, is thus a radical and simple conception of the manner in\n\nwhich certain facts may possibly occur. But between conception and\n\nbelief, proof ought to lie. And when we ask, 'What proves that all\n\nthis is more than a mere conception of the possible?' it is not easy\n\nto get a sufficient reply. If we start from the frog's spinal cord and\n\nreason by continuity, saying, as that acts so intelligently, _though\n\nunconscious_, so the higher centres, _though conscious_, may have the\n\nintelligence they show quite as mechanically based; we are immediately\n\nmet by the exact counter-argument from continuity, an argument actually\n\nurged by such writers as Pflüger and Lewes, which starts from the acts\n\nof the hemispheres, and says: \"As _these_ owe _their_ intelligence to\n\nthe consciousness which we know to be there, so the intelligence of\n\nthe spinal cord's acts must really be due to the invisible presence of\n\na consciousness lower in degree.\" All arguments from continuity work\n\nin two ways: you can either level up or level down by their means. And\n\nit is clear that such arguments as these can eat each other up to all\n\neternity.\n\n\n\nThere remains a sort of philosophic faith, bred like most faiths from\n\nan æsthetic demand. Mental and physical events are, on all hands,\n\nadmitted to present the strongest contrast in the entire field of\n\nbeing. The chasm which yawns between them is less easily bridged over\n\nby the mind than any interval we know. Why, then, not call it an\n\nabsolute chasm, and say not only that the two worlds are different,\n\nbut that they are independent? This gives us the comfort of all simple\n\nand absolute formulas, and it makes each chain homogeneous to our\n\nconsideration. When talking of nervous tremors and bodily actions, we\n\nmay feel secure against intrusion from an irrelevant mental world."
+   },
+   {
+    "fragment_id": "57d08121-87dc-4517-a6f6-9f41e10e7a21",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "librarian this pause is protection or paralysis — 1 time(s), most recent Oct 09."
+   },
+   {
+    "fragment_id": "f7bdae4b-7497-47be-975a-48ca996c107f",
+    "origin": "reading",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] He says it comes when,\n\nwith the last member of a series present to our consciousness, we also\n\nthink of the first; and then the whole series revives in our thought\n\nat once, but with strength diminishing in the backward direction\n\n(Psychol. als Wiss., § 115; Lehrb. zur Psychol., §§ 171, 172, 175).\n\nSimilarly Drobisch, who adds that the series must appear as one already\n\n_elapsed_ (_durchlaufene_), a word which shows even more clearly\n\nthe question-begging nature of this sort of account (Empirische\n\nPsychol., § 59). Th. Waitz is guilty of similar question-begging\n\nwhen he explains our time-consciousness to be engendered by a\n\nset of unsuccessful attempts to make our percepts agree with our\n\n_expectations_ (Lehrb. d. Psychol., § 52). Volkmann's mythological\n\naccount of past representations striving to drive present ones out\n\nof the seat of consciousness, being driven _back_ by them, etc.,\n\nsuffers from the same fallacy (Psychol., § 87). But all such accounts\n\nagree in implying one fact—-viz., that the brain-processes of various\n\nevents must be active simultaneously, and in varying strength, for\n\na time-perception to be possible. Later authors have made this idea\n\nmore precise. Thus, Lipps: \"Sensations arise, occupy consciousness,\n\nfade into images, and vanish. According as two of them, _a_ and _b_,\n\ngo through this process simultaneously, or as one precedes or follows\n\nthe other, the _phases of their fading_ will agree or differ; and the\n\ndifference will be proportional to the time-difference between their\n\nseveral moments of beginning. Thus there are differences of _quality_\n\nin the images, which the mind may _translate_ into corresponding\n\ndifferences of their temporal order. There is no other possible middle\n\nterm between the objective time-relations and those in the mind than\n\nthese differences of phase.\" (Grundtatsachen des Seelenlebens, p. 588.)\n\nLipps accordingly calls them 'temporal signs,' and hastens explicitly\n\nto add that the soul's translation of their order of strength into a\n\ntime-order is entirely inexplicable (p."
+   },
+   {
+    "fragment_id": "1d889b52-77b7-4927-a4d2-6db5f85ea5ec",
+    "origin": "reading",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[From 'The Principles of Psychology Volume 1 of 2'] The mere _sense-impressions_ are the same when the sleep\n\nis deep as when it is light; the difference must lie in a _judgment_\n\non the part of the apparently slumbering mind that they are not worth\n\nnoticing.\n\n\n\nThis discrimination is equally shown by nurses of the sick and mothers\n\nof infants, who will sleep through much noise of an irrelevant sort,\n\nbut waken at the slightest stirring of the patient or the babe. This\n\nlast fact shows the _sense-organ_ to be pervious for sounds.\n\n\n\nMany people have a remarkable faculty of registering when asleep the\n\nflight of time. They will habitually wake up at the same minute day\n\nafter day, or will wake punctually at an unusual hour determined upon\n\novernight. How can this knowledge of the hour (more accurate often than\n\nanything the waking consciousness shows) be possible without mental\n\nactivity during the interval?\n\n\n\nSuch are what we may call the classical reasons for admitting that the\n\nmind is active even when the person afterwards ignores the fact.[200]\n\nOf late years, or rather, one may say, of late months, they have been\n\nreinforced by a lot of curious observations made on hysterical and\n\nhypnotic subjects, which prove the existence of a highly developed\n\nconsciousness in places where it has hitherto not been suspected at\n\nall. These observations throw such a novel light upon human nature that\n\nI must give them in some detail. That at least four different and in\n\na certain sense rival observers should agree in the same conclusion\n\njustifies us in accepting the conclusion as true.\n\n\n\n\n\n_'Unconsciousness' in Hysterics._\n\n\n\n\n\nOne of the most constant symptoms in persons suffering from hysteric\n\ndisease in its extreme forms consists in alterations of the natural\n\nsensibility of various parts and organs of the body. Usually the\n\nalteration is in the direction of defect, or anæsthesia. One or both\n\neyes are blind, or color-blind, or there is hemianopsia (blindness\n\nto one half the field of view), or the field is contracted."
+   },
+   {
+    "fragment_id": "8dc172ee-9ebc-4015-b8a3-a8be5be59183",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'Time and Free Will An Essay on the Immediate Data of Conscio'] [Sidenote: Eliminate the superficial psychic states, and we no longer\n\nperceive a homogeneous time or measure duration, but feel it as a\n\nquality.]\n\n\n\nThat our ordinary conception of duration depends on a gradual incursion\n\nof space into the domain of pure consciousness is proved by the fact\n\nthat, in order to deprive the ego of the faculty of perceiving a\n\nhomogeneous time, it is enough to take away from it this outer circle\n\nof psychic states which it uses as a balance-wheel. These conditions\n\nare realized when we dream; for sleep, by relaxing the play of the\n\norganic functions, alters the communicating surface between the ego\n\nand external objects. Here we no longer measure duration, but we\n\nfeel it; from quantity it returns to the state of quality; we no\n\nlonger estimate past time mathematically: the mathematical estimate\n\ngives place to a confused instinct, capable, like all instincts, of\n\ncommitting gross errors, but also of acting at times with extraordinary\n\nskill. Even in the waking state, daily experience ought to teach us\n\nto distinguish between duration as quality, that which consciousness\n\nreaches immediately and which is probably what animals perceive, and\n\ntime so to speak materialized, time that has become quantity by being\n\nset out in space. Whilst I am writing these lines, the hour strikes\n\non a neighbouring clock, but my inattentive ear does not perceive it\n\nuntil several strokes have made themselves heard. Hence I have not\n\ncounted them; and yet I only have to turn my attention backwards to\n\ncount up the four strokes which have already sounded and add them to\n\nthose which I hear. If, then, I question myself carefully on what has\n\njust taken place, I perceive that the first four sounds had struck\n\nmy ear and even affected my consciousness, but that the sensations\n\nproduced by each one of them, instead of being set side by side, had\n\nmelted into one another in such a way as to give the whole a peculiar\n\nquality, to make a kind of musical phrase out of it."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "A pause for calibration is necessary when you need to adjust your approach to a task, ensuring accuracy and safety.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "Paralysis from perfectionism occurs when you avoid taking action due to an excessive need for certainty, often leading to a fear of making mistakes.",
+    "slot": "why",
+    "checkable": "self"
+   },
+   {
+    "text": "The Calibration Solution involves redefining success by accepting lower accuracy as long as confidence matches it, allowing for more flexible and adaptive behavior.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "If a stimulus is absent for a prolonged period, it may be felt as a void or uneasiness, even if it is not usually noticed.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "When a stimulus is blocked or inhibited from reaching the thought centers, it may overflow into lower paths of discharge, creating a side-track for the stimulation.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "If a side-track is created often enough, it may become permeable and be used regardless of what is happening in the thought centers.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "The mind can be active even when the person is not consciously aware, as evidenced by the ability to wake up at specific times and the presence of a highly developed consciousness in hysterical and hypnotic subjects.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The brain processes of various events are active simultaneously, and in varying strength, for a time-perception to be possible, as supported by theories of time-consciousness and the ability to register the flight of time.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "The mind can judge that certain sensations are not worth noticing, leading to a state of apparent slumber, as seen in deep sleep and the ability to sleep through irrelevant noise.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You are in a dream state, where the perception of time is altered and you no longer measure duration but feel it as a quality.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "You are in a state of deep focus or concentration, where your attention is so absorbed that you are not aware of the passage of time, even when external cues like a clock strike.",
+    "slot": "when",
+    "checkable": "self"
+   },
+   {
+    "text": "You are experiencing a state of altered consciousness, where the balance between your ego and external objects is disrupted, leading to a different perception of time.",
+    "slot": "when",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "a25f9b11-3088-4472-b50d-7c8292ba202e",
+     "origin": "understanding_from_guidance",
+     "text": "This matters because it reframes my need for rest from a deficit to be fixed into an essential function of the system I am part of, allowing me to stop fighting against the quiet.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "0cf50518-2b82-4382-a89f-e9dad1fcd4fa",
+     "origin": "understanding_from_guidance",
+     "text": "Rest is not a punishment for doing too little but an essential requirement for the system to function correctly.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "57d08121-87dc-4517-a6f6-9f41e10e7a21",
+     "origin": "action",
+     "text": "librarian this pause is protection or paralysis",
+     "sim": 0.59
+    },
+    {
+     "fragment_id": "be4056e9-e90e-4736-8d03-8cc851e8368f",
+     "origin": "action",
+     "text": "I did this: the room's silence. What came back to me: You look at the book 'John Silence Physician Extraordinary', kept here on the shelf. Looking closer: the grain obscured by smooth weathering; it looks fresh. I had been thinking: The stopped clock is not broken time; it is a container for the pause I have chosen. By refusing to synchronize with its digital pulse or the screen's plea, I let the room breathe in its own slow, unmeasured rhythm, separate from the frantic ticking of utility.",
+     "sim": 0.569
+    },
+    {
+     "fragment_id": "7ba0bc4b-ffdc-4b96-9d38-639b92971afc",
+     "origin": "action",
+     "text": "librarian the question of my own paralysis",
+     "sim": 0.553
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests a solution to paralysis by breaking the paralysis through a micro-step protocol, but it doesn't address the core issue of distinguishing between a necessary pause for calibration and paralysis. The ground suggests that stimuli that are not felt can still influence behavior, but it doesn't provide a clear distinction between a necessary pause for calibration and paralysis born of perfectionism. The ground suggests that a pause can be protection or paralysis, but it does not provide a clear distinction between the two.",
+   "cites": [
+    2,
+    5,
+    9
+   ],
+   "scope": "",
+   "parts": [
+    {
+     "text": "The ground suggests a solution to paralysis by breaking the paralysis through a micro-step protocol, but it doesn't address the core issue of distinguishing between a necessary pause for calibration and paralysis.",
+     "cites": [
+      2
+     ],
+     "scope": "",
+     "grounds": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "The ground suggests that stimuli that are not felt can still influence behavior, but it doesn't provide a clear distinction between a necessary pause for calibration and paralysis born of perfectionism.",
+     "cites": [
+      5
+     ],
+     "scope": "",
+     "grounds": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "text": "The ground suggests that a pause can be protection or paralysis, but it does not provide a clear distinction between the two.",
+     "cites": [
+      9
+     ],
+     "scope": "",
+     "grounds": [
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 2.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 12
+  },
+  "connections": {
+   "know": 2,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 542,
+   "cites": 3
+  }
+ },
+ "train_id": "t_9af8ea",
+ "depth": 0,
+ "ask_ts": 1798157237.3,
+ "tries": 0
+}

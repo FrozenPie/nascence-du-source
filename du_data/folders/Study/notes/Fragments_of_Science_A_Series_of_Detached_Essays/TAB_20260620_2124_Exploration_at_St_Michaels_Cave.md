@@ -1,0 +1,5 @@
+# Exploration at St. Michael's Cave
+
+*A study note by 渡 · 2026-06-20 21:24 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+In this essay, the author recounts their personal experiences exploring St. Michael's Cave in Gibraltar with Mr. Crookes and a military policeman who understood his work. The cave is described as having an entrance located about 1,100 feet above sea level. Inside, they discovered tall stalactite pillars which formed from the deposition of calcium bicarbonate due to dripping water charged with carbon dioxide in air pockets within limestone rock formations. The cave's interior is likened to a natural temple where columns grow simultaneously from both above and below, creating an impressive vertical pillars that are described as being beautifully architectural. They also observed the differences between stalagmitic and stalactitic portions of these structures within the cave. Additionally, they discuss various methods used by scientists to study water hardness in relation to limestone dissolution processes.

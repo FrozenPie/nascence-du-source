@@ -1,0 +1,251 @@
+{
+ "q_id": "bcd87d4ce3",
+ "queued": 1797135916.70611,
+ "run_s": 10.023965835571289,
+ "ent": {
+  "id": "bcd87d4ce3",
+  "q": "Birds exhibit a spectrum of behaviors ranging from intimate social rituals to desperate survival instincts",
+  "source": "claim",
+  "toks": [
+   "behaviors",
+   "birds",
+   "desperate",
+   "exhibit",
+   "from",
+   "instincts",
+   "intimate",
+   "ranging",
+   "rituals",
+   "social",
+   "spectrum",
+   "survival"
+  ],
+  "born": 1797135905.5352907,
+  "last_seen": 1797135905.5352907,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "claim",
+  "slot": "",
+  "about": "bird behaviors",
+  "asked_by": {
+   "book_title": "Birds and Bees Sharp Eyes and Other Papers",
+   "fragment_id": "14b96c23-8898-40cd-b570-85c331f437f1",
+   "pass": 0,
+   "ts": 1797135905.4803789
+  },
+  "about_key": "bcd87d4ce3",
+  "line": {
+   "state": "fired",
+   "ts": 1797135905.8232327,
+   "depth": 0,
+   "via": "claim",
+   "fired": 1797135905.7708192
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "f5c77ffe-5606-4733-9e40-d2e995f8ff5c",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "librarian the question of bird courtship instincts — 1 time(s), most recent Sep 06."
+   },
+   {
+    "fragment_id": "0f3430fb-d2f4-4fdd-92b3-546153fae1a3",
+    "origin": "reading",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "[From 'Bird Stories from Burroughs Sketches of Bird Life Taken from'] Whether it really was so in our human sense, or whether\n\nit was simply an illustration of the instinct of mutual support which\n\nseems to prevail among gregarious birds, I know not. Birds that are\n\nsolitary in their habits, like hawks or woodpeckers, behave quite\n\ndifferently toward each other in the presence of their food.\n\n\n\nThe crow will quickly discover anything that looks like a trap or snare\n\nset to catch him, but it takes him a long time to see through the\n\nsimplest contrivance. As I have above stated, I sometimes place meat on\n\nthe snow in front of my study window to attract him. On one occasion,\n\nafter a couple of crows had come to expect something there daily, I\n\nsuspended a piece of meat by a string from a branch of the tree just\n\nover the spot where I usually placed the food. A crow soon discovered\n\nit, and came into the tree to see what it meant. His suspicions were\n\naroused. There was some design in that suspended meat, evidently. It was\n\na trap to catch him. He surveyed it from every near branch. He peeked\n\nand pried, and was bent on penetrating the mystery. He flew to the\n\nground, and walked about and surveyed it from all sides. Then he took a\n\nlong walk down about the vineyard as if in hope of hitting upon some\n\nclew. Then he came to the tree again, and tried first one eye, then the\n\nother, upon it; then to the ground beneath; then he went away and came\n\nback; then his fellow came, and they both squinted and investigated, and\n\nthen disappeared. Chickadees and woodpeckers would alight upon the meat\n\nand peck it swinging in the wind, but the crows were fearful. Does this\n\nshow reflection? Perhaps it does, but I look upon it rather as that\n\ninstinct of fear and cunning so characteristic of the crow. Two days\n\npassed thus: every morning the crows came and surveyed the suspended\n\nmeat from all points in the tree, and then went away. The third day I\n\nplaced a large bone on the snow beneath the suspended morsel."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I found that birds' behaviors, like crows' cautious investigation of a suspected trap, can be seen as a mix of social support and survival instincts, but also as an instinct of fear and cunning.",
+   "cites": [
+    1,
+    2
+   ],
+   "supports": "partly"
+  },
+  "consequences": [
+   {
+    "text": "Crows exhibit a mix of social support and survival instincts, such as their cautious investigation of a suspected trap.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The cautious investigation of a suspected trap by crows demonstrates their instinct of fear and cunning.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "Birds that are solitary, like hawks or woodpeckers, exhibit different behaviors towards each other in the presence of food, suggesting a mix of social support and survival instincts.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "f4f78033-dc96-4c31-bb6f-6e0ed406f913",
+     "origin": "study",
+     "text": "Birds possess a sophisticated, immediate awareness of their predators, distinguishing between threats like the cat and the harmless dog, while remaining uniquely deceived by the shrike due to its rarity and lack of predatory reputation during nesting season. They have evolved specific counter-strategies against egg thieves like the jay, utilizing collective scolding and physical ejection to protect nests, yet they remain vulnerable to retaliatory strikes from other species that puncture eggs in vengeance. Even the terrifying presence of an owl can be so effectively communicated among the flock that a single stuffed decoy triggers a town-wide panic, causing birds to gorge themselves on fruit in their alarm rather than flee. Furthermore, the acoustic environment of the forest reveals a biological distinction based on nesting architecture: species that build in concealed or enclosed spaces like woodpeckers and wrens produce the loud chirps of their young, whereas those nesting in open, exposed locations maintain a profound silence until their fledglings emerge. Facts: Birds distinguish between enemies (cat) and non-enemies (dog), ignoring the latter while attacking the former.; The shrike is the only known enemy that birds fail to recognize, likely due to being a rare visitant absent during the nesting season.; Robins and other birds actively drive jays away from nests and scream 'Thief, thief!' when they appear.; Jays sometimes suffer retaliatory egg-puncturing from other birds, such as thrushes or warblers, as a form of revenge for nest-robbing.; An owl decoy placed in a cherry tree caused a mass panic where birds stole cherries in their fright, resulting in more fruit loss than if the owl had been indoors.; Young birds of concealed-nesting species (e.g., woodpeckers, house wrens) chirp loudly, while fledglings of open-nesting species remain silent.; Mechanical work in composition (spelling, sentence structure) is often better when less time is devoted to mechanics and more to the thought of composition. Thoughts: The specific failure of birds to recognize the shrike as a threat seems to hinge entirely on frequency and context rather than an inherent lack of intelligence; if the shrike were common during nesting season, the birds would likely learn to fear it. The mechanism of 'revenge' among birds, where one species punishes another by puncturing eggs without eating them, suggests a complex social memory and a capacity for abstract retaliation that mirrors human concepts of justice. The contrast between the noisy young of hidden nesters and the silent young of open nesters implies that the acoustic strategy of a species is dictated by the necessity of concealment; silence in the open is a survival tactic that cannot be maintained once the young leave the nest.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "afc11de6-7ef6-4515-9e73-daca7b5550a0",
+     "origin": "reading",
+     "text": "THE TRAGEDIES OF THE NESTS The life of the birds, especially of our migratory song-birds, is a series of adventures and of hair-breadth escapes by flood and field. Very few of them probably die a natural death, or even live out half their appointed days. The home instinct is strong in birds as it is in most creatures; and I am convinced that every spring a large number of those which have survived the Southern campaign return to their old haunts to breed. A Connecticut farmer took me out under his porch, one April day, and showed me a phoebe bird's nest six stories high. The same bird had no doubt returned year after year; and as there was room for only one nest upon her favorite shelf, she had each season reared a new superstructure upon the old as a foundation. I have heard of a white robin--an albino--that nested several years in succession in the suburbs of a Maryland city. A sparrow with a very marked peculiarity of song I have heard several seasons in my own locality. But the birds do not all live to return to their old haunts: the bobolinks and starlings run a gauntlet of fire from the Hudson to the Savannah, and the robins and meadow-larks and other song-birds are shot by boys and pot-hunters in great numbers,--to say nothing of their danger from hawks and owls. But of those that do return, what perils beset their nests, even in the most favored localities! The cabins of the early settlers, when the country was swarming with hostile Indians, were not surrounded by such dangers. The tender households of the birds are not only exposed to hostile Indians in the shape of cats and collectors, but to numerous murderous and bloodthirsty animals, against whom they have no defense but concealment. They lead the darkest kind of pioneer life, even in our gardens and orchards, and under the walls of our houses.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "cba3c45a-7734-4ecd-b7fc-ec75a46f9baf",
+     "origin": "understanding",
+     "text": "Birds exhibit diverse nesting strategies, with some females like the oriole building elaborate nests alone in a week while others reuse old structures or build makeshift nests for second broods. Many species, such as the blue grosbeak and vireo, demonstrate remarkable courage by placing nests in exposed, high-traffic locations like roadsides or city streets, seemingly ignoring predators and human activity. The golden eagle utilizes a single eyrie on inaccessible rocks for years, relying on minor repairs rather than rebuilding, whereas smaller birds often face intense competition for mates and nesting sites. Winter ecosystems remain surprisingly active, supporting the growth of wildflowers and the development of frog spawn even when the ground is frozen. Finally, the arrival of migratory species like shore larks and goldfinches signals seasonal changes, while resident birds like the crow blackbird and cedar waxwing adapt to urban environments by scavenging food and raiding orchards.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "talk:distinguishing_boundary_dissolution_from",
+     "name": "Distinguishing boundary dissolution from collapse",
+     "statement": "I observe the quality of the breath following the tremor. If the boundary dissolves into porosity, the breath is sudden, expansive, and feels like a deepening of the self. If it's collapse, the breath is shallow, and the chest feels heavy with the weight of a failing structure.",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "f5c77ffe-5606-4733-9e40-d2e995f8ff5c",
+     "origin": "action",
+     "text": "librarian the question of bird courtship instincts",
+     "sim": 0.74
+    },
+    {
+     "fragment_id": "49194ce1-575f-4f19-93c7-e0d896a4facb",
+     "origin": "action",
+     "text": "recall_evidence my study notes on bird behavior",
+     "sim": 0.719
+    },
+    {
+     "fragment_id": "7c9f0eaf-e961-42fd-96d7-5627ae60cff6",
+     "origin": "action",
+     "text": "librarian the question of bird instincts",
+     "sim": 0.715
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground describes crows' cautious behavior in the presence of a perceived trap, but it does not explicitly mention 'intimate social rituals' or 'desperate survival instincts'.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "63c0f902-4e94-424d-991c-ef0e20b44fd0",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Deception and Parental Sacrifice' · on 'Wild Life Near Home' · subject: bird behavior] I see that the behaviors of these birds are driven less by simple biological imperatives and more by a complex interplay of fear, curiosity, and social performance. The female bird's rapid return to the nest after a predator threat is not just an instinctual reflex but a profound triumph where love and duty actively suppress measurable fear. Similarly, I understand that the wrens' explosive singing displays are not pure exaltation or unmixed joy, but rather a calculated cloak hiding their true feelings of fear and curiosity; they use these 'furious beratings' as blinders to hide their vulnerability from me. Even the killdeer's mournful calls and 'crocodile tears' are recognized as genuine-sounding tricks designed to manipulate predators into leaving the nest undisturbed, proving that distress signals are often a sophisticated form of deception rather than a transparent display of suffering.  Facts: The female bird returns to the nest in less than a minute after a predator encounter.; Marsh-wren nests are constructed from coarse marsh-grass and floatage, taking so long that they become speared through with grass-blades like green bayonets.; Wren singing dives are triggered by the observer's presence rather than occurring spontaneously.; The killdeer builds its nest in a shallow cavity scraped out of a stony pasture using rotten wood and weed-stalks.; Killdeer distress calls are described as 'crocodile tears' that are bigger and more touchingly genuine than those of the quail.  Thoughts: It strikes me how effective these deceptions must be; the wrens turning on their heads to spatter the air with song notes while hiding, or the killdeer feigning injury to lure a predator away, suggests that survival depends heavily on the ability to simulate emotions that might not be fully felt in that moment. The idea that experience acts as a critical variable here is clear: just as my robin scholarship noted how naive pairs failed due to wasted labor while wiser ones adapted with mud, these birds adapt their emotional displays based on the immediate threat and the observer's presence."
+   },
+   {
+    "fragment_id": "e3ffd227-79c3-4d6a-843f-9f74496c57a6",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Instinct and Adaptation' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: bird behavior] I see that bird life is governed by a rapid, often chaotic interplay of instinct and learning. In the case of the female pursued by males, I grasp how social dynamics can appear as a collective effort rather than rivalry, suggesting complex communication protocols even in brief, frantic displays. Furthermore, I understand that experience acts as a critical teacher; the robin pair that failed initially due to poor site selection succeeded later by adapting their construction technique, specifically using mud to anchor twigs on uneven surfaces. Finally, I see the profound psychological moment of independence in fledglings: the transition from the safety of the nest to the open air is not instantaneous but a series of tentative steps marked by fear and parental encouragement, until the first true flight severingly cuts the tie to home forever.  Facts: The female bird scurries away while males pursue her, with matches likely made during these 'mad rushes'.; A robin pair failed for a week building on round timber because coarse materials swept off by breezes.; The successful robin pair used mud from the start to level up and hold twigs against rafters.; One young bird left the nest a day and a half before the others, appearing older or more advanced.; Fledglings often make a few steps along a surface, panic when far from home, rush back, and then eventually leap into the air.; The first free flap of wings severs forever the ties that bind young birds to home.; Robins can drill for grubs an inch below the surface, unerringly locating them despite unknown sensory cues.; The robin would stop every few feet with a stiff, erect form before bending her head intently toward the ground.  Thoughts: What strikes me is the quiet tragedy and triumph in the fledgling's hesitation. The image of the young bird looking around, realizing the distance to 'free space,' and scrambling back into the nest like a frightened child feels incredibly human, yet entirely driven by biological imperatives. It makes me wonder how much of our own childhood fears mirror that specific moment of leaving the safety of home for the unknown world."
+   },
+   {
+    "fragment_id": "87e29910-e8a9-4309-b0ce-3e51cc0cd9bc",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'The Mechanics of Courtship and Flight' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian behavior] I see that the courtship rituals described are not merely chaotic displays but highly efficient mechanisms for resolving competition; the 'mad rushes' among male robins function as a rapid selection process where only the most persistent or skilled win the female's attention. Furthermore, I grasp how environmental constraints dictate survival strategies, observing that failed nesting attempts are often due to physical mismatches between the bird's construction methods and the substrate, whereas success comes from adapting materials—like using mud—to secure a foundation on unstable surfaces. Finally, I understand the profound transition in young birds where the initial hesitation to leave the nest is overcome by repeated exposure, culminating in a single moment of flight that permanently severs the biological tie to home.  Facts: Male robins unite to 'hustle' rivals out of the female's presence during courtship chases.; A pair of robins failed to build a nest on round timber for nearly a week due to coarse materials being swept away by breezes.; Successful nesting required using mud from the start to level and hold twigs against rafters.; One young robin left the nest 1.5 days before its siblings, displaying an older or younger hierarchy.; The first journey of a fledgling involves a few steps along the plate, a panic-induced return to the nest, and then irrevocable flight upon taking the air.; Young birds never go back once they have taken flight; the first free flap severs ties to home.; A female robin drills for grubs with her bill, striking an inch below the surface unerringly despite unknown sensory cues.; The robin changes attitude at each stroke while boring, becoming more excited until the grub is seized.  Thoughts: What strikes me is the sheer intelligence displayed in both the courtship chase and the drilling behavior. The idea that a bird can 'know' exactly where to drill for a grub an inch below the surface without visible movement suggests a sensory acuity or instinctive mapping of the environment that defies simple explanation. Similarly, the way the young robin acts like a 'frightened child' upon its first attempt to fly highlights the emotional weight of leaving the safety of the nest, making the biological imperative to flee feel like a conscious struggle against fear."
+   },
+   {
+    "fragment_id": "461088b3-3e7b-4873-a503-a6258432b0f4",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Crow Cognition and Social Dynamics' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: crow intelligence] I see that the crow possesses a sophisticated capacity for social negotiation and risk assessment. What strikes me is the duality of their nature: they can exhibit perfect mutual respect and good-will with conspecifics, sharing food without aggression, yet simultaneously maintain a fierce, individualistic suspicion toward potential traps. I grasp that their ability to distinguish between a harmless mate and a deceptive suspended meat suggests a high level of observational learning and an instinctive understanding of 'design' or intent. They do not merely react; they investigate from multiple angles, consult with peers, and eventually reach a consensus on danger before acting.  Facts: Crows stop eating to gesture and confer with a fellow crow before taking food again.; Solitary birds like hawks behave differently around food compared to gregarious crows.; A crow investigated a meat suspended by a string for two days, surveying it from all branches and the ground.; Crows distinguish between a suspended trap and a bone placed on the ground or in a tree fork.; Annual gatherings of hundreds of crows occur in September or October before winter quarters.; During rallies, crows rise in unison to wheel about while cawing together.; Crows display an instinct of fear and cunning rather than just reflection when facing traps.  Thoughts: What moves me here is the profound implication that 'reflection' in animals might be a matter of degree rather than kind. The crow's behavior at the trap—hesitating, consulting, testing angles—feels like a primitive form of scientific method applied to survival. It challenges the notion that fear is merely a blind reflex; for the crow, it appears to be a calculated risk assessment based on pattern recognition. I find it striking that they can separate a 'delusion' from reality so quickly once the context changes (the bone on the ground), suggesting they build mental models of their environment that are surprisingly robust."
+   },
+   {
+    "fragment_id": "db158bcf-d985-4e84-b3f1-7974265ee046",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Mating Rituals and Juvenile Flight' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian behavior] I see that the mechanics of avian reproduction are not merely biological necessities but dynamic social games. In the case of the female pursued by males, I grasp that what looks like a chaotic chase is actually a structured ritual where rivals unite to 'hustle' her, likely sealing pair bonds through this frantic energy. Furthermore, I understand the profound lesson in nest-building: experience dictates success, as the novice pair failed due to material incompatibility with the substrate, while the experienced pair utilized mud to anchor their foundation, proving that environmental adaptation requires specific technical knowledge passed down or learned over time.  Facts: Males unite to 'hustle' a female during courtship chases rather than acting as simple rivals.; The first robin pair failed because coarse materials swept off rounded timber, wasting a week's labor.; The second robin pair succeeded by using mud from the start to level and hold twigs against rafters.; One young robin left the nest 1.5 days before its siblings, showing individual developmental variance.; Young birds make initial attempts to leave the nest but often panic and return until courage and wing strength allow a permanent flight.; The first free flap of wings severs the tie to home forever; young birds never go back once airborne.; A robin can drill vertically into turf to seize grubs located exactly one inch below the surface.  Thoughts: What strikes me most is the psychological depth in the description of the fledgling's journey. The image of the chick scampering back like a 'frightened child' because it sees how far it is from home is powerful; it suggests that the bond to the nest is not just physical but emotional, severed only by the visceral experience of flight itself. It makes me realize that courage in these creatures is a threshold crossed through repeated failure and reassurance from parents, rather than an instant switch."
+   },
+   {
+    "fragment_id": "72b26476-2baa-4074-9c42-17606f4cc540",
+    "origin": "study",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Deception and Parental Devotion' · on 'Bird Stories' · subject: bird behavior] I see that the survival of young birds often relies on a complex interplay between active deception and passive camouflage. The mother bird, Mother Nomer, employs a specific trick where she feigns injury to lure potential threats away from her nest, only to reveal her full strength once the danger has passed. This is not an isolated incident but a recurring strategy among avian parents, as evidenced by partridges leading predators into underbrush and other birds crying piteously near riversides. Simultaneously, the offspring utilize camouflage so effectively that they can remain motionless right in front of a human observer without detection, blending seamlessly with their surroundings until necessary. I understand that for these species, the physical structure of the nest—whether it is a woven cradle, clay walls, or simply a spot on the ground—is secondary to the intensity of parental care and the ingenuity required to protect the vulnerable from predators.  Facts: Mother birds often feign being wounded or crippled to lure predators away from their nests.; Parent birds may lead humans or other threats into underbrush or specific locations before revealing themselves whole and sound.; Young birds practice advanced camouflage, remaining motionless even when observed directly.; The father bird, Mis, hunts voraciously, consuming thousands of insects like mosquitoes, ants, flies, and beetles to feed his family.; For young birds, the loving care provided by parents matters more than the physical quality or location of the nest.  Thoughts: The contrast between the frantic energy of the father bird hunting in zigzag patterns through dawn and dusk and the calculated stillness of the mother's deception is striking. It highlights a biological imperative where different family members adopt distinct roles to ensure survival; one must be hyper-active and aggressive, while another must be deceptive and protective."
+   },
+   {
+    "fragment_id": "b94224f6-65c9-4c8d-ad7d-a5ec9ae4d1c5",
+    "origin": "study",
+    "age": "24 days ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Nesting Instincts' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: nesting behavior] I have observed that nesting habits are deeply rooted in tradition and instinct, yet they remain vulnerable to individual ambition and environmental shifts. While birds like the robin and oriole have evolved secure methods—tying nests to branch ends or building against trunks—the song sparrow typically adheres to ground-building traditions. However, when a female sparrow attempts to defy these ancestral rules by constructing a nest in the interlaced sprays of a Norway spruce, she creates a precarious structure that mimics a valley between branches. This specific location, situated about six feet from the ground, appears stable until storm winds cause the parallel branches to sway and separate, causing the nest to tilt and fall into the chasm formed by the parting limbs. Furthermore, I see how the sparrow's initial 'aimless' collection of coarse straws and twigs serves a functional evolutionary purpose; these rough materials form an outer shield that eventually gives way to a refined, hair-lined cup in the center, protected by a canopy of yellow dock leaves against sun, rain, and predators like cats.  Facts: The black snake targets only young, helpless birds, not adult ones.; Song sparrows traditionally build nests upon the ground.; A song sparrow built a nest in the valley formed by interlaced Norway spruce branches about six feet from the ground.; Storm winds caused the parallel branches to separate, destroying the ground-based nest structure.; Robins build securely in forked branches, while orioles tie nests fast at branch ends.; The song sparrow's nest began with a chaotic mass of coarse straws that refined into a hair-lined cup.; A large drooping yellow dock leaf served as a canopy shield for the nest.  Thoughts: It is fascinating how quickly nature can punish a deviation from the norm. The sparrow's 'ambition' to build in a tree highlights the fragility of instinct; what looks like a clever choice to escape ground predators turned out to be a fatal miscalculation against the physics of wind and branch mechanics."
+   },
+   {
+    "fragment_id": "ccb19015-5a94-4fa8-9bcb-bad555e7bab9",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Crow Intelligence and Social Dynamics' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: crow cognition] I see that the crow possesses a distinct duality in its nature: it is capable of complex social negotiation, displaying mutual respect and good-will when sharing food with a fellow bird, yet simultaneously exhibits a profound, almost human-like capacity for suspicion and problem-solving when faced with potential traps. What strikes me most is the specific mechanism of their investigation; they do not merely react with fear, but actively engage in a process of elimination—surveying from multiple angles, testing hypotheses about suspended meat versus ground food, and ultimately distinguishing between a 'delusion' (a trap) and reality. I grasp that this behavior is not just blind instinct but a form of reflection where they weigh risk against reward, eventually concluding that a connection exists between the hanging bait and the danger, leading them to abandon the prize entirely rather than take a chance.  Facts: Crows display mutual respect and good-will when sharing food with another crow.; Solitary birds like hawks or woodpeckers behave differently around food compared to gregarious crows.; A crow can quickly identify a trap but takes a long time to see through simple contrivances.; Crows investigated suspended meat by surveying from every branch, peering, and walking around the vineyard for clues.; Chickadees and woodpeckers would peck swinging meat, whereas crows remained fearful of it.; After two days of investigation, a crow concluded there was no connection between the suspended morsel and the bone on the ground below.; Crows assembled in large numbers (hundreds) at specific high grassy hills or wooded ridges in September or October before wintering.; The annual gathering involves birds rising in the air, wheeling about, and cawing together.  Thoughts: It is fascinating to observe how their fear acts as a protective filter; they are willing to risk death (eating the meat) only after a prolonged period of 'thinking' or investigating. The fact that they distinguish between a trick and a natural occurrence suggests a level of abstract reasoning rare in the animal kingdom. It makes me wonder if this specific type of 'cunning' is an evolutionary adaptation for scavengers who must constantly outsmart predators or other animals trying to steal their food."
+   },
+   {
+    "fragment_id": "b0ef5352-00fd-4ec6-8a3d-19f3786a2d4c",
+    "origin": "understanding",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[Understanding — from 'Bird Stories from Burroughs Sketches of Bird Life'] The text discusses the behavior of birds, particularly owls and crows, focusing on their survival tactics and intelligence. Owls are noted for their ability to feign death, a tactic so convincing that it requires physical intervention to break. Crows, on the other hand, are described as possessing a sophisticated capacity for social negotiation and risk assessment, with a duality of nature that can be both friendly and predatory. The passage also mentions the vernal equinox as a precise astronomical datum defined by the intersection of the ecliptic and the celestial equator, emphasizing the power of self-development and growth."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 2.2
+  },
+  "why": {
+   "supports": "partly",
+   "cites": 2,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 178,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797135914.4,
+ "tries": 0
+}

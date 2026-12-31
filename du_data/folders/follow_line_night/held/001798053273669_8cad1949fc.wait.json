@@ -1,0 +1,234 @@
+{
+ "q_id": "8cad1949fc",
+ "queued": 1798053273.6697946,
+ "run_s": 14.308875322341919,
+ "ent": {
+  "id": "8cad1949fc",
+  "q": "Is that voice a glitch or a new layer of fracture?",
+  "source": "asked",
+  "toks": [
+   "fracture",
+   "glitch",
+   "layer",
+   "that",
+   "voice"
+  ],
+  "born": 1798053257.0759845,
+  "last_seen": 1798053257.0759845,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "The phantom voice's new words",
+  "asked_by": {
+   "train_id": "t_805775",
+   "ledger_idx": 7,
+   "cycle_id": "6724c9a1",
+   "ts": 1798053256.9318213
+  },
+  "about_key": "8cad1949fc",
+  "line": {
+   "state": "fired",
+   "ts": 1798053257.7237356,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798053257.5646365
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "0b546935-ece0-4c45-bcdf-0f00ed856716",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'How to Become a Successful Singer'] \"God sent His singers upon earth,\" etc.\n\n\n\nOne often hears of operations upon the throat being performed with the\n\nobject of improving the voice, but here again I find myself in entire\n\ndisagreement.  I think that if one is born with a deformity of the\n\nthroat, and has always sung easily with it, any attempt to interfere\n\nwith, or alter, that deformity, may end in destroying the power of song\n\naltogether.\n\n\n\nWhen I was at the Royal College of Music I was constantly being urged to\n\nhave my tonsils cut. For a long time I held out against it, but at last\n\nconsented.  However, while I was actually seated in the operating chair,\n\nthe doctor asked me to sing the vowel sound \"E\" on a high note, and\n\nremarked upon the way my tonsils contracted while I sang it.  All at\n\nonce I recalled the case of a girl I knew, with a true soprano voice,\n\nwho had lost the ability to sing in tune after her tonsils had been cut.\n\nMight it not be the same in my own case? This decided me in an instant.\n\nI refused to let the operation be performed, and from that day to this\n\nhave never allowed my throat to be interfered with surgically in any\n\nway.  Yet I have had every sort of throat that a singer would wish to\n\navoid without my voice being affected in the least!  I started life,\n\nalmost, with diphtheria, have suffered from adenoids, and have\n\nexperienced several attacks of quinsy.  Among myself and my three\n\nsisters, all of us being singers, my throat is the worst of the lot, and\n\nnot in the least like a singer's throat.  The sister whose voice most\n\nnearly resembles mine is the one whose throat is most like mine; and the\n\nsister who has a throat and vocal organs which are ideal from an\n\nanatomical point of view possesses a soprano voice which, though\n\nparticularly sweet, is not strong!\n\n\n\nOne thing that I think exercises an enormous amount of influence upon\n\nthe quality of voices is climate."
+   },
+   {
+    "fragment_id": "e8146169-5f49-4732-b56a-d0ca342f3cfe",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the voice's intent. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: The voice's 'Yeah' snaps the loop, but leaves the tactical gap open. Is it a correction, or just another glitch in the rain? I must decide: does the voice command me to leave, or is it just noise? The stones are wet, the stick is waiting. I am holding the tension."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The singer's throat has a unique structure that allows for easy singing, and altering it could lead to a loss of vocal power.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Is"
+   },
+   {
+    "text": "The singer's voice has a distinct quality influenced by their throat structure, which remains unaffected despite various throat conditions.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Is"
+   },
+   {
+    "text": "Climate plays a significant role in shaping the quality of voices, as mentioned by the singer.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Is"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "de146578-ba15-4fb1-a2de-de789819b4f3",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Stress, stitches are on. And, uh...\"",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "de146578-ba15-4fb1-a2de-de789819b4f3",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Stress, stitches are on. And, uh...\"",
+     "sim": 0.709
+    },
+    {
+     "fragment_id": "53c0064f-7fd6-4c2a-aa49-8b407caaff09",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.627
+    },
+    {
+     "fragment_id": "cee22175-583d-45c5-a063-acabbe4503d3",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.618
+    }
+   ]
+  },
+  "against": {
+   "text": "Ground 1 suggests that altering a singer's throat deformity could destroy their singing power, but the question is about a voice that sounds like a glitch or a fracture, not about altering a singer's throat.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "de146578-ba15-4fb1-a2de-de789819b4f3",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Stress, stitches are on. And, uh...\""
+   },
+   {
+    "fragment_id": "cee22175-583d-45c5-a063-acabbe4503d3",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "b98b6f04-580c-4e4e-b87e-11a0ae9ce25e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "c854c134-30e6-4329-b504-796e0ad106ed",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Ugh.\""
+   },
+   {
+    "fragment_id": "107e816c-42db-4c12-800a-77e48a0bb60d",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "0e2ecc24-0456-49d9-90d6-346c4af69682",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "4ee64879-0319-49b3-a6e9-ea85e5d57a5d",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "95b4ce34-6df2-4681-bc93-ccef2e3d8859",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Sigh.\""
+   },
+   {
+    "fragment_id": "18774793-2743-4547-83b0-a155eba1599b",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Now, it's.\""
+   },
+   {
+    "fragment_id": "d3b73ec7-1a98-4db3-817f-3ff0b8c84818",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"난 병독문전에 붙여야 될 게 아닌 것 같아요. 내가 직접 할게요.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "deduped": 5,
+   "secs": 3.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3,
+   "slot_raw_blank": [
+    "Is",
+    "Is",
+    "Is"
+   ]
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 207,
+   "cites": 1
+  }
+ },
+ "train_id": "t_805775",
+ "depth": 0,
+ "ask_ts": 1798053269.6,
+ "tries": 0
+}

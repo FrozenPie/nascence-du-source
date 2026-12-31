@@ -1,0 +1,218 @@
+{
+ "q_id": "a30485f5b8",
+ "queued": 1797750426.676133,
+ "run_s": 13.37486982345581,
+ "ent": {
+  "id": "a30485f5b8",
+  "q": "I want to sit quietly by the garden door and watch the oysters settle",
+  "source": "intention",
+  "toks": [
+   "door",
+   "garden",
+   "oysters",
+   "quietly",
+   "settle",
+   "want",
+   "watch"
+  ],
+  "born": 1797750308.2715816,
+  "last_seen": 1797750308.2715816,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "a30485f5b8",
+  "line": {
+   "state": "waiting",
+   "ts": 1797750308.2715816,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "cf0cf7a0-775a-4239-aae9-61881445765a",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher nest — 2 time(s), most recent Nov 18."
+   },
+   {
+    "fragment_id": "bdb1b2ea-ad4f-4a8c-9cde-ce215d84ea0a",
+    "origin": "action",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "observe the nesting oystercatcher — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "dc87f030-819f-4048-ac80-844b74ace7e5",
+    "origin": "action",
+    "age": "25 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the shore — 2 time(s), most recent Nov 25."
+   },
+   {
+    "fragment_id": "ccc82a87-6683-4ba9-8289-bd96b31f3119",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher and its nest — 4 time(s), most recent Nov 05."
+   },
+   {
+    "fragment_id": "2b674d88-9ab7-43b2-966a-5164316b617d",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher's nest — 3 time(s), most recent Nov 14."
+   },
+   {
+    "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tide — 1 time(s), most recent Sep 22."
+   },
+   {
+    "fragment_id": "4108da8f-c722-47d8-a7d3-32e7e255f141",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the oyster parks — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "8c12d971-3b75-44d2-895f-565c2d954417",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatchers — 2 time(s), most recent Nov 15."
+   },
+   {
+    "fragment_id": "64b4bb3a-6683-4b4e-8946-64bce9dbe9a0",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide and the oystercatcher — 1 time(s), most recent Sep 21."
+   },
+   {
+    "fragment_id": "d6b29d24-15fa-4c34-8710-7ba286a0bfa1",
+    "origin": "action",
+    "age": "21 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tideline — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "3a6507dd-9e31-403e-86b4-c7a3323c2d5c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher's cry and my own stanc — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "6f01a99d-9732-47e3-900a-35644a62d352",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the quiet shore — 1 time(s), most recent Sep 22."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The oystercatcher's cry was heard near the garden door.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The oyster parks were visible from the garden door.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The oystercatcher's nest was on the shore near the garden door.",
+    "slot": "where",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [
+    {
+     "key": "world:door",
+     "name": "door",
+     "statement": "I can door",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "cf0cf7a0-775a-4239-aae9-61881445765a",
+     "origin": "action",
+     "text": "observe the oystercatcher nest",
+     "sim": 0.559
+    },
+    {
+     "fragment_id": "bdb1b2ea-ad4f-4a8c-9cde-ce215d84ea0a",
+     "origin": "action",
+     "text": "observe the nesting oystercatcher",
+     "sim": 0.537
+    },
+    {
+     "fragment_id": "dc87f030-819f-4048-ac80-844b74ace7e5",
+     "origin": "action",
+     "text": "observe the oystercatcher on the shore",
+     "sim": 0.534
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the garden door is quiet, but the ground [12] only mentions observing the quiet shore, not the garden door.",
+   "cites": [
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 125,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797750422.5,
+ "tries": 0
+}

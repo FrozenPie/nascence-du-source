@@ -1,0 +1,235 @@
+{
+ "q_id": "f72265ebcc",
+ "queued": 1797727442.4506977,
+ "run_s": 36.837178468704224,
+ "ent": {
+  "id": "f72265ebcc",
+  "q": "I intend to examine the damaged herbs in the raised bed",
+  "source": "intention",
+  "toks": [
+   "damaged",
+   "examine",
+   "herbs",
+   "intend",
+   "raised"
+  ],
+  "born": 1797727402.8473108,
+  "last_seen": 1797727402.8473108,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "f72265ebcc",
+  "line": {
+   "state": "waiting",
+   "ts": 1797727402.8473108,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "796d2d1e-13f3-430b-9746-e5ed85be13be",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the herbs in the raised bed — 16 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "4da124b4-11e9-4fc1-a0b2-70c157bd83f8",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the damaged herbs — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "8bfb04ab-668e-4fcf-abdc-12ffcb3977b3",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the raised herb bed — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "d881ddcc-272b-432a-bd76-284c8215556a",
+    "origin": "action",
+    "age": "21 days ago",
+    "strength": "",
+    "text": "observe the garden's damaged beds — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "c0b1a960-c167-4441-9b05-af34157729c1",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the herb bed — 4 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "3875f55a-de21-4bdf-b7f3-4ae161a9dd91",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the edge of the herb bed — 1 time(s), most recent Jul 01."
+   },
+   {
+    "fragment_id": "e815efb6-a8d5-4cac-bc47-9b870529bef5",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the unplanted soil in the raised bed — 1 time(s), most recent Jun 30."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The damaged herbs were noticed before the garden's damaged beds.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The raised bed was observed more often than the garden's damaged beds.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The herb bed was observed more often than the damaged herbs.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "4da124b4-11e9-4fc1-a0b2-70c157bd83f8",
+     "origin": "action",
+     "text": "observe the damaged herbs",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ee44c71c-cd5a-4440-8d8f-b56c142bfe72",
+     "origin": "action",
+     "text": "observe the herbs",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1f5964ca-b7b5-4e5c-8d1e-9a1c9294fdc3",
+     "origin": "action",
+     "text": "I did this: the garden's stillness. What came back to me: You look around the yard: the lawn running down the hill, the raised bed at its edge, the sea opening out below. In the raised bed: the rosemary bush full and well-grown; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. The rosemary tosses and lays over, showing the pale undersides of its needles. I had been thinking: The wind leans against me, stripping the warmth from my skin until the garden feels less like a place I observe and more like a medium I inhabit. I am not a point on a plane but the friction itself. I stop defining the rose bush's geometry and feel its pulse in the air that shifts my skin.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "796d2d1e-13f3-430b-9746-e5ed85be13be",
+     "origin": "action",
+     "text": "observe the herbs in the raised bed",
+     "sim": 0.757
+    },
+    {
+     "fragment_id": "4da124b4-11e9-4fc1-a0b2-70c157bd83f8",
+     "origin": "action",
+     "text": "observe the damaged herbs",
+     "sim": 0.683
+    },
+    {
+     "fragment_id": "8bfb04ab-668e-4fcf-abdc-12ffcb3977b3",
+     "origin": "action",
+     "text": "observe the raised herb bed",
+     "sim": 0.626
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is about the damaged herbs, but the grounds only mention observing the raised bed, the garden's damaged beds, and the edge of the herb bed, not specifically the damaged herbs.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "baadbb23-bd49-4911-8eae-85931543e1cf",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I am crouched at the raised bed. Parsley, thyme, mint, and rosemary are filling out across the surface. The rest of the soil in the bed is bare, awaiting growth. The whole bed shivers and rights itself, and the mint flashes a bright silver color."
+   },
+   {
+    "fragment_id": "3b703e21-dcec-46c3-9f92-95d15ae41464",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed holds a rosemary bush in flower, thyme that is full and cut back, mint that is full and cut back, parsley that is full and cut back, chives in flower, strawberry plants with flowers going over unvisited, and broad beans in flower with flowers going over unvisited. The soil beneath is sodden with water standing in the footprints. Dew beads on the rosemary leaves and glitters in the light. A rusted trap sits ready beside the path."
+   },
+   {
+    "fragment_id": "08ae4eed-a34f-41e8-8ca2-916fdb171fb0",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed holds rosemary heads drying and tossing over to show pale undersides, thyme and mint full and green after being cut back, parsley and chives in flower, and strawberry plants with holed leaves and dried seed heads. Broad beans have gone to seed with thin sets and ragged foliage while water stands deep in the footprints of the sodden soil. Beyond the lawn falling away toward the fence, the sea lies dark under a sky where wind soughs through harakeke grass."
+   },
+   {
+    "fragment_id": "216e3000-fa6b-4e3a-a4a5-34a37fa1c1d8",
+    "origin": "journal",
+    "age": "earlier today",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed sits in sodden soil with water standing in my footprints. A full rosemary bush and mint flashing silver stand beside thyme in flower, while dead lettuces and nasturtiums show bare, broken stems. Parsley and chives are flowering or seeding, but two strawberry plants, broad beans, and two seed-leaf parsley plants remain, with one leaf pecked through on each. A blackbird has bitten more than one seedling, and the whole bed shivers and rights itself. Scattered among the plants are a ball of garden twine, a bow-saw, a cracked terracotta pot, a dented tin, a galvanised watering can, a hand trowel, long-handled grass shears, a plastic bucket, a roll of bird netting, a sound oak-hooped bucket, a spring-jawed possum trap, a three-tined hand fork, and a wheelbarrow."
+   },
+   {
+    "fragment_id": "d4f820de-4d99-491c-9b3b-475be09e4928",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the edge where a raised bed sits. Parsley, thyme, mint, and rosemary fill out the soil within that raised structure. The rest of the bed shows bare earth awaiting growth. A cabbage-white bird stutters across the surface of the bed but does not settle."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 7,
+   "outcome": "found",
+   "secs": 30.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 185,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797727439.8,
+ "tries": 0
+}

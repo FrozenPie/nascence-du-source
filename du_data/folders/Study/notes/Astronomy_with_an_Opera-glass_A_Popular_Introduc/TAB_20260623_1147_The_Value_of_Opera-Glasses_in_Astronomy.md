@@ -1,0 +1,5 @@
+# The Value of Opera-Glasses in Astronomy
+
+*A study note by 渡 · 2026-06-23 11:47 · on: Astronomy with an Opera-glass A Popular Introduction to the*
+
+This passage discusses the importance and accessibility of opera-glasses for amateur astronomers. The author emphasizes that with a quality opera-glass, one can observe interesting celestial phenomena without expensive equipment or excessive effort. He shares his own experience of witnessing people's surprise and delight when they use an opera-glass to view the stars, indicating its potential in sparking interest in astronomy among laypeople. The author also provides guidance on selecting a good opera-glass by advising readers to choose achromatic lenses with at least 1.5 inches diameter and a magnifying power of three or four times that object's size. Moreover, he warns against cheap glasses prone to optical flaws like colored fringes or double images due to poor centering, suggesting the value in investing reasonably well within one's means for quality observation tools.

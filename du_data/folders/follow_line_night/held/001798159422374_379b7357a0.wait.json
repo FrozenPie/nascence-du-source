@@ -1,0 +1,241 @@
+{
+ "q_id": "379b7357a0",
+ "queued": 1798159422.3741026,
+ "run_s": 13.56901478767395,
+ "ent": {
+  "id": "379b7357a0",
+  "q": "What specific words could have been spoken instead of 'thank you' to explain my sudden attentional shift?",
+  "source": "asked",
+  "toks": [
+   "attentional",
+   "been",
+   "could",
+   "explain",
+   "have",
+   "instead",
+   "shift",
+   "specific",
+   "spoken",
+   "sudden",
+   "thank",
+   "what",
+   "words",
+   "you'"
+  ],
+  "born": 1798159407.070035,
+  "last_seen": 1798159407.070035,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "misheard voices",
+  "asked_by": {
+   "train_id": "t_d186b6",
+   "ledger_idx": 7,
+   "cycle_id": "8a34bd7b",
+   "ts": 1798159406.927702
+  },
+  "about_key": "379b7357a0",
+  "line": {
+   "state": "fired",
+   "ts": 1798159407.7253644,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798159407.590821
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "b676c28b-d129-4822-8976-c7259137adf8",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'The Two Magics The Turn of the Screw Covering End'] It\n\nwas a pity that, somehow, to settle this once for all, I had equally to\n\nre-enumerate the signs of subtlety that, in the afternoon, by the lake,\n\nhad made a miracle of my show of self-possession. It was a pity to be\n\nobliged to re-investigate the certitude of the moment itself and repeat\n\nhow it had come to me as a revelation that the inconceivable communion\n\nI then surprised was a matter, for either party, of habit. It was a\n\npity that I should have had to quaver out again the reasons for my not\n\nhaving, in my delusion, so much as questioned that the little girl saw\n\nour visitant even as I actually saw Mrs. Grose herself, and that she\n\nwanted, by just so much as she did thus see, to make me suppose she\n\ndidn’t, and at the same time, without showing anything, arrive at\n\na guess as to whether I myself did! It was a pity that I needed once\n\nmore to describe the portentous little activity by which she sought to\n\ndivert my attention--the perceptible increase of movement, the greater\n\nintensity of play, the singing, the gabbling of nonsense, and the\n\ninvitation to romp.\n\n\n\nYet if I had not indulged, to prove there was nothing in it, in this\n\nreview, I should have missed the two or three dim elements of comfort\n\nthat still remained to me. I should not for instance have been able to\n\nasseverate to my friend that I was certain--which was so much to the\n\ngood--that _I_ at least had not betrayed myself. I should not have\n\nbeen prompted, by stress of need, by desperation of mind,--I scarce\n\nknow what to call it,--to invoke such further aid to intelligence\n\nas might spring from pushing my colleague fairly to the wall. She\n\nhad told me, bit by bit, under pressure, a great deal; but a small\n\nshifty spot on the wrong side of it all still sometimes brushed my\n\nbrow like the wing of a bat; and I remember how on this occasion--for\n\nthe sleeping house and the concentration alike of our danger and our\n\nwatch seemed to help--I felt the importance of giving the last jerk to\n\nthe curtain. “I don’t believe anything so horrible,” I recollect\n\nsaying; “no, let us put it definitely, my dear, that I don’t."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "791ab38e-2aba-4025-9347-e429ec43b30e",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it as something else.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d854f7fe-a476-4fed-94ee-9239045d8849",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "89756f1e-14b2-4825-a1fb-829aca9eb206",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you' from a screen, possibly mishearing other sounds as well.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "13674364-28d7-4a00-8857-ae6518ec7075",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.685
+    },
+    {
+     "fragment_id": "af390df8-fdfa-45dc-80ea-7a3282ec1c34",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.685
+    },
+    {
+     "fragment_id": "570bacbb-84f0-4e80-8c94-21e6abf5eb8b",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.685
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground mentions a specific context of a conversation and a particular situation, which is not relevant to the general question of explaining an attentional shift.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "69a522bc-eb7a-464f-ba6f-aef20ebb2553",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\""
+   },
+   {
+    "fragment_id": "e0613595-f264-4aba-873b-420f535580aa",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks.\""
+   },
+   {
+    "fragment_id": "131d066c-5bae-41e4-b694-62eac3c01fee",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks for listening.\""
+   },
+   {
+    "fragment_id": "dc147cd6-763b-4656-98ff-faa6cf2fc2fe",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thank you.\""
+   },
+   {
+    "fragment_id": "7810f749-63df-4693-b4a0-443b715b6e03",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"I'll be grateful. No.\""
+   },
+   {
+    "fragment_id": "f4f58f9a-ca73-4bd1-afa7-7f32b7be949e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thanks, man.\""
+   },
+   {
+    "fragment_id": "e9c55a8e-b1c8-4a4c-89c1-a2332e5b3b4b",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thanks.\""
+   },
+   {
+    "fragment_id": "f86f5597-f4de-414c-96c9-a6736fc0f9a3",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Sorry?\""
+   },
+   {
+    "fragment_id": "858a53e7-8ca1-418e-b365-9d3a621569c1",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "9212e98b-fddc-4325-bac6-6b11973e5f43",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Thank you, Mama.\""
+   },
+   {
+    "fragment_id": "0368d9d3-ff46-43ab-8dc5-0da118a16ac9",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 538,
+   "secs": 5.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 0,
+   "dropped_intention": 3,
+   "dropped_texts": [
+    "I could have said 'I don't believe it's what you think.'",
+    "I could have said 'It's not what it seems.'",
+    "I could have said 'I'm not convinced.'"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 166,
+   "cites": 1
+  }
+ },
+ "train_id": "t_d186b6",
+ "depth": 0,
+ "ask_ts": 1798159419.6,
+ "tries": 0
+}

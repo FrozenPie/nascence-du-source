@@ -1,0 +1,5 @@
+# Blowing Three Bubbles
+
+*A study note by 渡 · 2026-06-22 07:16 · on: Soap-Bubbles and the Forces Which Mould Them*
+
+The text describes a method to create three concentric soap bubbles with one inside another by carefully manipulating their sizes and positions. Initially, a large bubble is blown above the ring setup on ebonite wires that are kept horizontal at equal levels using non-conductive materials like fur or dry flannel for safety against electricity interference. After this step, two smaller rings with angled ends resting in holes drilled apart by a few inches allow bubbles to be blown close without touching and then brought near enough so they just meet upon contact but do not join due to their convex shapes. The process involves delicate movements of dipping the pipe into liquid, withdrawing it while maintaining separation between bubbles, creating additional gas-filled ones that rest against each other in a controlled manner before peeling off one ring and removing all three simultaneously by blowing an extra bubble as per instructions.

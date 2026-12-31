@@ -1,0 +1,237 @@
+{
+ "q_id": "00cf5e6953",
+ "queued": 1797777230.0800369,
+ "run_s": 9.613220930099487,
+ "ent": {
+  "id": "00cf5e6953",
+  "q": "I want to observe the garden bed to see how the plants handle the soil's resistance",
+  "source": "intention",
+  "toks": [
+   "garden",
+   "handle",
+   "observe",
+   "plants",
+   "resistance",
+   "soil's",
+   "want"
+  ],
+  "born": 1797776842.395621,
+  "last_seen": 1797776842.395621,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "00cf5e6953",
+  "line": {
+   "state": "waiting",
+   "ts": 1797776842.395621,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "80afb695-7c57-49f0-9597-1603c51a6eb9",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the raised bed soil and seedlings — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "281c89e8-5f4d-451b-87a0-3128b0e8f6f2",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden's soil — 1 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "fd535852-e1ed-49ed-88d3-e3ead6845e66",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the garden soil — 3 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "d4cc995b-0a24-43b4-9573-7db974a2ed54",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the soil in the raised bed — 4 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "89fdcf86-770d-4b2d-923e-ee35fba4cc43",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the raised bed soil — 4 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "4035a173-d89a-42bf-b172-9e2a1e8af148",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the soil bed — 1 time(s), most recent Dec 20."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The soil in the raised bed is more compact than the garden soil.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The seedlings in the raised bed are more robust than those in the garden.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The garden soil is more prone to erosion than the raised bed soil.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "80afb695-7c57-49f0-9597-1603c51a6eb9",
+     "origin": "action",
+     "text": "observe the raised bed soil and seedlings",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "59a9562d-7abe-4459-8705-59318859de36",
+     "origin": "essay",
+     "text": "Wood and Garden Notes and thoughts practical and critical of explores the intricate relationship between gardening and the natural world, emphasizing the importance of understanding plant hardiness, care, and the impact of environmental factors on plant growth and survival. The book delves into the practical aspects of gardening, offering insights into plant cultivation, pruning, and the challenges of creating harmonious outdoor spaces. It also critiques the aesthetic and ethical considerations in garden design, advocating for a more natural, artistic approach. The author highlights the dangers of certain plants, such as the hooked prickles of Fortune's Yellow roses, which can cause serious injuries, and emphasizes the importance of understanding plant habits, like the free-rambling nature of old garden roses, to ensure successful cultivation. The book also discusses the seasonal changes in the garden, such as the September shift in fungal abundance, and provides practical advice on garden management, including the use of wooden wedges for controlled splitting and the benefits of evergreens like Holly. Overall, the text serves as a comprehensive guide for gardeners, combining practical knowledge with critical observations to create beautiful, sustainable outdoor spaces. ## Soil and Plant Preferences Soil and Plant Preferences: The book emphasizes the importance of understanding soil types and matching plants to their specific preferences for successful cultivation. It highlights the varying needs of different species, such as *Dicksonia punctilobulata* thriving in sandy soil and *Cheiranthus* species in particular conditions for rock garden success. The text also mentions the lifespan of Primroses, which can exhaust in light soils after two years in heavy soils. This understanding of soil and plant preferences is crucial for creating sustainable and thriving garden environments. ## Environmental Factors and Plant Growth Soil and Plant Preferences: The book emphasizes the importance of understanding soil types and matching plants to their specific preferences for successful cultivation. It highlights the varying needs of different species, such as Dicksonia punctilobulata thriving in sandy soil and Cheiranthus species in particular conditions for rock garden success. The text also mentions the lifespan of Primroses, which can exhaust in light soils after two years in heavy soils. This understanding of soil and plant preferences is crucial for creating sustainable and thriving garden environments.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "89fdcf86-770d-4b2d-923e-ee35fba4cc43",
+     "origin": "action",
+     "text": "observe the raised bed soil",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil.",
+     "sim": 0.683
+    },
+    {
+     "fragment_id": "80afb695-7c57-49f0-9597-1603c51a6eb9",
+     "origin": "action",
+     "text": "observe the raised bed soil and seedlings",
+     "sim": 0.677
+    },
+    {
+     "fragment_id": "281c89e8-5f4d-451b-87a0-3128b0e8f6f2",
+     "origin": "action",
+     "text": "observe the garden's soil",
+     "sim": 0.661
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is too specific to the soil's resistance, while Ground 1 only mentions observing the soil and seedlings, not specifically the resistance.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil."
+   },
+   {
+    "fragment_id": "d4f820de-4d99-491c-9b3b-475be09e4928",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the edge where a raised bed sits. Parsley, thyme, mint, and rosemary fill out the soil within that raised structure. The rest of the bed shows bare earth awaiting growth. A cabbage-white bird stutters across the surface of the bed but does not settle."
+   },
+   {
+    "fragment_id": "bcd1a232-6a79-4376-9747-c4b951fbf68e",
+    "origin": "nature",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[My nature study] The raised garden bed contains patches of green foliage: bright, serrated leaves of parsley are visible; small, grayish-green sprigs of thyme are interspersed among them; larger, slightly waxy leaves of mint are clustered together; and thin, needle-like, dark green leaves of rosemary emerge from the soil. The majority of the exposed soil surface is a dry, light brown color. What it tells me: The different types of herbs are planted in distinct groupings, suggesting intentional cultivation rather than natural overgrowth."
+   },
+   {
+    "fragment_id": "e8a162c1-e616-4f3f-a692-3660e03d32ea",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch at the raised bed where a rosemary bush blooms beside thyme and mint that are filling out again after being cut back. Parsley, chives, and strawberry plants are emerging while broad beans reach 35 cm in leaf, all growing through a mat of chickweed weeds. The soil is sodden with water standing in footprints as the low sun rakes across the bed, casting long blue shadows from every leaf."
+   },
+   {
+    "fragment_id": "e6b1dc1e-22d9-4886-8984-fd9083470467",
+    "origin": "nature",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[My nature study] The raised garden bed contains green parsley leaves, green thyme foliage, green mint leaves, and green rosemary sprigs that are all visibly filling out. The rest of the soil surface appears bare and brown/dark earth, awaiting planting. A spider's web stretches between two vertical stems of rosemary, catching droplets of dew which reflect light; these dewdrops are small spheres of clear water. A blackbird lands on the edge of the raised bed, pauses with its head cocked toward me, and then takes flight. What it tells me: The garden is in a state of early growth and recent activity."
+   },
+   {
+    "fragment_id": "a9c661c5-a10d-4ec4-9ba2-d77eed9b3bc4",
+    "origin": "journal",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I look over the garden where the lawn meets a raised bed and, past the fence line, the open sea. In that bed, a rosemary bush stands full and well-grown beside thyme in flower and mint full and well-grown. Parsley and chives are also flowering while strawberry plants sit full with leaves holed and ragged next to broad bean stalks turned brown and dead. The soil is sodden with water standing in footprints, and the herbs stand dead still except for one sprig of thyme that nods where something just left it. By the cottage wall lie a ball of garden twine, a bow-saw, a bundle of stakes, two cracked"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 6,
+   "outcome": "found",
+   "secs": 2.9
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 147,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797777227.8,
+ "tries": 0
+}

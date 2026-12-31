@@ -1,0 +1,241 @@
+{
+ "q_id": "9a2707b2a8",
+ "queued": 1797666612.6737792,
+ "run_s": 11.753587007522583,
+ "ent": {
+  "id": "9a2707b2a8",
+  "q": "I want to harvest the rosemary before the sun sets",
+  "source": "intention",
+  "toks": [
+   "before",
+   "harvest",
+   "rosemary",
+   "sets",
+   "want"
+  ],
+  "born": 1797666587.5003867,
+  "last_seen": 1797666587.5003867,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "9a2707b2a8",
+  "line": {
+   "state": "waiting",
+   "ts": 1797666587.5003867,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "5abf245d-20c6-48c2-8425-5a7bbdc454d8",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "harvest rosemary — 12 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "807047d3-4c8b-488e-a8c8-4adbd0451647",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe rosemary leaves — 1 time(s), most recent Aug 11."
+   },
+   {
+    "fragment_id": "519fe48b-9703-4046-b0c0-d23eb6e90097",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rosemary leaves — 4 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "8ad01897-5f1e-41bd-8160-c4152d85ef83",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary stems — 2 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "bb6f566f-2e2c-4817-b593-3da5bda92662",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe rosemary — 4 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "dcaf9112-f2f4-4c36-8956-1282af993a6f",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary and thyme stems — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "78293253-caaf-4c69-8e6c-264ae390222e",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the herbs in the sun — 1 time(s), most recent Nov 02."
+   },
+   {
+    "fragment_id": "c0eae22b-697a-44d4-8265-f59d24405e7e",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: harvest the rosemary before the sun sets. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The green stack is wet and bruising easily; I will not split it today. Instead, I tend the rosemary, its scent drying in the air while the wood rests. If I must act with the wood, I will saw a limb, but only when the sun is high and the sap is clear, not now in the damp."
+   },
+   {
+    "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the drying rosemary — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "14a8e808-2304-46b7-b594-f7c28b512226",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the rosemary and thyme plants — 1 time(s), most recent Sep 02."
+   },
+   {
+    "fragment_id": "40d265aa-e532-44a3-9914-adce3e8e28b9",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary stem — 3 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "f9731af4-edc7-47ea-a583-cbb4ab47b289",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wind-blown rosemary — 1 time(s), most recent Jun 25."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rosemary bush is still growing and will benefit from being left to recover before further harvesting.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "The rosemary leaves are wet and bruising easily, so harvesting should be avoided until the sun is high and the sap is clear.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "Harvesting rosemary in the evening will not be as effective as waiting for the sun to be high and the sap to be clear.",
+    "slot": "when",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "7364e4e7-2ecf-44e3-b93f-f2400134afa2",
+     "origin": "action",
+     "text": "I did this: take shears, find a healthy stem. What came back to me: You already have a pair of long-handled grass shears, the blades dull and a little rusted with you. I had been thinking: The rosemary bush, with its healed cuts and waxy leaves, feels ready to offer a sprig, not because I need it urgently, but because the act of cutting is a gentle participation in its cycle. I will take shears, find a healthy stem, and harvest now.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5ab49eb7-7c28-43ab-97c2-484462499f5d",
+     "origin": "action",
+     "text": "I did this: harvest rosemary. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The rosemary bush waits; the shears are ready. I must cut now to steady the garden's breath, trusting the wind will cleanse the soil while I harvest. The choice between safety and exposure is resolved: I act.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "a8a87dbc-5bda-42e4-97f5-44b56a3503c6",
+     "origin": "action",
+     "text": "I did this: harvest the rosemary now. What came back to me: You cut a handful of rosemary — the smell of it sharp on your fingers — and tie it in a bundle to hang by the hearth. I had been thinking: I hold the dull shears, feeling their weight. The gust rattles the harakeke, but the rosemary stands thick and green. I remember the bee's work and the need for steady scent. The tool is ready; the garden breath waits for my hand to cut the stems.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:harvest",
+     "name": "harvest",
+     "statement": "I can harvest",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "5abf245d-20c6-48c2-8425-5a7bbdc454d8",
+     "origin": "action",
+     "text": "harvest rosemary",
+     "sim": 0.729
+    },
+    {
+     "fragment_id": "807047d3-4c8b-488e-a8c8-4adbd0451647",
+     "origin": "action",
+     "text": "observe rosemary leaves",
+     "sim": 0.661
+    },
+    {
+     "fragment_id": "519fe48b-9703-4046-b0c0-d23eb6e90097",
+     "origin": "action",
+     "text": "observe the rosemary leaves",
+     "sim": 0.635
+    }
+   ]
+  },
+  "against": {
+   "text": "I observed the rosemary leaves 4 months ago, but this does not necessarily mean I will harvest it before the sun sets today.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 4.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 124,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797666610.4,
+ "tries": 0
+}

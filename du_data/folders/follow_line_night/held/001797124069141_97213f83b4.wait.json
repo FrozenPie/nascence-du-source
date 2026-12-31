@@ -1,0 +1,258 @@
+{
+ "q_id": "97213f83b4",
+ "queued": 1797124069.1416128,
+ "run_s": 12.39712119102478,
+ "ent": {
+  "id": "97213f83b4",
+  "q": "I want to set down my field-journal and watch the hermit crabs in the rock-pools",
+  "source": "intention",
+  "toks": [
+   "crabs",
+   "down",
+   "field",
+   "hermit",
+   "journal",
+   "pools",
+   "rock",
+   "want",
+   "watch"
+  ],
+  "born": 1797123966.9293077,
+  "last_seen": 1797123995.793771,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 2,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "97213f83b4",
+  "line": {
+   "state": "waiting",
+   "ts": 1797123966.9293077,
+   "depth": 0,
+   "via": "intention"
+  },
+  "variants": [
+   {
+    "q": "I want to set the book aside and walk down to the rock-pools to observe the hermit crabs",
+    "source": "intention",
+    "ts": 1797123995.793771,
+    "sim": 0.8569
+   }
+  ]
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "0b9ce547-d554-4c86-9ed8-c15e9b9861ab",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the hermit crabs on the shore — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "5940b2f2-4216-452c-8c73-27d2db1550a9",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe crabs and barnacles — 1 time(s), most recent Sep 05."
+   },
+   {
+    "fragment_id": "340bfb8d-0c68-4127-a13a-cc9b51a7b39c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the hermit crab — 3 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "4936174f-c471-42e7-bb5a-572ff31f98c8",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe a small crab in a rock-pool — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "32ebb950-1980-4e3c-bdb4-a093fe093539",
+    "origin": "action",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "observe the crab in the sand — 2 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "d6899dbb-0f72-401c-8744-55924fc8c95c",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the living crabs — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "98e2503a-59ee-46c2-ac2e-b220c5b37e39",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the crab and the tide — 1 time(s), most recent Oct 19."
+   },
+   {
+    "fragment_id": "dd69c537-9a77-40cf-b60d-c98a76811cfa",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the hermit crab shell — 3 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "f4625d55-c3cb-41cf-a146-5b2b1799079e",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the crab — 12 time(s), most recent Nov 05."
+   },
+   {
+    "fragment_id": "831863e1-6d1b-4bd4-ab80-e7959299e719",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the crabs — 1 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "631fb775-87b9-488f-b25e-5a16c4d0f4ee",
+    "origin": "action",
+    "age": "21 days ago",
+    "strength": "",
+    "text": "observe the crab and pool — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "3f827d96-e803-438e-bb21-74e1ea7c8d1b",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the crab on the stump — 1 time(s), most recent Sep 19."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have observed hermit crabs in various contexts, including on the shore, in rock-pools, and in the sand. I have also seen them in the presence of barnacles, the tide, and on stumps.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "supports": "partly"
+  },
+  "consequences": [
+   {
+    "text": "The hermit crabs were more active on the shore during the December 12 observation.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "You wrote about observing a small crab in a rock-pool on August 9, but not since.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The crab you observed in the sand on December 1 was not the same as the one you saw on November 5.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "0b9ce547-d554-4c86-9ed8-c15e9b9861ab",
+     "origin": "action",
+     "text": "observe the hermit crabs on the shore",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d6899dbb-0f72-401c-8744-55924fc8c95c",
+     "origin": "action",
+     "text": "observe the living crabs",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "dd69c537-9a77-40cf-b60d-c98a76811cfa",
+     "origin": "action",
+     "text": "observe the hermit crab shell",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "0b9ce547-d554-4c86-9ed8-c15e9b9861ab",
+     "origin": "action",
+     "text": "observe the hermit crabs on the shore",
+     "sim": 0.719
+    },
+    {
+     "fragment_id": "5940b2f2-4216-452c-8c73-27d2db1550a9",
+     "origin": "action",
+     "text": "observe crabs and barnacles",
+     "sim": 0.709
+    },
+    {
+     "fragment_id": "340bfb8d-0c68-4127-a13a-cc9b51a7b39c",
+     "origin": "action",
+     "text": "observe the hermit crab",
+     "sim": 0.706
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is about observing hermit crabs in rock-pools, but ground 4 is about a small crab in a rock-pool, which is a different context.",
+   "cites": [
+    4
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.1
+  },
+  "why": {
+   "supports": "partly",
+   "cites": 12,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 137,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797124067.2,
+ "tries": 0
+}

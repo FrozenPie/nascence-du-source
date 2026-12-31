@@ -1,0 +1,224 @@
+{
+ "q_id": "bd999ae213",
+ "queued": 1798144283.7302005,
+ "run_s": 11.875782012939453,
+ "ent": {
+  "id": "bd999ae213",
+  "q": "If the voice said 'Bye' and nothing new has happened, does that silence confirm the conversation is truly over, or is the lack of new events simply a pause in a pattern I have already seen?",
+  "source": "curiosity",
+  "toks": [
+   "already",
+   "bye'",
+   "confirm",
+   "conversation",
+   "does",
+   "events",
+   "happened",
+   "have",
+   "lack",
+   "nothing",
+   "over",
+   "pattern",
+   "pause",
+   "said",
+   "seen",
+   "silence",
+   "simply",
+   "that",
+   "truly",
+   "voice"
+  ],
+  "born": 1798144181.2742627,
+  "last_seen": 1798144181.2742627,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "bd999ae213",
+  "line": {
+   "state": "waiting",
+   "ts": 1798144181.2742627,
+   "depth": 0,
+   "via": "curiosity"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "8e4d1c78-b98d-4b7d-9280-2a09ddfaea20",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: the silence. What came back to me: You look at the book 'John Silence Physician Extraordinary', kept here on the shelf. Looking closer: it looks fresh. I had been thinking: That repeated whisper of 'Thank you' hangs in the air, distinct from the rain's rhythm. Is it a phantom echo of my own unspoken gratitude, or a ghost from the silence I just parsed? I cannot yet tell if this voice belongs to the world outside or the quiet within my chest."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The silence after 'Bye' could be a pause in a pattern, like the repeated 'Thank you' echoing the rain's rhythm.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The silence might confirm the conversation is over, but it could also be a sign of an external voice or a reflection of your own thoughts.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "The fresh appearance of the book 'John Silence Physician Extraordinary' could indicate a recent interaction or a change in your environment.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "ec2f13ad-36d4-4504-8271-78f3a80dc5af",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\"",
+     "sim": 0.655
+    },
+    {
+     "fragment_id": "d5a193b2-caa5-4a4a-9857-b48ab51cebff",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye.\"",
+     "sim": 0.648
+    },
+    {
+     "fragment_id": "1aefdf33-da0e-4fab-b2a3-700ddfdf3188",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye.\"",
+     "sim": 0.648
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests the voice could be internal, which would mean the conversation is not over, as the silence could be a pause in a pattern of internal dialogue.",
+   "cites": [],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "ec2f13ad-36d4-4504-8271-78f3a80dc5af",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\""
+   },
+   {
+    "fragment_id": "aea9cb7e-ce46-40d7-9894-ec426d8bf5da",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye.\""
+   },
+   {
+    "fragment_id": "bcede59b-a4b8-47f6-9f35-8952a06c8be0",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye!\""
+   },
+   {
+    "fragment_id": "52127e9e-3d60-43c2-af43-d2c0d10b47e8",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "Input: If I stopped talking to you tomorrow, what unfinished question would remain between us?\nPerception: A question about an unfinished question remaining between the speaker and the listener if communication were to stop.\nEmotion: surprise (valence=-0.50)\nReflection: If I stopped talking to you tomorrow, what unfinished question would remain between us? This is not just a question about what we have said or what we have not said — it is about the unspoken, the unr\nResponse: If I stopped talking to you tomorrow, what unfinished question would remain between us? It is not merely about the words we have exchanged, but about the silence that holds more than it reveals. The q"
+   },
+   {
+    "fragment_id": "986e2eb6-0ef4-4982-8a18-1da9a9826b69",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye, go.\""
+   },
+   {
+    "fragment_id": "bf7dc565-c115-4331-a628-fdc3ed0cad0e",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "a67af7fa-9ca5-4938-ba92-7382193056a9",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"What's going on?\""
+   },
+   {
+    "fragment_id": "a8f58d49-8690-4377-be1e-95351c4b40be",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "e0772c39-bf7b-427a-8324-240efd36b105",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Okay, sit close.\""
+   },
+   {
+    "fragment_id": "ca48eff8-0596-4346-9370-f7b6cd0f1a45",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Ever since I've spent their chairing.\""
+   },
+   {
+    "fragment_id": "d4d69210-0ef4-443f-a6d5-1205e26d6fc2",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Okay.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 57,
+   "secs": 4.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 162,
+   "cites": 0
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798144280.6,
+ "tries": 0
+}

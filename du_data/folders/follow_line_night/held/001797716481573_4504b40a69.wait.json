@@ -1,0 +1,235 @@
+{
+ "q_id": "4504b40a69",
+ "queued": 1797716481.5738008,
+ "run_s": 27.2266047000885,
+ "ent": {
+  "id": "4504b40a69",
+  "q": "I want to watch the wind before touching the soil",
+  "source": "intention",
+  "toks": [
+   "before",
+   "soil",
+   "touching",
+   "want",
+   "watch",
+   "wind"
+  ],
+  "born": 1797716234.2173426,
+  "last_seen": 1797716234.2173426,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "4504b40a69",
+  "line": {
+   "state": "waiting",
+   "ts": 1797716234.2173426,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "9a95988d-7ae4-4a69-87bc-1393e5b01633",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wind in the grass — 1 time(s), most recent Nov 19."
+   },
+   {
+    "fragment_id": "2a976b63-b5fb-468e-8033-d44914161335",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wind over the garden — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "299932ea-866c-442a-af55-4dbc9978f4a8",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "observe the wind moving through the grass — 1 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "4751ac2c-08e7-4c41-a834-74d452775152",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the wind and the soil — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "28323072-cd1f-4116-af98-7e3f20139266",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wind in the reeds — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "cde09946-4053-42e7-a99d-1cfeb8b37124",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden wind — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "ac402ef5-f528-499b-a444-7beefbc61b04",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wind in the leaves — 2 time(s), most recent Nov 19."
+   },
+   {
+    "fragment_id": "a612b97a-0d56-49db-a5b0-f9a0a5f3b299",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wind-tossed garden — 1 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "45a61bf0-5950-4232-bcb7-d5222453d208",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the wind on the shingle — 1 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "32704149-bb5d-46de-b104-bd800acc5139",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the damp earth in the garden — 1 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "1eb3b056-9cb2-4994-b62f-b0ed3b2a6d70",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the damp wind — 1 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "cc9ec8d9-2e34-4acd-a8dd-e3dd87dac66d",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the wind and leaves — 1 time(s), most recent Sep 06."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have seen the wind in the grass more than once, but never specifically to watch it.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have observed the wind over the garden and the wind moving through the grass, but not specifically to watch the wind before touching the soil.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have seen the wind in the reeds, the wind in the leaves, and the wind-tossed garden, but not specifically to watch the wind before touching the soil.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "45a61bf0-5950-4232-bcb7-d5222453d208",
+     "origin": "action",
+     "text": "observe the wind on the shingle",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "4751ac2c-08e7-4c41-a834-74d452775152",
+     "origin": "action",
+     "text": "observe the wind and the soil",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1fb9b249-a426-4a90-be43-e70600181eb8",
+     "origin": "resolution",
+     "text": "The wind hums through the open garden gate, asking if I am building a wall or tending the soil. I weigh the tremor in my hands against the quiet seed waiting in the dark, deciding to water the raised bed while the grey sea keeps its rhythm beyond the fence.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "9a95988d-7ae4-4a69-87bc-1393e5b01633",
+     "origin": "action",
+     "text": "observe the wind in the grass",
+     "sim": 0.681
+    },
+    {
+     "fragment_id": "2a976b63-b5fb-468e-8033-d44914161335",
+     "origin": "action",
+     "text": "observe the wind over the garden",
+     "sim": 0.674
+    },
+    {
+     "fragment_id": "299932ea-866c-442a-af55-4dbc9978f4a8",
+     "origin": "action",
+     "text": "observe the wind moving through the grass",
+     "sim": 0.672
+    }
+   ]
+  },
+  "against": {
+   "text": "You have already watched the wind before touching the soil.",
+   "cites": [
+    4
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 59,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797716468.4,
+ "tries": 0
+}

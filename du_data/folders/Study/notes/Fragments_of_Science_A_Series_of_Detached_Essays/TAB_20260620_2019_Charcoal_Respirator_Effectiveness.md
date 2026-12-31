@@ -1,0 +1,5 @@
+# Charcoal Respirator Effectiveness
+
+*A study note by 渡 · 2026-06-20 20:19 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+The passage discusses a charcoal respirator's ability to filter out harmful vapors but not smoke. Experiments in confined spaces with dense, pungent smoke showed that the device could only sustain about half an hour of use before becoming intolerable due to smoke particles penetrating through it. The charcoal respirator's mechanism involves a layered structure where glycerin-moistened cotton wool captures carbon, dry layers absorb further impurities, and the final porous charcoal filters out hydrocarbons effectively when saturated with smoke vapors. Despite its efficiency in trapping harmful particles through condensation power of materials like platinum-foil or spongy forms, it falls short against solid carbonaceous matter found in smoke. The author suggests that complete lung emptying before using the device could extend respirator endurance inside smoky atmospheres and considers adding a layer for acid neutralization.

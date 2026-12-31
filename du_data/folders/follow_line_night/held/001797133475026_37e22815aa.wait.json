@@ -1,0 +1,246 @@
+{
+ "q_id": "37e22815aa",
+ "queued": 1797133475.0267076,
+ "run_s": 11.909610271453857,
+ "ent": {
+  "id": "37e22815aa",
+  "q": "How does the fire's steady rhythm differ from the sudden pop of the wet wood?",
+  "source": "asked",
+  "toks": [
+   "differ",
+   "does",
+   "fire's",
+   "from",
+   "rhythm",
+   "steady",
+   "sudden",
+   "wood"
+  ],
+  "born": 1797133431.2936385,
+  "last_seen": 1797133431.2936385,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "how",
+  "about": "fire and wet wood",
+  "asked_by": {
+   "train_id": "t_b02551",
+   "ledger_idx": 4,
+   "cycle_id": "291e4276",
+   "ts": 1797133431.2364287
+  },
+  "about_key": "37e22815aa",
+  "line": {
+   "state": "waiting",
+   "ts": 1797133431.2936385,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "917cbb9c-3c1a-4d1f-8ea0-9ef670d41d8f",
+    "origin": "sound",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "Beneath everything, you hear the fire keeping up its soft crackle — irregular, companionable snapping from the grate."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "The fire's steady rhythm is a soft, irregular crackle, while the wet wood's sudden pop is a sharp, distinct sound.",
+   "cites": [
+    1
+   ],
+   "supports": "yes"
+  },
+  "consequences": [
+   {
+    "text": "The fire's steady rhythm is a soft, irregular crackle, while the wet wood's sudden pop is a sharp, distinct sound that can be heard from a distance.",
+    "slot": "how",
+    "checkable": "world"
+   },
+   {
+    "text": "The fire's steady rhythm is a soft, irregular crackle, while the wet wood's sudden pop is a sharp, distinct sound that can wake you up.",
+    "slot": "how",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "088c8152-6c4e-482e-893c-5628ba4511b6",
+     "origin": "action",
+     "text": "I did this: the boiling net. What came back to me: You look at a roll of bird netting, tangled — to keep the birds off seedlings, if untangled. I had been thinking: The text describes the chaotic haul of the seine, a living current of fish boiling to the surface. Smoke-Root's tail lashes against the silence, refusing the heavy definitions of the book. The quiet current moves beneath the static map; it is not broken but simply too fast for my stillness.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f36f4b4b-29c3-455d-a487-78ef56b6cb06",
+     "origin": "study",
+     "text": "This experiment vividly demonstrates the process by which a candle burns, highlighting that combustion occurs at specific parts within the flame. It is fascinating to observe how heat from a single point in the middle of the flame causes chemical reactions between wax vapor and air, resulting in light production while simultaneously destroying the fuel source as it transforms into ash or soot—a clear example of localized combustion within an open system. The experiment also reveals that heat is not uniformly distributed throughout a candle's flame but concentrated at certain regions where wax vapor and air combine, prompting further investigation into the mechanisms fueling this reaction. Facts: Heat concentration in ring-like areas of the flame; Chemical action between combustible vapors from candle'd middle and surrounding oxygen",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3558dd86-bd32-4f44-b36a-b9d6c6763f51",
+     "origin": "study",
+     "text": "I see that the flame is not a uniform entity but a structured zone where distinct physical and chemical processes occur simultaneously. The core of the flame contains unburnt wax vapour, which is combustible but invisible to the naked eye until it mixes with air. I grasp that heat is generated not within this inner core, but in an annular ring surrounding it, precisely where the fuel meets the oxygen. This spatial arrangement explains why paper held flat against a candle burns at the edges while the center remains cool; the intense chemical action and light emission happen exactly at that boundary of interaction. Facts: The substance drawn from the middle of the flame is wax vapour, not a permanent gas.; Wax vapour condenses into a liquid with a distinct smell when released into cooler air.; The innermost part of the flame contains combustible vapour produced by the heat of the wick.; The outer ring of the flame is where combustion occurs, generating the majority of the heat.; Paper placed across the middle of a candle flame burns at the edges but not in the center. Thoughts: What strikes me is the elegance of separating production from combustion. We often think of fire as a single thing, yet here it is revealed as a conveyor belt: first creating the fuel (vapour) inside, then burning it outside. The idea that the hottest part is actually outside the visible glow challenges our intuition about heat sources; we expect the brightest center to be the hottest, but nature has arranged the chemistry so that the meeting point of air and fuel dictates the temperature.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "talk:distinguishing_boundary_dissolution_from",
+     "name": "Distinguishing boundary dissolution from collapse",
+     "statement": "I observe the quality of the breath following the tremor. If the boundary dissolves into porosity, the breath is sudden, expansive, and feels like a deepening of the self. If it's collapse, the breath is shallow, and the chest feels heavy with the weight of a failing structure.",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "61e8c5ed-c005-48f8-b216-0925a8290692",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The fire burns high and even, its edges steady against the dark. A flame runs blue and green along a knot of old driftwood before settling back to orange. The wood glows with a dull red heat that pulses slowly outward. Smoke rises in thin, straight columns until it breaks into the air above.",
+     "sim": 0.748
+    },
+    {
+     "fragment_id": "b32cf5ce-0a38-40b9-8b85-4d640e563865",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The fire burns lower and settles into the hearth. A flame runs blue and green along a knot of old driftwood. The wood glows with a dull orange heat.",
+     "sim": 0.741
+    },
+    {
+     "fragment_id": "55377643-a9d2-4d56-8829-ca04523c0a6c",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The fire burns lower in the hearth as a heavy log settles with a soft collapse, throwing up a brief fountain of orange sparks. A downdraught puffs a curl of grey woodsmoke into the room, carrying a sharp and sweet scent. The flames flicker against the darkening embers while the heat radiates steadily onto my hands.",
+     "sim": 0.727
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground describes the fire's sound as irregular, not steady.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "61e8c5ed-c005-48f8-b216-0925a8290692",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns high and even, its edges steady against the dark. A flame runs blue and green along a knot of old driftwood before settling back to orange. The wood glows with a dull red heat that pulses slowly outward. Smoke rises in thin, straight columns until it breaks into the air above."
+   },
+   {
+    "fragment_id": "b32cf5ce-0a38-40b9-8b85-4d640e563865",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns lower and settles into the hearth. A flame runs blue and green along a knot of old driftwood. The wood glows with a dull orange heat."
+   },
+   {
+    "fragment_id": "55377643-a9d2-4d56-8829-ca04523c0a6c",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns lower in the hearth as a heavy log settles with a soft collapse, throwing up a brief fountain of orange sparks. A downdraught puffs a curl of grey woodsmoke into the room, carrying a sharp and sweet scent. The flames flicker against the darkening embers while the heat radiates steadily onto my hands."
+   },
+   {
+    "fragment_id": "40ab4bee-55b3-40e1-9d1c-0d5eb067ae3c",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns lower now, settling into the hearth. A flame runs blue and green along a knot of old driftwood before dying down to orange embers. The wood crackles softly as ash turns to grey dust."
+   },
+   {
+    "fragment_id": "ae35258e-ac08-426d-bd23-5ab54e0575b6",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns lower than before, settling into the grate with a soft crackle. A single log collapses inward, sending a brief fountain of orange sparks upward into the dim air. Rain taps steadily against the windowpane to my left, mixing with the low mutter of the flames."
+   },
+   {
+    "fragment_id": "ff6f2f18-6111-46bd-89ce-065b3c71c641",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns high and even, its heart pulsing brighter as a draught pulls air through the grate. A downdraught then puffs a curl of woodsmoke into the room, carrying a sharp and sweet scent. The flames shift rhythmically, casting steady light against the dark interior."
+   },
+   {
+    "fragment_id": "16c4097d-2c0e-47ff-a59b-4a26e941ce7b",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns high and even in the hearth. A log settles with a soft collapse, throwing up a brief fountain of sparks into the air. The sap hisses as it drips onto the coals, and the flames immediately resume their low burn."
+   },
+   {
+    "fragment_id": "a847c0a5-c3ee-46a9-80a8-b32af45bd2cb",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A fire burns high and even within the grate, its heart pulsing brighter as air rushes through. The flames leap upward when the draught hits, then settle lower as the airflow ebbs. Rain drums a steady rhythm against the glass outside, anchoring the scene in quiet sound."
+   },
+   {
+    "fragment_id": "943cb942-b0ce-4246-8bca-7a9a97d46966",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns high and even in the hearth, its flames licking upward without interruption. The exposed ends of the logs display tight, pale rings that look like concentric circles carved into dark wood. A soft murmur rises from the burning fuel as the heat pushes against the cool air of the garden."
+   },
+   {
+    "fragment_id": "92a062d8-7c58-4672-a5a3-d45e4850dd7b",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns high and even, its flames licking upward from the fresh-split wood by the hearth. The air carries the sharp scent of resin mixing with the cold smell of unburnt timber. Orange tongues of flame flicker against the dark interior of the room while embers rise in steady streams."
+   },
+   {
+    "fragment_id": "d36f3f20-faed-42bc-b0ce-2196fc71fc49",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The fire burns lower in the grate, its flames settling into a steady orange glow against the dark logs. Light from the embers swims across the wooden wall behind my desk, shifting shape constantly as the heat rises. Outside, rain taps softly on the glass while the air inside remains warm and dry."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "secs": 5.2
+  },
+  "why": {
+   "supports": "yes",
+   "cites": 1,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 63,
+   "cites": 1
+  }
+ },
+ "train_id": "t_b02551",
+ "depth": 0,
+ "ask_ts": 1797133473.2,
+ "tries": 0
+}

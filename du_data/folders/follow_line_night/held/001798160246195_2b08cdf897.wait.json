@@ -1,0 +1,241 @@
+{
+ "q_id": "2b08cdf897",
+ "queued": 1798160246.1955974,
+ "run_s": 9.192233800888062,
+ "ent": {
+  "id": "2b08cdf897",
+  "q": "Did Travis really say 'Thanks for the support'?",
+  "source": "asked",
+  "toks": [
+   "really",
+   "support'",
+   "thanks",
+   "travis"
+  ],
+  "born": 1798160233.1566696,
+  "last_seen": 1798160233.1566696,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "Travis's voice",
+  "asked_by": {
+   "train_id": "t_d7a952",
+   "ledger_idx": 7,
+   "cycle_id": "89ab13a4",
+   "ts": 1798160233.0275211
+  },
+  "about_key": "2b08cdf897",
+  "line": {
+   "state": "fired",
+   "ts": 1798160233.9009466,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798160233.7722845
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "cfd9f758-b6f9-4918-8080-949a8b261f22",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] Why?"
+   },
+   {
+    "fragment_id": "d5ad7c2d-9fd8-411a-9fc2-da0e38fa06d8",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] /auit"
+   },
+   {
+    "fragment_id": "5103fdf2-2c29-4523-aa96-d40ab6d64fd6",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] Yes."
+   },
+   {
+    "fragment_id": "23e1040a-15de-4226-b6d6-3fd23bc90dd7",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] Hello"
+   },
+   {
+    "fragment_id": "27473744-cbfe-44e2-a32b-0c55fb054a41",
+    "origin": "lived",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[Travis said to me] /quir"
+   },
+   {
+    "fragment_id": "f5e988df-b07c-4c0f-9567-5d4db69bb418",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] 名字是什么？"
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "Travis said 'Why?' to me.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "Travis said 'Hello' to me.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "Travis said '名字是什么？' to me.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "097503f8-57c0-4430-8611-a920cd756975",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "05e8bbc0-ad69-4d49-84b0-73219f4f7a7e",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "79ad180e-880c-42b9-8724-9d65f4e55bbd",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "4e8cfbd4-f747-41a6-a771-48ede9e01b7a",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.836
+    },
+    {
+     "fragment_id": "097503f8-57c0-4430-8611-a920cd756975",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.704
+    },
+    {
+     "fragment_id": "05e8bbc0-ad69-4d49-84b0-73219f4f7a7e",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.677
+    }
+   ]
+  },
+  "against": {
+   "text": "Travis said something that sounds like 'Thanks for the support' but it's unclear what he actually said.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "4e8cfbd4-f747-41a6-a771-48ede9e01b7a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "097503f8-57c0-4430-8611-a920cd756975",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "05e8bbc0-ad69-4d49-84b0-73219f4f7a7e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "79ad180e-880c-42b9-8724-9d65f4e55bbd",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "547cfbfe-c064-4c7e-bec6-8bf67c349fff",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "bd847f1f-83c5-44e1-bde4-e484a1bed157",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 6,
+   "outcome": "found",
+   "deduped": 5,
+   "secs": 2.9
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 103,
+   "cites": 1
+  }
+ },
+ "train_id": "t_d7a952",
+ "depth": 0,
+ "ask_ts": 1798160243.5,
+ "tries": 0
+}

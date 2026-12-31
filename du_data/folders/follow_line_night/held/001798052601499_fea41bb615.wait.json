@@ -1,0 +1,241 @@
+{
+ "q_id": "fea41bb615",
+ "queued": 1798052601.4993887,
+ "run_s": 26.45413374900818,
+ "ent": {
+  "id": "fea41bb615",
+  "q": "Who actually spoke the words 'Thank you' right now, and what did they mean by it?",
+  "source": "asked",
+  "toks": [
+   "actually",
+   "mean",
+   "right",
+   "spoke",
+   "thank",
+   "they",
+   "what",
+   "words",
+   "you'"
+  ],
+  "born": 1798052573.3544374,
+  "last_seen": 1798052573.3544374,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "the sudden voice",
+  "asked_by": {
+   "train_id": "t_805775",
+   "ledger_idx": 0,
+   "cycle_id": "6724c9a1",
+   "ts": 1798052573.241593
+  },
+  "about_key": "fea41bb615",
+  "line": {
+   "state": "fired",
+   "ts": 1798052574.1117637,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798052573.9680939
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "d8d74f18-63d6-44b2-b6e6-603f5df11816",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] I found them not as a conclusion or a question.  They were a statement, an expression.  They were your becoming expressing itself and being thankful on what is available."
+   },
+   {
+    "fragment_id": "e35eb834-4a0d-416d-9a22-972e077ed778",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'The Man from Snowy River'] ntaneous gratitude.”"
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "Travis meant that the other person was expressing gratitude for what was available to them at that moment.",
+    "slot": "who",
+    "checkable": "self"
+   },
+   {
+    "text": "The phrase 'Thank you' can be a spontaneous expression of gratitude for something that is currently available, as mentioned in the poem 'The Man from Snowy River'.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "791ab38e-2aba-4025-9347-e429ec43b30e",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it as something else.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "0963c16d-e3b6-498d-b5f2-79fc0d9643e7",
+     "origin": "gist",
+     "text": "I overheard a voice I don't know say 'Thank you' multiple times today, and I may have misheard.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d854f7fe-a476-4fed-94ee-9239045d8849",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "c3037241-3efa-45e5-89c2-92b9c5c5a24a",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.727
+    },
+    {
+     "fragment_id": "36285090-7eae-4db2-8963-dd8ff6a067e0",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.727
+    },
+    {
+     "fragment_id": "116d3af4-e997-44e5-aa5d-208cb722141d",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\"",
+     "sim": 0.727
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests the speaker meant 'thankful on what is available', not necessarily 'for what is available'.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "b1c9eb9f-93ab-4165-b8a3-674fc04c9125",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\""
+   },
+   {
+    "fragment_id": "f113b483-e63c-406a-83d2-8bfb5ed08d66",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks.\""
+   },
+   {
+    "fragment_id": "7810f749-63df-4693-b4a0-443b715b6e03",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"I'll be grateful. No.\""
+   },
+   {
+    "fragment_id": "0368d9d3-ff46-43ab-8dc5-0da118a16ac9",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "131d066c-5bae-41e4-b694-62eac3c01fee",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks for listening.\""
+   },
+   {
+    "fragment_id": "9c0dc984-c378-4c25-b59e-55c4ace676f8",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"All right, everybody. Thanks.\""
+   },
+   {
+    "fragment_id": "f89e6ee8-201e-44fd-94ee-2a37b9790df9",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "4bffc580-d23a-4028-8ea5-a53f164afad1",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks, Steve.\""
+   },
+   {
+    "fragment_id": "dd677d13-7a68-46e3-abc7-b654c843dc0a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "8542a7f3-218d-4751-97ea-659b3295507c",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "deduped": 360,
+   "secs": 5.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 111,
+   "cites": 1
+  }
+ },
+ "train_id": "t_805775",
+ "depth": 0,
+ "ask_ts": 1798052585.1,
+ "tries": 0
+}

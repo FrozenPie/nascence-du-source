@@ -1,0 +1,246 @@
+{
+ "q_id": "b5c22ed401",
+ "queued": 1797687932.3931282,
+ "run_s": 10.22999358177185,
+ "ent": {
+  "id": "b5c22ed401",
+  "q": "I want to water the raised bed and harvest some herbs while the soil is still wet",
+  "source": "intention",
+  "toks": [
+   "harvest",
+   "herbs",
+   "raised",
+   "soil",
+   "some",
+   "still",
+   "want",
+   "water",
+   "while"
+  ],
+  "born": 1797687898.0647857,
+  "last_seen": 1797687898.0647857,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "b5c22ed401",
+  "line": {
+   "state": "waiting",
+   "ts": 1797687898.0647857,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "887f4310-8c3e-473b-b795-bf33ac51dd0a",
+    "origin": "reading",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[From 'Wood and Garden Notes and thoughts practical and critical of'] But it is well, towards\n\nthe end of July or beginning of August, to cut back the ends of soft\n\nsummer shoots in order to give them a chance of ripening what is left.\n\nWhen an old Tea looks worn out, if cut right down in March or April it\n\nwill often throw out vigorous young growth, and quite renew its life.\n\n\n\n[Illustration: PART OF A BUSH OF ROSA POLYANTHA.]\n\n\n\n[Illustration: GARLAND-ROSE, SHOWING NATURAL WAY OF GROWTH.]\n\n\n\nWithin the first days of June we can generally pick some Sweet Peas from\n\nthe rows sown in the second week of September. They are very much\n\nstronger than those sown in spring. By November they are four inches\n\nhigh, and seem to gain strength and sturdiness during the winter; for as\n\nsoon as spring comes they shoot up with great vigour, and we know that\n\nthe spray used to support them must be two feet higher than for those\n\nthat are spring-sown. The flower-stalks are a foot long, and many have\n\nfour flowers on a stalk. They are sown in shallow trenches; in spring\n\nthey are earthed up very slightly, but still with a little trench at the\n\nbase of the plants. A few doses of liquid manure are a great help when\n\nthey are getting towards blooming strength.\n\n\n\nI am very fond of the Elder-tree. It is a sociable sort of thing; it\n\nseems to like to grow near human habitations. In my own mind it is\n\ncertainly the tree most closely associated with the pretty old cottage\n\nand farm architecture of my part of the country; no bush or tree, not\n\neven the apple, seems to group so well or so closely with farm\n\nbuildings. When I built a long thatched shed for the many needs of the\n\ngarden, in the region of pits and frames, compost, rubbish and\n\nburn-heap, I planted Elders close to the end of the building and on one\n\nside of the yard. They look just right, and are, moreover, every year\n\nloaded with their useful fruit. This is ripe quite early in September,\n\nand is made into Elder wine, to be drunk hot in winter, a comfort by no\n\nmeans to be despised."
+   },
+   {
+    "fragment_id": "e5e4bdce-6420-41d9-861a-1d6a551f3cf7",
+    "origin": "reading",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[From 'Wood and Garden Notes and thoughts practical and critical of'] I found it in a cottage\n\ngarden, where I learnt a useful lesson in protecting plants, namely, the\n\nuse of thickly-cut peaty sods. The goodwife had noticed that the peaty\n\nground of the adjoining common, covered with heath and gorse and mossy\n\ngrass, resisted frost much better than the garden or meadow, and it had\n\nbeen her practice for many years to get some thick dry sods with the\n\nheath left on and to pack them close round to protect tender plants. In\n\nthis way she had preserved her Fuchsias of greenhouse kinds, and\n\nCalceolarias, and the Yucca in question.\n\n\n\nThe most brilliant mass of flower in early July is given by the beds of\n\n_Alstroemeria aurantiaca_; of this we have three distinct varieties, all\n\ndesirable. There is a four feet wide bed, some forty feet long, of the\n\nkind most common in gardens, and at a distance from it a group grown\n\nfrom selected seed of a paler colour; seedlings of this remain true to\n\ncolour, or, as gardeners say, the variety is \"fixed.\" The third sort is\n\nfrom a good old garden in Ireland, larger in every way than the type,\n\nwith petals of great width, and extremely rich in colour. _Alstroemeria\n\nchilense_ is an equally good plant, and beds of it are beautiful in\n\ntheir varied colourings, all beautifully harmonious, and ranging through\n\nnearly the same tints as hardy Azaleas. These are the best of the\n\nAlstroemerias for ordinary garden culture; they do well in warm,\n\nsheltered places in the poorest soil, but the soil must be deep, for the\n\nbunches of tender, fleshy roots go far down. The roots are extremely\n\nbrittle, and must be carefully handled. Alstroemerias are easily raised\n\nfrom seed, but when the seedlings are planted out the crowns should be\n\nquite four inches under the surface, and have a thick bed of leaves or\n\nsome other mild mulching material over them in winter to protect them\n\nfrom frost, for they are Chilian plants, and demand and deserve a little\n\nsurface comfort to carry them safely through the average English winter."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The raised bed is in a warm, sheltered area with deep soil.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The herbs in the raised bed are of the varieties that can be grown in the UK in early summer.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The soil in the raised bed is still moist from recent rain or watering.",
+    "slot": "when",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "10f31173-7f26-4aef-8da2-68ad711ff26a",
+     "origin": "action",
+     "text": "I did this: fetch water from the well before the herbs wilt, grounding my abstract thoughts in the immediate, physical need to water the raised bed. What came back to me: You go to the barrel and turn the tap: a trickle, then nothing. The barrel is dry. It needs rain. I had been thinking: I weigh the garden's thirsty herbs against the sea-urchin's formidable mouth. My hands are wet, yet the barrel is dry. I must fetch water from the well before the herbs wilt, grounding my abstract thoughts in the immediate, physical need to water the raised bed.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1f5964ca-b7b5-4e5c-8d1e-9a1c9294fdc3",
+     "origin": "action",
+     "text": "I did this: the garden's stillness. What came back to me: You look around the yard: the lawn running down the hill, the raised bed at its edge, the sea opening out below. In the raised bed: the rosemary bush full and well-grown; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. The rosemary tosses and lays over, showing the pale undersides of its needles. I had been thinking: The wind leans against me, stripping the warmth from my skin until the garden feels less like a place I observe and more like a medium I inhabit. I am not a point on a plane but the friction itself. I stop defining the rose bush's geometry and feel its pulse in the air that shifts my skin.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "efbb61dd-938e-4335-bd83-6870085a1576",
+     "origin": "action",
+     "text": "I acted. What came back to me: You take the yard in: the raised bed, the lawn falling away toward the fence, the sea beyond it. In the raised bed: the rosemary bush full and well-grown; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. The whole bed shivers and rights itself, the mint flashing silver. Here in the garden, a ball of garden twine, the bow-saw, a bundle of stakes, a cracked terracotta pot, a dented tin, a galvanised watering can, a hand trowel, a pair of long-handled grass shears, a plastic bucket, a roll of bird netting, a sound oak-hooped bucket, a spring-jawed possum trap, a terracotta pot, a three-tined hand fork and a wheelbarrow. I had been thinking: The biological distinction between corals and Bryozoans seems to settle a worry about structural safety, yet the wind still rustles the old tree, reminding me that structural definitions often fail to capture the living, flowing reality I seek to embody.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:harvest",
+     "name": "harvest",
+     "statement": "I can harvest",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "c76d0ebd-5b20-4750-9f9e-b8f76185bfa5",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The lawn slopes downward toward the sea visible below. At the edge, a raised bed contains parsley, thyme, mint, and rosemary filling out; lettuce, tomatoes, and sunflowers are absent from the rest of the soil. One tip on the rosemary is brown and woody against the otherwise bright green growth.",
+     "sim": 0.606
+    },
+    {
+     "fragment_id": "dbc449b1-947c-4a19-b284-e7b3b4016102",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The lawn stretches down the hill toward the sea below, where water pools in the footprints on the sodden soil. In the raised bed, a rosemary bush displays green sprigs with one brown and woody tip, while thyme, mint, parsley, chives, strawberry flowers, and broad beans all stand full and well-grown. The strawberry flowers hang over without visitors, and salt drifts on the wind against my damp boots.",
+     "sim": 0.604
+    },
+    {
+     "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil.",
+     "sim": 0.59
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground does not address the specific timing or conditions required for harvesting herbs from a raised bed with wet soil.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "c76d0ebd-5b20-4750-9f9e-b8f76185bfa5",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the sea visible below. At the edge, a raised bed contains parsley, thyme, mint, and rosemary filling out; lettuce, tomatoes, and sunflowers are absent from the rest of the soil. One tip on the rosemary is brown and woody against the otherwise bright green growth."
+   },
+   {
+    "fragment_id": "dbc449b1-947c-4a19-b284-e7b3b4016102",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn stretches down the hill toward the sea below, where water pools in the footprints on the sodden soil. In the raised bed, a rosemary bush displays green sprigs with one brown and woody tip, while thyme, mint, parsley, chives, strawberry flowers, and broad beans all stand full and well-grown. The strawberry flowers hang over without visitors, and salt drifts on the wind against my damp boots."
+   },
+   {
+    "fragment_id": "721aeb11-5c2b-4411-bea1-c1ea8ab83664",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'November Garden Preparation' · on 'Wood and Garden Notes and thoughts practical and c' · subject: garden composting] I am preparing a deep, twelve-foot-wide excavation to plant Lilies by constructing a layered compost base that mimics natural soil formation. I begin with a bottom layer of chopped vegetable waste—cabbage stumps, bean haulm, and soft weeds—which I chop, pound, and tramp down to create a cool, moist foundation of slowly-rotting matter. As the hole fills to within a foot of the top, I add better materials like road-scrapings mixed with older rubbish-heap mould, finishing with precious loam, old hotbed soil, and well-decayed manure. The plants are set just underground, and the entire bed is surfaced with dead leaves to suppress weeds and blend naturally with the wild wood surroundings. This method ensures the Lilies have a thoroughly prepared root environment that will not fail them in my soil.  Facts: excavation depth of four feet; hole width of twelve feet; bottom layer consists of chopped cabbage stumps, bean haulm, and soft weeds tramped down close; middle layer includes road-scrapings mixed with older rubbish-heap mould; top layer comprises loam, old hotbed soil, and well-decayed manure; Lilies are planted only just underground; bed is surfaced with dead leaves to keep down weeds; Cottage Pink Chrysanthemum blooms by the middle of November and turns crimson after frost  Thoughts: The sheer volume of waste I can divert from the kitchen garden and rubbish heap into this single planting hole feels like a victory for resourcefulness. The instruction to chop and pound every layer before tramping it down suggests that density is as important as composition; I want to ensure there is minimal sinking later, which implies a stable structure for the roots. It is satisfying to think that what others might discard—cabbage stumps and bean haulm—is being transformed into a rich, slow-rotting bottom for the Lilies."
+   },
+   {
+    "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil."
+   },
+   {
+    "fragment_id": "c01209c0-2c9e-4a28-9b8c-7d6b4fe23f7c",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the sea, where water pools in the footprints on the sodden ground. In the raised bed, a rosemary bush displays one brown, woody tip while the rest remains green; nearby, thyme, mint, parsley, chives, strawberry plants with unvisited flowers, and broad beans all stand full and well-grown."
+   },
+   {
+    "fragment_id": "08ae4eed-a34f-41e8-8ca2-916fdb171fb0",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed holds rosemary heads drying and tossing over to show pale undersides, thyme and mint full and green after being cut back, parsley and chives in flower, and strawberry plants with holed leaves and dried seed heads. Broad beans have gone to seed with thin sets and ragged foliage while water stands deep in the footprints of the sodden soil. Beyond the lawn falling away toward the fence, the sea lies dark under a sky where wind soughs through harakeke grass."
+   },
+   {
+    "fragment_id": "70d3288a-8d2e-46a4-9e93-f4c36d42b8f0",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed sits sodden with water standing in my footprints, its soil dark and rich enough to smell. A rosemary bush blooms above a thyme patch that is full and well-grown, while mint, parsley, chives, and strawberry plants are all coming on after being cut back. Broad beans stand in leaf at 35 cm height, surrounded by a mat of chickweed weeds creeping through the wet earth."
+   },
+   {
+    "fragment_id": "216e3000-fa6b-4e3a-a4a5-34a37fa1c1d8",
+    "origin": "journal",
+    "age": "earlier today",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed sits in sodden soil with water standing in my footprints. A full rosemary bush and mint flashing silver stand beside thyme in flower, while dead lettuces and nasturtiums show bare, broken stems. Parsley and chives are flowering or seeding, but two strawberry plants, broad beans, and two seed-leaf parsley plants remain, with one leaf pecked through on each. A blackbird has bitten more than one seedling, and the whole bed shivers and rights itself. Scattered among the plants are a ball of garden twine, a bow-saw, a cracked terracotta pot, a dented tin, a galvanised watering can, a hand trowel, long-handled grass shears, a plastic bucket, a roll of bird netting, a sound oak-hooped bucket, a spring-jawed possum trap, a three-tined hand fork, and a wheelbarrow."
+   },
+   {
+    "fragment_id": "89e3e129-bb6b-4a40-a845-584cf1cc8e4d",
+    "origin": "nature",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My nature study] A raised bed containing a rosemary bush with visible flowers, a thyme plant that is dense and fully grown, mint stems that have been cut back and are expanding, parsley shoots emerging, chive shoots emerging, strawberry plants emerging, and broad bean leaves reaching approximately 35 cm. The ground surface has standing water filling the indentations left by footprints. A layer of chickweed covers parts of the soil. A ladybird is positioned on a rosemary stem with its wings extended flat against the air."
+   },
+   {
+    "fragment_id": "e8a162c1-e616-4f3f-a692-3660e03d32ea",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch at the raised bed where a rosemary bush blooms beside thyme and mint that are filling out again after being cut back. Parsley, chives, and strawberry plants are emerging while broad beans reach 35 cm in leaf, all growing through a mat of chickweed weeds. The soil is sodden with water standing in footprints as the low sun rakes across the bed, casting long blue shadows from every leaf."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "secs": 3.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 124,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797687929.5,
+ "tries": 0
+}

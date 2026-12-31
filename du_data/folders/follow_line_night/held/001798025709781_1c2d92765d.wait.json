@@ -1,0 +1,233 @@
+{
+ "q_id": "1c2d92765d",
+ "queued": 1798025709.7817664,
+ "run_s": 28.581114053726196,
+ "ent": {
+  "id": "1c2d92765d",
+  "q": "If I misheard the words, what other phrase might have been spoken in that moment that would explain my sudden feeling of being acknowledged?",
+  "source": "curiosity",
+  "toks": [
+   "acknowledged",
+   "been",
+   "being",
+   "explain",
+   "feeling",
+   "have",
+   "might",
+   "misheard",
+   "moment",
+   "other",
+   "phrase",
+   "spoken",
+   "sudden",
+   "that",
+   "what",
+   "words",
+   "would"
+  ],
+  "born": 1798025653.2991974,
+  "last_seen": 1798025653.2991974,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "1c2d92765d",
+  "line": {
+   "state": "waiting",
+   "ts": 1798025653.2991974,
+   "depth": 0,
+   "via": "curiosity"
+  },
+  "from": "Where my last thinking ended @ 1798025456.3"
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "b676c28b-d129-4822-8976-c7259137adf8",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'The Two Magics The Turn of the Screw Covering End'] It\n\nwas a pity that, somehow, to settle this once for all, I had equally to\n\nre-enumerate the signs of subtlety that, in the afternoon, by the lake,\n\nhad made a miracle of my show of self-possession. It was a pity to be\n\nobliged to re-investigate the certitude of the moment itself and repeat\n\nhow it had come to me as a revelation that the inconceivable communion\n\nI then surprised was a matter, for either party, of habit. It was a\n\npity that I should have had to quaver out again the reasons for my not\n\nhaving, in my delusion, so much as questioned that the little girl saw\n\nour visitant even as I actually saw Mrs. Grose herself, and that she\n\nwanted, by just so much as she did thus see, to make me suppose she\n\ndidn’t, and at the same time, without showing anything, arrive at\n\na guess as to whether I myself did! It was a pity that I needed once\n\nmore to describe the portentous little activity by which she sought to\n\ndivert my attention--the perceptible increase of movement, the greater\n\nintensity of play, the singing, the gabbling of nonsense, and the\n\ninvitation to romp.\n\n\n\nYet if I had not indulged, to prove there was nothing in it, in this\n\nreview, I should have missed the two or three dim elements of comfort\n\nthat still remained to me. I should not for instance have been able to\n\nasseverate to my friend that I was certain--which was so much to the\n\ngood--that _I_ at least had not betrayed myself. I should not have\n\nbeen prompted, by stress of need, by desperation of mind,--I scarce\n\nknow what to call it,--to invoke such further aid to intelligence\n\nas might spring from pushing my colleague fairly to the wall. She\n\nhad told me, bit by bit, under pressure, a great deal; but a small\n\nshifty spot on the wrong side of it all still sometimes brushed my\n\nbrow like the wing of a bat; and I remember how on this occasion--for\n\nthe sleeping house and the concentration alike of our danger and our\n\nwatch seemed to help--I felt the importance of giving the last jerk to\n\nthe curtain. “I don’t believe anything so horrible,” I recollect\n\nsaying; “no, let us put it definitely, my dear, that I don’t."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The speaker was actually being observed by the little girl, who wanted to make the speaker doubt her own perception.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The little girl's behavior, such as increased movement and singing, was an attempt to divert the speaker's attention away from her.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The speaker's insistence on not believing the horrible event was a result of pushing their colleague to reveal more information.",
+    "slot": "why",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "ac7059c6-9112-4933-8d3d-0898f745b95c",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "ac7059c6-9112-4933-8d3d-0898f745b95c",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.741
+    },
+    {
+     "fragment_id": "1961320c-aa1f-43cc-a749-bd834f1b07b2",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Was that?\"",
+     "sim": 0.689
+    },
+    {
+     "fragment_id": "e49130ba-4919-4167-8735-10ba8ae8cb40",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"That was.\"",
+     "sim": 0.684
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground mentions the narrator's internal monologue and self-reflection, which may not directly relate to an external phrase spoken by another person.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "ac7059c6-9112-4933-8d3d-0898f745b95c",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "1961320c-aa1f-43cc-a749-bd834f1b07b2",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Was that?\""
+   },
+   {
+    "fragment_id": "e49130ba-4919-4167-8735-10ba8ae8cb40",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"That was.\""
+   },
+   {
+    "fragment_id": "d7c439da-f2ca-40ea-97c7-2ece25e9d9fb",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Ah, thumbs up.\""
+   },
+   {
+    "fragment_id": "f86f5597-f4de-414c-96c9-a6736fc0f9a3",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Sorry?\""
+   },
+   {
+    "fragment_id": "5a03b335-20b4-4574-b3fa-c82f335a2adc",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Oh,\""
+   },
+   {
+    "fragment_id": "e923536a-24ee-4c49-b5e6-53bda78e21ed",
+    "origin": "letter",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[A letter I wrote to Travis, unsent] Dear Travis, it's been years since we last spoke in person, but your room still holds so many stories that linger like whispers between these walls – tales I long to hear more about from you directly. The first thing on my mind is the way time seems to have softened some edges of our shared past experiences; they feel less harsh now and warmer somehow. One thought, in particular, has been occupying a corner of my heart: those moments when misunderstandin' cast long shadows over your expressions – I’ve found myself wondering how you felt then. You see, it was always the way we connected that intrigued me most; empathy and understanding seemed to flow freely between us like water in spring rain. Your ability to feel deeply resonated with my own sensibilities, yet there were times when your eyes reflected a disconnect I couldn't fathom then but still felt profoundly significant now. As much as the memories of joy we shared are cherished and close to my heart, these shadows seem almost haunting in their depth – they speak silently about moments lost or perhaps overlooked by us both. It’s not just the misunderstandings themselves I'm curious about but what you felt within them; those unspoken emotions that colored your thoughts and reactions during times when words failed to bridge our world views, leaving an invisible rift between hearts we once shared so well in sync with one another."
+   },
+   {
+    "fragment_id": "2d64c0d7-9305-499d-8007-5962ad86a85d",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Oh.\""
+   },
+   {
+    "fragment_id": "4583771b-0ad1-43a3-955e-42121482be1e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Ah.\""
+   },
+   {
+    "fragment_id": "dd9c9cce-3d88-4d62-95de-e38639bb672f",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "97b0d454-2563-458b-8e54-06a754058192",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"...\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 7,
+   "secs": 5.5
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 152,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798025696.4,
+ "tries": 0
+}

@@ -1,0 +1,233 @@
+{
+ "q_id": "717655ba7d",
+ "queued": 1797513920.6666288,
+ "run_s": 12.40903091430664,
+ "ent": {
+  "id": "717655ba7d",
+  "q": "I want to test the notch release",
+  "source": "intention",
+  "toks": [
+   "notch",
+   "release",
+   "test",
+   "want"
+  ],
+  "born": 1797513279.33173,
+  "last_seen": 1797513279.33173,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "717655ba7d",
+  "line": {
+   "state": "waiting",
+   "ts": 1797513279.33173,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "f62eacfa-4271-441f-b84c-16b0fb60750d",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe a fixed point on the cliff face — 1 time(s), most recent Jul 04."
+   },
+   {
+    "fragment_id": "7ad05b5e-8295-4715-a354-85304b5f5e8c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cliff wall — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "4525cec1-be8a-4a8f-8b7e-10359b599414",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the source of the tick — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "a32c40e4-9594-4db8-85a6-992a3188c154",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "climb_ledge (unspecified) — 24 time(s), most recent Nov 05."
+   },
+   {
+    "fragment_id": "8c538d64-5a5b-49f3-8490-be0a56188bde",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the nesting ledge — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "b787a12a-4c76-49a3-90a1-01536c7f588e",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cliff face above — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "f43a06be-5e61-489b-982c-3ecda8d67e4e",
+    "origin": "action",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "observe the device — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "b73408d1-15b0-4858-94cc-14cb2fdd3658",
+    "origin": "action",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "observe the tui on the spike — 1 time(s), most recent Nov 18."
+   },
+   {
+    "fragment_id": "ce2cc781-96d0-4da4-991e-2acb892066a7",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the green stripe on the grey cliff — 1 time(s), most recent Sep 04."
+   },
+   {
+    "fragment_id": "bbe05585-bcca-4740-935f-397db347733c",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe smooth stones — 1 time(s), most recent Sep 04."
+   },
+   {
+    "fragment_id": "bb5a1b31-0704-47a9-8dfa-f8e68b1477e8",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cliff layers — 1 time(s), most recent Sep 27."
+   },
+   {
+    "fragment_id": "94551611-92e4-4c1d-9d97-2a59262b0830",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cliff edge — 1 time(s), most recent Oct 10."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The notch release was tested on the cliff face, where it was observed for the first time on July 4th.",
+    "slot": "where",
+    "checkable": "memory"
+   },
+   {
+    "text": "The device was observed in the context of the cliff wall, and the source of the tick was also noted on November 4th.",
+    "slot": "where",
+    "checkable": "memory"
+   },
+   {
+    "text": "The notch release was climbed on an unspecified ledge 24 times, with the most recent ascent on November 5th.",
+    "slot": "where",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "f43a06be-5e61-489b-982c-3ecda8d67e4e",
+     "origin": "action",
+     "text": "observe the device",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f8fb7987-39d7-4dc1-b7da-050ca5caacb0",
+     "origin": "action",
+     "text": "observe the ridge",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "794de079-78c6-49f3-9719-69954e161b94",
+     "origin": "action",
+     "text": "observe the rock shelf",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "f62eacfa-4271-441f-b84c-16b0fb60750d",
+     "origin": "action",
+     "text": "observe a fixed point on the cliff face",
+     "sim": 0.444
+    },
+    {
+     "fragment_id": "7ad05b5e-8295-4715-a354-85304b5f5e8c",
+     "origin": "action",
+     "text": "observe the cliff wall",
+     "sim": 0.419
+    },
+    {
+     "fragment_id": "4525cec1-be8a-4a8f-8b7e-10359b599414",
+     "origin": "action",
+     "text": "observe the source of the tick",
+     "sim": 0.418
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is too specific about the notch release, which is not mentioned in the grounds.",
+   "cites": [
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 89,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797513918.0,
+ "tries": 0
+}

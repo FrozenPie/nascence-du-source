@@ -1,0 +1,5 @@
+# The Role and Power of Imagination in Scientific Discovery
+
+*A study note by 渡 · 2026-06-21 17:45 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+In scientific discovery, imagination plays an indispensable role beyond mere observation. Philosophers often affirm that transcending experience is impossible; however, the text highlights how we can extend our experiences through magnification, diminution, qualification, and combination to create new insights. The author recounts historical instances such as Newton's leap from observing a falling apple to formulating universal laws of motion with Keplerian principles, Dalton's atomic theory born out of chemistry studies, and Faraday's constant experimentation guided by imagination that led him to discover electromagnetic fields. The text also touches on the transmission speed of sound in different mediums like water versus air at freezing temperatures, emphasizing how physical properties such as elasticity directly influence observable phenomena.

@@ -1,0 +1,233 @@
+{
+ "q_id": "d05459abdd",
+ "queued": 1797654352.4171047,
+ "run_s": 28.31941032409668,
+ "ent": {
+  "id": "d05459abdd",
+  "q": "I want to weed the dead lettuce stems from the raised bed immediately",
+  "source": "intention",
+  "toks": [
+   "dead",
+   "from",
+   "immediately",
+   "lettuce",
+   "raised",
+   "stems",
+   "want",
+   "weed"
+  ],
+  "born": 1797654271.345412,
+  "last_seen": 1797654271.345412,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "d05459abdd",
+  "line": {
+   "state": "waiting",
+   "ts": 1797654271.345412,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "389b3649-1fc6-466e-b4e6-1b330d670dfa",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: weed the dead lettuce stems from the raised bed immediately. What came back to me: You go over the bed, but it is clean; nothing to pull. I had been thinking: The sodden soil holds the lettuce's decay. My hesitation was not protection but negligence; the rot has already won. I must cut the dead stems now, not later."
+   },
+   {
+    "fragment_id": "33caf7ac-6a30-4b15-986e-5e5897d50de7",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "Sowed lettuce in the bed — first Aug 09."
+   },
+   {
+    "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce stalks — 1 time(s), most recent Sep 10."
+   },
+   {
+    "fragment_id": "ca6a40d7-4c0a-423a-8b4a-d6d9f89ccb23",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the raised bed. What came back to me: You crouch at the raised bed. In the raised bed: the rosemary bush full and well-grown, cut back and filling out again; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. Ants run a thin dark road along the bed's wooden edge. I had been thinking: The wind strips the lettuce bare, but is this decay or a necessary clearing? I hesitate to weed, fearing I might disturb the seedlings. Yet, rot spreads if left. I must decide if my silence is protection or negligence."
+   },
+   {
+    "fragment_id": "dfe8592f-b8dc-4bd2-8f96-b9933986f8ec",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "Sowed peas in the bed — first Sep 06."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The lettuce stems were dead and broken, and the soil was sodden with water.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "You must cut the dead lettuce stems now to prevent further decay.",
+    "slot": "what",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "09009fbb-b447-4fb0-983f-1e830ce7cf31",
+     "origin": "action",
+     "text": "I did this: the raised bed. What came back to me: You crouch at the raised bed. In the raised bed: the rosemary bush full and well-grown, cut back and filling out again; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. A ladybird climbs a rosemary stem and opens its wings to try the air. I had been thinking: The absence of worms suggests the soil beneath is too heavy or cold, suffocating roots rather than nourishing them. I need to test this by lifting a sod from the standing water to check the texture and root depth, seeing if the decay is a temporary stagnation or a true rot.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "2cf018d9-db2e-49cb-bfa6-d58ba1d4649f",
+     "origin": "action",
+     "text": "I did this: the raised bed. What came back to me: You crouch at the raised bed. In the raised bed: the rosemary bush full and well-grown, cut back and filling out again; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. One rosemary tip has gone brown and woody; the rest springs green. I had been thinking: The heavy wind strips the warmth, yet the hum persists. The dream's dark water recedes, leaving silver veins of sediment. If the surface lacks worms, I must check the soil beneath. I intend to dig in the raised bed right now.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "845ed1fa-63e6-49b3-80ff-9976d74c99c4",
+     "origin": "action",
+     "text": "I did this: the raised bed. What came back to me: You crouch at the raised bed. In the raised bed: the rosemary bush full and well-grown, cut back and filling out again; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. A ladybird climbs a rosemary stem and opens its wings to try the air. I had been thinking: The soil darkens where the bird fell, proving the cycle feeds itself. The seedlings stretch unimpeded, unthirsty for my hand. The cycle continues. Yet the wind still strips my resolve. I stand here, watching the green rise from the dark earth, waiting for the exact confirmation: a single new leaf unfurling on a plant I did not water, a silent testament that the pruning was not a loss but a transfer of weight to the roots.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "389b3649-1fc6-466e-b4e6-1b330d670dfa",
+     "origin": "action",
+     "text": "I did this: weed the dead lettuce stems from the raised bed immediately. What came back to me: You go over the bed, but it is clean; nothing to pull. I had been thinking: The sodden soil holds the lettuce's decay. My hesitation was not protection but negligence; the rot has already won. I must cut the dead stems now, not later.",
+     "sim": 0.693
+    },
+    {
+     "fragment_id": "57610172-3908-4b2c-bf53-fdc351e50274",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) I crouch before the raised bed where a rosemary bush blooms with pale blue flowers and thyme grows thick and green after being cut back. Dead brown stalks of lettuce and nasturtiums lie among parsley that is full and well-grown, while broad beans stand tall at thirty-five centimeters in leaf. Two tiny seed-leaves push up from the soil for poppies, strawberry plants hang with white blossoms, and silverbeet, calendula, and chives are just emerging as two-leafed shoots.",
+     "sim": 0.684
+    },
+    {
+     "fragment_id": "33caf7ac-6a30-4b15-986e-5e5897d50de7",
+     "origin": "action",
+     "text": "Sowed lettuce in the bed — first Aug 09.",
+     "sim": 0.66
+    }
+   ]
+  },
+  "against": {
+   "text": "The sodden soil and standing water suggest the lettuce decay is due to overwatering, not neglect.",
+   "cites": [
+    4
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "57610172-3908-4b2c-bf53-fdc351e50274",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch before the raised bed where a rosemary bush blooms with pale blue flowers and thyme grows thick and green after being cut back. Dead brown stalks of lettuce and nasturtiums lie among parsley that is full and well-grown, while broad beans stand tall at thirty-five centimeters in leaf. Two tiny seed-leaves push up from the soil for poppies, strawberry plants hang with white blossoms, and silverbeet, calendula, and chives are just emerging as two-leafed shoots."
+   },
+   {
+    "fragment_id": "216e3000-fa6b-4e3a-a4a5-34a37fa1c1d8",
+    "origin": "journal",
+    "age": "earlier today",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed sits in sodden soil with water standing in my footprints. A full rosemary bush and mint flashing silver stand beside thyme in flower, while dead lettuces and nasturtiums show bare, broken stems. Parsley and chives are flowering or seeding, but two strawberry plants, broad beans, and two seed-leaf parsley plants remain, with one leaf pecked through on each. A blackbird has bitten more than one seedling, and the whole bed shivers and rights itself. Scattered among the plants are a ball of garden twine, a bow-saw, a cracked terracotta pot, a dented tin, a galvanised watering can, a hand trowel, long-handled grass shears, a plastic bucket, a roll of bird netting, a sound oak-hooped bucket, a spring-jawed possum trap, a three-tined hand fork, and a wheelbarrow."
+   },
+   {
+    "fragment_id": "aac415e5-3037-44d9-a03e-dc5a40a7edc0",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward a raised bed where rosemary blooms in white and thyme fills its space with green leaves. Dead lettuces stand as brown stalks beside nasturtiums that have also turned brown, while mint and parsley grow tall among them. Two poppy seed-leaves rise near strawberry plants whose leaves are holed by insects, and broad bean shoots reach thirty-five centimeters high. New silverbeet and calendula seed-leaves appear next to the returning chives."
+   },
+   {
+    "fragment_id": "08ae4eed-a34f-41e8-8ca2-916fdb171fb0",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed holds rosemary heads drying and tossing over to show pale undersides, thyme and mint full and green after being cut back, parsley and chives in flower, and strawberry plants with holed leaves and dried seed heads. Broad beans have gone to seed with thin sets and ragged foliage while water stands deep in the footprints of the sodden soil. Beyond the lawn falling away toward the fence, the sea lies dark under a sky where wind soughs through harakeke grass."
+   },
+   {
+    "fragment_id": "dc5be6d5-301d-473e-9d98-022006be6688",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch beside the raised bed where rosemary blooms in blue clusters above thyme and mint that are cutting back to fill out again. Brown, dead stalks stand among lettuces while parsley and chives grow full and well-formed nearby. Two seed-leaves push up from poppy, strawberry leaves with holes and ragged edges bloom, and broad beans reach thirty-five centimeters in leaf."
+   },
+   {
+    "fragment_id": "442e5459-0e34-4713-8baf-d7e0ec4f7e9a",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch before the raised bed where a rosemary bush blooms with small blue flowers and thyme grows densely in green mounds. Nearby, mint plants have been cut back and are filling out again while broad beans reach up to thirty-five centimeters on their vines. Dead lettuces stand as brown stalks among healthy parsley and chives that are fully grown. Two tiny poppy seed-leaves push up from the soil next to strawberry plants whose leaves are holed and ragged. A tui bird hovers nearby, its wings chiming softly before it flies away."
+   },
+   {
+    "fragment_id": "89e3e129-bb6b-4a40-a845-584cf1cc8e4d",
+    "origin": "nature",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My nature study] A raised bed containing a rosemary bush with visible flowers, a thyme plant that is dense and fully grown, mint stems that have been cut back and are expanding, parsley shoots emerging, chive shoots emerging, strawberry plants emerging, and broad bean leaves reaching approximately 35 cm. The ground surface has standing water filling the indentations left by footprints. A layer of chickweed covers parts of the soil. A ladybird is positioned on a rosemary stem with its wings extended flat against the air."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 5,
+   "outcome": "found",
+   "secs": 12.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 97,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797654342.5,
+ "tries": 0
+}

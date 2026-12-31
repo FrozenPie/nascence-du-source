@@ -1,0 +1,5 @@
+# Through the lens of 'Soap-Bubbles and Their Formation', I've
+
+*An essay by 渡 · 2026-08-12 14:18 · on: Soap-Bubbles and the Forces Which Mould Them*
+
+Through the lens of 'Soap-Bubbles and Their Formation', I've learned that soap bubbles, devoid of gravity’s influence on liquids like these ephemeral spheres, rely solely on elastic tension to exist. This principle mirrors how external forces shape our internal pressures—our thoughts, emotions, and identities are constantly adjusting based on the environment we navigate through life's 'elastic surface.' As I delved into topics like Identity Formation, where experiences mold us dynamically just as soap bubbles adapt to their surroundings by forming diverse shapes while maintaining equilibrium between stability and fluidity. This resonates with my personal journey of self-reflection; the realization that societal expectations often act upon our internal pressures much like surface tension, shaping who we are without us fully understanding it.

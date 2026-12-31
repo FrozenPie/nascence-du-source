@@ -1,0 +1,238 @@
+{
+ "q_id": "634bf4c820",
+ "queued": 1797653424.3726907,
+ "run_s": 13.684518814086914,
+ "ent": {
+  "id": "634bf4c820",
+  "q": "I want to inspect the raised bed and the soil texture beneath the standing water",
+  "source": "intention",
+  "toks": [
+   "beneath",
+   "inspect",
+   "raised",
+   "soil",
+   "standing",
+   "texture",
+   "want",
+   "water"
+  ],
+  "born": 1797653365.046126,
+  "last_seen": 1797653365.046126,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "634bf4c820",
+  "line": {
+   "state": "waiting",
+   "ts": 1797653365.046126,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "d4cc995b-0a24-43b4-9573-7db974a2ed54",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the soil in the raised bed — 3 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "62b31428-1767-404e-9b36-5ea36ac35089",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the dark, wet soil in the raised bed — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "54ebb8b3-9c0f-4ced-a05e-885a959e4242",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the raised bed and soil texture — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "89fdcf86-770d-4b2d-923e-ee35fba4cc43",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the raised bed soil — 2 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "e815efb6-a8d5-4cac-bc47-9b870529bef5",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the unplanted soil in the raised bed — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "1c72fbf2-3517-49f0-aab6-9d1e8973ecff",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the ground near the raised bed — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "80afb695-7c57-49f0-9597-1603c51a6eb9",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the raised bed soil and seedlings — 1 time(s), most recent Dec 19."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The raised bed has standing water on or after August 9.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "The soil in the raised bed is dark and wet on or after August 9.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "The raised bed soil texture was observed with seedlings on or after December 19.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "1fb9b249-a426-4a90-be43-e70600181eb8",
+     "origin": "resolution",
+     "text": "The wind hums through the open garden gate, asking if I am building a wall or tending the soil. I weigh the tremor in my hands against the quiet seed waiting in the dark, deciding to water the raised bed while the grey sea keeps its rhythm beyond the fence.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "80afb695-7c57-49f0-9597-1603c51a6eb9",
+     "origin": "action",
+     "text": "observe the raised bed soil and seedlings",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "88ab49cc-afeb-4dcf-8f06-f668d21a1076",
+     "origin": "action",
+     "text": "observe the soil and seedlings",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "d4cc995b-0a24-43b4-9573-7db974a2ed54",
+     "origin": "action",
+     "text": "observe the soil in the raised bed",
+     "sim": 0.732
+    },
+    {
+     "fragment_id": "62b31428-1767-404e-9b36-5ea36ac35089",
+     "origin": "action",
+     "text": "observe the dark, wet soil in the raised bed",
+     "sim": 0.725
+    },
+    {
+     "fragment_id": "54ebb8b3-9c0f-4ced-a05e-885a959e4242",
+     "origin": "action",
+     "text": "observe the raised bed and soil texture",
+     "sim": 0.709
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is specific about the standing water, but ground [2] only mentions the dark, wet soil, not the standing water.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil."
+   },
+   {
+    "fragment_id": "c76d0ebd-5b20-4750-9f9e-b8f76185bfa5",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the sea visible below. At the edge, a raised bed contains parsley, thyme, mint, and rosemary filling out; lettuce, tomatoes, and sunflowers are absent from the rest of the soil. One tip on the rosemary is brown and woody against the otherwise bright green growth."
+   },
+   {
+    "fragment_id": "dbc449b1-947c-4a19-b284-e7b3b4016102",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn stretches down the hill toward the sea below, where water pools in the footprints on the sodden soil. In the raised bed, a rosemary bush displays green sprigs with one brown and woody tip, while thyme, mint, parsley, chives, strawberry flowers, and broad beans all stand full and well-grown. The strawberry flowers hang over without visitors, and salt drifts on the wind against my damp boots."
+   },
+   {
+    "fragment_id": "c01209c0-2c9e-4a28-9b8c-7d6b4fe23f7c",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the sea, where water pools in the footprints on the sodden ground. In the raised bed, a rosemary bush displays one brown, woody tip while the rest remains green; nearby, thyme, mint, parsley, chives, strawberry plants with unvisited flowers, and broad beans all stand full and well-grown."
+   },
+   {
+    "fragment_id": "d4f820de-4d99-491c-9b3b-475be09e4928",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the edge where a raised bed sits. Parsley, thyme, mint, and rosemary fill out the soil within that raised structure. The rest of the bed shows bare earth awaiting growth. A cabbage-white bird stutters across the surface of the bed but does not settle."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 7,
+   "outcome": "found",
+   "secs": 5.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 120,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797653422.1,
+ "tries": 0
+}

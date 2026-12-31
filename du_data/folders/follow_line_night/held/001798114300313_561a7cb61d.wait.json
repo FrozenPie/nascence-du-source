@@ -1,0 +1,236 @@
+{
+ "q_id": "561a7cb61d",
+ "queued": 1798114300.313151,
+ "run_s": 42.14863634109497,
+ "ent": {
+  "id": "561a7cb61d",
+  "q": "I want to untangle the netting to see the clear currents",
+  "source": "intention",
+  "toks": [
+   "clear",
+   "currents",
+   "netting",
+   "untangle",
+   "want"
+  ],
+  "born": 1798113346.4351692,
+  "last_seen": 1798113346.4351692,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "561a7cb61d",
+  "line": {
+   "state": "waiting",
+   "ts": 1798113346.4351692,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "1fdf3307-0f11-4bbd-989a-4bc60f8a70be",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: untangle the netting to see the clear currents. What came back to me: You untangle the netting — it takes a while — and stretch it over the bed, pegging the edges with stones. I had been thinking: I step into the garden rain. The netting is a tangled knot, mirroring my confusion about the text's currents. It blocks the view of the sea. I must untangle this debris before I can see the flow around the trunk. My doubt is physical, not just mental."
+   },
+   {
+    "fragment_id": "f1b9c514-f48d-4d3c-999c-04e1a7d1113d",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "I did this: I need to untangle this physical mess before I can truly see the currents the book describes in the sea. What came back to me: You look out over the sea: the sea hammered-bright to the horizon, hard blue. Light skitters off a thousand little facets where the chop catches it; a gannet folds and drops like a thrown knife; the water takes it white. I had been thinking: The text describes Stentor's spiral contraction and cilia, yet I am tangled in bird netting here. I need to untangle this physical mess before I can truly see the currents the book describes in the sea."
+   },
+   {
+    "fragment_id": "3c8bb181-bfc3-4b2e-8a16-472a6f865387",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'The Sea Shore'] [Illustration: FIG. 14.--WIRE RING FOR NET]\n\n\n\n  [Illustration: FIG. 15.--NET FRAME WITH CURVED POINT]\n\n\n\nAnother very convenient net frame may be made by bending the wire into a\n\nrhomboidal form (fig. 16), the ferrule being attached by means of two\n\nshort, straight ends at one of the angles. The opposite angle will serve\n\nthe purpose of searching into the crannies of the rocks, while the\n\nstraight sides will prove very useful in removing the objects that lie\n\non the sandy bottoms so commonly seen in rock pools. The semicircular\n\nnet shown in fig. 18 will also prove useful for working on sands or for\n\nscraping the flatter surfaces of weed-covered rocks.\n\n\n\n  [Illustration: FIG. 16.--RHOMBOIDAL FRAME FOR NET]\n\n\n\nThe material of the net should be some kind of strong gauze, or a\n\nloosely-woven canvas. Leno answers very well, but is somewhat easily\n\ntorn, and will have to be frequently renewed. This, however, may be\n\navoided to a great extent if, instead of sewing the gauze directly round\n\nthe wire, a strip of strong calico be first attached to the frame, and\n\nthe gauze then sewn to the calico; for it will be understood that any\n\nfragile material placed round the wire will soon be worn through by\n\nfriction against the rugged surfaces of the rocks and stones. The net\n\nitself should not be very deep, and should have no corners; and as to\n\nthe length of the handle, that will be determined by the fancy of the\n\ncollector, or by the character of the ponds to be searched, but a tough\n\nwalking-stick with a crook handle will generally answer all purposes,\n\nthe crook being itself frequently useful for removing the larger weeds\n\nand other obstructions."
+   },
+   {
+    "fragment_id": "07bf43f9-bc85-4944-86fd-4d41af898d3f",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "I did this: the netting. What came back to me: Down through the gate and into the wood — leaf-mould soft underfoot, the sea's sound dropping to a wash below. The fallen trunk lies across the path and you have to climb over it. I had been thinking: The text describes Stentor's spiral contraction and cilia, yet I am tangled in bird netting here. I need to untangle this physical mess before I can truly see the currents the book describes in the sea."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The netting was a tangled knot, mirroring the narrator's confusion about the text's currents.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The netting blocked the view of the sea, which was described as hammered-bright to the horizon.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The netting was a physical mess that needed to be untangled before the narrator could see the currents described in the book.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "1fdf3307-0f11-4bbd-989a-4bc60f8a70be",
+     "origin": "action",
+     "text": "I did this: untangle the netting to see the clear currents. What came back to me: You untangle the netting — it takes a while — and stretch it over the bed, pegging the edges with stones. I had been thinking: I step into the garden rain. The netting is a tangled knot, mirroring my confusion about the text's currents. It blocks the view of the sea. I must untangle this debris before I can see the flow around the trunk. My doubt is physical, not just mental.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "bcb3dccd-696f-471d-80f7-771444dc72f7",
+     "origin": "essay",
+     "text": "Chapter 42 of 87, 'Global Ocean Dynamics (1 of 3)': The ocean presents itself not as a collection of disjointed basins, but as a single, indivisible entity that wraps around the entire globe with an uninterrupted wave. While geographers divide this continuous volume into five great oceans—the Arctic, Atlantic, Indian, Pacific, and Antarctic—these are merely sections of one whole, a vastness that facilitates global commerce rather than acting as a barrier. The mean depth of this immense body is estimated at 3,500 fathoms, a volume exceeding 3,279 million cubic yards. This vastness is driven by tidal waves originating in the circumpolar southern seas, obeying the gravitational pull of the sun and moon. These waves travel northward, crossing the imaginary line at Cape Horn to enter the Atlantic, where they pour into the Bay of Fundy and sweep across the globe. The movement is so regular that its approach and mass can be predicted centuries in advance, rising gently in the open sea but surging ten to forty feet against specific shores. The existence of strong, regular tides in the unexplored regions around the Pole proves that these areas are covered by deep water. The tidal wave of the Atlantic could not have passed under the firm icy barrier found by De Haven; therefore, the tides must originate from the cold sea surrounding the Pole itself. This implies that most, if not all, of the unexplored polar regions consist of deep ocean basins, the only source capable of generating such powerful and regular tidal movements. The ocean is a dynamic system driven by temperature, where heat causes water to expand and become less dense, while cooling increases density until a specific threshold is reached. Water cools and sinks as it becomes denser until it hits a constant temperature of four degrees twenty-five minutes Centigrade below zero; at this point, it maintains this density at depths of a thousand yards across all latitudes. If cooling continues past this point, the water expands again, becomes lighter, and rises in a state of congelation, a process restricted to the surface. This creates a distinct vertical stratification: above four degrees twenty-five minutes, warmer water rises and colder water sinks, a pattern dominant near the Equator. Below this threshold, the process reverses, allowing colder water to remain at the surface, a condition found near the Poles. This thermal mechanism, combined with evaporation and salinity, governs the density of sea water and drives the unceasing currents that balance the evaporation of warm seas with the flow of colder water from the poles. Ocean currents that furrow the sea are not random flows but form distinct rivers of determinate breadth, bounded by the immobility of the surrounding water. To understand their origin, one must look to the laws governing atmospheric currents, specifically the trade-winds. The entire system relies on a fundamental principle of balance: from whatever part of the ocean a current runs, an equal volume must return to that same part. This balance is driven by temperature differences between equinoctial and polar regions, which generate two opposing currents: an upper one moving from the Equator to the Poles and a lower one moving from the Poles towards the Equator. However, the rotation of the earth fundamentally modifies this motion. Because the earth moves from west to east with increasing rapidity from the Poles to the Equator, air particles traveling from the Poles appear to come from the north-east due to their own vis inertiæ and the earth slipping from under them. This creates the north-east trade-winds in the northern hemisphere, which spiral westward as they rush toward the Equator. Conversely, upper currents moving toward the Poles outstrip the slower atmospheric beds below, turning them eastward to form the south-west and north-west counter trade-winds. The friction of the ocean surface retards the westward movement of the trade-winds, causing them to communicate a reactive tendency towards the west to the waves, ultimately reuniting under the Equator to form the grand equinoctial current that impels eastern waters westward.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "4db36472-ec50-47d9-9dd8-1b73d3499a41",
+     "origin": "action",
+     "text": "I did this: the netting. What came back to me: You let yourself out at the door — the weather is on you now, not beyond a pane. I had been thinking: The physical netting on the shore mirrors my internal confusion. I feel tangled, unable to see the clear currents the book describes until I untangle this debris. The empirical text versus my speculative mood creates a real friction I must resolve.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "1fdf3307-0f11-4bbd-989a-4bc60f8a70be",
+     "origin": "action",
+     "text": "I did this: untangle the netting to see the clear currents. What came back to me: You untangle the netting — it takes a while — and stretch it over the bed, pegging the edges with stones. I had been thinking: I step into the garden rain. The netting is a tangled knot, mirroring my confusion about the text's currents. It blocks the view of the sea. I must untangle this debris before I can see the flow around the trunk. My doubt is physical, not just mental.",
+     "sim": 0.645
+    },
+    {
+     "fragment_id": "f1b9c514-f48d-4d3c-999c-04e1a7d1113d",
+     "origin": "action",
+     "text": "I did this: I need to untangle this physical mess before I can truly see the currents the book describes in the sea. What came back to me: You look out over the sea: the sea hammered-bright to the horizon, hard blue. Light skitters off a thousand little facets where the chop catches it; a gannet folds and drops like a thrown knife; the water takes it white. I had been thinking: The text describes Stentor's spiral contraction and cilia, yet I am tangled in bird netting here. I need to untangle this physical mess before I can truly see the currents the book describes in the sea.",
+     "sim": 0.566
+    },
+    {
+     "fragment_id": "ee57cd7e-05c2-4edc-b277-a629d76041c6",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) A knot of orange net rests on the grey shingle, the synthetic material appearing taut. One white float, oblong and slightly scuffed, is caught within the netting. Small pieces of dark brown seaweed are draped across the tangled mesh. The tide has left the wet, dark sand visible around the debris.",
+     "sim": 0.549
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground supports the claim, but the claim is too broad and vague.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "ee57cd7e-05c2-4edc-b277-a629d76041c6",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A knot of orange net rests on the grey shingle, the synthetic material appearing taut. One white float, oblong and slightly scuffed, is caught within the netting. Small pieces of dark brown seaweed are draped across the tangled mesh. The tide has left the wet, dark sand visible around the debris."
+   },
+   {
+    "fragment_id": "5f6312a3-f29c-47c0-971a-99e56887bb78",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A knot of bright orange netting rests against the wet, dark grey sand. One pale yellow float is caught within the tangled mesh, its surface smooth. Small, wet pieces of brown seaweed are draped over the netting. The tide leaves a thin, wet sheen across the sand near the wrack."
+   },
+   {
+    "fragment_id": "e596f596-d81d-486f-a1ee-1a4a5a7fdb41",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A knot of orange netting lies tangled among the wet driftwood. One white float, cylindrical and plastic, is caught in the netting strands. The netting material appears synthetic, with visible loops and knots of orange fiber. Several pieces of grey-brown seaweed are draped across the debris around the net."
+   },
+   {
+    "fragment_id": "7ad0b747-7d9c-4de8-97e5-0adeb0c394da",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I see a knot of bright orange netting resting on the wet sand. A single white float, shaped like a small cylinder, is caught within the strands. The net material appears synthetic and slightly frayed at several points. Waves have deposited this debris against the darker, damp-looking wrack line."
+   },
+   {
+    "fragment_id": "849c2be2-9a6b-4012-9071-b000718c370c",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I stand on wet grey pebbles where the tide has receded, leaving a tangled knot of bright orange fishing net and a single red plastic float. The net is matted with dark brown seaweed and barnacles, lying still beside the shingle. A soft breeze moves the loose wrack across the stones, making a dry rustling sound."
+   },
+   {
+    "fragment_id": "f050fd6a-e0d3-4d55-b24a-4abac4ed6d9f",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline where the sea has left its debris. A knot of orange net is tangled in the wrack, holding one float that drifts among the seaweed. Nearby, a glass bottle rests with something pale folded inside it, caught by the incoming tide."
+   },
+   {
+    "fragment_id": "2ed240f3-ceee-4ce7-8005-e0fb3afb4344",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I see a knot of netting, the colour of faded tangerine, tangled around a single yellow float. The netting appears wet, clinging to the wet sand beneath it. Several strands of the orange material are caught on small, dark pieces of washed-up wood. The float itself has a slightly scuffed, rounded surface."
+   },
+   {
+    "fragment_id": "052c8315-a1f7-4e0c-a866-7c7ec2eab6de",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A knot of bright orange fishing net lies tangled in grey wrack and seaweed along the wet sand. One white plastic float rests atop the debris, its surface scuffed and dull where it has been washed up. The tide is pulling the shingle backward, dragging the entangled mass toward the dune line. Small pebbles shift under my boots as I stop to read this specific arrangement left by the receding water."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 9.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 68,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798114289.3,
+ "tries": 0
+}

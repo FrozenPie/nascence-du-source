@@ -1,0 +1,248 @@
+{
+ "q_id": "b3095b8867",
+ "queued": 1798656452.2193906,
+ "run_s": 26.966577768325806,
+ "ent": {
+  "id": "b3095b8867",
+  "q": "I want to observe the oystercatcher again to see if its motion changes the vibration of the water",
+  "source": "intention",
+  "toks": [
+   "again",
+   "changes",
+   "motion",
+   "observe",
+   "oystercatcher",
+   "vibration",
+   "want",
+   "water"
+  ],
+  "born": 1798653717.0947955,
+  "last_seen": 1798653717.0947955,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "b3095b8867",
+  "line": {
+   "state": "waiting",
+   "ts": 1798653717.0947955,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tide — 1 time(s), most recent Sep 22."
+   },
+   {
+    "fragment_id": "dc87f030-819f-4048-ac80-844b74ace7e5",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the shore — 2 time(s), most recent Nov 25."
+   },
+   {
+    "fragment_id": "d6b29d24-15fa-4c34-8710-7ba286a0bfa1",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tideline — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "d94f052f-b815-44fa-b981-64f5104bcd98",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe oystercatchers on the tideline — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "869b5e4e-fe9d-4905-b26a-2704466d12e1",
+    "origin": "action",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher and the waves — 2 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "f9144ee6-01ea-49f2-b7be-c063eaca08cf",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher piping at the tide-edg — 1 time(s), most recent Nov 18."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The oystercatcher's movement on the tide will be recorded by a hydrophone.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The oystercatcher's piping at the tide-edge will be noted by a nearby observer.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The oystercatcher's motion on the shore will be observed by a camera.",
+    "slot": "where",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "7dbf2b90-0f4a-43ae-b81c-306c97049b84",
+     "origin": "resolution",
+     "text": "The crab's vibrating antennae are a sensory calibration for pressure changes, not a speedometer. This distinction clarifies my earlier confusion about active resistance versus passive suspension in the water.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5ab025c8-2c39-47bc-a3c8-f2ce23d5c73f",
+     "origin": "action",
+     "text": "I did this: the oystercatcher and prawn. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The oystercatcher cuts the dark mood, its hunger imposing a shape on the vibration. I watch how its strike redirects the wind against the skin, testing the prawn's tension in the actual surf.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "9abe667e-3230-42c0-8ab1-16b084699f05",
+     "origin": "action",
+     "text": "I did this: the oystercatcher hunting and the jellyfish in the water. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The oystercatcher's aggressive stalking contrasts sharply with the Medusae's passive light-reception; the bird acts to secure food while the jellyfish senses without intent. Yet my mind circles this same comparison, seeking a new angle on how these different survival strategies coexist in the same grey, swaying tide.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:water",
+     "name": "water",
+     "statement": "I can water",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+     "origin": "action",
+     "text": "observe the oystercatcher on the tide",
+     "sim": 0.69
+    },
+    {
+     "fragment_id": "dc87f030-819f-4048-ac80-844b74ace7e5",
+     "origin": "action",
+     "text": "observe the oystercatcher on the shore",
+     "sim": 0.68
+    },
+    {
+     "fragment_id": "2bdcf4b4-afa9-4681-88e4-34b0c88e0bff",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) Ahead, an oystercatcher stands on stilt-red legs at the edge where sand meets water. It raises its head and emits a sharp, repeated 'piping' sound. Its feathers are mottled brown and white, catching the low light. The tide has left wet, dark patches of seaweed clinging to the damp sand near its feet.",
+     "sim": 0.68
+    }
+   ]
+  },
+  "against": {
+   "text": "You have not observed the oystercatcher in the water, only on the shore and at the tideline, so you cannot yet know if its motion changes the vibration of the water.",
+   "cites": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "2bdcf4b4-afa9-4681-88e4-34b0c88e0bff",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) Ahead, an oystercatcher stands on stilt-red legs at the edge where sand meets water. It raises its head and emits a sharp, repeated 'piping' sound. Its feathers are mottled brown and white, catching the low light. The tide has left wet, dark patches of seaweed clinging to the damp sand near its feet."
+   },
+   {
+    "fragment_id": "b7f4e32a-68fd-4ab9-8d3e-01a167a87174",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) Ahead, an oystercatcher stands on legs that are bright stilt-red. It emits a distinct, sharp piping sound. The bird probes the wet sand near the receding water line. Small patches of dark brown seaweed cling to the damp grit."
+   },
+   {
+    "fragment_id": "8bfdb120-3687-428f-8887-693f67528f1b",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The oystercatcher stands on two bright red legs, its black-and-white feathers stark against the wet grey stones. It opens its orange beak to emit a sharp piping sound while pecking at the shingle where the tide has receded. Foam clings to the rocks around its feet as it tilts its head forward to inspect the sand."
+   },
+   {
+    "fragment_id": "ee6dc3e1-ce2c-471b-afc4-7ff98150b153",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) An oystercatcher stands on bright red legs at the wet edge of the stones. It emits a sharp, repeated piping sound while it moves its beak near the damp shingle. The tide has left scattered pieces of dark, wet driftwood along the ground. I am standing on small, grey and brown pebbles under my boots."
+   },
+   {
+    "fragment_id": "49726e25-717b-4c2a-87e2-55317932cd53",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) An oystercatcher stands on stilt-red legs near the tide-edge, its head bent low over wet sand. It emits a distinct, sharp piping sound into the air. Several small, dark brown mussels cling to the damp rocks immediately adjacent to where it stands."
+   },
+   {
+    "fragment_id": "519973df-21d5-4746-9fcf-bb47a74920e2",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The sea has pulled back to reveal a flat expanse of wet sand and scattered pebbles. Ahead, an oystercatcher stands on long red legs, its black-and-white feathers stark against the grey mud. The bird opens its beak to pipe a sharp sound while it probes the stones with its bill."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 6,
+   "outcome": "found",
+   "secs": 9.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 165,
+   "cites": 4
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798656446.7,
+ "tries": 0
+}

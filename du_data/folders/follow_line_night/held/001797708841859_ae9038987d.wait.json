@@ -1,0 +1,242 @@
+{
+ "q_id": "ae9038987d",
+ "queued": 1797708841.8597827,
+ "run_s": 17.286667346954346,
+ "ent": {
+  "id": "ae9038987d",
+  "q": "I want to watch the rain wash the dust from the leaves and listen to the tui’s song without trying to calculate its frequency",
+  "source": "intention",
+  "toks": [
+   "calculate",
+   "dust",
+   "frequency",
+   "from",
+   "leaves",
+   "listen",
+   "rain",
+   "song",
+   "trying",
+   "want",
+   "wash",
+   "watch",
+   "without"
+  ],
+  "born": 1797708750.9082704,
+  "last_seen": 1797708750.9082704,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "ae9038987d",
+  "line": {
+   "state": "waiting",
+   "ts": 1797708750.9082704,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "4c289b17-426c-430c-b6ac-10d566533cc9",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain hitting the leaves — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "95c3a515-d53d-4a8b-91bc-f0dc7a9f858d",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "authored Rhythmic Precipitation: The Symphony of Rain — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "4808007e-99f5-43de-980b-9cf3bb373f7b",
+    "origin": "action",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "observe the rain's rhythm — 1 time(s), most recent Dec 06."
+   },
+   {
+    "fragment_id": "8f7d2990-c4fd-4ed1-8b03-87f6cd427b9c",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain on the leaves — 1 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "d26ca664-97c7-4bb6-9873-6ab2a081649b",
+    "origin": "action",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "observe the wet grass and the bobolink's song — 1 time(s), most recent Nov 20."
+   },
+   {
+    "fragment_id": "545775a1-1615-43be-8785-7c9baa744097",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the falling sound — 1 time(s), most recent Sep 04."
+   },
+   {
+    "fragment_id": "85d4f858-e3ef-40b3-9efa-d315fe252ceb",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rain on the earth — 1 time(s), most recent Jul 04."
+   },
+   {
+    "fragment_id": "d1f50e96-4176-4c58-8b91-9b8319dd517c",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain beyond the window — 2 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "d4f4d3ad-990d-475d-b6fe-01d845a410c4",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the rain on the path — 1 time(s), most recent Aug 25."
+   },
+   {
+    "fragment_id": "a2446214-d553-4402-850f-1fca06011151",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rain hitting the dry earth — 1 time(s), most recent Jul 08."
+   },
+   {
+    "fragment_id": "e47ccf63-a472-4c30-ba09-c786c0b5cb90",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rain outside — 4 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "7ab8ab4e-50c9-4f2a-abe2-28018c8a9f19",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain on the slate — 1 time(s), most recent Aug 14."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "I heard the tui’s song while watching the rain wash the dust from the leaves.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rain hitting the leaves was observed on August 9th.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rhythmic rain was heard on December 6th.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "84923c45-94e8-432c-80d5-c2f9d0dad10a",
+     "origin": "action",
+     "text": "observe the rain and the tui",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "85b1b8e0-b997-4de7-8ac5-2e1c0dcb090a",
+     "origin": "action",
+     "text": "observe the tui and the rain",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d745d861-821a-4c2b-86ea-c1a8f9784652",
+     "origin": "action",
+     "text": "observe the tui and rain",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "4c289b17-426c-430c-b6ac-10d566533cc9",
+     "origin": "action",
+     "text": "observe the rain hitting the leaves",
+     "sim": 0.596
+    },
+    {
+     "fragment_id": "95c3a515-d53d-4a8b-91bc-f0dc7a9f858d",
+     "origin": "action",
+     "text": "authored Rhythmic Precipitation: The Symphony of Rain",
+     "sim": 0.593
+    },
+    {
+     "fragment_id": "4808007e-99f5-43de-980b-9cf3bb373f7b",
+     "origin": "action",
+     "text": "observe the rain's rhythm",
+     "sim": 0.589
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the tui's song can be heard without calculation, but ground [12] only mentions observing the rain on the slate, not the tui's song.",
+   "cites": [
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.5
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 149,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797708838.8,
+ "tries": 0
+}

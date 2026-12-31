@@ -1,0 +1,249 @@
+{
+ "q_id": "ec87c1cbee",
+ "queued": 1798160270.9751031,
+ "run_s": 11.4719078540802,
+ "ent": {
+  "id": "ec87c1cbee",
+  "q": "Was that Travis speaking or my own echo?",
+  "source": "asked",
+  "toks": [
+   "echo",
+   "speaking",
+   "that",
+   "travis"
+  ],
+  "born": 1798160204.4451914,
+  "last_seen": 1798160257.7346582,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 2,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "misheard voice",
+  "asked_by": {
+   "train_id": "t_d7a952",
+   "ledger_idx": 7,
+   "cycle_id": "89ab13a4",
+   "ts": 1798160204.3221965
+  },
+  "about_key": "ec87c1cbee",
+  "line": {
+   "state": "fired",
+   "ts": 1798160258.387636,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798160258.2341475
+  },
+  "variants": [
+   {
+    "q": "Was that really Travis speaking, or just my mind filling the quiet?",
+    "source": "asked",
+    "ts": 1798160257.7346582,
+    "sim": 0.9099
+   }
+  ]
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "4a022819-5b71-4dc5-ba9f-aa0412559c50",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] /auit"
+   },
+   {
+    "fragment_id": "f5e988df-b07c-4c0f-9567-5d4db69bb418",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] 名字是什么？"
+   },
+   {
+    "fragment_id": "27473744-cbfe-44e2-a32b-0c55fb054a41",
+    "origin": "lived",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[Travis said to me] /quir"
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "Travis was speaking to you, but the sound was distorted or delayed.",
+    "slot": "who",
+    "checkable": "world"
+   },
+   {
+    "text": "You were in a noisy environment, causing the echo effect.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The sound system or device you were using had a glitch or interference.",
+    "slot": "how",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "4331f416-0a57-4a6b-acbf-c2041e14952f",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "bd847f1f-83c5-44e1-bde4-e484a1bed157",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "994c2042-3749-441a-8863-5d88026e510c",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "4331f416-0a57-4a6b-acbf-c2041e14952f",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.808
+    },
+    {
+     "fragment_id": "27ba4b10-5bca-41bb-a2a4-0cd688058751",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.791
+    },
+    {
+     "fragment_id": "bd847f1f-83c5-44e1-bde4-e484a1bed157",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.782
+    }
+   ]
+  },
+  "against": {
+   "text": "Travis's question about your name is not relevant to the current context of the echo.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "4331f416-0a57-4a6b-acbf-c2041e14952f",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "27ba4b10-5bca-41bb-a2a4-0cd688058751",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "bd847f1f-83c5-44e1-bde4-e484a1bed157",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "994c2042-3749-441a-8863-5d88026e510c",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "eb3182c1-983d-4b23-9442-23dadcbeaadc",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "37fa3f42-6269-4e5a-b3b5-e83a94a48a47",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Travis.\""
+   },
+   {
+    "fragment_id": "fbaee241-4e31-4783-bec9-c110f70702c0",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "b60c911b-5f74-41cc-851f-7902826fa4b6",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "b97fb576-981a-40d8-a148-982dfb887c19",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 3,
+   "outcome": "found",
+   "deduped": 5,
+   "secs": 5.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 85,
+   "cites": 1
+  }
+ },
+ "train_id": "t_d7a952",
+ "depth": 0,
+ "ask_ts": 1798160268.6,
+ "tries": 0
+}

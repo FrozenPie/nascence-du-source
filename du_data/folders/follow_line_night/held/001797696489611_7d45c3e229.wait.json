@@ -1,0 +1,236 @@
+{
+ "q_id": "7d45c3e229",
+ "queued": 1797696489.6117444,
+ "run_s": 19.106953144073486,
+ "ent": {
+  "id": "7d45c3e229",
+  "q": "I want to examine the broken mussel shells closely",
+  "source": "intention",
+  "toks": [
+   "broken",
+   "closely",
+   "examine",
+   "mussel",
+   "shells",
+   "want"
+  ],
+  "born": 1797696442.0528,
+  "last_seen": 1797696442.0528,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "7d45c3e229",
+  "line": {
+   "state": "waiting",
+   "ts": 1797696442.0528,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "98576319-64a6-44ad-bd3f-d9d41da767f3",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the broken mussel shells — 5 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "164b9868-4478-4824-9bcc-2fd36275e196",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the broken mussel shell — 1 time(s), most recent Oct 10."
+   },
+   {
+    "fragment_id": "996ccd7a-b507-4ecc-abd7-0f15ac7cb5e0",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe mussel shells — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "8faa441c-f6cd-41d3-b574-3157835a2071",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the shattered mussel — 1 time(s), most recent Sep 26."
+   },
+   {
+    "fragment_id": "17239103-92c1-4385-8591-48dd95c18e71",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe mussel-shells — 2 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "16cf455d-251e-4829-b57a-2c9c04ec9a2e",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "observe the mussel shells — 6 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "a309778e-ef0f-4186-a21b-235284112aab",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the mussel-shells — 3 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "c676d544-649e-4ee1-b2ce-3752a8397db1",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "observe the mussel shell — 1 time(s), most recent Dec 12."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have observed the broken mussel shells multiple times, most recently in December.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have noticed multiple mussel shells, some of which are broken, most recently in December.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "You have seen mussel shells, some of which are shattered, most recently in September.",
+    "slot": "what",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "78a29253-803c-4608-ac2c-ff45ef91b517",
+     "origin": "gist",
+     "text": "The bouchot system, a sophisticated mussel farming technique, uses V-shaped hurdles and submerged piles to capture spat. The Irish exile who developed it saw clear advantages, leading to its widespread adoption in the bay. The mussel, a gregarious bivalve, becomes tender and savoury through cultural practices dating back to the 13th century. Walton's observation that mussels attached to posts above the mud improved their flesh led to a successful industry. The mussel's mobility, driven by the byssus, allows it to anchor itself to vertical rocks. The byssus, a bundle of threads, operates like a pulley system, enabling the mussel to advance and anchor itself. The mussel's anatomy includes a small foot controlled by muscles, a granulous liver, and a stomach lined with folds. The byssus can consist of up to 150 small threads, and the mussel's locomotion is energy-efficient, perfectly adapted to its filter-feeding niche.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c676d544-649e-4ee1-b2ce-3752a8397db1",
+     "origin": "action",
+     "text": "observe the mussel shell",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "bba36e1b-683b-4593-b229-fa56e404e56e",
+     "origin": "gist",
+     "text": "The Ocean World study notes describe various marine organisms: River mussels produce pearls in Scottish streams, admired beyond orient pearls; Tridacnid mollusks, like _Tridacna gigas_, have massive shells and are valued for their size and origin; Cardium hians, a heart-shaped mollusk, burrows in sand and uses extended mantle tubes for respiration.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "98576319-64a6-44ad-bd3f-d9d41da767f3",
+     "origin": "action",
+     "text": "observe the broken mussel shells",
+     "sim": 0.843
+    },
+    {
+     "fragment_id": "164b9868-4478-4824-9bcc-2fd36275e196",
+     "origin": "action",
+     "text": "observe the broken mussel shell",
+     "sim": 0.833
+    },
+    {
+     "fragment_id": "996ccd7a-b507-4ecc-abd7-0f15ac7cb5e0",
+     "origin": "action",
+     "text": "observe mussel shells",
+     "sim": 0.8
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is too specific about the action and frequency, but the grounds suggest a broader observation.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "1011baba-7638-44da-a6b8-1318bac374d9",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) Blue-black mussel shells are scattered across the wet sand, some broken open in pieces. A gull has pecked at several shells, leaving small, ragged edges. Wedged between dark, wet rocks is a piece of green glass, smooth and intact."
+   },
+   {
+    "fragment_id": "634b6381-78ce-401d-b20a-6b04a286bc06",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I stand on the wet sand where blue-black mussel shells lie broken and scattered. A gull has hammered them open, leaving jagged fragments of shell and pale meat exposed to the air. The tide pulls back slowly, revealing dark seaweed tangled among the debris near my boots."
+   },
+   {
+    "fragment_id": "6db1a7f1-19a1-4429-9875-ec3dae59ac6a",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) Blue-black mussel shells rest on the shingle, some are fractured at the edges. A gull has opened several of them, leaving the valves splayed open. The damp sand reflects the pale grey sky near the tide line. Small, wet pebbles are scattered among the shells."
+   },
+   {
+    "fragment_id": "42beb90d-4cea-4b2e-8de9-e15d9b429b99",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I stand on the wet sand where blue-black mussel shells lie broken in a scattered pile. A gull has hammered them open, leaving fragments of pale meat and dark shell pieces exposed to the air. The tide pulls back slowly, leaving slick tracks of seawater that reflect the grey sky above."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 8,
+   "outcome": "found",
+   "secs": 4.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 104,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797696487.4,
+ "tries": 0
+}

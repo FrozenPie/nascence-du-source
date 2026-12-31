@@ -1,0 +1,234 @@
+{
+ "q_id": "835120f730",
+ "queued": 1797777367.2037954,
+ "run_s": 13.728567123413086,
+ "ent": {
+  "id": "835120f730",
+  "q": "I want to test the fork in the soil right now",
+  "source": "intention",
+  "toks": [
+   "fork",
+   "right",
+   "soil",
+   "test",
+   "want"
+  ],
+  "born": 1797777293.840094,
+  "last_seen": 1797777293.840094,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "835120f730",
+  "line": {
+   "state": "waiting",
+   "ts": 1797777293.840094,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "98437af5-1881-40d6-8d12-5f3d62b52d63",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the fork in the mud — 1 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "ee83b3fb-fd80-4452-bb7a-f38d2c4fabf4",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: dig a small test hole right now to check the soil's composition. What came back to me: The bed is waterlogged; digging now would only make a puddled mess of it. Let it drain. I had been thinking: The red worms in the sodden soil suggest the decay is already advanced, consuming the structural integrity before we see the spongy resistance vanish. I want to dig a small test hole right now to check the soil's composition and confirm if the fungal nourishment is what holds the worms fat."
+   },
+   {
+    "fragment_id": "b1ed624c-57bc-4103-8996-589487cecb6d",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the salt-damp soil — 1 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "89e20103-ce74-464c-a50a-e9fde5422c5d",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the soil texture — 1 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "e2fd727f-ae19-4275-b4fd-37e52ea8e751",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the damp soil — 6 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "82f48d99-ff18-408f-b547-396c7e7f37c2",
+    "origin": "action",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "observe the soil's vibration — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "fc3ddcb2-b0bd-462a-839f-0ac043f21131",
+    "origin": "action",
+    "age": "9 days ago",
+    "strength": "",
+    "text": "observe the vibrating soil near my knee — 1 time(s), most recent Dec 11."
+   },
+   {
+    "fragment_id": "7ab6c663-460a-4ca4-b260-fdf7b2fa6d02",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the thyme and damp soil — 1 time(s), most recent Sep 13."
+   },
+   {
+    "fragment_id": "b370e35d-3d06-4ed2-a9bc-462e100d29dc",
+    "origin": "action",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "search_works soil chemistry data — 1 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "c3d4273a-9fe2-4a39-a3d0-5d49627ea488",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the fork in the mud. What came back to me: You look at a three-tined hand fork, one tine bent — bent on a stone long ago. I had been thinking: The mud presses; the earth is heavy. I cannot find the 'Irish cook's' eccentricity in the garden, but I see how the fork turns rigid mud into a porous extension. The specific quality I need is not in a book, but in the way I hold the tool itself."
+   },
+   {
+    "fragment_id": "c82f915e-d075-4c4b-ba59-898a1ac93867",
+    "origin": "action",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "observe my hands in the wet soil — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "88ab49cc-afeb-4dcf-8f06-f668d21a1076",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the soil and seedlings — 3 time(s), most recent Dec 19."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The fork in the soil is currently waterlogged, making it unsuitable for testing.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The soil's composition has been observed multiple times, including recently on December 20 and 19.",
+    "slot": "where",
+    "checkable": "memory"
+   },
+   {
+    "text": "The soil's vibration has been noted, particularly near your knee on December 11.",
+    "slot": "where",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "98437af5-1881-40d6-8d12-5f3d62b52d63",
+     "origin": "action",
+     "text": "observe the fork in the mud",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "89e20103-ce74-464c-a50a-e9fde5422c5d",
+     "origin": "action",
+     "text": "observe the soil texture",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f29e601a-5e75-432f-96eb-69ecaf26756e",
+     "origin": "resolution",
+     "text": "The soil yields under my blade, shifting from heavy static weight to a fluid slip. This give proves the decay is a moving current feeding the roots, not a collapsing stone. I stop bracing; the garden breathes. I will strike now.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "98437af5-1881-40d6-8d12-5f3d62b52d63",
+     "origin": "action",
+     "text": "observe the fork in the mud",
+     "sim": 0.611
+    },
+    {
+     "fragment_id": "ee83b3fb-fd80-4452-bb7a-f38d2c4fabf4",
+     "origin": "action",
+     "text": "I did this: dig a small test hole right now to check the soil's composition. What came back to me: The bed is waterlogged; digging now would only make a puddled mess of it. Let it drain. I had been thinking: The red worms in the sodden soil suggest the decay is already advanced, consuming the structural integrity before we see the spongy resistance vanish. I want to dig a small test hole right now to check the soil's composition and confirm if the fungal nourishment is what holds the worms fat.",
+     "sim": 0.598
+    },
+    {
+     "fragment_id": "b1ed624c-57bc-4103-8996-589487cecb6d",
+     "origin": "action",
+     "text": "observe the salt-damp soil",
+     "sim": 0.585
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is to dig a small test hole right now, but the ground suggests waiting for the soil to drain and dry out first.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 121,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797777364.8,
+ "tries": 0
+}

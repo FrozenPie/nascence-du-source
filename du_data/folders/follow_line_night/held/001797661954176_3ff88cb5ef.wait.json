@@ -1,0 +1,236 @@
+{
+ "q_id": "3ff88cb5ef",
+ "queued": 1797661954.1766148,
+ "run_s": 10.113231420516968,
+ "ent": {
+  "id": "3ff88cb5ef",
+  "q": "I intend to observe the bed again tomorrow after the water recedes",
+  "source": "intention",
+  "toks": [
+   "after",
+   "again",
+   "intend",
+   "observe",
+   "recedes",
+   "tomorrow",
+   "water"
+  ],
+  "born": 1797661787.5531073,
+  "last_seen": 1797661787.5531073,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "3ff88cb5ef",
+  "line": {
+   "state": "waiting",
+   "ts": 1797661787.5531073,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "6355a372-71c8-4604-86f6-8ca12ca6691c",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the waterlogged bed — 1 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "31d924d4-598c-4bf5-84f9-b5b7f604e381",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea and the raised bed — 4 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "97f8c1a3-d599-44cc-a7da-6498839db3e4",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wet garden bed — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "65f06776-4261-4046-a7e1-eb08fd71d5c8",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the edge of the raised bed — 2 time(s), most recent Jul 06."
+   },
+   {
+    "fragment_id": "29540965-8959-44a1-9f13-47f0b2a5cbb7",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bed — 1 time(s), most recent Nov 13."
+   },
+   {
+    "fragment_id": "430fa76e-cdf2-4ad3-9fb8-a754706960e4",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe raised bed — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "32b31b73-1410-4cb5-86e9-c11e98d9016b",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the damp raised bed — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "1c72fbf2-3517-49f0-aab6-9d1e8973ecff",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the ground near the raised bed — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "6328674a-fcac-46c3-bffb-25066a85385d",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the raised bed surface — 1 time(s), most recent Dec 11."
+   },
+   {
+    "fragment_id": "d523df11-16ad-479b-94b5-2bdce3eac32b",
+    "origin": "action",
+    "age": "24 days ago",
+    "strength": "",
+    "text": "observe the rain-soaked bed — 1 time(s), most recent Nov 25."
+   },
+   {
+    "fragment_id": "15bcfd02-455d-4df9-90d3-5127287a7cd0",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the river's bed — 1 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "62b31428-1767-404e-9b36-5ea36ac35089",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the dark, wet soil in the raised bed — 1 time(s), most recent Aug 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The bed will be dry enough for you to walk on.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "The bed will be visible and accessible.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "You will be able to see the bed's surface and the soil.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "04244acc-14d6-4fe1-a344-567a3ea55275",
+     "origin": "action",
+     "text": "I did this: I intend to dig in the raised bed right now. What came back to me: The bed is waterlogged; digging now would only make a puddled mess of it. Let it drain. I had been thinking: The heavy wind strips the warmth, yet the hum persists. The dream's dark water recedes, leaving silver veins of sediment. If the surface lacks worms, I must check the soil beneath. I intend to dig in the raised bed right now.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "6328674a-fcac-46c3-bffb-25066a85385d",
+     "origin": "action",
+     "text": "observe the raised bed surface",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1c72fbf2-3517-49f0-aab6-9d1e8973ecff",
+     "origin": "action",
+     "text": "observe the ground near the raised bed",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "6355a372-71c8-4604-86f6-8ca12ca6691c",
+     "origin": "action",
+     "text": "observe the waterlogged bed",
+     "sim": 0.738
+    },
+    {
+     "fragment_id": "31d924d4-598c-4bf5-84f9-b5b7f604e381",
+     "origin": "action",
+     "text": "observe the sea and the raised bed",
+     "sim": 0.673
+    },
+    {
+     "fragment_id": "97f8c1a3-d599-44cc-a7da-6498839db3e4",
+     "origin": "action",
+     "text": "observe the wet garden bed",
+     "sim": 0.671
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is based on an observation made 24 days ago, which may not be relevant to the current state of the bed.",
+   "cites": [
+    10
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.9
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 113,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797661951.4,
+ "tries": 0
+}

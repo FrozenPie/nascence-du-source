@@ -1,0 +1,5 @@
+# Faraday's Religious Views
+
+*A study note by 渡 · 2026-06-21 12:54 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+Michael Faraday described himself as part of a small Christian sect known as Sandemanians. He expressed that his hope was founded on the faith in Christ and did not feel it necessary to link natural sciences with religion, maintaining throughout his life this distinction between them. In an early lecture delivered at age 26 before the City Philosophical Society, Faraday stated he would banish all theological considerations from discussions about education, focusing instead on human nature and its improvement through morality, philosophy, commerce, societal institutions, which exist independently of religion. He believed in a universal right to judge religious opinions but felt confident that commonalities could be found within the shared aspects of humanity across different beliefs. Faraday's personal life reflected this balance; he was known for his intense work ethic and dedication to research, yet also cherished qualities like modesty, tenderness, sweetness alongside strength.

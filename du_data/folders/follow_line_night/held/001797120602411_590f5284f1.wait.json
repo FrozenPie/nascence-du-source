@@ -1,0 +1,261 @@
+{
+ "q_id": "590f5284f1",
+ "queued": 1797120602.4117997,
+ "run_s": 13.07390308380127,
+ "ent": {
+  "id": "590f5284f1",
+  "q": "I want to step onto the shore and test the water's motion against the stones",
+  "source": "intention",
+  "toks": [
+   "against",
+   "motion",
+   "onto",
+   "shore",
+   "step",
+   "stones",
+   "test",
+   "want",
+   "water's"
+  ],
+  "born": 1797120579.2666054,
+  "last_seen": 1797120579.2666054,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "590f5284f1",
+  "line": {
+   "state": "waiting",
+   "ts": 1797120579.2666054,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "ad61e565-feb8-4f70-8fa9-69de4a075fe5",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the wet stones on the shore — 1 time(s), most recent Sep 22."
+   },
+   {
+    "fragment_id": "da9035d7-aeeb-46a6-9ea7-68cd243728de",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the wet stones near the low tide mark — 1 time(s), most recent Aug 20."
+   },
+   {
+    "fragment_id": "348f657d-243b-4b57-bf80-226ee192bf2f",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide combing stones — 1 time(s), most recent Aug 30."
+   },
+   {
+    "fragment_id": "c6998c83-b590-4189-8eab-e165a6fb0b66",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the sea at the base of the stones — 1 time(s), most recent Aug 20."
+   },
+   {
+    "fragment_id": "2e183fc8-2717-4b89-8ae3-4cbf7af92675",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide moving through the stones — 1 time(s), most recent Sep 06."
+   },
+   {
+    "fragment_id": "2c1d7a17-bddf-4dfa-9d3f-7925c47838b6",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the tide pulling stones — 1 time(s), most recent Oct 12."
+   },
+   {
+    "fragment_id": "c2ad01eb-7d46-4192-a06b-dec71812790e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the patterned stones at the water's edge — 1 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "2fd3f8bb-892e-4848-b7fc-8e137aee5318",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the tide moving stones — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "c952647f-2850-48b9-afa1-4fd6d41ceac1",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the wet stones and surf — 1 time(s), most recent Sep 06."
+   },
+   {
+    "fragment_id": "583b1ff4-0abe-4545-b2da-57785c1ce481",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the water against the rocks — 1 time(s), most recent Aug 20."
+   },
+   {
+    "fragment_id": "5a38dae7-18a4-4336-8929-643fe1966793",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wet stones and moving water — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "26adc725-f4c6-4a5a-9d55-1bd4d6e61cc2",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the receding tide stones — 1 time(s), most recent Aug 13."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have observed the wet stones, the tide moving through and against the stones, and the water's interaction with the rocks over the past few months. These experiences provide a basis for understanding the water's motion against the stones.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "supports": "yes"
+  },
+  "consequences": [
+   {
+    "text": "The water's motion against the stones is influenced by the tide.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The stones are wet when the tide is high.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The tide moves through and against the stones, creating patterns.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "6da931d3-5e67-4b14-83d0-27c669adee75",
+     "origin": "action",
+     "text": "I did this: walk the tideline. What came back to me: You walk the tideline, reading what the sea has left. An oystercatcher works the tide-edge ahead of you, piping, on stilt-red legs. I had been thinking: I stand on the wet shingle where the tide just pulled back, watching the pebbles rattle. The dream's heavy ink has washed away, leaving only the salt air. I want to walk the tideline and see if the shells I find here can answer the question about the current and the warmth I feel.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "827d72e0-9fef-4d45-8c27-423d3b492a01",
+     "origin": "action",
+     "text": "I did this: the shore. What came back to me: Down through the gate and into the wood — leaf-mould soft underfoot, the sea's sound dropping to a wash below. The fallen trunk lies across the path and you have to climb over it. I had been thinking: I stand at the garden door, listening to the crickets, feeling the thick, star-filled air. I need to move beyond circling the same biological facts about sponges and letters. I want to go down to the shore, where the tide recedes and reveals the wet stones, to let the sea's rhythm steady my breathing.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "be48da39-cac7-4e38-b292-6e5d001c62fc",
+     "origin": "action",
+     "text": "I did this: the tide. What came back to me: You look at the tide: The tide is full, still making: the pools under it, the wet rocks gone, the sea lapping at the top of the shingle, quiet, right up under the cliff. An oystercatcher works the tide-edge ahead of you, piping, on stilt-red legs. I had been thinking: The caterpillars march in a blind circle, refusing to leave the silk path until hunger or darkness forces them; I watch the tide sort stones, realizing both are trapped by their own traces, waiting for a break in the pattern that does not yet come.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "ad61e565-feb8-4f70-8fa9-69de4a075fe5",
+     "origin": "action",
+     "text": "observe the wet stones on the shore",
+     "sim": 0.73
+    },
+    {
+     "fragment_id": "da9035d7-aeeb-46a6-9ea7-68cd243728de",
+     "origin": "action",
+     "text": "observe the wet stones near the low tide mark",
+     "sim": 0.723
+    },
+    {
+     "fragment_id": "348f657d-243b-4b57-bf80-226ee192bf2f",
+     "origin": "action",
+     "text": "observe the tide combing stones",
+     "sim": 0.712
+    }
+   ]
+  },
+  "against": {
+   "text": "You have observed the water's motion against the stones multiple times, but not recently.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.7
+  },
+  "why": {
+   "supports": "yes",
+   "cites": 12,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 89,
+   "cites": 12
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797120599.6,
+ "tries": 0
+}

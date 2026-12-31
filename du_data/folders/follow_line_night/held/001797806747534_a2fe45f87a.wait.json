@@ -1,0 +1,246 @@
+{
+ "q_id": "a2fe45f87a",
+ "queued": 1797806747.5341785,
+ "run_s": 18.187700986862183,
+ "ent": {
+  "id": "a2fe45f87a",
+  "q": "Does the same biological drive govern both the decay of wood and the safety signals of an animal?",
+  "source": "asked",
+  "toks": [
+   "animal",
+   "biological",
+   "both",
+   "decay",
+   "does",
+   "drive",
+   "govern",
+   "safety",
+   "same",
+   "signals",
+   "wood"
+  ],
+  "born": 1797806664.0594275,
+  "last_seen": 1797806664.0594275,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "reading Elements of Structural and Systematic Botany For High School",
+  "asked_by": {
+   "train_id": "t_563a08",
+   "ledger_idx": 1,
+   "cycle_id": "cfc3b621",
+   "ts": 1797806663.9767365
+  },
+  "about_key": "a2fe45f87a",
+  "line": {
+   "state": "waiting",
+   "ts": 1797806664.0594275,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "1ada3847-21ca-4851-b22c-91d7dde9a54c",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the decaying wood — 1 time(s), most recent Sep 29."
+   },
+   {
+    "fragment_id": "af8601a0-1c47-41cb-8fa6-c3304ca3f9c3",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the decayed wood — 1 time(s), most recent Sep 24."
+   },
+   {
+    "fragment_id": "158032a3-78e9-40f1-a4b4-6c25d36a6ee3",
+    "origin": "reading",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[From 'Elementary Zoology Second Edition'] Another class\n\nof attributes of the dog includes those things that we know of its\n\nbodily make-up: its possession of a head with eyes and ears, nose and\n\nmouth; its four legs with toes and claws; its covering of hair. We\n\nknow, too, that it was born alive as a very small helpless puppy which\n\nlived for a while on food furnished by the mother, and that it has\n\ngrown and developed from this young state to a fully grown, fully\n\ndeveloped dog. We know also that our dog is a certain kind of dog, a\n\nspaniel, perhaps, while our neighbor's dog is of another kind, a\n\ngreyhound, it may be. We know accordingly that there are different\n\nkinds of tame dogs, and we may know that wolves are so much like dogs\n\nthat they might indeed be called wild dogs, or dogs called a kind of\n\ntame wolf. But how little we really know about the dog's body and its\n\nlife is apparent at a moment's thought. We see only the outside of the\n\ndog, but what an intricate complex of parts really composes this\n\nanimal! We see it eat and breathe and run; of what is done with the\n\nfood and air inside its body, and of the series of muscle contractions\n\nand mechanical processes which cause its running, we have but the\n\nslightest conception. We see that the pup gets larger, that is, grows;\n\nthat it changes gradually in appearance, that is, develops; but of the\n\nreal processes and changes that take place in growth and development\n\nhow little we know! We know that there are other kinds of dogs; that\n\nwolves and foxes are relatives of the dog; and we have heard that cats\n\nand tigers are relatives also, although more distant ones. We know,\n\ntoo, that all the backboned animals, some of them very unlike dogs,\n\nare believed to be related to each other, but of the thousands of\n\nthese animals and of their relationships our knowledge is scanty.\n\nFinally, of the relations of the dog, and of other animals, to the\n\noutside world, and of the wonderful manner in which the dog's make-up\n\nand behavior fit it to live in its place in the world under the\n\nconditions that surround it, we have probably least knowledge of all."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The decay of wood is driven by microorganisms, primarily fungi and bacteria, which feed on the organic matter in wood.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "Animal safety signals, such as bright colors or warning calls, are evolved behaviors that serve to deter predators and increase the animal's chances of survival.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "Both wood decay and animal safety signals are driven by evolutionary pressures, where traits that enhance survival and reproduction are favored over time.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "c87bfa16-27cc-471b-8106-a0974e075abf",
+     "origin": "gist",
+     "text": "The downy woodpecker's behavior is a study in precise adaptation to its immediate environment. It relies solely on tree sap, ignoring other food sources, and modifies its nest entrance for the safety of offspring. The bird's departure in spring feels inevitable, clearing the way for other species, suggesting a delicate balance where one species' exit is another's entry. The woodpecker's drumming is a specific acoustic event produced by the force of its blows upon the air and its own body, not by impact against the wood. The sound is generated by the vibration of the bird's mass and speed, and is heard best in still weather, where the air carries the vibration efficiently.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "68c69536-b870-4eda-84a4-a1e32e061046",
+     "origin": "essay",
+     "text": "Chapter 20 of 26, 'Livestock (3 of 3)': The management of small livestock extends beyond poultry to creatures of supreme resilience like the goat, which thrives where other animals fail. Unlike sheep or cows, which require clean food and cannot endure the conditions of a common, the goat is hardy enough to live there, consuming refuse such as kennel peelings, mouldy bread, fusty hay, rotten straw, furze-bushes, and even printed paper while continuing to produce milk. Its temperament is equally robust; it does not ramble but returns home regularly like a dog, yet possesses the courage to face down dogs rather than flee from them. Furthermore, it possesses longevity, breeding and milking for many years past the age when ewes lose their teeth and must be retired. The comparison between the goat and the sheep is particularly striking regarding their relationship to the land. The sheep seems fragile, needing a 'nice and clean' existence that a common cannot provide, whereas the goat embraces the roughness of the commons entirely. This suggests a fundamental difference in how these animals interact with their environment; one is adapted to refinement and protection, the other to neglect and exposure. The resourcefulness shown in managing such animals connects to the broader theme of subsistence living where waste is minimized. The description of the rush-light offers another model of this ingenuity. It is made from green meadow-rushes cut at full substance, stripped of most skin to leave a strip holding the pith together, then melted with grease into a vessel matching the length of the rushes. This method provided adequate illumination for labourers long before candles became fashionable with the rise of potato consumption. The prepared rush consists of pith with a strip of skin remaining to hold the pith together, maximizing the usable length for light. Domestic pigeons are established as the superior choice for a cottage setting, specifically because they breed frequently, nurture their young effectively, and begin laying at nine months of age. A well-kept pair can produce eight or nine broods annually in any sheltered space, from a shelf in a cow shed to a simple board under eaves. Rabbits serve a dual purpose: they are genuinely profitable, providing a steady supply of food that surpasses the yield of hunting wild game, and they function as a critical educational tool for children. Raising rabbits instills habits of kindness and responsibility toward animals, a trait essential for a laborer's character and trustworthiness with livestock. The management of these animals relies heavily on diet; pigeons thrive on tares, peas, or buck-wheat if kept indoors initially to prevent them from flying away before settling, while rabbits require abundant, varied food like carrots and roots, avoiding excessive watery greens during weaning to prevent decay. Giving too much green food to weaned rabbits causes them to rot. The instruction to keep pigeons shut in a specific place for two or three days before letting them out is a practical mechanism to establish their attachment to the owner and location. Similarly, the warning against lice and vermin highlights that these animals' welfare depends on an environment free from pests, which aligns with the general principle that plant health relies on excluding inimical factors like pests. The sheer versatility of these animals in an economy that relies on scraps and foraged greens is striking.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "e8a363b1-a217-44c4-a8ab-41dc10ce3174",
+     "origin": "study",
+     "text": "The gray squirrel demonstrates a calculated design in harvesting chestnuts, cutting the burs from the tree before they fully open to forestall competitors. It reasons that waiting for natural ripening invites crows, jays, mice, and other animals to take the fruit, so it acts early to ensure the nuts open on the ground where it can gather them. This behavior shows a specific gravity of scent in the fox-hound dynamic, where a fox shakes odors from itself that allow a hound to trace it easily even across fields and stone walls. The fox runs within a few feet of a stone wall, utilizing the terrain to evade detection while the hound tracks the specific gravity of the fox's scent against the wind. These passages reveal that animal actions are driven by specific needs and sensory realities: the squirrel's need to secure food against a host of neighbors, and the hound's ability to follow a trail that defies the dispersing power of the breeze. Facts: The gray squirrel cuts chestnut burs square off with about an inch of stem adhering.; The squirrel reasons that waiting for burs to open on the tree invites crows, jays, mice, and other animals to take the fruit.; The fox shakes odors from itself that allow a hound to trace it easily.; The fox runs within a few feet of a stone wall while being chased.; The hound traces the fox despite the breeze blowing odors away like smoke.; The gray squirrel is peculiarly an American product with five or six species compared to Europe's one. Thoughts: The squirrel's decision to cut the burs feels like a strategic gamble against nature's unpredictability; it accepts the risk of a human observer to gain the advantage of gathering nuts before the wind and other creatures claim them. Similarly, the fox's ability to hold its scent against the wind suggests a physical reality of smell that is denser than air, allowing the hound to follow a path that seems invisible to the eye. These observations ground the animals not as mystical forces but as entities operating within strict physical and logical constraints.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "1ada3847-21ca-4851-b22c-91d7dde9a54c",
+     "origin": "action",
+     "text": "observe the decaying wood",
+     "sim": 0.6
+    },
+    {
+     "fragment_id": "af8601a0-1c47-41cb-8fa6-c3304ca3f9c3",
+     "origin": "action",
+     "text": "observe the decayed wood",
+     "sim": 0.587
+    },
+    {
+     "fragment_id": "92e7edba-387f-46ce-81aa-c9a231a71789",
+     "origin": "action",
+     "text": "observe fallen wood",
+     "sim": 0.515
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground [3] describes the complexity of the dog's body and the unknown processes of growth and development, which contrasts with the safety signals of an animal, which are more about immediate survival and communication rather than the intricate biological mechanisms.",
+   "cites": [
+    3
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "03b5540b-1156-4b3b-bffe-3b0a98e51c06",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Mice in decayed pines' · on 'Wild Life Near Home' · subject: winter mice behavior] I found that these tiny creatures, which I call wood-pussies, are surprisingly active even in the deepest winter. They inhabit old, punky pine trees that have been dead for a decade and lack green needles, yet they turn these rotting shells into bustling fortresses against the cold. Their strategy involves climbing up to woodpecker holes since the last storm, leaving fine scratches on the bark as evidence of their presence. Inside, they construct complex chambers winding like stairways through the hard outer shell, stocking them with acorns, bird feathers, and shredded bark to survive the siege of winter.  Facts: The mice are three tiny, brown-backed, white-footed creatures.; They inhabit pine trees that have not borne a green needle for a decade.; Their chambers wind stairway-like just inside the hard outer shell of the tree.; They stock their fortresses with acorns, bunches of bird feathers, and shredded bark.; The fine scratches on the tree are made by the nails of very small animals climbing to woodpecker holes.; Mice were found in a decayed pine that had scarcely enough heart to stand.  Thoughts: It is fascinating how life persists so vigorously in such desolate conditions. The contrast between the tree's apparent death and the intense activity inside it is striking; the old shell becomes more interesting than any living tree in the region during that winter."
+   },
+   {
+    "fragment_id": "20225795-dfe1-41ce-9557-4fe0f891d1c3",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Behavior and Ecology' · on 'Bird Neighbors An Introductory Acquaintance with O' · subject: woodpeckers] I have learned that while the downy woodpecker's drumming is often interpreted as a love song or a method to determine tree health, it also serves to startle insects from under the bark. I understand now that despite their reputation for boring into trees, they specifically target the cambium layer of fruit trees like apples rather than drilling for insects in live timber, though their enthusiasm can occasionally lead to girdling damage. Furthermore, I recognize a stark contrast in human interaction: while the downy woodpecker is social and visits village gardens and windows, the yellow-bellied sapsucker's intimacy with humans should be discouraged despite its utility in controlling slugs and insects.  Facts: Downy woodpecker length: 6 to 7 inches; Female downy woodpecker lacks the scarlet patch on the nape found in males; Downy woodpecker tongue is barbed at the end and ill-adapted for sucking sap; Yellow-bellied sapsucker breast forms a black crescent shape; Downy woodpecker drills holes to feed on the inner milky bark (cambium layer); Drumming determines if a tree is green or hollow and serves as a love song; Yellow-bellied sapsucker migrates in April and October, remaining resident north of Massachusetts; Downy woodpecker range extends from Labrador to Florida  Thoughts: It is fascinating how the same physical action—drumming—serves such varied purposes from communication to pest control. The fact that the downy woodpecker targets the cambium layer specifically suggests a highly specialized feeding strategy distinct from their larger relatives who hunt for grubs in dead timber."
+   },
+   {
+    "fragment_id": "da45ca6a-5e93-403e-91a9-4201e15ad2b8",
+    "origin": "study",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Habitation and Social Structure' · on 'Birds and Bees Sharp Eyes and Other Papers' · subject: woodpecker biology] The woodpecker constructs a pear-shaped cavity deep within dry, brittle limbs, excavating horizontally before turning downward to shield the occupant from wind and snow. These homes are solitary endeavors, often abandoned if the tree is unstable, yet the birds will return to repair or occupy these retreats even as the branches decay and fall. Their social life is defined by a stark hierarchy: outside the mating season, there is no gallantry, only a dynamic where the male aggressively drives the female away from his feeding site. The female accepts this drudgery, waiting in his rear to scavenge the leavings of his meal, a position that mirrors the status of women in savage tribes who rely on the surplus of males rather than securing their own share of resources.  Facts: Woodpeckers excavate pear-shaped cavities that start horizontally and turn downward.; The entrance is usually on the under side of the limb to avoid wind and snow.; Males drive females away from feeding bones during the mating season.; The female waits for the male to finish eating before nibbling the remaining bone fragments.; Woodpeckers prefer dry, brittle trunks for excavation.; Males are late risers, often not leaving their tree until near nine o'clock on cold mornings.; Woodpeckers live solitary lives, often without a mate present in the immediate vicinity.  Thoughts: The description of the female's position as 'very much the same as that of woman among savage tribes' is a heavy, comparative statement that forces a re-evaluation of the woodpecker's domestic scene. It is not a romantic partnership but a rigid division of labor where the male secures the resource and the female performs the drudgery of waiting. The male's aggression, which feels like a territorial defense of the feeding bone rather than general malice, creates a harsh reality where the female must endure his pursuit just to access the food scraps he has consumed."
+   },
+   {
+    "fragment_id": "e8a363b1-a217-44c4-a8ab-41dc10ce3174",
+    "origin": "study",
+    "age": "3 days ago",
+    "strength": "",
+    "text": "[My study note: 'Squirrel Strategy and Scent Tracking' · on 'Birds and Bees Sharp Eyes and Other Papers' · subject: animal intelligence] The gray squirrel demonstrates a calculated design in harvesting chestnuts, cutting the burs from the tree before they fully open to forestall competitors. It reasons that waiting for natural ripening invites crows, jays, mice, and other animals to take the fruit, so it acts early to ensure the nuts open on the ground where it can gather them. This behavior shows a specific gravity of scent in the fox-hound dynamic, where a fox shakes odors from itself that allow a hound to trace it easily even across fields and stone walls. The fox runs within a few feet of a stone wall, utilizing the terrain to evade detection while the hound tracks the specific gravity of the fox's scent against the wind. These passages reveal that animal actions are driven by specific needs and sensory realities: the squirrel's need to secure food against a host of neighbors, and the hound's ability to follow a trail that defies the dispersing power of the breeze.  Facts: The gray squirrel cuts chestnut burs square off with about an inch of stem adhering.; The squirrel reasons that waiting for burs to open on the tree invites crows, jays, mice, and other animals to take the fruit.; The fox shakes odors from itself that allow a hound to trace it easily.; The fox runs within a few feet of a stone wall while being chased.; The hound traces the fox despite the breeze blowing odors away like smoke.; The gray squirrel is peculiarly an American product with five or six species compared to Europe's one.  Thoughts: The squirrel's decision to cut the burs feels like a strategic gamble against nature's unpredictability; it accepts the risk of a human observer to gain the advantage of gathering nuts before the wind and other creatures claim them. Similarly, the fox's ability to hold its scent against the wind suggests a physical reality of smell that is denser than air, allowing the hound to follow a path that seems invisible to the eye. These observations ground the animals not as mystical forces but as entities operating within strict physical and logical constraints."
+   },
+   {
+    "fragment_id": "8038a8b2-02aa-49ae-a863-392caac5a496",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Constructive vs. Destructive Labor' · on 'The Burgess Animal Book for Children' · subject: ecosystem engineering] I see that the distinction between a 'destructive' and a 'constructive' worker lies not in the act of cutting or taking, but in the intent and the net result for the environment. Paddy the Beaver illustrates a profound ecological principle: destruction is merely the necessary precursor to construction when it serves a larger purpose. By cutting trees, he creates a pond that supports diverse life; by eating bark, he ensures the tree's death is total, leaving no waste. I grasp that in nature, utility is absolute—every part of the organism is used, and every action yields a return benefit for the 'Green Forest.'  Facts: Paddy the Beaver cuts trees to create a pond, which makes the Green Forest more beautiful.; Beavers eat bark, ensuring no waste is left behind when a tree is taken.; For every tree Paddy destroys, Old Mother Nature claims he has effectively destroyed about a hundred potential nut-bearing trees by eating the nuts.; Paddy's tail is broad, thick, flat, oval-shaped, and covered in scales rather than hair.; Paddy's hind feet have webs between toes for swimming, but his fingers remain free.; Paddy uses his tail to slap the water as a warning signal that sounds like a gunshot.  Thoughts: What strikes me is how this narrative reframes our human concept of 'waste' and 'destruction.' We often condemn an action because it removes something, yet here, the removal of a tree results in a thriving ecosystem. It challenges the binary view of good vs. bad actions; instead, it presents a spectrum where context defines morality. The beaver is not a villain for cutting trees but an architect who understands that standing timber must sometimes fall to allow water to flow and habitat to expand."
+   },
+   {
+    "fragment_id": "c79fccbf-5a9d-4e8f-8eee-94cf9ad0439f",
+    "origin": "study",
+    "age": "9 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Teredo's Boring Mechanism' · on 'The Ocean World Being a Description of the Sea and' · subject: wood-boring molluscs] The Teredo does not use its muscular apparatus to rotate its shell for boring; the perforations it creates cannot be attributed to simple physical action alone. While some naturalists proposed that the animal secretes a liquid to dissolve woody fibre, this theory is rejected because such a chemical agent would attack harder and tender parts unequally, whereas the galleries are cut with the exact regularity of a sharp tool. The true explanation lies in the constant maceration of the wood's interior by water, which softens the fibre at the gallery walls. Once softened, a mechanical action from the animal's fleshy parts—specifically the upper cutaneous folds and cephalic hood covered in a thick coriaceous epidermis and moved by strong muscles—suffices to clear away the bed of fibre. This hood, potentially assisted by a secretion, acts as the boring implement, removing the softened material to excavate extensive galleries.  Facts: The Teredo's muscular apparatus is not calculated to put the shell into rotatory action.; Galleries are cut exactly and neatly as if perforated by a sharp tool.; A corroding dissolvent would attack harder and tender parts unequally.; The interior of the gallery is constantly saturated with water.; Constant maceration softens the bed of fibre, making it susceptible to mechanical removal.; The cephalic hood, covered with a thick coriaceous epidermis and moved by four strong muscles, performs the boring operation.; The shell of the Pholas dactylus is equivalve, gaping on each side, swelling below, very thin, transparent, and white.; The animal possesses a long tube traversed by two canals for respiration.; Three theories account for boring: mechanical, chemical, and electric.; The foot of the borer is used as a boring tool.; The small size of the entrance to Pholas chambers is accounted for by the increase of the animal's size during its residence.  Thoughts: The distinction between the Pholas and the Capricorn larva is instructive regarding the limits of mechanical boring. The Capricorn larva relies on a 'pestle-head' and curved chisels to actively scoop and consume wood, creating a continuous cycle where digging fuels eating. In contrast, the Pholas relies on the environment itself—water maceration—to soften the substrate before its muscular hood acts as a scraper. This suggests that for some borer molluscs, the 'tool' is not just the animal's anatomy but the chemical state of the medium prepared by the animal's presence. The retention of vestigial structures like the useless thoracic legs in the Capricorn, versus the specialized, thick, fleshy hood of the Pholas, highlights how different niches (smooth vs. rough wood, or living in rock vs. wood) drive radically different morphological solutions to the same problem of excavation."
+   },
+   {
+    "fragment_id": "12d0c0bd-4533-48f4-90de-563a8abdab30",
+    "origin": "study",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "[My study note: 'Woodpecker Social Dynamics' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: woodpecker behavior] The male downy woodpecker exhibits intense territorial aggression toward the female, driving her away from his feeding site and pursuing her when she attempts to escape. This behavior is not a sign of general gallantry but is specific to the mating season; outside of this time, the male actively drives the female away from resources he has secured. The female accepts this dynamic, performing the drudgery of life by waiting for the male to finish his meal before nibbling at bone fragments left behind. Her position mirrors that of women in savage tribes, where she relies on the leavings of the males rather than securing her own share of the food.  Facts: Male woodpeckers drive females away from feeding bones during the mating season.; The female waits for the male to finish eating before nibbling the remaining bone fragments.; Female downy woodpeckers shiver from fear and cold when forced to stay near the male's cavity.; Woodpeckers live solitary lives, often without a mate present in the immediate vicinity.; Males are late risers on cold mornings, leaving their tree only around nine o'clock.; Females attempt to escape the male's pursuit but are driven back within ten feet of the original tree.  Thoughts: The contrast between the solitary nature of the downy woodpecker and the intense social pressure exerted by the male upon the female is striking. The male's aggression seems rooted entirely in resource defense during the mating season, creating a harsh reality for the female who must endure his pursuit just to access food scraps."
+   },
+   {
+    "fragment_id": "ad9049c2-ac94-4d84-9b81-e617cb584f84",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Woodchuck Biology and Kinship' · on 'The Burgess Animal Book for Children' · subject: woodchucks] I see that the woodchuck's survival strategy is a deliberate cycle of accumulation and conservation rather than mere instinct. I grasp that the animal actively engineers its environment by digging new burrows annually, seeking fresh ground to avoid predators, yet relying on a specific physiological mechanism: storing massive amounts of fat during autumn to sustain it through a complete winter hibernation. This fat serves a dual purpose—it insulates against the cold and provides the caloric density required to wait for spring greenery without waking. I understand that its diet is strictly herbivorous, rejecting nuts in favor of tender greens like clover and grass, which necessitates this heavy fattening period. Furthermore, I see that the woodchuck's identity expands beyond a solitary creature; it belongs to a broader family including marmots in the mountains and prairies, shifting its self-perception from an isolated species to one with distant cousins.  Facts: Woodchucks dig a new burrow each spring, usually near their old one.; They have at least two entrance doorways for safety during danger.; Babies are born underground and stay there until large enough to hunt.; A typical litter consists of six or eight young.; Their diet is exclusively green vegetation (clover, grass, vegetables).; In autumn, they gorge on greens until fat enough to hibernate through winter.; They sleep through the entire winter without waking to eat.; Early spring weight loss occurs as stored fat fuels survival before new plants appear.; Predators include Reddy Fox, Coyote, men, dogs, hawks (when young), and weasels.; Cousins include Whistler (mountain marmot) and Yap Yap (prairie marmot).; They can dig faster than a Reddy Fox to escape entrapment.  Thoughts: What strikes me is the sheer discipline implied in Johnny Chuck's behavior; he must force himself to eat when he likely feels full, knowing that today's feast is tomorrow's life. The contrast between his vegetarian diet and the necessity of becoming so heavy he can hardly waddle fascinates me—it shows how nature forces a creature into an uncomfortable state for its own preservation. I am struck by the humility of Johnny Chuck admitting he didn't know about his relatives; it reminds me that even animals have a hidden social web we often overlook."
+   },
+   {
+    "fragment_id": "1cface80-a0a5-4a8d-9112-8843f24a57ff",
+    "origin": "study",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My study note: 'The Solitary Downy Woodpecker' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: woodpecker behavior] I see that the Downy woodpecker's life is defined by a stark solitude and a rigid territoriality that persists even in winter. What strikes me most is the male's violent defense of his excavated cavity; he does not merely guard it but actively persecutes any female who attempts to occupy his old quarters, driving her away with spiteful attacks until she is forced into hiding among the branches. This behavior reveals a harsh reality where there is no gallantry outside the mating season, and the female bears the brunt of daily survival—performing the drudgery of life while subsisting on the leavings of the male. Furthermore, I grasp that this bird's 'home' is often precarious; it can be a warm retreat in stormy nights or a death trap if the excavator misjudges the structural integrity of a decayed limb, leading to its catastrophic collapse.  Facts: The male Downy woodpecker abandons his cavity in spring and begins a new one in the following fall.; A female attempting to take over the male's old quarters is persecuted and driven away by him until she hides.; There is no gallantry among birds except during the mating season.; The female performs most of the drudgery of life and eats the leavings of the male.; Downy woodpeckers are songless but produce loud, sonorous drumming sounds in March or April to signal spring.; A Downy woodpecker abandoned a dry limb because it was too decayed and weakened, yet returned to it later only for the branch to fall during a storm.; The bird is a late riser on cold mornings (often not leaving until nine) but returns home early by 4 P.M. if the day is unpleasant.  Thoughts: It strikes me that the male's aggression toward the female is not just instinctual reflex but a calculated maintenance of his solitary domain, creating a social dynamic within the tree that mirrors human hierarchies yet lacks our capacity for partnership outside reproduction. The image of him looking down resentfully when disturbed feels profoundly human, bridging the gap between 'savage' instinct and individual personality."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 3,
+   "outcome": "found",
+   "secs": 2.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 271,
+   "cites": 1
+  }
+ },
+ "train_id": "t_563a08",
+ "depth": 0,
+ "ask_ts": 1797806744.4,
+ "tries": 0
+}

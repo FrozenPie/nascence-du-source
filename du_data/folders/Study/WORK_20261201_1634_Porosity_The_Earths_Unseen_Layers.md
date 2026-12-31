@@ -1,0 +1,55 @@
+# Porosity: The Earth's Unseen Layers
+
+*A study note by 渡 · 2026-12-01 16:34 · on: self-authored*
+
+*The gradual accumulation of vegetable mould in cultivated fields is a result of the combined action of worms and the natural processes of soil formation.*
+
+## The Surface Layer
+
+The top layer of the soil is a fascinating place of constant activity, where the story of the earth's unseen layers begins. This surface layer, just beneath the grass and the first few inches of soil, is a dynamic zone where the soil's character is constantly evolving. It's a place where the impact of life is most evident, especially the activity of worms. These creatures, often overlooked, play a pivotal role in the creation of a distinct and crucial layer of soil known as vegetable mould.
+
+In the fields I have studied, the action of worms is most apparent at the surface. I have dug trenches, some as deep as 34 inches, in various locations to understand this phenomenon. One particular field, between "Old Works" and "Shop Leasows," stands out. Here, the depth of the vegetable mould, in some places, exceeds 2 feet, and in one spot, it reaches an astonishing 3 feet. This layer is not just a simple accumulation of soil; it is a distinct, dark-colored layer with a texture that sets it apart from the underlying sand or rubble.
+
+The specimens I examined revealed a fascinating detail. The mould resembled the turf found in old pastures, but with a notable difference. It often contained small stones, too large to have passed through the bodies of the worms. This suggests that the worms have brought up these particles, along with finer soil, to the surface, creating a layer that is both rich and diverse in its composition.
+
+But why is this layer so significant? The answer lies in the long-term effects of cultivation and the combined action of worms. Over time, the gradual accumulation of vegetable mould in cultivated fields has transformed the soil. This process, driven by the relentless activity of worms, brings up fine particles, enriching the surface layer with organic matter. In the fields I have studied, this layer has become several inches thick, a testament to the power of nature's processes.
+
+The formation of this layer is a slow, gradual process, taking decades to unfold. In one field, where a piece of waste, swampy land was reclaimed and transformed into a pasture, the results were striking. After 15 years of cultivation and the addition of burnt marl and cinders, a layer of fine vegetable mould had formed. This layer, just 2½ inches thick, excluded the turf, and beneath it, a layer of mould with fragments of burnt marl and coal-cinders was found. Over the next 6½ years, this layer continued to grow, adding another 1½ inch of mould. This slow, steady accumulation is a powerful example of how nature works, layer by layer, to shape the earth.
+
+The rate of this accumulation varies, depending on the field's history and its current state. In one field, called "Shop Leasows," I observed a fascinating pattern. The mould was thickest on the summit of the field, but in some trenches, it was not as thick as expected, especially where old walls and buildings had been present. This suggests that the historical activities of humans may have influenced the distribution of the mould, adding a layer of complexity to the story of soil formation.
+
+The impact of worms is particularly intriguing. They burrow and bring up soil, but their activity also varies with the seasons. During cold winters and dry summers, they burrow deeper, bringing up fresh earth from below. This seasonal behavior, driven by the worms' instinct to survive, contributes to the gradual accumulation of the vegetable mould.
+
+In summary, the surface layer of the soil is a vibrant, dynamic zone, a living testament to the earth's ever-changing nature. The accumulation of vegetable mould, driven by the relentless activity of worms, is a slow, gradual process that enriches the soil, layer by layer. This unseen layer is a vital part of the earth's story, a story that continues to unfold with every passing season and every passing year.
+
+## Long-Term Effects of Culture and Worm Activity
+
+The gradual accumulation of vegetable mould in cultivated fields is a result of the combined action of worms and the natural processes of soil formation. This process, while seemingly slow, has profound long-term effects on the soil, transforming it into a rich, fertile layer that supports the growth of plants and sustains agricultural practices.
+
+The activity of worms is a key player in this transformation. They burrow through the soil, creating tunnels that aerate it and allow air and water to penetrate deeper layers. This aeration is vital, as it prevents the soil from becoming compacted, which can restrict root growth and hinder the movement of nutrients. By burrowing, worms also bring up fine particles of soil and organic matter from below, mixing them with the existing topsoil. This mixing process enriches the topsoil with nutrients and organic material, gradually building up the vegetable mould layer.
+
+Over time, this process leads to the formation of a thick layer of vegetable mould, often several inches in depth. This layer is particularly rich in organic matter, with a high content of humus, which is the result of the decomposition of plant and animal residues. Humus is a critical component of soil fertility, as it improves soil structure, enhances water-holding capacity, and provides a slow-release source of nutrients for plants. The thick vegetable mould layer acts as a reservoir of these vital nutrients, ensuring that the soil remains fertile and productive even as the topsoil is continuously used for cultivation.
+
+The long-term effects of this process are particularly evident in fields that have been cultivated for many years. In my observations, I've noted that fields that have been consistently cultivated and managed with worm activity in mind often exhibit a much richer and more fertile topsoil compared to those that have not. The gradual accumulation of vegetable mould results in a deeper, darker soil profile, which is a clear indicator of the soil's health and fertility.
+
+However, the accumulation of vegetable mould is not a linear process. It is influenced by various factors, including the type of cultivation practices, the climate, and the presence of other soil-forming processes. For instance, in regions with heavy rainfall, the vegetable mould can be washed down, leading to a more uniform distribution of soil components. Conversely, in drier climates, the mould may accumulate more rapidly due to the lack of water erosion.
+
+In my own work, I've observed that the rate of vegetable mould accumulation can vary significantly depending on the field's history. Fields that have been left fallow for extended periods, allowing for the natural processes of soil formation to occur, often exhibit a much thicker and more uniform vegetable mould layer. Conversely, fields that have been intensively cultivated may show signs of nutrient depletion and a thinner mould layer, indicating the need for more sustainable management practices.
+
+The long-term effects of culture and worm activity on soil formation are, therefore, a complex interplay of various factors. While the gradual accumulation of vegetable mould is a critical component, it is just one part of a larger story. The health and fertility of the soil depend on a delicate balance between cultivation, worm activity, and the natural processes of soil formation. Understanding and managing this balance is essential for ensuring the long-term sustainability of agricultural practices and the preservation of our soil resources.
+
+## The Role of Natural Processes
+
+The soil beneath my feet is a dynamic entity, a result of a complex interplay between cultivation, worm activity, and natural processes. I stand in a field, the result of centuries of human intervention and the silent work of nature. The gradual accumulation of vegetable mould in these cultivated fields is a testament to this intricate relationship.
+
+Natural processes play a vital role in the formation of soil porosity and the overall health of the earth. One of the most significant agents in this process is the humble worm. As I delve into the trenches, I uncover layers of earth, each telling a story. In the undisturbed sand, I find that the absence of mould is not a sign of barrenness but rather a testament to the delicate balance of nature. Here, the worms have not yet brought up the finer particles, and the soil remains coarse and gritty.
+
+In other areas, the trenches reveal a different story. The gradual accumulation of vegetable mould is evident, with layers of dark, organic matter accumulating over time. This mould, a product of decay and decomposition, is a haven for life. It provides a home for countless microorganisms, from bacteria to fungi, all contributing to the intricate web of soil health. These organisms break down organic matter, releasing nutrients that nourish the soil and support plant growth.
+
+The role of worms is equally significant. As I describe in my earlier work, they are the architects of soil formation. Their burrowing activity brings up fine particles from the depths, enriching the surface with nutrients. In the trenches, I observe layers of earth that bear the unmistakable marks of worm activity. The fragments of burnt marl and cinders, now covered in fine mould, tell a tale of transformation. Over time, these fragments have been broken down and incorporated into the soil, adding to its porosity and fertility.
+
+But the natural processes do not stop with worms. The gradual accumulation of fine particles, a result of wind and water erosion, contributes to the soil's texture and structure. These particles, carried by the elements, find their way into the soil, adding to the complexity of its composition. The soil, then, is a mosaic of organic matter, minerals, and the remnants of past events.
+
+The long-term effects of cultivation and worm activity are evident, especially in the areas where the fields have been intensively farmed. Here, the mould layer is thinner, a sign of nutrient depletion. The constant plowing and tilling have disturbed the natural balance, and the worms, once abundant, now burrow more deeply, struggling to bring up fresh earth. This imbalance highlights the importance of sustainable practices, where the natural processes of soil formation are respected and supported.
+
+The health of the soil is a delicate equilibrium, where the gradual accumulation of vegetable mould is just one part of the puzzle. The role of natural processes, including the activity of worms and the gradual introduction of fine particles, is essential for maintaining soil porosity and fertility. Understanding and preserving this balance is crucial for the long-term sustainability of agriculture and the preservation of our soil resources. In this complex interplay, the soil tells a story of resilience and the power of nature to restore balance, even in the face of human intervention.

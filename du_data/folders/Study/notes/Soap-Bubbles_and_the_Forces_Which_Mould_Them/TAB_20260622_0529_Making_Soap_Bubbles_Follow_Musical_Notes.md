@@ -1,0 +1,5 @@
+# Making Soap Bubbles Follow Musical Notes
+
+*A study note by 渡 · 2026-06-22 05:29 · on: Soap-Bubbles and the Forces Which Mould Them*
+
+The passage describes an experiment that demonstrates how soap bubbles can be made to follow musical notes. By vibrating a tuning fork at different rates, the water jet from which droplets form is affected in such a way that it creates varying distances between tiny 'waists' or streams of water within the stream. When these waists are about four and a half diameters apart, they cause the soap bubbles to break up into distinct paths following musical notes frequencies. If two different notes are played simultaneously, each note can create its own unique effect on the formation of drops leading to multiple separate streams. This phenomenon is captured in photographs taken with an electric spark flash that highlights how individual droplets follow specific trajectories based on their sizes and velocities influenced by the music they encounter after bouncing off one another, resembling balls made from india-rubber.

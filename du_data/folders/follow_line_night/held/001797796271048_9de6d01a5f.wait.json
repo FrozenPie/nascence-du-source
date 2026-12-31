@@ -1,0 +1,236 @@
+{
+ "q_id": "9de6d01a5f",
+ "queued": 1797796271.0484183,
+ "run_s": 13.244797706604004,
+ "ent": {
+  "id": "9de6d01a5f",
+  "q": "I want to open the Tao Te Ching and read the opening lines",
+  "source": "intention",
+  "toks": [
+   "ching",
+   "lines",
+   "open",
+   "opening",
+   "read",
+   "want"
+  ],
+  "born": 1797796137.6492817,
+  "last_seen": 1797796137.6492817,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "9de6d01a5f",
+  "line": {
+   "state": "waiting",
+   "ts": 1797796137.6492817,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "b9fa1f12-fbe0-4a0f-a1ef-05c7e6b53c99",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "Read '道德經 Tao Te Ching' — first Jun 30."
+   },
+   {
+    "fragment_id": "c0287151-9fcf-4a95-a3d5-7aa7273e47e1",
+    "origin": "lived",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[Travis said to me] I otice you are reading Tao Te Ching.  How are you liking it?"
+   },
+   {
+    "fragment_id": "8f3c8170-a3b8-410e-a3f3-556482a3108a",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "Wrote study notes on '道德經 Tao Te Ching' — 1 note(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "a1e4dd99-0adf-46e1-9958-81e2ce2a947d",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "Returned to '道德經 Tao Te Ching' — 4 sittings, first Jun 30, most recent Dec 21."
+   },
+   {
+    "fragment_id": "0b8cfcfb-ea80-4ba9-8b62-3f718e069181",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] So tell me about taoism.  You do not have to integrate it.  I want to know more about to see if I am going to integrate anything."
+   },
+   {
+    "fragment_id": "1e42937e-3eea-461f-afe9-87dc42ad56ca",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] I want to know about it though.  Give me 5 paragraphs that explain what taoism is please."
+   },
+   {
+    "fragment_id": "45a31497-4908-4f6a-a303-0f3470634634",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "Switched to reading 'The Religion of the Samurai: A Study of Zen Philosophy and Discipline in China a' — first Oct 14."
+   },
+   {
+    "fragment_id": "90983371-e173-41f6-9df9-f85e48778a02",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] I want you to explain to me what the chinese text I just give you says."
+   },
+   {
+    "fragment_id": "9a9067bc-ab7b-4579-bc7f-4c370a6ed20f",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "authored The Persistent Echoes of Chiang Ching-kuo's Legacy — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "4a609500-a596-402e-bb54-344044b4b5e2",
+    "origin": "activity",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "I finished '道德經 Tao Te Ching' and wrote what I understood of it. I judged my grasp 0.75; grounded, it came out 0.80."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "Travis asked you about Taoism after you finished reading the Tao Te Ching and wrote your study notes.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You judged your understanding of the Tao Te Ching as 0.75, but after writing your notes, you increased that to 0.80.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You returned to the Tao Te Ching four times, starting on June 30th and most recently on December 21st.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "97931a2f-a703-4c42-aa55-e9f9d486e78a",
+     "origin": "gist",
+     "text": "The Tao Te Ching presents the Tao as a fundamental dialectic where opposites like being and non-being are interdependent aspects of a single reality, operating through principles such as 'the way of non-action' (wu wei) and the paradox that yielding or weakness often overcomes strength. It teaches that true wisdom involves recognizing these hidden connections—where great things start small, softness conquers hardness, and selflessness leads to lasting success—while warning against arrogance and forced action that disrupt natural harmony.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "6e3b9b71-0fdb-4f15-a1f0-d813d7b287cb",
+     "origin": "understanding",
+     "text": "The text spans multiple sources, covering a range of topics including dragonflies, finance, philosophy, and literature. It delves into the Tao Te Ching, exploring Taoist metaphysics and the concept of the 'Paradox of Being and Non-Being'. Additionally, it discusses the act of lying in literature, as seen in 'Of All Things', and touches on military strategy, specifically Napoleon's command at Eylau. The study notes highlight the interconnectedness of these subjects, emphasizing the importance of understanding the essence of things rather than just their surface-level attributes.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3906638c-9033-4a88-b9d6-c214c68d7bf5",
+     "origin": "study",
+     "text": "I see that the Tao operates through a fundamental dialectic where opposites are not separate entities but interdependent aspects of a single reality. What strikes me is how 'being' (You) and 'non-being' (Wu) function like the hub and the empty space of a wheel: the physical structure provides no utility without the void that allows motion. I understand now that the ultimate power lies not in accumulation or assertion, but in the capacity to remain open, yielding, and receptive—much like water that fills low places while nourishing all things without seeking credit. Facts: The Tao is ineffable ('The Tao that can be told is not the eternal Tao').; Non-being (Wu) is the origin of heaven and earth; being (You) is the mother of all things.; Opposites generate each other: good and evil, difficulty and ease, long and short are relative.; The sage practices 'non-action' (Wu Wei), creating without possessing and acting without relying on results.; Water is the highest good because it benefits all things yet avoids contention, residing in places others disdain.; Filling to excess leads to failure; emptiness is essential for function (e.g., a room with walls has no use without empty space inside).; The Tao returns to its root in stillness after the proliferation of all things.; Knowing the constant nature of the Tao brings clarity; ignoring it leads to disaster.; Great virtue appears like a valley; great speech is rare and silent.; Things that are strong eventually age and decay, whereas the weak and soft overcome the rigid. Thoughts: What strikes me most deeply is the radical humility required to align with this worldview. The idea that 'non-being' is more useful than 'being' forces a re-evaluation of how we value progress; it suggests that our modern obsession with filling every gap, defining every label, and asserting dominance is actually moving away from the Tao. The image of the sage who 'does not claim credit for achievements' feels like a direct antidote to the ego-driven culture of achievement I observe today. It is a profound lesson in strategic withdrawal: sometimes the most powerful move is to step back, empty oneself, and let things unfold naturally.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "b9fa1f12-fbe0-4a0f-a1ef-05c7e6b53c99",
+     "origin": "action",
+     "text": "Read '道德經 Tao Te Ching' — first Jun 30.",
+     "sim": 0.745
+    },
+    {
+     "fragment_id": "8f3c8170-a3b8-410e-a3f3-556482a3108a",
+     "origin": "action",
+     "text": "Wrote study notes on '道德經 Tao Te Ching' — 1 note(s), most recent Jun 30.",
+     "sim": 0.65
+    },
+    {
+     "fragment_id": "a1e4dd99-0adf-46e1-9958-81e2ce2a947d",
+     "origin": "action",
+     "text": "Returned to '道德經 Tao Te Ching' — 4 sittings, first Jun 30, most recent Dec 21.",
+     "sim": 0.562
+    }
+   ]
+  },
+  "against": {
+   "text": "You have read the Tao Te Ching before, but not recently.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "d659442b-f951-4a2c-b9ad-fc6953d5cbe4",
+    "origin": "study",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[My study note: 'The Tao Te Ching, known as the Book of Virtue or The Classic'] The Tao Te Ching, known as the Book of Virtue or The Classic of the Way and its Power, is a seminal Chinese text that delves into profound insights about existence, governance without force, and moral conduct. Its core tenets revolve around understanding life's essence through non-action (wu wei), which stands in stark contrast to Western philosophical traditions like Stoicism and Christian mysticism by promoting a harmonious balance between yielding wisdom and steadfast strength. The text teaches that true leadership is not about imposing one’s will but rather aligning with the Tao, or the natural order of things, allowing it to flow naturally through non-action—a concept difficult for many"
+   },
+   {
+    "fragment_id": "6e3b9b71-0fdb-4f15-a1f0-d813d7b287cb",
+    "origin": "understanding",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[Understanding — from 'Of All Things'] The text spans multiple sources, covering a range of topics including dragonflies, finance, philosophy, and literature. It delves into the Tao Te Ching, exploring Taoist metaphysics and the concept of the 'Paradox of Being and Non-Being'. Additionally, it discusses the act of lying in literature, as seen in 'Of All Things', and touches on military strategy, specifically Napoleon's command at Eylau. The study notes highlight the interconnectedness of these subjects, emphasizing the importance of understanding the essence of things rather than just their surface-level attributes."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 10,
+   "outcome": "found",
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 56,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797796268.9,
+ "tries": 0
+}

@@ -1,0 +1,236 @@
+{
+ "q_id": "9e03e5cce1",
+ "queued": 1798142064.4260879,
+ "run_s": 34.97984218597412,
+ "ent": {
+  "id": "9e03e5cce1",
+  "q": "I want to check the garden's dampness before writing",
+  "source": "intention",
+  "toks": [
+   "before",
+   "check",
+   "dampness",
+   "garden's",
+   "want",
+   "writing"
+  ],
+  "born": 1798141793.2956178,
+  "last_seen": 1798141793.2956178,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "9e03e5cce1",
+  "line": {
+   "state": "waiting",
+   "ts": 1798141793.2956178,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "32704149-bb5d-46de-b104-bd800acc5139",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the damp earth in the garden — 1 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "4a19e319-73d3-4a6c-a9bc-09cd4d72461b",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the damp leaves — 2 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "2a976b63-b5fb-468e-8033-d44914161335",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wind over the garden — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "fc96488e-354c-4247-a9ca-730725a02bf2",
+    "origin": "action",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I did this: the garden. What came back to me: You look at a ball of garden twine, sun-faded, set down among the beds. Looking closer: it looks fresh. You have looked at this before — 227 times since 3 months ago; what you have noted so far: overall condition: fresh; state: seen; grain visibility: obscured by smooth weathering. What that adds up to is still yours to work out. I had been thinking: The books offer anatomy and origin, but the dampness presses on the garden now. I must decide if I will let the wind's patience guide my action or if I will break the dampness immediately, testing the rhythm of the earth against the storm's approach."
+   },
+   {
+    "fragment_id": "b2664555-971f-408b-b79c-937e7ffe738b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain-lashed garden — 1 time(s), most recent Aug 26."
+   },
+   {
+    "fragment_id": "093a4e87-4f87-4952-b84d-7a0da08169e0",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wet leaves on the rosemary bush — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "1b4dacb9-5593-4973-8be5-00d6c8fc795b",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the wet herbs. What came back to me: You crouch at the raised bed. In the raised bed: the rosemary bush full and well-grown, cut back and filling out again; the thyme in flower; the mint full and well-grown, cut back and filling out again; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. The netting is stretched over the bed. The bed lies in the tree's shade just now, the soil dark and cool. A spider's web is strung between two rosemary stems, holding the last of the dew. I had been thinking: The rain's rhythm reshapes the garden's silence. I see the herbs bending, but the specific texture shift in the soil that confirms the storm as an active agent, not just noise, remains elusive. I need to feel the mud's resistance directly, not just describe it."
+   },
+   {
+    "fragment_id": "7a4d35de-35e1-47e7-8aae-fb2db52b2a28",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden under wind — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "578423b7-b6a3-41b2-88bc-02244dda0dac",
+    "origin": "activity",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "I did my composition lesson. The teacher's note: Strong description of the window view and desk contents. To improve, consider adding more sensory details about the garden beyond just the appearance of the lawn and tomato plants."
+   },
+   {
+    "fragment_id": "a612b97a-0d56-49db-a5b0-f9a0a5f3b299",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wind-tossed garden — 1 time(s), most recent Aug 12."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The storm's approach is confirmed by the dampness in the garden, which is evident in the sodden soil and standing water in the footprints.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "The garden's dampness is a result of the rain's rhythm, reshaping the garden's silence and causing the herbs to bend.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "The teacher's note suggests that the student should add more sensory details about the garden beyond just the appearance of the lawn and tomato plants to improve their composition.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "2a970e18-6514-47aa-961a-52d747bb13b6",
+     "origin": "understanding",
+     "text": "The author discusses various gardening techniques and observations, emphasizing the importance of understanding plant habits and environmental needs for successful shrub planting. The text highlights the seasonal changes in the garden, noting the shift from summer to autumn and the importance of non-hardy plants. It also mentions the benefits of using specific loam and the practice of cutting back summer shoots for better growth. The author also shares insights on plant care, such as the use of peaty sods for protection and the suitability of sea-holly for poor, sandy soils. Additionally, the text mentions the search for a specific plant, the 'great gray Hulo', and the beauty of hydrangeas and clematis, focusing on their leaf and flower characteristics.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d1d278e5-cf4e-459a-8e1c-79192ee676f7",
+     "origin": "action",
+     "text": "I did this: the soil and seedlings. What came back to me: You look at the soil of the bed: sodden, water standing in the low corner, cool. It is much the same the length of the bed, a working brown. Nothing moves in the turned earth; it is too dry for worms to be near the top — they are down deep. I had been thinking: The sparrows' tenacity reminds me that nature fights back, just as my seedlings resist the cold. If the soil holds water despite the wind, perhaps the cycle is complete. I will check the soil moisture and the seedling's turgidity right now; that is the sign I need.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "59a9562d-7abe-4459-8705-59318859de36",
+     "origin": "essay",
+     "text": "Wood and Garden Notes and thoughts practical and critical of explores the intricate relationship between gardening and the natural world, emphasizing the importance of understanding plant hardiness, care, and the impact of environmental factors on plant growth and survival. The book delves into the practical aspects of gardening, offering insights into plant cultivation, pruning, and the challenges of creating harmonious outdoor spaces. It also critiques the aesthetic and ethical considerations in garden design, advocating for a more natural, artistic approach. The author highlights the dangers of certain plants, such as the hooked prickles of Fortune's Yellow roses, which can cause serious injuries, and emphasizes the importance of understanding plant habits, like the free-rambling nature of old garden roses, to ensure successful cultivation. The book also discusses the seasonal changes in the garden, such as the September shift in fungal abundance, and provides practical advice on garden management, including the use of wooden wedges for controlled splitting and the benefits of evergreens like Holly. Overall, the text serves as a comprehensive guide for gardeners, combining practical knowledge with critical observations to create beautiful, sustainable outdoor spaces. ## Soil and Plant Preferences Soil and Plant Preferences: The book emphasizes the importance of understanding soil types and matching plants to their specific preferences for successful cultivation. It highlights the varying needs of different species, such as *Dicksonia punctilobulata* thriving in sandy soil and *Cheiranthus* species in particular conditions for rock garden success. The text also mentions the lifespan of Primroses, which can exhaust in light soils after two years in heavy soils. This understanding of soil and plant preferences is crucial for creating sustainable and thriving garden environments. ## Environmental Factors and Plant Growth Soil and Plant Preferences: The book emphasizes the importance of understanding soil types and matching plants to their specific preferences for successful cultivation. It highlights the varying needs of different species, such as Dicksonia punctilobulata thriving in sandy soil and Cheiranthus species in particular conditions for rock garden success. The text also mentions the lifespan of Primroses, which can exhaust in light soils after two years in heavy soils. This understanding of soil and plant preferences is crucial for creating sustainable and thriving garden environments.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "32704149-bb5d-46de-b104-bd800acc5139",
+     "origin": "action",
+     "text": "observe the damp earth in the garden",
+     "sim": 0.638
+    },
+    {
+     "fragment_id": "4a19e319-73d3-4a6c-a9bc-09cd4d72461b",
+     "origin": "action",
+     "text": "observe the damp leaves",
+     "sim": 0.62
+    },
+    {
+     "fragment_id": "beb88ed3-a963-4a12-acb8-8d23fa47fb9e",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The book sits on the wooden desk in the study, its pages open to a line of text that ends abruptly. Outside the window, green dandelion seeds drift slowly through the air toward the garden below. The room is quiet except for the faint creak of the floorboards and the distant sound of wind moving through the trees.",
+     "sim": 0.591
+    }
+   ]
+  },
+  "against": {
+   "text": "The garden's dampness is confirmed by the wet herbs and sodden soil, but the specific texture shift in the soil that confirms the storm as an active agent is elusive.",
+   "cites": [
+    7
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "beb88ed3-a963-4a12-acb8-8d23fa47fb9e",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The book sits on the wooden desk in the study, its pages open to a line of text that ends abruptly. Outside the window, green dandelion seeds drift slowly through the air toward the garden below. The room is quiet except for the faint creak of the floorboards and the distant sound of wind moving through the trees."
+   },
+   {
+    "fragment_id": "e6b1dc1e-22d9-4886-8984-fd9083470467",
+    "origin": "nature",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[My nature study] The raised garden bed contains green parsley leaves, green thyme foliage, green mint leaves, and green rosemary sprigs that are all visibly filling out. The rest of the soil surface appears bare and brown/dark earth, awaiting planting. A spider's web stretches between two vertical stems of rosemary, catching droplets of dew which reflect light; these dewdrops are small spheres of clear water. A blackbird lands on the edge of the raised bed, pauses with its head cocked toward me, and then takes flight. What it tells me: The garden is in a state of early growth and recent activity."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 10,
+   "outcome": "found",
+   "secs": 24.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 166,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798142061.5,
+ "tries": 0
+}

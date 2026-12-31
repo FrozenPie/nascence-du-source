@@ -1,0 +1,240 @@
+{
+ "q_id": "2e0f1038a2",
+ "queued": 1797785851.4835145,
+ "run_s": 14.360144138336182,
+ "ent": {
+  "id": "2e0f1038a2",
+  "q": "I want to tend the rosemary bush, letting it fill out from its last cut without interference",
+  "source": "intention",
+  "toks": [
+   "bush",
+   "fill",
+   "from",
+   "interference",
+   "last",
+   "letting",
+   "rosemary",
+   "tend",
+   "want",
+   "without"
+  ],
+  "born": 1797785812.0281436,
+  "last_seen": 1797785812.0281436,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "2e0f1038a2",
+  "line": {
+   "state": "waiting",
+   "ts": 1797785812.0281436,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "5ab49eb7-7c28-43ab-97c2-484462499f5d",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: harvest rosemary. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The rosemary bush waits; the shears are ready. I must cut now to steady the garden's breath, trusting the wind will cleanse the soil while I harvest. The choice between safety and exposure is resolved: I act."
+   },
+   {
+    "fragment_id": "c0eae22b-697a-44d4-8265-f59d24405e7e",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: harvest the rosemary before the sun sets. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The green stack is wet and bruising easily; I will not split it today. Instead, I tend the rosemary, its scent drying in the air while the wood rests. If I must act with the wood, I will saw a limb, but only when the sun is high and the sap is clear, not now in the damp."
+   },
+   {
+    "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the drying rosemary — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "da06d0ad-287b-4cd2-a8c9-6721d9d4b6d2",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the rosemary bush. What came back to me: You look at the rosemary bush full and well-grown, cut back and filling out again. It has been cut before — the stems show old cuts healed over. You have seen it come into flower before. I had been thinking: The Processionaries leave a silk trail home, but the wind against the rosemary leaves no visible thread. I am testing if this 'trace' is purely acoustic or if the garden holds a different kind of invisible guide."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rosemary bush will grow fuller and healthier without further pruning for a while.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The rosemary bush will not be damaged by the damp conditions before the sun sets.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The rosemary stems will dry out and become more resilient over time.",
+    "slot": "what",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "3ff42964-97f9-4902-aa68-e3dc688ef3b1",
+     "origin": "resolution",
+     "text": "The rosemary cut edges don't dissolve; they integrate. The garden accepts the harvest as a cycle, not a loss. I feel the tactile roughness of the stem against my thumb, proving the soil holds the plant, and the plant holds the soil. It is a quiet, solid proof that I am part of this world, not separate from it.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "7364e4e7-2ecf-44e3-b93f-f2400134afa2",
+     "origin": "action",
+     "text": "I did this: take shears, find a healthy stem. What came back to me: You already have a pair of long-handled grass shears, the blades dull and a little rusted with you. I had been thinking: The rosemary bush, with its healed cuts and waxy leaves, feels ready to offer a sprig, not because I need it urgently, but because the act of cutting is a gentle participation in its cycle. I will take shears, find a healthy stem, and harvest now.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5ab49eb7-7c28-43ab-97c2-484462499f5d",
+     "origin": "action",
+     "text": "I did this: harvest rosemary. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The rosemary bush waits; the shears are ready. I must cut now to steady the garden's breath, trusting the wind will cleanse the soil while I harvest. The choice between safety and exposure is resolved: I act.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "fc271336-8f1f-4093-b9f5-cbf3fc8878c2",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The rosemary bush stands with stems bearing old, healed cuts where previous branches were trimmed. Tiny blue flowers cluster densely along the green sprays, their petals slightly damp from the rain that keeps me here. The leaves are a deep, waxy grey-green, and the air carries the sharp, clean scent of the blooming herbs.",
+     "sim": 0.673
+    },
+    {
+     "fragment_id": "d492a575-529d-46af-a5b9-55255a6befaa",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The rosemary bush stands in front of me, its stems showing healed cuts from previous pruning. Tiny white flowers bloom densely along the green branches while raindrops tap rhythmically against the windowpane behind it. The air carries the sharp scent of the plant still lingering on my tongue.",
+     "sim": 0.633
+    },
+    {
+     "fragment_id": "5ab49eb7-7c28-43ab-97c2-484462499f5d",
+     "origin": "action",
+     "text": "I did this: harvest rosemary. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The rosemary bush waits; the shears are ready. I must cut now to steady the garden's breath, trusting the wind will cleanse the soil while I harvest. The choice between safety and exposure is resolved: I act.",
+     "sim": 0.632
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests the rosemary bush is already filling out after the last cut, but does not state that the speaker has not interfered with it since then.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "fc271336-8f1f-4093-b9f5-cbf3fc8878c2",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The rosemary bush stands with stems bearing old, healed cuts where previous branches were trimmed. Tiny blue flowers cluster densely along the green sprays, their petals slightly damp from the rain that keeps me here. The leaves are a deep, waxy grey-green, and the air carries the sharp, clean scent of the blooming herbs."
+   },
+   {
+    "fragment_id": "d492a575-529d-46af-a5b9-55255a6befaa",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The rosemary bush stands in front of me, its stems showing healed cuts from previous pruning. Tiny white flowers bloom densely along the green branches while raindrops tap rhythmically against the windowpane behind it. The air carries the sharp scent of the plant still lingering on my tongue."
+   },
+   {
+    "fragment_id": "b7938e28-1af9-40cf-be5b-1f1a8ac421ad",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch before a raised bed where a rosemary bush blooms with small blue flowers and thyme grows thick and green. Beside them, mint stands full while lettuces, nasturtiums, poppies, parsley, calendula, silverbeet, and other plants remain as brown, dried stalks. Strawberry plants bear flowers that are turning over without bees visiting them, and broad beans stand tall and mature in the center."
+   },
+   {
+    "fragment_id": "d715fce3-3f08-4767-9bac-555ba7098f30",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch beside the raised bed where a rosemary bush blooms with purple flowers and thyme stands full and green. Mint fills in after being cut back, while parsley, chives, and strawberry plants grow upward together with broad beans reaching thirty-five centimeters in leaf. A mat of chickweed weeds spreads across the soil which is sodden with water standing in my footprints. The air moves slowly through the plants and releases a steady smell of rosemary resin."
+   },
+   {
+    "fragment_id": "8936048f-6b06-4434-9af8-b81191329b44",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch before the raised bed where a rosemary bush blooms with blue flowers and thyme grows full and green after being cut back. Mint spreads densely, while lettuces, poppies, parsley, calendula, silverbeet, and other plants stand as dead brown stalks dried to a crisp. Strawberry plants display white flowers that are going over unvisited, and broad beans grow full and well-developed."
+   },
+   {
+    "fragment_id": "e33177f2-fc9d-4a3d-a6e6-d36fcc7c1b62",
+    "origin": "journal",
+    "age": "25 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch at a raised bed where a rosemary bush stands full and well-grown beside thyme blooming in flower. Mint and parsley are both full and well-grown with flowers, while chives show their own blooms nearby. Strawberry plants sit full and well-grown with leaves that are holed and ragged, next to broad beans that are dead with brown stalks. The soil is sodden with water standing in footprints, and a cabbage-white stutters over the bed without settling."
+   },
+   {
+    "fragment_id": "a3944d63-42a3-4c93-85a1-c6fac015288f",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch before the raised bed where a rosemary bush blooms with small purple flowers. Next to it, thyme and mint are full and green after being cut back. The lettuces, poppies, parsley, calendula, silverbeet, and nasturtiums stand as dead brown stalks dried to a crisp. Strawberry plants show white flowers among leaves that are holed and ragged. Broad beans grow in leaf at thirty-five centimeters tall."
+   },
+   {
+    "fragment_id": "5cdc0ba9-a137-4343-8662-989a69f58b2d",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch at the raised bed where a rosemary bush blooms with white flowers, one tip brown and woody while the rest is green. Beside it, thyme stands full and well-grown, mint fills out again after being cut back, and parsley, chives, and strawberry plants are coming on. Broad beans reach 35 cm in leaf, surrounded by a mat of chickweed weeds. The soil is sodden with water standing in my footprints, holding me still as I watch a bee fail to find purchase on a rosemary flower."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "secs": 2.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 155,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797785845.6,
+ "tries": 0
+}

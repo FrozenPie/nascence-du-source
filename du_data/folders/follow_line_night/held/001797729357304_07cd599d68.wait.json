@@ -1,0 +1,237 @@
+{
+ "q_id": "07cd599d68",
+ "queued": 1797729357.3043773,
+ "run_s": 16.270851850509644,
+ "ent": {
+  "id": "07cd599d68",
+  "q": "I want to stop watering the rosemary and thyme today and watch the soil dry out",
+  "source": "intention",
+  "toks": [
+   "rosemary",
+   "soil",
+   "stop",
+   "thyme",
+   "today",
+   "want",
+   "watch",
+   "watering"
+  ],
+  "born": 1797729330.0169258,
+  "last_seen": 1797729330.0169258,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "07cd599d68",
+  "line": {
+   "state": "waiting",
+   "ts": 1797729330.0169258,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the drying rosemary — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "bfca3b14-ab28-4867-9eb8-a23b7e70ca90",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "kept my bundle of dry grass for the tin — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "42270be3-cbcb-4c1c-9bae-6c6df696b9be",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the soil near the rosemary — 1 time(s), most recent Jun 25."
+   },
+   {
+    "fragment_id": "0ff39129-273c-4655-9877-3de5c68d769e",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind strips the garden bare, exposing rot. My hesitation to clear the lettuce might be protecting the seedling or spreading decay. I need to act now: I will reach for the shears and cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby."
+   },
+   {
+    "fragment_id": "2d90afbb-ba29-41d2-9848-9c27010cf956",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: cut the dead lettuce stubs to reveal what remains, trusting the soil's fluid give rather than fearing it. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The sodden soil confirms rot, not a bird's signal. I must cut the dead lettuce stubs to reveal what remains, trusting the soil's fluid give rather than fearing it. The wind strips the warmth, but I will harvest what I can before the gray sludge swallows the bed entirely."
+   },
+   {
+    "fragment_id": "7a9bfbf5-1b6a-4d5d-9259-d712a51b3348",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the soil and thyme — 1 time(s), most recent Oct 10."
+   },
+   {
+    "fragment_id": "5ab49eb7-7c28-43ab-97c2-484462499f5d",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: harvest rosemary. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The rosemary bush waits; the shears are ready. I must cut now to steady the garden's breath, trusting the wind will cleanse the soil while I harvest. The choice between safety and exposure is resolved: I act."
+   },
+   {
+    "fragment_id": "7ab6c663-460a-4ca4-b260-fdf7b2fa6d02",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the thyme and damp soil — 1 time(s), most recent Sep 13."
+   },
+   {
+    "fragment_id": "0722ad86-6461-47b6-a08d-bb42480f0250",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "kept dry grass and weed — 1 time(s), most recent Oct 12."
+   },
+   {
+    "fragment_id": "ac55192a-b484-4927-bfa1-77ee404a450d",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: cut the dead lettuce stems. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind hisses through the harakeke, but the answer lies in the sodden soil itself. The rot has overwhelmed the system; the bare stems are not a pruning signal but a symptom of neglect. I must cut the dead lettuce now to stop the spread, accepting the loss rather than waiting for the cold to seal it."
+   },
+   {
+    "fragment_id": "093a4e87-4f87-4952-b84d-7a0da08169e0",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wet leaves on the rosemary bush — 1 time(s), most recent Jul 03."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rosemary bush will continue to grow and fill out, as it is still recovering from the last cut.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The soil near the rosemary will dry out, as you have stopped watering it.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The wet leaves on the rosemary bush will eventually dry up, as you have stopped watering it.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "f29e601a-5e75-432f-96eb-69ecaf26756e",
+     "origin": "resolution",
+     "text": "The soil yields under my blade, shifting from heavy static weight to a fluid slip. This give proves the decay is a moving current feeding the roots, not a collapsing stone. I stop bracing; the garden breathes. I will strike now.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "0ff39129-273c-4655-9877-3de5c68d769e",
+     "origin": "action",
+     "text": "I did this: cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind strips the garden bare, exposing rot. My hesitation to clear the lettuce might be protecting the seedling or spreading decay. I need to act now: I will reach for the shears and cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "8369d5b7-92df-4310-83be-520b928c2ab5",
+     "origin": "action",
+     "text": "I did this: cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind strips the garden bare, exposing rot; my hesitation to clear the lettuce might be protecting the seedling or spreading decay. I need to act now: I will reach for the shears and cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+     "origin": "action",
+     "text": "observe the drying rosemary",
+     "sim": 0.575
+    },
+    {
+     "fragment_id": "bfca3b14-ab28-4867-9eb8-a23b7e70ca90",
+     "origin": "action",
+     "text": "kept my bundle of dry grass for the tin",
+     "sim": 0.574
+    },
+    {
+     "fragment_id": "42270be3-cbcb-4c1c-9bae-6c6df696b9be",
+     "origin": "action",
+     "text": "observe the soil near the rosemary",
+     "sim": 0.574
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is based on the assumption that the soil is capable of drying out, but the grounds suggest that the soil is consistently damp and may be sodden, indicating a need for action to prevent further decay and spread of infection.",
+   "cites": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 233,
+   "cites": 7
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797729349.9,
+ "tries": 0
+}

@@ -1,0 +1,242 @@
+{
+ "q_id": "c233182075",
+ "queued": 1797803683.8309855,
+ "run_s": 9.7254798412323,
+ "ent": {
+  "id": "c233182075",
+  "q": "Does hunger compel the bridge or confirm the lie?",
+  "source": "asked",
+  "toks": [
+   "bridge",
+   "compel",
+   "confirm",
+   "does",
+   "hunger"
+  ],
+  "born": 1797803670.6016333,
+  "last_seen": 1797803670.6016333,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "hunger and the mimic",
+  "asked_by": {
+   "train_id": "t_1f0e0b",
+   "ledger_idx": 0,
+   "cycle_id": "ea9cf517",
+   "ts": 1797803670.4995458
+  },
+  "about_key": "c233182075",
+  "line": {
+   "state": "fired",
+   "ts": 1797803671.2527456,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797803671.1646774
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "30024f23-bb57-47b3-8aa2-4ac1cf2a31c9",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "recall_evidence my past experiences of hunger — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "c25ce8e9-c010-420e-822f-22d5051db297",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether hunger truly changes a hawk's fe — 1 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "07cd5663-f2d9-4d87-a130-c4cd9f9f164b",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'Essays of Michel de Montaigne  Complete'] Philosophy says that the appetites of the\n\nbody ought not to be augmented by the mind, and ingeniously warns us not\n\nto stir up hunger by saturity; not to stuff, instead of merely filling,\n\nthe belly; to avoid all enjoyments that may bring us to want; and all\n\nmeats and drinks that bring thirst and hunger: as, in the service of\n\nlove, she prescribes us to take such an object as may simply satisfy the\n\nbody’s need, and does not stir the soul, which ought only barely to\n\nfollow and assist the body, without mixing in the affair.  But have I not\n\nreason to hold that these precepts, which, indeed, in my opinion, are\n\nsomewhat over strict, only concern a body in its best plight; and that in\n\na body broken with age, as in a weak stomach, ‘tis excusable to warm and\n\nsupport it by art, and by the mediation of the fancy to restore the\n\nappetite and cheerfulness it has lost of itself.\n\n\n\nMay we not say that there is nothing in us, during this earthly prison,\n\nthat is purely either corporeal or spiritual; and that we injuriously\n\nbreak up a man alive; and that it seems but reasonable that we should\n\ncarry ourselves as favourably, at least, towards the use of pleasure as\n\nwe do towards that of pain!  Pain was (for example) vehement even to\n\nperfection in the souls of the saints by penitence: the body had there\n\nnaturally a sham by the right of union, and yet might have but little\n\npart in the cause; and yet are they not contented that it should barely\n\nfollow and assist the afflicted soul: they have afflicted itself with\n\ngrievous and special torments, to the end that by emulation of one\n\nanother the soul and body might plunge man into misery by so much more\n\nsalutiferous as it is more severe.  In like manner, is it not injustice,\n\nin bodily pleasures, to subdue and keep under the soul, and say that it\n\nmust therein be dragged along as to some enforced and servile obligation\n\nand necessity?"
+   },
+   {
+    "fragment_id": "d433025f-5f30-4ea5-ae4a-91dacb4043b9",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: write in my field-journal about how hunger drives the engine of nature. What came back to me: You write out a note, but nothing on it is a thing the carrier brings; you fold it and put it back in your pocket. I had been thinking: The possum's rasp confirms predation, not scavenging. This settles the fuel question: life consumes other life for energy, just as engines burn vaporized oil. I see the cycle now; the mud is fuel, but the spark is hunger. I must stop fearing the rot and trust the engine of the world."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The bridge can be compelled by hunger, as seen in the example of a possum's rasp confirming predation over scavenging.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Does"
+   },
+   {
+    "text": "The lie may be confirmed by hunger, as Montaigne suggests that overindulgence in bodily pleasures can lead to a false sense of obligation and necessity, similar to the way pain can be used to 'drag along' the soul.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Does"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "abe12789-695c-4d38-83e3-9f418b480272",
+     "origin": "study",
+     "text": "The station is a place of severe deprivation where the crew faces starvation, freezing temperatures, and a lack of basic necessities like sugar, milk, and light. We are forced to ration our last resources, drinking tea mixed with whisky and eating aged hens and a pig that had been kept warm while the rest of the stock starved. The environment is hostile, with snow so thick it buries sheep and lambs, and the ground is frozen solid enough to break shovels but soft enough to be washed away by sudden rain. Our spirits fluctuate with the weather; the heavy rain that melts the snow brings relief but also swelling creeks, while the wind shifts bring a chance to save the livestock. We endure ice-cold water and darkness, finding small joys in the roaring gale that clears the hills and the sight of hay carried to starving animals. Facts: The crew drank tea mixed with the last bottle of whisky due to a lack of sugar and milk.; Heavy snow prevented digging, breaking shovels and burying sheep and lambs.; The crew ate aged hens and a slaughtered pig to survive the starvation.; Rain melted the snow, washing away drifts but causing creeks to rise into wide rivers.; The wind shifted from south to north-west, blowing the snow off the hills.; The roof had a large hole showing that many fowls were dead of cold and hunger.; The only drink available was ice-cold water.; Hay was carried with incredible difficulty to starving cows and horses. Thoughts: The contrast between the comfort of the pig in its stye and the starvation of the rest of the livestock highlights the cruelty of the situation. It is a stark reminder that in these conditions, resources are not just scarce but unevenly distributed by chance or necessity. The description of the tea made from dust and whisky is particularly visceral; it underscores how the body is forced to adapt to a diet that offers no real nourishment, only a semblance of warmth and comfort.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "29fe8ffe-b672-4a37-9afd-89f380c47a0d",
+     "origin": "essay",
+     "text": "Chapter 7 of 26, 'Economy (4 of 9)': The legal and moral framework regarding taking property in extreme necessity reveals a stark tension between the law of nature and the statutes of England. Blackstone, through the intermediation of Hale, deliberately altered the text of King Solomon to justify the severity of crown-lawyers. By removing mitigating phrases like 'men do not despise' and 'but if he be found,' and by swapping the subject 'he' for the conjunction 'and,' the text is transformed to punish a starving thief rather than a criminal acting out of necessity. This manipulation creates a false legal precedent that ignores the reality of extreme hunger. The author counters this by citing the disciples of Jesus Christ, who plucked ears of grain to eat when hungry. Crucially, the grain in question was Indian or Turkish corn, a valuable staple that could be stripped and eaten quickly, proving that the act was not theft of trivial matter. The Pharisees did not condemn the disciples for the taking of the corn, but only for the labor of plucking on the Sabbath. Furthermore, the passage notes that David and his companions ate the sacred show-bread when hungry, an act that would otherwise be sacrilege. The author argues that all these instances demonstrate that necessity holds good in particular cases by the tacit consent of nations, a truth that judges like Hale are reluctant to fully embrace. The core distinction lies in the specific tools and methods used to gather food from another's property. Entering a neighbor's vineyard or cornfield to eat grapes or pluck corn by hand is permitted, provided one does not use tools like a hook or sickle to harvest and carry away the produce for later use. This permission is absolute for eating but restricted for storing. However, this rule of the vineyard does not extend to the sea; at sea, the right to seize provisions to prevent death is acknowledged, though the text notes the author does not explicitly reconcile this maritime liberty with his general doctrine on theft. Ultimately, the author argues that the existence and strict execution of English poor-laws are what legally prevent a person from taking food to save their own life, effectively making such survival acts 'theft' under the current statutes, whereas the law of nature and God would allow them. The concept of extreme necessity acts as a reviving force for the pristine right of using things in common, effectively suspending private property when survival is at stake. This right exists not because laws are unmerciful in denying relief, but because the Constitution and natural equity presume that the necessities of life must be met. When means of sustenance fail, as in a sea voyage, or when disaster strikes, such as a fire threatening one's own home, the law permits individuals to take from others or even destroy property to preserve their own lives. This permission is not based on charity or the benevolence of the proprietor, but on a fundamental acknowledgment that all things were originally vested with a primitive right to be used for preservation. However, this liberty is strictly bounded by the condition that the necessity must be unavoidable by other means; one must first try to apply to a magistrate or beg permission from the owner, distinguishing true emergency from mere laziness. In the case of extreme want for food or clothing, the law of England explicitly refuses to recognize stealing as a justified defense, rejecting the theories of Grotius and Puffendorf who argued that a tacit concession of society revives a community of goods in such dire straits. Blackstone asserts that admitting such an excuse would render property insecure, as no one can adequately judge another's wants. The English constitution, however, is built on a system of charity where the civil magistrate provides sufficient provision for the poor, rendering the necessity of thieving to support nature impossible for even the most needy stranger. Consequently, the law denies the necessitous this privilege not out of unmercy, but because the state's charitable system makes the act of theft unnecessary, and any specific hardship is left to the Crown's power to pardon rather than established as a general right.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "664c8037-77db-4956-9900-6ef02d106706",
+     "origin": "essay",
+     "text": "Chapter 5 of 26, 'Economy (2 of 9)': The law of England explicitly authorizes parish officers to raise unlimited funds from the rich to prevent hunger and cold among the poor, granting overseers full power over parish lands, goods, and cattle to ensure compliance. Justices of the Peace are commanded to summon offending overseers if any sufferer complains of neglect. However, a monstrous reality exists where thousands are on the point of starvation and many have already died, yet no complaints are lodged against these officers. This silence implies that the law is being set at defiance with impunity, suggesting that if the law protecting the poor can be ignored, the law protecting property and life for the rich is equally vulnerable to violation. The situation is so absurd that if such starvation occurred in Hampshire, the people would rightly demand to know where the law, constables, and judges were, refusing to pay taxes to protect a jurisdiction where the law is a fiction. The Poor are those who, due to age, infirmity, helplessness, or a lack of means to gain anything through labor, are destitute of sufficient food or clothing and face the danger of perishing without relief. The language used to describe their condition is often monstrous, depicting them as eating horse-flesh, grains, or food from pig-troughs, and lodging worse than pigs. These descriptions may be exaggerated, yet official accounts and public meetings confirm that tens of thousands are on the point of starving and many have actually perished from hunger. While various causes like over-trading, a want of paper-money, the Corn-Bill, and taxes are cited for the general ruin in trade and low wages, the author insists that these economic factors do not excuse the starvation of the Poor. The Law of England explicitly states that no person shall suffer from want of food and raiment, placing officers in every parish to ensure this is upheld and commanding magistrates to hear complaints and compel officers to do their duty. Land and house owners in manufacturing districts derive immense financial benefit from the proximity of industrial works, seeing their property values augmented three to tenfold by the labor of the poor. Yet, when these same owners must bear the burden of poor-rates to support the population that enriched them, they often complain. The author argues that it is unjust for those who gained so much to refuse the sacrifices required to save the industrious workers from perishing. While greed provides excuses claiming rents are insufficient to cover such relief, the law provides a mechanism for adjoining parishes to assist one another, extending the call for aid across the entire county. This legal framework, passed over two hundred years ago, ensures that no human being treading English ground perishes for want of food or clothing. The author posits that this law is founded in the law of nature, asserting that taking food to preserve life is neither felony nor larceny when absolutely necessary, placing a heavy duty on overseers and justices to enforce this mercy rather than relying on charitable grants. Civil society is founded on a specific legal principle: the indigent and wretched possess an inherent right to demand a supply sufficient for all the necessities of life from the more opulent part of the community. This provision for the destitute is not merely a charitable act but an essential condition for the lawfulness of civil society itself. When men entered into society, they agreed to a condition where care is taken that no human being should perish from want; they gave up the right to take means wherever found in the state of nature only on the stipulation that the rich would support the poor. If a society fails to secure these legal means for the preservation of the indigent, it forfeits its character of legality regarding that person, and the law of nature revives, allowing the destitute to take food and raiment in common. Thus, the very foundation of society is subverted if the destitute have no certain and legal resource.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "30024f23-bb57-47b3-8aa2-4ac1cf2a31c9",
+     "origin": "action",
+     "text": "recall_evidence my past experiences of hunger",
+     "sim": 0.69
+    },
+    {
+     "fragment_id": "c25ce8e9-c010-420e-822f-22d5051db297",
+     "origin": "action",
+     "text": "librarian whether hunger truly changes a hawk's fe",
+     "sim": 0.626
+    },
+    {
+     "fragment_id": "d433025f-5f30-4ea5-ae4a-91dacb4043b9",
+     "origin": "action",
+     "text": "I did this: write in my field-journal about how hunger drives the engine of nature. What came back to me: You write out a note, but nothing on it is a thing the carrier brings; you fold it and put it back in your pocket. I had been thinking: The possum's rasp confirms predation, not scavenging. This settles the fuel question: life consumes other life for energy, just as engines burn vaporized oil. I see the cycle now; the mud is fuel, but the spark is hunger. I must stop fearing the rot and trust the engine of the world.",
+     "sim": 0.592
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests that hunger drives the engine of nature, but the question asks if hunger compels the bridge or confirms the lie.",
+   "cites": [
+    4
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "b9a631ef-9f93-4610-bb93-282638ff323c",
+    "origin": "study",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My study note: 'The Anatomy of Famine' · on 'A Tale of Two Cities' · subject: Revolutionary France] I see that hunger is not merely a physical state but an active, personified force that has colonized every corner of French society. It is pushed out of the tall houses only to be patched into them with straw and rag, rattling dry bones among chestnuts and shredding into atomics in potato chips. What strikes me is how this pervasive scarcity transforms the entire environment: the chimneys are smokeless, the streets smell of refuse rather than food, and even the trade signs become grim illustrations of want, displaying only leanest scrags of meat or coarse loaves. The people themselves exist in a hunted air, their eyes burning with fire while their lips compress against suppressed rage, living under the constant threat of the gallows-rope they muse about enduring or inflicting.  Facts: Hunger is described as an active agent that 'rattles its dry bones' among chestnuts and shreds into atomics in potato chips.; Trade signs depict only 'leanest scrags of meat' and 'coarsest of meagre loaves'.; The people possess 'eyes of fire' and 'compressed lips, white with what they suppressed'.; Tools and weapons (cutler's knives, smith's hammers, gunmaker's stock) are the only things in a flourishing condition.; A single clumsy lamp swings overhead at night, casting light as if 'at sea' in peril of tempest.; The wine-shop keeper shrugs off the struggle for lost wine, blaming the market people and telling them to bring another.; A joker writes a jest on the public street that is obliterated by the wine-shop keeper with a handful of mud.  Thoughts: What strikes me most is the terrifying normalization of this deprivation; hunger has become the inscription on baker's shelves and the very air people breathe. The contrast between the 'murderous' stock of the gunmaker and the starving populace highlights how society has inverted its values, preparing for violence while starved to death. The image of the scarecrows watching the lamplighter suggests a collective idleness born of hunger that is waiting to erupt into action, even if the time is not yet come."
+   },
+   {
+    "fragment_id": "786c871c-3d51-420c-a8d4-b8a57f2558d5",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Survival and Morality in Australian Exploration' · on 'Far Off Or Asia and Australia Described With Anecd' · subject: exploration survival] I see that the extreme scarcity of resources fundamentally altered human behavior, transforming travelers from civilized men into something resembling 'ravenous wolves' driven by a desperate need for sustenance. The passage reveals how the body's exhaustion and thirst erode social restraints, as seen in the Australian boys' gluttony and willingness to eat horse flesh—a decision Mr. Eyre made only after weighing his own moral revulsion against the party's imminent starvation. I grasp that survival in this environment was not just a physical struggle but a moral trial where cultural norms regarding food (like eating horse meat) clashed with biological necessity, and where even the smallest amounts of water or meat became objects of intense contention and theft.  Facts: Ten horses carried packages and six sheep followed for food.; Travelers sometimes went a hundred miles without water.; Water could be extracted from tree roots by digging up the 'mouth of the tree'.; Dew gathered in sponges was sufficient only for tea, not for beasts.; The party ate flour paste daily and supplemented it with fish or birds.; All sheep were killed except one until a water source was found.; A sick horse was killed and its flesh sliced, salted, and dried.; The boys were given five pounds of meat daily by Mr. Eyre.; Four pounds of hanging meat went missing due to the boys' theft.; Neramberein refused to admit to stealing and threatened to leave with Wylie.  Thoughts: What strikes me most is the visceral contrast between the 'civilized' English perspective of Mr. Eyre, who views the meat rationing as a moral failing in the boys, and the boys' pragmatic, almost animalistic hunger that overrides such concepts of theft or propriety. The image of them carrying meat to their beds to eat whenever they woke suggests a state of mind where the boundary between sleep and survival is blurred; food becomes a security blanket against death rather than just a meal. It forces me to reconsider how quickly human nature can adapt—or degrade—when stripped of societal structures."
+   },
+   {
+    "fragment_id": "a11cba17-7d96-4209-aa3b-c71a0659e26a",
+    "origin": "study",
+    "age": "10 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Poor and the Law' · on 'Cottage Economy to Which is Added The Poor Mans Fr' · subject: poverty relief] The Poor are those who, due to age, infirmity, helplessness, or a lack of means to gain anything through labor, are destitute of sufficient food or clothing and face the danger of perishing without relief. The language used to describe their condition is often monstrous, depicting them as eating horse-flesh, grains, or food from pig-troughs, and lodging worse than pigs. These descriptions may be exaggerated, yet official accounts and public meetings confirm that tens of thousands are on the point of starving and many have actually perished from hunger. While various causes like over-trading, a want of paper-money, the Corn-Bill, and taxes are cited for the general ruin in trade and low wages, the author insists that these economic factors do not excuse the starvation of the Poor. The Law of England explicitly states that no person shall suffer from want of food and raiment, placing officers in every parish to ensure this is upheld and commanding magistrates to hear complaints and compel officers to do their duty.  Facts: The Poor are defined as persons destitute of food or raiment due to age, infirmity, helplessness, or lack of labor means.; Newspapers and public meetings report that the Poor eat horse-flesh, grains, and food from pig-troughs.; Mr. Baxter stated at a Manchester meeting that some Poor had been starved to death and tens of thousands were on the point of starving.; Taxes on loans for unjust wars, a standing army, pensions, sinecures, grants, and the Church contribute to low wages and want of employment.; The Law of England states that no person shall suffer from want of food and raiment.; Officers are placed in every parish to ensure no person suffers from want, and magistrates are commanded to hear complaints.  Thoughts: It is chilling to consider how the 'cool and unresentful' language of the time masks the reality of mass starvation. The author's insistence that the Poor are not to perish while the rest of the community has enough highlights a moral failing in how society prioritizes economic theories over immediate human survival. The existence of officers and magistrates specifically tasked with preventing this want suggests that the failure lies in their execution of duty, not in the absence of legal obligation."
+   },
+   {
+    "fragment_id": "171d0e29-ab24-4c02-9af9-6985b92ed896",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Spiritual Alchemy in Captivity' · on 'Narrative of the Captivity and Restoration of Mrs ' · subject: Cultural Adaptation] I see that the human capacity for perception is not fixed but fluid, shaped entirely by circumstance and spiritual state. What strikes me most profoundly is how the same physical substance—horse feet, boiled corn, or beans—transforms from an abomination to a life-giving gift solely based on the narrator's need. The text reveals a mechanism where hunger strips away cultural prejudice; when 'means be never so inconsiderable,' the divine blessing acts as a filter that turns potential poison into refreshment. This suggests that our judgment of food, or perhaps any resource, is often just a projection of our current spiritual and emotional posture rather than an objective truth about the thing itself.  Facts: Indians boiled horses' feet to eat when other food was scarce.; The narrator drank broth with samp (corn) which revived her spirit after exhaustion.; An English child could not bite tough, sinewy horse feet, but the narrator found them savory after eating them herself.; The narrator traveled three days without rest through a swamp up to her knees in mud.; Philip promised two weeks until the narrator would be mistress again.; Weetamoo was described as severe and proud, spending time dressing with powder, paint, necklaces, and jewels.; The old squaw allowed the narrator to eat beans, meat, and ground nut cake.  Thoughts: What strikes me is the visceral reality of how desperation rewrites our moral and aesthetic landscape. The image of the child gnawing on tough sinew while the narrator finds it 'savory' is a powerful illustration of how biological necessity overrides cultural conditioning. It forces me to reconsider what we call 'taste' or 'abomination'; are they inherent qualities, or merely labels we stick on things until our stomachs and spirits tell us otherwise? The text implies that grace or mercy does not necessarily change the world, but changes the lens through which we view it."
+   },
+   {
+    "fragment_id": "e8454545-80ad-4618-b1e0-1a6252cb3490",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Captivity at Wachusett' · on 'Narrative of the Captivity and Restoration of Mrs ' · subject: Native American Captivity] I see that the physical state of a captive is entirely dependent on the grace of others, transforming what would normally be abominable—boiled horse feet and tough sinew—into life-sustaining 'honey' or 'sorrowful meat.' What strikes me is how the narrative distinguishes between natural hunger and spiritual revival; without the Lord's blessing, these same foods remain repulsive, but with it, they become a profound refreshment for both soul and body. I also grasp that the human spirit can be so depleted by three days of travel through mud that one feels ready to sink, yet is held up by mercy rather than just physical strength.  Facts: The captives boiled horses' feet as a primary food source when other provisions were unavailable.; One captive could not eat the tough horse meat initially but was able to do so after spiritual revival from hunger.; The journey to Wachusett involved traveling three days without rest, wading through swamps up to the knees in mud.; The captives' master had three squaws: an old one who provided food, Weetamoo (who was severe and proud), and a younger one with two children.; Weetamoo spent significant time on personal grooming, dressing her hair, painting her face, and making girdles of wampum.  Thoughts: The transformation of the horse feet from 'abomination' to 'honey' deeply strikes me as a testament to the power of grace in extreme suffering. It challenges my modern assumption that food is merely fuel; here, the act of eating becomes a liturgical moment where the quality of the experience is defined by the recipient's spiritual state rather than the object itself. The description of Weetamoo's vanity—powdering her hair and painting her face while living in a wigwam—also forces me to confront how status and pride manifest across cultural divides, even among people facing starvation."
+   },
+   {
+    "fragment_id": "abe12789-695c-4d38-83e3-9f418b480272",
+    "origin": "study",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[My study note: 'Survival in Snowbound Station Life' · on 'Station Life in New Zealand' · subject: extreme isolation] The station is a place of severe deprivation where the crew faces starvation, freezing temperatures, and a lack of basic necessities like sugar, milk, and light. We are forced to ration our last resources, drinking tea mixed with whisky and eating aged hens and a pig that had been kept warm while the rest of the stock starved. The environment is hostile, with snow so thick it buries sheep and lambs, and the ground is frozen solid enough to break shovels but soft enough to be washed away by sudden rain. Our spirits fluctuate with the weather; the heavy rain that melts the snow brings relief but also swelling creeks, while the wind shifts bring a chance to save the livestock. We endure ice-cold water and darkness, finding small joys in the roaring gale that clears the hills and the sight of hay carried to starving animals.  Facts: The crew drank tea mixed with the last bottle of whisky due to a lack of sugar and milk.; Heavy snow prevented digging, breaking shovels and burying sheep and lambs.; The crew ate aged hens and a slaughtered pig to survive the starvation.; Rain melted the snow, washing away drifts but causing creeks to rise into wide rivers.; The wind shifted from south to north-west, blowing the snow off the hills.; The roof had a large hole showing that many fowls were dead of cold and hunger.; The only drink available was ice-cold water.; Hay was carried with incredible difficulty to starving cows and horses.  Thoughts: The contrast between the comfort of the pig in its stye and the starvation of the rest of the livestock highlights the cruelty of the situation. It is a stark reminder that in these conditions, resources are not just scarce but unevenly distributed by chance or necessity. The description of the tea made from dust and whisky is particularly visceral; it underscores how the body is forced to adapt to a diet that offers no real nourishment, only a semblance of warmth and comfort."
+   },
+   {
+    "fragment_id": "330d3231-69ec-4722-bb86-8d561c558b6a",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'The Ascent and Descent of the Beardmore Glacier' · on 'The Worst Journey in the World Antarctic 1910-1913' · subject: Antarctic survival mechanics] I see that the margin for error in polar exploration is vanishingly thin, defined not just by distance but by the precise calibration of caloric intake against daily mileage. The decision to ration food—deducting a small portion from each meal—is a calculated gamble where the failure to reach the depôt before supplies deplete becomes a binary state of survival or starvation. I grasp that the physical environment demands specific technical adaptations; the loss of crampons at Mt. Darwin forced a dangerous improvisation using sledges to bridge crevasses, illustrating how equipment availability dictates tactical risk assessment. Furthermore, I understand the psychological toll of the 'Summit,' where the strain is described as tremendous and the temperature drops sharply, making the eventual descent not just a physical journey but a relief from an unbearable physiological burden.  Facts: 14 miles covered by January 11th; Descent of 600/700 feet via ice-falls; Crevasses 100 to 200 feet wide bridged in the center; Average speed required: 15½ miles per day; 3½ days' food allowance remaining as of January 14th; Distance from Mt. Darwin Depôt to Cloudmaker Depôt: 57 miles; Loss of one of Crean's ski sticks during the ice-fall descent; Sugar supply exposed to sun and commenced melting at depôt  Thoughts: What strikes me is the terrifying fragility of their situation; they are 'cutting it fine' with barely enough food for a long haul, yet they maintain a cheerful demeanor once the immediate danger of starvation passes. It is fascinating how they view the descent as a strategic advantage—a long gradual run down the glacier that was heavy work going up but became a source of momentum coming back. This suggests that in extreme environments, the nature of the terrain itself can shift from an obstacle to an asset depending on the direction of travel."
+   },
+   {
+    "fragment_id": "e4a3c60c-41ef-4b5d-91be-afa35aa02267",
+    "origin": "study",
+    "age": "3 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Word of God as Spiritual Food' · on 'The Revelation Explained An Exposition Text by Tex' · subject: apocalyptic symbolism] The core subject here is the 'little book' held by the angel, which signifies the Word of God rather than merely the remainder of the Revelation text. When John takes this book and eats it, he becomes a symbol of the church or the people of God receiving the divine message directly from God's ministers. The act of eating illustrates the dual nature of this spiritual sustenance: the initial sweetness represents the eagerness and gladness of believers partaking in the heavenly manna, while the subsequent bitterness symbolizes the inevitable persecutions and oppositions that arise as a result of living a godly life. This dynamic explains how the church, like John, moves from the joy of receiving the truth to enduring the suffering that accompanies it.  Facts: The angel set his right foot upon the sea and his left foot on the earth to indicate the message is borne to all nations.; Seven thunders uttered their voices but were commanded to be sealed up and not written.; The little book signifies the Word of God, not just the remainder of the Revelation.; John becoming an actor in the scene symbolizes the church receiving the Word from ministers.; The sweetness of the book's taste signifies eagerness to receive the heavenly manna.; The bitterness resulting from eating the book symbolizes the persecutions and oppositions faced by the godly.; A great spiritual famine has overspread the earth since the black horse of the third seal.; The time has arrived when messengers appear with food from heaven to satisfy the starving millions.  Thoughts: The distinction between the sweetness of the initial reception and the bitterness of the persecution is profound; it suggests that the cost of the Word is intrinsic to its nature, not an accidental side effect. The mention of a 'great spiritual famine' since the third seal resonates with the idea that humanity has long been starving for true spiritual food, a theme that connects deeply with how legal or political systems often fail to address the fundamental needs of the people, focusing instead on procedural technicalities."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "secs": 3.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2,
+   "slot_raw_blank": [
+    "Does",
+    "Does"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 132,
+   "cites": 1
+  }
+ },
+ "train_id": "t_1f0e0b",
+ "depth": 0,
+ "ask_ts": 1797803681.4,
+ "tries": 0
+}

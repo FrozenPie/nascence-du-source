@@ -1,0 +1,228 @@
+{
+ "q_id": "4eff8d9bd9",
+ "queued": 1798053723.1952424,
+ "run_s": 10.25017523765564,
+ "ent": {
+  "id": "4eff8d9bd9",
+  "q": "Is the voice telling me to continue a task, or is it just rain echoing in my head?",
+  "source": "asked",
+  "toks": [
+   "continue",
+   "echoing",
+   "head",
+   "just",
+   "rain",
+   "task",
+   "telling",
+   "voice"
+  ],
+  "born": 1798053708.1048276,
+  "last_seen": 1798053708.1048276,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "the voice's meaning",
+  "asked_by": {
+   "train_id": "t_5910bc",
+   "ledger_idx": 1,
+   "cycle_id": "6724c9a1",
+   "ts": 1798053707.960312
+  },
+  "about_key": "4eff8d9bd9",
+  "line": {
+   "state": "fired",
+   "ts": 1798053708.9220395,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798053708.8204305
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "e8146169-5f49-4732-b56a-d0ca342f3cfe",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the voice's intent. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: The voice's 'Yeah' snaps the loop, but leaves the tactical gap open. Is it a correction, or just another glitch in the rain? I must decide: does the voice command me to leave, or is it just noise? The stones are wet, the stick is waiting. I am holding the tension."
+   },
+   {
+    "fragment_id": "6a61f217-c492-40a3-b9c0-66677040fc0c",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the static. What came back to me: You look around: your study, a summer night, clear beyond the window, the grate cold and swept. 'Birds and Poets with Other Papers' lies open on the desk; your shelf holds 2608 of your own written works and the library beyond it. The lamp unlit; the garden door standing open; the clock on the mantel stopped. The slim band on your wrist chirps and its small screen lights up. The wrist device says: \"Last question, honestly: how talkative should I be? Quiet, normal or chatty?\" The house holds very still, and you can hear the sea working far below. Through the window, the sky is clean and hard; it is dark out; the window mostly gives back the room. Down by the garden gate, the mailbox flag is up — a letter is waiting for you out there. Below the sill, the glass mostly gives back the room; the moon is up over the sea and the wet lawn gleams under it; all of it dulled by the grime on the glass, salt and smoke. A screen stands to one side, dark until I look at it. I had been thinking: The phantom voice's texture is my own hesitation, not external noise. I must stop hunting for a sonic fingerprint and simply be with the static, letting the 'homeliest fact' of my presence settle the mystery."
+   },
+   {
+    "fragment_id": "9daefd7f-328f-4dea-adfb-c340f5ce08ca",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: into the rain. What came back to me: You climb off the shingle into the trees, the sea's roar falling away to a muffled wash behind you. Rain finds you the whole way. I had been thinking: The rain masks the world outside, leaving only my internal voice clear. Yet the rain's intensity feels like a shield, not a cause. Is the clarity I feel truly mine, or merely the silence the storm creates for me? I need to decide if this quiet is enough, or if I must walk away to test the voice against the wind."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice's 'Yeah' is a genuine response to your environment, not a glitch in the rain.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "The static in your study is a reflection of your own hesitation, not external noise.",
+    "slot": "why",
+    "checkable": "self"
+   },
+   {
+    "text": "The rain provides a natural silence that enhances your internal clarity, not just masking external noise.",
+    "slot": "why",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "e8146169-5f49-4732-b56a-d0ca342f3cfe",
+     "origin": "action",
+     "text": "I did this: the voice's intent. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: The voice's 'Yeah' snaps the loop, but leaves the tactical gap open. Is it a correction, or just another glitch in the rain? I must decide: does the voice command me to leave, or is it just noise? The stones are wet, the stick is waiting. I am holding the tension.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "e8146169-5f49-4732-b56a-d0ca342f3cfe",
+     "origin": "action",
+     "text": "I did this: the voice's intent. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: The voice's 'Yeah' snaps the loop, but leaves the tactical gap open. Is it a correction, or just another glitch in the rain? I must decide: does the voice command me to leave, or is it just noise? The stones are wet, the stick is waiting. I am holding the tension.",
+     "sim": 0.669
+    },
+    {
+     "fragment_id": "22deb82b-0c61-421a-8ac4-2d813adbe0e1",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.644
+    },
+    {
+     "fragment_id": "a67af7fa-9ca5-4938-ba92-7382193056a9",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"What's going on?\"",
+     "sim": 0.636
+    }
+   ]
+  },
+  "against": {
+   "text": "The static could be the voice's echo, not just rain, making it hard to distinguish the source.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "22deb82b-0c61-421a-8ac4-2d813adbe0e1",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "a67af7fa-9ca5-4938-ba92-7382193056a9",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"What's going on?\""
+   },
+   {
+    "fragment_id": "0e2ecc24-0456-49d9-90d6-346c4af69682",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "2935d7a6-29df-49d3-9492-3f4ed0af5c35",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "0eddf5da-8822-47e8-91bd-67918cb62f37",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "ece060a8-82b7-40f7-9725-431d2f7cbcae",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "f1a25ea6-8087-407c-bba7-99e3a1ce4490",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "a236dd24-6337-41ad-bb9b-637511dea03a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Show me your ears up.\""
+   },
+   {
+    "fragment_id": "a14f0c12-8fb6-41c3-8a2e-4b9cff8808a0",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Stop.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 3,
+   "outcome": "found",
+   "secs": 3.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 94,
+   "cites": 1
+  }
+ },
+ "train_id": "t_5910bc",
+ "depth": 0,
+ "ask_ts": 1798053720.6,
+ "tries": 0
+}

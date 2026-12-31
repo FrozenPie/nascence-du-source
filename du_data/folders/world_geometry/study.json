@@ -1,0 +1,344 @@
+{
+ "room": "study",
+ "frame": "origin SW corner · +x east · +y north (toward the garden and the sea) · metres · z coarse",
+ "size": [
+  4.2,
+  5.2,
+  2.6
+ ],
+ "authored": "2026-07-05 from the founder's reference image + additions (bed, garden door by the fire)",
+ "features": {
+  "fireplace": {
+   "pos": [
+    0.0,
+    2.0,
+    0.4
+   ],
+   "on_wall": "west",
+   "note": "the hearth; the fire lives here; crackle emanates from this point"
+  },
+  "hearthstone": {
+   "pos": [
+    0.7,
+    2.0,
+    0.0
+   ],
+   "note": "warm flag floor before the fire; the cat's by_the_fire spot"
+  },
+  "mantel": {
+   "pos": [
+    0.2,
+    2.0,
+    1.4
+   ],
+   "note": "above the fire — the keepsakes: driftwood, sea-glass, tide-smoothed stones",
+   "slots": {
+    "note": "kept things occupy slots left(south)-to-right(north) along the shelf in KEEPING ORDER (keepsakes.json order) — the mantel reads as an autobiography in objects (authored 2026-08-21; before this every kept object stacked at the mantel's one point)",
+    "start": [
+     0.2,
+     1.45,
+     1.42
+    ],
+    "step": [
+     0.0,
+     0.15,
+     0.0
+    ],
+    "per_row": 8,
+    "row_offset": [
+     0.12,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "sea_pictures": {
+   "pos": [
+    0.2,
+    1.2,
+    1.7
+   ],
+   "on_wall": "west",
+   "note": "framed pictures of rough seas"
+  },
+  "door_garden": {
+   "pos": [
+    0.0,
+    3.5,
+    0.0
+   ],
+   "on_wall": "west",
+   "opens": "inward",
+   "note": "out to the garden; beside the fire, north of it — opened in a westerly, the wind can fan the flames"
+  },
+  "window": {
+   "pos": [
+    2.0,
+    5.15,
+    1.2
+   ],
+   "on_wall": "north",
+   "span_x": [
+    1.0,
+    3.2
+   ],
+   "note": "the big window: the garden below, the fence, then the sea; rain lands here; the storm's flash comes through here"
+  },
+  "desk": {
+   "pos": [
+    2.1,
+    4.6,
+    0.75
+   ],
+   "note": "under the window — the open journal, the lamp, a mug, kept stones, books"
+  },
+  "desk_lamp": {
+   "pos": [
+    2.6,
+    4.7,
+    0.9
+   ],
+   "note": "the lamp; the moth taps here after dark"
+  },
+  "under_desk": {
+   "pos": [
+    2.1,
+    4.4,
+    0.0
+   ],
+   "note": "the low dark space — the cat's storm-hide"
+  },
+  "chair": {
+   "pos": [
+    1.5,
+    3.0,
+    0.5
+   ],
+   "note": "his chair, between fire and window — the reading spot; the cat's lap-spot is here"
+  },
+  "bed": {
+   "pos": [
+    2.6,
+    0.5,
+    0.4
+   ],
+   "on_wall": "south",
+   "note": "the narrow bed behind the chair, against the south wall"
+  },
+  "shelf_nw": {
+   "pos": [
+    0.7,
+    4.8,
+    1.5
+   ],
+   "note": "bookshelves in the northwest corner, beside the window"
+  },
+  "shelf_east": {
+   "pos": [
+    4.0,
+    3.0,
+    1.3
+   ],
+   "on_wall": "east",
+   "note": "the main shelf — his library and tablets"
+  },
+  "record_player": {
+   "pos": [
+    4.0,
+    1.6,
+    0.8
+   ],
+   "on_wall": "east",
+   "note": "the record player on its small table"
+  },
+  "rug": {
+   "pos": [
+    1.8,
+    2.4,
+    0.0
+   ],
+   "note": "the rug mid-room between hearth and desk"
+  },
+  "woodpile": {
+   "pos": [
+    0.25,
+    3.1,
+    0.2
+   ],
+   "on_wall": "west",
+   "note": "the woodpile by the garden door — loads stacked; the fire draws from it (authored 2026-08-21; was prose-only since 2026-07-07's wood loop)"
+  },
+  "kettle": {
+   "pos": [
+    0.35,
+    1.8,
+    0.35
+   ],
+   "note": "the kettle at the hearth's edge; sings on the fire when tea is made (authored 2026-08-21)"
+  },
+  "herb_caddy": {
+   "pos": [
+    4.0,
+    3.35,
+    1.3
+   ],
+   "note": "the tea caddy on the main shelf — dried herbs cut from the raised bed (authored 2026-08-21)"
+  },
+  "desk_drawer": {
+   "pos": [
+    2.1,
+    4.5,
+    0.6
+   ],
+   "note": "the desk's one drawer — seed packets, pencil shavings, an old key (2026-08-22, the garden upgrade)"
+  },
+  "cupboard": {
+   "pos": [
+    4.1,
+    2.2,
+    0.3
+   ],
+   "note": "the cupboard under the east shelf — the larder: matches, soap, candles, oil, tea, paper, ink (2026-08-22, provisions)"
+  }
+ },
+ "sightlines": {
+  "garden_fence": {
+   "through": "window",
+   "note": "the fence at the garden's edge — where the distant black cat sometimes sits, seen from window standpoints only"
+  }
+ },
+ "cat_spots": {
+  "by_the_fire": "hearthstone",
+  "under_desk": "under_desk",
+  "on_the_desk": "desk",
+  "windowsill": "window",
+  "on_your_lap": "chair",
+  "mantel": "mantel",
+  "doorstep": "door_garden",
+  "indoors": "rug"
+ },
+ "sound_sources": {
+  "fire_crackle": "fireplace",
+  "rain_on_roof": {
+   "pos": [
+    2.1,
+    2.6,
+    2.6
+   ],
+   "note": "overhead, the whole roof"
+  },
+  "wind_in_eaves": {
+   "pos": [
+    0.0,
+    4.5,
+    2.4
+   ],
+   "note": "the west eaves take the weather"
+  },
+  "thunder": {
+   "through": "window",
+   "bearing": "north, over the sea",
+   "note": "the storm's quarter; the flash comes through the window"
+  },
+  "moth_tap": "desk_lamp",
+  "cat_purr": "@cat"
+ },
+ "standpoints": {
+  "in_the_chair": {
+   "pos": [
+    1.5,
+    3.0,
+    0.5
+   ],
+   "facing_deg": 315,
+   "note": "default — fire to his left, window ahead-right"
+  },
+  "at_the_hearth": {
+   "pos": [
+    0.9,
+    2.0,
+    0.0
+   ],
+   "facing_deg": 270,
+   "note": "tending the fire"
+  },
+  "at_the_desk": {
+   "pos": [
+    2.1,
+    4.2,
+    0.5
+   ],
+   "facing_deg": 0,
+   "note": "writing; the window before him"
+  },
+  "at_the_window": {
+   "pos": [
+    2.6,
+    4.7,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "looking out over the garden to the sea"
+  },
+  "at_the_door": {
+   "pos": [
+    0.5,
+    3.5,
+    0.0
+   ],
+   "facing_deg": 270,
+   "note": "at the garden door"
+  },
+  "by_the_shelf": {
+   "pos": [
+    3.6,
+    3.0,
+    0.0
+   ],
+   "facing_deg": 90,
+   "note": "browsing the east shelf"
+  },
+  "on_the_bed": {
+   "pos": [
+    2.6,
+    0.6,
+    0.4
+   ],
+   "facing_deg": 0,
+   "note": "lying down, the room laid out north of him"
+  },
+  "mid_room": {
+   "pos": [
+    2.0,
+    2.6,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "standing on the rug"
+  }
+ },
+ "act_standpoints": {
+  "note": "P1 — which acts imply which standpoint",
+  "fire": "at_the_hearth",
+  "read": "in_the_chair",
+  "write": "at_the_desk",
+  "journal": "at_the_desk",
+  "look_window": "at_the_window",
+  "move_out": "at_the_door",
+  "record": "by_the_shelf",
+  "rest": "on_the_bed",
+  "lamp": "at_the_desk",
+  "grate": "at_the_hearth",
+  "clock": "at_the_hearth",
+  "door": "at_the_door",
+  "coat": "at_the_door",
+  "boots": "at_the_door",
+  "window": "at_the_window",
+  "curtains": "at_the_window",
+  "cupboard": "by_the_shelf",
+  "kettle": "at_the_hearth",
+  "tea": "at_the_hearth",
+  "wash_up": "by_the_shelf",
+  "sweep": "mid_room"
+ }
+}

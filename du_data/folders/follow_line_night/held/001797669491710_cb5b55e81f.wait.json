@@ -1,0 +1,236 @@
+{
+ "q_id": "cb5b55e81f",
+ "queued": 1797669491.7104247,
+ "run_s": 9.780265092849731,
+ "ent": {
+  "id": "cb5b55e81f",
+  "q": "I want to wait for the light to settle the question of the bank's drainage",
+  "source": "intention",
+  "toks": [
+   "bank's",
+   "drainage",
+   "light",
+   "question",
+   "settle",
+   "wait",
+   "want"
+  ],
+  "born": 1797669108.8539498,
+  "last_seen": 1797669108.8539498,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "cb5b55e81f",
+  "line": {
+   "state": "waiting",
+   "ts": 1797669108.8539498,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "5f482c70-ef7f-418d-8cfb-99143cd00759",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the bank — 2 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "4d894374-9b14-4d2e-9290-5b2aa474ed60",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the canal bank — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "749022b4-4138-4ea1-914e-37a8771f4d98",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the bank's slope — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "5abf6240-55aa-4f12-b26e-7bb3e45f56ed",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the stone bank — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "01eb3800-9284-4094-be6e-d73992fc2c66",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the drain — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "f3551af2-be79-4f29-a9f6-a14dd59333d0",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the incoming tide and reshaped bank — 1 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "05d50996-7054-4b7b-95cf-0cfe352c0aaf",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the hole in the board — 1 time(s), most recent Jul 07."
+   },
+   {
+    "fragment_id": "d66521ae-74ad-460e-8e18-bb3652062f6e",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the moss on the bank — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "61cf0ce7-5949-46bc-8edb-e6e87d05e8b1",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the shadows over the gap — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "b12d9006-268a-4d1d-a3e8-dafd951b5be5",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the grey light at the gap — 3 time(s), most recent Oct 12."
+   },
+   {
+    "fragment_id": "0f80c232-770b-4f7c-b413-9e192765d88e",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the glass — 1 time(s), most recent Nov 15."
+   },
+   {
+    "fragment_id": "fc9cd50e-c3b3-4ecd-a45e-d14e8d47dbf3",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the line where the receding water meets — 1 time(s), most recent Jul 05."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The grey light at the gap was brighter than the shadows over the gap.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The incoming tide and reshaped bank were not observed during the grey light at the gap.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The stone bank was not observed during the grey light at the gap.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "5f482c70-ef7f-418d-8cfb-99143cd00759",
+     "origin": "action",
+     "text": "observe the bank",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "749022b4-4138-4ea1-914e-37a8771f4d98",
+     "origin": "action",
+     "text": "observe the bank's slope",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "01eb3800-9284-4094-be6e-d73992fc2c66",
+     "origin": "action",
+     "text": "observe the drain",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "5f482c70-ef7f-418d-8cfb-99143cd00759",
+     "origin": "action",
+     "text": "observe the bank",
+     "sim": 0.619
+    },
+    {
+     "fragment_id": "4d894374-9b14-4d2e-9290-5b2aa474ed60",
+     "origin": "action",
+     "text": "observe the canal bank",
+     "sim": 0.597
+    },
+    {
+     "fragment_id": "749022b4-4138-4ea1-914e-37a8771f4d98",
+     "origin": "action",
+     "text": "observe the bank's slope",
+     "sim": 0.593
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim relies on the grey light at the gap, which is a specific condition that may not always be present, making it a less reliable indicator.",
+   "cites": [
+    10
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 145,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797669489.5,
+ "tries": 0
+}

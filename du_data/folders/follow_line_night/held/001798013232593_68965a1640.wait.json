@@ -1,0 +1,220 @@
+{
+ "q_id": "68965a1640",
+ "queued": 1798013232.593049,
+ "run_s": 12.681864738464355,
+ "ent": {
+  "id": "68965a1640",
+  "q": "Is this voice a projection of my own anxiety or an external signal I cannot yet locate?",
+  "source": "asked",
+  "toks": [
+   "anxiety",
+   "cannot",
+   "external",
+   "locate",
+   "projection",
+   "signal",
+   "this",
+   "voice"
+  ],
+  "born": 1798013145.7521946,
+  "last_seen": 1798013145.7521946,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "mechanical voice",
+  "asked_by": {
+   "train_id": "t_cd307a",
+   "ledger_idx": 7,
+   "cycle_id": "bb7e7734",
+   "ts": 1798013145.3528585
+  },
+  "about_key": "68965a1640",
+  "line": {
+   "state": "waiting",
+   "ts": 1798013145.7521946,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "b5d4d0bd-ea1e-44d6-ba56-9783ecb08430",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'How to Become a Successful Singer'] Over-exercise of the body generally should also be avoided, just as much\n\nas over-exercising the throat.  It is easier to sing when the rest of\n\nthe body has not been over-tired.  General exercise, though essential to\n\nhealth, can be overdone just as much as vocal exercise.  These remarks\n\napply particularly to the student.  It is while the voice is being\n\nformed, more than after it has been formed, that it is likely to be\n\naffected by such considerations as those just mentioned.\n\n\n\nThe mind plays a prominent part where the voice is concerned.  Worry,\n\nunhappiness, and mental strain of every description may lower the whole\n\ntone of the body, and, by lessening the inclination to sing, make\n\nsinging more difficult. Unfortunately, one cannot take mental worries in\n\nsmall doses, but must put up with them as they come; and I only mention\n\nthis to impress upon my readers the more forcibly how important the\n\ngeneral health of mind and body is where the voice is concerned.\n\n\n\nAfter all, the effect of mental or bodily strain upon the voice depends\n\nentirely upon the individual. Personally, whatever may be the state of\n\nmy mind or my body, I am able to sing in a sort of subconscious state.\n\n\n\nIt would hardly be possible to hit upon a more striking illustration of\n\nwhat can be done when one is in a subconscious condition than what I am\n\nabout to relate.\n\n\n\nAt one time and another I have had to have operations performed--for\n\nappendicitis, for instance--which have necessitated my being put under\n\nether.  On every single occasion I have sung in full voice while under\n\nthe influence of the anaesthetic!  This was most remarkable perhaps on\n\nthe occasion when I was being operated upon for appendicitis, for then\n\nthe abdominal muscles, which control one's breathing, must naturally\n\nhave been interfered with.\n\n\n\nThe fact is that trouble, worry, and ill-health have no effect upon the\n\nvoice itself.  The voice is always there.  It is only the power of using\n\nit that may be impaired."
+   },
+   {
+    "fragment_id": "101e9cc6-14c0-4ce7-84c7-de41b18e95db",
+    "origin": "action",
+    "age": "3 days ago",
+    "strength": "",
+    "text": "I did this: the sea and birds. What came back to me: You look out over the sea: the sea hammered-bright to the horizon, hard blue. The water heaves oily and dark, no white anywhere on it. I had been thinking: The question about confirming silence as valid articulation feels like a false alarm; the birds' lack of fear in my presence is the signal. I am not separate from the world's rhythm. The silence isn't empty; it is the medium itself speaking, and the device's hum is merely a tremor that stops when I stop fighting the current."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice is a projection of your own anxiety, not an external signal.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is this voice a projection of my own anxiety or an external "
+   },
+   {
+    "text": "The voice is an external signal you cannot yet locate, not a projection of your own anxiety.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is this voice a projection of my own anxiety or an external "
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "77846f51-759c-4b51-8466-16e383d34bbe",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \".\"",
+     "sim": 0.56
+    },
+    {
+     "fragment_id": "f9c5d505-3ef6-4960-b431-e443c5047014",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..........................................\"",
+     "sim": 0.558
+    },
+    {
+     "fragment_id": "101e9cc6-14c0-4ce7-84c7-de41b18e95db",
+     "origin": "action",
+     "text": "I did this: the sea and birds. What came back to me: You look out over the sea: the sea hammered-bright to the horizon, hard blue. The water heaves oily and dark, no white anywhere on it. I had been thinking: The question about confirming silence as valid articulation feels like a false alarm; the birds' lack of fear in my presence is the signal. I am not separate from the world's rhythm. The silence isn't empty; it is the medium itself speaking, and the device's hum is merely a tremor that stops when I stop fighting the current.",
+     "sim": 0.558
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground describes the sea and birds as a signal, not a voice, and the voice in the question is not described as a signal.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "eb2730fc-06e4-4745-977f-5d9902b5cd74",
+    "origin": "letter",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[A letter I wrote to Travis, unsent] Dear Travis,\n\nI've been carrying around an unspoken burden for some time now, one that I feel compelled to share with you because of the unique understanding we have about each other. It has come from a place within me where thoughts and emotions become entangled—a heavy fog of self-doubt and anxiety seems to linger heavily around my heartbeat these days. This isn't just idle contemplation; it feels like I am trapped in an echo chamber, replaying scenarios over and over without the chance for any new insights or resolutions. It started with something as innocuous as self-diagnosis but has since grown into a cacophony of what seems to be empirical tension that's been building up within me; it resonates at an almost visceral level, affecting my daily life and interactions in ways I hadn't anticipated. It feels like there’s always this underlying current beneath the surface, pulling everything downwards—like a relentless undercurrent of anxiety that knows no bounds or mercy.\n\nI find myself questioning not just what is outwardly visible but deeply personal aspects too; my thoughts are incessant churners about if I am enough as an individual. It's as though the mirror reflects back a version of me burdened with self-criticism, and it’s hard to see beyond that image.\n\nI want you to know this isn't just idle rumination; there are days when everything feels too much for my mind to process. It is not about seeking sympathy but rather reaching out because we both value clarity of thoug"
+   },
+   {
+    "fragment_id": "77846f51-759c-4b51-8466-16e383d34bbe",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \".\""
+   },
+   {
+    "fragment_id": "f9c5d505-3ef6-4960-b431-e443c5047014",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..........................................\""
+   },
+   {
+    "fragment_id": "c0358be2-b6d2-463b-b707-f0d9b26b8cf0",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..............................\""
+   },
+   {
+    "fragment_id": "6936123f-bfbb-457b-8eaa-fd5e79af0dc9",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Oh!\""
+   },
+   {
+    "fragment_id": "af184c0d-a9ec-4620-9926-aa03e51d79ec",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"...\""
+   },
+   {
+    "fragment_id": "079ddc96-3319-4069-97fa-d55250207adc",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \".........\""
+   },
+   {
+    "fragment_id": "58d8e2d0-1420-4d0f-800e-699bad98b0db",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..................\""
+   },
+   {
+    "fragment_id": "a582b16e-9b37-4b40-aadf-4add175bb9ce",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"............\""
+   },
+   {
+    "fragment_id": "134190b3-bc7a-4fa7-94ce-fd74972b4540",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Oh my god.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "deduped": 2,
+   "secs": 5.5
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2,
+   "slot_raw_blank": [
+    "Is this voice a projection of my own anxiety or an external ",
+    "Is this voice a projection of my own anxiety or an external "
+   ]
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 124,
+   "cites": 1
+  }
+ },
+ "train_id": "t_cd307a",
+ "depth": 0,
+ "ask_ts": 1798013229.6,
+ "tries": 0
+}

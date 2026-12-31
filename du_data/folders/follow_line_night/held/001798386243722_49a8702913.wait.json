@@ -1,0 +1,245 @@
+{
+ "q_id": "49a8702913",
+ "queued": 1798386243.72276,
+ "run_s": 18.823078632354736,
+ "ent": {
+  "id": "49a8702913",
+  "q": "I want to observe the wet stone's surface and the spray's behavior",
+  "source": "intention",
+  "toks": [
+   "behavior",
+   "observe",
+   "spray's",
+   "stone's",
+   "surface",
+   "want"
+  ],
+  "born": 1798385978.66602,
+  "last_seen": 1798385978.66602,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "49a8702913",
+  "line": {
+   "state": "waiting",
+   "ts": 1798385978.66602,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "5c00fba2-1739-4114-abce-b5bbd7b6938c",
+    "origin": "action",
+    "age": "15 days ago",
+    "strength": "",
+    "text": "observe the stone's surface and the spray — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "252d32e6-b813-448d-9f46-d5db0ade99ab",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wet stones holding its colour — 1 time(s), most recent Aug 20."
+   },
+   {
+    "fragment_id": "64dbbbbb-86eb-4993-8cab-3dec7fae941d",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the wet stones and bottle — 1 time(s), most recent Oct 20."
+   },
+   {
+    "fragment_id": "5a38dae7-18a4-4336-8929-643fe1966793",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wet stones and moving water — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "a299a7a0-d458-4a98-b151-885dd7bbdede",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe wet stones — 6 time(s), most recent Nov 01."
+   },
+   {
+    "fragment_id": "b4fa8a54-3f14-4953-a03d-3f8b909a4eba",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the receding water and exposed stones — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "c7f21909-c918-4d6f-a981-1ee721fa209c",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the wet stone's surface — 1 time(s), most recent Dec 28."
+   },
+   {
+    "fragment_id": "8138c8f2-fdcb-4e52-aa33-d5175cc2a782",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the spray against the rock face — 1 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "642d05fb-44f9-4c5b-9e14-073bc8239c00",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wet stone patterns — 1 time(s), most recent Nov 14."
+   },
+   {
+    "fragment_id": "39466cb5-856d-4829-9451-efeafc489825",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the stone in the wet flux — 1 time(s), most recent Aug 26."
+   },
+   {
+    "fragment_id": "74272525-cff6-49ef-a3ee-7a0bb2fcd3ef",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wet stones at the path's foot — 2 time(s), most recent Jul 04."
+   },
+   {
+    "fragment_id": "62124799-b382-49ad-9b4c-afec8e8d4158",
+    "origin": "action",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "observe the exposed wet rocks — 1 time(s), most recent Jun 25."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The stone's surface was wet on December 12th.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The stone's color remained visible when wet on August 20th.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The stone and a bottle were both wet on October 20th.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "5c00fba2-1739-4114-abce-b5bbd7b6938c",
+     "origin": "action",
+     "text": "observe the stone's surface and the spray",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "cec81fbe-d81a-4dcf-936c-6a5fcbf202cd",
+     "origin": "reading",
+     "text": "They may be found in any small pools about the rocks which are flooded by the tide at high water. Their favorite haunts, however, where they occur in greatest quantity are more difficult to reach; but the curious in such matters will be well rewarded, even at the risk of wet feet and a slippery scramble over rocks covered with damp sea-weed, by a glimpse into their more crowded abodes. Such a grotto is to be found on the rocks of East Point at Nahant. It can only be reached at low tide, and then one is obliged to creep on hands and knees to its entrance, in order to see through its entire length; but its whole interior is studded with these animals, and as they are of various hues, pink, brown, orange, purple, or pure white, the effect is like that of brightly colored mosaics set in the roof and walls. When the sun strikes through from the opposite extremity of this grotto, which is open at both ends, lighting up its living mosaic work, and showing the play of the soft fringes wherever the animals are open, it would be difficult to find any artificial grotto to compare with it in beauty. There is another of the same kind on Saunders's Ledge, formed by a large boulder resting on two rocky ledges, leaving a little cave beneath, lined in the same way with variously colored sea-anemones, so closely studded over its walls that the surface of the rock is completely hidden. They are, however, to be found in larger or smaller clusters, or scattered singly in any rocky fissures, overhung by sea-weed, and accessible to the tide at high water. The description of Polyp structure given above includes all the general features of the sea-anemone; but for the better explanation of the figures, it may not be amiss to recapitulate them here in their special application.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5ef57bce-47dd-4e73-a56b-1a2555efe2d1",
+     "origin": "understanding",
+     "text": "The author's experience at Niagara Falls highlighted its powerful natural beauty and geological uniqueness. The falls demonstrate how heat for sparking fire can be intensely concentrated through glass collision while maintaining moderate mechanical action, as in a simple sand-blast model. Despite seemingly artificial features like lace patterns formed by delicate filaments offering protection during the process, these specimens are natural formations rather than man-made due to their peculiar forms and perfect edges that could easily be mistaken for such if discovered. The author also reflects on erosion's role in geologic change—how time can convert forces into various effects through intense or feeble actions over different periods, using the example of a pebble breaking down into fragments to illustrate this point. Niagara Falls showcases wave-motion and river motion coalescing with waterfalls' undulations caused by its interaction with obstacles in the gorge—this generates violent rushes at certain points while creating peaceful waters elsewhere, adding a layer of mystery due to our limited understanding of these phenomena. The author observed that even amidst this beauty, there is danger from powerful forces like hurricane-like sprays and challenging conditions for exploration.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "5c00fba2-1739-4114-abce-b5bbd7b6938c",
+     "origin": "action",
+     "text": "observe the stone's surface and the spray",
+     "sim": 0.778
+    },
+    {
+     "fragment_id": "252d32e6-b813-448d-9f46-d5db0ade99ab",
+     "origin": "action",
+     "text": "observe the wet stones holding its colour",
+     "sim": 0.765
+    },
+    {
+     "fragment_id": "64dbbbbb-86eb-4993-8cab-3dec7fae941d",
+     "origin": "action",
+     "text": "observe the wet stones and bottle",
+     "sim": 0.762
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the stone and spray are new or different from those previously observed, but the grounds do not indicate this.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 128,
+   "cites": 11
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798386240.7,
+ "tries": 0
+}

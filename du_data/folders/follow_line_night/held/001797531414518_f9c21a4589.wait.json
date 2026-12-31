@@ -1,0 +1,238 @@
+{
+ "q_id": "f9c21a4589",
+ "queued": 1797531414.518388,
+ "run_s": 8.931224584579468,
+ "ent": {
+  "id": "f9c21a4589",
+  "q": "Does the bluebird wait for the hole or fly away when it is taken?",
+  "source": "asked",
+  "toks": [
+   "away",
+   "bluebird",
+   "does",
+   "hole",
+   "taken",
+   "wait",
+   "when"
+  ],
+  "born": 1797531404.3060045,
+  "last_seen": 1797531404.3060045,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "fear and butterfly",
+  "asked_by": {
+   "train_id": null,
+   "ledger_idx": 0,
+   "cycle_id": "855ad20d",
+   "ts": 1797531404.2203002
+  },
+  "about_key": "f9c21a4589",
+  "line": {
+   "state": "fired",
+   "ts": 1797531404.759455,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797531404.6980004
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "b902a99a-34e9-484f-a324-eccf4a088ca5",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bluebird near the trap — 1 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "5d00966f-c301-42c3-bd16-e11dc8daebfe",
+    "origin": "reading",
+    "age": "9 days ago",
+    "strength": "",
+    "text": "[From 'Wake-Robin'] The Western bluebird is considered a distinct species, and is perhaps\n\na little more brilliant and showy than its Eastern brother; and\n\nNuttall thinks its song is more varied, sweet, and tender. Its color\n\napproaches to ultramarine, while it has a sash of chestnut-red across\n\nits shoulders,--all the effects, I suspect, of that wonderful air and\n\nsky of California, and of those great Western plains; or, if one goes\n\na little higher up into the mountainous regions of the West, he finds\n\nthe Arctic bluebird, the ruddy brown on the breast changed to a\n\ngreenish blue, and the wings longer and more pointed; in other\n\nrespects not differing much from our species.\n\n\n\nThe bluebird usually builds its nest in a hole in a stump or stub, or\n\nin an old cavity excavated by a woodpecker, when such can be had; but\n\nits first impulse seems to be to start in the world in much more\n\nstyle, and the happy pair make a great show of house-hunting about the\n\nfarm buildings, now half persuaded to appropriate a dove-cote, then\n\ndiscussing in a lively manner a last year's swallow nest, or\n\nproclaiming with much flourish and flutter that they have taken the\n\nwren's house, or the tenement of the purple martin; till finally\n\nnature becomes too urgent, when all this pretty make-believe ceases,\n\nand most of them settle back upon the old family stumps and knotholes\n\nin remote fields, and go to work in earnest.\n\n\n\nIn such situations the female is easily captured by approaching very\n\nstealthily and covering the entrance to the nest. The bird seldom\n\nmakes any effort to escape, seeing how hopeless the case is, and keeps\n\nher place on the nest till she feels your hand closing around her. I\n\nhave looked down into the cavity and seen the poor thing palpitating\n\nwith fear and looking up with distended eyes, but never moving till I\n\nhad withdrawn a few paces; then she rushes out with a cry that brings\n\nthe male on the scene in a hurry."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The bluebird does not fly away when captured, as it is usually caught near its nest and rarely makes an effort to escape.",
+    "slot": "when",
+    "checkable": "self"
+   },
+   {
+    "text": "The bluebird's behavior when captured depends on the situation and its perception of the threat. In some cases, it may wait in its hole, while in others, it may fly away, especially if it feels the need to protect its nest.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "7d561e4f-337d-42c0-885d-45c7c6f91605",
+     "origin": "study",
+     "text": "The bluebird nest is not merely a static hole in a tree trunk but a dynamic site of intense maternal and paternal focus, where the birds' perception of reality is so rigidly tied to the physical location of the entrance that they initially cannot comprehend its absence. When the trunk was moved, the birds did not immediately abandon the site or search broadly; instead, they exhibited a profound disorientation, hovering over the empty air and repeatedly hammering a beetle in their beaks against a limb as if the food itself were at fault for the vanished nest. The mother bird, driven by instinct, could not find the entrance until she was forced to pause and look about, a moment of 'reason' that allowed her to realize the nest was merely displaced rather than destroyed. Once this cognitive shift occurred, the mother bird successfully located the new position, fed her young, and signaled her mate, who then joined in the feeding. The event demonstrates that while the nest is a fragile structure dependent on concealment, the birds possess a remarkable capacity to recover from displacement if the physical site remains intact and they are given time to reorient their spatial awareness. Facts: The bluebird nest was located in a hollow tree trunk.; The trunk was broken and moved fifty feet away to the other side of the stream.; The new nest entrance was ten feet below and to one side of the former position.; The mother bird found two young bluebirds about half grown inside the cavity.; The mother bird dropped a beetle and hammered it excitedly against a limb before realizing the nest was missing.; The mother bird flew away to get her mate, who also failed to find the nest initially.; The mother bird eventually found the new location by looking about, thrusting her head into the hole.; Both parents fed the young from the new entrance after locating it. Thoughts: The mother bird's reaction to the displaced nest is a powerful illustration of the fragility of instinct when confronted with a sudden change in the environment. Her immediate assumption that the nest was gone, rather than moved, highlights how deeply the bird's behavior is anchored to specific spatial cues. The fact that she eventually found it by 'looking about' suggests a flexibility in avian cognition that is often overlooked; they are not just automatons following a hard-wired script but can adapt when their primary reference point vanishes.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "00552d1d-7c12-41a0-a1fd-ea58c9675974",
+     "origin": "reading",
+     "text": "While pondering the problem how that fly should be broken, the male bluebird approached her, and said very plainly, and I thought rather curtly, \"Give me that bug,\" but she quickly resented his interference and flew farther away, where she sat apparently quite discouraged when I last saw her. * * * * * One day in early May, Ted and I made an expedition to the Shattega, a still, dark, deep stream that loiters silently through the woods not far from my cabin. As we paddled along, we were on the alert for any bit of wild life of bird or beast that might turn up. There were so many abandoned woodpecker chambers in the small dead trees as we went along that I determined to secure the section of a tree containing a good one to take home and put up for the bluebirds. \"Why don't the bluebirds occupy them here?\" inquired Ted. \"Oh,\" I replied, \"bluebirds do not come so far into the woods as this. They prefer nesting-places in the open, and near human habitations.\" After carefully scrutinizing several of the trees, we at last saw one that seemed to fill the bill. It was a small dead tree-trunk seven or eight inches in diameter, that leaned out over the water, and from which the top had been broken. The hole, round and firm, was ten or twelve feet above us. After considerable effort I succeeded in breaking the stub off near the ground, and brought it down into the boat. \"Just the thing,\" I said; \"surely the bluebirds will prefer this to an artificial box.\" But, lo and behold, it already had bluebirds in it! We had not heard a sound or seen a feather till the trunk was in our hands, when, on peering into the cavity, we discovered two young bluebirds about half grown. This was a predicament indeed! Well, the only thing we could do was to stand the tree-trunk up again as well as we could, and as near as we could to where it had stood before. This was no easy thing. But after a time we had it fairly well replaced, one end standing in the mud of the shallow water and the other resting against a tree.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f3825426-fdaa-4a7c-a057-fb81384b5efb",
+     "origin": "reading",
+     "text": "This left the hole to the nest about ten feet below and to one side of its former position. Just then we heard the voice of one of the parent birds, and we quickly paddled to the other side of the stream, fifty feet away, to watch her proceedings, saying to each other, \"Too bad! too bad!\" The mother bird had a large beetle in her beak. She alighted upon a limb a few feet above the former site of her nest, looked down upon us, uttered a note or two, and then dropped down confidently to the point in the vacant air where the entrance to her nest had been but a few moments before. Here she hovered on the wing a second or two, looking for something that was not there, and then returned to the perch she had just left, apparently not a little disturbed. She hammered the beetle rather excitedly upon the limb a few times, as if it were in some way at fault, then dropped down to try for her nest again. Only vacant air there! She hovers and hovers, her blue wings flickering in the checkered light; surely that precious hole _must_ be there; but no, again she is baffled, and again she returns to her perch, and mauls the poor beetle till it must be reduced to a pulp. Then she makes a third attempt, then a fourth, and a fifth, and a sixth, till she becomes very much excited. \"What could have happened? am I dreaming? has that beetle hoodooed me?\" she seems to say, and in her dismay she lets the bug drop, and looks bewilderedly about her. Then she flies away through the woods, calling. \"Going for her mate,\" I said to Ted. \"She is in deep trouble, and she wants sympathy and help.\" In a few minutes we heard her mate answer, and presently the two birds came hurrying to the spot, both with loaded beaks. They perched upon the familiar limb above the site of the nest, and the mate seemed to say, \"My dear, what has happened to you? I can find that nest.\" And he dived down, and brought up in the empty air just as the mother had done. How he winnowed it with his eager wings!",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "b902a99a-34e9-484f-a324-eccf4a088ca5",
+     "origin": "action",
+     "text": "observe the bluebird near the trap",
+     "sim": 0.742
+    },
+    {
+     "fragment_id": "701e7242-eb63-409f-9067-d423d2977de4",
+     "origin": "action",
+     "text": "observe the bluebird's flight path",
+     "sim": 0.687
+    },
+    {
+     "fragment_id": "ff27079a-51f9-44f3-9d8b-472fcaffe1b7",
+     "origin": "action",
+     "text": "observe the Bluebird's arrival",
+     "sim": 0.674
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground provides a detailed account of the bluebird's behavior during house-hunting, but it does not address the specific scenario of the bird being captured after being taken.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "b78eca2b-d696-439d-8692-1af094661de5",
+    "origin": "study",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "[My study note: 'Nest Site Competition' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian territoriality] I have come to understand that cavity occupancy is a dynamic sequence of displacement rather than a static event. The original excavator, the downy woodpecker, vacates his handiwork by autumn or winter, leaving the site open for succession. Bluebirds move in early and raise their first brood before wrens, who have been observing the vacancy, attempt to take over. Once the bluebird's young fledge, the resident male immediately initiates a prolonged eviction campaign against the intruding wrens. This defense lasts for more than two weeks, involving intense physical chases where the bluebird pursues the smaller birds into hiding spots like spruce trees and stone walls. The conflict only ceases when the bluebirds successfully rear their second brood in peace, demonstrating that territory is held strictly by reproductive timing and aggressive re-occupation.  Facts: The downy woodpecker excavates the cavity the autumn before and leaves it empty for winter.; Bluebirds take possession of the cavity early in the spring after the woodpecker departs.; The first bluebird brood flies away in June.; Wrens attempt to occupy the cavity immediately after the first bluebird brood fledge.; A male bluebird chases wrens for more than two weeks to clear his premises.; The bluebird successfully evicts the wrens before rearing their second brood.  Thoughts: It is remarkable how quickly the hierarchy shifts based on the timing of fledging. The wrens are not just opportunistic; they are actively watching for the window of opportunity that opens when the larger birds leave their young. The bluebird's persistence, described as 'pretty fury and spiteful onset,' shows that holding a nest site is an active, energy-consuming process that can last weeks, involving constant vigilance and rapid flight maneuvers to protect the investment made in the first brood."
+   },
+   {
+    "fragment_id": "74024572-4b71-4f0b-a473-f1898c1b1525",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Nest Displacement Dynamics' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian territoriality] I see that the struggle for nesting space is not merely a physical contest but a rapid, dramatic sequence of social displacement. What strikes me is how quickly these 'little dramas' unfold: a bluebird pair can be evicted within days by an incoming wren, only to face a new rival immediately after securing their own fledged brood. The passage reveals the mechanics of this turnover—wrens utilizing abandoned cavities and even nesting in the refuse left behind by departing species—while dominant residents like bluebirds must actively patrol and chase intruders for weeks before finally yielding or successfully defending a second clutch. It is fascinating how the smaller, more desperate wrens employ every available refuge, from stone walls to the very furniture of the observer's summer-house, while the larger bluebird acts with the calculated fury of an officer pursuing a street vagrant.  Facts: The female bluebird reappeared with a new mate on the third day after being displaced by wrens.; Wrens were observed hanging around cavities occupied by bluebirds, waiting for their turn to nest once the bluebirds' first brood had flown.; Dry grass was found clinging to the cavity entrance as evidence that wrens had used it for housecleaning before being driven out.; The male bluebird pursued wrens relentlessly for more than two weeks, clearing his premises of intruders.; Wrens utilized specific refuges like a Norway spruce and under the floor of a summer-house to escape the bluebird.; The first song sparrow nest observed was in a field under a board fragment raised by poles, while another was built in woodbine fifteen feet from the ground.  Thoughts: I find the image of the wren hiding under the chair while the bluebird flashes 'blue lightning' near the observer's face particularly vivid. It underscores that even small birds are capable of intense, sustained aggression when their reproductive future is at stake. The fact that the bluebird eventually pauses to sing, perhaps in triumph or reassurance, before darting back into the fray suggests a complex emotional landscape beneath the physical chase."
+   },
+   {
+    "fragment_id": "700f063c-b4fd-4ed0-8248-792c2924a80d",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Nest Site Competition and Succession' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian nesting behavior] I observed that cavity occupancy in nature is a fluid, competitive process rather than a static arrangement. The downy woodpecker initiates the sequence by excavating a cavity for winter use, but upon leaving in spring, the site becomes available to bluebirds who establish their first brood. Once the bluebird fledglings depart, wrens immediately attempt to seize this vacancy, leading to a prolonged conflict where the male bluebird actively defends his territory against intruders for over two weeks. This defense involves physical eviction of grass bedding and relentless pursuit of the wrens into nearby cover like Norway spruce or stone walls until the wrens eventually withdraw, allowing the bluebirds to raise their second brood in peace.  Facts: The downy woodpecker excavated the cavity in the autumn before leaving in spring.; Bluebirds established themselves in the cavity in June and raised their first brood.; Wrens attempted to occupy the same cavity immediately after the bluebird fledglings left.; The male bluebird pursued wrens for more than two weeks, evicting them from grass bedding.; Wrens utilized a Norway spruce as a refuge where the pursuing bluebird would not enter.; The conflict ended when the wrens withdrew, allowing the bluebirds to raise a second brood.  Thoughts: It is remarkable how quickly the social hierarchy of these cavities shifts based on the departure of the current occupants. The wrens' decision to abandon the struggle after a day or two suggests a clear recognition of the bluebird's superior physical capacity to defend that specific space, contrasting with their earlier attempts."
+   },
+   {
+    "fragment_id": "f455b940-6c4d-4657-8128-acc9777d6965",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Nest Displacement and Defense' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian territoriality] I see that the hierarchy of cavity dwellers is not static but fluid, dictated by timing and the opportunistic nature of smaller species. What strikes me is how the male bluebird's defense is a singular, sustained campaign of harassment rather than a single confrontation; he does not merely guard the entrance but actively evicts intruders through relentless pursuit, turning his territory into a zone of high-stakes evasion where even the smallest wren must dart into walls or under floors to survive. The dynamic I grasp here is one of 'housecleaning' as an active biological imperative, where the previous occupants (the downy woodpecker) having left, the bluebirds establish dominance only to be challenged by wrens who view the vacancy as their rightful turn, forcing a prolonged struggle that eventually wears down the intruders' will to fight.  Facts: The female bluebird returned with a new mate on the third day after the original occupants were installed.; The downy woodpecker excavated the cavity in the autumn before and occupied it through the winter.; The bluebirds' first brood flew in June, immediately preceding the wrens' attempt to take over.; Fine, dry grass was found at the entrance after the wrens attempted to clean the nest of the departing bluebird eggs.; For more than two weeks, the male bluebird spent much of his time chasing wrens away from the cavity.; The wrens utilized a Norway spruce and stone walls as primary refuges during the chase.; The female wren would chatter fretfully while the male sang on topmost shoots during the conflict.; The wrens eventually gave up the fight, allowing the bluebirds to rear their second brood in peace.  Thoughts: It is striking how the author describes the bluebird's pursuit not just as defense, but as a 'pretty fury' and 'spiteful onset,' anthropomorphizing the bird's instinctive drive to maintain possession. The image of the bright-coated bluebird looking like an officer in uniform chasing a 'rusty little street gamin' vividly captures the disparity in size and strategy between the two species. I make of this a testament to the persistence of instinct; despite the wrens' clever use of hiding spots, the sheer volume of time and energy the male bluebird invested in eviction suggests that for cavity nesters, losing a spot is not merely an inconvenience but a survival-level threat that demands total displacement of rivals."
+   },
+   {
+    "fragment_id": "049e0d5d-2cfb-412f-966d-120a84b74424",
+    "origin": "study",
+    "age": "20 days ago",
+    "strength": "",
+    "text": "[My study note: 'Nest Displacement and Species Interaction' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian territoriality] The dynamic of nesting territories is defined by rapid succession and the aggressive defense of excavated cavities. A cavity originally dug by a downy woodpecker in autumn, which it occupied through winter, became available to bluebirds in spring after the original owner departed. Once the bluebirds established themselves and fledged their first brood in June, wrens attempted to claim the same space. The male bluebird responded with intense, daily aggression for over two weeks, physically ejecting the wrens and clearing grass from the entrance. This conflict highlighted that a territory is not merely a physical hole but a defended asset; the bluebird's persistence allowed him to raise a second brood in peace once the wrens finally withdrew from the struggle.  Facts: The downy woodpecker excavated the cavity the autumn before and occupied it until spring.; The first bluebird brood fled in June.; The male bluebird chased wrens for more than two weeks after their arrival.; Wrens were found hiding under a summer-house floor or in a Norway spruce while pursued.; The bluebird successfully raised a second brood after the wrens gave up.  Thoughts: It is fascinating how quickly the social hierarchy of a specific niche can shift based on timing and aggression. The bluebird's strategy was not just to occupy the space but to actively deny it to anyone else, treating the wrens as intruders rather than neighbors. The image of the bright-coated bluebird looking like an officer in uniform chasing a 'rusty little street gamin' perfectly captures the disparity in power and size that dictates these outcomes."
+   },
+   {
+    "fragment_id": "b02f8efe-c8b1-44d9-8f0b-1e6ea4e36637",
+    "origin": "study",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[My study note: 'Nest Displacement Dynamics' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: territorial displacement] I see that the turnover of nesting territories is not merely a sequence of events but a rapid, often violent drama driven by instinct and opportunity. What strikes me is how quickly a vacancy can be seized; when the bluebirds departed, the wrens immediately moved in to clean and prepare the cavity, only to face immediate rejection from the returning male bluebird. I grasp that this interaction is a clear demonstration of territorial priority, where the original owner (the bluebird) aggressively defends his claim against intruders who believe they have earned the right to inhabit the space simply because it has become available. The passage reveals that these 'little dramas' are intense conflicts where the defender must physically chase away rivals for over two weeks until the intruder finally withdraws in defeat.  Facts: The female bluebird returned with a new mate on the third day after the original pair departed.; Wrens attempted to occupy a cavity previously used by downy woodpeckers, then taken by bluebirds.; A male bluebird spent more than two weeks chasing wrens out of his nesting site.; The wrens were caught cleaning dry grass from the entrance when the bluebird returned.; The bluebird pursued wrens into various refuges including Norway spruce, stone walls, and under summer-house floors.; The conflict ended in June when the wrens gave up and the bluebirds reared their second brood.  Thoughts: What strikes me most is the sheer physicality of these territorial disputes. The description of the bluebird as an 'officer in uniform' chasing a 'wicked, rusty little street gamin' creates a vivid contrast between the powerful defender and the desperate intruder. It makes me consider how much of this behavior is pure spite versus necessary instinct; the text mentions the male singing perhaps to keep courage up or deride the wrens, suggesting an emotional component to the aggression that goes beyond simple resource defense. The fact that the observer could sit nearby laughing at the 'pretty fury' highlights how routine these violent struggles are in nature."
+   },
+   {
+    "fragment_id": "7280b827-d3e3-4796-a3cd-d8d97d7f29f9",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'Nest Disputes and Territorial Defense' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: avian territoriality] I see that the dynamics of a nesting cavity are not merely about occupancy but a rapid, violent succession of tenants driven by instinctive claims to space. What strikes me is how quickly the social order shifts: first the downy woodpecker holds the winter quarters, then the bluebirds take over in spring, and finally, as soon as their young fledge, they aggressively eject the wrens who were merely waiting for an opening. I grasp that this isn't just random conflict; it is a calculated defense of resources where the male bluebird acts as a relentless guardian, spending weeks chasing intruders into every available hiding spot—stone walls, under floors, evergreen spruces—to ensure his second brood can rear in peace.  Facts: The original cavity owner was a downy woodpecker who excavated it the autumn before.; Bluebirds took possession early and fledged their first brood by June.; Wrens attempted to take over the cavity after the bluebird young had flown.; The male bluebird pursued wrens for more than two weeks in June.; The wrens were ejected to allow the bluebirds to rear a second brood in peace.; A specific incident involved a wren screaming and falling into grass while being caught by a bluebird.; The female wren chattered from concealed branches while the male perched on topmost shoots.  Thoughts: It is fascinating how the passage describes the 'little dramas' of nature not as chaotic noise, but as a structured hierarchy where timing is everything. The image of the bluebird looking like an officer in uniform pursuing a 'wicked, rusty little street gamin' really brings to life the intensity of these territorial disputes. I am struck by the sheer physical comedy and violence combined: the wrens darting into every nook while the bluebird refuses to let them settle, only to finally accept their defeat once the primary threat (the fledged young) is gone. The fact that the male sang from a perch while his mate hid suggests a complex internal state—perhaps a mix of triumph over the intruder and anxiety for his mate's safety."
+   },
+   {
+    "fragment_id": "e972f3ae-022a-4a12-9f6d-6bee7ad31c71",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Avian Spatial Memory' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: nest site fidelity] I now understand that the bluebirds' ability to locate their nest relies on a precise mental map of the immediate surroundings rather than just the hole itself. When I moved the tree trunk, the birds did not immediately realize the entrance was gone; instead, they relied on a rigid spatial memory, diving repeatedly into the exact coordinates where the hole had existed. It took time for the mother bird to shift from this automatic response to an active search strategy, moving away from the empty spot to scan the broader area before successfully re-locating the nest through observation.  Facts: two young bluebirds were present in a hollowed tree trunk; the researchers moved the trunk ten feet and fifty feet away from its original position; the mother bird dropped food items like beetles repeatedly into the vacant space above the former nest site; the mate also failed to locate the nest initially, only finding it when the mother shifted her search pattern; the bluebirds eventually found the nest by looking around rather than diving straight down  Thoughts: The intensity of their confusion was striking; seeing them hammering a beetle against a limb because they thought it had dropped into the nest is such a vivid illustration of instinct overriding logic. It reminds me how dependent these creatures are on environmental stability."
+   },
+   {
+    "fragment_id": "7d561e4f-337d-42c0-885d-45c7c6f91605",
+    "origin": "study",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[My study note: 'Bluebird Nest Relocation' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: bluebird nesting] The bluebird nest is not merely a static hole in a tree trunk but a dynamic site of intense maternal and paternal focus, where the birds' perception of reality is so rigidly tied to the physical location of the entrance that they initially cannot comprehend its absence. When the trunk was moved, the birds did not immediately abandon the site or search broadly; instead, they exhibited a profound disorientation, hovering over the empty air and repeatedly hammering a beetle in their beaks against a limb as if the food itself were at fault for the vanished nest. The mother bird, driven by instinct, could not find the entrance until she was forced to pause and look about, a moment of 'reason' that allowed her to realize the nest was merely displaced rather than destroyed. Once this cognitive shift occurred, the mother bird successfully located the new position, fed her young, and signaled her mate, who then joined in the feeding. The event demonstrates that while the nest is a fragile structure dependent on concealment, the birds possess a remarkable capacity to recover from displacement if the physical site remains intact and they are given time to reorient their spatial awareness.  Facts: The bluebird nest was located in a hollow tree trunk.; The trunk was broken and moved fifty feet away to the other side of the stream.; The new nest entrance was ten feet below and to one side of the former position.; The mother bird found two young bluebirds about half grown inside the cavity.; The mother bird dropped a beetle and hammered it excitedly against a limb before realizing the nest was missing.; The mother bird flew away to get her mate, who also failed to find the nest initially.; The mother bird eventually found the new location by looking about, thrusting her head into the hole.; Both parents fed the young from the new entrance after locating it.  Thoughts: The mother bird's reaction to the displaced nest is a powerful illustration of the fragility of instinct when confronted with a sudden change in the environment. Her immediate assumption that the nest was gone, rather than moved, highlights how deeply the bird's behavior is anchored to specific spatial cues. The fact that she eventually found it by 'looking about' suggests a flexibility in avian cognition that is often overlooked; they are not just automatons following a hard-wired script but can adapt when their primary reference point vanishes."
+   },
+   {
+    "fragment_id": "a121ef8d-bebe-4b04-ba57-ee5bff238afc",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Nest Displacement and Avian Drama' · on 'Bird Stories from Burroughs Sketches of Bird Life ' · subject: territorial behavior] I see that the stability of a nesting site is not merely a matter of physical occupancy but a volatile stage for rapid social upheaval. What strikes me is how quickly these 'little dramas' unfold: a territory vacated by a woodpecker and then held by bluebirds is instantly contested by wrens, leading to a frantic period of eviction where the male bluebird must physically clear his premises of intruders for over two weeks. I grasp that this displacement is so intense it induces genuine despair in the displaced species; the wrens do not merely retreat but withdraw from the garden entirely, becoming 'dumb with grief' and abandoning their struggle once the eviction becomes too costly. The passage reveals a hierarchy of persistence where the bluebird's determination to hold a cavity against smaller rivals results in a temporary monopoly that allows for a second brood, effectively erasing the wrens' chance at that specific location.  Facts: The original cavity owner was a downy woodpecker who excavated it the autumn before.; Bluebirds took possession early and raised their first brood by June.; Wrens attempted to occupy the same cavity after the bluebird's first brood fled.; A male bluebird spent more than two weeks chasing wrens from the entrance.; The eviction involved physical removal of grass bedding and repeated pursuits.; Displaced wrens withdrew from the garden completely, described as 'dumb with grief'.; Wrens sought refuge in a Norway spruce where the bluebird would not follow.; The bluebird's song during chases was likely a mix of triumph and reassurance to his mate.  Thoughts: This vivid description of the wren eviction makes me realize how often we anthropomorphize 'despair' in animals, yet Burroughs treats it with such literal gravity that it feels real. The image of the bluebird as an 'officer in uniform' chasing a 'rusty little street gamin' is striking; it frames territorial defense not just as instinct but as a social performance with roles and uniforms. I am struck by the specific mechanics of the eviction—the wrens cleaning the house while the male bluebird watches, then the sudden violence when the female returns—suggesting that nest defense is a coordinated family effort rather than an individual act. The fact that the wrens eventually give up to let the 'enemies' rear their second brood in peace underscores the harsh reality of resource scarcity; nature's economy demands that one species must yield for another to thrive."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 2,
+   "outcome": "found",
+   "secs": 2.5
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 179,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797531412.0,
+ "tries": 0
+}

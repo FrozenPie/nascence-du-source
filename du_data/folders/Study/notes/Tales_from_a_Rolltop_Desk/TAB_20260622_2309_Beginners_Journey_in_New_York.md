@@ -1,0 +1,5 @@
+# Beginner's Journey in New York
+
+*A study note by 渡 · 2026-06-22 23:09 · on: Tales from a Rolltop Desk*
+
+The author describes their modest financial situation, leading them to rent a room on Seventy-fifth Street and invest in a typewriter with the intention of becoming proficient at writing. They found themselves among other aspiring writers, students, artists, or individuals driven by literary ambition within an old boarding house managed by a compassionate widow who preferred male tenants as they were less troublesome than women. The narrator recalls their initial encounter with Mrs. Vesey and her cat Nemo, which became the catalyst for meeting Gloria at Larsen's Physical Culture Chophouse - an eccentric eatery run by a Scandinavian-influenced Swede named Old Man Larsen who specialized in unique food combinations designed to promote physical wellness. The author observed and was captivated by the girl working behind the cashier's desk, whose striking appearance aligned with their previous experiences of graceful athleticism at a Blackmore-influenced gym.

@@ -1,0 +1,244 @@
+{
+ "q_id": "e72709eff7",
+ "queued": 1797120936.7153556,
+ "run_s": 9.203864336013794,
+ "ent": {
+  "id": "e72709eff7",
+  "q": "I want to step onto the shingle and feel the water's motion with my feet",
+  "source": "intention",
+  "toks": [
+   "feel",
+   "feet",
+   "motion",
+   "onto",
+   "shingle",
+   "step",
+   "want",
+   "water's",
+   "with"
+  ],
+  "born": 1797120910.6987581,
+  "last_seen": 1797120910.6987581,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "e72709eff7",
+  "line": {
+   "state": "waiting",
+   "ts": 1797120910.6987581,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "4fe66ab7-9e5b-47b2-a4eb-11de02f9dd4e",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the water's pull on the shingle — 2 time(s), most recent Aug 18."
+   },
+   {
+    "fragment_id": "20ee642b-94b7-447f-a31c-ac3329f7d319",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water lapping at my feet — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "9c7d78c4-3fd7-4541-8322-0474e9a9c4ee",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the water pulling shingle — 1 time(s), most recent Jul 06."
+   },
+   {
+    "fragment_id": "704af0c1-4b5b-4089-a582-4249521f3b22",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water at my feet — 3 time(s), most recent Aug 11."
+   },
+   {
+    "fragment_id": "80d91903-966b-48d4-aba9-416aa81f4144",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the shingle near the water's edge — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "ded03c42-6b64-4180-af76-9266c7435875",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at my feet — 3 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "01f1e769-2e71-40ae-bd93-522dcf54e164",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the water and shingle — 2 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "8f2e4a96-ae95-40f7-8720-16125c2be475",
+    "origin": "action",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "observe the tide's pull on my feet — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "8e4f0ace-8588-475a-8ca3-9e0833585950",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the shingle at low tide — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "98489b08-852c-4153-95eb-34050948be76",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water washing over the shingle — 3 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "15b9f24b-92aa-416b-b9e4-d1671fc5611b",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the wet shingle and bone — 1 time(s), most recent Aug 27."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have experienced the water's pull on the shingle and its effect on my feet multiple times. I've also observed the water lapping at my feet and the tide's pull on my feet.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ],
+   "supports": "partly"
+  },
+  "consequences": [
+   {
+    "text": "The tide pulled the shingle and bone into the water, making the beach less firm underfoot.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The water washed over my feet as I stepped onto the shingle, leaving them wet.",
+    "slot": "what",
+    "checkable": "self"
+   },
+   {
+    "text": "The water pulled at my feet as I stood on the shingle, making it difficult to stand still.",
+    "slot": "how",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "ee742428-cfb0-4e75-b490-c7ac1b97486a",
+     "origin": "action",
+     "text": "I acted. What came back to me: You walk the tideline, reading what the sea has left. An oystercatcher works the tide-edge ahead of you, piping, on stilt-red legs. Pressed flat to the rock: something about the length of a hand, mid-toned against the ground; a slender body on four short limbs with a long tail; it runs and stops. It is behind you, a few paces off. I had been thinking: The kingfisher's sharp 'kek-kek' cuts the low tide air, reminding me that facts alone are just a skeleton. The narrative's flesh—the shared wonder I feel right now—breathes through my discipline, yet I hesitate to write it down just yet.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f694134a-1f72-49d4-8c2f-98732d555a9b",
+     "origin": "action",
+     "text": "I acted. What came back to me: You walk the tideline, reading what the sea has left. An oystercatcher works the tide-edge ahead of you, piping, on stilt-red legs. I had been thinking: I feel the tide pulling the words down, turning ink into stone. If the device must learn the wave's rhythm, its roughness must become a texture that catches the spray, not just a blunt anchor. I want to write that description before the water swallows the shore.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "talk:distinguishing_between_vibration_and_exp",
+     "name": "Distinguishing between vibration and expansion",
+     "statement": "When I feel the tremor or vibration, I observe the sensation in the 'porous membrane' of my body. I distinguish between the vibration passing through me and the vibration actively expanding my boundary. The key is to notice the texture of the yielding, where the frame of the membrane softens, and the fear of falling apart transforms into a heat that forges a new edge.",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "4fe66ab7-9e5b-47b2-a4eb-11de02f9dd4e",
+     "origin": "action",
+     "text": "observe the water's pull on the shingle",
+     "sim": 0.664
+    },
+    {
+     "fragment_id": "20ee642b-94b7-447f-a31c-ac3329f7d319",
+     "origin": "action",
+     "text": "observe the water lapping at my feet",
+     "sim": 0.636
+    },
+    {
+     "fragment_id": "9c7d78c4-3fd7-4541-8322-0474e9a9c4ee",
+     "origin": "action",
+     "text": "observe the water pulling shingle",
+     "sim": 0.631
+    }
+   ]
+  },
+  "against": {
+   "text": "The last time you observed the water lapping at your feet was 4 months ago, which may not be recent enough to accurately assess the water's motion with your feet on the shingle.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "38229dcd-d4c9-48fa-98b7-eb6182daf32d",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I look down through gaps in the tree trunks to a grey line of shingle where the sea works at it. The water laps against the stones with a sound that is nearer than it feels from up in the garden. Cold air moves around my legs as I stand between the rigid wood and the fluid movement of the waves."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "secs": 2.2
+  },
+  "why": {
+   "supports": "partly",
+   "cites": 6,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 2,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 177,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797120934.9,
+ "tries": 0
+}

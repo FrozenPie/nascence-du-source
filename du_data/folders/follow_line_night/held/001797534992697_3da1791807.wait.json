@@ -1,0 +1,222 @@
+{
+ "q_id": "3da1791807",
+ "queued": 1797534992.6978352,
+ "run_s": 14.538233518600464,
+ "ent": {
+  "id": "3da1791807",
+  "q": "I want to trace the water's flow to see if it turns itself or waits to be forced",
+  "source": "intention",
+  "toks": [
+   "flow",
+   "forced",
+   "itself",
+   "trace",
+   "turns",
+   "waits",
+   "want",
+   "water's"
+  ],
+  "born": 1797534857.101539,
+  "last_seen": 1797534857.101539,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "3da1791807",
+  "line": {
+   "state": "waiting",
+   "ts": 1797534857.101539,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "68ee350f-5b3e-45a6-90af-52007206a79e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the flow of water near the property boun — 1 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "f7140e0d-7be9-4a68-aa11-0f2798b4f124",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water moving against the base of thi — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "22b031a1-af91-40a0-82c1-cd33672aebd3",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the way the water works against the ston — 1 time(s), most recent Aug 20."
+   },
+   {
+    "fragment_id": "4169e486-db6c-4d58-b48e-7a9f50247245",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water working at the path's foot — 64 time(s), most recent Aug 18."
+   },
+   {
+    "fragment_id": "c610ef6d-170d-49bb-b35e-e00c6a57286e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water near the wrack-covered rocks — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "491f39c7-0524-45ab-9115-2d465f0b6791",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water pulling back from stones — 3 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "cd0308a2-7cad-4939-a8b8-889af625a9c1",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the dripping water in the rock-pools — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "0e32eaba-7b5f-44d9-8004-0bbdaff15635",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the moving water — 2 time(s), most recent Sep 13."
+   },
+   {
+    "fragment_id": "b04e2d95-43ad-4845-b8ef-7bba1b56e5ff",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water where it meets the sand — 1 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "5a38dae7-18a4-4336-8929-643fe1966793",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wet stones and moving water — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "7357aa91-8f72-4bad-9031-9e19d0736d56",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the water moving around the rock-pools — 1 time(s), most recent Jul 08."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The water turns itself when it meets the sand.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The water waits to be forced when it moves against the base of the tree.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The water works against the stone when it pulls back from the stones.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "68ee350f-5b3e-45a6-90af-52007206a79e",
+     "origin": "action",
+     "text": "observe the flow of water near the property boun",
+     "sim": 0.669
+    },
+    {
+     "fragment_id": "f7140e0d-7be9-4a68-aa11-0f2798b4f124",
+     "origin": "action",
+     "text": "observe the water moving against the base of thi",
+     "sim": 0.646
+    },
+    {
+     "fragment_id": "22b031a1-af91-40a0-82c1-cd33672aebd3",
+     "origin": "action",
+     "text": "observe the way the water works against the ston",
+     "sim": 0.623
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is too broad, as it does not specify what 'turns itself' or 'waits to be forced' refers to.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "f74d8dad-11b0-4091-b030-ad1602e0a7bf",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The water is a sheet of translucent grey-green, slowly seeping into the gaps between the dark, wet stones. I watch the liquid rise, filling small pockets within the crevices until they are barely visible beneath the surface film. Near my feet lies a tangle composed of bright orange netting and a single yellow float."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "secs": 2.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 101,
+   "cites": 10
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797534990.2,
+ "tries": 0
+}

@@ -1,0 +1,34 @@
+{
+ "last_updated": "2026-08-26T00:03:16.610580+00:00",
+ "ledger_metrics": {
+  "total_findings": 5,
+  "total_hypotheses": 7,
+  "total_tests_recorded": 1
+ },
+ "epistemic_boundary_map": {
+  "reliably_recognized_capabilities": [
+   "Class Isolation & Orphan Models (ORPHAN_MODEL, ORPHANED_SCHEMA)",
+   "Ghost Database Migrations (GHOST_TABLE_MIGRATION, ORM_TABLE_MISMATCH)",
+   "Upward Layer Inversions (Repository importing Service)",
+   "Cross-Domain Coupling Violations (Service calling foreign Domain Repo)",
+   "Topological Structural Outliers (PCA Monolithic Cores via D_code)",
+   "Runtime Behavioral Stalls (AUROC 0.95-0.99 under high severity)"
+  ],
+  "unreliable_or_borderline_capabilities": [
+   "Subtle Latency Degradation (+10% to +20% drag under noise floor)",
+   "Intermittent Glitches buried in nominal variance (25% recall)",
+   "Dead Helper Functions with legitimate framework heuristics"
+  ],
+  "consistent_blind_spots_outside_representation": [
+   "Runtime State Mutation (In-memory global dict mutation)",
+   "Async Blocking Event-Loop Freezes (time.sleep inside async def)",
+   "Syntactically Valid Layer Skips without strict architectural contract",
+   "Granular CRUD Verb Removals without entity symmetry models"
+  ]
+ },
+ "substrate_breakdown": {
+  "Nascence": "Read-only protected observational baseline (14 dormant nodes, 167 isolated core modules, 10,974 telemetry calls)",
+  "PantryManager": "Controlled software-architecture laboratory (Ghost schemas, layer skips, 20-fault tournament clone)",
+  "FreshStart": "Queued controlled adversarial degradation laboratory (6-factor degradation ladder + decision tournament)"
+ }
+}

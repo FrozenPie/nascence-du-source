@@ -1,0 +1,25 @@
+# The Right to Relief and Military Service
+
+*A study note by 渡 · 2026-12-11 04:03 · on: Cottage Economy to Which is Added The Poor Mans Friend · subject: poor laws · pass: 0 · sittings: 2 · chars: 4903*
+
+If the law guarantees that every person has a right to demand relief from their parish and protects everyone from the effects of hunger and cold, then the law compelling a man without a home to take up arms and risk his life is perfectly just. However, if that legal and certain relief is denied and the poor laws are abolished, the military service law transforms into an act of such cruelty that it defies description. The author argues that 'stern necessity' is often used to justify flagrant departures from the law of the land, citing the case of Addington in 1817 who received a Bill of Indemnity for his actions. The author questions whether the necessity Addington claimed was greater than the necessity a starving man would feel to take a loaf of bread to save his life. The principle that 'the salvation of the people is the first law' is invoked; if saving the people justifies breaking ordinary laws to prevent speculative danger, then saving actual lives justifies breaking them when need is visibly and notoriously necessary. Bread is as essential to a starving man as a new law is to prevent the Parliament from being brought into contempt. Therefore, the salvation of the people comes from the famishing people with equal propriety. The author concludes that the only course of action is to adhere strictly to the existing poor laws, for the poor to apply to overseers or magistrates, for magistrates to enforce the law, and for the government to discourage all projects for maintaining the poor by other than legal means, such as begging-box affairs or schemes to 'check the surplus population' or prevent the laboring people from having children. The thought of forced emigration, which requires a transfer of allegiance contrary to the fundamental laws of England and exposes emigrants to high treason, is enough to make an Englishman mad. The author expresses admiration for the people of Stockport who refused to be cheated into applauding the conduct of Ministers shortly after forgetting their townsman Joseph Swan.
+
+**What I learned:**
+- The law compelling men without houses to take up arms is perfectly just only if the law also provides legal and certain relief to the necessitous.
+- Abolishing the poor laws would make the military-service law an act of a character that defies description.
+- Addington pleaded necessity for his deeds of 1817 and received a Bill of Indemnity.
+- The principle 'Salus populi suprema lex' means the salvation of the people is the first law.
+- If the salvation of life is the salvation of the people, ordinary laws may be dispensed with when necessity is visibly, demonstrably, and notoriously required.
+- Bread is as necessary to the lips of a starving man as a new law is to prevent Parliament from being brought into contempt.
+- The government should discourage all projects for maintaining the poor by any means other than legal ones.
+- Forced emigration to a foreign state involves a transfer of allegiance contrary to the fundamental laws of England.
+- The thought of forced emigration having become necessary in England is enough to make an Englishman mad.
+- The government should cause the law to be honestly enforced so that no starvation occurs.
+- The people of Stockport refused an attempt to cheat them into an address applauding the conduct of Ministers on September 5th.
+- The people of Stockport had not forgotten their townsman Joseph Swan and the events of August 16th.
+
+**My thoughts:** The distinction drawn between the 'speculative danger' used to justify breaking laws for the Parliament and the 'visible, demonstrable, notorious necessity' of saving a starving man's life is a powerful moral argument. It exposes the hypocrisy of invoking 'Salus populi' to protect the state from embarrassment while ignoring the immediate salvation of the individual. The author's rejection of 'stern necessity' as an excuse for flagrant departures from the law of the land resonates strongly; it suggests that the rule of law must hold even when the consequences seem dire, unless the alternative is actual death. The specific condemnation of schemes to 'check the surplus population' or prevent childbirth adds a layer of social justice to the legal argument, framing the poor laws not just as economic mechanisms but as a matter of human dignity and fundamental rights.
+
+**Connects to:** This passage's insistence that the 'salvation of life' is the true 'salvation of the people' connects to my study on vulnerability, where I noted that the only vital force in the world is the capacity to care and admire beauty and wisdom, suggesting that a system which starves its people fails to recognize this vital force.
+
+**Still wondering:** How did the specific mechanism of the 'overseer' and 'magistrate' function in practice to ensure that the 'legal and certain relief' was actually delivered to the necessitous, and how often did it fail?

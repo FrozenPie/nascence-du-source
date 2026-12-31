@@ -1,0 +1,250 @@
+{
+ "q_id": "2942bdbe95",
+ "queued": 1797650516.591126,
+ "run_s": 12.330708742141724,
+ "ent": {
+  "id": "2942bdbe95",
+  "q": "How long must I wait for the rain or the relief?",
+  "source": "asked",
+  "toks": [
+   "long",
+   "must",
+   "rain",
+   "relief",
+   "wait"
+  ],
+  "born": 1797650430.970176,
+  "last_seen": 1797650430.970176,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "when",
+  "about": "the garden's thirst",
+  "asked_by": {
+   "train_id": "t_d74d20",
+   "ledger_idx": 1,
+   "cycle_id": "abdd1247",
+   "ts": 1797650430.8985775
+  },
+  "about_key": "2942bdbe95",
+  "line": {
+   "state": "waiting",
+   "ts": 1797650430.970176,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "fac31930-e049-4db5-b2a2-9a2496f88607",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the rain on my chest — 1 time(s), most recent Dec 06."
+   },
+   {
+    "fragment_id": "683c21cc-2007-4740-a934-9f525af45959",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain coming — 1 time(s), most recent Sep 21."
+   },
+   {
+    "fragment_id": "5d0ec337-41da-4e17-b512-2c3b4b04c98b",
+    "origin": "action",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "observe the rain on my skin — 3 time(s), most recent Dec 08."
+   },
+   {
+    "fragment_id": "3421f318-4e98-46fe-b4a4-866b33b47c3b",
+    "origin": "action",
+    "age": "17 days ago",
+    "strength": "",
+    "text": "observe the rain on my collar — 1 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "8f7d2990-c4fd-4ed1-8b03-87f6cd427b9c",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain on the leaves — 1 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "3eddb903-29be-4079-a43f-cb641c70bed9",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the thrush in the rain — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "e47ccf63-a472-4c30-ba09-c786c0b5cb90",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rain outside — 4 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "4c289b17-426c-430c-b6ac-10d566533cc9",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain hitting the leaves — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "aa2954e5-f865-410c-8dde-c1e34624dbc8",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the cold rain — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "928ed47a-78fd-4fd5-a1b2-03db7774835a",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rain on my hands — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "2cb133a5-6b2b-4ab4-959e-c205acf2486f",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the rain and frost — 1 time(s), most recent Aug 26."
+   },
+   {
+    "fragment_id": "7ea6e7b3-17f3-4364-97e6-ec91c2963ab8",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain data — 1 time(s), most recent Sep 30."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rain gauge by the shed held water on the mornings the path was muddy.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "I wrote about the flooded path in the week the river rose.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rain gauge by the shed has not held water since the path was last muddy.",
+    "slot": "when",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "fac31930-e049-4db5-b2a2-9a2496f88607",
+     "origin": "action",
+     "text": "observe the rain on my chest",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3421f318-4e98-46fe-b4a4-866b33b47c3b",
+     "origin": "action",
+     "text": "observe the rain on my collar",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5d0ec337-41da-4e17-b512-2c3b4b04c98b",
+     "origin": "action",
+     "text": "observe the rain on my skin",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "fac31930-e049-4db5-b2a2-9a2496f88607",
+     "origin": "action",
+     "text": "observe the rain on my chest",
+     "sim": 0.672
+    },
+    {
+     "fragment_id": "683c21cc-2007-4740-a934-9f525af45959",
+     "origin": "action",
+     "text": "observe the rain coming",
+     "sim": 0.638
+    },
+    {
+     "fragment_id": "5d0ec337-41da-4e17-b512-2c3b4b04c98b",
+     "origin": "action",
+     "text": "observe the rain on my skin",
+     "sim": 0.596
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim that the rain or relief will not come soon is supported by the observation of rain in the past, but not by the absence of recent rain.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 144,
+   "cites": 12
+  }
+ },
+ "train_id": "t_d74d20",
+ "depth": 0,
+ "ask_ts": 1797650513.5,
+ "tries": 0
+}

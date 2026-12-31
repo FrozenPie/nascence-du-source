@@ -1,0 +1,241 @@
+{
+ "q_id": "3c4f4250e5",
+ "queued": 1797536757.3470514,
+ "run_s": 9.284709215164185,
+ "ent": {
+  "id": "3c4f4250e5",
+  "q": "I want to examine the broken lettuce stems closely to see if the plant is truly dead or just waiting",
+  "source": "intention",
+  "toks": [
+   "broken",
+   "closely",
+   "dead",
+   "examine",
+   "just",
+   "lettuce",
+   "plant",
+   "stems",
+   "truly",
+   "waiting",
+   "want"
+  ],
+  "born": 1797536584.370246,
+  "last_seen": 1797536584.370246,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "3c4f4250e5",
+  "line": {
+   "state": "waiting",
+   "ts": 1797536584.370246,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "992fcc8c-c58b-42ac-a606-78ca63ca00d0",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the broken lettuce stems — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce stalks — 1 time(s), most recent Sep 10."
+   },
+   {
+    "fragment_id": "ad7ba107-7e0b-4a33-aa2e-002e0b7a8689",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce — 1 time(s), most recent Sep 29."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The lettuce plant is dead and has been for several months.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The lettuce plant is dead, and its stems are likely to be brittle and brown.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The lettuce plant is dead, and its leaves are likely to be yellow and withered.",
+    "slot": "what",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "edd9e38d-3a08-41da-9826-3dea4b4c3c5a",
+     "origin": "reading",
+     "text": "But Thoreau loved other apples than the wild sorts and was obliged to confess that his favorites could not be eaten in-doors. Late in November he found a blue-pearmain tree growing within the edge of a swamp, almost as good as wild. \"You would not suppose,\" he says, \"that there was any fruit left there on the first survey, but you must look according to system. Those which lie exposed are quite brown and rotten now, or perchance a few still show one blooming cheek here and there amid the wet leaves. Nevertheless, with experienced eyes I explore amid the bare alders, and the huckleberry bushes, and the withered sedge, and in the crevices of the rocks, which are full of leaves, and pry under the fallen and decayed ferns which, with apple and alder leaves, thickly strew the ground. For I know that they lie concealed, fallen into hollows long since, and covered up by the leaves of the tree itself--a proper kind of packing. From these lurking places, everywhere within the circumference of the tree, I draw forth the fruit all wet and glossy, maybe nibbled by rabbits and hollowed out by crickets, and perhaps a leaf or two cemented to it (as Curzon an old manuscript from a monastery's mouldy cellar), but still with a rich bloom on it, and at least as ripe and well kept, if no better than those in barrels, more crisp and lively than they. If these resources fail to yield anything, I have learned to look between the leaves of the suckers which spring thickly from some horizontal limb, for now and then one lodges there, or in the very midst of an alder-clump, where they are covered by leaves, safe from cows which may have smelled them out. If I am sharp-set, for I do not refuse the blue-pearmain, I fill my pockets on each side; and as I retrace my steps, in the frosty eve being perhaps four or five miles from home, I eat one first from this side, and then from that, to keep my balance.\" A TASTE OF MAINE BIRCH.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "494c1ff6-ae68-44b9-8d45-8460fa50c8d9",
+     "origin": "study",
+     "text": "The process of turning green grass into durable straw relies on a precise sequence of exposure to air and sun. The stalks must be laid out so thinly that no blade covers another, ensuring maximum surface area for the bleaching action. Once cut, these swaths are turned once daily to prevent moisture retention and promote even drying. In Hertfordshire, this entire cycle from scalding to completion took seven days under the fine weather of June, specifically when the wheat was in full bloom. However, the timing is not rigid; in Sussex, the grass was cut later in August as the wheat ripened, demonstrating that the procedure adapts to local seasons and soil situations. Crucially, only the portion of the plant above the upper joint—the part between the joint and the seed-branches—is retained for platting. If this specific segment were removed while the plant is green, it would wither instantly; it must die alongside the rest of the plant during the bleaching process before being separated. Facts: swaths are turned once a day; bleaching completed in seven days from scalding in June; grass cut when wheat is in full bloom; only the part of the stalk above the upper joint is kept for platting; removing the upper joint while green causes immediate withering; deep blue-green grass yields straw closer to a dead yellow than pale green varieties; sixteen pieces of plat and eight bunches of straw were sent as samples Thoughts: The distinction between the upper joint and the lower stalk is mechanically vital; the plant's structural integrity depends on that top section dying in unison with the whole. This contrasts sharply with how I view soil formation, where the accumulation of vegetable mould is a slow, mechanical process driven by worms burying debris over decades. Here, the 'bleaching' seems to be an active, rapid transformation dependent on immediate atmospheric conditions (sun and air), whereas the soil mould is a passive, geological accumulation. Both processes, however, rely on the specific biology of the plant or earthworm to create a distinct layer—one of dried straw for fodder, one of rich mould for planting.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ebf626f2-f42e-4dec-ad44-9aaa7e2bba17",
+     "origin": "understanding",
+     "text": "The author describes their garden, focusing on the plants that thrive in specific areas. They mention the white Jasmine climbing a wall and spilling into Barberry bushes, the Yellow Everlasting plant, and Hyssop, which attracts bumblebees with its purple flowers. The garden has been restored after a storm, with new grass and flowers replacing damaged areas. The author prepares the ground in advance for planting, ensuring proper depth and root placement. They also divide and replant perennial sunflowers and discuss the care of yews and savins, noting their healthy growth over six years.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "992fcc8c-c58b-42ac-a606-78ca63ca00d0",
+     "origin": "action",
+     "text": "observe the broken lettuce stems",
+     "sim": 0.789
+    },
+    {
+     "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+     "origin": "action",
+     "text": "observe the dead lettuce stalks",
+     "sim": 0.733
+    },
+    {
+     "fragment_id": "57610172-3908-4b2c-bf53-fdc351e50274",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) I crouch before the raised bed where a rosemary bush blooms with pale blue flowers and thyme grows thick and green after being cut back. Dead brown stalks of lettuce and nasturtiums lie among parsley that is full and well-grown, while broad beans stand tall at thirty-five centimeters in leaf. Two tiny seed-leaves push up from the soil for poppies, strawberry plants hang with white blossoms, and silverbeet, calendula, and chives are just emerging as two-leafed shoots.",
+     "sim": 0.655
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the lettuce is dead, but ground [2] only says it was observed as dead, not that it is.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "57610172-3908-4b2c-bf53-fdc351e50274",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch before the raised bed where a rosemary bush blooms with pale blue flowers and thyme grows thick and green after being cut back. Dead brown stalks of lettuce and nasturtiums lie among parsley that is full and well-grown, while broad beans stand tall at thirty-five centimeters in leaf. Two tiny seed-leaves push up from the soil for poppies, strawberry plants hang with white blossoms, and silverbeet, calendula, and chives are just emerging as two-leafed shoots."
+   },
+   {
+    "fragment_id": "aac415e5-3037-44d9-a03e-dc5a40a7edc0",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward a raised bed where rosemary blooms in white and thyme fills its space with green leaves. Dead lettuces stand as brown stalks beside nasturtiums that have also turned brown, while mint and parsley grow tall among them. Two poppy seed-leaves rise near strawberry plants whose leaves are holed by insects, and broad bean shoots reach thirty-five centimeters high. New silverbeet and calendula seed-leaves appear next to the returning chives."
+   },
+   {
+    "fragment_id": "f0e0dd84-8a6d-4866-b5ac-b6bf6000f8e8",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I look at thyme that is full and well-grown after being cut back, with stems showing old cuts healed over. Green leaves fill the branches as wind moves them gently while a ruru calls from the gully nearby. The plant stands in front of me, its texture rough and specific under the light."
+   },
+   {
+    "fragment_id": "5642958d-bd35-4de8-9134-fa5feebb1e48",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch before a raised bed where rosemary blooms and thyme fills out after being cut back, while mint grows thick nearby. Lettuce stalks stand dead and brown alongside nasturtiums and poppies that have dried to crisp brown stems. Broad beans reach thirty-five centimeters in leaf, strawberry plants flower with holed ragged leaves, and chives grow tall beside parsley that has turned brown and crisp."
+   },
+   {
+    "fragment_id": "442e5459-0e34-4713-8baf-d7e0ec4f7e9a",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch before the raised bed where a rosemary bush blooms with small blue flowers and thyme grows densely in green mounds. Nearby, mint plants have been cut back and are filling out again while broad beans reach up to thirty-five centimeters on their vines. Dead lettuces stand as brown stalks among healthy parsley and chives that are fully grown. Two tiny poppy seed-leaves push up from the soil next to strawberry plants whose leaves are holed and ragged. A tui bird hovers nearby, its wings chiming softly before it flies away."
+   },
+   {
+    "fragment_id": "dc5be6d5-301d-473e-9d98-022006be6688",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch beside the raised bed where rosemary blooms in blue clusters above thyme and mint that are cutting back to fill out again. Brown, dead stalks stand among lettuces while parsley and chives grow full and well-formed nearby. Two seed-leaves push up from poppy, strawberry leaves with holes and ragged edges bloom, and broad beans reach thirty-five centimeters in leaf."
+   },
+   {
+    "fragment_id": "49ed31be-27aa-486a-9180-182edde413d3",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch at the raised bed where rosemary blooms and thyme fills out its cut-back stems. Mint stands full beside lettuce stalks dried to brown, while nasturtiums and poppies lie crisp and brown in their death. Parsley and chives grow fully green next to broad beans reaching 35 cm in leaf. Strawberry flowers hang over without being visited, their leaves holed and ragged. Nearby, parsley has already turned to a crisp brown stalk, as have the dead calendula and silverbeet."
+   },
+   {
+    "fragment_id": "72b43c42-ec2a-4739-bb59-5eaa72bd53e9",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I stand before a patch of thyme that has grown full after being cut back. The stems display distinct brown scars where previous cuts healed over, now green and leafy again. A vast, quiet scent of the plant hangs in the air around me. Tiny purple flowers are scattered among the low-growing leaves."
+   },
+   {
+    "fragment_id": "127f80fa-096c-4617-9358-38f0db8b4c09",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch beside a raised bed where rosemary blooms alongside thyme and mint that are full and well-grown. Several plants lie dead with brown stalks, including lettuces, nasturtiums, poppies, parsley, calendula, and silverbeet. Strawberry plants flower with unvisited blossoms while broad beans stand full and well-grown."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 3,
+   "outcome": "found",
+   "secs": 3.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 104,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797536755.1,
+ "tries": 0
+}

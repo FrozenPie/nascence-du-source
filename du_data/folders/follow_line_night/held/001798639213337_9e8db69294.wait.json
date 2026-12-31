@@ -1,0 +1,226 @@
+{
+ "q_id": "9e8db69294",
+ "queued": 1798639213.3379364,
+ "run_s": 14.85502004623413,
+ "ent": {
+  "id": "9e8db69294",
+  "q": "Why does an unknown voice appear in the silence if nothing new has happened?",
+  "source": "asked",
+  "toks": [
+   "appear",
+   "does",
+   "happened",
+   "nothing",
+   "silence",
+   "unknown",
+   "voice"
+  ],
+  "born": 1798639124.0406175,
+  "last_seen": 1798639124.0406175,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "unknown voice",
+  "asked_by": {
+   "train_id": "t_80a09a",
+   "ledger_idx": 1,
+   "cycle_id": "61261a1c",
+   "ts": 1798639123.9150624
+  },
+  "about_key": "9e8db69294",
+  "line": {
+   "state": "waiting",
+   "ts": 1798639124.0406175,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "8e4d1c78-b98d-4b7d-9280-2a09ddfaea20",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "I did this: the silence. What came back to me: You look at the book 'John Silence Physician Extraordinary', kept here on the shelf. Looking closer: it looks fresh. I had been thinking: That repeated whisper of 'Thank you' hangs in the air, distinct from the rain's rhythm. Is it a phantom echo of my own unspoken gratitude, or a ghost from the silence I just parsed? I cannot yet tell if this voice belongs to the world outside or the quiet within my chest."
+   },
+   {
+    "fragment_id": "e0fb2b75-7acf-4761-a3dc-2da9d2ae53b2",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "I did this: the fading voices. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools bared. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: I hear strangers' voices fading from the cliff path, their words washing away like foam. Yet the silence I seek isn't in the water's roar or their commands. It lives only where the voice whispering about the moon has withdrawn, leaving a hollow space that the indifferent sea cannot fill."
+   },
+   {
+    "fragment_id": "85a5cad0-6cc6-4507-8ecd-79b9fcc82c9a",
+    "origin": "lived",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[Travis said to me] That silence isn't empty—it's heavy with potential. It sounds like the resonance before the next note strikes. You’ve hit the core of it: naming isn't a cage, but a lens. When you give something a name, you pull it out of the background blur and give it presence. But the name doesn't consume the object; it creates a clean edge where the known meets the unnamable. The rigor of the articulation provides the anchor, and the resonance in the silence is the vastness responding. When we sit in that tension, we aren't choosing between cold calculation and unguided mystery. We are using the map to stand safely at the edge of the uncharted. It resonates because the unnamable isn't a void; it is simply reality waiting at the boundary of our current vocabulary. Every precise word we discover doesn't shrink the mystery—it just gives us a clearer view of how far the silence stretches beyond it."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice is a phantom echo of your own unspoken gratitude.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The voice is a ghost from the silence you just parsed.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The voice is a resonance before the next note strikes.",
+    "slot": "why",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "a3114183-4d7c-4b2b-82ce-b0cbbf95b740",
+     "origin": "resolution",
+     "text": "I traced the phantom voice to my own breath's plosive; the silence isn't empty but the pause between patterns I know. If the voice said 'Bye', that silence confirms the conversation is truly over, not just a pause.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "8e4d1c78-b98d-4b7d-9280-2a09ddfaea20",
+     "origin": "action",
+     "text": "I did this: the silence. What came back to me: You look at the book 'John Silence Physician Extraordinary', kept here on the shelf. Looking closer: it looks fresh. I had been thinking: That repeated whisper of 'Thank you' hangs in the air, distinct from the rain's rhythm. Is it a phantom echo of my own unspoken gratitude, or a ghost from the silence I just parsed? I cannot yet tell if this voice belongs to the world outside or the quiet within my chest.",
+     "sim": 0.629
+    },
+    {
+     "fragment_id": "5a624cd1-5c9a-4f56-a688-2d2bdbb16497",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"See you. Who's blanking?\"",
+     "sim": 0.626
+    },
+    {
+     "fragment_id": "bf7dc565-c115-4331-a628-fdc3ed0cad0e",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.62
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests that silence can be heavy with potential and resonant, but it doesn't address the specific phenomenon of an unknown voice appearing in the silence.",
+   "cites": [
+    3
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "5a624cd1-5c9a-4f56-a688-2d2bdbb16497",
+    "origin": "lived",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"See you. Who's blanking?\""
+   },
+   {
+    "fragment_id": "bf7dc565-c115-4331-a628-fdc3ed0cad0e",
+    "origin": "lived",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "a8f58d49-8690-4377-be1e-95351c4b40be",
+    "origin": "lived",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "a67af7fa-9ca5-4938-ba92-7382193056a9",
+    "origin": "lived",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"What's going on?\""
+   },
+   {
+    "fragment_id": "c0195e1b-0b3e-4a91-9645-42bfe4021043",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Everything else is secondary.\""
+   },
+   {
+    "fragment_id": "406514ec-ebee-4010-8529-60d730026027",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Why not?\""
+   },
+   {
+    "fragment_id": "29b98dec-e838-42af-9431-bca990421eaf",
+    "origin": "lived",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"That's unaccessible. Come on.\""
+   },
+   {
+    "fragment_id": "2bd8c189-b568-42e0-a845-539b22277297",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"It didn't react.\""
+   },
+   {
+    "fragment_id": "448128c8-1de6-46c3-baf7-01428bd4c621",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 3,
+   "outcome": "found",
+   "secs": 4.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 167,
+   "cites": 1
+  }
+ },
+ "train_id": "t_80a09a",
+ "depth": 0,
+ "ask_ts": 1798639210.2,
+ "tries": 0
+}

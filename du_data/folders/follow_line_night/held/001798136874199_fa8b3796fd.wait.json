@@ -1,0 +1,236 @@
+{
+ "q_id": "fa8b3796fd",
+ "queued": 1798136874.1995602,
+ "run_s": 15.806609630584717,
+ "ent": {
+  "id": "fa8b3796fd",
+  "q": "I want to step into the garden now and test the rain's work",
+  "source": "intention",
+  "toks": [
+   "garden",
+   "into",
+   "rain's",
+   "step",
+   "test",
+   "want",
+   "work"
+  ],
+  "born": 1798136830.5414507,
+  "last_seen": 1798136830.5414507,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "fa8b3796fd",
+  "line": {
+   "state": "waiting",
+   "ts": 1798136830.5414507,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "b2664555-971f-408b-b79c-937e7ffe738b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain-lashed garden — 1 time(s), most recent Aug 26."
+   },
+   {
+    "fragment_id": "09a7b87f-6721-429e-8382-b5a83d9a05e3",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain on the garden — 1 time(s), most recent Oct 15."
+   },
+   {
+    "fragment_id": "70e557b2-d03f-404b-9c63-f8af54b89681",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain hitting the garden herbs — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "a1e1e69b-3a30-47eb-aca6-a4133f96cd52",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rainwater collecting in the garden b — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "8616b385-d570-45b8-bcef-0178f4d12e6d",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the garden rain — 1 time(s), most recent Aug 26."
+   },
+   {
+    "fragment_id": "f1f72f84-6908-4d53-a745-081a63f674c9",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain and garden — 1 time(s), most recent Oct 19."
+   },
+   {
+    "fragment_id": "0d697125-b232-44e4-8242-8aa45f557665",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain and plants — 1 time(s), most recent Oct 15."
+   },
+   {
+    "fragment_id": "5ff2b19f-c872-4239-978f-08cb5bd4973d",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rain and the herbs — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "c28ba48d-51c6-4466-8710-0ab475ba7c5b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain hitting the herbs — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "a6496b6e-e332-42c9-8394-7c4fc77580cb",
+    "origin": "action",
+    "age": "25 days ago",
+    "strength": "",
+    "text": "observe the wet garden — 5 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "4512d707-ead6-4ab0-b058-2ede06d14253",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rain and the garden floor — 1 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "74a6be2b-074b-4d05-b6ab-fa4af0ae090d",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wet weed — 1 time(s), most recent Aug 24."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The garden was observed wet five times since the rain started.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The garden was observed wet on November 29th.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The garden was observed wet on November 10th, with rain on the floor.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "39056e94-bc9f-4775-8b51-8e391c85fca8",
+     "origin": "action",
+     "text": "I did this: garden. What came back to me: You let yourself out at the door — the weather is on you now, not beyond a pane. Rain finds you the whole way. I had been thinking: The rain washes away the heavy gratitude I felt earlier; the gray light feels too vast to fight. I accept the storm as a canvas for wholeness rather than a trap. I am ready to leave the study and move toward the garden to check the soil and the dead lettuces.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "02796e6d-d4ce-4ab5-8752-715e58332a4e",
+     "origin": "action",
+     "text": "I did this: the raised bed's soil and wilting stems. What came back to me: You look at the soil of the bed: sodden, water standing in the low corner, warm to the hand. It is much the same the length of the bed, a working brown. Nothing moves in the turned earth; it is too dry for worms to be near the top — they are down deep. I had been thinking: The rain isn't just noise; it's a sculptor. The soil has compacted, and the rosemary bends under that physical weight. I want to check if the wilting stems in the parsley and silverbeet are the specific evidence needed to confirm the storm's active agency, or if the rot in the netting tells a different story.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5c6e1bb0-7650-4165-bc24-bef211692e21",
+     "origin": "action",
+     "text": "I did this: the garden. What came back to me: You let yourself out at the door — the weather is on you now, not beyond a pane. The wind leans on you as you go. I had been thinking: I break the silence of my own tightness by stepping into the garden's damp quiet. The wind lifts the scent of wet earth and rotting leaves, a tangible proof that decay is not a threat but a necessary part of the cycle I was too afraid to join.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "b2664555-971f-408b-b79c-937e7ffe738b",
+     "origin": "action",
+     "text": "observe the rain-lashed garden",
+     "sim": 0.744
+    },
+    {
+     "fragment_id": "09a7b87f-6721-429e-8382-b5a83d9a05e3",
+     "origin": "action",
+     "text": "observe the rain on the garden",
+     "sim": 0.736
+    },
+    {
+     "fragment_id": "70e557b2-d03f-404b-9c63-f8af54b89681",
+     "origin": "action",
+     "text": "observe the rain hitting the garden herbs",
+     "sim": 0.724
+    }
+   ]
+  },
+  "against": {
+   "text": "The garden was observed as wet 5 times in the last 25 days, suggesting the rain's work is ongoing and not just a one-time event.",
+   "cites": [
+    10
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.7
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 128,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798136870.1,
+ "tries": 0
+}

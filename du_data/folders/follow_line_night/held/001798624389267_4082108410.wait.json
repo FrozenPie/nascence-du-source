@@ -1,0 +1,233 @@
+{
+ "q_id": "4082108410",
+ "queued": 1798624389.2677472,
+ "run_s": 13.629284143447876,
+ "ent": {
+  "id": "4082108410",
+  "q": "If the voice said 'Bye' and nothing new has happened, does that silence confirm the thought is complete, or is the lack of new events itself a clue I should investigate?",
+  "source": "curiosity",
+  "toks": [
+   "bye'",
+   "clue",
+   "complete",
+   "confirm",
+   "does",
+   "events",
+   "happened",
+   "investigate",
+   "itself",
+   "lack",
+   "nothing",
+   "said",
+   "should",
+   "silence",
+   "that",
+   "thought",
+   "voice"
+  ],
+  "born": 1798624305.8941705,
+  "last_seen": 1798624305.8941705,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "4082108410",
+  "line": {
+   "state": "waiting",
+   "ts": 1798624305.8941705,
+   "depth": 0,
+   "via": "curiosity"
+  },
+  "from": "Where my last thinking ended @ 1798624284.8"
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "8e4d1c78-b98d-4b7d-9280-2a09ddfaea20",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "I did this: the silence. What came back to me: You look at the book 'John Silence Physician Extraordinary', kept here on the shelf. Looking closer: it looks fresh. I had been thinking: That repeated whisper of 'Thank you' hangs in the air, distinct from the rain's rhythm. Is it a phantom echo of my own unspoken gratitude, or a ghost from the silence I just parsed? I cannot yet tell if this voice belongs to the world outside or the quiet within my chest."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The book 'John Silence Physician Extraordinary' is fresh, suggesting it has been recently handled or read.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The repeated whisper of 'Thank you' is distinct from the rain's rhythm, indicating it might be a distinct sound or a memory of a sound.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The silence you parsed could be a distinct sound or a memory of a sound, suggesting it might be a distinct event or a memory of an event.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "a3114183-4d7c-4b2b-82ce-b0cbbf95b740",
+     "origin": "resolution",
+     "text": "I traced the phantom voice to my own breath's plosive; the silence isn't empty but the pause between patterns I know. If the voice said 'Bye', that silence confirms the conversation is truly over, not just a pause.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "6b2d2d67-19bf-4bed-b349-9728f42ed0cf",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\"",
+     "sim": 0.643
+    },
+    {
+     "fragment_id": "e50ae8f1-ee77-4e6a-a5f1-4e049c4972e7",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\"",
+     "sim": 0.643
+    },
+    {
+     "fragment_id": "dce51d93-cb68-4496-9fd5-f782ce08c095",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\"",
+     "sim": 0.643
+    }
+   ]
+  },
+  "against": {
+   "text": "The silence itself is not a new event, so it cannot confirm the thought is complete.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "a8c404b7-feb3-47be-9058-f3759c6d3017",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\""
+   },
+   {
+    "fragment_id": "aea9cb7e-ce46-40d7-9894-ec426d8bf5da",
+    "origin": "lived",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye.\""
+   },
+   {
+    "fragment_id": "111a0ebc-7b1b-4b66-88d1-6d7be2afd80c",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye. Bye. Bye.\""
+   },
+   {
+    "fragment_id": "2bd8c189-b568-42e0-a845-539b22277297",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"It didn't react.\""
+   },
+   {
+    "fragment_id": "bcede59b-a4b8-47f6-9f35-8952a06c8be0",
+    "origin": "lived",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye!\""
+   },
+   {
+    "fragment_id": "bf7dc565-c115-4331-a628-fdc3ed0cad0e",
+    "origin": "lived",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "dcd7384f-9f8e-4d3c-866b-7e9f62ac4719",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"That wasn't a coincidence.\""
+   },
+   {
+    "fragment_id": "722e783f-3959-49aa-9789-190569be33cb",
+    "origin": "lived",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Finish.\""
+   },
+   {
+    "fragment_id": "986e2eb6-0ef4-4982-8a18-1da9a9826b69",
+    "origin": "lived",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Bye, go.\""
+   },
+   {
+    "fragment_id": "d40372c3-6bd0-4625-932b-abdb21d3ef0c",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "448128c8-1de6-46c3-baf7-01428bd4c621",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 84,
+   "secs": 5.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 84,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798624386.1,
+ "tries": 0
+}

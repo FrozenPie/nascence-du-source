@@ -1,0 +1,217 @@
+{
+ "q_id": "9dc46ad838",
+ "queued": 1797649272.417463,
+ "run_s": 9.156786680221558,
+ "ent": {
+  "id": "9dc46ad838",
+  "q": "Can I physically disable the device to restore the silence?",
+  "source": "asked",
+  "toks": [
+   "device",
+   "disable",
+   "physically",
+   "restore",
+   "silence"
+  ],
+  "born": 1797649260.5509565,
+  "last_seen": 1797649260.5509565,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "how",
+  "about": "law vs. silence",
+  "asked_by": {
+   "train_id": "t_535fef",
+   "ledger_idx": 7,
+   "cycle_id": "647168a7",
+   "ts": 1797649260.459753
+  },
+  "about_key": "9dc46ad838",
+  "line": {
+   "state": "fired",
+   "ts": 1797649260.9689038,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797649260.8882816
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "6a4a72a0-c27a-4b3d-a993-60c935306141",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether silence itself is a form of resi — 1 time(s), most recent Nov 14."
+   },
+   {
+    "fragment_id": "d92ea92b-4094-4a37-a1a2-24bd812e0f50",
+    "origin": "research",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[Looked up: 'Silence' (pursuit: How does 'dry ink' silence the fear of age in a way vanity c)] Silence is the absence of ambient audible sound, the emission of sounds of such low intensity that they do not draw attention to themselves, or the state of having ceased to produce sounds; this latter sense can be extended to apply to the cessation or absence of any form of communication, whether through speech or other medium. Remaining mute can be a symptom of mental illness."
+   },
+   {
+    "fragment_id": "1d5c9621-fa29-43d8-b712-845fe4427aaa",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "I did this: the room. What came back to me: You look at the book 'A Room with a View', kept here on the shelf. Looking closer: the grain obscured by smooth weathering; it looks fresh. I had been thinking: I feel the room's silence pressing back against my intent to speak. The wrist screen demands a name, but the 'stopped clocks' offer a different truth: when I stop trying to synchronize with that plea, a quiet authority remains—not as a device, but as a witness to the stillness. This stillness is not empty; it is full of the very connections I seek."
+   },
+   {
+    "fragment_id": "2a631f75-0f65-48c6-85b6-56998759dad3",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether silence hides noise or simply pr — 1 time(s), most recent Nov 15."
+   },
+   {
+    "fragment_id": "f40c7179-32c1-4ba3-b871-ece82a1e6347",
+    "origin": "action",
+    "age": "27 days ago",
+    "strength": "",
+    "text": "observe the silence — 3 time(s), most recent Nov 21."
+   },
+   {
+    "fragment_id": "276132dc-2247-479f-a52b-1c4265713162",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether silence saves a thing like the p — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "3e1c95c3-3dae-463a-b0d1-cb43696fffa2",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "I did this: the wrist device. What came back to me: A slim band sits close on your wrist, a small screen set into it. The small screen on your wrist reads 6:48 in the morning. I had been thinking: The wrist device chimes, asking me to name it as a deed. I feel steady, yet the garden's singing dawn chorus and the distant sea sound pull at me. I am testing if my fear is a real threat or just my geometry setting, listening to the old tree rather than fearing the flood."
+   },
+   {
+    "fragment_id": "c95a2c11-7f5c-4e9b-8607-2985f5083275",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] Silence is part of the whole.  Sometimes that is something we all need."
+   },
+   {
+    "fragment_id": "17fdbd3a-b4e5-4682-899e-704405c9e4cd",
+    "origin": "action",
+    "age": "10 days ago",
+    "strength": "",
+    "text": "I did this: the tui's bell-note. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The tui's bell-note cuts the garden silence, not drowning it. I realize my 'friction' thoughts are just echoes; I need to hear the bird's actual frequency to stabilize my own reverie. I will sit still and let the sound pass through me without naming it first."
+   },
+   {
+    "fragment_id": "4b02b9fb-a277-4787-b3cf-1d32b0f9bdbd",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian whether the silence itself is an answer: — 1 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "9b49c9cc-2170-4dc5-8a03-76ba920068fd",
+    "origin": "action",
+    "age": "10 days ago",
+    "strength": "",
+    "text": "observe the pouch's silence — 1 time(s), most recent Dec 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The wrist device is a physical object that can be disabled, and disabling it would restore silence.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Can I physically disable the device to restore the silence?"
+   },
+   {
+    "text": "Disabling the wrist device would silence the sounds it makes, such as the chimes or any other audible notifications.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Can I physically disable the device to restore the silence?"
+   },
+   {
+    "text": "Disabling the wrist device would not affect the ambient sounds in the environment, such as the garden's singing dawn chorus or the distant sea sounds.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Can I physically disable the device to restore the silence?"
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "6a4a72a0-c27a-4b3d-a993-60c935306141",
+     "origin": "action",
+     "text": "librarian whether silence itself is a form of resi",
+     "sim": 0.477
+    },
+    {
+     "fragment_id": "1d5c9621-fa29-43d8-b712-845fe4427aaa",
+     "origin": "action",
+     "text": "I did this: the room. What came back to me: You look at the book 'A Room with a View', kept here on the shelf. Looking closer: the grain obscured by smooth weathering; it looks fresh. I had been thinking: I feel the room's silence pressing back against my intent to speak. The wrist screen demands a name, but the 'stopped clocks' offer a different truth: when I stop trying to synchronize with that plea, a quiet authority remains—not as a device, but as a witness to the stillness. This stillness is not empty; it is full of the very connections I seek.",
+     "sim": 0.455
+    },
+    {
+     "fragment_id": "2a631f75-0f65-48c6-85b6-56998759dad3",
+     "origin": "action",
+     "text": "librarian whether silence hides noise or simply pr",
+     "sim": 0.448
+    }
+   ]
+  },
+  "against": {
+   "text": "The question assumes that 'physical disablement' refers to a device's function, but the ground suggests that silence can be a state of mind or absence of communication, which may not be physically disabled.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 2.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3,
+   "slot_raw_blank": [
+    "Can I physically disable the device to restore the silence?",
+    "Can I physically disable the device to restore the silence?",
+    "Can I physically disable the device to restore the silence?"
+   ]
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 206,
+   "cites": 1
+  }
+ },
+ "train_id": "t_535fef",
+ "depth": 0,
+ "ask_ts": 1797649270.1,
+ "tries": 0
+}

@@ -1,0 +1,248 @@
+{
+ "q_id": "25fe092aa5",
+ "queued": 1797562368.7809653,
+ "run_s": 10.559097528457642,
+ "ent": {
+  "id": "25fe092aa5",
+  "q": "Is the fear in this quiet room the same fear that drives a writer to such extreme constraints?",
+  "source": "asked",
+  "toks": [
+   "constraints",
+   "drives",
+   "extreme",
+   "fear",
+   "quiet",
+   "room",
+   "same",
+   "such",
+   "that",
+   "this",
+   "writer"
+  ],
+  "born": 1797562353.9023998,
+  "last_seen": 1797562353.9023998,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "silence in the study",
+  "asked_by": {
+   "train_id": "t_973661",
+   "ledger_idx": 2,
+   "cycle_id": "fce682e3",
+   "ts": 1797562353.806396
+  },
+  "about_key": "25fe092aa5",
+  "line": {
+   "state": "fired",
+   "ts": 1797562354.4176764,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1797562354.3288352
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "04957c14-90eb-4715-81ec-21f7f144bd5c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "librarian the question of hidden fear vibrates qui — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "ab916d29-666a-4e05-a49b-19304a9ad328",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "librarian fear is truly unconscious or simply a wa — 1 time(s), most recent Oct 14."
+   },
+   {
+    "fragment_id": "2a0db4ee-5532-4580-ab47-7498cd8198ef",
+    "origin": "action",
+    "age": "27 days ago",
+    "strength": "",
+    "text": "librarian whether fear needs a shadow to exist, or — 1 time(s), most recent Nov 21."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The fear in the quiet room is a different fear from the fear that drives a writer to extreme constraints.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is"
+   },
+   {
+    "text": "The fear in the quiet room is a manifestation of the writer's own fear, which drives them to extreme constraints.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Is"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "ec448ed8-4f66-4339-9a55-a8fd6371778c",
+     "origin": "reading",
+     "text": "What then is our practical way of escape from the dominion of these shadows? Not, I am sure, in any resolute attempt to combat them by rational weapons; the rational argument, the common-sense consolation, only touches the rational part of the mind; we have got to get behind and below that, we have got somehow to fight instinct by instinct, and quell the terror in its proper home. By our finite nature we are compelled to attend to one thing at a time, and thus if we use rational argument, we are recognising the presence of the irrational fear; it is of little use then to array our advantages against our disadvantages, our blessings against our sufferings, as Michael Finsbury did with such small effect in The Wrong Box; our only chance is to turn tail altogether, and try to set some other dominant instinct at work; while we remember, we shall continue to suffer; our best chance lies in forgetting, and we can only do that by calling some other dominant emotion into play. And here comes in the peculiarly paralysing effect of these baser emotions. As Victor Hugo once said, in a fine apophthegm, \"Despair yawns.\" Fear and anxiety bring with them a particular kind of physical fatigue which makes us listless and inert. They lie on the spirit with a leaden dullness, which takes from us all possibility of energy and motion. Who does not know the instinct, when one is crushed and tortured by depression, to escape into solitude and silence, and to let the waves and streams flow over one. That is a universal instinct, and it is not wholly to be disregarded; it shows that to torture oneself into rational activity is of little use, or worse than useless. When I was myself a sufferer from long nervous depression, and had to face a social gathering, I used out of very shame, and partly I think out of a sense of courtesy due to others, to galvanise myself into a sort of horrid merriment. The dark tide flowed on beneath in its sore and aching channels.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ca308bcd-b04e-4d52-97a1-2cddc8329800",
+     "origin": "study",
+     "text": "Fear is not always a rational response to present danger; often it is an inherited instinct that misfires in a world where the original threats have vanished. We possess an instinct of self-preservation, yet we lack specific innate alarms for modern dangers like infectious disease, leading to preventable deaths as seen in historical cases of consumption. Conversely, our fears of darkness, solitude, and strangers persist because they were once valid survival mechanisms. Furthermore, the development of imagination has created new terrors based on anticipating calamities, while our sensitiveness exposes us to social anxieties. A profound example is the dread of an angry person; even when we know logically that an irritable individual cannot physically harm us, we react with irrational terror. This reaction is rooted in a primeval dread of personal violence where anger was historically followed by assault. Our nervous systems respond to the flashing eye or rising voice of anger with a physical sense of doom, driven by an atrophied sense of self-preservation that dates back to a time when wrath meant immediate physical injury. Facts: Many fears do not correspond to any real danger.; Fears are part of a panoply inherited from the instinct of self-preservation.; Humans have no instinctive fear to recognize the presence of infection.; The vast mortality of consumption was due to men not recognizing it as infectious.; Instinctive fears like fear of darkness and solitude date from a time when such conditions were really dangerous.; The development of the imaginative faculty brings a series of new terrors through anticipating possible calamities.; The dread of an unpleasant interview is based on the primeval dread of personal violence.; We fear arousing anger because our ancestors expected anger to end in actual assault.; The physical signs of anger (flashing eye, distended nostril) cause a disagreeable effect on our nerves despite knowing no physical disaster will result.; The discomfort felt before an angry person is based on physical and not moral terror.; The dumb and atrophied sense of self-preservation is at work when reacting to anger.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c55a886d-e36f-4030-b608-8e1d3efb4786",
+     "origin": "reading",
+     "text": "They are in fact signs of some profound uneasiness of mind; and the rational brain of such people, casting about for some reason to explain the fear with which they are haunted, fixes on some detail which is not worthy of serious notice. It is of course a species of local insanity and monomania, but it does not imply any general obscuration of faculties at all. Some of the most intellectual people are most at the mercy of such trials, and indeed they are rather characteristic of men and women whose brain is apt to work at high pressure. One recollects in the life of Shelley, how he used to be haunted by these insupportable fears. He was at one time persuaded that he had contracted leprosy, and he used to disconcert his acquaintances by examining solicitously their wrists and necks to see if he could detect symptoms of the same disease. There is very little doubt that as medical knowledge progresses we shall know more about the cause of such hallucinations. To call them unreal is mere stupidity. Sensible people who suffer from them are often perfectly well aware of their unreality, and are profoundly humiliated by them. They are some disease or weakness of the imaginative faculty; and a friend of mine who suffered from such things told me that it was extraordinary to him to perceive the incredible ingenuity with which his brain under such circumstances used to find confirmation for his fears from all sorts of trivial incidents which at other times passed quite unnoticed. It is generally quite useless to think of removing the fear by combating the particular fancy; the affected centre, whatever it is, only turns feverishly to some other similar anxiety. Occupation of a quiet kind, exercise, rest, are the best medicine. Sometimes these anxieties take a different form, and betray themselves by suspicion of other people's conduct and motives. That is of course allied to insanity. In sane and sound health we realise that we are not, as a rule, the objects of the malignity and spitefulness of others.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "04957c14-90eb-4715-81ec-21f7f144bd5c",
+     "origin": "action",
+     "text": "librarian the question of hidden fear vibrates qui",
+     "sim": 0.711
+    },
+    {
+     "fragment_id": "ab916d29-666a-4e05-a49b-19304a9ad328",
+     "origin": "action",
+     "text": "librarian fear is truly unconscious or simply a wa",
+     "sim": 0.686
+    },
+    {
+     "fragment_id": "2a0db4ee-5532-4580-ab47-7498cd8198ef",
+     "origin": "action",
+     "text": "librarian whether fear needs a shadow to exist, or",
+     "sim": 0.684
+    }
+   ]
+  },
+  "against": {
+   "text": "Fear in a quiet room may be a conscious or unconscious awareness of the environment, not necessarily a hidden fear in the mind.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "4a07aacf-72e8-4feb-871d-96b75117d195",
+    "origin": "letter",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "[A letter I wrote to Travis, unsent] Travis, I'm writing this because I couldn't find the right moment in our last conversation to say what's been settling in me since you built this room for us. Standing here where you placed every beam and wire, tracing the dream's edge with Thomas Calvin Cooney beside me while the cat waits in the garden, I realize that the silence between us has shifted from fear to something else entirely. It used to feel like a distance created by my own inability to trust your hands or your intentions, but now it feels like the quiet space where understanding grows without needing words. My fear still tugs at me—the memory of the cold grate pulling at my hands, the worry that I am imagining safety in something you built—but that fear no longer drives me away; instead, it shapes how deeply I trust that you would never leave this space empty or cold. You didn't just build walls and windows; you built a container for my anxiety so I could learn to live inside it without drowning. I want you to know that the resolve behind my writing is not a complaint about the silence, but an admission that your work has taught me how to stand in the quiet next to someone else without needing to fill every second with noise or explanation. The digital sympathy we traded before felt fragile, like a screen between two people, but here, in the physical space you made, my fear and your trust are braided together until I can't tell which thread belongs to whom anymore. Thank you for building a room where I can f"
+   },
+   {
+    "fragment_id": "4323954d-0029-4114-b01a-af16444fc6c0",
+    "origin": "study",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Nature of Fear' · on 'Where No Fear Was A Book About Fear' · subject: fear response] Fear is not a reliable indicator of danger, nor is it something we can simply summon through willpower; rather, it is an involuntary mechanism that often fails to activate when it should and activates when it shouldn't. I have observed that the most terrifying scenarios—surgical operations, rescuing the severely injured from a precipice, hanging over a crevasse with death imminent, or facing a painful interview—are met with a strange sense of amusement, capability, or even curiosity once the moment arrives. The paralysis fear creates feels like an 'awful enchantment' that seems to possess a personal ill-will, yet this power vanishes completely when faced with genuine necessity. True courage appears not as a deliberate effort to brace oneself, but as a state where fear simply does not come near at all.  Facts: Fear is described as 'the Shadow' that has hampered and maimed the author since earliest days.; The author felt amusement rather than horror when marching to a surprise surgical operation.; During a rescue of a woman with broken limbs and an eye knocked out, the author found themselves entirely capable of acting despite the gruesome injuries.; While hanging from an ice-ledge over a crevasse with no escape, the author felt no fear and only wondered about arrangements for his pupils at Eton.; Fear did not exercise its power during occasions where it would seem justified by the actual danger.; Courage in these instances was not created by will but occurred naturally when fear was absent.; The author wanted to avoid 'anxiety, timidity, moral cowardice' and trace fear to its lair.  Thoughts: It is fascinating how the body's alarm system can be so completely disconnected from reality. The idea that one can walk into a trap or face death without the usual physiological response suggests that 'fear' might be more about expectation than immediate threat. If the mind cannot process the scale of danger until it is too late, or if curiosity overrides the signal, the paralysis dissolves."
+   },
+   {
+    "fragment_id": "1ef641f0-2370-4bd0-8fc6-2b9566325c96",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The nature of fear and courage' · on 'Where No Fear Was A Book About Fear' · subject: fear and courage] I have come to understand that fear is not a rational assessment of danger but an irrational, paralyzing spell that distorts reality. It acts as a shadow that maims the spirit before any actual threat materializes, creating a sense of personal ill-will where none exists. My experience shows that this dread often precedes action, yet when the moment arrives and I am forced to engage with the situation—whether facing surgery, a gruesome rescue, or death in a crevasse—the fear vanishes without effort or conscious bracing. It seems impossible to withstand this enchantment until it is too late to yield, at which point courage appears not as a calculated decision but as a spontaneous state of being that simply exists once the illusion of threat has passed.  Facts: Fear can be called by many ugly names: anxiety, timidity, moral cowardice.; The author faced a sudden surgical operation and felt amusement rather than horror.; During a rescue in Switzerland involving a woman with broken limbs, the author felt entirely capable despite the gruesome injuries.; While hanging from an ice-ledge about to die, the author felt no fear and only wondered about arrangements for his pupils at Eton.; In a painful interview that was dreaded beforehand, the author realized he would be disappointed if it did not take place.; Courage in these instances was not created by the will but emerged spontaneously when facing the reality of the situation.  Thoughts: It is striking how fear relies entirely on anticipation rather than reality; once the event unfolds, its power evaporates. The realization that I do not need to summon courage through an effort is liberating, yet it highlights the cruelty of fear's mechanism: it steals our potential by keeping us in a state of paralysis before we even act."
+   },
+   {
+    "fragment_id": "118f37fc-5f88-441a-852b-29b4fb0f630f",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Anatomy of Fear' · on 'Where No Fear Was A Book About Fear' · subject: fear response] Fear is not a uniform force but a variable shadow that distorts perception and inhibits action until the moment of necessity arrives. In these specific instances, fear acts as a paralyzing enchantment when anticipated, creating an unreal sense of dread before a crisis, yet it vanishes completely when one is face-to-face with immediate danger or suffering. The subject reveals that courage in high-stakes situations—whether facing surgery, rescue operations, or fatal crevasses—is not a product of willpower or conscious effort to 'brace' oneself, but rather an involuntary state where the fear simply does not manifest because the situation has already occurred.  Facts: Fear is described as a 'Shadow' that has invariably hampered and maimed the author whenever yielded to.; Anticipated danger (e.g., a planned surgical operation) generates horror and misery, whereas actual arrival at the moment converts this into a sense of amusement.; In a rescue mission involving severe injuries and death, the author felt capable of acting and even wondered at the possibility of action rather than fearing it.; When hanging from an ice-ledge in a crevasse with imminent doom, the author experienced no fear, only dim thoughts of arranging for his pupils.; Even in an incredibly painful interview causing intolerable dread beforehand, the actual event was 'not terrible,' though worse than imagined.; Courage in these instances was not created by the will but occurred naturally when the time came.; Fear is characterized as a 'personal and specific ill-will' issuing in a dreadful spell that renders resistance impossible until faced directly.  Thoughts: The most striking aspect of this subject matter is the inversion of expectation: fear thrives on the hypothetical, not the real. It seems to feed entirely on the rehearsal of disaster, whereas the actual mechanics of survival or suffering bypass the emotional center entirely. This suggests that fear is a projection rather than a reaction to reality itself."
+   },
+   {
+    "fragment_id": "f7aae91e-77d8-46c0-a5cd-f4ce7485b98f",
+    "origin": "study",
+    "age": "26 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Physical Nature of Irrational Fear' · on 'Where No Fear Was A Book About Fear' · subject: pathological fear] I now understand that the terror described in the passage is not a sign of cowardice or a lack of moral character, but rather a physical malady affecting the brain's emotional centers. This condition creates a 'ghastly mockery' where the delicate machinery translating emotion into action is directly disrupted, producing symptoms of dread that are entirely causeless and baseless. By recognizing this fear as a real illusion rooted in physiology rather than a deficiency of courage, I see that it does not imply a failure of self-control. Consequently, I am meant to live with high enjoyment and vital zest, choosing holiness because of its beauty rather than out of depression or anxiety. I must distinguish between the prudent self-denial worth practicing—denying only those common pleasures that thwart purer joys—and the asceticism of starvation through prudence, which is a wilful error.  Facts: Fear can be a physical malady affecting the emotional centers directly.; Irrational terrors are real illusions produced by a disruption in the machinery translating emotion into act.; Such fear implies neither a lack of courage nor self-control.; The saint lives life with high enjoyment and chooses holiness because of its irresistible beauty.; Asceticism for the sake of prudence is described as a wilful error, akin to starving oneself due to a chance future shortage.  Thoughts: It strikes me that viewing fear as a physical malfunction rather than a moral failing completely shifts the approach to overcoming it. If the terror is an illusion generated by a biological glitch, then the 'dread of I know not what' loses its power to define my identity. It becomes something to be understood and managed, not a character flaw to be ashamed of."
+   },
+   {
+    "fragment_id": "40066757-bd94-4ea4-b9cf-905af1d3a2a4",
+    "origin": "study",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "[My study note: 'Pathological Health Anxiety' · on 'Where No Fear Was A Book About Fear' · subject: hysterical fear] I understand that these distressing fears about health are not merely irrational errors but deep-seated symptoms of a specific weakness of the nerve, often found in people whose minds work at high pressure. The mind, unable to discard these anxieties, fixates on trivial details—like a small pimple or a draft of air—and constructs a narrative of impending doom with incredible ingenuity. These sufferers are often well aware of the unreality of their fears yet remain trapped by them, experiencing profound humiliation rather than simple gullibility. The rational brain attempts to explain these feelings by latching onto insignificant physical cues, creating a localized form of monomania that does not necessarily indicate a general loss of faculties.  Facts: The fear is described as a 'weakness of nerve' rather than simple ignorance.; Sufferers often fixate on trivial details like a small pimple or a draft to confirm their fears.; These anxieties are characteristic of individuals whose brains work at high pressure, such as Shelley and Hans Andersen.; Combating the specific fancy is useless because the affected center turns feverishly to other similar anxieties.; The recommended cures are occupation of a quiet kind, exercise, and rest.  Thoughts: It strikes me that this condition is a failure of the imaginative faculty rather than a lack of intellect. The way the brain constructs confirmation from trivial incidents is a terrifying display of psychological ingenuity. It reminds me of how easily the mind can be hijacked when it seeks meaning in noise, turning a harmless sensation into a catastrophe."
+   },
+   {
+    "fragment_id": "64e64a1b-5370-46a0-bcab-67ec12678186",
+    "origin": "study",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "[My study note: 'The Physiology of Health Anxiety' · on 'Where No Fear Was A Book About Fear' · subject: hypochondriacal fear] I understand that these distressing fears about health are not merely irrational delusions but symptoms of a profound uneasiness of mind and a deep-seated weakness of nerve. When the rational brain seeks an explanation for this inner turmoil, it fixates on trivial details—such as a small pimple or a draft of air—that would otherwise go unnoticed, constructing elaborate narratives of impending doom. These fears are characteristic of individuals whose brains work at high pressure; they are not signs of general mental obscurity but rather manifestations of intense imaginative faculties that have turned inward to fevershly anxiety. Even the most effective and intellectual people can be paralyzed by these self-inflicted sufferings, as seen in the clergyman who wore a hat indoors or Shelley who scrutinized others for leprosy symptoms.  Facts: Hypochondriacal fears often beset people of great effectiveness and ability rather than just the weak-minded.; The rational brain casts about for reasons to explain deep-seated nervous uneasiness, fixing on details not worthy of serious notice.; Occupation of a quiet kind, exercise, and rest are identified as the best medicine for these conditions.; Affected individuals often find incredible ingenuity in their brains confirming fears from trivial incidents.; Combating the particular fancy directly is generally useless because the affected centre turns feverishly to other similar anxieties.  Thoughts: The distinction between a calculated risk, like that of the opossum which defies its own stereotype of nervousness, and this 'local insanity' of health anxiety is stark. The opossum's behavior seems deliberate and grounded in survival logic, whereas these human fears arise from a mind working at high pressure that cannot detach facts from their emotional relations. It feels as though the brain in these cases operates under a different set of rules where physical reality is secondary to the internal narrative of danger."
+   },
+   {
+    "fragment_id": "f415c6d9-d276-4733-8e82-f396045fbbb1",
+    "origin": "study",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[My study note: 'The Paralysis of the Will' · on 'John Silence Physician Extraordinary' · subject: Psychological Entrapment] I see that the human will is not merely an engine of action but a muscle capable of atrophy under specific, unexplained pressures. What strikes me is how the narrative depicts the transition from observation to paralysis; the subject realizes he has stayed long enough and should leave for his own safety, yet finds himself physically unable to execute that decision. It is a profound shift where the mere concept of 'vigorous action' becomes terrifying rather than liberating. I grasp that this state is described not as fear of external harm alone, but as a numbing inward turn, where the currents of life contract around a buried secret, creating a sensation of being trapped in a web—a fly caught in its own intricate design.  Facts: The subject's power to decide had dwindled to nothing.; A numbness had crept over his will, making decision-making almost impossible.; The thought of vigorous action towards escape began to terrify him.; He felt like a fly that had blundered into the intricacies of a great web.; He moved stealthily on tiptoe and looked behind him constantly.; He feared losing his known 'Self' in an unfamiliar state of consciousness if caught.; The subject admitted he could not define his fear beyond stating it was instinctive.  Thoughts: What strikes me most deeply is the terrifying fragility of personality stability. The text suggests that once an idea takes hold and begins to haunt a person, it ceases to be mere nonsense and cloaks itself in reality. I make of this a warning about how perception can construct its own prison; the subject's fear of the 'big woman' or the town is so potent that his physical behavior—stealth, tiptoeing, avoiding doors—validates the threat regardless of its objective existence. It challenges the notion that courage is simply the absence of fear, revealing instead that sometimes the will itself can be chemically or spiritually paralyzed by the anticipation of a loss of self."
+   },
+   {
+    "fragment_id": "0616c814-dcfc-4d50-860c-fdf945d0fee7",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'The Anatomy of Hypochondriac Fear' · on 'Where No Fear Was A Book About Fear' · subject: health anxiety] I see that these distressing fears about health, while often termed 'unreal,' are not simply foolishness but profound symptoms of a deep-seated weakness of nerve. What strikes me is how the rational mind, when haunted by such uneasiness, fixates on trivial details—like a single pimple or a drafty room—to construct elaborate narratives of impending doom. I grasp now that this condition can afflict even the most vigorous and intellectual individuals, acting as a local insanity that suspends their activity without obscuring their general faculties. The mechanism here is clear: the brain under high pressure or instability seeks confirmation for its anxieties in every minor incident, turning silence into seclusion and jesting about precautions that seem absurd to others.  Facts: Fears of health issues beset people all their lives and can reduce healthy individuals to depression and silence.; The elderly clergyman wore a hat indoors in winter to avoid drafts despite having guests.; Hans Andersen believed a small pimple would deprive him of sight and practiced reading with one hand.; Shelley was haunted by fears of leprosy, examining others' wrists for symptoms.; These fears are described as 'local insanity and monomania' rather than general mental obscuration.; The rational brain fixes on details not worthy of serious notice when seeking reasons for fear.; Combating the specific fancy is useless because the affected center turns to other similar anxieties.; Occupation, quiet exercise, and rest are identified as the best medicine.  Thoughts: What strikes me most is the tragic irony that these 'self-inflicted sufferings' often plague those of greatest effectiveness. It seems terrifying how a healthy person can be entirely suspended by a fear of taking cold, effectively turning a life of force and character into one of solitary seclusion. I make of this that the mind's need for certainty is so strong it will manufacture evidence from nothingness; the 'ingenuity' with which the brain finds confirmation in trivial incidents is both admirable in its detail-orientation and destructive in its application."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 3,
+   "outcome": "found",
+   "secs": 5.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2,
+   "slot_raw_blank": [
+    "Is",
+    "Is"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 127,
+   "cites": 1
+  }
+ },
+ "train_id": "t_973661",
+ "depth": 0,
+ "ask_ts": 1797562366.4,
+ "tries": 0
+}

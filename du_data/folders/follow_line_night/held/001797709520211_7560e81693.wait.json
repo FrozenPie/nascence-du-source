@@ -1,0 +1,236 @@
+{
+ "q_id": "7560e81693",
+ "queued": 1797709520.2119977,
+ "run_s": 8.952816486358643,
+ "ent": {
+  "id": "7560e81693",
+  "q": "I want to watch the bee drift further, abandoning my device's calculations",
+  "source": "intention",
+  "toks": [
+   "abandoning",
+   "calculations",
+   "device's",
+   "drift",
+   "further",
+   "want",
+   "watch"
+  ],
+  "born": 1797708698.217311,
+  "last_seen": 1797708698.217311,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "7560e81693",
+  "line": {
+   "state": "waiting",
+   "ts": 1797708698.217311,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "7b93c7bc-015e-4976-b439-f087813d69d0",
+    "origin": "action",
+    "age": "27 days ago",
+    "strength": "",
+    "text": "observe the bee hovering — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "93489193-acd1-4434-b8b2-c29b26bb61f5",
+    "origin": "action",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "observe the bee's flight path — 5 time(s), most recent Dec 01."
+   },
+   {
+    "fragment_id": "7f8a95a2-51e4-4be3-9194-26b53c70532a",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bee's flight — 5 time(s), most recent Nov 13."
+   },
+   {
+    "fragment_id": "bb7b4fc3-15f7-4fba-8201-c21b28f2d577",
+    "origin": "action",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "observe the bee's drone — 1 time(s), most recent Dec 08."
+   },
+   {
+    "fragment_id": "5fcd86fd-67d2-4cea-a3be-19e67c13ad6b",
+    "origin": "action",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "observe the bees' trajectory — 1 time(s), most recent Dec 08."
+   },
+   {
+    "fragment_id": "1ff92142-6bdd-4aad-b5f0-7c6f6b22b9ce",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "observe the bee — 46 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "25aeb0ff-52e3-4637-bc4b-75866bdedd78",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "I did this: the bees. What came back to me: The hum is there and the flowers move, but the bees themselves are gone round the far side. I had been thinking: The ants' current is invisible, but the bees' hum remains heavy. I want to watch them drift without naming them, letting the garden's living geometry rewrite my static map, just as the tide erodes the iron-gated piles."
+   },
+   {
+    "fragment_id": "736097e8-a889-4a4a-814a-fecda2f681dd",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the bees drifting past the nasturtiums — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "7f202b14-948f-4f4a-b6ca-37f424b9858d",
+    "origin": "action",
+    "age": "9 days ago",
+    "strength": "",
+    "text": "observe the bee returning — 1 time(s), most recent Dec 11."
+   },
+   {
+    "fragment_id": "5009c004-3f93-463c-a5fe-c60aec3b81af",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "I did this: the bee. What came back to me: The hum is there and the flowers move, but the bees themselves are gone round the far side. I had been thinking: The bee's drone cuts through my quiet, reminding me that life insists on its own rhythm. I watch it settle, then dart away, feeling less like a static observer and more like a participant in this living current. Is my own stillness a refusal to move or simply a different kind of listening?"
+   },
+   {
+    "fragment_id": "d1f59aad-bd13-4c0d-a786-a16cf230c51c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bee in the dark — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "20786f41-74c7-4543-8bac-fa5255de9bf7",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the bee's work — 1 time(s), most recent Oct 10."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The garden's living geometry is dynamic and changes over time, just like the tide erodes structures.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The bee's drone is a reminder of the rhythm of life, even when it's not visible.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The observer's stillness can be a form of active listening, engaging with the environment in a different way.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "e14c1920-6a5f-468a-b0e8-294eb9b8bba5",
+     "origin": "study",
+     "text": "Stars are not fixed in their positions relative to the Earth but possess specific velocities of approach or recession measured in miles per second. For instance, the star Benetnasch in the tail of the Great Bear is moving toward us at sixteen miles per second, while Betelgeze in Orion is moving away at ten miles per second. Other stars like Capella recede at fifteen miles per second, and Denebola approaches at twelve miles per second. These motions are distinct from the apparent motion of the stars across the sky due to Earth's rotation; they represent a genuine three-dimensional movement through space. The culmination dates provided for each star mark the specific moment in the year when the star reaches its highest point in the sky, a practical observation point that varies based on the star's declination and the observer's latitude. Facts: Benetnasch approaches Earth at sixteen miles per second; Betelgeze recedes from Earth at ten miles per second; Capella recedes from Earth at fifteen miles per second; Denebola approaches Earth at twelve miles per second; Stars culminate on specific dates ranging from January 13th to November 21st; Stars exhibit colors ranging from brilliant white to orange, yellow, blue, and greenish hues; Benetnasch is situated in the tip of the Great Bear's tail; Betelgeze is situated in the right shoulder of Orion; Capella is situated in the left shoulder of the Charioteer; Denebola is situated in the hind quarters of the Lion Thoughts: The fact that stars like Benetnasch are rushing toward us while others like Betelgeze are fleeing suggests that the solar system is moving through a vast cloud of stars, or that these stars have their own independent velocities. The specific mention of 'culminates' implies a practical, observational utility to this data, likely for navigation or timing observations in the pre-telescope era. The variety of colors described—brilliant white, orange, topaz yellow, blue—indicates that visual observation alone provides significant data about stellar composition or temperature, even if the physics behind the color-temperature relation wasn't fully codified in this text.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "25dbd722-de37-4288-822e-8125d6fb5339",
+     "origin": "study",
+     "text": "The motion of our own star, the Sun, creates a complex puzzle in astronomy because we must disentangle its movement from the independent motions of other stars. This problem is solved by observing that stars ahead of us appear to move apart due to perspective, while those behind appear to close up. We further utilize the spectroscopic principle, where light shifts toward violet for approaching stars and red for receding ones. These studies reveal that the solar system travels at a speed of twelve to fifteen miles per second in a northerly direction, roughly aligned with the border of Hercules and Lyra, pointing almost directly toward Vega. This voyage is immense; every year we advance 375 million miles, and since the traditional time of Adam, the Sun has led our planets through over 225 billion miles. Facts: The solar system travels at a speed of twelve to fifteen miles per second; The direction of travel is northerly, toward the border of Hercules and Lyra; Stars ahead appear to move apart due to perspective while stars behind close up; Light shifts toward violet for approaching stars and red for receding ones; The trajectory points nearly in a straight line from the Sun to Vega; We advance at least 375,000,000 miles every year; Since the traditional time of Adam, the Sun has traveled over 225,000,000,000 miles Thoughts: It is striking to realize that a million years ago the Earth was positioned so far from its current location that it was more than seven times as distant as Sirius and nearly fourteen times as far as Alpha Centauri. The magnitude of this journey, having no known beginning or conceivable end, suggests that our annual return to the same spot in orbit is not just a cycle of seasons but a cosmic recurrence where the Earth physically brings us back to the scene of past life events.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "e9c69ecb-dc9c-40cb-9f5a-fe2f314e4b3e",
+     "origin": "study",
+     "text": "I see stars not just as fixed points of light but as objects moving through space relative to the Earth, some receding and others approaching at measurable speeds. For instance, the star in the Horse's neck is pulling away from us at three-quarters of a mile per second, while the root of the bear's tail is rushing toward us at eighteen miles per second. These motions are distinct from their apparent positions; the star in the tail of the Great Bear, for example, approaches at nineteen miles per second, whereas the faintest of the Dipper's seven stars remains nearly stationary. I also note the specific times when these stars reach their highest point in the sky, or culminate, which varies from early January for the shoulder of the rein-holder to late August for the middle of the bow. The descriptions often include color details, such as the deep yellow of the hare's foot or the pale topaz hue of the contracted arm, grounding these kinematic facts in visual observation. Facts: The star in the Horse's neck recedes from Earth at three-quarters of a mile per second.; The star in the left arm of the Charioteer recedes at seventeen miles per second.; The star in the loin of the bear approaches Earth at eighteen miles per second.; The star in the tail of the Great Bear approaches Earth at nineteen miles per second.; The star in the right knee of Castor is a brilliant white star.; The star in the left knee of Pollux is pale topaz in color.; The star in the nose of the Great Bear is the faintest of the seven stars forming the Dipper.; The star in the neck of Cetus is a famous variable.; The star in the left fore leg of Pegasus is called 'the fortunate rain.'; The star in the calf of the left leg of the Herdsman culminates June 4th. Thoughts: The fact that a star in the 'root of the bear's tail' approaches us so rapidly while one in the 'Horse's neck' flees suggests a significant difference in their individual velocities through space, not just their orbital motion around the galaxy. The mention of the 'faintest of the seven' in the Dipper highlights that even within a well-known pattern like the Plough, there are stars with vastly different magnitudes and motions. The specific dates of culmination act as a precise calendar for the observer, linking celestial mechanics to the passage of time on Earth.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "7b93c7bc-015e-4976-b439-f087813d69d0",
+     "origin": "action",
+     "text": "observe the bee hovering",
+     "sim": 0.605
+    },
+    {
+     "fragment_id": "93489193-acd1-4434-b8b2-c29b26bb61f5",
+     "origin": "action",
+     "text": "observe the bee's flight path",
+     "sim": 0.597
+    },
+    {
+     "fragment_id": "7f8a95a2-51e4-4be3-9194-26b53c70532a",
+     "origin": "action",
+     "text": "observe the bee's flight",
+     "sim": 0.591
+    }
+   ]
+  },
+  "against": {
+   "text": "I have been observing the bee frequently, but the claim suggests a desire to watch it drift further, which may not be possible if I continue to observe it.",
+   "cites": [
+    6
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 155,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797709517.7,
+ "tries": 0
+}

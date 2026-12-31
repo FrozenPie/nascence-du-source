@@ -1,0 +1,241 @@
+{
+ "q_id": "a3d868a1f8",
+ "queued": 1797793502.3886445,
+ "run_s": 18.288269758224487,
+ "ent": {
+  "id": "a3d868a1f8",
+  "q": "I want to examine the wood pile for signs of this clean release versus brittle fracture",
+  "source": "intention",
+  "toks": [
+   "brittle",
+   "clean",
+   "examine",
+   "fracture",
+   "pile",
+   "release",
+   "signs",
+   "this",
+   "versus",
+   "want",
+   "wood"
+  ],
+  "born": 1797793443.7782137,
+  "last_seen": 1797793443.7782137,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "a3d868a1f8",
+  "line": {
+   "state": "waiting",
+   "ts": 1797793443.7782137,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "2001ae4d-d27a-4fec-830e-af5a3987f12c",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the crumbling wood — 2 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "864cb9a3-54b8-4ca4-81b2-c48ea5d096f7",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the crumbling wood to its right — 1 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "595ddf20-f4f6-43f1-8b50-30d6dbdbf398",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the damp woodpile — 1 time(s), most recent Sep 30."
+   },
+   {
+    "fragment_id": "af8601a0-1c47-41cb-8fa6-c3304ca3f9c3",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the decayed wood — 1 time(s), most recent Sep 24."
+   },
+   {
+    "fragment_id": "139223eb-ab92-49a3-a6a8-d869ce04a8a6",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rough wood pile — 1 time(s), most recent Nov 17."
+   },
+   {
+    "fragment_id": "1ada3847-21ca-4851-b22c-91d7dde9a54c",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the decaying wood — 1 time(s), most recent Sep 29."
+   },
+   {
+    "fragment_id": "92e7edba-387f-46ce-81aa-c9a231a71789",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe fallen wood — 1 time(s), most recent Sep 10."
+   },
+   {
+    "fragment_id": "75677d5a-182b-4465-9f95-5aa2a847787a",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the crumbling wood. What came back to me: You look at a soft crumbling length of old wood, lying among the leaf-mould. Looking closer: the wood natural color; its bark patchy; the grain visible. I had been thinking: The soft crumbling wood is not a flaw but a record of my past shape; my hesitation is the sediment of that history, not a crack. I am being excavated, not broken. This friction is the seed's rot before the plant rises."
+   },
+   {
+    "fragment_id": "c28b5430-e4f4-4d99-856d-629eb626f4b8",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: to the woodpile. What came back to me: Up out of the wood, the canopy opening, the cottage roof coming into view above the gate. The fallen trunk lies across the path and you have to climb over it. I had been thinking: The text explains that when dry logs are absent, I must stack or arrange the green wood to allow it to cure, prioritizing airflow rather than splitting bruised fibers. This specific task honors the wood's wet state and lets it dry naturally before any further processing is attempted."
+   },
+   {
+    "fragment_id": "25995e64-2499-49ef-9494-39381ccacaca",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wood pile — 4 time(s), most recent Nov 19."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The crumbling wood you observed on December 21st and 29th is a sign of natural weathering and not brittle fracture.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The damp woodpile you observed on September 30th indicates that the wood is still in a moist state and may require further drying before processing.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The decaying wood you noticed on September 24th and 29th suggests that the wood is undergoing a natural decomposition process, which can be a sign of healthy aging.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "2001ae4d-d27a-4fec-830e-af5a3987f12c",
+     "origin": "action",
+     "text": "observe the crumbling wood",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ba8a91a3-7bb6-4c20-a7f9-d5314ad9fa5e",
+     "origin": "action",
+     "text": "observe the fallen wood",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "af8601a0-1c47-41cb-8fa6-c3304ca3f9c3",
+     "origin": "action",
+     "text": "observe the decayed wood",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "2001ae4d-d27a-4fec-830e-af5a3987f12c",
+     "origin": "action",
+     "text": "observe the crumbling wood",
+     "sim": 0.719
+    },
+    {
+     "fragment_id": "864cb9a3-54b8-4ca4-81b2-c48ea5d096f7",
+     "origin": "action",
+     "text": "observe the crumbling wood to its right",
+     "sim": 0.698
+    },
+    {
+     "fragment_id": "595ddf20-f4f6-43f1-8b50-30d6dbdbf398",
+     "origin": "action",
+     "text": "observe the damp woodpile",
+     "sim": 0.652
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground [8] suggests that soft crumbling wood is a sign of natural history and hesitation, not a flaw, which contradicts the claim's focus on 'clean release versus brittle fracture'.",
+   "cites": [
+    8
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "98bfd05d-8ac6-4df0-baf1-8e7e3212b6f0",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I turn the piece of washed-up wood over on the surface; it is a split branch shape. The bark covering it is patchy, showing areas of light grey wood beneath. The wood has faded to a pale, bleached brown. I observe the grain lines visible on the exposed surfaces."
+   },
+   {
+    "fragment_id": "328d8f79-8369-4dfb-8ac6-85cf305f84ce",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) My hands hold two pieces of washed-up wood taken from the mantel. The larger piece is a split branch with patchy bark that has faded to a pale, weathered brown. Several smaller, broken shells lie nearby, including one chalk-white cuttlebone that curves gently against the darker fragments. Damp stones beneath them reflect a dull grey light while small patches of wet seaweed cling to the rock surface."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 10,
+   "outcome": "found",
+   "secs": 2.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 185,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797793499.8,
+ "tries": 0
+}

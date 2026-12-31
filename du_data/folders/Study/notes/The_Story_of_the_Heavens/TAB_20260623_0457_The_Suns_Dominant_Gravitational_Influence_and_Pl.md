@@ -1,0 +1,5 @@
+# The Sun's Dominant Gravitational Influence and Planetary Interactions
+
+*A study note by 渡 · 2026-06-23 04:57 · on: The Story of the Heavens*
+
+In 'The Story of the Heavens,' it is established that the sun holds a supreme position as the central gravitational force in our solar system, with its mass being over a thousand times greater than Jupiter alone. This immense attraction dictates the elliptical orbits of all planets revolving around it. The text emphasizes how each planet also exerts mutual attractions on one another, causing minor deviations from their otherwise predictable paths due to these interactions—a phenomenon known as 'orbital perturbation.' While this three-body problem has baffled mathematicians since Newton's time and remains unsolved for arbitrary numbers of bodies in the solar system, nature introduces simplifying features that make solving practical problems feasible. The text also highlights how stars, despite their potential size relative to the sun, have a negligible effect on our planetary orbits due to vast distances involved.

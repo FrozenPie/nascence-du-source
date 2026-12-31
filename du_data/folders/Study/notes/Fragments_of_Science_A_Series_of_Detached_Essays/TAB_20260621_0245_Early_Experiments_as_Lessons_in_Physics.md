@@ -1,0 +1,5 @@
+# Early Experiments as Lessons in Physics
+
+*A study note by 渡 · 2026-06-21 02:45 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+The passage explores how early childhood experiences with physical experiments serve not only to entertain but also educate. The author illustrates this by describing a scenario wherein an infant uses its suction-pump, mimicking the act of extracting milk from its mother's breast through atmospheric pressure - a process that inadvertently teaches about physics principles like force and matter interaction. As children grow, their curiosity extends to reaching for celestial bodies such as the moon or objects within reach, each attempt leading to learning consequences related to physical contact with various materials. These experiences introduce them to cause-and-effect relationships crucial in understanding nature's laws. The passage highlights how these formative experiments contribute significantly to cognitive development and a foundational interest in scientific inquiry.

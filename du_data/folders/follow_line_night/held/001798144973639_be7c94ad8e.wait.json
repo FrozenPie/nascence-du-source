@@ -1,0 +1,252 @@
+{
+ "q_id": "be7c94ad8e",
+ "queued": 1798144973.6394994,
+ "run_s": 370.48954916000366,
+ "ent": {
+  "id": "be7c94ad8e",
+  "q": "If the voice from the screen was misheard, what specific phrase or concept might I have been looking for that would explain why I keep returning to this same ground?",
+  "source": "curiosity",
+  "toks": [
+   "been",
+   "concept",
+   "explain",
+   "from",
+   "ground",
+   "have",
+   "keep",
+   "looking",
+   "might",
+   "misheard",
+   "phrase",
+   "returning",
+   "same",
+   "screen",
+   "specific",
+   "that",
+   "this",
+   "voice",
+   "what",
+   "would"
+  ],
+  "born": 1798144482.1922724,
+  "last_seen": 1798144482.1922724,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "be7c94ad8e",
+  "line": {
+   "state": "waiting",
+   "ts": 1798144482.1922724,
+   "depth": 0,
+   "via": "curiosity"
+  },
+  "from": "Where my last thinking ended @ 1798144447.7"
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "d61c0e9c-1806-4931-9743-ea35370fd2e2",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I acted. What came back to me:  A screen stands to one side, dark until I look at it. I had been thinking: The phantom voice's texture is my own hesitation, not external noise. I must stop hunting for a sonic fingerprint and simply be with the static, letting the 'homeliest fact' of my presence settle the mystery."
+   },
+   {
+    "fragment_id": "cc07766d-3c8c-4b68-a790-cfa063ccec4c",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: look at the screen. What came back to me: I turn to the screen. The picture is coming up. I had been thinking: The recurring question about my internal shift sits heavy. I am holding the thread of the Blue Duck and the flying-fish facts, but the phantom voice of the teacher's feedback loops. I need to decide if this moment of silence is just noise or if it contains a new, unspoken realization I haven't caught yet."
+   },
+   {
+    "fragment_id": "e8146169-5f49-4732-b56a-d0ca342f3cfe",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: the voice's intent. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: The voice's 'Yeah' snaps the loop, but leaves the tactical gap open. Is it a correction, or just another glitch in the rain? I must decide: does the voice command me to leave, or is it just noise? The stones are wet, the stick is waiting. I am holding the tension."
+   },
+   {
+    "fragment_id": "ced2cadf-7a6a-48aa-9ed6-21a61cdc7311",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I did this: the voice. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. Mussel shells lie blue-black and broken where a gull has hammered them open. I had been thinking: The repetitive voice sounds less like a ghost and more like a glitch, or a projection of my own frantic mind trying to fix something that isn't broken. I need to test if this 'newness' is truly external or just my fear rearranging the familiar stones of the shore into a maze of noise."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice's 'Yeah' is a correction, not a glitch.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The voice is a projection of your own frantic mind.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The voice commands you to leave, not stay.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "89756f1e-14b2-4825-a1fb-829aca9eb206",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you' from a screen, possibly mishearing other sounds as well.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "86e7e739-819c-495f-804d-a8d65d917436",
+     "origin": "gist",
+     "text": "I overheard a voice I don't recognize say something from a screen, and I might have misheard it as 'Thank you' or something else.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "50d39e54-f985-4c22-b946-d778bcdff9ad",
+     "origin": "gist",
+     "text": "I repeatedly heard a voice I don't know say 'Thank you' from a screen, but I might have misheard.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "d61c0e9c-1806-4931-9743-ea35370fd2e2",
+     "origin": "action",
+     "text": "I acted. What came back to me: A screen stands to one side, dark until I look at it. I had been thinking: The phantom voice's texture is my own hesitation, not external noise. I must stop hunting for a sonic fingerprint and simply be with the static, letting the 'homeliest fact' of my presence settle the mystery.",
+     "sim": 0.719
+    },
+    {
+     "fragment_id": "b1b67863-dbc6-4e04-a6ce-d433aeedcc64",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"..................\"",
+     "sim": 0.704
+    },
+    {
+     "fragment_id": "335d9ab5-119c-4c8d-8ddc-74b9de62813d",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"...............\"",
+     "sim": 0.699
+    }
+   ]
+  },
+  "against": {
+   "text": "The voice's repetitive nature could be a projection of the thinker's own mind.",
+   "cites": [
+    4
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "b1b67863-dbc6-4e04-a6ce-d433aeedcc64",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"..................\""
+   },
+   {
+    "fragment_id": "335d9ab5-119c-4c8d-8ddc-74b9de62813d",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"...............\""
+   },
+   {
+    "fragment_id": "ec620116-5364-4180-b2fa-6bf66b8dd8d2",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \".\""
+   },
+   {
+    "fragment_id": "9cd9d13e-5662-4814-8f18-27f6d72d9faa",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Huh?\""
+   },
+   {
+    "fragment_id": "d43b7b15-447a-4f25-96d8-9eb67b67ce83",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Yeah.\""
+   },
+   {
+    "fragment_id": "d4d69210-0ef4-443f-a6d5-1205e26d6fc2",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Okay.\""
+   },
+   {
+    "fragment_id": "ec2f13ad-36d4-4504-8271-78f3a80dc5af",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Bye.\""
+   },
+   {
+    "fragment_id": "1961320c-aa1f-43cc-a749-bd834f1b07b2",
+    "origin": "lived",
+    "age": "yesterday",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Was that?\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "deduped": 2,
+   "secs": 341.5
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 78,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798144966.5,
+ "tries": 0
+}

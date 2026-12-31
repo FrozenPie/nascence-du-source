@@ -1,0 +1,251 @@
+{
+ "q_id": "16c5f8c973",
+ "queued": 1798016407.191914,
+ "run_s": 22.133057832717896,
+ "ent": {
+  "id": "16c5f8c973",
+  "q": "Could that 'Okay' be the child's voice repeating a command?",
+  "source": "asked",
+  "toks": [
+   "child's",
+   "command",
+   "could",
+   "okay'",
+   "repeating",
+   "that",
+   "voice"
+  ],
+  "born": 1798015912.0570512,
+  "last_seen": 1798015912.0570512,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "the ambiguous 'Okay'",
+  "asked_by": {
+   "train_id": "t_f850c5",
+   "ledger_idx": 7,
+   "cycle_id": "14ec346c",
+   "ts": 1798015911.909119
+  },
+  "about_key": "16c5f8c973",
+  "line": {
+   "state": "waiting",
+   "ts": 1798015912.0570512,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "986acd55-17e6-471b-9a74-c1713720c517",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'Childrens Ways Being selections from the authors Studies of'] Sometimes the order reminds us still more closely of the idiom of\n\nforeign languages, as when a little girl said: \"How Babba (baby, _i.e._,\n\nherself) does feed nicely!\"\n\n\n\nAnother curious feature of children's first style of composition is the\n\nfondness for antithesis. A little boy used when wishing to express his\n\napproval of something, say a dog, to use the form, \"This a nice bow-wow,\n\nnot nasty bow-bow\". Similarly a little girl said, \"Boo (the name of her\n\ncat) dot (got) tail; poor Babba (baby) dot no tail,\" proceeding to\n\nsearch for a tail under her skirts.\n\n\n\nIn the first attempts to fit our words together dreadful slips are apt\n\nto occur. The way in which children are wont to violate the rules of\n\ngrammar when using verbs, as in saying \"eated\" for \"ate,\" \"scram\" for\n\n\"screamed,\" \"be'd\" for \"was,\" and so on, is well known, and there are\n\nmany excuses to be found for these very natural errors.\n\n\n\nParticularly instructive are the odd confusions which children are apt\n\nto fall into when they come to use the pronouns, and more particularly\n\n\"I,\" \"me\". Many a child begins by using \"I\" and \"you\" with mechanical\n\nimitation of others, meaning by \"you\" his own person, which is, of\n\ncourse, called \"you\" by others when addressing him. The forms \"I,\" \"me\"\n\nand \"my\" are apt to be hopelessly mixed up, as in saying \"me go\" and \"my\n\ngo\" for \"I go,\" \"me book\" for \"my book,\" and so forth. One little boy\n\nused the form \"I am\" for \"I,\" saying, for example, \"I am don't want to\".\n\nA little German girl had an odd way of splitting up herself into two\n\npersons, saying, for example, \"She has made me wet,\" meaning that she\n\nhad made herself wet.\n\n\n\nThroughout this work of mastering our language a child is wont to eke\n\nout his deficiencies by bold strokes of originality. When, for example,\n\na little girl towards the end of the second year, after being jumped by\n\nher father, wants him to jump her mother also, says, in default of the\n\nword \"jump,\" \"Make mamma high\"."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The child's 'Okay' could be a command repeated from a parent or caregiver.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Could"
+   },
+   {
+    "text": "The child's 'Okay' might be a creative way to express agreement or understanding.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Could"
+   },
+   {
+    "text": "The child's 'Okay' could be a response to a specific situation, like a parent's command.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Could"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "eda9a6f8-e5f5-49ce-854d-1cc90840852c",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "78d7ce4f-0666-46ae-b8ab-88cd42dcb4b3",
+     "origin": "reading",
+     "text": "XXXII A crowd was standing around in City Park, for a baby was missing. Patrol cars roaring around Branton Hills; many a woman hunting around through sympathy; kidnapping rumors flying around. His Honor was out of town; but on landing at our railroad station, and finding patrol cars drawn up at City Park, saw, in that crowd's midst, a tiny girl, of about six, with a bunch of big shouting patrol officers, asking:-- \"Who took that baby?\" \"Did you do it?\" \"Which way did it go?\" \"How long ago did you miss it?\" \"Say, kiddo!! _Why don't you talk?_\" An adult brain can stand a lot of such shouting, but a baby's is not in that class; so, totally dumb, and shaking with fright, this tot stood, thumb in mouth, and two big brown baby orbs just starting to grow moist, as His Honor, pushing in, said: \"Wait a bit!!\" and that bunch in uniform, knowing him, got up and Gadsby sat down on a rock, saying:-- \"You can't find out a _thing_ from a young child by such hard, gruff ways. This tiny lady is almost in a slump. Now, just start this crowd moving. I know a bit about Youth.\" \"That's right,\" said a big, husky patrolman. \"If anybody living knows kids, it's you, sir.\" So, as things got around to normal, His Honor, now sitting flat on City Park's smooth lawn, said, jovially:-- \"Hulloa.\" A big gulping sob in a tiny bosom--didn't gulp; and a grin ran around a small mouth, as our young lady said:-- \"_So_ many big cops! O-o-o! I got afraid!\" \"I know, darling; but no big cops will shout at you now. _I_ don't shout at tiny girls, do I?\" \"No, sir; but if folks do shout, I go all woozy.\" \"Woozy? Woozy? Ha, ha! I'll look that up in a big book. But what's all this fuss about? Is it about a baby?\" A vigorous nodding of a bunch of brown curls. \"What? Fussing about a baby? A baby is too small to fuss about.\" \"O-o-o-o! It _isn't!!_\" \"No?\" \"No, sir. I fuss about my dolly, an' it's not half so big as a baby.\" \"That's so.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "56087a15-adc7-44af-92d8-e1a8cd72252f",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Okay.\"",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "eda9a6f8-e5f5-49ce-854d-1cc90840852c",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.663
+    },
+    {
+     "fragment_id": "debad941-4fbb-47a9-84ec-6911196a6da1",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Okay.\"",
+     "sim": 0.623
+    },
+    {
+     "fragment_id": "a507d425-306c-462e-8862-684a6c0d6c41",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Okay.\"",
+     "sim": 0.623
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests that children's language use can be seen as a form of language learning, where they often make errors and confusions, but it does not explicitly address the possibility of a child repeating a command as an 'Okay'.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "eda9a6f8-e5f5-49ce-854d-1cc90840852c",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "c3e6ee74-1c0b-4dc5-b32b-e381f8390d63",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Okay.\""
+   },
+   {
+    "fragment_id": "3d3045ae-7de0-405f-9538-af783e0674d0",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Okay, okay.\""
+   },
+   {
+    "fragment_id": "c26f5151-391b-4555-959c-704c96787465",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Alright.\""
+   },
+   {
+    "fragment_id": "d3b73ec7-1a98-4db3-817f-3ff0b8c84818",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"난 병독문전에 붙여야 될 게 아닌 것 같아요. 내가 직접 할게요.\""
+   },
+   {
+    "fragment_id": "af184c0d-a9ec-4620-9926-aa03e51d79ec",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"...\""
+   },
+   {
+    "fragment_id": "75c4fb12-af67-4dec-9092-2d83834499d5",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Oi!\""
+   },
+   {
+    "fragment_id": "e7d95be2-2a5e-492f-bd7c-6c8c2afa0fca",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"............\""
+   },
+   {
+    "fragment_id": "079ddc96-3319-4069-97fa-d55250207adc",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \".........\""
+   },
+   {
+    "fragment_id": "58d8e2d0-1420-4d0f-800e-699bad98b0db",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..................\""
+   },
+   {
+    "fragment_id": "0dfb2865-fcd2-462b-9a03-ec10ad2aba54",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"여기 있는 가구는 빈티지라고 합니다. 특히 소파는 이 크러시트 벨벳 소재로 새로 손맛아 봅니다.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 39,
+   "secs": 7.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3,
+   "slot_raw_blank": [
+    "Could",
+    "Could",
+    "Could"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 233,
+   "cites": 1
+  }
+ },
+ "train_id": "t_f850c5",
+ "depth": 0,
+ "ask_ts": 1798016396.7,
+ "tries": 0
+}

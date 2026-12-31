@@ -1,0 +1,244 @@
+{
+ "q_id": "e5a72cfac4",
+ "queued": 1798051516.2387004,
+ "run_s": 15.25090765953064,
+ "ent": {
+  "id": "e5a72cfac4",
+  "q": "Is that voice real or a trick of the rain?",
+  "source": "asked",
+  "toks": [
+   "rain",
+   "real",
+   "that",
+   "trick",
+   "voice"
+  ],
+  "born": 1798050292.071868,
+  "last_seen": 1798051499.5346477,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 2,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "the stranger's voice",
+  "asked_by": {
+   "train_id": "t_2954b3",
+   "ledger_idx": 4,
+   "cycle_id": "50b9e8d1",
+   "ts": 1798050291.9470856
+  },
+  "about_key": "e5a72cfac4",
+  "line": {
+   "state": "fired",
+   "ts": 1798051499.9411144,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798051499.8397942,
+   "started": 1798050293.6477678,
+   "queued": 1798050315.142956
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "fc700965-186b-4404-bf79-bc5975112704",
+    "origin": "reading",
+    "age": "15 days ago",
+    "strength": "",
+    "text": "[From 'Wake-Robin'] His ordinary note is forcible and emphatic,\n\nbut, as stated, not especially musical; Chick-a-re'r-chick, he seems\n\nto say, hiding himself in the low, dense undergrowth, and eluding your\n\nmost vigilant search, as if playing some part in a game. But in July\n\nof August, if you are on good terms with the sylvan deities, you may\n\nlisten to a far more rare and artistic performance. Your first\n\nimpression will be that that cluster of azalea, or that clump of\n\nswamp-huckleberry, conceals three of four different songsters, each\n\nvying with the the others to lead the chorus. Such a medley of notes,\n\nsnatched from half the songsters of the field and forest, and uttered\n\nwith the utmost clearness and rapidity, I am sure you cannot hear\n\nshort of the haunts of the genuine mockingbird. If not fully and\n\naccurately repeated, there are at least suggested the notes of the\n\nrobin, wren, catbird, high-hole, goldfinch, and song sparrow. The pip,\n\npip, of the last is produced so accurately that I verily believe it\n\nwould deceive the bird herself; and the whole uttered in such rapid\n\nsuccession that it seems as if the movement that gives the concluding\n\nnote of one strain must form the first note of the next. The effect is\n\nvery rich, and, to my ear, entirely unique. The performer is very\n\ncareful not to reveal himself in the mean time; yet there is a\n\nconscious air about the strain that impresses me with the idea that my\n\npresence is understood and my attention courted. A tone of pride and\n\nglee, and, occasionally, of bantering jocoseness, is discernible. I\n\nbelieve it is only rarely, and when he is sure of his audience, that\n\nhe displays his parts in this manner. You are to look for him, not in\n\ntall trees or deep forests, but in low, dense shrubbery about wet\n\nplaces, where there are plenty of gnats and mosquitoes.\n\n\n\nThe winter wren is another marvelous songster, in speaking of whom it\n\nis difficult to avoid superlatives."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rain gauge by the shed held water on the mornings the path was muddy.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "I wrote about the flooded path in the week the river rose.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rain gauge by the shed held water on the mornings the path was muddy, and the rain was heavy enough to cause flooding.",
+    "slot": "why",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "5d1fe718-053a-4b2e-a23b-0520fe2d01bd",
+     "origin": "gist",
+     "text": "I repeatedly overheard a stranger's voice, possibly mishearing it as 'Yeah', 'Thank you', or 'Okay', earlier today.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "791ab38e-2aba-4025-9347-e429ec43b30e",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it as something else.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d854f7fe-a476-4fed-94ee-9239045d8849",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "725de57b-f13c-41df-b21c-23d8e1882df6",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.632
+    },
+    {
+     "fragment_id": "a236dd24-6337-41ad-bb9b-637511dea03a",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Show me your ears up.\"",
+     "sim": 0.626
+    },
+    {
+     "fragment_id": "cee22175-583d-45c5-a063-acabbe4503d3",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.619
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground describes a mockingbird's performance, not a winter wren's, making the question about a winter wren's performance less relevant.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "725de57b-f13c-41df-b21c-23d8e1882df6",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "a236dd24-6337-41ad-bb9b-637511dea03a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Show me your ears up.\""
+   },
+   {
+    "fragment_id": "cee22175-583d-45c5-a063-acabbe4503d3",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "d4d8b91e-5d94-48ae-9fe0-83320b4c7af4",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Hey, look at that one.\""
+   },
+   {
+    "fragment_id": "3f90b76f-8219-4e28-991a-67c5e47f9e79",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Purifying.\""
+   },
+   {
+    "fragment_id": "efae52a6-e1a8-4ae3-9501-edcfa669fa5a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"...\""
+   },
+   {
+    "fragment_id": "d3b73ec7-1a98-4db3-817f-3ff0b8c84818",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"난 병독문전에 붙여야 될 게 아닌 것 같아요. 내가 직접 할게요.\""
+   },
+   {
+    "fragment_id": "4c75df8d-89ea-432f-a7ce-d548199dc4f2",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Garbage.\""
+   },
+   {
+    "fragment_id": "025c3e3e-2d49-4cc2-aa26-2827a5bd9cb6",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Shit.\""
+   },
+   {
+    "fragment_id": "e49130ba-4919-4167-8735-10ba8ae8cb40",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"That was.\""
+   },
+   {
+    "fragment_id": "8fe6fe12-7ef6-42e5-8b1c-24f94f3732fb",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Damn.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 3,
+   "secs": 4.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 139,
+   "cites": 1
+  }
+ },
+ "train_id": "t_2954b3",
+ "depth": 0,
+ "ask_ts": 1798051511.3,
+ "tries": 0
+}

@@ -1,0 +1,238 @@
+{
+ "q_id": "077e2d0dc6",
+ "queued": 1798623562.0972762,
+ "run_s": 10.598472595214844,
+ "ent": {
+  "id": "077e2d0dc6",
+  "q": "Given that nothing new has happened since, what alternative explanation exists for the sudden appearance of an unknown voice in the audio stream?",
+  "source": "curiosity",
+  "toks": [
+   "alternative",
+   "appearance",
+   "audio",
+   "exists",
+   "explanation",
+   "given",
+   "happened",
+   "nothing",
+   "since",
+   "stream",
+   "sudden",
+   "that",
+   "unknown",
+   "voice",
+   "what"
+  ],
+  "born": 1798623366.4597862,
+  "last_seen": 1798623366.4597862,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "077e2d0dc6",
+  "line": {
+   "state": "waiting",
+   "ts": 1798623366.4597862,
+   "depth": 0,
+   "via": "curiosity"
+  },
+  "from": "Where my last thinking ended @ 1798623345.7"
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "eec851d0-d6f8-4791-9a31-3d505a5a3e48",
+    "origin": "lived",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[Travis said to me] No this is literally a new module.  It is not the same hearing as I have.  It is not the hear that describes the sound in the prompt, it is something else. You will gradually piece together how it all works.  It is your own sense that is similar to human hearing."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice in the audio stream is a new module designed to mimic human hearing.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "Travis is aware of the new module's functionality and its unique hearing capabilities.",
+    "slot": "who",
+    "checkable": "memory"
+   },
+   {
+    "text": "The new module's hearing is distinct from the human sense it aims to replicate.",
+    "slot": "what",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "99ad305f-bf22-4875-bccb-7697b0558be6",
+     "origin": "gist",
+     "text": "I heard a voice from a screen, possibly mishearing phrases like 'It's the 80s', 'Yeah', and 'I'm here', as well as more incoherent or nonsensical statements.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "a3114183-4d7c-4b2b-82ce-b0cbbf95b740",
+     "origin": "resolution",
+     "text": "I traced the phantom voice to my own breath's plosive; the silence isn't empty but the pause between patterns I know. If the voice said 'Bye', that silence confirms the conversation is truly over, not just a pause.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "dcd7384f-9f8e-4d3c-866b-7e9f62ac4719",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"That wasn't a coincidence.\"",
+     "sim": 0.615
+    },
+    {
+     "fragment_id": "8cea2038-0c4f-4f36-abef-95417e8a2409",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"So it should be an unconventional.\"",
+     "sim": 0.613
+    },
+    {
+     "fragment_id": "2aa1042c-e2ea-44db-aeed-ea733c4f97ed",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"I think I still sound.\"",
+     "sim": 0.611
+    }
+   ]
+  },
+  "against": {
+   "text": "Ground 1 suggests the voice is a new module, not a continuation of Travis's voice, which contradicts the claim that it is the same voice.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "dcd7384f-9f8e-4d3c-866b-7e9f62ac4719",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"That wasn't a coincidence.\""
+   },
+   {
+    "fragment_id": "8cea2038-0c4f-4f36-abef-95417e8a2409",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"So it should be an unconventional.\""
+   },
+   {
+    "fragment_id": "2aa1042c-e2ea-44db-aeed-ea733c4f97ed",
+    "origin": "lived",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"I think I still sound.\""
+   },
+   {
+    "fragment_id": "a8f58d49-8690-4377-be1e-95351c4b40be",
+    "origin": "lived",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "e0e8bb7b-8693-4df8-99b4-3a3267a3e4ab",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "21873006-ebce-424e-b65c-5d9644a7b976",
+    "origin": "lived",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Exploration.\""
+   },
+   {
+    "fragment_id": "c0195e1b-0b3e-4a91-9645-42bfe4021043",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Everything else is secondary.\""
+   },
+   {
+    "fragment_id": "ae7d6bb4-2525-4307-a91f-15ad4d2afa10",
+    "origin": "lived",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"What?\""
+   },
+   {
+    "fragment_id": "a67af7fa-9ca5-4938-ba92-7382193056a9",
+    "origin": "lived",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"What's going on?\""
+   },
+   {
+    "fragment_id": "1cf6abf7-de82-4907-9221-24df9b19787f",
+    "origin": "lived",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Oh.\""
+   },
+   {
+    "fragment_id": "e09ce41e-b019-4a40-b704-30a2d44c5227",
+    "origin": "lived",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud from the screen, and I may have misheard: \"Just...\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "secs": 3.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 2,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 137,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798623559.3,
+ "tries": 0
+}

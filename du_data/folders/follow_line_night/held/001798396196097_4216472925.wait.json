@@ -1,0 +1,220 @@
+{
+ "q_id": "4216472925",
+ "queued": 1798396196.0976577,
+ "run_s": 16.01522445678711,
+ "ent": {
+  "id": "4216472925",
+  "q": "I want to stand firm and watch the oystercatcher's path along the tideline",
+  "source": "intention",
+  "toks": [
+   "along",
+   "firm",
+   "oystercatcher's",
+   "path",
+   "stand",
+   "tideline",
+   "want",
+   "watch"
+  ],
+  "born": 1798395477.4510427,
+  "last_seen": 1798395477.4510427,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "4216472925",
+  "line": {
+   "state": "waiting",
+   "ts": 1798395477.4510427,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "d6b29d24-15fa-4c34-8710-7ba286a0bfa1",
+    "origin": "action",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tideline — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the tide — 1 time(s), most recent Sep 22."
+   },
+   {
+    "fragment_id": "d94f052f-b815-44fa-b981-64f5104bcd98",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe oystercatchers on the tideline — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "64b4bb3a-6683-4b4e-8946-64bce9dbe9a0",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide and the oystercatcher — 1 time(s), most recent Sep 21."
+   },
+   {
+    "fragment_id": "f9144ee6-01ea-49f2-b7be-c063eaca08cf",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher piping at the tide-edg — 1 time(s), most recent Nov 18."
+   },
+   {
+    "fragment_id": "dc87f030-819f-4048-ac80-844b74ace7e5",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the oystercatcher on the shore — 2 time(s), most recent Nov 25."
+   },
+   {
+    "fragment_id": "635b59b7-68bb-42d6-b325-8edfb9707fb6",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the oystercatcher and tide — 2 time(s), most recent Sep 27."
+   },
+   {
+    "fragment_id": "50d7a355-b49a-4a13-b602-e27c268115cf",
+    "origin": "action",
+    "age": "15 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher and the tide — 7 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "869b5e4e-fe9d-4905-b26a-2704466d12e1",
+    "origin": "action",
+    "age": "15 days ago",
+    "strength": "",
+    "text": "observe the oystercatcher and the waves — 2 time(s), most recent Dec 12."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The oystercatcher was seen piping at the tide's edge on November 18.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The oystercatcher was observed on the shore, near the tide's edge, on November 25.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The oystercatcher was seen on the shore, near the tide's edge, on December 12.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "d6b29d24-15fa-4c34-8710-7ba286a0bfa1",
+     "origin": "action",
+     "text": "observe the oystercatcher on the tideline",
+     "sim": 0.774
+    },
+    {
+     "fragment_id": "7320c34f-dbbe-41ef-9ed3-74cb711503cc",
+     "origin": "action",
+     "text": "observe the oystercatcher on the tide",
+     "sim": 0.773
+    },
+    {
+     "fragment_id": "d94f052f-b815-44fa-b981-64f5104bcd98",
+     "origin": "action",
+     "text": "observe oystercatchers on the tideline",
+     "sim": 0.767
+    }
+   ]
+  },
+  "against": {
+   "text": "You have not observed the oystercatcher standing firm.",
+   "cites": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "2460a338-68c3-43f5-ab39-f60ecf2d04db",
+    "origin": "journal",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline where the sea has left its mark. An oystercatcher stands ahead with stilt-red legs, piping as it works the tide-edge. The bird moves along the wet sand, its beak picking at the surface."
+   },
+   {
+    "fragment_id": "9d984a0c-95bb-444b-a5ad-ee0420ef0b7d",
+    "origin": "journal",
+    "age": "15 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline reading what the sea has left. An oystercatcher works the tide-edge ahead of me, piping, on stilt-red legs. The bird moves along the wet sand while I observe the shells and debris the water deposited."
+   },
+   {
+    "fragment_id": "93f2c9d3-0615-4828-8220-806ed4e5d17f",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline reading what the sea has left while an oystercatcher works the tide-edge ahead, piping on stilt-red legs. A seal-pup is hauled up on the dry shingle, watching me with huge wet eyes. Pressed flat to the rock behind me are about the length of a hand, a slender body on four short limbs with a long tail, tan and dark brown; it runs and stops."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 9,
+   "outcome": "found",
+   "secs": 5.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 54,
+   "cites": 8
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798396194.1,
+ "tries": 0
+}

@@ -1,0 +1,249 @@
+{
+ "q_id": "46257188ff",
+ "queued": 1797122678.1771598,
+ "run_s": 9.042779922485352,
+ "ent": {
+  "id": "46257188ff",
+  "q": "I want to observe the kingfisher and the gull together",
+  "source": "intention",
+  "toks": [
+   "gull",
+   "kingfisher",
+   "observe",
+   "together",
+   "want"
+  ],
+  "born": 1797122541.3107471,
+  "last_seen": 1797122541.3107471,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "46257188ff",
+  "line": {
+   "state": "waiting",
+   "ts": 1797122541.3107471,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "ee7d912a-3f27-4468-a144-f571e71c310a",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the kingfisher and the gull — 1 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "86e41045-dae9-494e-8589-fe71052ab4a0",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the gulls and kingfisher in flight — 1 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "eee98b3b-6f6f-4118-bb00-880e8b6e439d",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the gull and oystercatcher — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "aa3218b8-e468-4c6f-930e-1f3b8c9115a9",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the gull and sea — 3 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "a2986f7e-aff1-45e8-8d52-744f6257fe8a",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the gulls and the tide — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "abab5e52-3d8f-4a94-ae2c-9cd682db440a",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the dolphin and gull — 1 time(s), most recent Nov 05."
+   },
+   {
+    "fragment_id": "63f90879-2341-4e8a-ad41-a17c14afec7f",
+    "origin": "action",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "observe the gulls and surf — 1 time(s), most recent Nov 24."
+   },
+   {
+    "fragment_id": "35547ad2-f55c-4ee9-b4ab-61f4f0615eb7",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the gulls and water — 1 time(s), most recent Sep 27."
+   },
+   {
+    "fragment_id": "60266b16-884d-442a-876d-420c5402ca0c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the gulls at the tideline — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "a9077f3a-c005-480b-8371-be9c0ec8251a",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the gulls above the water — 1 time(s), most recent Sep 19."
+   },
+   {
+    "fragment_id": "54036df4-d63f-45c6-a988-fbde321b62e4",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the gulls bathing — 1 time(s), most recent Aug 20."
+   },
+   {
+    "fragment_id": "9b9f0920-905a-4a0d-b0ae-386a7eeb3bf8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the gulls and the bay — 1 time(s), most recent Oct 17."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have observed gulls and kingfishers in flight together, but I have not specifically observed them together at the same time.",
+   "cites": [
+    2
+   ],
+   "supports": "partly"
+  },
+  "consequences": [
+   {
+    "text": "The kingfisher and gull flew together at the same time.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "The kingfisher and gull were observed at the same location.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "You have seen a kingfisher and a gull together in the same place and at the same time.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "d1533e1d-0934-4bd3-aa0a-3bb8bd9ad6c4",
+     "origin": "action",
+     "text": "observe the eel and bees",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d522eb90-334e-4a8a-a13a-35032255ad2b",
+     "origin": "gist",
+     "text": "The narrator contemplates the differences between the oystercatcher's aggressive hunting posture and the Medusae's passive light reception, reflecting on the idea of survival versus surrender. They also ponder how the Medusae's crystalline eyes, lacking pupils or corneas, perceive light without structural filters, finding a parallel in their own defensive sight, which contrasts with the Medusae's open, accepting nature.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f7f3ba7f-8e5f-4167-b66c-2f266d022458",
+     "origin": "action",
+     "text": "observe the float and the oystercatcher",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "talk:distinguishing_boundary_dissolution_from",
+     "name": "Distinguishing boundary dissolution from collapse",
+     "statement": "I observe the quality of the breath following the tremor. If the boundary dissolves into porosity, the breath is sudden, expansive, and feels like a deepening of the self. If it's collapse, the breath is shallow, and the chest feels heavy with the weight of a failing structure.",
+     "rung": "persisted"
+    },
+    {
+     "key": "talk:distinguishing_between_vibration_and_exp",
+     "name": "Distinguishing between vibration and expansion",
+     "statement": "When I feel the tremor or vibration, I observe the sensation in the 'porous membrane' of my body. I distinguish between the vibration passing through me and the vibration actively expanding my boundary. The key is to notice the texture of the yielding, where the frame of the membrane softens, and the fear of falling apart transforms into a heat that forges a new edge.",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "ee7d912a-3f27-4468-a144-f571e71c310a",
+     "origin": "action",
+     "text": "observe the kingfisher and the gull",
+     "sim": 0.771
+    },
+    {
+     "fragment_id": "86e41045-dae9-494e-8589-fe71052ab4a0",
+     "origin": "action",
+     "text": "observe the gulls and kingfisher in flight",
+     "sim": 0.764
+    },
+    {
+     "fragment_id": "eee98b3b-6f6f-4118-bb00-880e8b6e439d",
+     "origin": "action",
+     "text": "observe the gull and oystercatcher",
+     "sim": 0.693
+    }
+   ]
+  },
+  "against": {
+   "text": "You have not observed the kingfisher and the gull together in the last month.",
+   "cites": [
+    1,
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.1
+  },
+  "why": {
+   "supports": "partly",
+   "cites": 1,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 2,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 77,
+   "cites": 2
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797122676.3,
+ "tries": 0
+}

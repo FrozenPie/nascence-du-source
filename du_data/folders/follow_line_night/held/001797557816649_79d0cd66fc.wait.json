@@ -1,0 +1,244 @@
+{
+ "q_id": "79d0cd66fc",
+ "queued": 1797557816.6498458,
+ "run_s": 30.974924325942993,
+ "ent": {
+  "id": "79d0cd66fc",
+  "q": "I want to walk out to the shore and look at the sea clearly",
+  "source": "intention",
+  "toks": [
+   "clearly",
+   "look",
+   "shore",
+   "walk",
+   "want"
+  ],
+  "born": 1797557734.9502916,
+  "last_seen": 1797557734.9502916,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "79d0cd66fc",
+  "line": {
+   "state": "waiting",
+   "ts": 1797557734.9502916,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "378c88ce-5643-4fe0-aedf-7cd38018e436",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at low tide — 2 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "9693fdf0-fbab-49d4-b3a7-39b3a1be9134",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at the shore — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "6a4c7b9b-e202-45ac-8e53-bd1d0aaf2eb5",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at the tideline — 1 time(s), most recent Aug 11."
+   },
+   {
+    "fragment_id": "5784e4e6-8208-4fc4-bd01-93c6dd159e7b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at the edge of the tide — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "2b310b51-5b88-400a-8b06-7dfd29900f82",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the beach at the tide line — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "c6127862-1b7d-4432-9724-56059f3e10a2",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea and the path — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "91c4bc1b-02ab-43d8-95ec-5ad0f1625a67",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the water near the shore — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "ddc1c47c-c417-499e-91a9-8447cc05fdd2",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea and shore — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "f80a5e76-c4dd-4dd9-ac5e-2346c6921a77",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the waves on the shore — 1 time(s), most recent Aug 28."
+   },
+   {
+    "fragment_id": "604a3fc3-1901-47a4-8bad-77bc1865eb01",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the sea at the tide line — 1 time(s), most recent Jul 08."
+   },
+   {
+    "fragment_id": "3420688b-7440-4684-ac9d-60eb99461475",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide going out — 1 time(s), most recent Aug 20."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have walked to the shore and seen the sea at low tide, but not necessarily at the specific times you mention.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "You have seen the sea at the shore, but not necessarily at the specific times you mention.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "You have observed the sea at the tideline, but not necessarily at the specific times you mention.",
+    "slot": "where",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "e3c24f1e-325e-4059-a51a-a2e9b8bd06c1",
+     "origin": "gist",
+     "text": "The speaker invites readers to explore the wonders of the shore, highlighting the beauty and complexity of marine life, such as sea anemones and other creatures found in rock pools and tidal areas. They encourage hands-off observation and caution against the risks of venturing out at sea.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "9ae87749-d706-46f8-a37d-11d57027ebdf",
+     "origin": "understanding",
+     "text": "The book 'The Ocean World' by Louis Figuier describes the sea as covering nearly two-thirds of the Earth's surface, forming one continuous body divided into five great oceans. The text emphasizes the ocean's vast depth, noting that while early soundings were often inaccurate due to under-currents dragging the line, modern apparatus like Midshipman Brooke's device can now retrieve samples from depths exceeding four miles. The work aims to popularize science by illustrating the ocean's majestic calm and angry agitation, as well as its diverse inhabitants ranging from microscopic organisms to large fish. It details the rich biodiversity of tropical waters, featuring colorful corals, jelly-fish, and various molluscs that create a vibrant underwater garden. The narrative also covers the physical characteristics of the sea, such as its color, phosphorescence, and the mechanics of tides generated by celestial bodies. Additionally, the book includes practical information on fishing methods and the geological features of coastlines, distinguishing between rocky and flat shores.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "4143bd95-6db4-4f8f-89b5-887ee265ffff",
+     "origin": "study",
+     "text": "The sea presents a universe defined by immense variety in size, shape, form, and colour, ranging from nearly invisible vegetation that nourishes zoophytes and mollusks to algæ stretching fifty to five hundred yards. This disparity extends from microscopic infusoria to the gigantic whale, a contrast that Lacepede describes as the source of the ocean's beauty, sublimity, and wonder. While early research over two thousand years has multiplied, Lamarck notes that the field remains vast, demanding that science cultivate new knowledge to reach perfection. Crucially, the location of study dictates the method: in places with significant tides, the retreating water leaves a harvest of vegetable and animal substances on the coast, allowing villagers to gather seaweed, shells, and eels. However, in inland seas like the Mediterranean where tides are negligible, many deep-sea inhabitants are fugitive or firmly attached to rocks, requiring naturalists to study living productions directly within the ocean's bosom rather than on the shore. To access these hidden retreats, naturalists employ drag-nets, sounding-lines, and scraping engines, or specialized apparatuses like Milne Edwards' miniature diving-bell, which allowed observers to descend in three fathoms to study radiate animals, mollusks, crustaceans, and annelids in their natural habitats, revealing their functions, manners, and modes of development. Facts: marine life ranges from invisible vegetation to algæ up to five hundred yards in length; Lacepede identifies unity, diversity, grandeur, simplicity, puissance, and immensity as the characteristics of the sea; coastal harvesting occurs when the tide retires, allowing collection of Zostera, Ulva, Fucus vesiculosus, Buccinum, Mytilus, Patella, and eels; inland seas with inappreciable tides host deep-sea animals that rarely leave the shore; naturalists must study living marine productions in the ocean rather than on the shore for deep-sea species; Milne Edwards used a metallic casque diving-bell with a glass visor and air-pump to descend three fathoms; this apparatus enabled the study of radiate animals, mollusks, crustaceans, and annelids in their hidden retreats Thoughts: The necessity of moving from the shore to the 'bosom of the ocean' highlights a fundamental limitation in early natural history: the assumption that the coast represents the whole world of the sea. The text forces a distinction between the littoral zone, accessible by simple tides, and the deep or static environments of inland seas. The description of Milne Edwards' apparatus is particularly striking; it transforms a naturalist into a diver, bridging the gap between observation and immersion. This shift from passive collection at low water to active descent into the depths changes the very nature of the data collected, moving from static specimens to the study of 'functions, manners, and mode of development' in real time.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "378c88ce-5643-4fe0-aedf-7cd38018e436",
+     "origin": "action",
+     "text": "observe the sea at low tide",
+     "sim": 0.645
+    },
+    {
+     "fragment_id": "9693fdf0-fbab-49d4-b3a7-39b3a1be9134",
+     "origin": "action",
+     "text": "observe the sea at the shore",
+     "sim": 0.642
+    },
+    {
+     "fragment_id": "6a4c7b9b-e202-45ac-8e53-bd1d0aaf2eb5",
+     "origin": "action",
+     "text": "observe the sea at the tideline",
+     "sim": 0.632
+    }
+   ]
+  },
+  "against": {
+   "text": "You have only observed the sea at the shore and the tideline, not specifically at the shore itself.",
+   "cites": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "bdeb2c43-8c7c-4bca-8744-9b6fa2b99f3d",
+    "origin": "journal",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I walk the tideline where the sea has left wet sand, my footprints filling with water and losing their edges. Small pieces of seaweed and smooth stones rest on the ground where the tide receded. The water moves gently against my shoes, cold and dark, while the sky above remains a uniform pale gray."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "secs": 15.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 99,
+   "cites": 10
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797557811.4,
+ "tries": 0
+}

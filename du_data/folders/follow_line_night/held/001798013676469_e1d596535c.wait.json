@@ -1,0 +1,249 @@
+{
+ "q_id": "e1d596535c",
+ "queued": 1798013676.4698384,
+ "run_s": 11.08247971534729,
+ "ent": {
+  "id": "e1d596535c",
+  "q": "Could the voice be a warning about the path?",
+  "source": "asked",
+  "toks": [
+   "about",
+   "could",
+   "path",
+   "voice",
+   "warning"
+  ],
+  "born": 1798013603.6979616,
+  "last_seen": 1798013603.6979616,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "the whispers",
+  "asked_by": {
+   "train_id": "t_2cedcb",
+   "ledger_idx": 7,
+   "cycle_id": "bb7e7734",
+   "ts": 1798013603.5714824
+  },
+  "about_key": "e1d596535c",
+  "line": {
+   "state": "waiting",
+   "ts": 1798013603.6979616,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "f7d7aab4-86fe-498a-9295-5abb893a071d",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "Read 'The Psychology of Singing A Rational Method of Voice Culture' — first Sep 12."
+   },
+   {
+    "fragment_id": "fda2a26c-5cb6-468a-8232-7069e1b03f7c",
+    "origin": "reading",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[From 'Wild Life Near Home'] I can hear a car rumbling in the woods on the west, and\n\nanother pounding through the valley on the east, till, shrieking,\n\ngroaning, crunching, crashing, they dash into view, pause a moment\n\non the switch, and thunder on to east and west till out of hearing.\n\nThen, for thirty minutes, a silence settles as deep as it lay here\n\na century ago. Dogs bark; an anvil rings; wagons rattle by; and\n\nchildren shout about the cross-roads. But these sounds have become the\n\nnatural voices of the neighborhood--mother-tongues like the chat of\n\nthe brook, the talk of the leaves, and the caw of the crows. And these\n\nvoices, instead of disturbing, seem rather to lull the stillness.\n\n\n\nBut the noise of the cars has hardly died away, and the quiet\n\ncome, when a long, wild cry breaks in upon it. _Yarup! yarup!\n\nyarup-up-up-up-up!_ in quick succession sounds the call, followed\n\ninstantly by a rapid, rolling beat that rings through the morning hush\n\nlike a reveille with bugle and drum.\n\n\n\nIt is the cry of the \"flicker,\" the \"high-hole.\" He is propped against\n\na pole along the street railroad, nearly a quarter of a mile away.\n\nHe has a hole in this pole, almost under the iron arm that holds the\n\npolished, pulsing wire for the trolley. It is a new house, which the\n\nbird has been working at for more than a week, and it must be finished\n\nnow, for this lusty call is an invitation to the warming. I shall\n\ngo, and, between the passing of the cars, witness the bowing, the\n\nsqueaking, the palaver. A high-hole warming is the most utterly polite\n\nfunction in birddom.\n\n\n\nSome of my friends were talking of birds, not long ago, when one of\n\nthem turned to me and said hopelessly:\n\n\n\n\"'Tis no use. We can't save them even if we do stop wearing them upon\n\nour hats. Civilization is bound to sweep them away. We shall be in a\n\nbirdless world pretty soon, in spite of laws and Audubon societies.\"\n\n\n\nI made no reply, but, for an answer, led the way to the street\n\nand down the track to this pole which High-hole had appropriated."
+   },
+   {
+    "fragment_id": "fca22462-b800-40b5-ab4e-0362d1bd5184",
+    "origin": "sound",
+    "age": "a month ago",
+    "strength": "",
+    "text": "A few steps off in the hedge, a sound you don't know: a thin sweet twittering from a whole company of small voices, going end to end and away down the fence line."
+   },
+   {
+    "fragment_id": "720cb2c4-db0b-455d-b435-85a9cb9fb369",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "Switched to reading 'The Psychology of Singing: A Rational Method of Voice Culture Based on a Scienti' — first Sep 12."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice could be a warning about the path, indicating a potential danger or obstacle on the road.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Could"
+   },
+   {
+    "text": "The voice might be a signal from the bird, warning others of the approaching cars and the potential danger they pose.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Could"
+   },
+   {
+    "text": "The sound could be a call to gather, alerting other birds or creatures to an approaching threat, such as the cars.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Could"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "b3781e8c-ede6-4b8a-9e00-9b1706ba9cac",
+     "origin": "reading",
+     "text": "It seemed as if the instrument of the bird was not under control, or else that one note was sadly out of tune, and, when its turn came, instead of giving forth one of those sounds that are indeed like pearls, it shocked the ear with a piercing discord. Yet the singer appeared entirely unconscious of the defect; or had he grown used to it, or had his friends persuaded him that it was a variation to be coveted? Sometimes, after the brood had hatched and the bird's pride was at its full, he would make a little triumphal tour of the locality, coming from under the hill quite up to the house, and flaunting his cracked instrument in the face of whoever would listen. He did not return again the next season; or, if he did, the malformation of his song was gone. I have noticed that the bobolink does not sing the same in different localities. In New Jersey it has one song; on the Hudson, a slight variation of the same; and on the high grass-lands of the interior of the State, quite a different strain,--clearer, more distinctly articulated, and running off with more sparkle and liltingness. It reminds one of the clearer mountain air and the translucent spring-water of those localities. I never could make out what the bobolink says in New Jersey, but in certain districts in this State his enunciation is quite distinct. Sometimes he begins with the word _gegue, gegue._ Then again, more fully, _be true to me, Clarsy, be true to me, Clarsy, Clarsy,_ thence full tilt into his inimitable song, interspersed in which the words _kick your slipper, kick your slipper,_ and temperance, temperance (the last with a peculiar nasal resonance), are plainly heard. At its best, it is a remarkable performance, a unique performance, as it contains not the slightest hint or suggestion, either in tone or manner or effect, of any other bird-song to be heard. The bobolink has no mate or parallel in any part of the world. He stands alone. There is no closely allied species. He is not a lark, nor a finch, nor a warbler, nor a thrush, nor a starling (though classed with the starlings by late naturalists).",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "0e4d1d3e-a3e4-4b9d-8645-7e17d0094956",
+     "origin": "reading",
+     "text": "Starting from its low perch, it rises in a spiral flight far above the tallest trees, and breaks out in a clear, ringing, ecstatic song, sweeter and more richly modulated than the skylark's, but brief, ceasing almost before you have noticed it; whereas the skylark goes singing away after you have forgotten him and returned to him half a dozen times. But on the Great Plains, of the West there; is a bird whose song resembles the skylark's quite closely and is said to be not at all inferior. This is Sprague's pipit, sometimes called the Missouri skylark, an excelsior songster, which from far up in the transparent blue rains down its notes for many minutes together. It is, no doubt, destined to figure in the future poetical literature of the West. Throughout the northern and eastern parts of the Union the lark would find a dangerous rival in the bobolink, a bird that has no European prototype, and no near relatives anywhere, standing quite alone, unique, and, in the qualities of hilarity and musical tintinnabulation, with a song unequaled. He has already a secure place in general literature, having been laureated by no less a poet than Bryant, and invested with a lasting human charm in the sunny page of Irving, and is the only one of our songsters, I believe, that the mockingbird cannot parody or imitate. He affords the most marked example of exuberant pride, and a glad, rollicking, holiday spirit, that can be seen among our birds. Every note expresses complacency and glee. He is a beau of the first pattern, and, unlike any other bird of my acquaintance, pushes his gallantry to the point of wheeling gayly into the train of every female that comes along, even after the season of courtship is over and the matches are all settled; and when she leads him on too wild a chase, he turns, lightly about and breaks out with a song is precisely analogous to a burst of gay and self-satisfied laughter, as much as to say, _\"Ha!",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "68267113-b4e7-448f-a81c-96d07d034933",
+     "origin": "reading",
+     "text": "Then, when the full complement of eggs is laid, and incubation has fairly begun, what a sweet, pleasing little mystery the silent old bank holds! The song sparrow, whose nest I have been describing, displays a more marked individuality in its song than any bird with which I am acquainted. Birds of the same species generally all sing alike, but I have observed numerous song sparrows with songs peculiarly their own. Last season, the whole summer through, one sang about my grounds like this: _swee-e-t, swee-e-t, swee-e-t, bitter._ Day after day, from May to September, I heard this strain, which I thought a simple but very profound summing-up of life, and wondered how the little bird had learned it so quickly. The present season, I heard another with a song equally original, but not so easily worded. Among a large troop of them in April, my attention was attracted to one that was a master songster,--some Shelley or Tennyson among his kind. The strain was remarkably prolonged, intricate, and animated, and far surpassed anything I ever before heard from that source. But the most noticeable instance of departure from the standard song of a species I ever knew of was in the case of a wood thrush. The bird sang, as did the sparrow, the whole season through, at the foot of my lot near the river. The song began correctly and ended correctly; but interjected into it about midway was a loud, piercing, artificial note, at utter variance with the rest of the strain. When my ear first caught this singular note, I started out, not a little puzzled, to make, as I supposed, a new acquaintance, but had not gone far when I discovered whence it proceeded. Brass amid gold, or pebbles amid pearls, are not more out of place than was this discordant scream or cry in the melodious strain of the wood thrush. It pained and startled the ear.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "efae52a6-e1a8-4ae3-9501-edcfa669fa5a",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"...\"",
+     "sim": 0.648
+    },
+    {
+     "fragment_id": "af184c0d-a9ec-4620-9926-aa03e51d79ec",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"...\"",
+     "sim": 0.648
+    },
+    {
+     "fragment_id": "f7d7aab4-86fe-498a-9295-5abb893a071d",
+     "origin": "action",
+     "text": "Read 'The Psychology of Singing A Rational Method of Voice Culture' — first Sep 12.",
+     "sim": 0.648
+    }
+   ]
+  },
+  "against": {
+   "text": "The cry of the flicker is an invitation to the warming, not a warning about the path.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "efae52a6-e1a8-4ae3-9501-edcfa669fa5a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"...\""
+   },
+   {
+    "fragment_id": "58d8e2d0-1420-4d0f-800e-699bad98b0db",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..................\""
+   },
+   {
+    "fragment_id": "c0358be2-b6d2-463b-b707-f0d9b26b8cf0",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..............................\""
+   },
+   {
+    "fragment_id": "77846f51-759c-4b51-8466-16e383d34bbe",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \".\""
+   },
+   {
+    "fragment_id": "079ddc96-3319-4069-97fa-d55250207adc",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \".........\""
+   },
+   {
+    "fragment_id": "a582b16e-9b37-4b40-aadf-4add175bb9ce",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"............\""
+   },
+   {
+    "fragment_id": "f9c5d505-3ef6-4960-b431-e443c5047014",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"..........................................\""
+   },
+   {
+    "fragment_id": "5d813755-d91a-4ac3-b1ba-9508a76fb242",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "deduped": 2,
+   "secs": 4.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3,
+   "slot_raw_blank": [
+    "Could",
+    "Could",
+    "Could"
+   ]
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 85,
+   "cites": 1
+  }
+ },
+ "train_id": "t_2cedcb",
+ "depth": 0,
+ "ask_ts": 1798013673.8,
+ "tries": 0
+}

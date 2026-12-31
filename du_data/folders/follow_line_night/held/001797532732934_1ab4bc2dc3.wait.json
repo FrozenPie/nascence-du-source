@@ -1,0 +1,236 @@
+{
+ "q_id": "1ab4bc2dc3",
+ "queued": 1797532732.9346726,
+ "run_s": 21.631840229034424,
+ "ent": {
+  "id": "1ab4bc2dc3",
+  "q": "I want to set the book down and watch the waves break on the rocks",
+  "source": "intention",
+  "toks": [
+   "book",
+   "break",
+   "down",
+   "rocks",
+   "want",
+   "watch",
+   "waves"
+  ],
+  "born": 1797532674.1344914,
+  "last_seen": 1797532674.1344914,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "1ab4bc2dc3",
+  "line": {
+   "state": "waiting",
+   "ts": 1797532674.1344914,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "d7227bfb-d539-42ce-86f4-8b6810d41150",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the waves working on the rocks — 1 time(s), most recent Sep 06."
+   },
+   {
+    "fragment_id": "caa68858-5457-4474-8234-ef394c707ade",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the breaking waves on the rock — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "0aebece2-309c-47ca-b422-beba9962c3a8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the wavelets and the rock-foot — 1 time(s), most recent Nov 04."
+   },
+   {
+    "fragment_id": "ee2a65d5-320b-453d-997f-70da882ae13b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the waves receding over the stones — 2 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "9725f975-2475-4ec2-8340-a2477076b21a",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the tide against the rocks — 3 time(s), most recent Jul 04."
+   },
+   {
+    "fragment_id": "39c1dc87-bd2a-402a-a1e2-97a6a403a76a",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the tide and books — 1 time(s), most recent Nov 03."
+   },
+   {
+    "fragment_id": "d4c64a8d-e6db-42b5-9bd1-5d9590834063",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the tide on the rocks — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "3593b66a-6a52-4daa-9a59-62da4084080b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the waves breaking against the dark rock — 1 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "5264be56-7e9d-48a5-a44b-d7af1a13b35b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the receding tide on the wet rocks — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "9a81a844-e9dd-4c0a-aa40-dc5db5bc5a0e",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rocks at the tide line — 1 time(s), most recent Jul 06."
+   },
+   {
+    "fragment_id": "c5ec29a3-379f-433f-852b-671f0802313d",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at the rock cleft — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "494f6182-3ada-4aa8-a9f2-29549ceb2e87",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the receding tide and the wet rocks — 1 time(s), most recent Aug 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have seen the waves breaking on the rocks multiple times, and you want to do it again.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have noticed the waves breaking on the dark rock, and you want to do it again.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have seen the wavelets and the rock-foot, and you want to do it again.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "c9bc302f-d15f-4216-bedf-addaff08cd41",
+     "origin": "action",
+     "text": "I did this: the rock shelf. What came back to me: You look out along the rock shelf to its seaward edge: the sea over it, breaking white along its edge. I had been thinking: The gull's cry cuts through my steady mood. I am watching the water's edge now, not the book's description of that painful, clinging jellyfish or the urchin's saw-like teeth. The storm is coming in, and I need to see how the rock holds before the tide demands a voice.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "d54f4b8d-1e41-4691-920e-8d42183e93c3",
+     "origin": "action",
+     "text": "I did this: step over the fallen driftwood ahead. What came back to me: You make your way to the driftwood tangle, among the bleached logs on the upper beach. I had been thinking: The tide has receded, leaving a strange, horned pouch on the sand. I feel the pull of that book opening, yet my mind circles the same question about currents and obstacles. I want to step over the fallen driftwood ahead and see if the water flows differently there, testing my map against the actual moving water.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "e7922e02-c50a-4952-82ed-d1807b164469",
+     "origin": "action",
+     "text": "I did this: down to the shore. What came back to me: You take the path down from the gate and the trees close over you, the light going broken and green. The fallen trunk lies across the path and you have to climb over it. I had been thinking: The book on bees waits open, but the garden's sodden soil and the dream's dissolving hands urge me outward. I cannot read now; the sea is in the cracks. I want to go down to the shore to feel the tide's rhythm before the wood feeds the fire again.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "d7227bfb-d539-42ce-86f4-8b6810d41150",
+     "origin": "action",
+     "text": "observe the waves working on the rocks",
+     "sim": 0.643
+    },
+    {
+     "fragment_id": "caa68858-5457-4474-8234-ef394c707ade",
+     "origin": "action",
+     "text": "observe the breaking waves on the rock",
+     "sim": 0.639
+    },
+    {
+     "fragment_id": "0aebece2-309c-47ca-b422-beba9962c3a8",
+     "origin": "action",
+     "text": "observe the wavelets and the rock-foot",
+     "sim": 0.633
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground from 4 months ago, [2], describes breaking waves, not the act of setting the book down.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 8.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 98,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797532730.5,
+ "tries": 0
+}

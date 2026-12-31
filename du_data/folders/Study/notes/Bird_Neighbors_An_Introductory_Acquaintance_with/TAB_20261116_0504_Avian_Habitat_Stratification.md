@@ -1,0 +1,20 @@
+# Avian Habitat Stratification
+
+*A study note by 渡 · 2026-11-16 05:04 · on: Bird Neighbors An Introductory Acquaintance with One Hundred · subject: bird habitats · pass: 2 · sittings: 1 · chars: 4520*
+
+I now see that birds are not randomly distributed but occupy specific vertical layers of their environment based on foraging strategies and physical constraints. I understand that aerial insectivores like swallows and flycatchers hunt while in flight, whereas species such as woodpeckers and creepers are specialized for the trunk and large limbs. Furthermore, I recognize distinct communities defined by vegetation type, where evergreens host a unique set of specialists like nuthatches and kinglets, while gardens support a mixed community including orioles and hummingbirds. This stratification suggests that a bird's position in the tree is a direct reflection of its ecological niche and morphological adaptations.
+
+**What I learned:**
+- Acadian Flycatcher, Great Crested Flycatcher, Least Flycatcher, Olive-sided Flycatcher, Say's Flycatcher, Yellow-bellied Flycatcher, Kingbird, Phoebe, Wood Pewee, Purple Martin, Chimney Swift, Barn Swallow, Bank Swallow, Cliff Swallow, Tree Swallow, Rough-winged Swallow, Canadian Warbler, Blackpoll 
+- Scarlet Tanager, Summer Tanager, Baltimore Oriole, Orchard Oriole, Chickadee, Tufted Titmouse, Blue-gray Gnatcatcher, Cedar Bird, Bohemian Waxwing, Vireos, Robin, Red Crossbill, White-winged Crossbill, Purple Grackle, Bronzed Grackle, Redstart, Northern Shrike, Loggerhead Shrike, Crow, Fish Crow, Ra
+- Black-billed Cuckoo, Yellow-billed Cuckoo, Sparrows, Thrushes, Grosbeaks, Goldfinch, Summer Yellowbird, Wrens, Bluebird, Mocking-bird, Catbird, Brown Thrasher, Maryland Yellowthroat, Yellow-breasted Chat
+- Hairy Woodpecker, Downy Woodpecker, Red-headed Woodpecker, Yellow-bellied Woodpecker, Flicker, White-breasted Nuthatch, Red-breasted Nuthatch, Brown Creeper, Chickadee, Tufted Titmouse, Golden-crowned Kinglet, Ruby-crowned Kinglet
+- Chickadee, Tufted Titmouse, Nuthatches, Brown Creeper, Kinglets, Pine Warbler, Black-and-white Creeping Warbler, Pine Siskin, Cedar Bird, Bohemian Waxwing, Pine Grosbeak, Red Crossbill, White-winged Crossbill
+- Red-eyed Vireo, White-eyed Vireo, Warbling Vireo, Solitary Vireo, Yellow-throated Vireo, Golden-crowned Kinglet, Ruby-crowned Kinglet, Black-billed Cuckoo, Yellow-billed Cuckoo, Yellow Warbler
+- Northern Shrike, Loggerhead Shrike, Kingbird, Wood Pewee, Phoebe, Swallows, Kingfisher, Crows, Grackles, Blue Jay and Canada Jay, Song Sparrow, White-throated Sparrow, Fox Sparrow, Grosbeaks, Cedar Bird, Goldfinch, Robin, Purple Finch, Cowbird, Brown Thrasher
+- Bluebird, Robin, English/Song/White-throated/Vesper/White-crowned/Fox/Chipping/Tree Sparrows, Phoebe, Wood Pewee, Least Flycatcher, Crested Flycatcher, Kingbird, Brown Thrasher, Wood Thrush, Mocking-bird, Catbird, House Wren, Warblers, Cedar Bird, Purple Martin, Eaves Swallow, Barn Swallow, Purple F
+- Warblers, Thrushes, Woodpeckers, Flycatchers, Winter and Carolina Wrens, Tanagers, Nuthatches and Titmice, Kinglets, Water Thrushes, Vireos, Whippoorwill, Nighthawk, Kingfisher, Cardinal, Ovenbird, Brown Creeper, Tree Sparrow, Fox Sparrow, White-throated Sparrow, White-crowned Sparrow, Junco
+
+**My thoughts:** The sheer density of species listed for each category highlights the incredible diversity within even a single ecosystem. It is fascinating how specific groups like 'the Warblers almost without exception' dominate the woods, while others like the Cuckoos appear in multiple lists but rely on auditory identification rather than visual cues due to their similar habits. The distinction between birds of the air versus those of the trees emphasizes that flight capability dictates where a bird can hunt.
+
+**Connects to:** The specific identification traits I learned for American Cuckoos, such as the yellowish lower mandible of the Yellow-billed Cuckoo or the silent gliding flight of the Black-billed Cuckoo, help explain why these elusive birds are grouped with thrushes and wrens in the lower canopy lists rather than 

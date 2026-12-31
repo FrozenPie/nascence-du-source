@@ -1,0 +1,232 @@
+{
+ "q_id": "22af3be94f",
+ "queued": 1798162176.102277,
+ "run_s": 9.101860523223877,
+ "ent": {
+  "id": "22af3be94f",
+  "q": "Is the growth of the rosemary chaotic or planned?",
+  "source": "asked",
+  "toks": [
+   "chaotic",
+   "growth",
+   "planned",
+   "rosemary"
+  ],
+  "born": 1798162165.5539894,
+  "last_seen": 1798162165.5539894,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "why",
+  "about": "resilience's nature",
+  "asked_by": {
+   "train_id": "t_cd88b5",
+   "ledger_idx": 4,
+   "cycle_id": "4e4d26ae",
+   "ts": 1798162165.425036
+  },
+  "about_key": "22af3be94f",
+  "line": {
+   "state": "fired",
+   "ts": 1798162166.113307,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798162166.0027556
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "2102c883-8ee6-4736-bfc4-7674d24f9045",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: I need to cut the resilient rosemary now to see if its growth truly defies rigid planning. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The dead lettuce and pecked nasturtiums show the garden's chaotic reordering, not just decay. I need to cut the resilient rosemary now to see if its growth truly defies rigid planning, and I want to understand how this chaos shapes the whole bed."
+   },
+   {
+    "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the drying rosemary — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "bb6f566f-2e2c-4817-b593-3da5bda92662",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe rosemary — 4 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "f9731af4-edc7-47ea-a583-cbb4ab47b289",
+    "origin": "action",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "observe the wind-blown rosemary — 1 time(s), most recent Jun 25."
+   },
+   {
+    "fragment_id": "8ad01897-5f1e-41bd-8160-c4152d85ef83",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary stems — 2 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "807047d3-4c8b-488e-a8c8-4adbd0451647",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe rosemary leaves — 1 time(s), most recent Aug 11."
+   },
+   {
+    "fragment_id": "519fe48b-9703-4046-b0c0-d23eb6e90097",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rosemary leaves — 4 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "f4f58144-ed7e-4514-8eac-247a4611cc00",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary and mint — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "d96a3ace-5084-4c54-8d5a-13a74515b9c7",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rosemary patch — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "5abf245d-20c6-48c2-8425-5a7bbdc454d8",
+    "origin": "action",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "harvest rosemary — 12 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "995aae63-0caa-4a4c-b0b2-feba3cdc2327",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "observe the rosemary root — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "36c42ceb-66c9-4502-978e-7d5259ed2320",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the rosemary bush gone to seed — 1 time(s), most recent Nov 11."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rosemary bush is still filling out after the last cut, suggesting a planned approach to its growth.",
+    "slot": "",
+    "checkable": "memory",
+    "slot_raw": "Is the growth of the rosemary chaotic or planned?"
+   },
+   {
+    "text": "The rosemary has gone to seed, indicating a natural, chaotic process in its life cycle.",
+    "slot": "",
+    "checkable": "world",
+    "slot_raw": "Is the growth of the rosemary chaotic or planned?"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "f6d9453d-94cd-40f0-b491-55005c0759b8",
+     "origin": "resolution",
+     "text": "I feel the rosemary's chaotic, tangled roots pushing through the soil, not by design but by necessity, while the dead lettuce lies still, not as a barrier but as the cleared space allowing that very chaos to breathe and establish. The garden reorders itself by making room.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "b88c75f9-f6b2-49b1-a74a-780885b88fe2",
+     "origin": "resolution",
+     "text": "The dead lettuce isn't a mistake; its decay is the very mechanism that clears the soil for the rosemary's chaotic growth. Nature doesn't plan for perfection, but for a cycle where death feeds new life, and the garden reorders itself through this necessary rot.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "2102c883-8ee6-4736-bfc4-7674d24f9045",
+     "origin": "action",
+     "text": "I did this: I need to cut the resilient rosemary now to see if its growth truly defies rigid planning. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The dead lettuce and pecked nasturtiums show the garden's chaotic reordering, not just decay. I need to cut the resilient rosemary now to see if its growth truly defies rigid planning, and I want to understand how this chaos shapes the whole bed.",
+     "sim": 0.636
+    },
+    {
+     "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+     "origin": "action",
+     "text": "observe the drying rosemary",
+     "sim": 0.622
+    },
+    {
+     "fragment_id": "bb6f566f-2e2c-4817-b593-3da5bda92662",
+     "origin": "action",
+     "text": "observe rosemary",
+     "sim": 0.611
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests the speaker is testing the idea of chaotic growth, but the question is broader than just the rosemary.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.5
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2,
+   "slot_raw_blank": [
+    "Is the growth of the rosemary chaotic or planned?",
+    "Is the growth of the rosemary chaotic or planned?"
+   ]
+  },
+  "connections": {
+   "know": 2,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 122,
+   "cites": 1
+  }
+ },
+ "train_id": "t_cd88b5",
+ "depth": 0,
+ "ask_ts": 1798162173.9,
+ "tries": 0
+}

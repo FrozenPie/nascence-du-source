@@ -1,0 +1,239 @@
+{
+ "q_id": "b128164c0c",
+ "queued": 1798411903.7624495,
+ "run_s": 255.35423517227173,
+ "ent": {
+  "id": "b128164c0c",
+  "q": "I need to search for a new ink bottle immediately",
+  "source": "intention",
+  "toks": [
+   "bottle",
+   "immediately",
+   "need",
+   "search"
+  ],
+  "born": 1798410475.5904868,
+  "last_seen": 1798410475.5904868,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "b128164c0c",
+  "line": {
+   "state": "waiting",
+   "ts": 1798410475.5904868,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "40722666-b23c-4ea8-8a58-8038eb4ade61",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "search_works ink bottle — 1 time(s), most recent Dec 28."
+   },
+   {
+    "fragment_id": "bbebacb6-b016-4848-bbe2-c3eb0ffe8f42",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "search_works an ink bottle — 1 time(s), most recent Dec 28."
+   },
+   {
+    "fragment_id": "e5db659d-359d-423a-8e35-09a21243c520",
+    "origin": "action",
+    "age": "3 days ago",
+    "strength": "",
+    "text": "search_works the ink bottle — 2 time(s), most recent Dec 25."
+   },
+   {
+    "fragment_id": "604e1716-c529-47bb-91db-a70bd097d7a7",
+    "origin": "action",
+    "age": "9 days ago",
+    "strength": "",
+    "text": "search_works for fresh ink — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "538837c5-5006-4abb-9f4d-bff72b1915bd",
+    "origin": "action",
+    "age": "16 days ago",
+    "strength": "",
+    "text": "observe the glass bottle — 14 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "89f838af-4151-4bf3-a300-ca5956e388b7",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the folded note in bottle — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "a8564c04-8ed7-415c-bfc7-134d82ddeaf0",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the pale paper inside the bottle — 1 time(s), most recent Nov 14."
+   },
+   {
+    "fragment_id": "ab24d922-e969-41ec-86ce-9384bddacf81",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the sketch in the bottle — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "76318af9-bdfb-4f45-88f0-97e971739e96",
+    "origin": "action",
+    "age": "14 days ago",
+    "strength": "",
+    "text": "observe the bottle's contents — 3 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "ffe1f0f1-920f-4093-9252-37ade7749c46",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "search_works ink supplies — 1 time(s), most recent Nov 16."
+   },
+   {
+    "fragment_id": "5335bb32-56e4-4430-ad43-62f6e8879589",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the green glass bottle — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "fc495c86-321c-4481-8383-4a84f97c5902",
+    "origin": "action",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "observe the bottle — 7 time(s), most recent Dec 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The ink bottle is empty, and you have not searched for a new one in a while.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have not observed the bottle's contents in a while, and it may be running low.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have not searched for ink supplies in a while, and the bottle may be running low.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "40722666-b23c-4ea8-8a58-8038eb4ade61",
+     "origin": "action",
+     "text": "search_works ink bottle",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "bbebacb6-b016-4848-bbe2-c3eb0ffe8f42",
+     "origin": "action",
+     "text": "search_works an ink bottle",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "604e1716-c529-47bb-91db-a70bd097d7a7",
+     "origin": "action",
+     "text": "search_works for fresh ink",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "40722666-b23c-4ea8-8a58-8038eb4ade61",
+     "origin": "action",
+     "text": "search_works ink bottle",
+     "sim": 0.696
+    },
+    {
+     "fragment_id": "bbebacb6-b016-4848-bbe2-c3eb0ffe8f42",
+     "origin": "action",
+     "text": "search_works an ink bottle",
+     "sim": 0.641
+    },
+    {
+     "fragment_id": "e5db659d-359d-423a-8e35-09a21243c520",
+     "origin": "action",
+     "text": "search_works the ink bottle",
+     "sim": 0.626
+    }
+   ]
+  },
+  "against": {
+   "text": "You have observed the bottle's contents recently, so you don't need to search for a new one immediately.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 241.9
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 104,
+   "cites": 7
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798411897.0,
+ "tries": 0
+}

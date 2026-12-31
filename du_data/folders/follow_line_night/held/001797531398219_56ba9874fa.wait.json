@@ -1,0 +1,238 @@
+{
+ "q_id": "56ba9874fa",
+ "queued": 1797531398.2195742,
+ "run_s": 14.65359377861023,
+ "ent": {
+  "id": "56ba9874fa",
+  "q": "I want to observe the garden for one full hour to test the stability of the colony's signal",
+  "source": "intention",
+  "toks": [
+   "colony's",
+   "full",
+   "garden",
+   "hour",
+   "observe",
+   "signal",
+   "stability",
+   "test",
+   "want"
+  ],
+  "born": 1797531380.517248,
+  "last_seen": 1797531380.517248,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "56ba9874fa",
+  "line": {
+   "state": "waiting",
+   "ts": 1797531380.517248,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "89356cf4-b76f-486d-9bbb-7567dc175454",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the structure of the garden — 1 time(s), most recent Jul 04."
+   },
+   {
+    "fragment_id": "8ce48c3e-4b0a-4e28-8f9f-591c30dcfee7",
+    "origin": "action",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "observe the garden's natural rhythm — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "b8f7cbe7-b9ac-499e-b9d2-3b9dd82610cd",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden leaves — 1 time(s), most recent Nov 01."
+   },
+   {
+    "fragment_id": "d89f7d3d-af5f-40bd-b61a-b59479006ce4",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the garden scene — 1 time(s), most recent Aug 31."
+   },
+   {
+    "fragment_id": "c9a0a15f-8fdd-4f12-8c66-8df5b6b4e4f1",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden's boundary — 1 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "a612b97a-0d56-49db-a5b0-f9a0a5f3b299",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wind-tossed garden — 1 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "281c89e8-5f4d-451b-87a0-3128b0e8f6f2",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden's soil — 1 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "6bc409e9-5421-41ed-affe-5cbb5e2b3887",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the birdsong filling the garden — 1 time(s), most recent Oct 30."
+   },
+   {
+    "fragment_id": "7a4d35de-35e1-47e7-8aae-fb2db52b2a28",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the garden under wind — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "c2051261-c179-41b5-b6fa-61b817c95753",
+    "origin": "action",
+    "age": "25 days ago",
+    "strength": "",
+    "text": "observe the garden beyond the door — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "6bd4d4e1-5403-4a49-ad98-7746ba81d5c3",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the garden through the window — 1 time(s), most recent Aug 26."
+   },
+   {
+    "fragment_id": "2a976b63-b5fb-468e-8033-d44914161335",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wind over the garden — 1 time(s), most recent Jul 03."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The colony's signal is stable for one full hour.",
+    "slot": "why",
+    "checkable": "self"
+   },
+   {
+    "text": "The garden's natural rhythm is consistent over one full hour.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The wind-tossed garden does not affect the colony's signal stability over one full hour.",
+    "slot": "why",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "bc276193-a04a-4d3c-ab3b-95b41fbd488d",
+     "origin": "reading",
+     "text": "Although, for reasons which will hereafter be assigned, I prefer to rely chiefly on artificial means for the multiplication of colonies, I should be very unwilling to pass a season without participating, to some extent, in the pleasing excitement of natural swarming. \"Up mounts the chief, and to the cheated eye Ten thousand shuttles dart along the sky; As swift through æther rise the rushing swarms, Gay dancing to the beam their sun-bright forms; And each thin form, still ling'ring on the sight, Trails, as it shoots, a line of silver light. High pois'd on buoyant wing, the thoughtful queen, In gaze attentive, views the varied scene, And soon her far-fetch'd ken discerns below The light laburnum lift her polish'd brow, Wave her green leafy ringlets o'er the glade, And seem to beckon to her friendly shade. Swift as the falcon's sweep, the monarch bends Her flight abrupt; the following host descends. Round the fine twig, like cluster'd grapes, they close In thickening wreaths, and court a short repose.\" _Evans._ The swarming of bees, by making provision for the constant multiplication of colonies, was undoubtedly intended both to guard the insect against the possibility of extinction, and to make its labors in the highest degree useful to man. The laws of reproduction in those insects which do not live in regular colonies, are such as to secure an ample increase of numbers. The same is true in the case of hornets, wasps and humble-bees which live in colonies only during the warm weather. In the Fall of the year, all the males perish, while the impregnated females retreat into winter quarters and remain dormant, until the warm weather restores them to activity, and each one becomes the mother of a new family. The honey bee differs from all these insects, in being compelled, by the laws of its physical organization, to live in communities, during the entire year.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "aa6e1fdd-51a9-4dbe-82c3-b091c36cee7d",
+     "origin": "study",
+     "text": "I have learned that to prevent bees from swarming naturally when I wish to multiply colonies artificially, I must deprive all fertile queens of their wings. This renders them unable to lead off a new swarm, yet it does not interfere with their usefulness to the colony or their attachment to the bees. Even if a wingless queen is determined to emigrate, she can find no way and will fall to the ground rather than fly. If the bees find her, they cluster around her as they would a flying queen, allowing me to secure her easily; if they do not find her, they return to the parent stock to await the young queens. This method allows me to finish the business of swarming for the whole season in a hundred colonies within a week on a pleasant day, creating artificial colonies in as little as ten minutes. Facts: Wingless queens cannot lead off new swarms but remain useful to the colony.; A wingless queen attempting to emigrate will fall to the ground instead of flying.; Bees will cluster around a wingless queen just as they would a flying one.; If a wingless queen is not found, the bees return to the parent stock.; An artificial colony can be made in ten minutes.; Completing swarming for a hundred colonies takes less than a week in pleasant weather.; Hives containing a young queen should be examined about a week after she hatches to confirm impregnation and egg-laying. Thoughts: The idea that a queen has a 'will' to emigrate but lacks the 'way' to do so because of her clipped wings is a fascinating demonstration of the separation between instinctual drive and physical capability. It reinforces the notion that the queen's primary role in swarming is mobility; without it, the social imperative to leave is harmless to the colony's stability. This technique effectively turns the swarming impulse into a controlled multiplication process rather than a loss of bees.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "e6e38106-9eac-4055-bc7a-44ce42a06d1e",
+     "origin": "reading",
+     "text": "The time when swarms may be expected, depends of course, upon climate, season, and the strength of the stocks. In the Northern and Middle States, bees seldom swarm before the latter part of May; and June may be considered as the great swarming month. The importance of having powerful swarms early in the season, will be discussed in another place. In the Spring, as soon as a hive well filled with comb and bees, becomes too much crowded to accommodate its teeming population, the bees begin the necessary preparations for emigration. A number of royal cells are commenced about the time that the drones first make their appearance; and by the time that the young queens arrive at maturity, the drones are always found in the greatest abundance. The first swarm is invariably led off by the old queen, unless she has previously died from accident or disease, in which case, it is accompanied by one of the young queens reared to supply her loss. The old mother leaves soon after the royal cells are sealed over, unless delayed by unfavorable weather. There are no signs from which the Apiarian can, with certainty, predict the issue of a first swarm. I devoted annually, much attention to this point, vainly hoping to discover some infallible indications of first swarming; until taught by further reflection that, from the very nature of the case, there can be no such indications. The bees, from an unfavorable state of the weather, or the failure of the blossoms to yield an abundant supply of honey, often change their minds, and refuse to swarm, even after all their preparations have been completed. Nay more, they sometimes send out no new colonies that season, when a sudden change of weather has interrupted them on the very day when they were intending to emigrate, and after they had taken a full supply of honey for their journey.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "89356cf4-b76f-486d-9bbb-7567dc175454",
+     "origin": "action",
+     "text": "observe the structure of the garden",
+     "sim": 0.652
+    },
+    {
+     "fragment_id": "8ce48c3e-4b0a-4e28-8f9f-591c30dcfee7",
+     "origin": "action",
+     "text": "observe the garden's natural rhythm",
+     "sim": 0.649
+    },
+    {
+     "fragment_id": "b8f7cbe7-b9ac-499e-b9d2-3b9dd82610cd",
+     "origin": "action",
+     "text": "observe the garden leaves",
+     "sim": 0.631
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the garden's signal is stable, but ground [12] only describes wind over the garden, not the signal itself.",
+   "cites": [
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 3.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 124,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797531396.2,
+ "tries": 0
+}

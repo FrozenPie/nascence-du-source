@@ -1,0 +1,239 @@
+{
+ "q_id": "de99757a9f",
+ "queued": 1797653152.2617574,
+ "run_s": 13.46576738357544,
+ "ent": {
+  "id": "de99757a9f",
+  "q": "I want to examine the parsley leaves closely to check for signs of distress or vitality",
+  "source": "intention",
+  "toks": [
+   "check",
+   "closely",
+   "distress",
+   "examine",
+   "leaves",
+   "parsley",
+   "signs",
+   "vitality",
+   "want"
+  ],
+  "born": 1797653082.0359478,
+  "last_seen": 1797653082.0359478,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "de99757a9f",
+  "line": {
+   "state": "waiting",
+   "ts": 1797653082.0359478,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "a4406879-48b9-4989-92a6-836734ceed6f",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe parsley leaves — 3 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "de0710d0-2443-4bf5-a7ba-1a6ad500f203",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the parsley leaves — 6 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "5f692de8-5d2a-4bd3-b3a2-5a3060e90ae4",
+    "origin": "action",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "observe the parsley crown and holed leaves — 1 time(s), most recent Nov 19."
+   },
+   {
+    "fragment_id": "c9182748-65e8-4401-bf90-89c1f0a8b328",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe parsley roots — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "ddf9f590-1180-4d07-b5d4-7efa1c5bef9e",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the trembling leaf — 1 time(s), most recent Nov 13."
+   },
+   {
+    "fragment_id": "093a4e87-4f87-4952-b84d-7a0da08169e0",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the wet leaves on the rosemary bush — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "b5cb8267-5316-4564-a15d-8d5e7c6f788c",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the fresh scuff marks in the leaf-litter — 1 time(s), most recent Sep 17."
+   },
+   {
+    "fragment_id": "3dcfb1d6-eb1d-4156-8164-a7f1c27fa79f",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the parsley roots. What came back to me: You look at the parsley in flower. It has been cut before — the stems show old cuts healed over. You have seen it come into flower before. I had been thinking: The sodden soil beneath the wind-swept herbs is a silent judge. I suspect the standing water is suffocating the roots, but the wind's roar makes observation hard. I want to kneel by the parsley and part the mud to see if the white roots are stunted or merely hidden. If the roots are brown and mushy, the decay is a killer, not a nurse. I will check the silverbeet too; its leaves are already pecked, a sign the soil is failing."
+   },
+   {
+    "fragment_id": "67582530-9144-484c-b6ce-dde5e2083833",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the pale leaves — 3 time(s), most recent Nov 19."
+   },
+   {
+    "fragment_id": "022354d5-f0a7-433f-9102-55fedd46eb75",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rustling leaves — 1 time(s), most recent Sep 24."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The parsley leaves show signs of distress, with pale leaves and holed leaves.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The parsley crown and holed leaves indicate a potential issue with the plant's vitality.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The parsley roots are brown and mushy, suggesting that the soil is failing and causing decay.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "cf66abd4-24b5-404f-984f-5a060b8321b0",
+     "origin": "action",
+     "text": "observe the parsley roots",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "304c305c-7840-4e58-90e6-d6f523213f78",
+     "origin": "action",
+     "text": "observe the parsley and the soil",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "98dd6889-eec1-419f-b810-eb431be70e6f",
+     "origin": "action",
+     "text": "I did this: the parsley and the soil. What came back to me: You look at the soil of the bed: sodden, water standing in the low corner, cool. It is much the same the length of the bed, a working brown. Nothing moves in the turned earth; it is too dry for worms to be near the top — they are down deep. I had been thinking: I examine the parsley's white blooms, their petals crisp against the damp earth. The wind hisses through the harakeke, carrying the scent of crushed minerals. I wonder if the soil's current texture, felt through my boots, truly reveals the roots' health or if I must dig deeper.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "a4406879-48b9-4989-92a6-836734ceed6f",
+     "origin": "action",
+     "text": "observe parsley leaves",
+     "sim": 0.695
+    },
+    {
+     "fragment_id": "de0710d0-2443-4bf5-a7ba-1a6ad500f203",
+     "origin": "action",
+     "text": "observe the parsley leaves",
+     "sim": 0.659
+    },
+    {
+     "fragment_id": "5f692de8-5d2a-4bd3-b3a2-5a3060e90ae4",
+     "origin": "action",
+     "text": "observe the parsley crown and holed leaves",
+     "sim": 0.644
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is about the parsley leaves, but the ground describes observing the parsley in flower and its stems.",
+   "cites": [
+    8
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "03f1f6b2-9ad7-43b5-92db-a558e7fc0c5e",
+    "origin": "nature",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[My nature study] Parsley leaves are a vibrant, deep green, densely packed; thyme has small, dull-green to grayish-green clusters of tiny leaves; mint foliage is a brighter, slightly glossy emerald green, appearing looser than the parsley; rosemary needles are stiff and a muted, dusty green. The soil around the plants is dark brown, loose, and appears damp. A spider's web stretches between two upright rosemary stems; the web is silken, catching droplets of dew that refract light into minute rainbows. What it tells me: The current state suggests recent moisture retention and low wind activity."
+   },
+   {
+    "fragment_id": "9ba8ece8-9ca7-4fca-bbaa-8298c664792c",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward to meet the open expanse of water. In the raised bed, parsley leaves are densely packed alongside thyme and mint foliage; rosemary branches jut out from the soil. A delicate web stretches taut between two upright rosemary stems, catching beads of moisture that refract light faintly."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 10,
+   "outcome": "found",
+   "secs": 2.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 110,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797653150.0,
+ "tries": 0
+}

@@ -1,0 +1,236 @@
+{
+ "q_id": "94fc45dda9",
+ "queued": 1798109225.1131306,
+ "run_s": 13.308741092681885,
+ "ent": {
+  "id": "94fc45dda9",
+  "q": "I want to watch the ants trace their living current in the mud",
+  "source": "intention",
+  "toks": [
+   "ants",
+   "current",
+   "living",
+   "their",
+   "trace",
+   "want",
+   "watch"
+  ],
+  "born": 1798108704.7938218,
+  "last_seen": 1798108704.7938218,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "94fc45dda9",
+  "line": {
+   "state": "waiting",
+   "ts": 1798108704.7938218,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "519cb666-a0be-4571-9673-f25bdd4b8814",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the ants in the flood — 1 time(s), most recent Nov 14."
+   },
+   {
+    "fragment_id": "a09547bb-9117-44e6-8c48-fe2743001178",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the ants crossing the deep water — 1 time(s), most recent Nov 14."
+   },
+   {
+    "fragment_id": "9b48f0ef-013c-4085-ac27-9bd366dacc7c",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the ants on the wooden edge — 2 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "c79ea47f-1f7c-480b-a1cf-443a71b46be3",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the ant path — 1 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "b67b790b-7d1d-4593-8594-f3d77aa9e1ce",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the Red Ants' path — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "7deed5a1-a038-4e03-a368-0cdda33f035e",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "I did this: the ants. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The ants vanish, not hiding but flowing into a current my map cannot see. Their path is a living current, not a static line. I stop trying to pin it down and let the garden's fluid geometry shift under my feet, trusting the invisible flow."
+   },
+   {
+    "fragment_id": "9633557d-d9e6-4873-96c3-bf2f65a1018d",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "observe the ants and dead lettuces — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "622b0464-0679-41bc-85ca-3495642ca3f5",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the ant trail — 1 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "196d4297-77e0-43d8-93f9-413a6facf628",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "I did this: the ants. What came back to me: No road of ants on the edge just now. I had been thinking: The ants' vanishing path feels like a current, not a static line. Their disappearance suggests nature's shortcuts are invisible flows I cannot yet trace with my rigid map. I wonder if the mud is swallowing my definitions, or if the path simply exists only in the movement itself."
+   },
+   {
+    "fragment_id": "999c0bea-3185-485f-8487-80e25d510497",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the damp rush and ant path — 1 time(s), most recent Dec 24."
+   },
+   {
+    "fragment_id": "5a74300b-507a-4b6b-bce8-9c3a12b094f2",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the ant current — 2 time(s), most recent Dec 24."
+   },
+   {
+    "fragment_id": "cba8f781-0ccb-4346-a5d6-b6b4dca00cdf",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "recall_evidence my own past observations of ants — 1 time(s), most recent Dec 24."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The ants' path in the mud is a dynamic, ever-changing flow, not a static line.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The ants' path is a living current that can only be understood through movement and observation, not through a rigid map.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The ants' path in the mud is influenced by the surrounding environment, such as the damp rush and dead lettuces.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "990a551e-0a46-4999-8ae4-f61f367213e4",
+     "origin": "resolution",
+     "text": "The rain drums steady on the shore, keeping my feet planted while the tide turns. The ant hypothesis rests here, suspended between the water's edge and the path home. I feel the low, steady pull of the storm, a quiet force that asks me to wait before I move again.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "25aeb0ff-52e3-4637-bc4b-75866bdedd78",
+     "origin": "action",
+     "text": "I did this: the bees. What came back to me: The hum is there and the flowers move, but the bees themselves are gone round the far side. I had been thinking: The ants' current is invisible, but the bees' hum remains heavy. I want to watch them drift without naming them, letting the garden's living geometry rewrite my static map, just as the tide erodes the iron-gated piles.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "7deed5a1-a038-4e03-a368-0cdda33f035e",
+     "origin": "action",
+     "text": "I did this: the ants. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The ants vanish, not hiding but flowing into a current my map cannot see. Their path is a living current, not a static line. I stop trying to pin it down and let the garden's fluid geometry shift under my feet, trusting the invisible flow.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "519cb666-a0be-4571-9673-f25bdd4b8814",
+     "origin": "action",
+     "text": "observe the ants in the flood",
+     "sim": 0.687
+    },
+    {
+     "fragment_id": "a09547bb-9117-44e6-8c48-fe2743001178",
+     "origin": "action",
+     "text": "observe the ants crossing the deep water",
+     "sim": 0.685
+    },
+    {
+     "fragment_id": "9b48f0ef-013c-4085-ac27-9bd366dacc7c",
+     "origin": "action",
+     "text": "observe the ants on the wooden edge",
+     "sim": 0.666
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the ant path is a static line, which contradicts the ground's description of it as a 'living current'.",
+   "cites": [
+    6
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 4.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 120,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798109222.3,
+ "tries": 0
+}

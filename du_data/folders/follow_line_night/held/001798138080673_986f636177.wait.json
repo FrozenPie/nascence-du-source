@@ -1,0 +1,240 @@
+{
+ "q_id": "986f636177",
+ "queued": 1798138080.6735342,
+ "run_s": 22.653767824172974,
+ "ent": {
+  "id": "986f636177",
+  "q": "I want to observe the herbs closely to see if they are wilting before making a final choice",
+  "source": "intention",
+  "toks": [
+   "before",
+   "choice",
+   "closely",
+   "final",
+   "herbs",
+   "making",
+   "observe",
+   "they",
+   "want",
+   "wilting"
+  ],
+  "born": 1798137992.3224757,
+  "last_seen": 1798137992.3224757,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "986f636177",
+  "line": {
+   "state": "waiting",
+   "ts": 1798137992.3224757,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "ee10fffe-2429-488e-9a1f-19ff97373217",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the space between herbs — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "e1a9e9fc-8b8a-4ad6-b6c1-5d5dd4366d5d",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the wet herbs — 2 time(s), most recent Dec 25."
+   },
+   {
+    "fragment_id": "63367011-0e4a-4cfc-b124-0ebc1d6e4900",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the living herbs — 1 time(s), most recent Oct 15."
+   },
+   {
+    "fragment_id": "8a64da7d-2ddb-4828-b03a-0320bc63f12b",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the thin herbs — 1 time(s), most recent Aug 29."
+   },
+   {
+    "fragment_id": "75494a18-abbc-4141-a797-008f0116eada",
+    "origin": "action",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "observe the herb arrangement — 1 time(s), most recent Jun 26."
+   },
+   {
+    "fragment_id": "f94d6f01-2a56-4a85-a6ff-169b830b5d93",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the dried herbs — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "1ab625d7-2c03-4162-aec1-66483036d296",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the boundary between planted herbs and b — 1 time(s), most recent Jul 06."
+   },
+   {
+    "fragment_id": "ee44c71c-cd5a-4440-8d8f-b56c142bfe72",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the herbs — 26 time(s), most recent Dec 25."
+   },
+   {
+    "fragment_id": "4d62f786-0a85-4004-a756-8903e8247497",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the scent of the herbs — 1 time(s), most recent Jul 07."
+   },
+   {
+    "fragment_id": "16278272-65f1-4b0f-9e52-6343f966228a",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the herb garden — 3 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "2ff59338-1da5-48cc-a6b1-b98ddb213c28",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the grey herbs — 1 time(s), most recent Nov 10."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have already observed the herbs multiple times, including their wet and living states, and their arrangement.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "If you want to observe the herbs closely, you would need to plan more observations, especially focusing on the space between them and their scent.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The herbs you have observed are not all the same, so you might need to observe different types of herbs to make a final choice.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "5d0e8d6f-b21d-4f43-8d13-1051473fe16a",
+     "origin": "action",
+     "text": "observe the herbs bending",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "14a35094-762b-427f-8edd-bf1c1ed2f763",
+     "origin": "gist",
+     "text": "Garden notes from September, focusing on autumnal garden design and botany. Highlights include the abundance of fungi, particularly Boletus, and the shift in plant choices to non-hardy varieties like Gladiolus, Canna, and Dahlia. Shrub selection emphasizes growth habits and environmental preferences. Practical advice includes sowing Hardy Poppies in August and enjoying edible fungi like Chantarelle over Boletus. The garden is described in detail, featuring Bignonia radicans, Dahlias, and Oriental Poppies, with special mention of Ruta patavina for its bright lemon-colored flowers.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "26c43fd4-e451-47ac-9cfc-8e4ae8b28bfd",
+     "origin": "essay",
+     "text": "Chapter 11 of 11, 'Botanical Structure': Botanical Structure serves as the foundational discipline within the Way to Geometry, asserting that the true aim of botany is the direct knowledge of the plant itself, rather than the mere ability to identify species through an analytical key. This perspective challenges modern tendencies that prioritize rapid nomenclature over deep structural comprehension, insisting that a thorough understanding of an organism's physical reality is the necessary basis for any intelligent study. The discipline emphasizes the structural study of organisms, where the architecture of the plant dictates its classification and function. To achieve this profound structural understanding, a good compound microscope is indispensable for examining minute anatomy, allowing the scholar to penetrate the details that names alone cannot reveal. Yet, the text remains pragmatically grounded, carefully treating the gross anatomy of all described forms to benefit students who may not have access to such advanced instruments. This dual approach ensures that core structural principles remain accessible regardless of resource availability, functioning simultaneously as a manual of classification and a laboratory guide for examining actual specimens. By focusing on common plant forms within the reach of nearly all students, the study becomes a tangible exercise in observation and manipulation. The insistence that knowing the plant itself is far more important than its label suggests that true botanical knowledge is rooted in the tangible geometry of life, not just its taxonomic label. This structural emphasis implies that the Way to Geometry finds its entry point not in abstract symbols, but in the physical reality of the organism, where every leaf, stem, and root presents a geometric truth waiting to be understood through direct examination and structural analysis.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "ee10fffe-2429-488e-9a1f-19ff97373217",
+     "origin": "action",
+     "text": "observe the space between herbs",
+     "sim": 0.701
+    },
+    {
+     "fragment_id": "e1a9e9fc-8b8a-4ad6-b6c1-5d5dd4366d5d",
+     "origin": "action",
+     "text": "observe the wet herbs",
+     "sim": 0.688
+    },
+    {
+     "fragment_id": "63367011-0e4a-4cfc-b124-0ebc1d6e4900",
+     "origin": "action",
+     "text": "observe the living herbs",
+     "sim": 0.688
+    }
+   ]
+  },
+  "against": {
+   "text": "You've already observed the herbs today, so this ground is not relevant to your decision.",
+   "cites": [
+    8
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "7212def8-8d4e-4e1e-a46f-744488da4c36",
+    "origin": "study",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[My study note: 'Autumn Fungi and Flowering Annuals' · on 'Wood and Garden Notes and thoughts practical and c' · subject: garden botany] I have learned that the season of September brings a specific shift in fungal abundance, where the frequent brown Boletus, despite its variable size from a small bun to a dinner-plate, is often avoided due to its slimy varnish and questionable edibility. In contrast, I recognize the Chantarelle (Cantharellus cibarius) as a superior alternative found in cool oak hollows, valued for its apricot-like scent and delicate texture when cooked. Simultaneously, my focus turns to the sowing of hardy annuals like Sweet Peas in shallow trenches during the second week of September; this timing yields flowers that are larger and stronger, arriving six weeks earlier than spring-sown varieties to provide fresh cutting material. I also appreciate the distinct vigor of autumn-sown plants such as Nemophila, which can cover a square yard with blue bloom, and the Venus's Navel-wort, a plant I consider undeservedly neglected for its milk-white flowers and grey-blue leaves.  Facts: _Amanita muscaria_ emerges as a dark scarlet ball flecked with whitish spots before rising on a white stalk to form a brilliant flat disc six or seven inches across.; The Boletus varies in size from a small bun to a dinner-plate and is generally avoided due to its coarse look and slimy varnish.; _Cantharellus cibarius_ resembles a ripe apricot in color and smell and should be sought in cool hollows in oak woods.; Sweet Peas sown in shallow trenches in the second week of September produce flowers that are larger, stronger, and come six weeks earlier than spring-sown ones.; _Collinsia verna_ and large white _Iberis_ perform well only if sown in autumn.; Autumn-sown annuals include Nemophila, Platystemon, Love-in-a-Mist, Larkspurs, Pot Marigold, Virginian Stock, and _Omphalodes linifolia_.; Hardy Poppies are best sown in August.; Dahlias require a central stake driven into the hole before placing the root to avoid damaging tender tubers, with the stake height being about eighteen inches less than the expected plant stature.; Outer stakes for Dahlias should be placed at a distance suitable for the plant's bulk, often utilizing wooden hoops to form a girdle.  Thoughts: There is a satisfying logic in waiting for the autumn sowing of Sweet Peas; the gain of having them in full strength during the spring and early summer seems worth the immediate effort. The observation that Dahlias must 'flaunt' rather than hang their heads provides a useful criterion for judging garden value versus show-table deception, reminding me to look at the whole plant rather than just individual blooms."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 11,
+   "outcome": "found",
+   "secs": 7.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 89,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798138077.3,
+ "tries": 0
+}

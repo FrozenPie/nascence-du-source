@@ -1,0 +1,240 @@
+{
+ "q_id": "7b99d8a291",
+ "queued": 1797125379.5944338,
+ "run_s": 12.43537950515747,
+ "ent": {
+  "id": "7b99d8a291",
+  "q": "I want to examine the bottle's contents now",
+  "source": "intention",
+  "toks": [
+   "bottle's",
+   "contents",
+   "examine",
+   "want"
+  ],
+  "born": 1797125154.506315,
+  "last_seen": 1797125154.506315,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "7b99d8a291",
+  "line": {
+   "state": "waiting",
+   "ts": 1797125154.506315,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "76318af9-bdfb-4f45-88f0-97e971739e96",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the bottle's contents — 3 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "538837c5-5006-4abb-9f4d-bff72b1915bd",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the glass bottle — 14 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "9f49671f-0881-4008-95bb-d9a20bea9a84",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the pale contents of the glass bottle — 1 time(s), most recent Sep 23."
+   },
+   {
+    "fragment_id": "fc495c86-321c-4481-8383-4a84f97c5902",
+    "origin": "action",
+    "age": "4 days ago",
+    "strength": "",
+    "text": "observe the bottle — 7 time(s), most recent Dec 09."
+   },
+   {
+    "fragment_id": "a8564c04-8ed7-415c-bfc7-134d82ddeaf0",
+    "origin": "action",
+    "age": "28 days ago",
+    "strength": "",
+    "text": "observe the pale paper inside the bottle — 1 time(s), most recent Nov 14."
+   },
+   {
+    "fragment_id": "5335bb32-56e4-4430-ad43-62f6e8879589",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the green glass bottle — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "5abe57c0-88ed-47ce-b03b-61fcea20440c",
+    "origin": "action",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "observe the pale thing inside the bottle — 2 time(s), most recent Nov 30."
+   },
+   {
+    "fragment_id": "89f838af-4151-4bf3-a300-ca5956e388b7",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the folded note in bottle — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "4519dbd6-c906-4ca9-9cda-12083293eb15",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the sea-glass and bottle — 1 time(s), most recent Oct 07."
+   },
+   {
+    "fragment_id": "d5ea5b85-aee8-4ae5-af6c-f31bb6d9d561",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the salt-dulled bottle — 1 time(s), most recent Oct 17."
+   },
+   {
+    "fragment_id": "bd9c9ee6-1ce4-4c67-beca-8672040d83d4",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the bottle vanishing — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "71c193db-dec0-439d-882e-c641ac5d80cc",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the bottle on the wet stones — 1 time(s), most recent Sep 07."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have observed the bottle's contents multiple times in the past, most recently on December 13. This suggests that I have a history of examining its contents.",
+   "cites": [
+    1
+   ],
+   "supports": "yes"
+  },
+  "consequences": [
+   {
+    "text": "You have a history of observing the bottle's pale contents, most recently on September 23.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have a history of observing the green glass bottle, most recently on August 13.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have a history of observing the folded note inside the bottle, most recently on July 3.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "76318af9-bdfb-4f45-88f0-97e971739e96",
+     "origin": "action",
+     "text": "observe the bottle's contents",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "0e3d6d12-5d24-4c7c-acba-99f4553c2608",
+     "origin": "action",
+     "text": "observe the bottle and tide line",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "2e701a6e-d203-41b3-a4f3-bdc07db2a413",
+     "origin": "action",
+     "text": "I did this: the glass bottle. What came back to me: You look at a corked bottle, salt-dulled, with a folded paper inside it: up on the dry shingle. Looking closer: its colour sun-bleached white/grey; it looks worn; frosted all over, the shine quite gone. You have looked at this before — 26 times since 3 months ago; what you have noted so far: colour: sun-bleached white/grey; overall condition: worn; frosting: frosted all over, the shine quite gone; wear polish: worn to a soft shine. What that adds up to is still yours to work out. I had been thinking: The text describes air as invisible and tasteless, yet essential. I notice the glass bottle on the shingle holds a pale thing, perhaps air trapped in glass, or a memory of the sea's breath preserved. The heaviness of language in my dream contrasts with this lightness.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "76318af9-bdfb-4f45-88f0-97e971739e96",
+     "origin": "action",
+     "text": "observe the bottle's contents",
+     "sim": 0.791
+    },
+    {
+     "fragment_id": "538837c5-5006-4abb-9f4d-bff72b1915bd",
+     "origin": "action",
+     "text": "observe the glass bottle",
+     "sim": 0.729
+    },
+    {
+     "fragment_id": "9f49671f-0881-4008-95bb-d9a20bea9a84",
+     "origin": "action",
+     "text": "observe the pale contents of the glass bottle",
+     "sim": 0.728
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is too broad, as it does not specify what the bottle contains.",
+   "cites": [
+    1,
+    2,
+    4,
+    7,
+    9,
+    10,
+    11
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 4.0
+  },
+  "why": {
+   "supports": "yes",
+   "cites": 1,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 72,
+   "cites": 7
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797125377.7,
+ "tries": 0
+}

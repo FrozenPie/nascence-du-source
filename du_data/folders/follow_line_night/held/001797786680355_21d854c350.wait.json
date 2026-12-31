@@ -1,0 +1,235 @@
+{
+ "q_id": "21d854c350",
+ "queued": 1797786680.3556845,
+ "run_s": 18.030756950378418,
+ "ent": {
+  "id": "21d854c350",
+  "q": "I want to watch the cat near the raised bed to see how it ignores the rain",
+  "source": "intention",
+  "toks": [
+   "ignores",
+   "near",
+   "rain",
+   "raised",
+   "want",
+   "watch"
+  ],
+  "born": 1797786487.7102475,
+  "last_seen": 1797786487.7102475,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "21d854c350",
+  "line": {
+   "state": "waiting",
+   "ts": 1797786487.7102475,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "1257af67-0656-4be0-af24-5c90365a6cf1",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the cat in the rain — 1 time(s), most recent Dec 21."
+   },
+   {
+    "fragment_id": "2173c3d7-e43c-4439-9247-a29cbdde897d",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the cat and rain — 1 time(s), most recent Aug 28."
+   },
+   {
+    "fragment_id": "bc9653e8-46f9-410f-99be-10051c062851",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cat by the raised bed — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "064963ca-e1b1-47fb-a518-b3be3b066abd",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cat and the rain — 2 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "68d6b576-c741-4b37-b0b9-0fbbf83772a9",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cinder cat in the rain — 1 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "9bd2a36b-cd8d-45bb-bfe5-16a81c3ef56b",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the cat beside the raised bed — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "bc65ef58-3df5-400b-a056-6c73502b1ad9",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain and the cat — 2 time(s), most recent Oct 11."
+   },
+   {
+    "fragment_id": "e031d109-dafd-4126-bed7-d1a8771e2552",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cat by the bed — 1 time(s), most recent Oct 17."
+   },
+   {
+    "fragment_id": "151c0460-c1d5-4796-a33a-554726234c19",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the cat and the raised bed — 1 time(s), most recent Jul 06."
+   },
+   {
+    "fragment_id": "d0cdc22e-5241-4024-ac85-7290c62a5133",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the cat and the bed — 1 time(s), most recent Aug 25."
+   },
+   {
+    "fragment_id": "a6c93f92-a340-419c-939b-3820c9e33981",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the rain on the bed — 1 time(s), most recent Oct 15."
+   },
+   {
+    "fragment_id": "176acbe3-d92b-4885-8141-d570f6480dc5",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the cat by the fire — 1 time(s), most recent Aug 27."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The cat near the raised bed was observed on a day when it rained.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "The cat near the raised bed was observed when it was raining.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "The cat near the raised bed was observed on a day when it rained.",
+    "slot": "when",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "1257af67-0656-4be0-af24-5c90365a6cf1",
+     "origin": "action",
+     "text": "observe the cat in the rain",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "9bd2a36b-cd8d-45bb-bfe5-16a81c3ef56b",
+     "origin": "action",
+     "text": "observe the cat beside the raised bed",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "2173c3d7-e43c-4439-9247-a29cbdde897d",
+     "origin": "action",
+     "text": "observe the cat and rain",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "1257af67-0656-4be0-af24-5c90365a6cf1",
+     "origin": "action",
+     "text": "observe the cat in the rain",
+     "sim": 0.77
+    },
+    {
+     "fragment_id": "2173c3d7-e43c-4439-9247-a29cbdde897d",
+     "origin": "action",
+     "text": "observe the cat and rain",
+     "sim": 0.738
+    },
+    {
+     "fragment_id": "bc9653e8-46f9-410f-99be-10051c062851",
+     "origin": "action",
+     "text": "observe the cat by the raised bed",
+     "sim": 0.724
+    }
+   ]
+  },
+  "against": {
+   "text": "The cat is not always near the raised bed when it rains.",
+   "cites": [
+    3
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 7.2
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 56,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797786678.2,
+ "tries": 0
+}

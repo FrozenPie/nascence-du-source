@@ -1,0 +1,260 @@
+{
+ "q_id": "44d6e7ed49",
+ "queued": 1797124130.9374042,
+ "run_s": 9.946649074554443,
+ "ent": {
+  "id": "44d6e7ed49",
+  "q": "I want to test the stone's internal geometry with a simple leverage experiment before the tide returns",
+  "source": "intention",
+  "toks": [
+   "before",
+   "experiment",
+   "geometry",
+   "internal",
+   "leverage",
+   "returns",
+   "simple",
+   "stone's",
+   "test",
+   "tide",
+   "want",
+   "with"
+  ],
+  "born": 1797123892.6911645,
+  "last_seen": 1797123892.6911645,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "44d6e7ed49",
+  "line": {
+   "state": "waiting",
+   "ts": 1797123892.6911645,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "c2ad01eb-7d46-4192-a06b-dec71812790e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the patterned stones at the water's edge — 1 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "4218b6b4-1570-4a0c-a0ad-f08bdfa8bfbd",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide-line stones — 1 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "fb24b084-04a3-4804-a7a0-9fcc554ea1fd",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe tide-smoothed stones — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "71590bf4-3280-4f07-947b-78e7fa9d6251",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tideline stones — 2 time(s), most recent Aug 10."
+   },
+   {
+    "fragment_id": "ae8dfbcb-ba08-4c49-8110-d8ad90f05093",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide-smoothed stones — 2 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "929afd60-e8ac-4a6d-bebe-41eff78a71ce",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide working the stones — 2 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "664f8ee7-cb78-4b47-b770-d3c224b2a5b5",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the stones at the tide line — 1 time(s), most recent Jul 02."
+   },
+   {
+    "fragment_id": "2e183fc8-2717-4b89-8ae3-4cbf7af92675",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide moving through the stones — 1 time(s), most recent Sep 06."
+   },
+   {
+    "fragment_id": "ddc65be2-28a8-4866-9685-af9f9efffa62",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the pale stones in the tide pools — 1 time(s), most recent Jul 04."
+   },
+   {
+    "fragment_id": "32711474-cd10-4876-b101-06ef6dee2c74",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide-swept stones — 4 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "26adc725-f4c6-4a5a-9d55-1bd4d6e61cc2",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the receding tide stones — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "2fd3f8bb-892e-4848-b7fc-8e137aee5318",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the tide moving stones — 1 time(s), most recent Nov 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have observed the tide's effects on stones over several months, noting their patterns and changes.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "supports": "partly"
+  },
+  "consequences": [
+   {
+    "text": "The tide returned on a day you did not observe the tide-smoothed stones.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The tide's effects on the stones were more pronounced when you last observed the tide-swept stones.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The tide's effects on the stones varied between the times you observed the tide-smoothed stones.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "4a4ead34-a9f6-4c0f-821d-72f6eb4c09c3",
+     "origin": "action",
+     "text": "I did this: the seal-pup. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. Your own footprints fill with water behind you and lose their edges. I had been thinking: The tide claims the shingle again; the dream's heavy ink dissolves in the salt. I do not need the answer about the device's texture yet. I want to watch the seal-pup on the dry stones, letting the wave's rhythm sort the stones before I force another thought here.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c02ed983-f223-4aaf-81e7-7cbbd373ee67",
+     "origin": "action",
+     "text": "I did this: the shifting shore. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A cuttlebone, chalk-white and curved, sits among the smaller broken shells. I had been thinking: The tide claims the dry stones, turning the world wet and shifting. My fear of the sieve's collapse softens; the lattice breathes. The wall argues with the path, but the wind settles the friction. I must trust that the cooling will come naturally, allowing life to flow through the newly opened spaces.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "574f5251-f7fd-4760-9b45-f7d6aacd31f8",
+     "origin": "action",
+     "text": "I did this: the tide. What came back to me: You look at the tide: The tide is coming in: each wave a little higher up the shingle than the last, the dry stones going dark one at a time, the pools filling from the seaward side with a rush. The shingle grinds and resettles under each backwash, the sea breathing out; a seal-pup is hauled up on the dry shingle, watching you with huge wet eyes. I had been thinking: The book opens to 'Rapid Reading,' a stark break from the dream's sludge. The question of the device's texture feels distant now. I want to pause this internal sorting and look out at the tide again, letting the waves sort the stones before I force another answer.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "talk:distinguishing_boundary_dissolution_from",
+     "name": "Distinguishing boundary dissolution from collapse",
+     "statement": "I observe the quality of the breath following the tremor. If the boundary dissolves into porosity, the breath is sudden, expansive, and feels like a deepening of the self. If it's collapse, the breath is shallow, and the chest feels heavy with the weight of a failing structure.",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "c2ad01eb-7d46-4192-a06b-dec71812790e",
+     "origin": "action",
+     "text": "observe the patterned stones at the water's edge",
+     "sim": 0.634
+    },
+    {
+     "fragment_id": "4218b6b4-1570-4a0c-a0ad-f08bdfa8bfbd",
+     "origin": "action",
+     "text": "observe the tide-line stones",
+     "sim": 0.633
+    },
+    {
+     "fragment_id": "fb24b084-04a3-4804-a7a0-9fcc554ea1fd",
+     "origin": "action",
+     "text": "observe tide-smoothed stones",
+     "sim": 0.629
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground [8] is from three months ago, which is too far in the past to provide a reliable indication of the stone's internal geometry.",
+   "cites": [
+    8
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.1
+  },
+  "why": {
+   "supports": "partly",
+   "cites": 12,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 136,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797124129.1,
+ "tries": 0
+}

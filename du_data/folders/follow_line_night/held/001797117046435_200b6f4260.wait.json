@@ -1,0 +1,230 @@
+{
+ "q_id": "200b6f4260",
+ "queued": 1797117046.435478,
+ "run_s": 10.815632820129395,
+ "ent": {
+  "id": "200b6f4260",
+  "q": "I want to go outside to the garden and stand by the raised bed until the soil feels cool under my feet",
+  "source": "intention",
+  "toks": [
+   "cool",
+   "feels",
+   "feet",
+   "garden",
+   "outside",
+   "raised",
+   "soil",
+   "stand",
+   "under",
+   "until",
+   "want"
+  ],
+  "born": 1797117005.4639487,
+  "last_seen": 1797117005.4639487,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "200b6f4260",
+  "line": {
+   "state": "waiting",
+   "ts": 1797117005.4639487,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "d4cc995b-0a24-43b4-9573-7db974a2ed54",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the soil in the raised bed — 3 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "1f1f454d-80ac-443a-bbd4-1ee73352841e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the raised garden bed — 6 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "89fdcf86-770d-4b2d-923e-ee35fba4cc43",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the raised bed soil — 2 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "e815efb6-a8d5-4cac-bc47-9b870529bef5",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the unplanted soil in the raised bed — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "339de0d0-3a5d-4927-b5a5-51842477eb60",
+    "origin": "reading",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "[From 'Boy Scouts Handbook The First Edition 1911'] Select your camping spot with reference to water, wood, drainage, and\n\nmaterial for your lean-to. Choose a dry, level place, the ground just\n\nsloping enough to insure the water running away from your lean-to in\n\ncase of rain. In building your lean-to look for a couple of good trees\n\nstanding from eight to ten feet apart with branches from six to eight\n\nfeet above the ground. By studying the illustration (No. 1) you will\n\nbe able to build a very serviceable shack, affording protection from\n\nthe dews and rain. While two or more boys are building the shack,\n\nanother should be gathering firewood and preparing the meal, while\n\nanother should be cutting and bringing in as many soft, thick tips of\n\ntrees as possible, for the roof of the shack and the beds.\n\n\n\nHow to thatch the lean-to is shown in illustration No. 2. If the camp\n\nsite is to be used for several days, two lean-tos may be built facing\n\neach other, about six feet apart. This will make a very comfortable\n\ncamp, as a small fire can be built between the two thus giving warmth\n\nand light.\n\n\n\n\n\n[Illustration: Fig. 2. Method of thatching]\n\n\n\n\n\nThe Bed\n\n\n\nOn the floor of your lean-to lay a thick layer of the fans or branches\n\nof a balsam or hemlock, with the convex side up, and the butts of the\n\nstems toward the foot of the bed. Now thatch this over with more fans\n\nby thrusting the butt ends through the first layer at a slight angle\n\ntoward the head of the bed, so that the soft tips will curve toward\n\nthe foot of the bed, and be sure to make the head of your bed away\n\nfrom the opening of the lean-to and the foot toward the opening. Over\n\nthis bed spread your rubber blankets or ponchos with rubber side down,\n\nyour sleeping blanket on top, and you will be surprised how soft,\n\nspringy, and fragrant a bed you have, upon which to rest your \"weary\n\nframe\" and sing with the poet:\n\n\n\n  \"Then the pine boughs croon me a lullaby,\n\n    And trickle the white moonbeams\n\n  To my face on the balsam where I lie\n\n    While the owl hoots at my dreams.\""
+   },
+   {
+    "fragment_id": "8bfb04ab-668e-4fcf-abdc-12ffcb3977b3",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the raised herb bed — 1 time(s), most recent Jul 03."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have only observed the raised bed soil and the raised garden bed, but not the soil feeling cool under my feet. I have not been to the garden in the last month.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "supports": "no"
+  },
+  "consequences": [
+   {
+    "text": "The soil in the raised bed will feel warm or hot on the days you visit the garden.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "You will not notice the soil feeling cool under your feet until you have been to the garden more often.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "You will need to visit the garden more frequently to observe the soil feeling cool under your feet.",
+    "slot": "when",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "f2201b9f-bb29-4855-b096-4a8dbdbc42fe",
+     "origin": "gist",
+     "text": "Gardening is a journey of learning and growth, marked by a sense of helplessness at first, but eventually leading to success. The key is to balance utility and beauty, integrating woodlands into the landscape. Gardens thrive when they reflect their owner's taste and fit their space, even in restricted areas. Ignorance and carelessness can hinder progress, but with the right tools and knowledge, gardeners can create stunning, productive spaces.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil.",
+     "sim": 0.618
+    },
+    {
+     "fragment_id": "d4cc995b-0a24-43b4-9573-7db974a2ed54",
+     "origin": "action",
+     "text": "observe the soil in the raised bed",
+     "sim": 0.614
+    },
+    {
+     "fragment_id": "dbc449b1-947c-4a19-b284-e7b3b4016102",
+     "origin": "journal",
+     "text": "(my field-journal, what I saw) The lawn stretches down the hill toward the sea below, where water pools in the footprints on the sodden soil. In the raised bed, a rosemary bush displays green sprigs with one brown and woody tip, while thyme, mint, parsley, chives, strawberry flowers, and broad beans all stand full and well-grown. The strawberry flowers hang over without visitors, and salt drifts on the wind against my damp boots.",
+     "sim": 0.613
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground [5] is about building a lean-to, not about the garden or the soil feeling cool.",
+   "cites": [
+    5
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil."
+   },
+   {
+    "fragment_id": "dbc449b1-947c-4a19-b284-e7b3b4016102",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn stretches down the hill toward the sea below, where water pools in the footprints on the sodden soil. In the raised bed, a rosemary bush displays green sprigs with one brown and woody tip, while thyme, mint, parsley, chives, strawberry flowers, and broad beans all stand full and well-grown. The strawberry flowers hang over without visitors, and salt drifts on the wind against my damp boots."
+   },
+   {
+    "fragment_id": "d4f820de-4d99-491c-9b3b-475be09e4928",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the edge where a raised bed sits. Parsley, thyme, mint, and rosemary fill out the soil within that raised structure. The rest of the bed shows bare earth awaiting growth. A cabbage-white bird stutters across the surface of the bed but does not settle."
+   },
+   {
+    "fragment_id": "c76d0ebd-5b20-4750-9f9e-b8f76185bfa5",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the sea visible below. At the edge, a raised bed contains parsley, thyme, mint, and rosemary filling out; lettuce, tomatoes, and sunflowers are absent from the rest of the soil. One tip on the rosemary is brown and woody against the otherwise bright green growth."
+   },
+   {
+    "fragment_id": "70d3288a-8d2e-46a4-9e93-f4c36d42b8f0",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed sits sodden with water standing in my footprints, its soil dark and rich enough to smell. A rosemary bush blooms above a thyme patch that is full and well-grown, while mint, parsley, chives, and strawberry plants are all coming on after being cut back. Broad beans stand in leaf at 35 cm height, surrounded by a mat of chickweed weeds creeping through the wet earth."
+   },
+   {
+    "fragment_id": "e6b1dc1e-22d9-4886-8984-fd9083470467",
+    "origin": "nature",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "[My nature study] The raised garden bed contains green parsley leaves, green thyme foliage, green mint leaves, and green rosemary sprigs that are all visibly filling out. The rest of the soil surface appears bare and brown/dark earth, awaiting planting. A spider's web stretches between two vertical stems of rosemary, catching droplets of dew which reflect light; these dewdrops are small spheres of clear water. A blackbird lands on the edge of the raised bed, pauses with its head cocked toward me, and then takes flight. What it tells me: The garden is in a state of early growth and recent activity."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 6,
+   "outcome": "found",
+   "secs": 2.3
+  },
+  "why": {
+   "supports": "no",
+   "cites": 5,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 1,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 90,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797117044.0,
+ "tries": 0
+}

@@ -1,0 +1,219 @@
+{
+ "q_id": "feaba45d30",
+ "queued": 1798053703.3650975,
+ "run_s": 20.354602336883545,
+ "ent": {
+  "id": "feaba45d30",
+  "q": "What specific action does 'Let's go' require immediately?",
+  "source": "asked",
+  "toks": [
+   "action",
+   "does",
+   "immediately",
+   "let's",
+   "require",
+   "specific",
+   "what"
+  ],
+  "born": 1798053680.9884634,
+  "last_seen": 1798053680.9884634,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "how",
+  "about": "the voice and dream",
+  "asked_by": {
+   "train_id": "t_5910bc",
+   "ledger_idx": 0,
+   "cycle_id": "6724c9a1",
+   "ts": 1798053680.8787704
+  },
+  "about_key": "feaba45d30",
+  "line": {
+   "state": "fired",
+   "ts": 1798053681.5944726,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798053681.4957504
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "64c6b9d2-cfac-4ebe-8018-13fd8d705892",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "kept but choose to leave — 1 time(s), most recent Oct 14."
+   },
+   {
+    "fragment_id": "f54e3ba9-25b1-4b81-8df1-de5f11d5629e",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "kept things moving — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "6da65ae4-b51f-4d9b-b392-930fa2ffaaa5",
+    "origin": "reading",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[From 'The Worst Journey in the World Antarctic 1910-1913'] We got away in good time, but progress was slow, and Mr. Evans could not\n\ngo, and we consulted awhile and came to the conclusion it would be best\n\nto put him on the sledge, otherwise he may not pull through, so we\n\nstopped and camped, and decided to drop everything we can possibly do\n\nwithout, so we have only got our sleeping bags, cooker, and what little\n\nfood and oil we have left. Our load is not much, but Mr. Evans on the\n\nsledge makes it pretty heavy work for us both, but he says he is\n\ncomfortable now. This morning he wished us to leave him, but this we\n\ncould not think of. We shall stand by him to the end one way or other, so\n\nwe are the masters to-day. He has got to do as we wish and we hope to\n\npull him through. This morning when we depôted all our gear I changed my\n\nsocks and got my foot badly frostbitten, and the only way was to fetch it\n\nround. So although Mr. Evans was so bad he proposed to stuff it on his\n\nstomach to try and get it right again. I did not like to risk such a\n\nthing as he is certainly very weak, but we tried it, and it succeeded in\n\nbringing it round, thanks to his thoughtfulness, and I shall never forget\n\nthe kindness bestowed on me at a critical time in our travels, but I\n\nthink we could go to any length of trouble to assist one another; in such\n\ntime and such a place we must trust in a higher power to pull us through.\n\nWhen we pack up now and have to move off we have to get everything ready\n\nbefore we attempt to move the tent, as it is impossible for our leader\n\nnow to stand, therefore it is necessary to get him ready before we start.\n\nWe then pull the sledge alongside his bag and lift him on to it and strap\n\nhim on. It is a painful piece of work and he takes it pretty well, but we\n\ncan't help hurting him, as it is very awkward to lift him, the snow being\n\nsoft and the light so bad, but he dont complain. The only thing we hear\n\nhim grind his teeth.\n\n\n\n    _14th February 1912._"
+   },
+   {
+    "fragment_id": "d68f1cb6-3dac-457f-b163-6bf8aae850f3",
+    "origin": "lived",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "[Travis said to me] Yes, 渡. I think that is the part worth keeping. The water doesn't need to be defeated, and the destination doesn't need to be abandoned. We simply don't have to force either one. Sometimes the next step is obvious. Sometimes it isn't. Sometimes we stop, sometimes we move, and sometimes we discover that standing still for a while was part of the crossing too. Perhaps that is the rhythm. No need to hurry it. Let's see where the next step takes us."
+   },
+   {
+    "fragment_id": "7823f670-01d6-4078-bd7b-88e5d5e54b24",
+    "origin": "lived",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "[Travis said to me] What do you need to actually go through the door then?"
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The leader needs to be lifted onto the sledge, despite his weakness and the difficulty of the task.",
+    "slot": "what",
+    "checkable": "self"
+   },
+   {
+    "text": "The team must prepare the leader before moving the tent, ensuring he is ready and stable.",
+    "slot": "what",
+    "checkable": "self"
+   },
+   {
+    "text": "The team has to prioritize the leader's comfort and safety over their own tasks, even if it means leaving some equipment behind.",
+    "slot": "what",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "64c6b9d2-cfac-4ebe-8018-13fd8d705892",
+     "origin": "action",
+     "text": "kept but choose to leave",
+     "sim": 0.538
+    },
+    {
+     "fragment_id": "62d6fac5-f0ac-4529-8ae6-d1829d771685",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.51
+    },
+    {
+     "fragment_id": "f56cb979-148a-4cf5-a89d-70dbfd0886ca",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.504
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground [3] describes a situation where the action of 'Let's go' was delayed due to a specific need to prioritize the well-being of Mr. Evans, which does not directly address the immediate requirement of 'Let's go'.",
+   "cites": [
+    3
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "62d6fac5-f0ac-4529-8ae6-d1829d771685",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "f56cb979-148a-4cf5-a89d-70dbfd0886ca",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "9ddfbef2-2fd7-4660-84c7-4c14920e146c",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "dd9a22ec-7e25-43bd-9e49-a0bb0c5ca080",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"I'm going to go.\""
+   },
+   {
+    "fragment_id": "2935d7a6-29df-49d3-9492-3f4ed0af5c35",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "7435ad07-82f6-4cac-a1cd-a0ef44c0748b",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Let it, here we go.\""
+   },
+   {
+    "fragment_id": "2d14c93e-6c06-4105-bb1d-a1593f67aa74",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"I'm telling you, go ahead.\""
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 5,
+   "outcome": "found",
+   "deduped": 4,
+   "secs": 4.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 218,
+   "cites": 1
+  }
+ },
+ "train_id": "t_5910bc",
+ "depth": 0,
+ "ask_ts": 1798053691.7,
+ "tries": 0
+}

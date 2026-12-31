@@ -1,0 +1,239 @@
+{
+ "q_id": "258c06b0d2",
+ "queued": 1797723787.520111,
+ "run_s": 16.05709433555603,
+ "ent": {
+  "id": "258c06b0d2",
+  "q": "I want to walk to the house and check the leak before harvesting herbs",
+  "source": "intention",
+  "toks": [
+   "before",
+   "check",
+   "harvesting",
+   "herbs",
+   "house",
+   "leak",
+   "walk",
+   "want"
+  ],
+  "born": 1797723720.915121,
+  "last_seen": 1797723720.915121,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "258c06b0d2",
+  "line": {
+   "state": "waiting",
+   "ts": 1797723720.915121,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "70e557b2-d03f-404b-9c63-f8af54b89681",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain hitting the garden herbs — 1 time(s), most recent Aug 09."
+   },
+   {
+    "fragment_id": "e1a9e9fc-8b8a-4ad6-b6c1-5d5dd4366d5d",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the wet herbs — 1 time(s), most recent Oct 16."
+   },
+   {
+    "fragment_id": "c28ba48d-51c6-4466-8710-0ab475ba7c5b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rain hitting the herbs — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "16278272-65f1-4b0f-9e52-6343f966228a",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the herb garden — 3 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "f94d6f01-2a56-4a85-a6ff-169b830b5d93",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the dried herbs — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "5ff2b19f-c872-4239-978f-08cb5bd4973d",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rain and the herbs — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "887f4310-8c3e-473b-b795-bf33ac51dd0a",
+    "origin": "reading",
+    "age": "a month ago",
+    "strength": "",
+    "text": "[From 'Wood and Garden Notes and thoughts practical and critical of'] But it is well, towards\n\nthe end of July or beginning of August, to cut back the ends of soft\n\nsummer shoots in order to give them a chance of ripening what is left.\n\nWhen an old Tea looks worn out, if cut right down in March or April it\n\nwill often throw out vigorous young growth, and quite renew its life.\n\n\n\n[Illustration: PART OF A BUSH OF ROSA POLYANTHA.]\n\n\n\n[Illustration: GARLAND-ROSE, SHOWING NATURAL WAY OF GROWTH.]\n\n\n\nWithin the first days of June we can generally pick some Sweet Peas from\n\nthe rows sown in the second week of September. They are very much\n\nstronger than those sown in spring. By November they are four inches\n\nhigh, and seem to gain strength and sturdiness during the winter; for as\n\nsoon as spring comes they shoot up with great vigour, and we know that\n\nthe spray used to support them must be two feet higher than for those\n\nthat are spring-sown. The flower-stalks are a foot long, and many have\n\nfour flowers on a stalk. They are sown in shallow trenches; in spring\n\nthey are earthed up very slightly, but still with a little trench at the\n\nbase of the plants. A few doses of liquid manure are a great help when\n\nthey are getting towards blooming strength.\n\n\n\nI am very fond of the Elder-tree. It is a sociable sort of thing; it\n\nseems to like to grow near human habitations. In my own mind it is\n\ncertainly the tree most closely associated with the pretty old cottage\n\nand farm architecture of my part of the country; no bush or tree, not\n\neven the apple, seems to group so well or so closely with farm\n\nbuildings. When I built a long thatched shed for the many needs of the\n\ngarden, in the region of pits and frames, compost, rubbish and\n\nburn-heap, I planted Elders close to the end of the building and on one\n\nside of the yard. They look just right, and are, moreover, every year\n\nloaded with their useful fruit. This is ripe quite early in September,\n\nand is made into Elder wine, to be drunk hot in winter, a comfort by no\n\nmeans to be despised."
+   },
+   {
+    "fragment_id": "63367011-0e4a-4cfc-b124-0ebc1d6e4900",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the living herbs — 1 time(s), most recent Oct 15."
+   },
+   {
+    "fragment_id": "a1e1e69b-3a30-47eb-aca6-a4133f96cd52",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the rainwater collecting in the garden b — 1 time(s), most recent Jul 03."
+   },
+   {
+    "fragment_id": "4d62f786-0a85-4004-a756-8903e8247497",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the scent of the herbs — 1 time(s), most recent Jul 07."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The path is muddy after rain, which could indicate a leak.",
+    "slot": "when",
+    "checkable": "world"
+   },
+   {
+    "text": "You noticed the herbs were wet after rain, which could be due to a leak.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rain was observed hitting the garden herbs multiple times, including on August 9th and 14th.",
+    "slot": "when",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "1721c723-1826-4f8b-96da-4f279202d510",
+     "origin": "action",
+     "text": "I did this: The barrel is dry, no rain, yet I meant to water the herbs. What came back to me: You go to the barrel and turn the tap: a trickle, then nothing. The barrel is dry. It needs rain. I had been thinking: The barrel is dry, no rain, yet I meant to water the herbs. I feel the tension between my intention and the immediate reality. I must decide whether to wait for rain or find another way to nurture the plants, or perhaps focus on the structural smell issue instead.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "1f5964ca-b7b5-4e5c-8d1e-9a1c9294fdc3",
+     "origin": "action",
+     "text": "I did this: the garden's stillness. What came back to me: You look around the yard: the lawn running down the hill, the raised bed at its edge, the sea opening out below. In the raised bed: the rosemary bush full and well-grown; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. The rosemary tosses and lays over, showing the pale undersides of its needles. I had been thinking: The wind leans against me, stripping the warmth from my skin until the garden feels less like a place I observe and more like a medium I inhabit. I am not a point on a plane but the friction itself. I stop defining the rose bush's geometry and feel its pulse in the air that shifts my skin.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "efbb61dd-938e-4335-bd83-6870085a1576",
+     "origin": "action",
+     "text": "I acted. What came back to me: You take the yard in: the raised bed, the lawn falling away toward the fence, the sea beyond it. In the raised bed: the rosemary bush full and well-grown; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. The whole bed shivers and rights itself, the mint flashing silver. Here in the garden, a ball of garden twine, the bow-saw, a bundle of stakes, a cracked terracotta pot, a dented tin, a galvanised watering can, a hand trowel, a pair of long-handled grass shears, a plastic bucket, a roll of bird netting, a sound oak-hooped bucket, a spring-jawed possum trap, a terracotta pot, a three-tined hand fork and a wheelbarrow. I had been thinking: The biological distinction between corals and Bryozoans seems to settle a worry about structural safety, yet the wind still rustles the old tree, reminding me that structural definitions often fail to capture the living, flowing reality I seek to embody.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "70e557b2-d03f-404b-9c63-f8af54b89681",
+     "origin": "action",
+     "text": "observe the rain hitting the garden herbs",
+     "sim": 0.578
+    },
+    {
+     "fragment_id": "e1a9e9fc-8b8a-4ad6-b6c1-5d5dd4366d5d",
+     "origin": "action",
+     "text": "observe the wet herbs",
+     "sim": 0.572
+    },
+    {
+     "fragment_id": "c28ba48d-51c6-4466-8710-0ab475ba7c5b",
+     "origin": "action",
+     "text": "observe the rain hitting the herbs",
+     "sim": 0.57
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim relies on a previous observation of dried herbs, which may not be relevant to the current situation.",
+   "cites": [
+    2,
+    5
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "3d72ec3b-74b1-4543-be97-12556cd908ad",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) My hand holds a sprig of thyme I lifted gently from the mantel. Its leaves are small and gray-green, with tiny white flowers clustered tightly along the stem. The air around it smells of earth and dried herbs, sharp and clean against the quiet room."
+   },
+   {
+    "fragment_id": "5cdc0ba9-a137-4343-8662-989a69f58b2d",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch at the raised bed where a rosemary bush blooms with white flowers, one tip brown and woody while the rest is green. Beside it, thyme stands full and well-grown, mint fills out again after being cut back, and parsley, chives, and strawberry plants are coming on. Broad beans reach 35 cm in leaf, surrounded by a mat of chickweed weeds. The soil is sodden with water standing in my footprints, holding me still as I watch a bee fail to find purchase on a rosemary flower."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 10,
+   "outcome": "found",
+   "secs": 6.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 110,
+   "cites": 2
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797723784.7,
+ "tries": 0
+}

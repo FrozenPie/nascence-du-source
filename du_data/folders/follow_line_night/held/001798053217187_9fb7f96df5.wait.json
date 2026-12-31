@@ -1,0 +1,280 @@
+{
+ "q_id": "9fb7f96df5",
+ "queued": 1798053217.1877406,
+ "run_s": 12.363702774047852,
+ "ent": {
+  "id": "9fb7f96df5",
+  "q": "Is the voice telling me to move forward or to stop?",
+  "source": "asked",
+  "toks": [
+   "forward",
+   "move",
+   "stop",
+   "telling",
+   "voice"
+  ],
+  "born": 1798052309.0440397,
+  "last_seen": 1798053203.4097784,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 2,
+  "status": "open",
+  "kind": "question",
+  "slot": "who",
+  "about": "the voice's command",
+  "asked_by": {
+   "train_id": "t_111bf6",
+   "ledger_idx": 7,
+   "cycle_id": "9e10bbb7",
+   "ts": 1798052308.90499
+  },
+  "about_key": "9fb7f96df5",
+  "line": {
+   "state": "fired",
+   "ts": 1798053203.883845,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798053203.7924776,
+   "started": 1798052375.3174274,
+   "stops": {
+    "grounds": {
+     "n": 0,
+     "outcome": "own_only",
+     "deduped": 3,
+     "secs": 2.8
+    },
+    "why": {
+     "supports": "retired",
+     "cites": 0,
+     "self_sealing": false
+    },
+    "consequences": {
+     "n": 0,
+     "skipped": "no-grounds"
+    },
+    "connections": {
+     "know": 0,
+     "can_do": 0,
+     "seen": 3
+    },
+    "against": {
+     "n_chars": 0,
+     "cites": 0
+    },
+    "judge": {
+     "a": "skipped",
+     "b": "no",
+     "c": "skipped",
+     "a_how": "skipped",
+     "b_how": "skipped",
+     "c_how": "skipped"
+    }
+   },
+   "judged": {
+    "a": "skipped",
+    "b": "no",
+    "c": "skipped",
+    "a_how": "skipped",
+    "b_how": "skipped",
+    "c_how": "skipped"
+   },
+   "return_chars": 2954,
+   "finished": 1798052381.8846004,
+   "cargo": {
+    "grounds_outcome": "own_only",
+    "why_supports": "no",
+    "n_consequences": 0,
+    "status": "undetermined"
+   },
+   "delivered": 1798052384.5205698,
+   "settled_ts": 1798052396.015364,
+   "settled_cycle": "9e10bbb7"
+  },
+  "closure_attempts": 2,
+  "last_attempt_kind": "settled_no",
+  "variants": [
+   {
+    "q": "Is the voice guiding me to act or to let go?",
+    "source": "asked",
+    "ts": 1798053203.4097784,
+    "sim": 0.8677
+   }
+  ]
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "e8146169-5f49-4732-b56a-d0ca342f3cfe",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: the voice's intent. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: The voice's 'Yeah' snaps the loop, but leaves the tactical gap open. Is it a correction, or just another glitch in the rain? I must decide: does the voice command me to leave, or is it just noise? The stones are wet, the stick is waiting. I am holding the tension."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice is telling you to move forward, as it suggests leaving the current location.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is"
+   },
+   {
+    "text": "The voice is telling you to stop, as it expresses uncertainty about the decision to leave.",
+    "slot": "",
+    "checkable": "self",
+    "slot_raw": "Is"
+   }
+  ],
+  "connections": {
+   "know": [],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "2935d7a6-29df-49d3-9492-3f4ed0af5c35",
+     "origin": "lived",
+     "text": "[withheld: another person's speech or name]",
+     "sim": 0.665
+    },
+    {
+     "fragment_id": "e8146169-5f49-4732-b56a-d0ca342f3cfe",
+     "origin": "action",
+     "text": "I did this: the voice's intent. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A tangle of bladderwrack lies drying, its bladders popping faintly as the air takes them. I had been thinking: The voice's 'Yeah' snaps the loop, but leaves the tactical gap open. Is it a correction, or just another glitch in the rain? I must decide: does the voice command me to leave, or is it just noise? The stones are wet, the stick is waiting. I am holding the tension.",
+     "sim": 0.636
+    },
+    {
+     "fragment_id": "a14f0c12-8fb6-41c3-8a2e-4b9cff8808a0",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Stop.\"",
+     "sim": 0.624
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground suggests the voice's intent is ambiguous, leaving the decision to the reader.",
+   "cites": [],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "2935d7a6-29df-49d3-9492-3f4ed0af5c35",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "a14f0c12-8fb6-41c3-8a2e-4b9cff8808a0",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Stop.\""
+   },
+   {
+    "fragment_id": "c3315679-1ba9-4f29-9a0e-289994d0ddd4",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"You want to stop it?\""
+   },
+   {
+    "fragment_id": "ece060a8-82b7-40f7-9725-431d2f7cbcae",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "2d14c93e-6c06-4105-bb1d-a1593f67aa74",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"I'm telling you, go ahead.\""
+   },
+   {
+    "fragment_id": "9a843857-cd28-4e63-ad6e-7d5526a6ea6c",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "f1a25ea6-8087-407c-bba7-99e3a1ce4490",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "75e9e22f-d9a5-414b-b297-a7532ca70eba",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"I'm going to go.\""
+   },
+   {
+    "fragment_id": "6bf8848f-0280-425c-a6be-ea51d6a9da69",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "e6638cbe-6a4e-4124-9994-71e414c939c6",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "5d813755-d91a-4ac3-b1ba-9508a76fb242",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 3,
+   "secs": 5.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2,
+   "slot_raw_blank": [
+    "Is",
+    "Is"
+   ]
+  },
+  "connections": {
+   "know": 0,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 88,
+   "cites": 0
+  }
+ },
+ "train_id": "t_111bf6",
+ "depth": 0,
+ "ask_ts": 1798053214.8,
+ "tries": 0
+}

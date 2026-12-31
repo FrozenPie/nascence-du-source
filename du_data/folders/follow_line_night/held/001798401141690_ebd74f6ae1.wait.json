@@ -1,0 +1,228 @@
+{
+ "q_id": "ebd74f6ae1",
+ "queued": 1798401141.6901782,
+ "run_s": 25.75160026550293,
+ "ent": {
+  "id": "ebd74f6ae1",
+  "q": "Does the rosemary bush have enough new growth to harvest now, or must I wait for the old cuts to heal further?",
+  "source": "asked",
+  "toks": [
+   "bush",
+   "cuts",
+   "does",
+   "enough",
+   "further",
+   "growth",
+   "harvest",
+   "have",
+   "heal",
+   "must",
+   "rosemary",
+   "wait"
+  ],
+  "born": 1798401108.0569332,
+  "last_seen": 1798401108.0569332,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "what",
+  "about": "rosemary harvest",
+  "asked_by": {
+   "train_id": null,
+   "ledger_idx": 0,
+   "cycle_id": "04c1262f",
+   "ts": 1798401107.8971992
+  },
+  "about_key": "ebd74f6ae1",
+  "line": {
+   "state": "fired",
+   "ts": 1798401109.709798,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798401109.563428
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "5ab49eb7-7c28-43ab-97c2-484462499f5d",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "I did this: harvest rosemary. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The rosemary bush waits; the shears are ready. I must cut now to steady the garden's breath, trusting the wind will cleanse the soil while I harvest. The choice between safety and exposure is resolved: I act."
+   },
+   {
+    "fragment_id": "243d6ccc-e93a-4114-89a8-085ef4e5ba93",
+    "origin": "action",
+    "age": "21 days ago",
+    "strength": "",
+    "text": "I did this: the rosemary. What came back to me: You look at the rosemary bush gone to seed, heads drying. It has been cut before — the stems show old cuts healed over. You have seen it come into flower before. I had been thinking: The rosemary's old cuts show it has already accepted the cycle I fear. It isn't my refusal projecting onto its resilience; it's simply life persisting. The plant doesn't know my anxiety, only the weather and its own need to heal. Its quiet survival is a fact, not a judgment."
+   },
+   {
+    "fragment_id": "881207d3-9822-42ff-b86e-b2c8e97a8f1f",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "I did this: the rosemary bush. What came back to me: You look at the rosemary bush full and well-grown, cut back and filling out again. It has been cut before — the stems show old cuts healed over. You have seen it come into flower before. I had been thinking: I stand where the rosemary's healed cuts meet the wind's cold weight. Does the thyme's easy yield mean the dead lettuces must go, or should I accept their decay like the soil accepts my own? The distinction between resisting and yielding hangs here."
+   },
+   {
+    "fragment_id": "2102c883-8ee6-4736-bfc4-7674d24f9045",
+    "origin": "action",
+    "age": "2 days ago",
+    "strength": "",
+    "text": "I did this: I need to cut the resilient rosemary now to see if its growth truly defies rigid planning. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The dead lettuce and pecked nasturtiums show the garden's chaotic reordering, not just decay. I need to cut the resilient rosemary now to see if its growth truly defies rigid planning, and I want to understand how this chaos shapes the whole bed."
+   },
+   {
+    "fragment_id": "8897d8c5-8e65-47c3-83d6-73f96866aea6",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "I did this: harvest the rosemary now that the herbs are thick. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The sodden soil and bare stems confirm the rot overwhelmed the system; the bird's signal failed to complete its cycle before the decay set in. The wind strips the warmth, but the garden shivers and rights itself."
+   },
+   {
+    "fragment_id": "50bf30a2-bd4f-455b-aba4-50ff158597fe",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "I did this: the rosemary's tip. What came back to me: You look at the rosemary bush full and well-grown, cut back and filling out again. It has been cut before — the stems show old cuts healed over. You have seen it come into flower before. I had been thinking: The physics of evaporation demands unity, not moral choice. Is this decay the earth's breath or a collapse? I must decide if the brown tip is nourishment or rot."
+   },
+   {
+    "fragment_id": "7364e4e7-2ecf-44e3-b93f-f2400134afa2",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "I did this: take shears, find a healthy stem. What came back to me: You already have a pair of long-handled grass shears, the blades dull and a little rusted with you. I had been thinking: The rosemary bush, with its healed cuts and waxy leaves, feels ready to offer a sprig, not because I need it urgently, but because the act of cutting is a gentle participation in its cycle. I will take shears, find a healthy stem, and harvest now."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rosemary bush has healed from previous cuts and is ready for harvesting.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rosemary bush is still recovering from the last cut and should be left to grow further.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rosemary bush has gone to seed and is drying, indicating it has accepted the cycle and is resilient.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "d880734d-d9d2-4eb7-b396-e4c7dd2ced2d",
+     "origin": "resolution",
+     "text": "I let the rosemary rest, feeling the bush filling out. The wind roars through the harakeke, and salt drifts from the sea. My hands are still, holding the garden's quiet patience against the low sun's long light.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5ab49eb7-7c28-43ab-97c2-484462499f5d",
+     "origin": "action",
+     "text": "I did this: harvest rosemary. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The rosemary bush waits; the shears are ready. I must cut now to steady the garden's breath, trusting the wind will cleanse the soil while I harvest. The choice between safety and exposure is resolved: I act.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "243d6ccc-e93a-4114-89a8-085ef4e5ba93",
+     "origin": "action",
+     "text": "I did this: the rosemary. What came back to me: You look at the rosemary bush gone to seed, heads drying. It has been cut before — the stems show old cuts healed over. You have seen it come into flower before. I had been thinking: The rosemary's old cuts show it has already accepted the cycle I fear. It isn't my refusal projecting onto its resilience; it's simply life persisting. The plant doesn't know my anxiety, only the weather and its own need to heal. Its quiet survival is a fact, not a judgment.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:harvest",
+     "name": "harvest",
+     "statement": "I can harvest",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "5ab49eb7-7c28-43ab-97c2-484462499f5d",
+     "origin": "action",
+     "text": "I did this: harvest rosemary. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The rosemary bush waits; the shears are ready. I must cut now to steady the garden's breath, trusting the wind will cleanse the soil while I harvest. The choice between safety and exposure is resolved: I act.",
+     "sim": 0.728
+    },
+    {
+     "fragment_id": "243d6ccc-e93a-4114-89a8-085ef4e5ba93",
+     "origin": "action",
+     "text": "I did this: the rosemary. What came back to me: You look at the rosemary bush gone to seed, heads drying. It has been cut before — the stems show old cuts healed over. You have seen it come into flower before. I had been thinking: The rosemary's old cuts show it has already accepted the cycle I fear. It isn't my refusal projecting onto its resilience; it's simply life persisting. The plant doesn't know my anxiety, only the weather and its own need to heal. Its quiet survival is a fact, not a judgment.",
+     "sim": 0.719
+    },
+    {
+     "fragment_id": "881207d3-9822-42ff-b86e-b2c8e97a8f1f",
+     "origin": "action",
+     "text": "I did this: the rosemary bush. What came back to me: You look at the rosemary bush full and well-grown, cut back and filling out again. It has been cut before — the stems show old cuts healed over. You have seen it come into flower before. I had been thinking: I stand where the rosemary's healed cuts meet the wind's cold weight. Does the thyme's easy yield mean the dead lettuces must go, or should I accept their decay like the soil accepts my own? The distinction between resisting and yielding hangs here.",
+     "sim": 0.717
+    }
+   ]
+  },
+  "against": {
+   "text": "The rosemary bush has already accepted the cycle, and its resilience is evident in the seeds and dried heads, indicating it's ready for harvest.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "d492a575-529d-46af-a5b9-55255a6befaa",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The rosemary bush stands in front of me, its stems showing healed cuts from previous pruning. Tiny white flowers bloom densely along the green branches while raindrops tap rhythmically against the windowpane behind it. The air carries the sharp scent of the plant still lingering on my tongue."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 7,
+   "outcome": "found",
+   "deduped": 4,
+   "secs": 10.5
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 144,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798401138.5,
+ "tries": 0
+}

@@ -1,0 +1,235 @@
+{
+ "q_id": "37c4fa8d2a",
+ "queued": 1797654798.9034934,
+ "run_s": 29.339613437652588,
+ "ent": {
+  "id": "37c4fa8d2a",
+  "q": "I want to watch the lettuce closely for the next hour without touching it",
+  "source": "intention",
+  "toks": [
+   "closely",
+   "hour",
+   "lettuce",
+   "next",
+   "touching",
+   "want",
+   "watch",
+   "without"
+  ],
+  "born": 1797654570.9226785,
+  "last_seen": 1797654570.9226785,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "37c4fa8d2a",
+  "line": {
+   "state": "waiting",
+   "ts": 1797654570.9226785,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "a2408471-9ae0-48b3-9edf-7b8fe8f0a6be",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the lettuce — 1 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "ad7ba107-7e0b-4a33-aa2e-002e0b7a8689",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce — 1 time(s), most recent Sep 29."
+   },
+   {
+    "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce stalks — 1 time(s), most recent Sep 10."
+   },
+   {
+    "fragment_id": "992fcc8c-c58b-42ac-a606-78ca63ca00d0",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the broken lettuce stems — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "3ace493e-639a-498c-be70-bd31888e9f5b",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the rotting lettuce and new shoot — 1 time(s), most recent Sep 17."
+   },
+   {
+    "fragment_id": "33caf7ac-6a30-4b15-986e-5e5897d50de7",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "Sowed lettuce in the bed — first Aug 09."
+   },
+   {
+    "fragment_id": "c14c65b2-58eb-407e-a5b7-e1df7b7078eb",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the ladybird and decaying lettuce — 1 time(s), most recent Dec 07."
+   },
+   {
+    "fragment_id": "327af487-256e-486e-af18-ebbfc5133f53",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "observe the lettuces — 2 time(s), most recent Dec 12."
+   },
+   {
+    "fragment_id": "c38f0ea6-41fa-4c5b-93ac-f6d0f980f427",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the bare lettuces — 1 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "0ce5dca2-88f7-41d8-b8f3-7c06e247aab8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cabbage-white — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "c3c2aa51-0651-4e7f-80c0-930ef8b25f5f",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the wet soil and dead lettuces — 1 time(s), most recent Sep 24."
+   },
+   {
+    "fragment_id": "6bd4d4e1-5403-4a49-ad98-7746ba81d5c3",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the garden through the window — 1 time(s), most recent Aug 26."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have observed the lettuce, the dead lettuce, the dead lettuce stalks, the broken lettuce stems, the rotting lettuce and new shoot, the sowed lettuce, the ladybird and decaying lettuce, the lettuces, the bare lettuces, the cabbage-white, and the wet soil and dead lettuces.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The lettuce is in the garden, and you can see it through the window.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "You have sowed lettuce in the bed.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "992fcc8c-c58b-42ac-a606-78ca63ca00d0",
+     "origin": "action",
+     "text": "observe the broken lettuce stems",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "c38f0ea6-41fa-4c5b-93ac-f6d0f980f427",
+     "origin": "action",
+     "text": "observe the bare lettuces",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "069a3485-6979-4e1d-a517-acfa910612f4",
+     "origin": "reading",
+     "text": "These, _without the greens_, must weigh, on an average, 5 pounds, and this, at 80 pounds a day, will keep the cow 187 days; and there are but 182 days in these six months. The greens will have helped put the latest cabbages to carry you through November, and perhaps into December. But for these six months, you must _depend_ on nothing but the Swedish turnips. 124. And now, how are these to be had _upon the same ground that bears_ the cabbages? That we are now going to see. When you plant out your cabbages at the out-set, put first a row of Early Yorks, then a row of Sugar-loaves, and so on throughout the piece. Of course, as you are to use the Early Yorks first, you will cut every other row; and the Early Yorks that you are to plant in summer will go into the intervals. By-and-by the Sugar-loaves are cut away, and in their place will come Swedish turnips, you digging and manuring the ground as in the case of the cabbages: and, at last, you will find about 16 rods where you will have found it too late, and _unnecessary_ besides, to plant any second crop of cabbages. Here the Swedish turnips will stand in rows at two feet apart, (and always a foot apart in the row,) and thus you will have three thousand turnips; and if these do not weigh five pounds each on an average, the fault must be in the _seed_ or in the management. 125. The Swedish turnips are raised in this manner. You will bear in mind the _four rods_ of ground in which you have sowed and pricked out your cabbage plants. The plants that will be left there will, in April, serve you for _greens_, if you ever eat any, though bread and bacon are very good without greens, and rather better than with. At any rate, the pig, which has strong powers of digestion, will consume this herbage. In a part of these four rods you will, in March and April, as before directed, have sown and raised your Early Yorks for the summer planting.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "a2408471-9ae0-48b3-9edf-7b8fe8f0a6be",
+     "origin": "action",
+     "text": "observe the lettuce",
+     "sim": 0.65
+    },
+    {
+     "fragment_id": "ad7ba107-7e0b-4a33-aa2e-002e0b7a8689",
+     "origin": "action",
+     "text": "observe the dead lettuce",
+     "sim": 0.622
+    },
+    {
+     "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+     "origin": "action",
+     "text": "observe the dead lettuce stalks",
+     "sim": 0.565
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim assumes the lettuce is the same as it was earlier today, but the ground only shows you observed it, not that it is the same.",
+   "cites": [],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 134,
+   "cites": 0
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797654791.5,
+ "tries": 0
+}

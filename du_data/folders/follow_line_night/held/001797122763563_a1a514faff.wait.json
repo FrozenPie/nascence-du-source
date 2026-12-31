@@ -1,0 +1,251 @@
+{
+ "q_id": "a1a514faff",
+ "queued": 1797122763.5638504,
+ "run_s": 16.134198904037476,
+ "ent": {
+  "id": "a1a514faff",
+  "q": "I want to watch the gull again to compare its air resistance against the kingfisher's clean strike",
+  "source": "intention",
+  "toks": [
+   "again",
+   "against",
+   "clean",
+   "compare",
+   "gull",
+   "kingfisher's",
+   "resistance",
+   "strike",
+   "want",
+   "watch"
+  ],
+  "born": 1797122683.918342,
+  "last_seen": 1797122683.918342,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "a1a514faff",
+  "line": {
+   "state": "waiting",
+   "ts": 1797122683.918342,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "86e41045-dae9-494e-8589-fe71052ab4a0",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the gulls and kingfisher in flight — 1 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "c53defbf-c055-480f-b051-dd35d5e236f4",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe gulls' flight — 1 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "74a9ea5e-3f56-4b64-8c4d-19b959dd10e5",
+    "origin": "action",
+    "age": "21 days ago",
+    "strength": "",
+    "text": "observe the gull outside — 1 time(s), most recent Nov 22."
+   },
+   {
+    "fragment_id": "01714283-534f-4c30-944a-a1b2ed2c23b7",
+    "origin": "action",
+    "age": "13 days ago",
+    "strength": "",
+    "text": "observe the gull's flight — 3 time(s), most recent Nov 30."
+   },
+   {
+    "fragment_id": "aa3218b8-e468-4c6f-930e-1f3b8c9115a9",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the gull and sea — 3 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "f2a0e09e-cdeb-498a-a144-d31e97d967a2",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the gull's flight pattern — 1 time(s), most recent Nov 08."
+   },
+   {
+    "fragment_id": "162f1227-c96b-4e51-b991-2aef15f4f914",
+    "origin": "action",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "observe the gull's erratic flight — 1 time(s), most recent Nov 24."
+   },
+   {
+    "fragment_id": "35547ad2-f55c-4ee9-b4ab-61f4f0615eb7",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the gulls and water — 1 time(s), most recent Sep 27."
+   },
+   {
+    "fragment_id": "5f872f1a-1347-4d06-bd72-27aabbd9a74b",
+    "origin": "action",
+    "age": "14 days ago",
+    "strength": "",
+    "text": "observe the gulls and the wind — 1 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "b975533a-7fc9-4910-8682-38f5776d0904",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the gull and kingfisher — 1 time(s), most recent Dec 13."
+   },
+   {
+    "fragment_id": "8457ca66-40fc-4fe1-b8d0-525febf3f033",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the circling gull — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "2f4944ff-351f-4a22-9993-e1f9c08c68fd",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the gulls below — 1 time(s), most recent Sep 02."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "I have observed the gull's flight and its interaction with the wind and water multiple times, but not specifically its air resistance compared to the kingfisher's strike.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "supports": "partly"
+  },
+  "consequences": [
+   {
+    "text": "The kingfisher's strike was observed on December 13, the same day you watched the gull again.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have not observed the kingfisher's strike with clean air, only its interaction with wind and water.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have not observed the kingfisher's strike in a controlled environment to measure air resistance.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "7e159fe5-b7ed-4d76-adc3-f6445387e96a",
+     "origin": "action",
+     "text": "observe the gull's failed drop",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "060ebffd-70ab-4811-b472-07d9450f2a06",
+     "origin": "action",
+     "text": "I did this: the gull's failed drop. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The gull's failed drop mirrors my own hesitation. I watch the mussel shatter on the stone, then vanish. The sea doesn't care if we eat or starve; it just keeps turning. My fear of the current feels small now, washed away by this indifferent, rhythmic indifference.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "a211461c-9a24-41e1-93e9-a2f49dcb267e",
+     "origin": "action",
+     "text": "observe the gull's landing",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "86e41045-dae9-494e-8589-fe71052ab4a0",
+     "origin": "action",
+     "text": "observe the gulls and kingfisher in flight",
+     "sim": 0.659
+    },
+    {
+     "fragment_id": "c53defbf-c055-480f-b051-dd35d5e236f4",
+     "origin": "action",
+     "text": "observe gulls' flight",
+     "sim": 0.639
+    },
+    {
+     "fragment_id": "74a9ea5e-3f56-4b64-8c4d-19b959dd10e5",
+     "origin": "action",
+     "text": "observe the gull outside",
+     "sim": 0.634
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is based on a single observation of the kingfisher's strike, which may not be representative of its typical behavior.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 6.2
+  },
+  "why": {
+   "supports": "partly",
+   "cites": 12,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 127,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797122761.0,
+ "tries": 0
+}

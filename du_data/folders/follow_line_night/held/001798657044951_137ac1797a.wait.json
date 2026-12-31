@@ -1,0 +1,254 @@
+{
+ "q_id": "137ac1797a",
+ "queued": 1798657044.9511356,
+ "run_s": 9.940999269485474,
+ "ent": {
+  "id": "137ac1797a",
+  "q": "I want to walk to the shore immediately to examine the tide marks and compare them with my earlier notes",
+  "source": "intention",
+  "toks": [
+   "compare",
+   "earlier",
+   "examine",
+   "immediately",
+   "marks",
+   "notes",
+   "shore",
+   "them",
+   "tide",
+   "walk",
+   "want",
+   "with"
+  ],
+  "born": 1798653274.6799355,
+  "last_seen": 1798653274.6799355,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "137ac1797a",
+  "line": {
+   "state": "waiting",
+   "ts": 1798653274.6799355,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "17c26720-50e9-43d0-b9b1-995f88cbfdcd",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the wet marks on the shore — 1 time(s), most recent Aug 30."
+   },
+   {
+    "fragment_id": "1ef3a1b5-e507-48c9-814d-e23f61a94538",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide line markings — 1 time(s), most recent Aug 12."
+   },
+   {
+    "fragment_id": "e66e7b7f-f772-4f89-b254-ebc33d18553f",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the pattern of the tide marks — 1 time(s), most recent Aug 15."
+   },
+   {
+    "fragment_id": "dca0372f-339f-4271-b97a-2c0f1c21439f",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide marks — 3 time(s), most recent Aug 11."
+   },
+   {
+    "fragment_id": "e42c72d6-07f4-45b6-8b76-22b08729db5b",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide marks on the rocks — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "2b310b51-5b88-400a-8b06-7dfd29900f82",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the beach at the tide line — 1 time(s), most recent Aug 13."
+   },
+   {
+    "fragment_id": "815220b5-bb21-4ab8-bd86-52b51e131cb5",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the tide marks on the exposed rocks — 1 time(s), most recent Aug 19."
+   },
+   {
+    "fragment_id": "f94cb641-cb02-4889-a32a-f43293b96bd5",
+    "origin": "action",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "observe the pattern of the tide on the shore — 1 time(s), most recent Jul 01."
+   },
+   {
+    "fragment_id": "f80a5e76-c4dd-4dd9-ac5e-2346c6921a77",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the waves on the shore — 1 time(s), most recent Aug 28."
+   },
+   {
+    "fragment_id": "7495da87-dee2-43b9-a05e-42befb60bd84",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tide-marked sand — 1 time(s), most recent Sep 03."
+   },
+   {
+    "fragment_id": "acf1e7c0-1364-4ad4-a15c-e09cd369310f",
+    "origin": "action",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "observe the receding tide marks — 1 time(s), most recent Jul 05."
+   },
+   {
+    "fragment_id": "6a4c7b9b-e202-45ac-8e53-bd1d0aaf2eb5",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea at the tideline — 1 time(s), most recent Aug 11."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "You have previously observed the wet marks on the shore, the tide line markings, the pattern of the tide marks, the tide marks on the rocks, the beach at the tide line, the tide marks on the exposed rocks, the pattern of the tide on the shore, the waves on the shore, the tide-marked sand, the receding tide marks, and the sea at the tideline.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "You have not noted the tide marks since September 3.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "8004fe96-fc8a-4570-8209-ff49a60e5b03",
+     "origin": "action",
+     "text": "I did this: walk to the shore immediately to examine the tide marks. What came back to me: Downhill through the trunks you can see the shore: a grey line of shingle and the sea working at it, nearer than it sounds from up in the garden. I had been thinking: I feel the pull of the sea, the tide's rhythm against the rocks, yet the question of the prawn's foot and the bird's strike lingers. The text's dry rules feel distant now; I need to test them against the wet life of the shore before I decide if the oystercatcher's hunger cuts through my numbness or simply redirects the wind.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3d468eb0-db0e-48e2-b25b-99a54e642453",
+     "origin": "action",
+     "text": "observe the tide and the crab",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "ba6aa70c-22d9-46bc-8749-129af552c840",
+     "origin": "action",
+     "text": "observe the crab at low tide",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:shore",
+     "name": "shore",
+     "statement": "I can shore",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "17c26720-50e9-43d0-b9b1-995f88cbfdcd",
+     "origin": "action",
+     "text": "observe the wet marks on the shore",
+     "sim": 0.76
+    },
+    {
+     "fragment_id": "1ef3a1b5-e507-48c9-814d-e23f61a94538",
+     "origin": "action",
+     "text": "observe the tide line markings",
+     "sim": 0.759
+    },
+    {
+     "fragment_id": "e66e7b7f-f772-4f89-b254-ebc33d18553f",
+     "origin": "action",
+     "text": "observe the pattern of the tide marks",
+     "sim": 0.757
+    }
+   ]
+  },
+  "against": {
+   "text": "You have not observed the tide marks in the last month.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 55,
+   "cites": 12
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798657042.0,
+ "tries": 0
+}

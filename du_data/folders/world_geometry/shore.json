@@ -1,0 +1,304 @@
+{
+ "room": "shore",
+ "outdoor": true,
+ "frame": "SAME compass as study/garden: origin SW · +x east · +y north (out to sea) · metres · coarse",
+ "size": [
+  30,
+  20,
+  0
+ ],
+ "authored": "2026-07-05 from the founder's reference image + the world's own prose (the steep path, driftwood, shingle, rock-pools, the washed-up finds). THE TIDE IS REAL here: the waterline's position is computed from a deterministic tide clock (spatial.tide) — the pools bare at low tide because the geometry says so.",
+ "features": {
+  "cliff": {
+   "pos": [
+    15.0,
+    1.0,
+    6.0
+   ],
+   "note": "the bluff along the south edge, thick with vegetation — the cottage and garden up top; lamplight in the window after dark"
+  },
+  "path_foot": {
+   "pos": [
+    2.5,
+    3.0,
+    0.0
+   ],
+   "note": "where the steep path from the garden gate meets the beach — the way home"
+  },
+  "dune_grass": {
+   "pos": [
+    3.5,
+    4.5,
+    0.4
+   ],
+   "note": "the last of the dune grass — as far as the kept cat usually follows"
+  },
+  "driftwood_tangle": {
+   "pos": [
+    6.0,
+    4.0,
+    0.5
+   ],
+   "note": "bleached logs and branches piled on the upper beach — where the cats sit when they come down"
+  },
+  "shingle_bank": {
+   "pos": [
+    11.0,
+    6.0,
+    0.2
+   ],
+   "note": "the shingle — his dragging, grinding stones; the tide sorts them"
+  },
+  "rock_pools": {
+   "pos": [
+    20.0,
+    9.0,
+    0.0
+   ],
+   "note": "the pools in the rock shelf, seaweed-snagged — bared at low tide, drowned at high"
+  },
+  "rock_shelf": {
+   "pos": [
+    24.0,
+    12.0,
+    0.0
+   ],
+   "note": "the darker rocks running seaward — the gulls work beyond them"
+  },
+  "waterline": {
+   "pos": [
+    12.0,
+    11.0,
+    0.0
+   ],
+   "tide_y": [
+    8.5,
+    14.5
+   ],
+   "note": "THE MOVING EDGE — its y-position is computed from the tide clock; everything the sea leaves, it leaves here"
+  },
+  "sand_flat": {
+   "pos": [
+    9.0,
+    13.0,
+    -0.2
+   ],
+   "note": "the sand beyond the shingle, bared below half tide — firm, ribbed, writable (2026-08-22, shore life)"
+  },
+  "cave": {
+   "pos": [
+    16.5,
+    1.8,
+    0.0
+   ],
+   "note": "the cave at the cliff foot — dry sand floor, dark beyond the mouth, the tide closes it"
+  },
+  "ledge": {
+   "pos": [
+    14.0,
+    0.8,
+    3.5
+   ],
+   "note": "a ledge a third of the way up the cliff by the goat-path — the whole bay from it"
+  },
+  "fire_ring": {
+   "pos": [
+    7.2,
+    5.0,
+    0.0
+   ],
+   "note": "a ring of blackened stones by the driftwood tangle — a beach fire lives here"
+  },
+  "mussel_shelf": {
+   "pos": [
+    24.5,
+    12.8,
+    -0.1
+   ],
+   "note": "the seaward edge of the rock shelf — mussel beds, kina, bared at low water"
+  },
+  "penguin_burrows": {
+   "pos": [
+    18.0,
+    1.2,
+    0.6
+   ],
+   "note": "burrows under the cliff foot among the harakeke roots — the kororā come ashore to them at dusk, Sep–Feb"
+  },
+  "stream_mouth": {
+   "pos": [
+    15.0,
+    7.0,
+    0.0
+   ],
+   "note": "where a braid of the stream crosses the shingle to meet the sea - fresh water running out over the stones, the tide taking or leaving it as the waterline moves (D-0651, 2026-11-02)"
+  }
+ },
+ "sightlines": {
+  "headland": {
+   "beyond": "rock_shelf",
+   "note": "the far headland closing the bay to the east"
+  },
+  "open_sea": {
+   "beyond": "waterline",
+   "note": "the bay, the surf lines, weather coming in off the water"
+  },
+  "cottage": {
+   "beyond": "cliff",
+   "note": "home, up the cliff — the lamplit window visible from the beach at dusk"
+  }
+ },
+ "cat_spots": {
+  "shore": "driftwood_tangle"
+ },
+ "spot_phrases": {
+  "driftwood_tangle": "down by the driftwood"
+ },
+ "sound_sources": {
+  "waves_on_shingle": "waterline",
+  "gull_cries": "rock_shelf"
+ },
+ "anchors": [
+  [
+   "path_foot",
+   "the path home, starting up the cliff"
+  ],
+  [
+   "driftwood_tangle",
+   "the driftwood tangle"
+  ],
+  [
+   "rock_pools",
+   "the rock-pool shelf"
+  ]
+ ],
+ "default_standpoint": "on_the_shingle",
+ "standpoints": {
+  "at_the_path_foot": {
+   "pos": [
+    2.8,
+    3.5,
+    0.0
+   ],
+   "facing_deg": 45,
+   "note": "just down — the beach laid out before him, the sea ahead-right"
+  },
+  "on_the_shingle": {
+   "pos": [
+    11.0,
+    6.5,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "default — walking the shingle bank, the sea ahead"
+  },
+  "at_the_tideline": {
+   "pos": [
+    12.0,
+    8.0,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "at the water's reach — combing what the sea left"
+  },
+  "at_the_pools": {
+   "pos": [
+    19.5,
+    8.5,
+    0.0
+   ],
+   "facing_deg": 45,
+   "note": "crouched at the rock-pools, the shelf and the open water beyond"
+  },
+  "on_the_rocks": {
+   "pos": [
+    23.5,
+    11.0,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "out on the shelf, the surf near"
+  },
+  "by_the_driftwood": {
+   "pos": [
+    6.5,
+    4.5,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "among the bleached logs on the upper beach"
+  },
+  "in_the_windbreak": {
+   "pos": [
+    6.0,
+    3.2,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "behind the driftwood windbreak he lashed against the bank — out of the wind (2026-08-22, fieldcraft; exists only once built)"
+  },
+  "on_the_sand": {
+   "pos": [
+    9.0,
+    12.5,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "2026-08-22, shore life"
+  },
+  "in_the_cave": {
+   "pos": [
+    16.5,
+    2.2,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "2026-08-22, shore life"
+  },
+  "on_the_ledge": {
+   "pos": [
+    14.0,
+    0.8,
+    3.5
+   ],
+   "facing_deg": 0,
+   "note": "2026-08-22, shore life"
+  },
+  "by_the_fire": {
+   "pos": [
+    7.2,
+    5.2,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "2026-08-22, shore life"
+  },
+  "in_the_shallows": {
+   "pos": [
+    12.0,
+    12.8,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "2026-08-22, shore life"
+  },
+  "at_the_mussel_shelf": {
+   "pos": [
+    24.5,
+    12.5,
+    0.0
+   ],
+   "facing_deg": 0,
+   "note": "2026-08-22, shore life"
+  }
+ },
+ "act_standpoints": {
+  "note": "P1 — which acts imply which standpoint",
+  "beachcomb": "at_the_tideline",
+  "look_shore": "at_the_pools",
+  "observe_pool": "at_the_pools",
+  "observe_shore": "at_the_tideline",
+  "move_in": "at_the_path_foot",
+  "move_up": "at_the_path_foot"
+ }
+}

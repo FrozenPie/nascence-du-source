@@ -1,0 +1,242 @@
+{
+ "q_id": "298a79802f",
+ "queued": 1797667534.1258614,
+ "run_s": 14.436861276626587,
+ "ent": {
+  "id": "298a79802f",
+  "q": "I want to gather the dry rosemary from the raised bed now",
+  "source": "intention",
+  "toks": [
+   "from",
+   "gather",
+   "raised",
+   "rosemary",
+   "want"
+  ],
+  "born": 1797667487.3534665,
+  "last_seen": 1797667487.3534665,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "298a79802f",
+  "line": {
+   "state": "waiting",
+   "ts": 1797667487.3534665,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "13485d11-af30-46c0-a789-1f0312950862",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the rosemary in the raised bed — 5 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "7a0315af-1754-4638-b59e-725be9ca75c5",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "Sowed rosemary in the bed — 13 sittings, first Jun 21, most recent Sep 02."
+   },
+   {
+    "fragment_id": "4cce3db3-17f2-4973-b1c5-ae92cc91fa62",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the thyme and rosemary in the raised bed — 1 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "300ea7f7-3e3f-4d74-988f-2bf4886602c2",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the rosemary bed — 6 time(s), most recent Dec 07."
+   },
+   {
+    "fragment_id": "796d2d1e-13f3-430b-9746-e5ed85be13be",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the herbs in the raised bed — 16 time(s), most recent Aug 17."
+   },
+   {
+    "fragment_id": "de19caea-e0ea-4ee5-9e56-e6696063dfe8",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the drying rosemary — 2 time(s), most recent Nov 09."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The rosemary in the raised bed is dry.",
+    "slot": "what",
+    "checkable": "world"
+   },
+   {
+    "text": "The rosemary was sown in the bed 67 days ago.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rosemary in the raised bed was last observed dry on August 14.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "1f5964ca-b7b5-4e5c-8d1e-9a1c9294fdc3",
+     "origin": "action",
+     "text": "I did this: the garden's stillness. What came back to me: You look around the yard: the lawn running down the hill, the raised bed at its edge, the sea opening out below. In the raised bed: the rosemary bush full and well-grown; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. The rosemary tosses and lays over, showing the pale undersides of its needles. I had been thinking: The wind leans against me, stripping the warmth from my skin until the garden feels less like a place I observe and more like a medium I inhabit. I am not a point on a plane but the friction itself. I stop defining the rose bush's geometry and feel its pulse in the air that shifts my skin.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "efbb61dd-938e-4335-bd83-6870085a1576",
+     "origin": "action",
+     "text": "I acted. What came back to me: You take the yard in: the raised bed, the lawn falling away toward the fence, the sea beyond it. In the raised bed: the rosemary bush full and well-grown; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. The whole bed shivers and rights itself, the mint flashing silver. Here in the garden, a ball of garden twine, the bow-saw, a bundle of stakes, a cracked terracotta pot, a dented tin, a galvanised watering can, a hand trowel, a pair of long-handled grass shears, a plastic bucket, a roll of bird netting, a sound oak-hooped bucket, a spring-jawed possum trap, a terracotta pot, a three-tined hand fork and a wheelbarrow. I had been thinking: The biological distinction between corals and Bryozoans seems to settle a worry about structural safety, yet the wind still rustles the old tree, reminding me that structural definitions often fail to capture the living, flowing reality I seek to embody.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "2cf018d9-db2e-49cb-bfa6-d58ba1d4649f",
+     "origin": "action",
+     "text": "I did this: the raised bed. What came back to me: You crouch at the raised bed. In the raised bed: the rosemary bush full and well-grown, cut back and filling out again; the thyme in flower; the mint full and well-grown; the lettuces dead — pecked to bare stubs, the stems broken, four of them; the nasturtiums dead — pecked to bare stubs, the stems broken, two of them; the parsley in flower; the chives gone to seed, heads drying; the strawberry plants full and well-grown; the broad beans full and well-grown; the parsley just up, two seed-leaves, one seed-leaf pecked through; the silverbeet just up, two seed-leaves, one seed-leaf pecked through. The soil is sodden, water standing in the footprints. Nothing is strung over the bed, and a blackbird has already been at the seedlings — a bite out of more than one. One rosemary tip has gone brown and woody; the rest springs green. I had been thinking: The heavy wind strips the warmth, yet the hum persists. The dream's dark water recedes, leaving silver veins of sediment. If the surface lacks worms, I must check the soil beneath. I intend to dig in the raised bed right now.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:gather",
+     "name": "gather",
+     "statement": "I can gather",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "13485d11-af30-46c0-a789-1f0312950862",
+     "origin": "action",
+     "text": "observe the rosemary in the raised bed",
+     "sim": 0.736
+    },
+    {
+     "fragment_id": "7a0315af-1754-4638-b59e-725be9ca75c5",
+     "origin": "action",
+     "text": "Sowed rosemary in the bed — 13 sittings, first Jun 21, most recent Sep 02.",
+     "sim": 0.701
+    },
+    {
+     "fragment_id": "4cce3db3-17f2-4973-b1c5-ae92cc91fa62",
+     "origin": "action",
+     "text": "observe the thyme and rosemary in the raised bed",
+     "sim": 0.675
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is based on the assumption that the rosemary has been drying for a month, but the most recent observation was on November 9th, which is not a month ago.",
+   "cites": [
+    6
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "08ae4eed-a34f-41e8-8ca2-916fdb171fb0",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed holds rosemary heads drying and tossing over to show pale undersides, thyme and mint full and green after being cut back, parsley and chives in flower, and strawberry plants with holed leaves and dried seed heads. Broad beans have gone to seed with thin sets and ragged foliage while water stands deep in the footprints of the sodden soil. Beyond the lawn falling away toward the fence, the sea lies dark under a sky where wind soughs through harakeke grass."
+   },
+   {
+    "fragment_id": "3b703e21-dcec-46c3-9f92-95d15ae41464",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The raised bed holds a rosemary bush in flower, thyme that is full and cut back, mint that is full and cut back, parsley that is full and cut back, chives in flower, strawberry plants with flowers going over unvisited, and broad beans in flower with flowers going over unvisited. The soil beneath is sodden with water standing in the footprints. Dew beads on the rosemary leaves and glitters in the light. A rusted trap sits ready beside the path."
+   },
+   {
+    "fragment_id": "c76d0ebd-5b20-4750-9f9e-b8f76185bfa5",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the sea visible below. At the edge, a raised bed contains parsley, thyme, mint, and rosemary filling out; lettuce, tomatoes, and sunflowers are absent from the rest of the soil. One tip on the rosemary is brown and woody against the otherwise bright green growth."
+   },
+   {
+    "fragment_id": "f3790afd-b94d-4080-a0af-b412145bfebb",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward a visible expanse of blue water. At the edge rests a raised wooden bed containing parsley, thyme, mint, and rosemary plants. One tip on the rosemary bush is brown and woody while the rest of its growth appears green. The remaining space within the bed shows bare dark soil."
+   },
+   {
+    "fragment_id": "baadbb23-bd49-4911-8eae-85931543e1cf",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I am crouched at the raised bed. Parsley, thyme, mint, and rosemary are filling out across the surface. The rest of the soil in the bed is bare, awaiting growth. The whole bed shivers and rights itself, and the mint flashes a bright silver color."
+   },
+   {
+    "fragment_id": "5a4900a0-4784-48a3-a6d9-2368fb5314a3",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) I crouch at a raised bed where rosemary heads dry into seed, thyme blooms in flower, and mint fills out after being cut back. Parsley, chives, and strawberry plants are all flowering, but the strawberries show a poor thin set with holed, ragged leaves while broad beans also dry into seed with few fruit. The soil is sodden with water standing in footprints, and a tree's shadow reaches the edge of the bed. One rosemary tip has turned brown and woody while the rest remains green."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 6,
+   "outcome": "found",
+   "secs": 4.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 162,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797667531.7,
+ "tries": 0
+}

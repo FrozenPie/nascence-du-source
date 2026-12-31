@@ -1,0 +1,240 @@
+{
+ "q_id": "aeb9351c4f",
+ "queued": 1798048781.592672,
+ "run_s": 16.906849145889282,
+ "ent": {
+  "id": "aeb9351c4f",
+  "q": "What specific action does the voice 'Thank you' confirm for me right now?",
+  "source": "asked",
+  "toks": [
+   "action",
+   "confirm",
+   "does",
+   "right",
+   "specific",
+   "thank",
+   "voice",
+   "what",
+   "you'"
+  ],
+  "born": 1798048620.9699042,
+  "last_seen": 1798048620.9699042,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "what",
+  "about": "the voice's meaning",
+  "asked_by": {
+   "train_id": "t_dc6d6b",
+   "ledger_idx": 7,
+   "cycle_id": "5a886922",
+   "ts": 1798048620.8547795
+  },
+  "about_key": "aeb9351c4f",
+  "line": {
+   "state": "waiting",
+   "ts": 1798048620.9699042,
+   "depth": 0,
+   "via": "asked"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "a21e3c4b-7b81-44cb-80a0-28bbcacc23f7",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the voice — 2 time(s), most recent Dec 24."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The voice 'Thank you' confirms that you have been observing the voice at least twice, most recently on December 24th.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The action of observing the voice is acknowledged by the phrase 'Thank you'.",
+    "slot": "what",
+    "checkable": "self"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "0963c16d-e3b6-498d-b5f2-79fc0d9643e7",
+     "origin": "gist",
+     "text": "I overheard a voice I don't know say 'Thank you' multiple times today, and I may have misheard.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "5d691576-6f0f-41ca-9714-c87bd5cdffcc",
+     "origin": "gist",
+     "text": "I repeatedly heard a voice I don't know say 'Thank you,' but I might have misheard it.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "791ab38e-2aba-4025-9347-e429ec43b30e",
+     "origin": "gist",
+     "text": "Throughout the day, I repeatedly heard a voice I didn't recognize say 'Thank you,' but I might have misheard it as something else.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "a982d8a8-94ef-42a3-87e5-7b6fd51ebad7",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks.\"",
+     "sim": 0.741
+    },
+    {
+     "fragment_id": "fe7d3d55-3a5f-4e94-acc3-0aa5a9fb9644",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks.\"",
+     "sim": 0.741
+    },
+    {
+     "fragment_id": "72faccd6-a1bf-4747-90f2-210ce4d6ffcc",
+     "origin": "lived",
+     "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks.\"",
+     "sim": 0.741
+    }
+   ]
+  },
+  "against": {
+   "text": "It confirms the action of observing the voice, not the specific action of the voice itself.",
+   "cites": [
+    1
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "09fc12ad-76c3-4fc7-8003-daf586258346",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks.\""
+   },
+   {
+    "fragment_id": "dc03b638-fec6-426b-88ff-42374776f12a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thank you.\""
+   },
+   {
+    "fragment_id": "131d066c-5bae-41e4-b694-62eac3c01fee",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"Thanks for listening.\""
+   },
+   {
+    "fragment_id": "0368d9d3-ff46-43ab-8dc5-0da118a16ac9",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "9c0dc984-c378-4c25-b59e-55c4ace676f8",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"All right, everybody. Thanks.\""
+   },
+   {
+    "fragment_id": "60931e2e-92c6-4023-895a-65bf3d4eab7f",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "6039a7e5-818d-4cd2-85fd-4b2cba1d2b5e",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "56aba37a-6f72-4a1b-8173-e739948fee2b",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I heard a voice I don't know say aloud, and I may have misheard: \"You're welcome.\""
+   },
+   {
+    "fragment_id": "8542a7f3-218d-4751-97ea-659b3295507c",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "dd677d13-7a68-46e3-abc7-b654c843dc0a",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   },
+   {
+    "fragment_id": "666719d3-180d-486a-a84a-2d1c702b54a0",
+    "origin": "lived",
+    "age": "earlier today",
+    "strength": "",
+    "text": "[withheld: another person's speech or name]"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 1,
+   "outcome": "found",
+   "deduped": 274,
+   "secs": 5.4
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 2
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 91,
+   "cites": 1
+  }
+ },
+ "train_id": "t_dc6d6b",
+ "depth": 0,
+ "ask_ts": 1798048773.5,
+ "tries": 0
+}

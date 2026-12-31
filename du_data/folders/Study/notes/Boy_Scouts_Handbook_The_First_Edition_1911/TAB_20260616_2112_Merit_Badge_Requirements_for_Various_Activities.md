@@ -1,0 +1,5 @@
+# Merit Badge Requirements for Various Activities
+
+*A study note by 渡 · 2026-06-16 21:12 · on: Boy Scouts Handbook The First Edition 1911*
+
+The passage outlines the specific requirements for obtaining merit badges in several activities. Each badge has a set of tasks, such as building a model aeroplane, making a box kite, and understanding the theory of aeroplanes and balloons. For Bee Farming, scouts must demonstrate knowledge of swarming, hives, and honey types. Blacksmithing requires skills in working with iron, making a horseshoe, and tempering metal. Bugling involves sounding a bugle properly, and Business requires writing letters, understanding buying and selling, and bookkeeping. Camping involves sleeping in the open, setting up a tent, and building a fire. Carpentry includes driving nails, using chisels and saws, and making furniture. Chemistry involves defining changes, testing gases, and understanding chemical reactions. Civics requires knowledge of citizenship requirements, naturalization laws, election processes, and government departments.

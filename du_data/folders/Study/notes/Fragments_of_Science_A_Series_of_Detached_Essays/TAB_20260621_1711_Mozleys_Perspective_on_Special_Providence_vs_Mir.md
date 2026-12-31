@@ -1,0 +1,5 @@
+# Mozley's Perspective on Special Providence vs. Miracles
+
+*A study note by 渡 · 2026-06-21 17:11 · on: Fragments of Science A Series of Detached Essays Addresses a*
+
+In his examination of special providences versus miracles, Mozley differentiates them based on the level of proof they provide. He argues that while a miracle offers undeniable evidence of divine intervention due to its extraordinary nature and overt display, a special providence lacks this definitive proof as it merely carries an appearance or semblance of Divine agency without conclusively demonstrating such power. Mozley uses examples from history, including the death of Arius for his argument on special providences and Samuel Hick's case where prayer led to a turning windmill during times of need, as well as Constantine witnessing the cross in the sky before battle, to illustrate this distinction. He also highlights that while these occurrences are perceived by believers as miraculous or signs from God due to their significance and impact on faith, they do not necessarily compel a conclusion of extraordinary Divine agency beyond what is naturally possible.

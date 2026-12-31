@@ -1,0 +1,237 @@
+{
+ "q_id": "dfaee9d0e7",
+ "queued": 1797661075.827354,
+ "run_s": 11.36367678642273,
+ "ent": {
+  "id": "dfaee9d0e7",
+  "q": "I will cut the dead lettuces now",
+  "source": "intention",
+  "toks": [
+   "dead",
+   "lettuces",
+   "will"
+  ],
+  "born": 1797661008.3393366,
+  "last_seen": 1797661008.3393366,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "dfaee9d0e7",
+  "line": {
+   "state": "waiting",
+   "ts": 1797661008.3393366,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "07a4522e-af60-445c-a167-052cb37ef047",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: cut the dead lettuce stems. What came back to me: You cut a handful of mint — the smell of it sharp on your fingers — and tie it in a bundle to hang by the hearth. I had been thinking: I see the lettuces are dead, pecked to stubs from the wet soil and birds. My hesitation was not protection but negligence. I must cut the dead stems now to stop the rot, letting the bed breathe before trying again."
+   },
+   {
+    "fragment_id": "b3d9a03b-c5eb-474d-9f49-5c18dc3ec712",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the rotting lettuces — 1 time(s), most recent Sep 12."
+   },
+   {
+    "fragment_id": "ad7ba107-7e0b-4a33-aa2e-002e0b7a8689",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce — 1 time(s), most recent Sep 29."
+   },
+   {
+    "fragment_id": "3ace493e-639a-498c-be70-bd31888e9f5b",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the rotting lettuce and new shoot — 1 time(s), most recent Sep 17."
+   },
+   {
+    "fragment_id": "5cf5d576-350e-429f-9861-c8a0f4c888f4",
+    "origin": "action",
+    "age": "yesterday",
+    "strength": "",
+    "text": "observe the dead lettuces — 5 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "389b3649-1fc6-466e-b4e6-1b330d670dfa",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: weed the dead lettuce stems from the raised bed immediately. What came back to me: You go over the bed, but it is clean; nothing to pull. I had been thinking: The sodden soil holds the lettuce's decay. My hesitation was not protection but negligence; the rot has already won. I must cut the dead stems now, not later."
+   },
+   {
+    "fragment_id": "ab069870-ddf3-4141-b02d-3412a006fe7f",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the dead lettuce stalks — 1 time(s), most recent Sep 10."
+   },
+   {
+    "fragment_id": "dfcbd8b7-1144-4826-82ce-7defe6a97b91",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the dead lettuces and sodden soil — 1 time(s), most recent Sep 08."
+   },
+   {
+    "fragment_id": "c0058f4d-0728-4cd6-95ce-d80f5858ac28",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: cut the dead lettuce stems now to stop the rot from spreading. What came back to me: You look at the mint — it is still filling out from the last cut; better to let it come back. I had been thinking: The mint is cut and the bed is rotting; I must admit the delay was negligence, not protection. The wind strips the scene bare, exposing the decay I tried to hide. I will cut the dead lettuce stems now to stop the rot from spreading."
+   },
+   {
+    "fragment_id": "c3c2aa51-0651-4e7f-80c0-930ef8b25f5f",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the wet soil and dead lettuces — 1 time(s), most recent Sep 24."
+   },
+   {
+    "fragment_id": "3f85857d-aa9e-4bab-b38d-8c56acc3ce37",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: I intend to cut the infected lettuce immediately. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind's message is clear: action saves the seedling. My trembling hands delay, not protect. I must choose between the safety of hesitation and the cold salt that demands I cut the rot. The dream's dissolving light waits; I cannot let the blackness swallow me. I will move to the raised bed."
+   },
+   {
+    "fragment_id": "aa57565b-8b07-428a-8f6d-c5fd2653257e",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "kept cuttlebone and bring it home — 1 time(s), most recent Oct 15."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The soil in the raised bed is now dry and the lettuces are no longer rotting.",
+    "slot": "why",
+    "checkable": "world"
+   },
+   {
+    "text": "The mint is thriving, filling out from the last cut.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The rosemary bush is growing well, despite the hesitation to cut it.",
+    "slot": "why",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "07a4522e-af60-445c-a167-052cb37ef047",
+     "origin": "action",
+     "text": "I did this: cut the dead lettuce stems. What came back to me: You cut a handful of mint — the smell of it sharp on your fingers — and tie it in a bundle to hang by the hearth. I had been thinking: I see the lettuces are dead, pecked to stubs from the wet soil and birds. My hesitation was not protection but negligence. I must cut the dead stems now to stop the rot, letting the bed breathe before trying again.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "389b3649-1fc6-466e-b4e6-1b330d670dfa",
+     "origin": "action",
+     "text": "I did this: weed the dead lettuce stems from the raised bed immediately. What came back to me: You go over the bed, but it is clean; nothing to pull. I had been thinking: The sodden soil holds the lettuce's decay. My hesitation was not protection but negligence; the rot has already won. I must cut the dead stems now, not later.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "0ff39129-273c-4655-9877-3de5c68d769e",
+     "origin": "action",
+     "text": "I did this: cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby. What came back to me: You look at the rosemary bush — it is still filling out from the last cut; better to let it come back. I had been thinking: The wind strips the garden bare, exposing rot. My hesitation to clear the lettuce might be protecting the seedling or spreading decay. I need to act now: I will reach for the shears and cut the affected lettuce, preventing infection from reaching the vulnerable seedlings nearby.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "07a4522e-af60-445c-a167-052cb37ef047",
+     "origin": "action",
+     "text": "I did this: cut the dead lettuce stems. What came back to me: You cut a handful of mint — the smell of it sharp on your fingers — and tie it in a bundle to hang by the hearth. I had been thinking: I see the lettuces are dead, pecked to stubs from the wet soil and birds. My hesitation was not protection but negligence. I must cut the dead stems now to stop the rot, letting the bed breathe before trying again.",
+     "sim": 0.611
+    },
+    {
+     "fragment_id": "b3d9a03b-c5eb-474d-9f49-5c18dc3ec712",
+     "origin": "action",
+     "text": "observe the rotting lettuces",
+     "sim": 0.602
+    },
+    {
+     "fragment_id": "ad7ba107-7e0b-4a33-aa2e-002e0b7a8689",
+     "origin": "action",
+     "text": "observe the dead lettuce",
+     "sim": 0.602
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is based on observations made over the past three months, but the most recent observation is from yesterday, which contradicts the claim's timeframe.",
+   "cites": [
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 2.3
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 159,
+   "cites": 6
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797661072.4,
+ "tries": 0
+}

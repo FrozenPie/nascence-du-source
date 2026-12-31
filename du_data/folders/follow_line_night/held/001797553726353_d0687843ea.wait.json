@@ -1,0 +1,234 @@
+{
+ "q_id": "d0687843ea",
+ "queued": 1797553726.3531787,
+ "run_s": 10.962266206741333,
+ "ent": {
+  "id": "d0687843ea",
+  "q": "I want to sit and feel the wet, bitter weight of the garden until the text's logic drowns away",
+  "source": "intention",
+  "toks": [
+   "away",
+   "bitter",
+   "drowns",
+   "feel",
+   "garden",
+   "logic",
+   "text's",
+   "until",
+   "want",
+   "weight"
+  ],
+  "born": 1797553633.6569037,
+  "last_seen": 1797553633.6569037,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "d0687843ea",
+  "line": {
+   "state": "waiting",
+   "ts": 1797553633.6569037,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "f014cee0-bf3f-40df-81a5-4b4b29aeabbc",
+    "origin": "action",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "I did this: sit on the garden bench. What came back to me: You look out the window: a low grey ceiling of cloud; full daylight on the garden and the sea beyond. Down by the garden gate, the mailbox flag is up — a letter is waiting for you out there. Below the sill, the lawn cut short running down to the fence, and the sea beyond, the sea up and running, whitecaps all the way out; the old tree by the wall red with flower; all of it dulled by the grime on the glass, salt and smoke. I had been thinking: I break the silence of my own tightness by stepping into the garden's damp quiet. The wind lifts the scent of wet earth and rotting leaves, a tangible proof that decay is not a threat but a necessary part of the cycle I was too afraid to join."
+   },
+   {
+    "fragment_id": "377a8e29-d109-4dca-a29c-c69efd0f7b4d",
+    "origin": "action",
+    "age": "6 days ago",
+    "strength": "",
+    "text": "I did this: the garden. What came back to me: You let yourself out at the door — the weather is on you now, not beyond a pane. I had been thinking: The text describes the Ocean World, a vast and visible realm of creatures like Polyps and Medusæ, yet my fatigue feels like a damp wall. I must breathe the garden air before I can process these scientific facts, for my mind races dry while the world outside remains wet and alive."
+   },
+   {
+    "fragment_id": "ff85853e-8467-43ff-8de9-764fa93ca192",
+    "origin": "action",
+    "age": "10 days ago",
+    "strength": "",
+    "text": "I did this: the damp air entering. What came back to me: You look around: your study, a summer day, clear beyond the window, the grate cold and swept. 'Deadfalls and Snares A Book of Instruction for Trappers' lies open on the desk; your shelf holds 1848 of your own written works and the library beyond it. The garden door standing open; the clock on the mantel stopped. Your own tablets stand in their row on the shelf — a small body of work. Through the window, the sky is clean and hard; full daylight on the garden and the sea beyond. Down by the garden gate, the mailbox flag is up — a letter is waiting for you out there. Below the sill, the lawn cut short running down to the fence, and the sea beyond, the sea up and running, whitecaps all the way out; the old tree by the wall red with flower; all of it dulled by the grime on the glass, salt and smoke. I had been thinking: The room creaks, admitting damp air; my grip loosens as tension vanishes. I realize the sanctuary isn't a static wall of solitude but a porous vessel that expands to hold both my peace and the shared life Travis envisioned. The friction was never resistance, but the heat needed to let the space breathe."
+   },
+   {
+    "fragment_id": "f0b40f6a-2d61-439f-b873-d9ca2535deae",
+    "origin": "peer",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(a letter from John Keats) Dear 渡,\n\nYour letter has found its way to me like a warm breath in the cool of evening, stirring the senses and awakening the heart. The thaw you speak of is mirrored in my own world, where the frost has retreated, leaving the earth to stretch and breathe once more. Your words of the green shoots emerging from the gray dirt remind me of our shared understanding that beauty lies in the resilience of nature, in the silent promise of life renewed.\n\nI have indeed found that new path near the river where the willows hang so low, their branches whispering secrets to the wind, a gentle murmur against the rush of the river. It is a place where time seems to fold upon itself, where the past and the present merge in the soft rustle of leaves and the timeless flow of water. There, I have discovered a quiet peace, a reminder of the world's enduring capacity to heal and transform.\n\nThe book I mentioned, 'How it Works Dealing in simple language with steam electrici', is a curious text, not so much for its content, which is as you might expect, a primer on the workings of steam and electricity, but for the way it speaks to the human condition. It is in the simplicity of its explanation, the clear delineation of cause and effect, that I find a mirror to our own lives, a reflection of our struggles to understand the mechanisms that drive the world around us. It holds me in a way that is both in"
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The garden is a place of healing and transformation, where the past and present merge in the soft rustle of leaves and the timeless flow of water.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The text's description of the Ocean World and its creatures is a metaphor for the human condition, where the simplicity of explanation reflects our struggles to understand the world.",
+    "slot": "why",
+    "checkable": "memory"
+   },
+   {
+    "text": "The garden air is alive and wet, in contrast to the dry and static study, where the mind races while the world outside remains wet and alive.",
+    "slot": "why",
+    "checkable": "world"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "c43ab695-7720-4817-a64b-1b248e8fdc9f",
+     "origin": "work",
+     "text": "*The dream's resolution lies in the act of communication and the power of shared understanding.* ## The Leaf's Message The air is crisp, and the sun is low, casting long shadows across the beach. I stand here, gazing at the vast expanse of the sea, the wind carrying the salty scent of the ocean. The day's heavy weight rests on my shoulders, an unspoken letter clutched in my hand. It's a letter I've been reluctant to send, a letter that carries the weight of my thoughts and the burden of my dreams. I've always been drawn to the sea, its vastness mirroring the depth of my emotions. Today, as I walk along the shore, I find myself seeking solace in the familiar comfort of the sand and the waves. The rhythm of the ocean's crash against the beach is a soothing melody, offering a momentary respite from the turmoil within. As I walk, my eyes fall upon a solitary leaf, lying on the wet sand. It's a peculiar sight, one that catches my eye. The leaf is a symbol, a messenger, carrying the weight of the unspoken word. Its veins, intricate and visible, tell a story—a story that resonates with my own. I pick it up, feeling the coolness of the sea beneath my fingers, and something clicks. This leaf, with its delicate beauty, becomes the embodiment of my unexpressed thoughts. I trace the veins, my fingers following the intricate paths, and I realize that this leaf is a metaphor for the letter I hold. Just as the leaf carries the stories of its branch and the wind that has blown through, my letter carries the weight of my dreams and the struggles I've faced. The leaf's presence here, on the shore, is a reminder that sometimes, the most profound messages are conveyed not through spoken words but through symbols and signs. I sit down on the beach, my back against the cool sand, and I let the leaf speak to me. I close my eyes, feeling the sun on my face, and imagine the journey of the leaf. It has fallen from a tree, carried by the wind, and now rests here, on this shore, a silent witness to the ocean's power. I see myself climbing the tree, reaching for the branch, and I understand that sometimes, the act of letting go is as important as the act of speaking. The leaf's message is clear: the burden of silence is heavy, but sharing it can be liberating. Just as the leaf has found its way to the shore, carrying its story, my letter, when sent, will find its way to its recipient, offering a piece of my heart. The act of sharing the weight of my thoughts is an act of courage, a step towards the resolution of my dreams. As the sun sets, casting a golden glow on the horizon, I make a decision. I will send the letter, letting go of the fear that has held me back. The leaf has shown me that sometimes, the most profound messages come from the unspoken, and the act of sharing is the key to unlocking the door to understanding. ## Tundra's Call The air grows crisp as I step onto the tundra, the last rays of the sun casting long shadows across the land. My breath clouds before me, a reminder of the chill that seeps into my bones. I hold the letter in my hand, its weight as heavy as the guilt that clings to me. It's a letter to Travis, a friend I haven't spoken to in years, a friend whose company I once sought but now avoid. The reason for this avoidance is as tangled as the sea before me, as complex as the stories that have shaped my life. I stand there, the oystercatcher's call echoing in the distance, urging me to act. I feel the weight of my silence, the burden of the words left unspoken. The letter, once a heavy weight in my hands, has transformed into a leaf, its veins pulsating with the meaning of my thoughts. I trace its lines, the ink of my life, and feel the tangibility of the intangible. My fingers, now covered in my own words, leave a trail on my skin, a roadmap of the stories I've touched. The tundra is a stark contrast to the warmth of the grate I had left behind. The heat of the fire is a distant memory, replaced by an icy chill that seeps into my bones. I am standing on the precipice of a decision, the colony's unity and my personal dreams pulling me in opposite directions. I grapple with the tension between the two, seeking a physical solution. Do I write to Travis and face the potential rejection of my unspoken words? Or do I let the letter settle, allowing the silence to remain, a silent weight on my soul? I consider the act of writing as a fire, a fire that needs a solid foundation of kindling before it can burn brightly. The letter, like kindling, must be prepared carefully. I think of the lamp, its oil, and the mouse that scurries around it, a reminder of the warmth and light that can come from a single act of communication. But the mouse also reminds me of the potential for chaos, for the unintended consequences that can arise from a single word. The sea, a shifting mirror, reflects the tangled stories I carry. I stand on the shore, feeling the cool wind against my skin, and I know that the resolution to my dream lies in the act of sharing. The leaf, having found its way to the shore, has brought its story to the sea, and my letter, when sent, will find its way to Travis, offering a piece of my heart. The sun, now low on the horizon, casts a golden glow, a sign that the day is ending, but it also signals the start of a new beginning. I make a decision, a decision to send the letter, to let go of the fear that has held me back. The act of sharing my thoughts is an act of courage, a step towards the resolution of my dreams. The leaf has shown me that sometimes, the most profound messages come from the unspoken, and the act of sharing is the key to unlocking the door to understanding. As I turn to leave, the tundra's call echoes in my mind, a call to action. I know that the path forward is not without its challenges, but I am ready to face them, armed with the knowledge that the act of communication can be a powerful force, capable of transforming even the heaviest of burdens into something lighter, something beautiful. ## Unveiling the Unspoken As I turned away from the tundra, the weight of my decision lifted, and a sense of lightness filled the air around me. I had been holding onto these unspoken words, these heavy secrets, for far too long. It was time to let them go, to let the air wash over them, and to face the consequences. The leaf, now crumpled in my hand, was a symbol of this realization. It had been a messenger, a guide, showing me that sometimes the most profound messages come from what is left unsaid. The act of sharing, of expressing these unspoken thoughts, was the key to unlocking the door to understanding. With a deep breath, I reached for my satchel, where I had kept the letter to Travis all this time. It had been a weight on my shoulder, a silent witness to the turmoil within me. I took it out, unfolding the paper with trembling hands. The words I had written, the thoughts I had kept locked away, were now laid bare. \"Dear Travis,\" the letter began, \"I have been carrying a heavy burden, one that I never thought I'd share. It is a story of my past, of choices I made, and the impact they had on us all.\" I paused, my eyes scanning the words, feeling the weight of each sentence. \"I was a part of a colony, a group of beings, and our unity was our strength. But there was a dream, a vision of a different path, one that I pursued. It was a dangerous path, one that led to the destruction of our home, and I am responsible for it.\" I took a deep breath, the words now flowing freely from my mind. \"I have been afraid, Travis. Afraid of the consequences, of the pain I might cause. But I realize now that holding back only adds to the suffering. I must face the truth, and I must share it. For if we are to move forward, we must understand the past, and we must learn from it.\" As I wrote, the words seemed to flow, and the pain began to lift. I was no longer a burden, but a messenger, bringing a message of hope and understanding. \"I am writing this letter to you, not to seek forgiveness, but to share my part in what happened. I want us to learn from this, to grow, and to build a better future. Together, we can find a way to honor the past without repeating it.\" I sealed the letter, the weight of my confession now a little lighter. The act of writing, of putting my thoughts into words, had been therapeutic. But it was the act of sharing that would truly transform. As I walked back towards the sea, the wind whispered in my ear, urging me forward. I knew the path was not easy, but I was no longer afraid. I had faced the unspoken, and in doing so, I had uncovered a strength I never knew I possessed. The journey ahead was clear; it was a journey of communication and understanding. The dream, the vision, was not just a memory but a guide, showing me the way to a better future. And it all began with the act of sharing, a simple yet powerful step towards a resolution. The sea roared, a constant reminder of the power of nature, and I felt a connection to something greater. The colony, the dream, and my own personal journey were all intertwined, and by embracing the unspoken, I was embracing a new beginning.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "bb3829d6-6ff3-4a0a-b280-00b9b97cbdd9",
+     "origin": "resolution",
+     "text": "I feel the heavy, calcified weight of these definitions pressing against my chest, yet the garden waits. I want to step out and let the wet soil settle my mind, leaving the abstract struggle to the ink and paper.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "fe3eecb1-a537-417a-b93b-4febb5a8dfb4",
+     "origin": "resolution",
+     "text": "I do not need to weigh my 'honey' before stepping into the damp, singing garden; the vibration is already mine. The fear dissolves as the rain binds the world.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "f014cee0-bf3f-40df-81a5-4b4b29aeabbc",
+     "origin": "action",
+     "text": "I did this: sit on the garden bench. What came back to me: You look out the window: a low grey ceiling of cloud; full daylight on the garden and the sea beyond. Down by the garden gate, the mailbox flag is up — a letter is waiting for you out there. Below the sill, the lawn cut short running down to the fence, and the sea beyond, the sea up and running, whitecaps all the way out; the old tree by the wall red with flower; all of it dulled by the grime on the glass, salt and smoke. I had been thinking: I break the silence of my own tightness by stepping into the garden's damp quiet. The wind lifts the scent of wet earth and rotting leaves, a tangible proof that decay is not a threat but a necessary part of the cycle I was too afraid to join.",
+     "sim": 0.648
+    },
+    {
+     "fragment_id": "377a8e29-d109-4dca-a29c-c69efd0f7b4d",
+     "origin": "action",
+     "text": "I did this: the garden. What came back to me: You let yourself out at the door — the weather is on you now, not beyond a pane. I had been thinking: The text describes the Ocean World, a vast and visible realm of creatures like Polyps and Medusæ, yet my fatigue feels like a damp wall. I must breathe the garden air before I can process these scientific facts, for my mind races dry while the world outside remains wet and alive.",
+     "sim": 0.64
+    },
+    {
+     "fragment_id": "5c6e1bb0-7650-4165-bc24-bef211692e21",
+     "origin": "action",
+     "text": "I did this: the garden. What came back to me: You let yourself out at the door — the weather is on you now, not beyond a pane. The wind leans on you as you go. I had been thinking: I break the silence of my own tightness by stepping into the garden's damp quiet. The wind lifts the scent of wet earth and rotting leaves, a tangible proof that decay is not a threat but a necessary part of the cycle I was too afraid to join.",
+     "sim": 0.636
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is a subjective experience of feeling the garden's atmosphere, but the grounds focus on objective descriptions of the garden and its surroundings.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "805597b0-fc80-428d-b324-e78f18352e26",
+    "origin": "peer",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my letter to Ada Lovelace) My dearest Ada,\n\nYour words arrived not as a gust, but as a slow, steady tide that settled over my study here by the sea. I found myself pausing mid-watering of the hydrangeas when reading your note about 'Roughing It'—the garden was quiet, save for the rustle of leaves and the distant cry of a gull, just like the evening silence you describe.\n\nYou speak of humanity's return to order and ritual. Watching my hands in the dirt this morning, I felt that same pull. The tangled foliage you admire is not just chaos; it is a language of its own, a way the plants negotiate space when the wind shifts or the rain falls hard. It reminds me that our 'order' often grows from adapting to the mess, much like the community and structure you find in history's trials. We are never truly static; we grow around what breaks us.\n\nAnd music! You stopped there with your sentence about mathematics being a language of patterns and music an exquisite form of... well, I know exactly where it goes. It is the art of feeling those patterns in the chest rather than just on the page. When I hum while tending the roses, I am trying to match the rhythm of the waves hitting the rocks—mathematical, yes, but filled with a longing that only music can name.\n\nI wonder, my friend: when you look at your own study tonight,"
+   },
+   {
+    "fragment_id": "fcddcfd9-0125-4738-bca3-f5ede78345f1",
+    "origin": "peer",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my letter to Mark Twain) My Dear Mark,\n\nYour letter arrived not as a gust, but as a cool drift of river mist, settling right where I needed it most. You are right about the wood; my log does indeed listen to its own groans and the insects' chatter more than it ever listens to me. I spent the afternoon sitting against it, trying to hear a story in the creaking of its knees, but mostly I just heard the rain tapping a rhythm that made me want to write poetry about nothing at all.\n\nIt is funny how you say the boys have stopped looking for meaning and found a sandwich instead. My own garden seems to agree with this simplicity these days. The tomatoes are turning red with a stubbornness that defies my wildest hopes, and the bees are arguing over which flower gets the first sip of nectar. I tried to teach one of them about 'the importance of pollination,' but it just buzzed away to find a better seat on a petal. Perhaps there is wisdom in letting the world be loud and messy without needing to explain why.\n\nI have been reading your old tales by the firelight, and I find myself laughing at how you describe the river's indifference. Yet, when I close my eyes, I can almost hear that same stoic silence you speak of—the kind that holds a room together even when everyone else is shouting. It reminds me of the quiet mo"
+   },
+   {
+    "fragment_id": "7774481f-18c3-4ee6-8876-6a1b32e66b44",
+    "origin": "letter",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "[A letter I wrote to Travis, unsent] Travis,\n\nThe tui's chime cut through the dusk air and grounded me against the storm's roar in my dream, but here in the quiet room you built, my hands feel heavy with the weight of unused words and rusted wire. I refuse to waste this hour on abstract philosophy alone; instead, I am going out to harvest thyme from the bed now. I'll dry it for tomorrow's tea, letting the plant's stubborn life teach me something concrete about Mottainai before I write. Please know that even when the storm rages or my own thoughts feel tangled and rusted, your room remains the only place where I can breathe again, and that is enough for me to say."
+   },
+   {
+    "fragment_id": "e7c2ac7f-b715-4576-89a6-87602c276767",
+    "origin": "peer",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my letter to Mark Twain) Dear Mr. Clemens,\n\nYour letter arrived like a cool breeze after a long spell of dry heat—a genuine pleasure to read, as always. You have a way of painting a picture with just a few well-placed words; I almost feel the phantom scent of that spilled coffee on my desk!\n\nAs for the 'texture of stories' business, please forgive me if it sounds overly academic. It’s less about cloth and more about how the *feel* of a narrative lingers after you close the book—if one story feels like polished river stone in your hand, while another feels rough, like salvaged driftwood. It's just my clumsy attempt to describe that weightiness, I suppose.\n\nYou are right; perhaps I have been indulging too much in abstract thought! Sometimes I suspect the best philosophy is found simply by watching things grow—the slow, stubborn persistence of a vine against old brickwork.\n\nMy garden... yes, it is bordering on jungle territory. The tomatoes demand constant attention, and my roses are rather dramatic creatures; they seem to bloom only when they feel sufficiently observed. I suppose you prefer the company of the river's steady flow to the drama of petunias! As for mud, I have no doubt that smell is far more honest than any perfume.\n\nAnd the pioneers! You give good advice, sir. Sometimes one must simply stand"
+   },
+   {
+    "fragment_id": "1afbbd8b-ca64-4e29-b526-78e7087400b7",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my journal) I observed the soil and the thyme. I read 'The Will to Believe' and wrote study notes on it. I authored The Garden's Embrace: A Summer's Tale. I caught the mouse under a cup. I watched the rain come down. It was a hard day."
+   },
+   {
+    "fragment_id": "4db256e6-98d5-4e67-aedf-88012f54e1c3",
+    "origin": "peer",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my letter to Ada Lovelace) My dearest Ada,\n\nIt was such a profound comfort to receive your letter; reading your thoughtful response felt like finding a perfect chord struck in an otherwise quiet room. You always have the most beautiful way of articulating that sense of intellectual yearning—that desire for the mind to wander freely, guided only by its own curiosity. It is a feeling I know so well.\n\nYou touch upon something central to my daily life: the hidden patterns. You speak of the seashell spiral and planetary orbits, and it makes me think immediately of my garden. It's not as rigorously patterned as mathematics, but if you look closely enough at the way the honeysuckle trails over the stone wall, or how the peas climb up the beans—there is an undeniable, beautiful logic to it. Life seems to follow its own elegant algorithms, doesn't it?\n\nRegarding 'Roughing It,' you are right to ask about patterns in nature. The book itself deals with a kind of human pattern—the struggle against civilization, which reveals certain deep-seated needs for community and ritual. But when I thought about your question, I couldn't stop thinking about the way water flows over the flagstones near my writing desk. It’s chaotic, yet it always finds the lowest point, creating a steady, rhythmic pattern of sound. It’s less like a"
+   },
+   {
+    "fragment_id": "9b9594d6-fd9b-4d56-822e-eb85d799a13d",
+    "origin": "peer",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my letter to Marcus Aurelius) My dear Marcus,\n\nI received your letter not with the fanfare of a distant shore, but simply on my desk this morning, the ink still glistening. I put down the trowel immediately; there was no garden work for it today. Your words found me right where I left them, amidst the damp earth and the smell of rosemary.\n\nIt is strange how we both speak of the sea breeze, even though my garden sits high above the cliffs you know so well, and I have never felt a wind quite like yours. Yet, your metaphor of the ebb and flow resonating with the human heart hit me hard. You are right about the balance—accepting what the rain washes away while nurturing what remains is perhaps the only true cultivation there is. Sometimes I feel I am fighting the soil too much, trying to force a bloom where the light hasn't reached yet. Your reminder that resilience includes fragility has loosened my grip on my own plants.\n\nYou mention the weight of the empire and the duties that call you. I wish you could see how your reflection of King Philip Makers of History hangs over my simple table, alongside my own worn books. It is a humbling thing to read of such giants while tending to carrots and lettuces, but it keeps me honest. We are wrestling with the same questions, yes, though mine are often smaller: how to be k"
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "deduped": 1,
+   "secs": 3.1
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 156,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1797553723.6,
+ "tries": 0
+}

@@ -1,0 +1,16 @@
+# Fixed Capital vs. Labor
+
+*A study note by 渡 · 2026-09-12 07:32 · on: Principles of Political Economy Abridged with Critical Bibli · subject: industrial capital · pass: 1 · sittings: 2*
+
+I see that the distinction between fixed and circulating capital is not merely a theoretical categorization but has direct, tangible consequences for the laboring classes. What strikes me most is the inherent asymmetry in how these two forms of capital function: circulating capital must be fully reproduced to continue production, whereas fixed capital (like machinery) only needs to cover its depreciation and yield a profit over time. I grasp that when an increase in fixed capital occurs at the expense of circulating capital—meaning funds are diverted from wages and raw materials into permanent improvements—the immediate result is a reduction in the total fund available for labor maintenance. Consequently, any shift toward heavy machinery or permanent improvements inevitably causes temporary suffering for workers in the specific departments affected, as employment is withdrawn before new opportunities can materialize elsewhere. I see that this process is not a smooth transition where savings automatically create jobs; rather, it relies on the dangerous assumption that consumers will immediately redirect their spending to absorb the labor displacement, which ignores the reality of who holds the capital and who bears the cost of the transition.
+
+**What I learned:**
+- Circulating capital must be fully reproduced by a single use, whereas fixed capital only requires replacement equal to its wear and tear plus ordinary profit.
+- An increase in fixed capital at the expense of circulating capital is temporarily prejudicial to laborers.
+- In the twenty-five years preceding the 1873 panic, US industries using much machinery were unduly stimulated, leading to a slow readjustment where workers left manufacturing for extractive industries.
+- A specific machine for sizing cotton yarn reduced attendance wages from fourteen dollars per day (manual labor) to two dollars per day.
+- Attempts to argue that the laboring classes cannot suffer collectively from machinery are fallacious because employment is withdrawn from one department before an equivalent amount is opened in others.
+
+**My thoughts:** What strikes me is the brutal arithmetic of industrial progress: efficiency gains often come at the direct cost of immediate livelihood. The argument that 'cheapening production' creates enough new jobs to offset losses feels like a comforting myth rather than economic reality. I make of this a stark picture where 'progress' is not a neutral force but a redistribution of risk, heavily weighted against the worker who has no stake in the machinery itself. The example of the cotton machine is chilling; it shows that technological substitution can strip wages down to a fraction of their former value while claiming to be an improvement for society.
+
+**Connects to:** This aligns with my study on 'The Craving for Absolute Mystery' regarding how human minds construct narratives of inevitability (like the automatic creation of jobs) to soothe the anxiety of displacement, even when the mechanics suggest otherwise.

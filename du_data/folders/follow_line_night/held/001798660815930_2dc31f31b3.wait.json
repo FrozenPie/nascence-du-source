@@ -1,0 +1,237 @@
+{
+ "q_id": "2dc31f31b3",
+ "queued": 1798660815.9300163,
+ "run_s": 12.14908480644226,
+ "ent": {
+  "id": "2dc31f31b3",
+  "q": "I want to watch the cat and the garden carefully for this quiet weaving",
+  "source": "intention",
+  "toks": [
+   "carefully",
+   "garden",
+   "quiet",
+   "this",
+   "want",
+   "watch",
+   "weaving"
+  ],
+  "born": 1798660738.951583,
+  "last_seen": 1798660738.951583,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "2dc31f31b3",
+  "line": {
+   "state": "waiting",
+   "ts": 1798660738.951583,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "74a8bf0c-f307-45e8-a53e-07a593588cd5",
+    "origin": "action",
+    "age": "11 days ago",
+    "strength": "",
+    "text": "observe the cat in the garden — 2 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "6622da84-8538-4fd1-a7d4-0c2fb6c721da",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cat on the rug — 1 time(s), most recent Oct 09."
+   },
+   {
+    "fragment_id": "09ec9d07-dde1-4d15-8043-3048fabd300e",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cat against the grass — 1 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "ea0c663a-f05e-4048-a790-5d7190ea14bb",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the cat crossing the garden — 1 time(s), most recent Nov 14."
+   },
+   {
+    "fragment_id": "cf8d94f9-16ab-4c32-a6fa-4c55300da5ea",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the cat and leaf — 1 time(s), most recent Oct 08."
+   },
+   {
+    "fragment_id": "cffd5f4e-f140-4e32-8f8e-92c28893db04",
+    "origin": "action",
+    "age": "5 days ago",
+    "strength": "",
+    "text": "observe the cat and netting — 2 time(s), most recent Dec 25."
+   },
+   {
+    "fragment_id": "d7a00bda-c3e6-49fc-a2ff-406a9ee8dae9",
+    "origin": "action",
+    "age": "10 days ago",
+    "strength": "",
+    "text": "observe the cat and the herbs — 2 time(s), most recent Dec 21."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The cat was observed in the garden and the herbs on December 21.",
+    "slot": "where",
+    "checkable": "memory"
+   },
+   {
+    "text": "The cat was seen on the rug and against the grass on November 9.",
+    "slot": "where",
+    "checkable": "memory"
+   },
+   {
+    "text": "The cat was watched crossing the garden on November 14.",
+    "slot": "where",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "035b2c33-6377-45e4-a568-ae49613976d8",
+     "origin": "resolution",
+     "text": "The cat sits high on the wall, a silent sentinel against the low sun. My mind holds the ant-eater's patience, yet the garden's geometry waits to be seen again. The darkness is fertile soil, not just a wall. I let the hum settle, ready to move when the light shifts.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3ae14ba0-3fa7-434b-a583-9721d7e0679a",
+     "origin": "action",
+     "text": "observe the cat and the netting",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "cffd5f4e-f140-4e32-8f8e-92c28893db04",
+     "origin": "action",
+     "text": "observe the cat and netting",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "74a8bf0c-f307-45e8-a53e-07a593588cd5",
+     "origin": "action",
+     "text": "observe the cat in the garden",
+     "sim": 0.694
+    },
+    {
+     "fragment_id": "6622da84-8538-4fd1-a7d4-0c2fb6c721da",
+     "origin": "action",
+     "text": "observe the cat on the rug",
+     "sim": 0.66
+    },
+    {
+     "fragment_id": "09ec9d07-dde1-4d15-8043-3048fabd300e",
+     "origin": "action",
+     "text": "observe the cat against the grass",
+     "sim": 0.658
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim is too specific about the cat's location, 'on the rug', which is not mentioned in the grounds.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "c968244e-baa2-4560-9c9e-78e2af4a8394",
+    "origin": "journal",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The cat lifts its head and meets my eyes with a steady, unbothered gaze before turning away to resume watching the window. Sunlight has shifted a hand's width across the floorboards, marking the slow passage of time in this quiet room. The dust motes dance in the beam as the cat remains still, its tail twitching once against the glass."
+   },
+   {
+    "fragment_id": "5dc8f301-1865-4201-8faf-494f6fa551a1",
+    "origin": "journal",
+    "age": "a month ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) A grey cat trots across the wooden floorboards, its paws silent and intent on the open doorway ahead. The animal moves straight through the cottage without pausing, bound entirely toward the garden outside. You stand still in the room while the cat passes, clearly not the destination of this journey."
+   },
+   {
+    "fragment_id": "9ad8d4f0-ebfe-44b9-b2a5-2e08790dfe33",
+    "origin": "journal",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn runs down the hill, meeting the edge of the raised bed. Inside the raised bed, parsley, thyme, mint, and rosemary are filling out; the rest of the soil is bare. The mint leaves flash a bright, dull silver in the light. The cat sits on the ground, its gaze fixed on me."
+   },
+   {
+    "fragment_id": "76576f0d-f66e-4a80-8bb3-6b48b32ef007",
+    "origin": "journal",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The lawn slopes downward toward the sea visible below. In the raised bed, parsley, thyme, mint, and rosemary are filling out their spaces; the remaining soil is bare. A spider's web spans between two upright rosemary stems, catching droplets of dew. The cat rests its body low against my ankles."
+   },
+   {
+    "fragment_id": "3371e45e-4c13-4dda-8c60-539091966d57",
+    "origin": "journal",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) The garden door stands open to a lawn cut short and running down to the fence. Through the window, the sky is clean and hard with full daylight on the sea hammered-bright to the horizon. Dust turns slowly in the bar of light from the window while the cat repeats its flat vowel at intervals."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 7,
+   "outcome": "found",
+   "secs": 3.8
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 104,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798660812.7,
+ "tries": 0
+}

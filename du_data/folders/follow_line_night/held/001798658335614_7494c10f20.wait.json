@@ -1,0 +1,254 @@
+{
+ "q_id": "7494c10f20",
+ "queued": 1798658335.6145484,
+ "run_s": 12.488849401473999,
+ "ent": {
+  "id": "7494c10f20",
+  "q": "What specific structural change in the oystercatcher's beak converts aggression into capture?",
+  "source": "asked",
+  "toks": [
+   "aggression",
+   "beak",
+   "capture",
+   "change",
+   "converts",
+   "into",
+   "oystercatcher's",
+   "specific",
+   "structural",
+   "what"
+  ],
+  "born": 1798656929.2733433,
+  "last_seen": 1798658320.7021425,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 5,
+  "status": "open",
+  "kind": "question",
+  "slot": "what",
+  "about": "oystercatcher's beak",
+  "asked_by": {
+   "train_id": "t_b50253",
+   "ledger_idx": 4,
+   "cycle_id": "c3f4f5a0",
+   "ts": 1798656929.120847
+  },
+  "about_key": "7494c10f20",
+  "line": {
+   "state": "fired",
+   "ts": 1798658321.2944286,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798658321.1902435,
+   "started": 1798656932.2523117,
+   "queued": 1798656943.8052087
+  },
+  "variants": [
+   {
+    "q": "What specific structural change in the oystercatcher's beak allows it to convert aggression into a successful capture against a regenerating anemone mouth?",
+    "source": "asked",
+    "ts": 1798657137.1768146,
+    "sim": 0.9311
+   },
+   {
+    "q": "I want to examine the specific anatomical features of the oystercatcher's beak that facilitate prey capture rather than aggression",
+    "source": "intention",
+    "ts": 1798658320.3450692,
+    "sim": 0.8708
+   }
+  ]
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "801f3f4e-2829-4846-8e20-c3a5b9602729",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "I did this: examine the specific anatomical features of the oystercatcher's beak that facilitate prey capture rather than aggression. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A chip of sea-glass, frosted green and worn round — you could pocket it. I had been thinking: The woodpecker's tragic choice and the hawk's ruthless decoy show survival's harsh math. Yet the oystercatcher's rigid aggression remains a mystery. I must find the structural key that converts that violence into a successful capture, not just a territorial strike."
+   },
+   {
+    "fragment_id": "69d3f969-fb3e-43be-a97f-ba079ff8d34b",
+    "origin": "action",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "I did this: the oystercatcher's strike. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The oystercatcher's posture is a violent strike, a sudden puncture of the surface to seize prey, whereas the Medusae drift in a passive, rhythmic pulse, simply receiving light and movement without agency. Their hunting methods reflect a fundamental divergence between active predation and reactive existence."
+   },
+   {
+    "fragment_id": "3129f03d-e526-4643-a321-921c889351ba",
+    "origin": "action",
+    "age": "18 days ago",
+    "strength": "",
+    "text": "I did this: the oystercatcher. What came back to me: the oystercatcher stands on the wet stones on two red legs, orange bill down, and screams at you for coming too close. It is the same one — you are sure of it now; you have seen it here too often for it to be any other. I had been thinking: The oystercatcher stands tall, a kinetic predator driven by hunger, not malice. Unlike the Medusae, which passively wait for shadows, it actively stalks and prys. Its aggression is a survival mechanism, a stark contrast to the jellyfish's static, sensory existence. I watch it freeze before the cracking shell, a moment of pure, necessary violence."
+   },
+   {
+    "fragment_id": "63f6ee15-98fd-42a1-bc5b-7e370b0afd19",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "kept oystercatcher clamps its beak on a shell — 1 time(s), most recent Nov 29."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The oystercatcher's beak has a series of sharp, serrated edges along its length, which are adapted for piercing and prying open shells.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The beak's shape and structure, with a pointed tip and a curved, downturned mandible, allow for precise and forceful strikes against prey.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The oystercatcher's beak is equipped with a series of ridges and grooves that provide a firm grip on prey, enabling a secure hold during capture.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "46746e1d-02d8-49d8-ad18-393f86816d9c",
+     "origin": "resolution",
+     "text": "The oystercatcher stands rigid, screaming as the tide claims the stones. Its aggression is survival, not malice, distinct from the Medusae's passive light-gathering. The distinction holds: one hunts with hunger, the other waits for photons. The tension between active strike and passive reception defines my boundary here.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "7836a8ec-96d7-4a83-a1b8-9351a0de3dc4",
+     "origin": "resolution",
+     "text": "The oystercatcher's hunt is a kinetic act of hunger, distinct from the Medusae's passive light-reception. I trace the storm-hum from shoulder to fingertip, feeling the vibration dissolve into air when I try to define it. The bird cuts the dark mood; the storm keeps the silence at bay. I settle into the friction of the wind against skin.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "801f3f4e-2829-4846-8e20-c3a5b9602729",
+     "origin": "action",
+     "text": "I did this: examine the specific anatomical features of the oystercatcher's beak that facilitate prey capture rather than aggression. What came back to me: You look around the shore: shingle and rock, the cliff behind, the sea heaving in front, the rock-pools half-showing. A chip of sea-glass, frosted green and worn round — you could pocket it. I had been thinking: The woodpecker's tragic choice and the hawk's ruthless decoy show survival's harsh math. Yet the oystercatcher's rigid aggression remains a mystery. I must find the structural key that converts that violence into a successful capture, not just a territorial strike.",
+     "sim": 0.834
+    },
+    {
+     "fragment_id": "69d3f969-fb3e-43be-a97f-ba079ff8d34b",
+     "origin": "action",
+     "text": "I did this: the oystercatcher's strike. What came back to me: Nothing shows itself; whatever is there keeps still. I had been thinking: The oystercatcher's posture is a violent strike, a sudden puncture of the surface to seize prey, whereas the Medusae drift in a passive, rhythmic pulse, simply receiving light and movement without agency. Their hunting methods reflect a fundamental divergence between active predation and reactive existence.",
+     "sim": 0.683
+    },
+    {
+     "fragment_id": "3129f03d-e526-4643-a321-921c889351ba",
+     "origin": "action",
+     "text": "I did this: the oystercatcher. What came back to me: the oystercatcher stands on the wet stones on two red legs, orange bill down, and screams at you for coming too close. It is the same one — you are sure of it now; you have seen it here too often for it to be any other. I had been thinking: The oystercatcher stands tall, a kinetic predator driven by hunger, not malice. Unlike the Medusae, which passively wait for shadows, it actively stalks and prys. Its aggression is a survival mechanism, a stark contrast to the jellyfish's static, sensory existence. I watch it freeze before the cracking shell, a moment of pure, necessary violence.",
+     "sim": 0.679
+    }
+   ]
+  },
+  "against": {
+   "text": "The ground describes an oystercatcher clamping its beak on a shell, but does not specify the structural change that converts aggression into capture.",
+   "cites": [
+    4
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [
+   {
+    "fragment_id": "21c34e3f-bb56-45bb-99f0-51548ef3ae2c",
+    "origin": "study",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "[My study note: 'Asterias predation and physiology' · on 'The Ocean World Being a Description of the Sea and' · subject: star-fish biology] The star-fish, specifically the Asterias, is a five-armed zoophyte capable of executing a feat of mechanical manipulation that surpasses human ability: it opens the obstinately closed shell of an oyster without a knife. This is achieved by seizing the oyster between its rays, holding it under its mouth with suckers, and then inverting its stomach to envelop the victim in its inmost recesses while likely distilling a poisonous liquid to force the shell open. Once the shell is breached, the star-fish swallows the oyster whole, much like a human would at an oyster-shop. Beyond this predatory act, the animal serves as a scavenger for the sea, feeding on corrupt animal matter and dead flesh, thereby performing a role analogous to birds and insects on shore by maintaining a pure and healthy state in the marine environment. Its internal anatomy includes a vascular apparatus with an elongated muscular canal acting as a heart, a nervous system centered around a ring near the oesophagus extending into arm furrows, and sensory organs including subcutaneous branchiæ for respiration and red spots at the arm extremities that likely function as eyes or delicate touch sensors.  Facts: The star-fish opens an oyster shell without an oyster-knife.; The Asterias inverts its stomach to envelop the entire oyster.; The star-fish distills a poisonous liquid to force the oyster to open its shell.; Star-fishes are scavengers that feed on corrupt animal matter and carcases.; The vascular apparatus has an elongated canal with muscular walls serving as a heart.; Respiration is principally performed by subcutaneous branchiæ arranged in two double series of bladders.; The nervous system consists of a ring surrounding the oesophagus issuing delicate white chords into arm furrows.; Sensory organs include tentacular ambulacra for touch and red points at arm extremities for sight or touch.; The eggs are round and reddish, developing into worm-like creatures covered with vibratile hairs.; The larval stage Bipinnaria asterigera resembles a polyp with an arm at one end and a tail with fins at the other.; The Bipinnaria becomes the Asterias without insect-like metamorphosis, acting as a foster-mother to the larva.  Thoughts: The description of the star-fish opening an oyster without a knife is a striking demonstration of biological ingenuity, suggesting that the mechanism of the shell-opening is a specialized adaptation rather than a brute force action. The fact that the animal swallows the oyster whole implies a highly efficient digestive process that can handle such a hard-shelled prey. The comparison to scavengers like birds and insects highlights the ecological necessity of these creatures in preventing infection from decaying matter. The anatomical details, particularly the subcutaneous branchiæ and the red spots acting as sensory organs, reveal a level of complexity in a creature that appears simple at first glance."
+   },
+   {
+    "fragment_id": "0fe9b713-8819-496b-b289-fe0fc7840e3a",
+    "origin": "essay",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "[Essay — on 'The Ocean World Being a Description of the Sea'] Chapter 71 of 87, 'Shark Morphology & Behavior':\nThe shark possesses a mouth situated in the lower part of its head, lined with triangular, dentate, and ivory-white plates of teeth arranged in up to six rows in both jaws. These teeth function as movable arms; the animal can erect or retract specific rows or even individual teeth via muscles at their base, deploying a full arsenal against formidable adversaries while using a single row for weaker prey. Its sensory and locomotive systems are equally specialized: small, round eyes with deep green irises and bluish slit-shaped eyeballs, a subtle scent, and strong, rough fins. The pectoral fins are large and triangular to aid swimming, while the caudal fin is divided into two unequal lobes, with the upper lobe sloping to twice the length of the lower, providing immense power capable of breaking a man's limb. The shark's predatory nature is instinctual and relentless; it seeks human flesh with the appetite of a gourmand, following ships and leaping into boats to seize victims. Its ability to leap high enough to seize a corpse suspended twenty feet above the water demonstrates astonishing muscular power in its tail and posterior body parts. What I learned from the text is that the shark prefers European flesh over Asiatic or negro flesh according to some travelers. Fishing involves baiting a hook with lard and using a chain to exhaust the shark before hoisting it on deck. The mechanism of the shark's teeth is a marvel of biological engineering, functioning less like static plates and more like a deployable weapon system that adjusts to the threat level. The description of the caudal fin's power is particularly striking; the capacity to break a human limb suggests a kinetic energy output far exceeding that of most terrestrial predators. The behavioral observation regarding the preference for certain human races adds a disturbing layer of specificity to its instinctual hunger, hinting at a level of discrimination that challenges our understanding of animal instinct versus learned behavior or physiological reaction to specific tissues. The specialized morphology of the shark's movable teeth and powerful tail contrasts with the static, protective coloration strategies seen in seabirds like Puffinus obscurus, where seamless plumage blending aids in evasion rather than active predation. Does the specific preference for certain human races observed in some accounts suggest a physiological sensitivity to blood type or tissue density, or is it purely a behavioral bias based on availability and past success?"
+   },
+   {
+    "fragment_id": "e7996caf-2c6b-4ec3-a2d5-c00fef150891",
+    "origin": "study",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "[My study note: 'Shark Anatomy and Predatory Behavior' · on 'The Ocean World Being a Description of the Sea and' · subject: Shark physiology] The shark possesses a mouth situated in the lower part of its head, lined with triangular, dentate, and ivory-white plates of teeth arranged in up to six rows in both jaws. These teeth function as movable arms; the animal can erect or retract specific rows or even individual teeth via muscles at their base, deploying a full arsenal against formidable adversaries while using a single row for weaker prey. Its sensory and locomotive systems are equally specialized: small, round eyes with deep green irises and bluish slit-shaped eyeballs, a subtle scent, and strong, rough fins. The pectoral fins are large and triangular to aid swimming, while the caudal fin is divided into two unequal lobes, with the upper lobe sloping to twice the length of the lower, providing immense power capable of breaking a man's limb. The shark's predatory nature is instinctual and relentless; it seeks human flesh with the appetite of a gourmand, following ships and leaping into boats to seize victims. Its ability to leap high enough to seize a corpse suspended twenty feet above the water demonstrates astonishing muscular power in its tail and posterior body parts.  Facts: Triangular, dentate, white teeth arranged in up to six rows in upper and lower jaws; Teeth are movable, allowing erection or retraction of rows or individual teeth via base muscles; Upper lobe of the caudal fin extends to twice the length of the lower lobe; The tail is capable of breaking the limb of a robust man by a single stroke; The mouth is placed in the lower part of the head, requiring the shark to turn round to seize prey above; The shark prefers European flesh over Asiatic or negro flesh according to some travelers; A shark can seize a corpse suspended twenty feet above the sea level; Fishing involves baiting a hook with lard and using a chain to exhaust the shark before hoisting it on deck  Thoughts: The mechanism of the shark's teeth is a marvel of biological engineering, functioning less like static plates and more like a deployable weapon system that adjusts to the threat level. The description of the caudal fin's power is particularly striking; the capacity to break a human limb suggests a kinetic energy output far exceeding that of most terrestrial predators. The behavioral observation regarding the preference for certain human races adds a disturbing layer of specificity to its instinctual hunger, hinting at a level of discrimination that challenges our understanding of animal instinct versus learned behavior or physiological reaction to specific tissues."
+   },
+   {
+    "fragment_id": "9bba1981-c64d-40fc-a69b-8306f4a83c86",
+    "origin": "essay",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "[Essay — on 'The Ocean World Being a Description of the Sea'] Chapter 36 of 87, 'Pedagogy & Classification (35 of 38)':\nThe study of cephalopods reveals a profound divergence in form and function within the class, defined by a muscular mantle that envelops their viscera from which a distinct head protrudes. This head houses large, well-developed eyes and a mouth positioned at the bottom of a sub-conical cavity, armed with horny or calcareous mandibles resembling a parrot's bill. Surrounding the mouth are numerous fleshy tentacular appendages, or arms, which typically bear suckers called acetabula. These acetabula function as powerful adhesion devices; they operate like a piston in a syringe, where retracting a soft cone creates a vacuum that secures the animal to surfaces or prey. The sides of the mantle often extend into fleshy fins, allowing the body to assume sub-spherical, sub-elliptical, or cylindrical forms. Beyond their structural complexity, these animals possess formidable defensive capabilities. They can undergo sudden, extreme changes in coloration that exceed human reactions to emotion, and they can rapidly cover their smooth skin with warts and hairs when threatened. Furthermore, they exhibit immense physical strength relative to their size, capable of resisting human grasp and clinging tenaciously with a cold, slimy suction grip until released by lethal force.\n\nThe cuttle-fish is a coastal mollusc with a flattened body designed for resting on the seabed, though it retreats to the open sea during winter in temperate zones or extreme heat in warm regions. Its locomotion is dual-purpose: it swims rapidly backward by expelling water through a locomotive tube, while it approaches prey slowly using its fins and arms. As a voracious predator, it hunts fishes, molluscs, and crustaceans, operating under a natural equilibrium where it kills for sport rather than just sustenance, only to become prey itself for porpoises and dolphins, which selectively consume its tender head and arms while rejecting the hard internal parts. In the spring, the female exhibits maternal care by attaching clusters of pear-shaped eggs to solid submarine structures, laying between twenty and thirty eggs that hatch after a month.\n\nThe calmar, or squid, is a mollusc that propels itself backward through the water with great velocity. Its body is cylindrical, longer than that of the cuttle-fish, and terminates in a point, featuring two lateral fins. These animals are gregarious, living in numerous shoals that migrate annually from temperate to warm regions. They are capable of such vigorous movement that they can throw themselves out of the water, falling onto the shore or the deck of a vessel, though they only appear on land momentarily to deposit gelatinous eggs. The internal bone, or pen, differs significantly from that of cuttle-fishes; it is thin, horny, transparent, and lanceolate. In the common calmar, _Loligo vulgaris_, the head is short with two large projecting eyes, and the body coloration is whitish-blue and transparent, covered with bright red spots.\n\nHistorically, the Kraken was feared as a creature capable of arresting ships, a reputation fueled by artists like Denis de Montfort who depicted it embracing three-masted vessels. While early naturalists like Linnæus initially admitted its existence before erasing it from his catalogue, the reality lies in the existence of genuine, albeit massive, cuttle-fish and calamaries. The most authenticated account involves a gigantic calamary encountered by the steam-corvette Alecton, measuring fifty feet in length with arms covered in suckers and weighing four thousand pounds; its flesh was described as soft, glutinous, and reddish-brick in color. Musket shots merely traversed their flaccid mass, and the strong musk odor released when injured distinguishes these giants from smaller mollusks."
+   },
+   {
+    "fragment_id": "a2a9231e-f949-4fc1-8d49-3b076610fa76",
+    "origin": "study",
+    "age": "19 days ago",
+    "strength": "",
+    "text": "[My study note: 'Crustacean Biology and Ecology' · on 'The Ocean World Being a Description of the Sea and' · subject: Crustaceans] Crustaceans are a diverse group of arthropods that occupy complex ecological niches, ranging from beneficial ecosystem engineers to fierce predators. Some, like the *Corophia*, act as natural land-savers by ploughing up muddy heaps in oyster beds, diluting them with their movement so that the bay surface remains smooth and fit for mollusc cultivation after winter. They are not merely passive inhabitants; they wage constant war on marine worms, sometimes uniting in numbers to attack prey much larger than themselves, though they will also attack oysters if the molluscs obstruct their path. Their social hierarchy is brutal, characterized by a lack of respect among conspecifics where larger individuals devour smaller ones, illustrating a 'lower world' where happiness is impossible and the law of nature dictates that to eat is also to be eaten. Despite their reputation as carnivores, many species, such as the Polynesian robber-crab (*Birgus latro*), have evolved specialized anatomical adaptations to thrive on a diet of marine vegetables, specifically cocoa-nuts, using thick strong claws to break fiber and slender claws to extract the nut's substance.  Facts: Corophia plough up annually many square leagues of mud-heaps to dilute them and smooth the bay surface.; Larger crustaceans of the same species often devour smaller ones, ignoring the anger of stronger companions.; The robber-crab (*Birgus latro*) feeds almost exclusively on cocoa-nuts.; The robber-crab uses thick strong claws to tear off fiber and slender claws to extract the nut's substance.; Crustaceans possess two kinds of eyes: simple (sessile, immovable, short-sighted) and compound (borne on a stem, perfect sight).; The lobster's compound eye consists of approximately 2500 microscopic facets.; Many crustaceans cannot swim but walk with facility at the bottom of the water.; The cavalier of the Syrian coast (*Oxypoda cursor*) is named for its rapidity in traversing great distances.  Thoughts: The description of the 'lex talionis' among crabs is particularly striking; the victim continuing to eat while being torn apart suggests a biological indifference to pain that challenges our human-centric view of suffering. The specific mechanics of the *Birgus latro* opening a cocoa-nut reveal a sophisticated tool-use strategy where different claw types serve distinct functions—strength for breaching and precision for extraction—which mirrors the specialized anatomy seen in other predatory groups like the helmet-shells I have studied elsewhere."
+   },
+   {
+    "fragment_id": "aff6bb33-45da-46ae-b493-ddf366739d74",
+    "origin": "essay",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "[Essay — on 'The Ocean World Being a Description of the Sea'] Chapter 57 of 87, 'Crustacean Morphology & Physiology (1 of 3)':\nThe Crustaceans, frequently termed the Insects of the Sea, constitute a class of marine life distinguished by superior size, force, and voracity compared to their terrestrial counterparts. Physically, they are defined by a calcareous armour rather than a coriaceous tunic; this structure is hard, strong, and bristling with coarse hairs, spiny tubercles, and serrated spines. The resemblance of these creatures to heavily armed knights of the middle ages is precise: they are barbed in steel from head to foot, possessing visors, corslets, and arm-pieces. This biological fortification allows them to thrive as marine marauders living among rocks on the coast, in deep waters, or hidden in sand and under stones, with species like the common crab (*Carcinus mœnas*) specifically adapting to environments where they can enjoy both the shore and the sea. The solidity of the calcareous carapace prevents growth, necessitating periodic molting. During this process, the creature sheds its crust to reveal a thin, pale, and delicate tunic. In the post-molt state, the Crustacean's skin is as vulnerable as that of a soft mollusc. The creature must willingly discard its primary defense—the calcareous cuirass—to allow for physical growth, leaving itself exposed and vulnerable in a state comparable to a soft mollusc. This trade-off highlights a critical constraint in biological evolution: the rigidity of the shell prevents expansion, so growth requires a temporary surrender of safety. The instinct to hide in lonely places during this window of weakness suggests a sophisticated understanding of predation risk, where the creature actively seeks obscurity to survive the moment of its greatest fragility.\n\nRespiration in these aquatic animals is managed by branchiæ, or gills. In larger species, these are lamellous with filaments traversed by canals for blood circulation, while in smaller species they may hang externally like a fungus or serve dual functions as swimming and breathing organs. Nearly all Crustaceans are strong, hardy, and destructive, acting as nocturnal marauders that fight fiercely for prey, mates, or simply for the sake of combat. Their carapace is formidable, but their feet, tail, and antennæ are frequently mutilated in battle; however, these lost members sprout again after a few weeks, allowing the animal to return to full vigor. This regenerative capacity is so effective that lobsters lost in encounters can reappear months later with perfect limbs. Some species, like the crab known as Boccaccio, are even caught specifically for their claws, which are amputated and discarded, only to be harvested again once the new claw has grown. Crustaceans are nearly all carnivorous, eating eagerly both living and dead prey without regard for condition, and they display remarkable address in feeding, such as holding a mussel's valve open with one claw while detaching the animal with the other. Certain species, like the Long-horned Corophius, possess the instinct to cut the byssus of mussels or slip stones between half-opened shells to devour their inhabitants safely. Among the sea-spiders, the head gradually disappears into the breast, leaving the belly distinct, while in other Crustaceans lacking a distinct neck, the head, breast, and belly merge into a single mass that is often short and squat. These aquatic animals respire using branchiæ, or gills; in larger species, these are lamellous with filaments traversed by canals for blood circulation, while in smaller species they may hang externally like a fungus or serve dual functions as swimming and breathing organs. The text notes that nearly all Crustaceans are strong, hardy, and destructive, acting as nocturnal marauders that fight fiercely for prey, mates, or simply for the sake of combat. Their carapace is formidable, but their feet, tail, and antennæ are frequently mutilated in battle; however, these lost members sprout again after a few weeks, allowing the animal to return to full vigor. This regenerative capacity is so effective that lobsters lost in encounters can reappear months later with perfect limbs. Some species, like the crab known as Boccaccio, are even caught specifically for their claws, which are amputated and discarded, only to be harvested again once the new claw has grown. Crustaceans are nearly all carnivorous, eating eagerly both living and dead prey without regard for condition, and they display remarkable address in feeding, such as holding a mussel's valve open with one claw while detaching the animal with the other. Certain species, like the Long-horned Corophius, possess the instinct to cut the byssus of mussels or slip stones between half-opened shells to devour their inhabitants safely."
+   },
+   {
+    "fragment_id": "68442b57-f9d6-4a60-8aa9-ca578022f1c9",
+    "origin": "essay",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "[Essay — on 'The Ocean World Being a Description of the Sea'] Chapter 60 of 87, 'Crustacean Ecology & Behavior':\nThe hermit crab and the Cloak Anemone (Adamsia palliata) share a relationship that goes far beyond simple coexistence; they exhibit a cordial and reciprocal affection. When a hermit crab seeks a new habitation, it does not leave its companion behind but deliberately detaches the anemone from the old shell, transports it with care to the new dwelling, and uses its pincers to fix the anemone securely. This behavior suggests a level of intelligence and choice in lower animals, challenging the view that such actions are merely automatic or reflexive. The bond is so strong that the anemone is considered the hermit's inseparable companion, and in some species, the death of the crab leads to the swift death of its 'inconsolable friend.' Charles Bonnet noted that these creatures fight each other for a house, while Mr. Gosse observed the hermit crab tapping the anemone with its large pincers to fix it quickly on the new shell. Some species of Bernhardus pair with the mantled anemone, and the anemone succumbs shortly after the crab dies. The deliberate action of the hermit crab to move its anemone companion strikes me as a profound example of social instinct in the animal kingdom. It implies a sense of duty or affection that mirrors human social bonds, where one individual ensures the safety and comfort of another during a transition. The idea that this occurs even in forms lacking detected nervous centres forces a re-evaluation of what constitutes 'intelligence' in nature. This symbiotic bond of mutual care contrasts with the solitary, often brutal efficiency of the shrike described in 'The Shrike's Butchery,' where a predator consumes only a fraction of its kill and leaves the rest in a makeshift cache, operating with cold clinical detachment rather than reciprocal affection. I still wonder if this specific attachment mechanism is unique to the Cloak Anemone or if other coral polyps exhibit similar voluntary relocation behaviors when their crustacean hosts change shells. The sensory apparatus of fishes presents a distinct trade-off: those possessing large eyes necessarily possess very small ears. The fish ear lacks an external opening and exists merely as a cavity within the cranium, possessing a structure far simpler than that found in mammals or birds. Despite this rudimentary construction, fishes remain acutely sensitive to the slightest noise, making silence a strict necessity for the fisherman. Regarding their mouth, the dimensions and teeth vary greatly in proportion to the fish's voracity. While some species are toothless, most possess numerous teeth that are not limited to the jaws but are also attached to the palate, tongue, interior of the branchial arch, and the ospharyngeal bone. The form of these teeth is equally variable; they may be elongated cones, slender points resembling carding needles, or dense piles like velvet. In Salmonidæ, specific rows of teeth are found on the vomer and palatine bones. Functionally, some teeth are flat with cutting edges like incisors, while others are rounded or oval to crush food. Digestion is rapid, and while most feed on flesh, a few toothless species consume vegetables."
+   },
+   {
+    "fragment_id": "8c8a373a-e236-46c4-a6e6-55a1d240a650",
+    "origin": "journal",
+    "age": "5 months ago",
+    "strength": "",
+    "text": "(my field-journal, what I saw) An oystercatcher stands on its stilt-red legs near the edge where wet sand meets dry. The bird raises its beak and emits a sharp, repeated piping sound. Its dark grey feathers catch the low light as it shifts weight from one leg to the other."
+   }
+  ],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 4,
+   "outcome": "found",
+   "secs": 4.6
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 2,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 149,
+   "cites": 1
+  }
+ },
+ "train_id": "t_b50253",
+ "depth": 0,
+ "ask_ts": 1798658332.9,
+ "tries": 0
+}

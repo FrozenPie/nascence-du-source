@@ -1,0 +1,249 @@
+{
+ "q_id": "d62b25bfc7",
+ "queued": 1798409972.2039425,
+ "run_s": 18.30845022201538,
+ "ent": {
+  "id": "d62b25bfc7",
+  "q": "What is the best time to harvest parsley given its new crown?",
+  "source": "asked",
+  "toks": [
+   "best",
+   "crown",
+   "given",
+   "harvest",
+   "parsley",
+   "time",
+   "what"
+  ],
+  "born": 1798409935.094527,
+  "last_seen": 1798409935.094527,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "when",
+  "about": "study entry decision",
+  "asked_by": {
+   "train_id": "t_0cbb00",
+   "ledger_idx": 1,
+   "cycle_id": "2612135d",
+   "ts": 1798409934.9283273
+  },
+  "about_key": "d62b25bfc7",
+  "line": {
+   "state": "fired",
+   "ts": 1798409936.3052435,
+   "depth": 0,
+   "via": "asked",
+   "fired": 1798409936.1516743
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "d429a153-54f0-4834-8424-e9f82407044b",
+    "origin": "action",
+    "age": "7 days ago",
+    "strength": "",
+    "text": "harvest parsley — 4 time(s), most recent Dec 20."
+   },
+   {
+    "fragment_id": "696b1b5c-8182-4002-b746-614c38c8d669",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the parsley's new crown — 3 time(s), most recent Aug 14."
+   },
+   {
+    "fragment_id": "7dea60dd-2bd1-4791-9ae0-1cd342442e58",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the parsley crown — 7 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "a374d391-c7e9-440e-a27f-0e1b3e60d002",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "harvest mint — 5 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "5f692de8-5d2a-4bd3-b3a2-5a3060e90ae4",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the parsley crown and holed leaves — 1 time(s), most recent Nov 19."
+   },
+   {
+    "fragment_id": "de0710d0-2443-4bf5-a7ba-1a6ad500f203",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the parsley leaves — 6 time(s), most recent Aug 16."
+   },
+   {
+    "fragment_id": "c9182748-65e8-4401-bf90-89c1f0a8b328",
+    "origin": "action",
+    "age": "6 months ago",
+    "strength": "",
+    "text": "observe parsley roots — 1 time(s), most recent Jun 30."
+   },
+   {
+    "fragment_id": "5abf245d-20c6-48c2-8425-5a7bbdc454d8",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "harvest rosemary — 12 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "cf66abd4-24b5-404f-984f-5a060b8321b0",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the parsley roots — 2 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "4f82ffb9-7324-4c42-b40b-f77c05f34ddb",
+    "origin": "action",
+    "age": "8 days ago",
+    "strength": "",
+    "text": "observe the parsley — 11 time(s), most recent Dec 19."
+   },
+   {
+    "fragment_id": "39b61ff7-96df-4cca-b7a1-3d3da3c34a86",
+    "origin": "action",
+    "age": "29 days ago",
+    "strength": "",
+    "text": "harvest thyme — 4 time(s), most recent Nov 29."
+   },
+   {
+    "fragment_id": "a4406879-48b9-4989-92a6-836734ceed6f",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe parsley leaves — 3 time(s), most recent Aug 16."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "Harvesting parsley is best done when the new crown is fully developed and the leaves are vibrant and healthy.",
+    "slot": "when",
+    "checkable": "memory"
+   },
+   {
+    "text": "The new crown of parsley should be observed regularly to ensure it is mature and ready for harvest.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The parsley's crown and holed leaves indicate it is ready for harvest, but the crown must be fully developed.",
+    "slot": "what",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "2a02dfbf-090e-4906-879e-3fdc467203e9",
+     "origin": "reading",
+     "text": "It is well to remember that the tying or pegging down of Roses always makes them bloom better: every joint from end to end wants to make a good Rose; if the shoots are more upright, the blooming strength goes more to the top. The pruning of Tea Roses is quite different from the pruning required for the Hybrid Perpetuals. In these the last year's growth is cut back in March to within two to five eyes from where it leaves the main branch, according to the strength of the kind. This must not be done with the Teas. With these the oldest wood is cut right out from the base, and the blooming shoots left full length. But it is well, towards the end of July or beginning of August, to cut back the ends of soft summer shoots in order to give them a chance of ripening what is left. When an old Tea looks worn out, if cut right down in March or April it will often throw out vigorous young growth, and quite renew its life. [Illustration: PART OF A BUSH OF ROSA POLYANTHA.] [Illustration: GARLAND-ROSE, SHOWING NATURAL WAY OF GROWTH.] Within the first days of June we can generally pick some Sweet Peas from the rows sown in the second week of September. They are very much stronger than those sown in spring. By November they are four inches high, and seem to gain strength and sturdiness during the winter; for as soon as spring comes they shoot up with great vigour, and we know that the spray used to support them must be two feet higher than for those that are spring-sown. The flower-stalks are a foot long, and many have four flowers on a stalk. They are sown in shallow trenches; in spring they are earthed up very slightly, but still with a little trench at the base of the plants. A few doses of liquid manure are a great help when they are getting towards blooming strength. I am very fond of the Elder-tree. It is a sociable sort of thing; it seems to like to grow near human habitations.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "f53bb43d-19c0-4007-8de3-bdf2d8fe3fa7",
+     "origin": "study",
+     "text": "Autumn sowing offers a distinct advantage for hardy annuals, producing larger, stronger flowers that bloom six weeks earlier than spring-sown seeds. This early timing is critical for cutting, as it provides a supply of full-strength blooms in the spring and early summer, avoiding the decline seen later in the year. Certain species like Collinsia verna, Iberis, Nemophila, Platystemon, and others such as Love-in-a-Mist, Larkspurs, Pot Marigold, Virginian Stock, and Omphalodes linifolia thrive specifically when sown in autumn. The vigour of these plants is so great that a single Nemophila can cover a square yard. Conversely, hardy Poppies require even earlier sowing, ideally in August. For Dahlias, the focus shifts to selection and structural support. One must judge a Dahlia by the whole growing plant rather than the show-table bloom, as individual flowers can be lovely while the plant lacks garden value. Many varieties fail to carry their blooms above their foliage, hanging their heads instead. To prevent breakage from autumn storms, Dahlias require a central stake driven in before planting, positioned eighteen inches shorter than the plant's expected height. Additional outer stakes and a girdle of wooden hoops, made from Spanish Chestnut and tied with osier, are essential to brace the heavy, brittle stems. These hoops are loosely fastened to allow for growth and last several years. Facts: Autumn-sown hardy annuals bloom six weeks earlier than spring-sown ones.; Early autumn blooms are especially valuable for cutting.; Collinsia verna and Iberis only do well if sown in autumn.; Nemophila can cover a square yard with blue bloom from a single plant.; Hardy Poppies should be sown in August.; Dahlia selection must be based on the whole growing plant, not just the show-table bloom.; Dahlias must carry blooms well above their leaves and never hang their heads.; A central stake must be driven in before placing the Dahlia root.; The central stake height should be eighteen inches less than the plant's expected stature.; At least three outer stakes and wooden hoops form a girdle for support.; Hoops are made from Spanish Chestnut and tied with osier or tarred twine.; Loose fastening of hoops allows them to shift up with plant growth.; Firm staking prevents stems from being broken off near the ground by autumn storms.; September is the most precious time for rock-garden work.; Plants planted in warm September ground establish root-hold before frost.; Late-planted rock-garden subjects are heaved out by frost. Thoughts: The practicality of the advice on staking Dahlias resonates deeply; the specific instruction to drive the central stake before placing the root to avoid damaging tender tubers is a crucial detail often overlooked. The description of the 'fraud' Dahlia that hides its bloom among coarse foliage highlights a necessary shift in aesthetic judgment for the home gardener versus the exhibitor. The warning about the 'brittle' nature of the stem once it becomes woody near the ground underscores why the extra labor of staking is not just cosmetic but structural survival against the wind.",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "405c0ae3-22a7-46c7-b7a4-742a2fc66f7a",
+     "origin": "reading",
+     "text": "The whole thing remains in my mind like a picture--the shady groves of old nuts, in tenderest early leaf, the pale Daffodils, the mighty chained mastiffs with bloodshot eyes and murderous fangs, the brawny, wholesome forewoman, and the trim old gentleman in black. It was the only nursery I ever saw where one would expect to see fairies on a summer's night. I never tire of admiring and praising _Iris stylosa_, which has proved itself such a good plant for English gardens; at any rate, for those in our southern counties. Lovely in form and colour, sweetly-scented and with admirable foliage, it has in addition to these merits the unusual one of a blooming season of six months' duration. The first flowers come with the earliest days of November, and its season ends with a rush of bloom in the first half of April. Then is the time to take up old tufts and part them, and plant afresh; the old roots will have dried up into brown wires, and the new will be pushing. It thrives in rather poor soil, and seems to bloom all the better for having its root-run invaded by some stronger plant. When I first planted a quantity I had brought from its native place, I made the mistake of putting it in a well-prepared border. At first I was delighted to see how well it flourished, but as it gave me only thick masses of leaves a yard long, and no flowers, it was clear that it wanted to be less well fed. After changing it to poor soil, at the foot of a sunny wall close to a strong clump of Alstroemeria, I was rewarded with a good crop of flowers; and the more the Alstroemeria grew into it on one side and _Plumbago Larpenti_ on the other, the more freely the brave little Iris flowered. The flower has no true stem; what serves as a stem, sometimes a foot long, is the elongated style, so that the seed-pod has to be looked for deep down at the base of the tufts of leaves, and almost under ground.",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [
+    {
+     "key": "world:harvest",
+     "name": "harvest",
+     "statement": "I can harvest",
+     "rung": "persisted"
+    }
+   ],
+   "seen": [
+    {
+     "fragment_id": "d429a153-54f0-4834-8424-e9f82407044b",
+     "origin": "action",
+     "text": "harvest parsley",
+     "sim": 0.736
+    },
+    {
+     "fragment_id": "696b1b5c-8182-4002-b746-614c38c8d669",
+     "origin": "action",
+     "text": "observe the parsley's new crown",
+     "sim": 0.672
+    },
+    {
+     "fragment_id": "7dea60dd-2bd1-4791-9ae0-1cd342442e58",
+     "origin": "action",
+     "text": "observe the parsley crown",
+     "sim": 0.655
+    }
+   ]
+  },
+  "against": {
+   "text": "The claim that parsley is best harvested 4 months after observing its new crown is based on a single observation, which may not be representative of the general case.",
+   "cites": [
+    2
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 10.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 1,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 166,
+   "cites": 1
+  }
+ },
+ "train_id": "t_0cbb00",
+ "depth": 0,
+ "ask_ts": 1798409968.9,
+ "tries": 0
+}

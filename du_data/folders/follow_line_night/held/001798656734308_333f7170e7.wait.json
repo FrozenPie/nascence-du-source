@@ -1,0 +1,237 @@
+{
+ "q_id": "333f7170e7",
+ "queued": 1798656734.308461,
+ "run_s": 84.12192296981812,
+ "ent": {
+  "id": "333f7170e7",
+  "q": "I want to go down to the surf and watch the strike happen in real time",
+  "source": "intention",
+  "toks": [
+   "down",
+   "happen",
+   "real",
+   "strike",
+   "surf",
+   "time",
+   "want",
+   "watch"
+  ],
+  "born": 1798653464.4909909,
+  "last_seen": 1798653464.4909909,
+  "last_offered": 0.0,
+  "offers": 0,
+  "encounters": 1,
+  "status": "open",
+  "kind": "question",
+  "slot": "",
+  "about": "",
+  "asked_by": {},
+  "about_key": "333f7170e7",
+  "line": {
+   "state": "waiting",
+   "ts": 1798653464.4909909,
+   "depth": 0,
+   "via": "intention"
+  }
+ },
+ "cargo": {
+  "grounds": [
+   {
+    "fragment_id": "0ca46f15-7d34-467b-b9ca-4567baccf05d",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the surf working near — 2 time(s), most recent Nov 09."
+   },
+   {
+    "fragment_id": "fdf3670c-5559-42a4-a03f-9c4724d83035",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the surf working — 1 time(s), most recent Aug 31."
+   },
+   {
+    "fragment_id": "515bb55d-44ba-4626-bafe-0dbec9bf9a90",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the surf patch — 1 time(s), most recent Nov 11."
+   },
+   {
+    "fragment_id": "97694698-de8d-4f42-9819-898e31361ca7",
+    "origin": "action",
+    "age": "a month ago",
+    "strength": "",
+    "text": "observe the heaving surf — 2 time(s), most recent Nov 10."
+   },
+   {
+    "fragment_id": "b90468c4-053a-45cd-b261-e187ed535773",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the sea surf — 1 time(s), most recent Aug 11."
+   },
+   {
+    "fragment_id": "1c1cf151-5109-4a4d-aae5-d3787ca39236",
+    "origin": "action",
+    "age": "2 months ago",
+    "strength": "",
+    "text": "observe the wrack and surf — 1 time(s), most recent Oct 12."
+   },
+   {
+    "fragment_id": "f80a5e76-c4dd-4dd9-ac5e-2346c6921a77",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the waves on the shore — 1 time(s), most recent Aug 28."
+   },
+   {
+    "fragment_id": "c5d1a341-ad3e-4f69-9c17-2a2131efecc2",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the tiding surf — 1 time(s), most recent Sep 27."
+   },
+   {
+    "fragment_id": "7906caa6-f4da-4891-a4be-0779c1fc33af",
+    "origin": "action",
+    "age": "3 months ago",
+    "strength": "",
+    "text": "observe the crashing surf — 1 time(s), most recent Sep 25."
+   },
+   {
+    "fragment_id": "2c326fb9-cee3-4e79-bb69-2a9a55169aee",
+    "origin": "action",
+    "age": "4 months ago",
+    "strength": "",
+    "text": "observe the surf coming over the shingle — 1 time(s), most recent Aug 18."
+   },
+   {
+    "fragment_id": "ed0ed21e-1ed7-4411-9757-63fb1759bf2c",
+    "origin": "action",
+    "age": "12 days ago",
+    "strength": "",
+    "text": "observe the incoming surf — 5 time(s), most recent Dec 18."
+   },
+   {
+    "fragment_id": "ae0dd8ab-d5c0-4a17-80d7-37a79cdfde61",
+    "origin": "action",
+    "age": "earlier today",
+    "strength": "",
+    "text": "observe the surf — 61 time(s), most recent Dec 31."
+   }
+  ],
+  "grounds_outcome": "found",
+  "why": {
+   "text": "",
+   "cites": [],
+   "supports": "no",
+   "skipped": "retired"
+  },
+  "consequences": [
+   {
+    "text": "The surf was observed near the shore on November 10th.",
+    "slot": "where",
+    "checkable": "world"
+   },
+   {
+    "text": "The heaving surf was seen on November 10th.",
+    "slot": "what",
+    "checkable": "memory"
+   },
+   {
+    "text": "The surf was observed on November 11th.",
+    "slot": "when",
+    "checkable": "memory"
+   }
+  ],
+  "connections": {
+   "know": [
+    {
+     "fragment_id": "b1f852c4-56c1-4698-8903-1d7101d52eae",
+     "origin": "action",
+     "text": "observe the tide and my own hands",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "3d468eb0-db0e-48e2-b25b-99a54e642453",
+     "origin": "action",
+     "text": "observe the tide and the crab",
+     "slots": [
+      "what"
+     ]
+    },
+    {
+     "fragment_id": "a60b1bdb-57c7-423e-82cf-da78673f6edc",
+     "origin": "action",
+     "text": "observe the shingle and surf",
+     "slots": [
+      "what"
+     ]
+    }
+   ],
+   "can_do": [],
+   "seen": [
+    {
+     "fragment_id": "0ca46f15-7d34-467b-b9ca-4567baccf05d",
+     "origin": "action",
+     "text": "observe the surf working near",
+     "sim": 0.572
+    },
+    {
+     "fragment_id": "fdf3670c-5559-42a4-a03f-9c4724d83035",
+     "origin": "action",
+     "text": "observe the surf working",
+     "sim": 0.556
+    },
+    {
+     "fragment_id": "515bb55d-44ba-4626-bafe-0dbec9bf9a90",
+     "origin": "action",
+     "text": "observe the surf patch",
+     "sim": 0.553
+    }
+   ]
+  },
+  "against": {
+   "text": "You have not specified what 'real time' means in this context.",
+   "cites": [
+    12
+   ],
+   "scope": ""
+  },
+  "own_test": {},
+  "status": "undetermined",
+  "own": [],
+  "own_split": true
+ },
+ "stops": {
+  "grounds": {
+   "n": 12,
+   "outcome": "found",
+   "secs": 75.0
+  },
+  "why": {
+   "supports": "retired",
+   "cites": 0,
+   "self_sealing": false
+  },
+  "consequences": {
+   "n": 3
+  },
+  "connections": {
+   "know": 3,
+   "can_do": 0,
+   "seen": 3
+  },
+  "against": {
+   "n_chars": 62,
+   "cites": 1
+  }
+ },
+ "train_id": null,
+ "depth": 0,
+ "ask_ts": 1798656731.9,
+ "tries": 0
+}
