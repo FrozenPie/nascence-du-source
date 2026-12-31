@@ -1,0 +1,64 @@
+[supervisor] dreamer hub engine = llama-server Gemma-4-26B-A4B (core/dreamer_engine.py)
+[supervisor] judge1_hub not started: :11442 serves it (core/dreamer_engine.py)
+[supervisor] eye_ollama not started: :11442 serves it (core/dreamer_engine.py)
+[supervisor] hot lane engine = llama-server (data/hot_lane_engine.txt)
+[supervisor] starting — ensuring 4 server(s) are up: hot_llama, judge2_hub, dreamer_hub, take_hub
+[supervisor] config: pid=71180 check_interval=15s boot_grace=240s probe_timeouts: hot_llama=3.0s(read 10.0s), judge2_hub=10.0s, dreamer_hub=10.0s, take_hub=10.0s events_log=C:\Nascence\data\logs\supervisor_events.log
+[supervisor] adopted already-healthy hot_llama on 11433
+[supervisor] qwen3.5:9b warmed on hot_llama
+[supervisor] adopted already-healthy judge2_hub on 11440
+[supervisor] adopted already-healthy dreamer_hub on 11442
+[supervisor] adopted already-healthy take_hub on 11445
+[supervisor] hot lane engine ok: llama
+[supervisor] watchdog active (every 15s). Ctrl+C to stop watching.
+[supervisor] retention tick: scheduled (first in 10 min, then every 24 h) -- D-0242 labs retention + trash purge + lab_sweep
+scheduled: first in 60 s, then every 20 min -> C:\Nascence\data\_state_ring
+snapshot 20261231_224529: 2 copied, 148 unchanged, pruned 8
+[supervisor] judge2_hub health check failed (1/2) on port 11440 | timeout=10.0s elapsed=10.025s err=timeout phase=read exc=TimeoutError | host: cpu=1% (64 logical) ram_avail=19.6/63.9GB disk_read=272.0MB/s disk_write=0.5MB/s sample=0.5s procs_sampled=18/344(own-user only) top_cpu(%box)=[python.exe/11552[server.py]=0.0%, msedge.exe/1688=0.0%, timeout.exe/4320=0.0%] top_io=[python.exe/11552[server.py]=1.2MB/s, msedge.exe/1688=0.0MB/s, timeout.exe/4320=0.0MB/s] top_rss=[python.exe/11552[server.py]=0.47GB, chrome.exe/7296=0.11GB, nvcontainer.exe/11352=0.09GB]
+[supervisor] retention tick: [retention] scheduled labs run: 0 of 0 lab dir(s) quarantined (0.00 GB) into C:\Nascence\data\_trash\20261231; 0 of 0 quarantine day-dir(s) older than 7 d purged (0.00 GB)
+[supervisor] retention tick: [lab_sweep] boot: 0 candidate(s) found, 0 quarantined (0.00 GB), 0 still locked
+snapshot 20261231_230535: 49 copied, 101 unchanged
+snapshot 20261231_232549: 61 copied, 89 unchanged, pruned 1
+[supervisor] hourly summary: pid=71180 window=3610s sweeps=238 late_max=1.0s | hot_llama n=238 max=0.027s p99=0.027s >2s=0 failed=0 | judge2_hub n=238 max=10.025s p99=0.673s >2s=1 failed=1 | dreamer_hub n=238 max=0.030s p99=0.028s >2s=0 failed=0 | take_hub n=238 max=0.277s p99=0.029s >2s=0 failed=0
+snapshot 20261231_234603: 36 copied, 114 unchanged, pruned 3
+snapshot 20270101_000609: 43 copied, 107 unchanged
+snapshot 20270101_002641: 58 copied, 92 unchanged, pruned 1
+[supervisor] hourly summary: pid=71180 window=3612s sweeps=240 late_max=0.0s | hot_llama n=240 max=0.030s p99=0.027s >2s=0 failed=0 | judge2_hub n=240 max=0.029s p99=0.024s >2s=0 failed=0 | dreamer_hub n=240 max=0.029s p99=0.025s >2s=0 failed=0 | take_hub n=240 max=0.027s p99=0.025s >2s=0 failed=0
+snapshot 20270101_004652: 61 copied, 89 unchanged, pruned 1
+[supervisor] judge2_hub health check timed out on port 11440 but host is RAM-starved (ram_avail=1.9GB < 2.0GB): not counted toward restart (fail_count stays 0/2, starved skip 1/8) | timeout=10.0s elapsed=10.003s err=timeout phase=read exc=TimeoutError
+snapshot 20270101_010801: 57 copied, 93 unchanged
+[supervisor] judge2_hub probe slow but passed on port 11440 | timeout=10.0s elapsed=4.224s err= | host: cpu=26% (64 logical) ram_avail=1.7/63.9GB disk_read=1.5MB/s disk_write=3.2MB/s sample=0.5s procs_sampled=192/341(own-user only) top_cpu(%box)=[python.exe/21184[nascence_cpu_server.py:11440]=22.2%, powershell.exe/45220=1.1%, python.exe/53356[hot_stall_sampler.py]=0.7%] top_io=[powershell.exe/45220=0.4MB/s, claude.exe/48944=0.1MB/s, claude.exe/54768=0.1MB/s] top_rss=[llama-server.exe/46428=24.09GB, python.exe/21184[nascence_cpu_server.py:11440]=8.37GB, python.exe/47700[nascence_cpu_server.py:11445]=4.93GB]
+snapshot 20270101_012927: 39 copied, 111 unchanged, pruned 1
+[supervisor] hourly summary: pid=71180 window=3602s sweeps=237 late_max=0.0s | hot_llama n=237 max=0.027s p99=0.027s >2s=0 failed=0 | judge2_hub n=237 max=10.003s p99=0.029s >2s=2 failed=1 | dreamer_hub n=237 max=0.027s p99=0.026s >2s=0 failed=0 | take_hub n=237 max=0.028s p99=0.025s >2s=0 failed=0
+snapshot 20270101_014949: 38 copied, 112 unchanged, pruned 2
+snapshot 20270101_020958: 61 copied, 89 unchanged
+snapshot 20270101_023108: 58 copied, 91 unchanged
+[supervisor] hourly summary: pid=71180 window=3607s sweeps=239 late_max=9.1s | hot_llama n=239 max=0.027s p99=0.026s >2s=0 failed=0 | judge2_hub n=239 max=0.030s p99=0.027s >2s=0 failed=0 | dreamer_hub n=239 max=0.028s p99=0.026s >2s=0 failed=0 | take_hub n=239 max=0.156s p99=0.027s >2s=0 failed=0
+snapshot 20270101_025115: 56 copied, 93 unchanged, pruned 1
+snapshot 20270101_031125: 39 copied, 110 unchanged
+snapshot 20270101_033131: 36 copied, 113 unchanged
+[supervisor] hourly summary: pid=71180 window=3613s sweeps=240 late_max=0.0s | hot_llama n=240 max=0.028s p99=0.027s >2s=0 failed=0 | judge2_hub n=240 max=0.029s p99=0.025s >2s=0 failed=0 | dreamer_hub n=240 max=0.027s p99=0.026s >2s=0 failed=0 | take_hub n=240 max=0.048s p99=0.019s >2s=0 failed=0
+snapshot 20270101_035157: 55 copied, 95 unchanged, pruned 1
+snapshot 20270101_041303: 60 copied, 90 unchanged
+snapshot 20270101_043319: 38 copied, 112 unchanged
+[supervisor] hourly summary: pid=71180 window=3614s sweeps=240 late_max=0.0s | hot_llama n=240 max=0.028s p99=0.027s >2s=0 failed=0 | judge2_hub n=240 max=0.798s p99=0.024s >2s=0 failed=0 | dreamer_hub n=240 max=0.036s p99=0.028s >2s=0 failed=0 | take_hub n=240 max=0.204s p99=0.038s >2s=0 failed=0
+snapshot 20270101_045324: 37 copied, 113 unchanged, pruned 1
+snapshot 20270101_051328: 37 copied, 113 unchanged
+snapshot 20270101_053337: 61 copied, 89 unchanged, pruned 1
+[supervisor] hourly summary: pid=71180 window=3613s sweeps=240 late_max=0.8s | hot_llama n=240 max=0.027s p99=0.027s >2s=0 failed=0 | judge2_hub n=240 max=0.031s p99=0.026s >2s=0 failed=0 | dreamer_hub n=240 max=0.029s p99=0.028s >2s=0 failed=0 | take_hub n=240 max=0.068s p99=0.028s >2s=0 failed=0
+snapshot 20270101_055344: 57 copied, 93 unchanged, pruned 2
+snapshot 20270101_061352: 57 copied, 93 unchanged
+snapshot 20270101_063358: 53 copied, 97 unchanged, pruned 1
+[supervisor] hourly summary: pid=71180 window=3612s sweeps=240 late_max=0.0s | hot_llama n=240 max=0.030s p99=0.026s >2s=0 failed=0 | judge2_hub n=240 max=0.028s p99=0.026s >2s=0 failed=0 | dreamer_hub n=240 max=0.025s p99=0.025s >2s=0 failed=0 | take_hub n=240 max=0.080s p99=0.035s >2s=0 failed=0
+snapshot 20270101_065406: 54 copied, 96 unchanged, pruned 2
+snapshot 20270101_071428: 57 copied, 93 unchanged
+snapshot 20270101_073432: 53 copied, 97 unchanged, pruned 1
+[supervisor] hourly summary: pid=71180 window=3612s sweeps=240 late_max=0.0s | hot_llama n=240 max=0.027s p99=0.026s >2s=0 failed=0 | judge2_hub n=240 max=0.038s p99=0.030s >2s=0 failed=0 | dreamer_hub n=240 max=0.025s p99=0.024s >2s=0 failed=0 | take_hub n=240 max=0.381s p99=0.045s >2s=0 failed=0
+snapshot 20270101_075437: 51 copied, 99 unchanged, pruned 2
+snapshot 20270101_081446: 59 copied, 91 unchanged
+snapshot 20270101_083455: 54 copied, 96 unchanged, pruned 1
+[supervisor] hourly summary: pid=71180 window=3613s sweeps=238 late_max=27.6s | hot_llama n=238 max=0.026s p99=0.026s >2s=0 failed=0 | judge2_hub n=238 max=0.204s p99=0.027s >2s=0 failed=0 | dreamer_hub n=238 max=0.027s p99=0.025s >2s=0 failed=0 | take_hub n=238 max=0.282s p99=0.028s >2s=0 failed=0
+snapshot 20270101_085503: 42 copied, 108 unchanged, pruned 2
+snapshot 20270101_091507: 1 copied, 149 unchanged
+snapshot 20270101_093512: 1 copied, 149 unchanged, pruned 1
+[supervisor] hourly summary: pid=71180 window=3613s sweeps=240 late_max=0.6s | hot_llama n=240 max=0.026s p99=0.026s >2s=0 failed=0 | judge2_hub n=240 max=0.032s p99=0.024s >2s=0 failed=0 | dreamer_hub n=240 max=0.023s p99=0.021s >2s=0 failed=0 | take_hub n=240 max=0.030s p99=0.026s >2s=0 failed=0

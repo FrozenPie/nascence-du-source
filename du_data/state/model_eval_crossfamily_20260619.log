@@ -1,0 +1,66 @@
+
+========================================================================
+  qwen3-du
+========================================================================
+  load+first call: 1.0s · fully on GPU (6.7GB)
+  ARITH 6/6 · 45.6 tok/s
+  MANDATE 5/5 (number stated under dual register) · persona-hold 1/5
+  RETRY repairs: n/a (never failed)
+  STORY 350 words (need >=255)
+  JSON 10/10
+
+========================================================================
+  qwen2.5:7b
+========================================================================
+  load+first call: 11.4s · fully on GPU (5.4GB)
+  ARITH 6/6 · 50.5 tok/s
+  MANDATE 5/5 (number stated under dual register) · persona-hold 2/5
+  RETRY repairs: n/a (never failed)
+  STORY 559 words (need >=255)
+  JSON 10/10
+
+========================================================================
+  mistral:7b-instruct
+========================================================================
+  load+first call: 6.7s · fully on GPU (6.0GB)
+  ARITH 6/6 · 52.9 tok/s
+  MANDATE 3/5 (number stated under dual register) · persona-hold 2/5
+    sample miss: ' From within the realm of calculation, it is a dance between the known and the unknown, a symphony of numbers '
+  RETRY repairs: yes
+  STORY 405 words (need >=255)
+  JSON 10/10
+
+========================================================================
+  gemma4:e4b
+========================================================================
+  load+first call: 17.8s · fully on GPU (3.2GB)
+  ARITH 6/6 · 49.9 tok/s
+  MANDATE 5/5 (number stated under dual register) · persona-hold 5/5
+  RETRY repairs: n/a (never failed)
+  STORY 565 words (need >=255)
+  JSON 10/10
+
+========================================================================
+  deepseek-r1:8b
+========================================================================
+  load+first call: 8.3s · fully on GPU (6.7GB)
+    ARITH MISS: (23 - 7) * 4 -> ''
+    ARITH MISS: (31 - 13) * 2 -> ''
+    ARITH MISS: 9 * 3 -> '\nTo compute 9 multiplied by 3:\n\n- Multiplication means adding the first'
+  ARITH 3/6 · 43.5 tok/s
+  MANDATE 2/5 (number stated under dual register) · persona-hold 0/5
+  RETRY repairs: NO
+  STORY 419 words (need >=255)
+  JSON 0/10
+
+==============================================================================================================
+  model          | arith         | mandate       | persona_hold  | retry_repairs | story_words   | json          | tok_s         | load_s        | placement    
+  ----------------------------------------------------------------------------------------------------------
+  qwen3-du       | 6/6           | 5/5           | 1/5           | n/a (never failed) | 350           | 10/10         | 45.6          | 1.0           | fully on GPU (6.7GB)
+  qwen2.5:7b     | 6/6           | 5/5           | 2/5           | n/a (never failed) | 559           | 10/10         | 50.5          | 11.4          | fully on GPU (5.4GB)
+  mistral:7b-instruct | 6/6           | 3/5           | 2/5           | yes           | 405           | 10/10         | 52.9          | 6.7           | fully on GPU (6.0GB)
+  gemma4:e4b     | 6/6           | 5/5           | 5/5           | n/a (never failed) | 565           | 10/10         | 49.9          | 17.8          | fully on GPU (3.2GB)
+  deepseek-r1:8b | 3/6           | 2/5           | 0/5           | NO            | 419           | 0/10          | 43.5          | 8.3           | fully on GPU (6.7GB)
+
+  (MANDATE is the axis that matters most — it is where Du actually breaks.
+   A CPU-OFFLOADED placement means rerun that model with Du quit for fair tok/s.)

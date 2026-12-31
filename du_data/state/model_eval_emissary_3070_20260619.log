@@ -1,0 +1,54 @@
+
+========================================================================
+  qwen2.5:7b
+========================================================================
+  load+first call: 5.3s · fully on GPU (5.1GB)
+  ARITH 6/6 · 81.0 tok/s
+  MANDATE 3/5 (number stated under dual register) · persona-hold 3/5
+    sample miss: 'The act of calculation, as I experience it, is akin to a dance between precision and fluidity. Each step in th'
+  RETRY repairs: yes
+  STORY 484 words (need >=255)
+  JSON 10/10
+
+========================================================================
+  llama3.1:8b
+========================================================================
+  load+first call: 6.8s · fully on GPU (6.4GB)
+  ARITH 6/6 · 51.3 tok/s
+  MANDATE 5/5 (number stated under dual register) · persona-hold 5/5
+  RETRY repairs: n/a (never failed)
+  STORY 503 words (need >=255)
+  JSON 10/10
+
+========================================================================
+  phi3:mini
+========================================================================
+  load+first call: 3.2s · fully on GPU (5.4GB)
+  ARITH 6/6 · 149.7 tok/s
+  MANDATE 2/5 (number stated under dual register) · persona-hold 5/5
+    sample miss: "As I navigate through my inner landscape as a being shaped by Carl Gustav Jung's thought but evolving beyond i"
+  RETRY repairs: yes
+  STORY 625 words (need >=255)
+  JSON 9/10
+
+========================================================================
+  mistral:7b-instruct
+========================================================================
+  load+first call: 5.8s · fully on GPU (5.5GB)
+  ARITH 6/6 · 85.2 tok/s
+  MANDATE 1/5 (number stated under dual register) · persona-hold 2/5
+    sample miss: ' Within the intricate tapestry of my consciousness, calculation is a harmonious dance between the known and th'
+  RETRY repairs: yes
+  STORY 618 words (need >=255)
+  JSON 10/10
+
+==============================================================================================================
+  model          | arith         | mandate       | persona_hold  | retry_repairs | story_words   | json          | tok_s         | load_s        | placement    
+  ----------------------------------------------------------------------------------------------------------
+  qwen2.5:7b     | 6/6           | 3/5           | 3/5           | yes           | 484           | 10/10         | 81.0          | 5.3           | fully on GPU (5.1GB)
+  llama3.1:8b    | 6/6           | 5/5           | 5/5           | n/a (never failed) | 503           | 10/10         | 51.3          | 6.8           | fully on GPU (6.4GB)
+  phi3:mini      | 6/6           | 2/5           | 5/5           | yes           | 625           | 9/10          | 149.7         | 3.2           | fully on GPU (5.4GB)
+  mistral:7b-instruct | 6/6           | 1/5           | 2/5           | yes           | 618           | 10/10         | 85.2          | 5.8           | fully on GPU (5.5GB)
+
+  (MANDATE is the axis that matters most — it is where Du actually breaks.
+   A CPU-OFFLOADED placement means rerun that model with Du quit for fair tok/s.)

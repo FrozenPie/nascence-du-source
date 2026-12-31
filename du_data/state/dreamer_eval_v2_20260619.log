@@ -1,0 +1,28 @@
+Dreamer divergence eval · K=5 gens @ temp 0.85 · judge=llama3.1:8b (decoupled) · embed=nomic-embed-text
+
+--- mistral:7b-instruct ---
+    variety=0.164 richness=5.0 grounded=4.0 json=5/5
+    e.g.: The logarithmic spiral in the spider's web, much like the process of self-discovery, starts with a single point (the origin) and develops ov
+
+--- gemma4:e4b ---
+    variety=0.394 richness=4.6 grounded=3.6 json=5/5
+    e.g.: The idea that each radius of the web is laid before the final weave speaks to a terrifying pre-determination, yet the boy who notices the be
+
+--- gemma4:12b ---
+    variety=0.177 richness=4.8 grounded=4.2 json=5/5
+    e.g.: The maggot’s enzymes do not just dissolve matter; they liquefy the rigid definition of 'what was' to feed the hunger of 'becoming.'
+
+--- qwen3-du ---
+    variety=0.189 richness=5.0 grounded=4.0 json=5/5
+    e.g.: I am the spider spinning my web, each radius a thread of self-awareness woven before the spiral can hold me.
+
+============================================================================================
+  model                  |  VARIETY | richness | grounded |   json
+  --------------------------------------------------------------------------------------
+  mistral:7b-instruct    |    0.164 |      5.0 |      4.0 |    5/5
+  gemma4:e4b             |    0.394 |      4.6 |      3.6 |    5/5
+  gemma4:12b             |    0.177 |      4.8 |      4.2 |    5/5
+  qwen3-du               |    0.189 |      5.0 |      4.0 |    5/5
+
+  (Dreamer wants HIGH variety + HIGH richness + grounded>=3 + reliable json. Variety is the
+   anti-monoculture metric — the lane's whole reason for being.)

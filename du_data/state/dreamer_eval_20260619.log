@@ -1,0 +1,25 @@
+Dreamer divergence eval · K=5 gens @ temp 0.85 · judge=llama3.1:8b (decoupled) · embed=nomic-embed-text
+
+--- mistral:7b-instruct ---
+    variety=0.294 richness=4.8 grounded=3.4 json=5/5
+    e.g.: The boy who notices the most sign, like maggot pepsin that transforms a fly's larva, could be seen as diligently weaving his own logarithmic
+
+--- gemma4:e4b ---
+    variety=None richness=None grounded=None json=0/5
+
+--- gemma4:12b ---
+    variety=None richness=None grounded=None json=0/5
+
+--- qwen3-du ---
+    variety=None richness=None grounded=None json=0/5
+
+============================================================================================
+  model                  |  VARIETY | richness | grounded |   json
+  --------------------------------------------------------------------------------------
+  mistral:7b-instruct    |    0.294 |      4.8 |      3.4 |    5/5
+  gemma4:e4b             |     None |     None |     None |    0/5
+  gemma4:12b             |     None |     None |     None |    0/5
+  qwen3-du               |     None |     None |     None |    0/5
+
+  (Dreamer wants HIGH variety + HIGH richness + grounded>=3 + reliable json. Variety is the
+   anti-monoculture metric — the lane's whole reason for being.)

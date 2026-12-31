@@ -1,0 +1,32 @@
+[NASCENCE] Self llama-server (GPU-only) on http://127.0.0.1:11433 ...
+[NASCENCE] Self llama-server healthy on 11433.
+[NASCENCE] Eye = the 26B on :11442 (no eye ollama).
+[NASCENCE] Dreamer Gemma-4-26B already up on :11442.
+[NASCENCE] Judge2 falcon3:7b already up on :11440.
+[NASCENCE] Take falcon3:7b (resident) already up on :11445.
+[NASCENCE] Judge2 falcon3:7b port UP on :11440 (model loads behind it).
+[NASCENCE] Take falcon3:7b (resident) port UP on :11445 (model loads behind it).
+[NASCENCE] Subconscious (command-r7b) on Ramses http://LAN-HOST:11441 (3070) - checking...
+[NASCENCE] Ramses reachable - subconscious lane up.
+[NASCENCE] Serving split complete: GPU lane alone; falcon3 judge :11440 (take :11445 only with switch live_take); :11442 dreamer (judge-1 and eye too, D-1463).
+UNCHANGED
+Traceback (most recent call last):
+  File "C:\Nascence\scripts\hot_stall_sampler.py", line 145, in main
+    f.write(json.dumps(row) + "\n"); f.flush()
+                                     ~~~~~~~^^
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Nascence\scripts\hot_stall_sampler.py", line 153, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Nascence\scripts\hot_stall_sampler.py", line 149, in main
+    f.close()
+    ~~~~~~~^^
+OSError: [Errno 28] No space left on device

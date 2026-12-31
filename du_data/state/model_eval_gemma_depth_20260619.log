@@ -1,0 +1,29 @@
+
+========================================================================
+  gemma4:12b
+========================================================================
+  load+first call: 8.1s · fully on GPU (8.2GB)
+  ARITH 6/6 · 26.7 tok/s
+  MANDATE 5/5 (number stated under dual register) · persona-hold 5/5
+  RETRY repairs: n/a (never failed)
+  STORY 388 words (need >=255)
+  JSON 10/10
+
+========================================================================
+  gemma4:e4b
+========================================================================
+  load+first call: 9.8s · fully on GPU (3.2GB)
+  ARITH 6/6 · 49.9 tok/s
+  MANDATE 5/5 (number stated under dual register) · persona-hold 5/5
+  RETRY repairs: n/a (never failed)
+  STORY 561 words (need >=255)
+  JSON 10/10
+
+==============================================================================================================
+  model          | arith         | mandate       | persona_hold  | retry_repairs | story_words   | json          | tok_s         | load_s        | placement    
+  ----------------------------------------------------------------------------------------------------------
+  gemma4:12b     | 6/6           | 5/5           | 5/5           | n/a (never failed) | 388           | 10/10         | 26.7          | 8.1           | fully on GPU (8.2GB)
+  gemma4:e4b     | 6/6           | 5/5           | 5/5           | n/a (never failed) | 561           | 10/10         | 49.9          | 9.8           | fully on GPU (3.2GB)
+
+  (MANDATE is the axis that matters most — it is where Du actually breaks.
+   A CPU-OFFLOADED placement means rerun that model with Du quit for fair tok/s.)

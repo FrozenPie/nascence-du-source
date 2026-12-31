@@ -1,0 +1,49 @@
+C:\Users\USER\AppData\Roaming\Python\Python314\site-packages\torch\cuda\__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\USER\AppData\Roaming\Python\Python314\site-packages\triton\windows_utils.py:405: UserWarning: Failed to find CUDA.
+  warnings.warn("Failed to find CUDA.")
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cpu).
+W1216 20:21:54.359000 42372 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8780.69it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+backup: C:\Nascence\data\memory\nascence_pre_wholeembed_20261216.db
+  memory_fragments: 512/211475 replaced=19 1s
+  memory_fragments: 20992/211475 replaced=10493 624s
+  memory_fragments: 41472/211475 replaced=20018 1190s
+  memory_fragments: 61952/211475 replaced=29308 1769s
+  memory_fragments: 82432/211475 replaced=38763 2383s
+  memory_fragments: 102912/211475 replaced=47936 2912s
+  memory_fragments: 123392/211475 replaced=57952 3493s
+  memory_fragments: 143872/211475 replaced=65916 3972s
+  memory_fragments: 164352/211475 replaced=72835 4390s
+  memory_fragments: 184832/211475 replaced=80101 4831s
+  memory_fragments: 205312/211475 replaced=87984 5314s
+memory_fragments: vectors=211475 fit_or_blank=120349 replaced=91100 long_but_not_the_cut_of_this_text=26 5513s
+  shadow_events: 512/62591 replaced=1 0s
+  shadow_events: 20992/62591 replaced=53 7s
+  shadow_events: 61952/62591 replaced=124 21s
+shadow_events: vectors=62591 fit_or_blank=62466 replaced=125 long_but_not_the_cut_of_this_text=0 22s
+  light_events: 512/107199 replaced=24 1s
+  light_events: 20992/107199 replaced=202 12s
+  light_events: 41472/107199 replaced=435 25s
+  light_events: 61952/107199 replaced=853 42s
+  light_events: 82432/107199 replaced=1014 53s
+  light_events: 102912/107199 replaced=1199 64s
+light_events: vectors=107199 fit_or_blank=105454 replaced=1745 long_but_not_the_cut_of_this_text=0 83s
+procedural_skills: vectors=16 fit_or_blank=16 replaced=0 long_but_not_the_cut_of_this_text=0 0s
+  memory_epochs: 512/808 replaced=36 1s
+memory_epochs: vectors=808 fit_or_blank=770 replaced=38 long_but_not_the_cut_of_this_text=0 1s
+  memory_themes: 49/49 replaced=1 0s
+memory_themes: vectors=49 fit_or_blank=48 replaced=1 long_but_not_the_cut_of_this_text=0 0s
+  symbol_tablets: 393/393 replaced=3 0s
+symbol_tablets: vectors=393 fit_or_blank=390 replaced=3 long_but_not_the_cut_of_this_text=0 0s
+theme centroids recomputed: 6

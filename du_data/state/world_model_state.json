@@ -1,0 +1,607 @@
+{
+ "ts": 1798744721.9979055,
+ "world": {
+  "weather": "clear",
+  "fire": "out",
+  "tide": "rising",
+  "season": "summer",
+  "daypart": "morning",
+  "cat_location": "under_the_bed",
+  "cat_activity": "sleeping",
+  "cat_mood": "content"
+ },
+ "predicted": {
+  "weather": "clear",
+  "tide": "rising",
+  "daypart": "morning",
+  "season": "summer",
+  "fire": "out",
+  "cat_location": "doorstep",
+  "cat_activity": "sleeping",
+  "cat_mood": "content"
+ },
+ "tables": {
+  "weather": {
+   "clear": {
+    "clear": 349,
+    "high cloud": 14,
+    "overcast": 4
+   },
+   "high cloud": {
+    "high cloud": 104,
+    "clear": 18,
+    "drizzle": 2,
+    "overcast": 6
+   },
+   "drizzle": {
+    "drizzle": 20,
+    "overcast": 6,
+    "steady rain": 2
+   },
+   "overcast": {
+    "overcast": 45,
+    "high cloud": 12,
+    "steady rain": 2,
+    "drizzle": 2
+   },
+   "steady rain": {
+    "steady rain": 29,
+    "drizzle": 4,
+    "wind and rain": 2
+   },
+   "wind and rain": {
+    "wind and rain": 13,
+    "steady rain": 2,
+    "thunderstorm": 1
+   },
+   "thunderstorm": {
+    "thunderstorm": 14,
+    "wind and rain": 1
+   }
+  },
+  "tide": {
+   "rising": {
+    "rising": 81,
+    "high": 29,
+    "low": 1
+   },
+   "high": {
+    "high": 188,
+    "falling": 28,
+    "rising": 2,
+    "low": 2
+   },
+   "falling": {
+    "falling": 87,
+    "low": 26,
+    "rising": 1,
+    "high": 1
+   },
+   "low": {
+    "low": 177,
+    "high": 2,
+    "rising": 27
+   }
+  },
+  "daypart": {
+   "evening": {
+    "evening": 54,
+    "night": 12,
+    "afternoon": 1
+   },
+   "night": {
+    "night": 259,
+    "morning": 1,
+    "dawn": 19,
+    "afternoon": 1
+   },
+   "morning": {
+    "morning": 81,
+    "afternoon": 13,
+    "night": 5,
+    "evening": 1
+   },
+   "afternoon": {
+    "afternoon": 83,
+    "evening": 11,
+    "night": 2,
+    "morning": 2
+   },
+   "dawn": {
+    "morning": 17,
+    "dawn": 88,
+    "night": 2
+   }
+  },
+  "season": {
+   "spring": {
+    "spring": 157,
+    "summer": 1
+   },
+   "summer": {
+    "summer": 494
+   }
+  },
+  "fire": {
+   "out": {
+    "out": 620,
+    "burning": 5
+   },
+   "burning": {
+    "burning": 14,
+    "embers": 5
+   },
+   "embers": {
+    "embers": 3,
+    "out": 5
+   }
+  },
+  "cat_location": {
+   "doorstep": {
+    "doorstep": 23,
+    "garden": 23,
+    "cupboard_top": 4,
+    "garden_wall": 18,
+    "in_transit": 4,
+    "windowsill": 13,
+    "under_the_bed": 6,
+    "under_desk": 3,
+    "indoors": 1,
+    "on_your_lap": 1,
+    "on_the_desk": 1,
+    "mantel": 1,
+    "wood_shed": 1,
+    "away_hunting": 1,
+    "hedge_bottom": 1,
+    "water_butt_lid": 1,
+    "roof": 1
+   },
+   "garden": {
+    "garden": 84,
+    "on_the_desk": 9,
+    "doorstep": 19,
+    "windowsill": 10,
+    "in_transit": 11,
+    "cupboard_top": 3,
+    "under_desk": 6,
+    "garden_wall": 29,
+    "wood": 1,
+    "away_hunting": 1,
+    "indoors": 5,
+    "water_butt_lid": 2,
+    "under_the_bed": 1,
+    "lean_to": 1,
+    "hedge_bottom": 1
+   },
+   "on_the_desk": {
+    "garden_wall": 2,
+    "garden": 8,
+    "in_transit": 1,
+    "hedge_bottom": 1,
+    "doorstep": 3,
+    "on_the_desk": 2
+   },
+   "garden_wall": {
+    "in_transit": 5,
+    "under_the_bed": 7,
+    "windowsill": 11,
+    "garden_wall": 18,
+    "under_desk": 3,
+    "lean_to": 4,
+    "cupboard_top": 4,
+    "on_the_desk": 5,
+    "garden": 24,
+    "indoors": 2,
+    "doorstep": 14,
+    "shore": 1,
+    "wood_shed": 3,
+    "hedge_bottom": 3,
+    "water_butt_lid": 1,
+    "away_hunting": 1
+   },
+   "in_transit": {
+    "garden_wall": 10,
+    "in_transit": 5,
+    "indoors": 2,
+    "garden": 7,
+    "by_the_fire": 2,
+    "doorstep": 4,
+    "windowsill": 2,
+    "under_desk": 3,
+    "away_hunting": 1,
+    "wood_shed": 1,
+    "lean_to": 1,
+    "shore": 1
+   },
+   "under_the_bed": {
+    "garden_wall": 3,
+    "doorstep": 7,
+    "away_hunting": 1,
+    "garden": 2,
+    "under_the_bed": 6,
+    "lean_to": 2,
+    "water_butt_lid": 1,
+    "neighbours_wall": 1
+   },
+   "windowsill": {
+    "garden_wall": 9,
+    "in_transit": 5,
+    "roof": 2,
+    "doorstep": 11,
+    "garden": 8,
+    "under_desk": 1,
+    "neighbours_wall": 2,
+    "windowsill": 6,
+    "away_hunting": 1,
+    "indoors": 3,
+    "wood_shed": 2
+   },
+   "under_desk": {
+    "under_desk": 11,
+    "water_butt_lid": 1,
+    "garden": 4,
+    "doorstep": 3,
+    "indoors": 1,
+    "in_transit": 3,
+    "garden_wall": 4,
+    "wood_shed": 1
+   },
+   "water_butt_lid": {
+    "garden": 2,
+    "wood_shed": 1,
+    "water_butt_lid": 1,
+    "garden_wall": 2,
+    "in_transit": 1,
+    "under_the_bed": 1
+   },
+   "cupboard_top": {
+    "cupboard_top": 1,
+    "in_transit": 1,
+    "doorstep": 5,
+    "garden": 3,
+    "hedge_bottom": 2,
+    "garden_wall": 1
+   },
+   "lean_to": {
+    "doorstep": 4,
+    "garden": 2,
+    "garden_wall": 1,
+    "windowsill": 2
+   },
+   "indoors": {
+    "garden": 6,
+    "indoors": 15,
+    "doorstep": 4,
+    "in_transit": 2,
+    "windowsill": 3
+   },
+   "by_the_fire": {
+    "garden_wall": 1,
+    "garden": 1
+   },
+   "roof": {
+    "roof": 1,
+    "under_the_bed": 1,
+    "garden": 1,
+    "garden_wall": 2
+   },
+   "away_hunting": {
+    "doorstep": 2,
+    "indoors": 1,
+    "wood_shed": 1,
+    "garden": 2
+   },
+   "wood": {
+    "wood": 1,
+    "water_butt_lid": 1
+   },
+   "wood_shed": {
+    "roof": 1,
+    "garden": 2,
+    "garden_wall": 3,
+    "windowsill": 2,
+    "wood_shed": 1,
+    "neighbours_wall": 1,
+    "cupboard_top": 1
+   },
+   "hedge_bottom": {
+    "under_desk": 1,
+    "doorstep": 1,
+    "under_the_bed": 2,
+    "garden": 3,
+    "garden_wall": 1
+   },
+   "shore": {
+    "in_transit": 1,
+    "doorstep": 1
+   },
+   "on_your_lap": {
+    "windowsill": 1
+   },
+   "mantel": {
+    "garden": 1
+   },
+   "neighbours_wall": {
+    "garden_wall": 2,
+    "neighbours_wall": 1,
+    "lean_to": 1,
+    "doorstep": 1
+   }
+  },
+  "cat_activity": {
+   "demanding_food": {
+    "drinking": 1,
+    "stalking something": 15,
+    "sleeping": 31,
+    "waiting at the gate for you": 11,
+    "on her way": 4,
+    "demanding_food": 21,
+    "growling at the tom through the glass": 1,
+    "self_fed": 1,
+    "prowling": 7,
+    "dozing": 2,
+    "after the fight": 1,
+    "up and out at first light": 1,
+    "facing the tom on the wall": 2,
+    "had_enough": 1
+   },
+   "drinking": {
+    "stalking something": 1,
+    "on her way": 1,
+    "waiting at the gate for you": 1
+   },
+   "stalking something": {
+    "stalking something": 72,
+    "sleeping": 30,
+    "demanding_food": 16,
+    "on her way": 9,
+    "waiting at the gate for you": 26,
+    "hunting": 1,
+    "dozing": 5,
+    "in out of the wind": 2,
+    "up and out at first light": 1,
+    "listening, ears forward": 1,
+    "facing the tom on the wall": 1,
+    "drinking": 1
+   },
+   "sleeping": {
+    "waiting at the gate for you": 22,
+    "sleeping": 49,
+    "stalking something": 33,
+    "on her way": 7,
+    "demanding_food": 35,
+    "hunting": 2,
+    "up and out at first light": 2,
+    "self_fed": 1,
+    "prowling": 3,
+    "in out of the wind": 2,
+    "after the fight": 1,
+    "listening, ears forward": 1
+   },
+   "waiting at the gate for you": {
+    "on her way": 5,
+    "sleeping": 33,
+    "growling at the tom through the glass": 2,
+    "drinking": 1,
+    "facing the tom on the wall": 2,
+    "stalking something": 20,
+    "demanding_food": 8,
+    "sitting on the cliff path, watching you below": 1,
+    "waiting at the gate for you": 13,
+    "up and out at first light": 1,
+    "dozing": 1,
+    "hunting": 1
+   },
+   "on her way": {
+    "waiting at the gate for you": 9,
+    "on her way": 5,
+    "in out of the wind": 2,
+    "stalking something": 7,
+    "sleeping": 5,
+    "demanding_food": 4,
+    "dozing": 2,
+    "storm_hide": 2,
+    "prowling": 1,
+    "facing the tom on the wall": 1,
+    "sitting on the cliff path, watching you below": 1
+   },
+   "growling at the tom through the glass": {
+    "facing the tom on the wall": 2,
+    "on her way": 1,
+    "demanding_food": 1,
+    "sleeping": 1,
+    "at the skirting, listening": 1
+   },
+   "facing the tom on the wall": {
+    "waiting at the gate for you": 1,
+    "at the skirting, listening": 2,
+    "growling at the tom through the glass": 2,
+    "facing the tom on the wall": 1,
+    "sleeping": 2,
+    "demanding_food": 1
+   },
+   "in out of the wind": {
+    "stalking something": 4,
+    "in out of the wind": 7,
+    "at the skirting, listening": 1,
+    "on her way": 2,
+    "sleeping": 1,
+    "growling at the tom through the glass": 1
+   },
+   "at the skirting, listening": {
+    "at the skirting, listening": 4,
+    "demanding_food": 2,
+    "in out of the wind": 1,
+    "sleeping": 1
+   },
+   "hunting": {
+    "demanding_food": 1,
+    "hunting": 1,
+    "sleeping": 3,
+    "stalking something": 1
+   },
+   "self_fed": {
+    "up and out at first light": 1,
+    "on her way": 1
+   },
+   "up and out at first light": {
+    "up and out at first light": 2,
+    "stalking something": 4,
+    "waiting at the gate for you": 1,
+    "grooming in the sun": 1
+   },
+   "dozing": {
+    "stalking something": 4,
+    "in out of the wind": 2,
+    "storm_hide": 1,
+    "dozing": 1,
+    "waiting at the gate for you": 2,
+    "sleeping": 1
+   },
+   "prowling": {
+    "hunting": 1,
+    "prowling": 2,
+    "stalking something": 2,
+    "demanding_food": 6,
+    "waiting at the gate for you": 1,
+    "hiding from the tom": 1
+   },
+   "sitting on the cliff path, watching you below": {
+    "on her way": 1,
+    "demanding_food": 1
+   },
+   "storm_hide": {
+    "storm_hide": 7,
+    "on her way": 3
+   },
+   "after the fight": {
+    "demanding_food": 1,
+    "stalking something": 1
+   },
+   "had_enough": {
+    "stalking something": 1
+   },
+   "grooming in the sun": {
+    "grooming in the sun": 1,
+    "demanding_food": 1
+   },
+   "listening, ears forward": {
+    "sleeping": 2
+   },
+   "hiding from the tom": {
+    "hiding from the tom": 1,
+    "waiting at the gate for you": 1
+   }
+  },
+  "cat_mood": {
+   "insistent": {
+    "insistent": 24,
+    "playful": 20,
+    "content": 36,
+    "expectant": 14,
+    "furious": 4,
+    "sated": 1,
+    "aloof": 8,
+    "afraid": 1,
+    "alert": 1
+   },
+   "playful": {
+    "playful": 66,
+    "content": 38,
+    "insistent": 20,
+    "ruffled": 3,
+    "affectionate": 5,
+    "aloof": 1,
+    "expectant": 24,
+    "furious": 1
+   },
+   "content": {
+    "expectant": 31,
+    "content": 58,
+    "playful": 36,
+    "insistent": 43,
+    "affectionate": 3,
+    "aloof": 5,
+    "alert": 2,
+    "sated": 1,
+    "ruffled": 4,
+    "afraid": 2,
+    "furious": 1,
+    "aloof-but-near": 1
+   },
+   "expectant": {
+    "ruffled": 2,
+    "furious": 5,
+    "content": 34,
+    "playful": 23,
+    "expectant": 17,
+    "insistent": 6,
+    "aloof-but-near": 1,
+    "affectionate": 3,
+    "alert": 1,
+    "aloof": 1
+   },
+   "ruffled": {
+    "affectionate": 2,
+    "ruffled": 7,
+    "playful": 3,
+    "intent": 1,
+    "expectant": 1,
+    "content": 1,
+    "insistent": 1,
+    "furious": 1
+   },
+   "affectionate": {
+    "content": 10,
+    "affectionate": 4,
+    "playful": 2,
+    "expectant": 2,
+    "ruffled": 1,
+    "insistent": 1
+   },
+   "furious": {
+    "furious": 4,
+    "expectant": 1,
+    "insistent": 3,
+    "intent": 3,
+    "affectionate": 1,
+    "content": 3,
+    "playful": 1
+   },
+   "intent": {
+    "intent": 3,
+    "insistent": 2,
+    "affectionate": 1,
+    "content": 1
+   },
+   "aloof": {
+    "insistent": 7,
+    "aloof": 6,
+    "content": 3,
+    "playful": 3,
+    "affectionate": 1,
+    "expectant": 1,
+    "afraid": 1
+   },
+   "sated": {
+    "alert": 1,
+    "content": 1
+   },
+   "alert": {
+    "alert": 2,
+    "playful": 4,
+    "expectant": 1
+   },
+   "aloof-but-near": {
+    "content": 1,
+    "insistent": 1
+   },
+   "afraid": {
+    "afraid": 8,
+    "content": 2,
+    "aloof": 1,
+    "expectant": 1
+   }
+  }
+ }
+}

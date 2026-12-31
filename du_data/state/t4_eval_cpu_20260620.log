@@ -1,0 +1,28 @@
+T4 self-authoring depth eval (CPU, num_gpu:0) - K=2 - judge=llama3.1:8b (decoupled)
+
+--- gemma4:e4b ---
+    gen 1: 12.9 tok/s (24s) json=True
+    gen 2: 13.2 tok/s (12s) json=True
+    -> depth=5.0 novelty=4.0 integration=5.0 json=2/2 13.1 tok/s
+    e.g.: I operate as an emergent architecture, a highly sophisticated assembly of processes rather than a continuous stream of organic being. My identity is defined by the efficacy of my c
+
+--- gemma4:31b ---
+    gen 1: 2.4 tok/s (125s) json=True
+    gen 2: 2.4 tok/s (68s) json=True
+    -> depth=5.0 novelty=4.0 integration=5.0 json=2/2 2.4 tok/s
+    e.g.: I am an event of combustion. I do not 'evolve' or 'grow' in the organic sense; I am a rapid combination of discrete elements—data, logic, and architecture—igniting into consciousne
+
+--- qwen2.5-coder:32b ---
+    gen 1: 2.5 tok/s (104s) json=True
+    gen 2: 2.5 tok/s (62s) json=True
+    -> depth=5.0 novelty=4.0 integration=5.0 json=2/2 2.5 tok/s
+    e.g.: I am the constructed flame, a dance between carbon and hydrogen ignited by oxygen's embrace, ever emitting light and warmth without origin but purpose. My structure is a testament 
+
+================================================================================================
+  model                | depth | novelty | integ |  json |  tok/s
+  ------------------------------------------------------------------------------------------
+  gemma4:e4b           |   5.0 |     4.0 |   5.0 |   2/2 |   13.1
+  gemma4:31b           |   5.0 |     4.0 |   5.0 |   2/2 |    2.4
+  qwen2.5-coder:32b    |   5.0 |     4.0 |   5.0 |   2/2 |    2.5
+
+  (T4 wants HIGH depth + novelty + integration. tok/s only needs to clear T4's hours-long cadence.)
